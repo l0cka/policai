@@ -523,7 +523,22 @@
           "contentHash": "400251380baf927c289d6c8e974b5d330b160904260f47b968670ccabc4b8a72",
           "auditedAt": "2026-11-25T23:58:08.212Z"
         }
-      ]
+      ],
+      "decision": {
+        "approvedBy": "Daniel Alkurdi",
+        "approvedAt": "2026-11-28T22:19:48.727Z",
+        "approval": {
+          "subject": "reconfirm:2026-11-25-1:e40ade12dae77a1675926a5cf95f0d133a7f7711d6664d8886fc0b20a7c97d8c",
+          "receivedAt": "2026-11-28T22:19:48.727Z",
+          "response": {
+            "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+            "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiR2x4RmhvRUE1TFAwNlY0ejJIenFJd2lXYUVGTEZnVENyaDFnMHk3dXcwUSIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEUCIGbiOvADherVdSQ46f8rgTiA4QDineofHrdTKCO_8bkmAiEA3l6pqyEB0HtwqbB_m0k_MHD3kX2u7r0_s1ssRqnflso",
+            "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+          }
+        }
+      }
     },
     {
       "id": "2026-11-26-1",
@@ -538,7 +553,22 @@
           "contentHash": "1076b4e03c580fca40abf7b22d2483203b495e5c5b4cb8c38279143dbaaf0c80",
           "auditedAt": "2026-11-26T00:01:56.928Z"
         }
-      ]
+      ],
+      "decision": {
+        "approvedBy": "Daniel Alkurdi",
+        "approvedAt": "2026-11-28T22:20:00.811Z",
+        "approval": {
+          "subject": "reconfirm:2026-11-26-1:d48b69dc41b51e2f0041d9080e08b20373fcbc187c23f38a04349f4ffde8f7ef",
+          "receivedAt": "2026-11-28T22:20:00.811Z",
+          "response": {
+            "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+            "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZTZ6cTFSTTlPcVJPZkpFWlFCSVZSc1M0ZHAxYzYwTV9mREFreUhlOXRrRSIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEYCIQDoNVw80xM1SxSNl6Z_8OYR82_ZeXJPqA3JxFCEd3YnMAIhAIlsnAhqJ0KAMFpS-ivf5CkGgxUgfTP1t-lcFs4gIwVr",
+            "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+          }
+        }
+      }
     },
     {
       "id": "2026-11-26-2",
@@ -553,7 +583,22 @@
           "contentHash": "a6b01db6ba23d8d261250dce50d26bcfdd3ba994a9d822786fa20b63aa0dc206",
           "auditedAt": "2026-11-26T00:07:03.258Z"
         }
-      ]
+      ],
+      "decision": {
+        "approvedBy": "Daniel Alkurdi",
+        "approvedAt": "2026-11-28T22:20:11.001Z",
+        "approval": {
+          "subject": "reconfirm:2026-11-26-2:5c608b6272df0f68b5fe6e7a661a8e86d013365c48f6401062556d1f820f3f3e",
+          "receivedAt": "2026-11-28T22:20:11.001Z",
+          "response": {
+            "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+            "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoidlVta3NkZmYxZERaZkZENWVDQmpZY3Y4ZVFMYUVRSXY3UWkxTF8tNUFNYyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEYCIQC10fA61BnHdCxYfmgAzaU8Hwl1z6egO5T3Y1EUad99mgIhAPFSWPEtsEwtWTYXvu7GAJRD0TeWccNsUqpC3P4jv1n6",
+            "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+          }
+        }
+      }
     }
   ]
 }

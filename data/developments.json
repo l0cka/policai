@@ -952,10 +952,10 @@
         "contentHash": "a6b01db6ba23d8d261250dce50d26bcfdd3ba994a9d822786fa20b63aa0dc206",
         "linkedDocuments": []
       },
-      "checkedAt": "2026-10-06T23:09:42.833Z",
+      "checkedAt": "2026-11-28T22:20:11.001Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi on the oaic-transparency editorial lane. Both OAIC sources were retrieved read-only over plain HTTPS and fingerprinted: the cited fact sheet (the instrument) and the media-centre announcement that carries the publication date. The fact sheet states the obligation comes into effect on 10 December 2026; the announcement states 'Published: 30 September 2026'.",
+      "notes": "Approved by Daniel Alkurdi on the oaic-transparency editorial lane. Both OAIC sources were retrieved read-only over plain HTTPS and fingerprinted: the cited fact sheet (the instrument) and the media-centre announcement that carries the publication date. The fact sheet states the obligation comes into effect on 10 December 2026; the announcement states 'Published: 30 September 2026'. Re-confirmed in batch 2026-11-26-2 by Daniel Alkurdi on 2026-11-28 (passkey approval): the source fingerprint was unchanged at the 2026-11-26 register audit, matching the version verified on 2026-10-06.",
       "lastSourceAuditAt": "2026-11-26T00:07:03.258Z"
     },
     "status": "promoted",

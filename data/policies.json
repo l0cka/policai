@@ -4311,7 +4311,7 @@
       }
     ],
     "effectiveDate": "2026-08-25",
-    "lastReviewedAt": "2026-10-16T08:58:16.036Z",
+    "lastReviewedAt": "2026-11-28T22:19:48.727Z",
     "verification": {
       "status": "verified",
       "source": {
@@ -4331,10 +4331,10 @@
           "notes": "Re-read on 16 October 2026: the live toolkit page states \"Last updated: 25 August 2026\"."
         }
       },
-      "checkedAt": "2026-10-16T08:58:16.036Z",
-      "checkedBy": "Policai Developer Agent (executing EDITORIAL APPROVE on PR #186)",
+      "checkedAt": "2026-11-28T22:19:48.727Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved and published as staged under EDITORIAL APPROVE 2c2ebd9736e3f3f1e4e8f66c210a65110d820e95 (https://github.com/l0cka/policai/pull/186#issuecomment-6211855300); publish route https://github.com/l0cka/policai/pull/186#issuecomment-6211896716.",
+      "notes": "Approved and published as staged under EDITORIAL APPROVE 2c2ebd9736e3f3f1e4e8f66c210a65110d820e95 (https://github.com/l0cka/policai/pull/186#issuecomment-6211855300); publish route https://github.com/l0cka/policai/pull/186#issuecomment-6211896716. Re-confirmed in batch 2026-11-25-1 by Daniel Alkurdi on 2026-11-28 (passkey approval): the source fingerprint was unchanged at the 2026-11-25 register audit, matching the version verified on 2026-10-16.",
       "lastSourceAuditAt": "2026-11-25T23:55:46.937Z"
     }
   },
@@ -5370,7 +5370,7 @@
     ],
     "createdAt": "2026-04-06T16:50:00Z",
     "updatedAt": "2026-10-16T08:58:16.224Z",
-    "lastReviewedAt": "2026-10-16T08:58:16.224Z",
+    "lastReviewedAt": "2026-11-28T22:19:48.727Z",
     "verification": {
       "status": "verified",
       "source": {
@@ -5397,10 +5397,10 @@
           "notes": "Re-read on 16 October 2026: the publisher's consultation page timeline states \"Opened 17 March 2022\" and \"Closed 20 May 2022\"."
         }
       },
-      "checkedAt": "2026-10-16T08:58:16.224Z",
-      "checkedBy": "Policai Developer Agent (executing EDITORIAL APPROVE on PR #186)",
+      "checkedAt": "2026-11-28T22:19:48.727Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved and published as staged under EDITORIAL APPROVE 2c2ebd9736e3f3f1e4e8f66c210a65110d820e95 (https://github.com/l0cka/policai/pull/186#issuecomment-6211855300); publish route https://github.com/l0cka/policai/pull/186#issuecomment-6211896716.",
+      "notes": "Approved and published as staged under EDITORIAL APPROVE 2c2ebd9736e3f3f1e4e8f66c210a65110d820e95 (https://github.com/l0cka/policai/pull/186#issuecomment-6211855300); publish route https://github.com/l0cka/policai/pull/186#issuecomment-6211896716. Re-confirmed in batch 2026-11-25-1 by Daniel Alkurdi on 2026-11-28 (passkey approval): the source fingerprint was unchanged at the 2026-11-25 register audit, matching the version verified on 2026-10-16.",
       "lastSourceAuditAt": "2026-11-25T23:58:01.570Z"
     },
     "dates": [
@@ -5873,7 +5873,7 @@
     ],
     "createdAt": "2026-04-13T02:15:00Z",
     "updatedAt": "2026-10-16T08:58:14.486Z",
-    "lastReviewedAt": "2026-10-16T08:58:14.486Z",
+    "lastReviewedAt": "2026-11-28T22:19:48.727Z",
     "verification": {
       "status": "verified",
       "source": {
@@ -5900,10 +5900,10 @@
           "notes": "Re-read on 16 October 2026: the live guideline page states \"Version: v2.0.0\", \"Effective: August 2026–current\" and \"Last updated: 26 August 2026\". Month precision because the page gives only the month for the version's effect."
         }
       },
-      "checkedAt": "2026-10-16T08:58:14.486Z",
-      "checkedBy": "Policai Developer Agent (executing EDITORIAL APPROVE on PR #186)",
+      "checkedAt": "2026-11-28T22:19:48.727Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved and published as staged under EDITORIAL APPROVE 2c2ebd9736e3f3f1e4e8f66c210a65110d820e95 (https://github.com/l0cka/policai/pull/186#issuecomment-6211855300); publish route https://github.com/l0cka/policai/pull/186#issuecomment-6211896716.",
+      "notes": "Approved and published as staged under EDITORIAL APPROVE 2c2ebd9736e3f3f1e4e8f66c210a65110d820e95 (https://github.com/l0cka/policai/pull/186#issuecomment-6211855300); publish route https://github.com/l0cka/policai/pull/186#issuecomment-6211896716. Re-confirmed in batch 2026-11-25-1 by Daniel Alkurdi on 2026-11-28 (passkey approval): the source fingerprint was unchanged at the 2026-11-25 register audit, matching the version verified on 2026-10-16.",
       "lastSourceAuditAt": "2026-11-25T23:58:04.104Z"
     },
     "dates": [
@@ -6693,7 +6693,7 @@
     ],
     "createdAt": "2026-04-16T00:00:00Z",
     "updatedAt": "2026-07-16T10:05:00.000Z",
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z",
+    "lastReviewedAt": "2026-11-28T22:19:48.727Z",
     "verification": {
       "status": "verified",
       "source": {
@@ -6708,10 +6708,10 @@
         "etag": "\"29c3b-62cb79218cc80-gzip\"",
         "lastModified": "Mon, 27 Jan 2025 22:26:42 GMT"
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2026-11-28T22:19:48.727Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Replaced the obsolete justice.nsw.gov.au URL with the current official PDF and checked the issue, commencement and substantive requirements. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161).",
+      "notes": "Replaced the obsolete justice.nsw.gov.au URL with the current official PDF and checked the issue, commencement and substantive requirements. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161). Re-confirmed in batch 2026-11-25-1 by Daniel Alkurdi on 2026-11-28 (passkey approval): the source fingerprint was unchanged at the 2026-11-25 register audit, matching the version verified on 2026-10-16.",
       "lastSourceAuditAt": "2026-11-25T23:58:06.376Z"
     },
     "dates": [
@@ -6996,7 +6996,7 @@
     ],
     "createdAt": "2026-04-16T00:00:00Z",
     "updatedAt": "2026-07-16T10:05:00.000Z",
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z",
+    "lastReviewedAt": "2026-11-28T22:19:48.727Z",
     "verification": {
       "status": "verified",
       "source": {
@@ -7009,10 +7009,10 @@
         "contentType": "application/pdf",
         "contentHash": "400251380baf927c289d6c8e974b5d330b160904260f47b968670ccabc4b8a72"
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2026-11-28T22:19:48.727Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Replaced a dead landing-page URL with the primary PDF and removed unsupported claims that the direction requires general AI-use disclosure for affidavits and expert reports. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161).",
+      "notes": "Replaced a dead landing-page URL with the primary PDF and removed unsupported claims that the direction requires general AI-use disclosure for affidavits and expert reports. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161). Re-confirmed in batch 2026-11-25-1 by Daniel Alkurdi on 2026-11-28 (passkey approval): the source fingerprint was unchanged at the 2026-11-25 register audit, matching the version verified on 2026-10-16.",
       "lastSourceAuditAt": "2026-11-25T23:58:08.212Z"
     },
     "dates": [

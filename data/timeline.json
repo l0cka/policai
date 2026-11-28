@@ -1434,10 +1434,10 @@
           "notes": "Announcement date confirmed on the official Prime Minister media release (time[datetime]=2026-07-15T03:00:21Z). The page still states that the Office of AI is established in PM&C and that Australian Standards for AI will be introduced."
         }
       },
-      "checkedAt": "2026-10-20T01:03:39.241Z",
-      "checkedBy": "Daniel Alkurdi (Cursor-assisted re-verification)",
+      "checkedAt": "2026-11-28T22:20:00.811Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Editorial re-verification on 20 October 2026 per Daniel Alkurdi: clear the stale radar badge for projected development dev-2026-07-15-australian-ai-standards-office-of-ai. No new Office of AI or Australian AI Standards register instrument was invented from the media release alone.",
+      "notes": "Editorial re-verification on 20 October 2026 per Daniel Alkurdi: clear the stale radar badge for projected development dev-2026-07-15-australian-ai-standards-office-of-ai. No new Office of AI or Australian AI Standards register instrument was invented from the media release alone. Re-confirmed in batch 2026-11-26-1 by Daniel Alkurdi on 2026-11-28 (passkey approval): the source fingerprint was unchanged at the 2026-11-26 register audit, matching the version verified on 2026-10-20.",
       "lastSourceAuditAt": "2026-11-26T00:01:56.928Z"
     }
   },
