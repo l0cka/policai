@@ -75,5 +75,16 @@
       "signature": "MEYCIQC10fA61BnHdCxYfmgAzaU8Hwl1z6egO5T3Y1EUad99mgIhAPFSWPEtsEwtWTYXvu7GAJRD0TeWccNsUqpC3P4jv1n6",
       "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
     }
+  },
+  {
+    "subject": "source-review:source-review-c278eb69-c2c9-4488-bce4-c3d926b08d53:c6120f33e10d45d20fc52a1b77428807b1ad4c044dcd6e0a61aa0e62e3a71f7d",
+    "receivedAt": "2026-11-28T22:21:54.220Z",
+    "response": {
+      "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+      "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+      "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiOGVMc3pSTFdzZHIzaXVlVXlNRkotTjBCNW1wM0ZmN2Q4akZ2N01oQ013OCIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+      "signature": "MEYCIQCZ445fRGXg1GNBUW_l_YHlGEoKs6gwPqnp4_a9AMFH_QIhAPX9MPcGRFVqOXsHU3X2wmLzIsGNUmL83Ic18O7yk_9s",
+      "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+    }
   }
 ]
