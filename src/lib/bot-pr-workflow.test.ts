@@ -70,9 +70,13 @@ describe("bot PR workflow", () => {
 		);
 	});
 
-	it("does nothing until the bot token is configured", async () => {
+	it("fails by name and leaves the PR alone until the bot token is configured", async () => {
 		const github = octokit();
-		await run(github, context, { info: vi.fn() });
+		const setFailed = vi.fn();
+		await run(github, context, { info: vi.fn(), setFailed });
+		expect(setFailed).toHaveBeenCalledWith(
+			expect.stringContaining("POLICAI_BOT_TOKEN is not set"),
+		);
 		expect(github.rest.pulls.update).not.toHaveBeenCalled();
 		expect(github.rest.pulls.create).not.toHaveBeenCalled();
 	});
