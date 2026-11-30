@@ -15,7 +15,6 @@
       "digital-gov-ai",
       "disr-news",
       "agd-ministers-media",
-      "treasury-publications",
       "apsc-latest-news",
       "senate-ai-data-centres",
       "senate-new-inquiries",
@@ -57,7 +56,6 @@
       "wa-media-statements"
     ],
     "lastRunErrors": [
-      "treasury-publications: https://treasury.gov.au/publication is disallowed by robots.txt for Policai",
       "ipa-news: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.ipaustralia.gov.au/about-us/news-and-community/news\nCall log:\n  - navigating to \"https://www.ipaustralia.gov.au/about-us/news-and-community/news\", waiting until \"load\"\n",
       "nsw-digital-ai: Source URL must be HTTPS on an allow-listed official host",
       "treasury-publications: unchecked (last checked 18 days ago; limit 10 days, weekly)",
@@ -66,13 +64,13 @@
       "pmc-rapid-review-ai-cyber: unchecked (last checked 9 days ago; limit 3 days, daily)"
     ],
     "health": "degraded",
-    "dueSourceCount": 49,
+    "dueSourceCount": 48,
     "successfulSourceCount": 46,
-    "failedSourceCount": 3,
+    "failedSourceCount": 2,
     "skippedSourceCount": 39,
-    "successRate": 0.939,
-    "automaticSourceCount": 88,
-    "manualSourceCount": 7,
+    "successRate": 0.958,
+    "automaticSourceCount": 87,
+    "manualSourceCount": 8,
     "sourceResults": [
       {
         "sourceId": "pm-media",
@@ -183,19 +181,6 @@
         "itemCount": 12,
         "candidateCount": 0,
         "newCandidateCount": 0
-      },
-      {
-        "sourceId": "treasury-publications",
-        "status": "error",
-        "coverageEligible": true,
-        "checkedAt": "2026-11-29T19:33:54.757Z",
-        "durationMs": 90,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0,
-        "error": "treasury-publications: https://treasury.gov.au/publication is disallowed by robots.txt for Policai",
-        "failureClass": "robots_disallowed",
-        "failedUrl": "https://treasury.gov.au/publication"
       },
       {
         "sourceId": "csiro-news",

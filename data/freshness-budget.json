@@ -1,6 +1,6 @@
 {
   "maxOverdueRecords": 0,
-  "maxOverdueTimelineEvents": 3,
-  "maxOverdueDevelopments": 6,
-  "note": "Ratchet: lower only. Raising a value needs a stated reason in the pull request. Checked by npm run check:freshness. The timeline and development budgets were seeded on 5 Nov 2026 at that day's overdue counts."
+  "maxOverdueTimelineEvents": 1,
+  "maxOverdueDevelopments": 1,
+  "note": "Ratchet: lower only. Raising a value needs a stated reason in the pull request. Checked by npm run check:freshness. Lowered timeline and development budgets to 1 on 30 Nov 2026 to match the current backlog."
 }

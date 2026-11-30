@@ -591,8 +591,8 @@ describe('collect', () => {
       itemCount: 2,
       candidateCount: 2,
     });
-    expect(result.meta.collector.automaticSourceCount).toBe(88);
-    expect(result.meta.collector.manualSourceCount).toBe(7);
+    expect(result.meta.collector.automaticSourceCount).toBe(87);
+    expect(result.meta.collector.manualSourceCount).toBe(8);
     expect(result.errors).toEqual([]);
   });
 
@@ -2655,6 +2655,71 @@ describe('collect', () => {
     expect(
       exhaustedVersion.state.lastCheckedBySource[DOCUMENT_SOURCE.id],
     ).toBe('2026-07-01T00:00:00.000Z');
+  });
+
+  it('advances lastCheckedBySource when a changed document is already awaiting review', async () => {
+    const versionABody =
+      '<html><body><main><h1>AI governance policy</h1><p>Version A.</p></main></body></html>';
+    const versionBBody =
+      '<html><body><main><h1>AI governance policy</h1><p>Version B with updated guidance.</p></main></body></html>';
+
+    const initial = await collect({
+      sources: [DOCUMENT_SOURCE],
+      state: emptyWatchState(),
+      existingDevelopments: [],
+      fetchImpl: fakeFetch({ [DOCUMENT_SOURCE.url]: versionABody }),
+      now: () => new Date('2026-07-01T00:00:00.000Z'),
+    });
+
+    const trackedPolicy = buildPolicy({
+      id: 'tracked-awaiting-review-policy',
+      sourceUrl: DOCUMENT_SOURCE.url,
+      verification: {
+        status: 'verified',
+        checkedAt: '2026-07-01T00:00:00.000Z',
+        checkedBy: 'reviewer',
+        method: 'manual',
+        source: {
+          url: DOCUMENT_SOURCE.url,
+          contentHash:
+            initial.state.sourceSnapshots[DOCUMENT_SOURCE.id].contentHash,
+        },
+      },
+    });
+
+    const changed = await collect({
+      sources: [DOCUMENT_SOURCE],
+      state: initial.state,
+      existingDevelopments: [],
+      trackedUrls: [DOCUMENT_SOURCE.url],
+      trackedPolicies: [trackedPolicy],
+      force: true,
+      fetchImpl: fakeFetch({ [DOCUMENT_SOURCE.url]: versionBBody }),
+      now: () => new Date('2026-07-05T00:00:00.000Z'),
+    });
+
+    expect(changed.reviewCandidates).toHaveLength(1);
+    expect(changed.state.lastCheckedBySource[DOCUMENT_SOURCE.id]).toBe(
+      '2026-07-05T00:00:00.000Z',
+    );
+
+    const recheck = await collect({
+      sources: [DOCUMENT_SOURCE],
+      state: changed.state,
+      sourceReviews: changed.reviewCandidates,
+      existingDevelopments: changed.developments,
+      trackedUrls: [DOCUMENT_SOURCE.url],
+      trackedPolicies: [trackedPolicy],
+      force: true,
+      fetchImpl: fakeFetch({ [DOCUMENT_SOURCE.url]: versionBBody }),
+      now: () => new Date('2026-07-10T00:00:00.000Z'),
+    });
+
+    expect(recheck.errors).toEqual([]);
+    expect(recheck.reviewCandidates).toEqual([]);
+    expect(recheck.state.lastCheckedBySource[DOCUMENT_SOURCE.id]).toBe(
+      '2026-07-10T00:00:00.000Z',
+    );
   });
 
   it('retries a pending browser-strategy document version through the source retriever, not Firecrawl', async () => {

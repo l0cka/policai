@@ -1488,11 +1488,15 @@ async function readDocumentSource(
           nowIso,
           reviewReason,
         );
+    const alreadyAwaitingReview =
+      !transition.isNew &&
+      state.seen[candidateStateKey(staged.candidate)]?.status ===
+        'awaiting_review';
     return {
       discovered: [staged.candidate],
       directDocument: null,
       staged: transition.isNew ? staged : null,
-      deferSourceSuccess: true,
+      deferSourceSuccess: !alreadyAwaitingReview,
       retractedReviewIds,
     };
   } else if (trackedRecord) {

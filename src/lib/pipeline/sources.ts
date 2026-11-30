@@ -316,7 +316,15 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: {
+      mode: 'manual',
+      because: 'robots_disallowed',
+      decision: 'manual',
+      since: '2026-11-30',
+      decidedBy: 'Daniel',
+      evidence:
+        'https://treasury.gov.au/robots.txt disallows /publication and /publication? for User-agent: * (verified 2026-11-30; collector failing with robots_disallowed since 2026-11-18). Tracked by hand.',
+    },
     notes:
       'Digital competition and consumer-law publications; the index markup exposes no extractable entries, so the page is watched for content changes.',
   },
@@ -1071,13 +1079,13 @@ export const WATCH_SOURCES: WatchSource[] = [
     bodyId: 'nsw-office-for-ai',
     jurisdiction: 'nsw',
     category: 'government',
-    url: 'https://www.digital.nsw.gov.au/policy/artificial-intelligence',
+    url: 'https://www.nsw.gov.au/nsw-government/digital-nsw/strategy-policy-assurance/artificial-intelligence',
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
     automation: 'automatic',
     notes:
-      'NSW AI policy and assurance framework hub; the page exposes no extractable index entries, so it is watched for content changes.',
+      'NSW AI policy and assurance framework hub; moved from digital.nsw.gov.au/policy/artificial-intelligence (which began redirecting via prod.redirects.dcs.skpr.live in Nov 2026) to nsw.gov.au. The page exposes no extractable index entries, so it is watched for content changes.',
   },
   {
     id: 'nsw-media-releases',
