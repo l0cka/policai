@@ -83,6 +83,7 @@ describe('Policai WebMCP tools', () => {
       'get_policy',
       'search_court_requirements',
       'list_developments',
+      'find_rules',
     ]);
     expect(
       registered.every(
