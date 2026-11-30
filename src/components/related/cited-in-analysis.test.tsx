@@ -22,7 +22,7 @@ describe('CitedInAnalysis', () => {
   });
 
   it('links each citing piece under the Analysis tier label', () => {
-    render(
+    const { container } = render(
       <CitedInAnalysis
         articles={[
           article(),
@@ -46,6 +46,7 @@ describe('CitedInAnalysis', () => {
       '/analysis/explainer-1',
     );
     expect(screen.getAllByText('Analysis')).toHaveLength(2);
+    expect(container.innerHTML).not.toContain('status-amended');
   });
 
   it('server-renders every citing link without client script', () => {

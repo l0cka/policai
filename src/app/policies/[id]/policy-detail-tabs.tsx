@@ -10,7 +10,6 @@ import {
   Download,
   ExternalLink,
   FileText,
-  Info,
   Link2,
 } from 'lucide-react';
 import {
@@ -66,7 +65,7 @@ function WhatChanged({ before, after }: { before: string; after: string }) {
   const unchanged = diff.added.length === 0 && diff.removed.length === 0;
 
   return (
-    <section className="mt-6 min-w-0 max-w-4xl border border-border p-4" aria-labelledby="what-changed-heading">
+    <section className="mt-6 min-w-0 max-w-4xl border border-[var(--rule-hair)] border-t-2 border-t-[var(--rule-heavy)] bg-card p-4 sm:p-5" aria-labelledby="what-changed-heading">
       <h2 id="what-changed-heading" className="section-title">What changed</h2>
       {unchanged ? (
         <p className="mt-3 text-sm leading-6">The text is unchanged.</p>
@@ -98,12 +97,12 @@ function WhatChanged({ before, after }: { before: string; after: string }) {
 
 function SummaryText({ text }: { text: string }) {
   return (
-    <div className="min-w-0 flex-1 break-words text-base leading-[1.7]">
+    <div className="min-w-0 flex-1 break-words font-display text-[1.03125rem] leading-[1.75] text-foreground [overflow-wrap:anywhere]">
       {splitSummaryBlocks(text).map((block, blockIndex) => (
-        <div key={blockIndex} className="max-w-[66ch] space-y-3 [&:not(:first-child)]:mt-4">
+        <div key={blockIndex} className="max-w-[68ch] space-y-3 [&:not(:first-child)]:mt-4">
           {block.paragraphs.map((paragraph, index) => (
             <p key={index}>
-              {index === 0 && block.label ? <strong className="font-semibold">{block.label} </strong> : null}
+              {index === 0 && block.label ? <strong className="font-semibold text-foreground">{block.label} </strong> : null}
               {paragraph}
             </p>
           ))}
@@ -123,7 +122,7 @@ function CopyLinkButton() {
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1800);
       }}
-      className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium hover:text-primary"
+      className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
     >
       {copied ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Link2 className="h-4 w-4" />}
       {copied ? 'Copied' : 'Copy link'}
@@ -147,7 +146,6 @@ export function PolicyDetailTabs({
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const requirements = useMemo(() => getRequirements(policy), [policy]);
   const primaryDate = getPrimaryPolicyDate(policy);
-  // Deadlines fall due on the instrument; they are not changes to it.
   const instrumentDates = policy.dates.filter((date) => !isDeadlineDateType(date.type));
   const deadlineDates = policy.dates.filter((date) => isDeadlineDateType(date.type));
   const sourceHost = policy.sourceUrl
@@ -170,7 +168,7 @@ export function PolicyDetailTabs({
   return (
     <div>
       {(policy.status === 'superseded' || policy.status === 'closed') ? (
-        <div className="mb-5 border-l-2 border-[var(--caution)] bg-[var(--status-proposed-bg)] px-4 py-3 text-sm">
+        <div className="mb-5 border border-[var(--rule-hair)] border-l-[3px] border-l-[var(--caution)] bg-[var(--status-proposed-bg)] px-4 py-3 text-sm">
           {policy.status === 'superseded'
             ? 'This instrument has been superseded and is retained for the historical record.'
             : 'This consultation or proposal is closed and no longer active.'}
@@ -187,28 +185,28 @@ export function PolicyDetailTabs({
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
               {getJurisdictionName(policy.jurisdiction)}
             </span>
-            <span className="h-4 w-px bg-border" />
+            <span className="h-4 w-px bg-[var(--rule-hair)]" />
             <span>{getPolicyTypeName(policy.type)}</span>
-            <span className="h-4 w-px bg-border" />
+            <span className="h-4 w-px bg-[var(--rule-hair)]" />
             <span className="font-sans normal-case tracking-normal">
               <StatusBadge policy={policy} />
             </span>
           </div>
 
-          <h1 className="article-title mt-5 max-w-4xl">
+          <h1 className="article-title mt-4 max-w-4xl">
             {policy.title}
           </h1>
-          <p className="mt-4 max-w-4xl text-base leading-7 text-muted-foreground">
+          <p className="mt-3.5 max-w-4xl font-display text-base leading-7 text-muted-foreground sm:text-[1.0625rem]">
             {policy.description}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-1">
+          <div className="mt-5 flex flex-wrap items-center gap-2">
             {policy.sourceUrl ? (
               <a
                 href={policy.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 <ExternalLink className="h-4 w-4" />
                 View official source
@@ -223,19 +221,19 @@ export function PolicyDetailTabs({
                 event.currentTarget.querySelector('summary')?.focus();
               }}
             >
-              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-md px-3 text-sm font-medium hover:text-primary [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:border-[var(--rule)] hover:text-primary [&::-webkit-details-marker]:hidden">
                 More
                 <ChevronDown className="h-4 w-4" aria-hidden="true" />
               </summary>
-              <div className="absolute right-0 top-full z-20 mt-1 flex min-w-56 flex-col border border-border bg-popover p-1 shadow-[var(--shadow-lift)]">
+              <div className="absolute left-0 top-full z-20 mt-1.5 flex min-w-56 flex-col rounded-[var(--radius-control)] border border-border border-t-2 border-t-primary bg-popover p-1 shadow-[var(--shadow-lift)] sm:left-auto sm:right-0">
                 <CopyLinkButton />
-                <button type="button" onClick={downloadPolicy} className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium hover:text-primary">
+                <button type="button" onClick={downloadPolicy} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary">
                   <Download className="h-4 w-4" />
                   Download data
                 </button>
                 <a
                   href={`/api/policies/${encodeURIComponent(policy.id)}/markdown`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-medium hover:text-primary"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
                 >
                   <FileText className="h-4 w-4" />
                   Markdown with sources
@@ -248,7 +246,7 @@ export function PolicyDetailTabs({
 
           {progress}
 
-          <div className="no-scrollbar mt-5 overflow-x-auto border-b border-border">
+          <div className="no-scrollbar mt-6 overflow-x-auto border-b border-[var(--rule)]">
             <div className="flex min-w-max gap-8" role="tablist" aria-label="Policy sections">
               {tabs.map((tab) => (
                 <button
@@ -258,7 +256,7 @@ export function PolicyDetailTabs({
                   aria-selected={activeTab === tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    '-mb-px min-h-12 border-b-[3px] px-2 text-sm font-medium transition-colors',
+                    '-mb-px min-h-12 border-b-2 px-1 text-sm font-medium transition-colors',
                     activeTab === tab.id
                       ? 'border-primary text-foreground'
                       : 'border-transparent text-muted-foreground hover:text-foreground',
@@ -273,34 +271,27 @@ export function PolicyDetailTabs({
           {activeTab === 'overview' ? (
             <div className="py-6">
               {policy.aiSummary && !summaryRepeatsDescription(policy) ? (
-                <div className="max-w-4xl border border-[var(--trust)]/35 bg-[var(--status-active-bg)]/35 p-4">
-                  <div className="flex gap-3">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--trust)] text-[var(--background)]">
-                      <Info className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <h2 className="section-title">What this means</h2>
-                      <p className="mt-1 text-sm leading-6 text-muted-foreground">{policy.aiSummary}</p>
-                      <p className="mt-2 label-caps text-muted-foreground">Machine-assisted editorial summary</p>
-                    </div>
-                  </div>
-                </div>
+                <section className="max-w-4xl border border-[var(--rule-hair)] border-l-[3px] border-l-primary bg-card p-4 sm:p-5">
+                  <p className="label-caps text-muted-foreground">Machine-assisted editorial summary</p>
+                  <h2 className="section-title mt-1.5">What this means</h2>
+                  <p className="mt-2 font-display text-[0.9875rem] leading-7 text-foreground/90">{policy.aiSummary}</p>
+                </section>
               ) : null}
 
-              <div className="mt-7 min-w-0">
+              <div className={cn('min-w-0', policy.aiSummary && !summaryRepeatsDescription(policy) ? 'mt-8' : 'mt-1')}>
                 <h2 className="section-title">Editorial summary</h2>
-                <ol className="mt-3 border-y border-border">
+                <ol className="mt-3 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule)]">
                   {requirements.slice(0, 3).map((requirement, index) => (
-                    <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3 border-b border-border px-2 py-4 last:border-b-0">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--status-active-bg)] text-xs font-semibold text-[var(--trust)]">
-                        {index + 1}
+                    <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
+                      <span className="w-6 shrink-0 pt-1 font-mono text-xs font-medium text-primary tabular">
+                        {String(index + 1).padStart(2, '0')}
                       </span>
                       <SummaryText text={requirement} />
                     </li>
                   ))}
                 </ol>
                 {courtRequirements.length > 0 || requirements.length > 3 ? (
-                  <button type="button" onClick={() => setActiveTab('requirements')} className="mt-3 inline-flex items-center gap-2 text-sm text-primary hover:underline">
+                  <button type="button" onClick={() => setActiveTab('requirements')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">
                     View all requirements <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : null}
@@ -312,10 +303,12 @@ export function PolicyDetailTabs({
             <div className="py-6">
               <CourtRequirementsList title={policy.title} requirements={courtRequirements} />
               <h2 className="section-title">Editorial summary</h2>
-              <ol className="mt-4 max-w-4xl border-y border-border">
+              <ol className="mt-4 max-w-4xl divide-y divide-[var(--rule-hair)] border-y border-[var(--rule)]">
                 {requirements.map((requirement, index) => (
-                  <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-4 border-b border-border py-4 last:border-b-0">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--status-active-bg)] text-sm font-semibold text-[var(--trust)]">{index + 1}</span>
+                  <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
+                    <span className="w-6 shrink-0 pt-1 font-mono text-xs font-medium text-primary tabular">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                     <SummaryText text={requirement} />
                   </li>
                 ))}
@@ -328,7 +321,7 @@ export function PolicyDetailTabs({
               {policy.content ? (
                 <div className="relative max-w-4xl">
                   <CopyContentButton text={policy.content} />
-                  <div className="whitespace-pre-wrap font-display text-[17px] leading-8 text-foreground/90">{policy.content}</div>
+                  <div className="whitespace-pre-wrap break-words font-display text-[1.0625rem] leading-8 text-foreground/90 [overflow-wrap:anywhere]">{policy.content}</div>
                 </div>
               ) : (
                 <EmptyState icon={FileText} title="No full text available" description="Detailed policy content has not been added yet." />
@@ -340,30 +333,30 @@ export function PolicyDetailTabs({
         </div>
 
         <aside className="space-y-5 xl:pt-0">
-          <section className="border border-border bg-card/40 p-5">
+          <section className="border border-border border-t-2 border-t-primary bg-card p-5 shadow-[var(--shadow-raise)] xl:sticky xl:top-20">
             <h2 className="section-title">At a glance</h2>
             <dl className="mt-4 space-y-3 text-sm">
-              <div className="grid grid-cols-[7rem_1fr] gap-3"><dt className="text-muted-foreground">Jurisdiction</dt><dd>{getJurisdictionName(policy.jurisdiction)}</dd></div>
-              <div className="grid grid-cols-[7rem_1fr] gap-3"><dt className="text-muted-foreground">Policy type</dt><dd>{getPolicyTypeName(policy.type)}</dd></div>
-              <div className="grid grid-cols-[7rem_1fr] gap-3"><dt className="text-muted-foreground">Agency</dt><dd>{policy.agencies.join(', ') || 'Not specified'}</dd></div>
+              <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3"><dt className="label text-muted-foreground">Jurisdiction</dt><dd className="min-w-0 break-words">{getJurisdictionName(policy.jurisdiction)}</dd></div>
+              <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3"><dt className="label text-muted-foreground">Policy type</dt><dd className="min-w-0 break-words">{getPolicyTypeName(policy.type)}</dd></div>
+              <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3"><dt className="label text-muted-foreground">Agency</dt><dd className="min-w-0 break-words">{policy.agencies.join(', ') || 'Not specified'}</dd></div>
             </dl>
-            <dl className="mt-5 space-y-3 border-t border-border pt-4 text-sm">
+            <dl className="mt-5 space-y-3 border-t border-[var(--rule-hair)] pt-4 text-sm">
               {instrumentDates.map((date) => (
-                <div key={`${date.type}-${String(date.date)}`} className="grid grid-cols-[7rem_1fr] gap-3">
-                  <dt className="text-muted-foreground">{getPolicyDateTypeName(date.type)}</dt>
-                  <dd className="tabular">{formatPolicyDate(date, { short: true })}</dd>
+                <div key={`${date.type}-${String(date.date)}`} className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3">
+                  <dt className="label text-muted-foreground">{getPolicyDateTypeName(date.type)}</dt>
+                  <dd className="min-w-0 tabular">{formatPolicyDate(date, { short: true })}</dd>
                 </div>
               ))}
-              <div className="grid grid-cols-[7rem_1fr] gap-3"><dt className="text-muted-foreground">Key date</dt><dd className="tabular">{formatPolicyDate(primaryDate, { short: true })}</dd></div>
+              <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3"><dt className="label text-muted-foreground">Key date</dt><dd className="min-w-0 tabular">{formatPolicyDate(primaryDate, { short: true })}</dd></div>
             </dl>
             {deadlineDates.length > 0 ? (
-              <div className="mt-5 border-t border-border pt-4">
-                <h3 className="text-xs font-semibold">Deadlines</h3>
+              <div className="mt-5 border-t border-[var(--rule-hair)] pt-4">
+                <h3 className="label-caps text-muted-foreground">Deadlines</h3>
                 <dl className="mt-3 space-y-3 text-sm">
                   {deadlineDates.map((date) => (
-                    <div key={`${date.type}-${String(date.date)}`} className="grid grid-cols-[7rem_1fr] gap-3">
-                      <dt className="text-muted-foreground">{getPolicyDateTypeName(date.type)}</dt>
-                      <dd className="tabular">
+                    <div key={`${date.type}-${String(date.date)}`} className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3">
+                      <dt className="label text-muted-foreground">{getPolicyDateTypeName(date.type)}</dt>
+                      <dd className="min-w-0 tabular">
                         <time dateTime={precisionDateTime(date.date, date.precision)}>
                           {formatPolicyDate(date, { short: true })}
                         </time>
@@ -376,9 +369,9 @@ export function PolicyDetailTabs({
                 </dl>
               </div>
             ) : null}
-            <p className="mt-5 flex items-center gap-2 border-t border-border pt-4 text-sm">
+            <p className="mt-5 flex items-center gap-2 border-t border-[var(--rule-hair)] pt-4 text-sm font-medium text-foreground">
               <CheckCircle2
-                className={policy.verification.status === 'verified' ? 'h-5 w-5 text-[var(--trust)]' : 'h-5 w-5 text-[var(--caution)]'}
+                className={policy.verification.status === 'verified' ? 'h-4 w-4 shrink-0 text-[var(--trust)]' : 'h-4 w-4 shrink-0 text-[var(--caution)]'}
                 fill="currentColor"
               />
               {policy.verification.status === 'verified'
@@ -388,21 +381,21 @@ export function PolicyDetailTabs({
                   : 'Editorial verification required'}
             </p>
             <dl className="mt-4 space-y-3 text-sm">
-              {sourceHost ? <div className="grid grid-cols-[6.5rem_1fr] gap-3"><dt className="text-muted-foreground">Official source</dt><dd>{sourceHost}</dd></div> : null}
+              {sourceHost ? <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3"><dt className="label text-muted-foreground">Official source</dt><dd className="min-w-0 break-words">{sourceHost}</dd></div> : null}
               {sourceReuse ? (
-                <div className="grid grid-cols-[6.5rem_1fr] gap-3">
-                  <dt className="text-muted-foreground">Site reuse terms</dt>
-                  <dd>
+                <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3">
+                  <dt className="label text-muted-foreground">Site reuse terms</dt>
+                  <dd className="min-w-0">
                     <a href={sourceReuse.termsUrl} className="text-primary underline underline-offset-4 hover:no-underline">
                       {reuseLabel(sourceReuse)}
                     </a>
                   </dd>
                 </div>
               ) : null}
-              {policy.verification.checkedAt ? <div className="grid grid-cols-[6.5rem_1fr] gap-3"><dt className="text-muted-foreground">Checked</dt><dd className="tabular">{sydneyShortDate(policy.verification.checkedAt)}</dd></div> : null}
-              {policy.verification.source.retrievedAt ? <div className="grid grid-cols-[6.5rem_1fr] gap-3"><dt className="text-muted-foreground">Retrieved</dt><dd className="tabular">{sydneyShortDate(policy.verification.source.retrievedAt)}</dd></div> : null}
+              {policy.verification.checkedAt ? <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3"><dt className="label text-muted-foreground">Checked</dt><dd className="min-w-0 tabular">{sydneyShortDate(policy.verification.checkedAt)}</dd></div> : null}
+              {policy.verification.source.retrievedAt ? <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3"><dt className="label text-muted-foreground">Retrieved</dt><dd className="min-w-0 tabular">{sydneyShortDate(policy.verification.source.retrievedAt)}</dd></div> : null}
             </dl>
-            <p className="mt-4 text-xs leading-5 text-muted-foreground">
+            <p className="mt-4 border-t border-[var(--rule-hair)] pt-3 text-xs leading-5 text-muted-foreground">
               Always check the official source before relying on this record.
             </p>
           </section>
@@ -422,7 +415,7 @@ function CopyContentButton({ text }: { text: string }) {
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1800);
       }}
-      className="float-right ml-4 inline-flex min-h-10 items-center gap-2 border border-border px-3 text-xs text-muted-foreground hover:text-foreground"
+      className="float-right ml-4 inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-[var(--rule)] hover:text-foreground"
     >
       {copied ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Copy className="h-4 w-4" />}
       {copied ? 'Copied' : 'Copy text'}

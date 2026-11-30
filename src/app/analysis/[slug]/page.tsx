@@ -110,10 +110,10 @@ export default async function ArticlePage({ params }: Params) {
 
   if (article.status === 'withdrawn') {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+      <div className="mx-auto w-full max-w-3xl px-4 py-5 sm:px-6 sm:py-7">
         <ArticleBreadcrumb type={article.type} />
         <h1 className="article-title">{article.title}</h1>
-        <div role="status" className="mt-6 border-l-2 border-[var(--caution)] bg-[var(--status-proposed-bg)] px-4 py-3 text-sm">
+        <div role="status" className="mt-6 border border-[var(--rule-hair)] border-l-[3px] border-l-[var(--caution)] bg-[var(--status-proposed-bg)] px-4 py-3 text-sm">
           <p className="font-medium text-[var(--caution)]">
             <ArticleDate label="Withdrawn on" date={article.withdrawnAt} />
           </p>
@@ -140,13 +140,15 @@ export default async function ArticlePage({ params }: Params) {
   };
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+    <article className="mx-auto w-full max-w-3xl px-4 py-5 sm:px-6 sm:py-7">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleJsonLd(article) }} />
       <ArticleBreadcrumb type={article.type} />
-      <header className="space-y-3">
+      <header className="space-y-2.5 border-b border-[var(--rule-hair)] pb-4">
         <h1 className="article-title">{article.title}</h1>
-        <p className="text-base leading-7 text-muted-foreground">{article.summary}</p>
-        <p className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
+        <p className="font-display text-base leading-6 text-muted-foreground sm:text-[1.0625rem] sm:leading-7">
+          {article.summary}
+        </p>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-xs text-muted-foreground">
           <Byline />
           <ArticleDate label="Published" date={article.publishedAt} />
           {article.updatedAt ? <ArticleDate label="Updated" date={article.updatedAt} /> : null}
@@ -155,12 +157,13 @@ export default async function ArticlePage({ params }: Params) {
 
       {article.image ? <ArticleLeadImage image={article.image} /> : null}
 
-      <div className="mt-6 space-y-6">
-        {article.sourceUnderReview ? <SourceUnderReviewBanner /> : null}
-        <StandardNotices />
-      </div>
+      {article.sourceUnderReview ? (
+        <div className="mt-5">
+          <SourceUnderReviewBanner />
+        </div>
+      ) : null}
 
-      <div className="prose article-body mt-8 max-w-none dark:prose-invert">
+      <div className="prose article-body mt-6 max-w-none dark:prose-invert">
         {article.blocks.map((block, index) =>
           block.kind === 'prose' ? (
             <Fragment key={index}>
@@ -178,15 +181,20 @@ export default async function ArticlePage({ params }: Params) {
         )}
       </div>
 
+      <StandardNotices />
+
       {article.corrections.length > 0 ? (
-        <section className="mt-10" aria-labelledby="corrections">
-          <h2 id="corrections" className="border-b border-[var(--rule-heavy)] py-2 label-caps font-medium">
+        <section className="mt-10 border-t-2 border-[var(--rule-heavy)] pt-3" aria-labelledby="corrections">
+          <h2 id="corrections" className="label-caps font-medium text-foreground">
             Corrections and updates
           </h2>
-          <ol className="mt-3 space-y-3 text-sm">
+          <ol className="mt-3 divide-y divide-[var(--rule-hair)] text-sm">
             {article.corrections.map((correction) => (
-              <li key={`${correction.date}-${correction.text}`} className="grid gap-1 sm:grid-cols-[8rem_minmax(0,1fr)]">
-                <span className="text-xs font-medium text-muted-foreground tabular">
+              <li
+                key={`${correction.date}-${correction.text}`}
+                className="grid gap-1 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[8rem_minmax(0,1fr)]"
+              >
+                <span className="font-mono text-xs font-medium text-muted-foreground tabular">
                   <ArticleDate date={correction.date} />
                 </span>
                 <span className="leading-6">{correction.text}</span>
@@ -196,8 +204,8 @@ export default async function ArticlePage({ params }: Params) {
         </section>
       ) : null}
 
-      <section className="mt-10" aria-labelledby="cited-records">
-        <h2 id="cited-records" className="border-b border-[var(--rule-heavy)] py-2 label-caps font-medium">
+      <section className="mt-10 border-t-2 border-[var(--rule-heavy)] pt-3" aria-labelledby="cited-records">
+        <h2 id="cited-records" className="label-caps font-medium text-foreground">
           Cited register records
         </h2>
         <div className="mt-3">
@@ -206,13 +214,13 @@ export default async function ArticlePage({ params }: Params) {
       </section>
 
       {article.sources.length > 0 ? (
-        <section className="mt-8" aria-labelledby="official-sources">
-          <h2 id="official-sources" className="border-b border-[var(--rule-heavy)] py-2 label-caps font-medium">
+        <section className="mt-8 border-t-2 border-[var(--rule-heavy)] pt-3" aria-labelledby="official-sources">
+          <h2 id="official-sources" className="label-caps font-medium text-foreground">
             Official sources
           </h2>
-          <ul className="mt-3 space-y-2 text-sm">
+          <ul className="mt-3 divide-y divide-[var(--rule-hair)] text-sm">
             {article.sources.map((url) => (
-              <li key={url}>
+              <li key={url} className="py-2.5 first:pt-0 last:pb-0">
                 <a href={url} target="_blank" rel="noopener noreferrer" className="break-all text-primary underline underline-offset-4 hover:no-underline">
                   {url}
                 </a>

@@ -35,9 +35,10 @@ export function BackToTop() {
       {isVisible && (
         <Button
           onClick={scrollToTop}
+          variant="outline"
           size="icon"
           data-print-hidden
-          className="fixed bottom-8 right-8 z-50 size-11 rounded-full shadow-[var(--shadow-raise)] hover:shadow-[var(--shadow-lift)] transition-all"
+          className="fixed bottom-8 right-8 z-50 size-11 rounded-full border-[var(--rule)] bg-card text-foreground shadow-[var(--shadow-raise)] hover:border-primary hover:bg-card hover:text-primary hover:shadow-[var(--shadow-lift)] transition-all"
           aria-label="Scroll to top"
         >
           <ArrowUp className="h-5 w-5" />

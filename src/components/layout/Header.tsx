@@ -15,7 +15,6 @@ import {
 } from '@/lib/collection-strip';
 import { A2J_URL, ABOUT_SECTION, PRIMARY_SECTIONS, isSectionActive, type NavSection } from '@/lib/site-nav';
 
-/** Nav label whose underline wipes in from the left, and stays for the current section. */
 function NavLink({
   href,
   label,
@@ -38,7 +37,7 @@ function NavLink({
       <span
         aria-hidden="true"
         className={cn(
-          'absolute inset-x-0 bottom-0 h-[3px] origin-left bg-primary transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-quint)]',
+          'absolute inset-x-0 bottom-0 h-[2px] origin-left bg-primary transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-quint)]',
           active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
         )}
       />
@@ -122,8 +121,6 @@ export function Header(status: CollectionStrip) {
   const aboutActive = isSectionActive(ABOUT_SECTION, pathname);
   const closeMobile = () => setMobileOpen(false);
 
-  // Tabbing out of the open menu closes it, so the overlay never hides the
-  // control that receives focus next. Focus returning to the toggle keeps it.
   const closeOnFocusLeave = (event: FocusEvent<HTMLElement>) => {
     const next = event.relatedTarget as Node | null;
     if (!next || event.currentTarget.contains(next)) return;
@@ -171,8 +168,8 @@ export function Header(status: CollectionStrip) {
   };
 
   return (
-    <header data-site-header className="sticky top-0 z-50 w-full border-b border-border bg-background text-foreground">
-      <div className="container mx-auto flex h-14 items-center gap-8 px-4 sm:h-16 sm:px-6 lg:px-8">
+    <header data-site-header className="sticky top-0 z-50 w-full border-b border-[var(--rule)] bg-background/95 text-foreground backdrop-blur-sm">
+      <div className="container mx-auto flex h-14 items-center gap-6 px-4 sm:h-16 sm:px-6 lg:gap-8 lg:px-8">
         <Link href="/" aria-label="Policai home" className="shrink-0">
           <PolicaiLogo
             className="transition-opacity duration-[var(--dur-base)] hover:opacity-75"
@@ -181,7 +178,7 @@ export function Header(status: CollectionStrip) {
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden h-full items-center gap-6 lg:flex">
+        <nav aria-label="Primary" className="hidden h-full items-center gap-5 lg:flex">
           {PRIMARY_SECTIONS.map((section) => (
             <NavLink
               key={section.href}
@@ -192,12 +189,14 @@ export function Header(status: CollectionStrip) {
           ))}
         </nav>
 
-        <div className="ml-auto flex h-full items-center gap-5">
-          <SourceStatusLink status={status} stale={stale} className="min-h-11 max-sm:min-w-11 max-sm:justify-center" />
-          <div className="hidden h-full items-center gap-5 lg:flex">
+        <div className="ml-auto flex h-full items-center gap-4">
+          <SourceStatusLink
+            status={status}
+            stale={stale}
+            className="min-h-11 max-sm:min-w-11 max-sm:justify-center lg:border-r lg:border-[var(--rule-hair)] lg:pr-4"
+          />
+          <div className="hidden h-full items-center gap-4 lg:flex">
             <NavLink href={ABOUT_SECTION.href} label={ABOUT_SECTION.label} active={aboutActive} />
-            {/* Sibling property, not a register route: no active state, and the
-                arrow signals leaving this app. */}
             <a
               href={A2J_URL}
               className="group flex min-h-11 items-center gap-1 px-1 text-sm font-medium text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground"
@@ -224,7 +223,7 @@ export function Header(status: CollectionStrip) {
           <div
             id="mobile-navigation"
             onBlur={closeOnFocusLeave}
-            className="dropdown-in absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-border bg-popover shadow-[var(--shadow-lift)] lg:hidden"
+            className="dropdown-in absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-[var(--rule)] bg-popover shadow-[var(--shadow-lift)] lg:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col gap-1 p-2">
               {PRIMARY_SECTIONS.map(mobileSection)}

@@ -19,20 +19,24 @@ export function EmptyState({
   className,
 }: EmptyStateProps) {
   return (
-    <div className={cn('flex flex-col items-center justify-center py-12 text-center', className)}>
-      <div className="rounded-full bg-muted p-3 mb-4">
-        <Icon className="h-6 w-6 text-muted-foreground" />
+    <div
+      className={cn(
+        'flex flex-col items-center justify-center border-y border-[var(--rule-hair)] bg-card/50 px-6 py-12 text-center',
+        className,
+      )}
+    >
+      <div className="mb-4 rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-muted/60 p-3">
+        <Icon className="h-5 w-5 text-muted-foreground" />
       </div>
-      <p className="text-sm font-medium text-foreground">{title}</p>
+      <p className="font-display text-lg font-normal text-foreground">{title}</p>
       {description && (
-        <p className="text-xs text-muted-foreground mt-1 max-w-xs">{description}</p>
+        <p className="mt-1.5 max-w-sm text-sm leading-6 text-muted-foreground">{description}</p>
       )}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
 }
 
-/** Preconfigured variants for common scenarios */
 export function NoResultsState({ query, className }: { query?: string; className?: string }) {
   return (
     <EmptyState
