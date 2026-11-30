@@ -10,6 +10,7 @@ export const DATA_FILES = Object.freeze({
 	bodies: "data/bodies.json",
 	siteReuse: "data/site-reuse.json",
 	ruleScope: "data/rule-scope.json",
+	obligations: "data/obligations.json",
 	sourceReviews: "data/source-reviews.json",
 	sourceMonitoring: "data/source-monitoring.json",
 	watchState: "data/watch-state.json",

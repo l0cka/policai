@@ -49,6 +49,7 @@ export const ABOUT_SECTION: NavSection = {
 };
 
 export const A2J_URL = 'https://a2j.policai.org';
+export const AUDIT_URL = 'https://audit.policai.org';
 
 function routeMatches(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';

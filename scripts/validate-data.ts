@@ -41,6 +41,7 @@ import {
   validateArticles,
   validateCollectionMeta,
   validateCourtRequirements,
+  validateObligations,
   validateDevelopments,
   validatePolicies,
   validatePolicyThemes,
@@ -154,6 +155,7 @@ async function main() {
     bodies,
     siteReuse,
     ruleScopes,
+    obligations,
     reconfirmations,
   ] = await Promise.all([
       readJsonFile<Policy[]>(
@@ -219,6 +221,7 @@ async function main() {
       readJsonFile<unknown>(path.join(STATE_DIR, 'bodies.json'), null),
       readJsonFile<unknown>(path.join(STATE_DIR, 'site-reuse.json'), null),
       readJsonFile<unknown>(path.join(STATE_DIR, 'rule-scope.json'), null),
+      readJsonFile<unknown>(path.join(STATE_DIR, 'obligations.json'), []),
       readJsonFile<ReconfirmLedger | null>(
         path.join(STATE_DIR, 'reconfirmations.json'),
         null,
@@ -259,6 +262,7 @@ async function main() {
     validatePolicyThemes(policies),
     validateThemeCoverage(policies, publicPolicies),
     validateCourtRequirements(courtRequirements, policies),
+    validateObligations(obligations, policies),
     validateAgencies(agencies, 'agencies'),
     validateAgencies(commonwealthAgencies, 'commonwealth-agencies'),
     validateTimeline(timeline, policyIds),

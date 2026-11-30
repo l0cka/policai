@@ -13,6 +13,7 @@ import { WATCH_SOURCES } from "@/lib/pipeline/sources";
 import type { SourceHealthRecord } from "@/lib/pipeline/source-health";
 import { parseBodies, type Body } from "@/lib/watch-coverage/bodies";
 import { parseSiteReuse, type SiteReuse } from "@/lib/watch-coverage/site-reuse";
+import type { InstrumentObligation } from "@/lib/obligations";
 import { parseRuleScopes, type RuleScope } from "@/lib/rule-finder/scope";
 import {
 	canonicalizeRecordVerification,
@@ -1319,6 +1320,10 @@ export async function getSiteReuse(): Promise<SiteReuse[]> {
 /** Legal force and audience per register record, for the rule finder. */
 export async function getRuleScopes(): Promise<RuleScope[]> {
 	return parseRuleScopes(await readJsonFile<unknown>(dataFile("ruleScope"), []));
+}
+
+export async function getObligations(): Promise<InstrumentObligation[]> {
+	return readJsonFile<InstrumentObligation[]>(dataFile("obligations"), []);
 }
 
 /** Per-source reach ledger; like check times, the only part of watch-state served. */

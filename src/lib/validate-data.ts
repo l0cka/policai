@@ -2083,6 +2083,7 @@ function validateAutomation(
 }
 
 export { validateBodies, validateRuleScopes, validateSiteReuse } from './validate/coverage';
+export { validateObligations } from './validate/obligations';
 
 export function validateSourceMonitoring(
   monitoring: SourceMonitoringState,

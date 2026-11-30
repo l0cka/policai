@@ -6,6 +6,7 @@ import { CopyTextButton } from '@/components/copy-text-button';
 import { addFollow, emptyFollows, readFollows, subscribeFollows } from '@/lib/follows';
 import { jurisdictionRailStyle } from '@/lib/jurisdiction-accent';
 import { formatFoundRulesMarkdown } from '@/lib/rule-finder/export';
+import { AUDIT_URL } from '@/lib/site-nav';
 import {
   decodeAnswers,
   encodeAnswers,
@@ -208,6 +209,13 @@ function FinderResults({
               text={formatFoundRulesMarkdown(groups, answers)}
               label="Copy matching rules as Markdown"
             />
+            <a
+              href={`${AUDIT_URL}/pack${encodeAnswers(answers) ? `?${encodeAnswers(answers)}` : ''}`}
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center border border-border px-4 text-xs font-medium text-foreground hover:border-foreground"
+            >
+              Export Audit Pack →
+            </a>
           </>
         ) : null}
         <button type="button" onClick={onRestart} className="text-sm text-primary underline underline-offset-4">

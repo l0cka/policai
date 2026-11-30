@@ -1,0 +1,126 @@
+[
+  {
+    "id": "privacy-act-app-1-7-automated-decisions",
+    "policyId": "federal-privacy-and-other-legislation-amendment-act-2024",
+    "domain": "privacy",
+    "actor": "APP entity",
+    "modality": "must",
+    "action": "Include the automated decision-making information covered by APP 1.8 in the entity's APP privacy policy when it arranges for a computer program to make or substantially and directly assist in making a covered decision.",
+    "conditions": [
+      "The entity has arranged for a computer program to make, or do a thing that is substantially and directly related to making, a decision"
+    ],
+    "exceptions": [],
+    "topics": [
+      "privacy",
+      "automated-decision-making",
+      "transparency"
+    ],
+    "source": {
+      "url": "https://www.legislation.gov.au/C2024A00128/asmade/text",
+      "contentHash": "17970bf12e0df01c2f88197417a4b118113f87d7f4ed87cd13b53f7be5b4e8e2",
+      "locator": "Sch 1 Pt 15 item 88 (APP 1.7)",
+      "quote": "1.7 Without limiting subclause 1.3, the APP privacy policy of an APP entity must contain the information covered by subclause 1.8 if: (a) the entity has arranged for a computer program to make, or do a thing that is substantially and directly related to making, a decision; and…"
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-11-30T05:50:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "dta-ai-policy-v2-agency-scope",
+    "policyId": "policy-responsible-use-ai-government-v2",
+    "domain": "government",
+    "actor": "non-corporate Commonwealth entities",
+    "modality": "must",
+    "action": "Follow the mandatory requirements of the Policy for the Responsible Use of AI in Government, including accountability, transparency statements, and governance controls.",
+    "conditions": [
+      "The body is a non-corporate Commonwealth entity under the PGPA Act"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "accountability",
+      "transparency"
+    ],
+    "source": {
+      "url": "https://www.digital.gov.au/ai/ai-in-government-policy",
+      "contentHash": "f17696ba41d95b102e214ea9eccafa33ad3f2a469b8b4132bc7349efdf2635d4",
+      "locator": "Overview",
+      "quote": "It applies to all non-corporate Commonwealth entities"
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-11-30T05:50:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "nsw-aiaf-agency-compliance",
+    "policyId": "nsw-artificial-intelligence-assessment-framework",
+    "domain": "government",
+    "actor": "NSW Government agencies",
+    "modality": "must",
+    "action": "Comply with the NSW AI Operational Policy and apply the NSW AI Assessment Framework when required under Department of Customer Service Circular DCS-2026-02.",
+    "conditions": [
+      "The agency is a NSW Government agency deploying or procuring an in-scope AI system"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "risk-assessment",
+      "assurance"
+    ],
+    "source": {
+      "url": "https://www.digital.nsw.gov.au/policy/artificial-intelligence/ai-governance-assurance-and-frameworks/nsw-ai-assessment-framework",
+      "contentHash": "e91bf00aad4e907f07302c07f7d657ca938df70a64b60cfdf68d4583cf1b3cdd",
+      "locator": "Overview",
+      "quote": "All NSW Government agencies must comply with the NSW AI Operational Policy and apply the AI Assessment Framework when required, under Department of Customer Service Circular DCS-2026-02."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-11-30T05:50:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "guidance-for-ai-adoption-essential-practices",
+    "policyId": "guidance-for-ai-adoption",
+    "domain": "safety",
+    "actor": "Australian organisations using AI",
+    "modality": "should",
+    "action": "Put appropriate AI governance, oversight, and transparency practices in place consistent with the Australian Government's Essential AI Practices.",
+    "conditions": [
+      "Voluntary national guidance for organisations adopting AI"
+    ],
+    "exceptions": [],
+    "topics": [
+      "ai-governance",
+      "oversight",
+      "transparency"
+    ],
+    "source": {
+      "url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices",
+      "contentHash": "a23da00b99819014897715988c3a6ab711ffc5be94d52db7dcf80e27cd3c6ba8",
+      "locator": "Overview",
+      "quote": "The essential practices are the Australian Government’s guidance for responsible AI use. They help organisations put appropriate governance, oversight and transparency in place."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-11-30T05:50:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  }
+]
