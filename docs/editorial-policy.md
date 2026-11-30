@@ -140,8 +140,8 @@ keeps its heading.
 
 A figure is a fenced `figure` block in the piece's Markdown. It has a `kind`
 (`timeline`, `matrix`, `flow` or `chart`), a `title`, `alt` text and a
-`caption`. The authoring format and its limits are in the Articles section of
-the repository's `AGENTS.md`.
+`caption`. The authoring format and its limits are in
+[articles-reference.md](./articles-reference.md).
 
 - **Title:** at most 100 characters, and it states the point.
 - **Alt text:** one plain sentence of at least 20 characters that states the

@@ -7,6 +7,9 @@ This directory holds the project-facing documentation that should stay in sync w
 - [Collector operations guide](./collector.md) — how the daily collector works, running it locally, the host wrapper, reviewing detections into the register, and adding sources.
 - [Public API and MCP](./api.md) — public endpoints, filters, response formats, and read-only MCP tools.
 - [Architecture](./architecture.md) — system boundaries, data ownership, and non-negotiable invariants.
+- [Architecture and codebase reference](./architecture-reference.md) — tech stack, project structure, data model and flow, domain types, themes, editing data, environment variables, and code conventions.
+- [UI and design tokens reference](./ui-reference.md) — shared design tokens, unused-token checks, header collection strip, client boundary, theme init, `/coverage` map, and `/policies/[id]` related instruments.
+- [Articles, figures, and images reference](./articles-reference.md) — `data/articles/` frontmatter and validation, YAML figure blocks, register charts, Creative Commons image rules, and `add:article-image`.
 - [Information trust model](./trust-model.md) — verification tiers, source rules, date policy, and publication gates.
 - [Editorial policy](./editorial-policy.md) — voice, formats, citations, standard notices, images, and corrections for written pieces in `data/articles/`.
 - [Hosting](./hosting-argus.md) — both sites on Cloudflare Workers, and the Pro Bono deploy path on Argus; the operational runbook is private.

@@ -1,0 +1,214 @@
+# UI, Design Tokens, and Interactive Views Reference
+
+This reference covers shared design tokens, Policai stylesheet rules, header
+and theme conventions, the `/coverage` map, and `/policies/[id]` related
+instruments. For visual identity see [design-direction.md](./design-direction.md)
+and [ui-editorial-index.md](./ui-editorial-index.md); for register and A2J
+research interface contracts see
+[research-interface.md](./research-interface.md).
+
+## Shared design tokens
+
+`design/tokens.css` is the single source for values both sites share: type
+scale (`--type-*`), label tracking (`--tracking-label`, `--tracking-caps`,
+`--tracking-eyebrow`), font roles (`--font-sans`, `--font-display`,
+`--font-mono`), spacing (`--space-*`, `--touch-target`), radii (`--radius`,
+`--radius-control`, `--radius-surface`, `--radius-pill`), focus ring
+(`--focus-ring-*`), core, status, selected-control (`--selected-*`) and
+row-hover colours, rules, shadows and motion. The A2J Workers build sees only
+`apps/probono/dashboard`, so neither app imports across that boundary.
+`node scripts/sync-design-tokens.mjs` writes byte-identical copies to
+`src/app/design-tokens.css` and
+`apps/probono/dashboard/app/design-tokens.css`; both apps import their copy
+from `globals.css`. Never edit a copy. `src/lib/design-tokens-sync.test.ts`
+(in `npm run test`, so `npm run check`) fails when a copy drifts. Keep
+app-only values (Policai's `--jd-*`, A2J's `--s-*` stream colours) in each
+app's `globals.css`, and don't redeclare a shared token there. When an
+app-only token has the same value as a shared one, write it as an alias
+(`--destructive: var(--alarm)`), not a second copy of the hex pair.
+
+In Policai's stylesheets (`src/app/globals.css`,
+`src/app/coverage/coverage.css`) a font size, radius or tracking value that
+equals a token is written as the token. Three values stay literal on purpose:
+`.coverage-clear` keeps `2.75rem` because `coverage-css.test.ts` pins it, the
+coverage labels keep `0.1em` and `0.04em` tracking because no token has those
+values, and a `min-height` that sets a row height, not a hit target, does not
+use `--touch-target`. Tailwind's `rounded-md` reads `--radius-surface` through
+the `@theme` block, and `rounded-lg` reads `--radius`; the other radius
+utilities use Tailwind's defaults. `.label` and `.label-caps` (`@layer
+components`) are the mono uppercase label at `--type-label`, with
+`--tracking-label` and `--tracking-caps`. A coverage cell's keyboard focus uses
+the focus-ring width and colour with a 1px offset, so the ring stays inside
+the cell grid; the selected cell keeps its own outline.
+
+`src/lib/design-tokens-unused.test.ts` (also in `npm run test`) fails when a
+custom property declared in either app's CSS is never read. Each app is
+checked against its own files, and a shared token passes when either app
+reads it. A property counts as read when:
+
+- a rule reads it with `var()`, or another property that is itself read does;
+- a script names it, or builds it from a template (`var(--jd-${id})`);
+- it is a `@theme` variable and a Tailwind class uses it (the `card` colour
+  by `bg-card`, the `md` radius by `rounded-md`);
+- it is a `--tw-prose-*` variable and the `prose` class is rendered.
+
+Delete a property the test reports, or its `@theme` mapping; do not add it to
+the allowlist. `NOT_YET_ADOPTED` in that file lists the shared tokens no app
+reads yet; it is empty now. Add a name with a new shared token no app reads
+yet, and remove it in the change that first uses the token. The test does not
+fail on a stale entry, so that parallel changes can adopt a token in any
+order. Its fixtures use made-up token names on purpose: Tailwind scans test
+files and Markdown for class and variable names, so a real theme name there
+adds CSS to the build.
+
+## Header, Client Boundary, and Theme Init
+
+- **Header collection strip:** The header strip shows `meta.lastCollectedAt`
+  through `collectionStripProps` and `formatCollectedAt` in
+  `src/lib/collection-strip.ts` (a plain module, so the server layout may call
+  them), pinned to `Australia/Sydney`. It never shows `lastHealthyAt`, which
+  would date the strip to the last fully healthy run. Its label comes from
+  `collectionStatusLabel` and never prints the health value: "Sources
+  reached", "N of M sources unreachable", or, first in priority, "Last
+  collected <date>" once `isCollectionStale` finds the stamp more than 36
+  hours old (`COLLECTION_STALE_MS`, which `/this-week` shares). The date is
+  absolute; no relative age is rendered. The server renders the verdict for
+  `renderedAt`, the time the layout was built, and `Header` re-reads it
+  against the reader's clock after hydration and when the tab becomes
+  visible, so a prerendered page cannot keep a fresh label through a stalled
+  collector. Below `sm` only "Sources reached" is hidden; every other label
+  stays visible and may wrap to two lines.
+  `formatCollectedAt` falls back when the stamp is missing or unparseable,
+  and such a stamp is never stale.
+- **Client-boundary rule:** A server module (one without `'use client'`)
+  imports only components from a `'use client'` module. Any other value it
+  imports, such as a string or a function, becomes a client reference in the
+  RSC payload, which the browser resolves only after that module's chunk
+  loads. Put shared values in a plain module instead.
+  `src/app/client-boundary.test.ts` enforces this. A client reference inside
+  `<head>` that suspends during hydration makes React replay the `<head>`
+  singleton and lose its place in the document, and the load fails with
+  React #418.
+- **Theme init:** `src/components/layout/theme-init.ts` holds the storage key
+  and the static init script. The root layout renders the script in `<head>`
+  so a stored light or dark choice applies before first paint, with no flash
+  of the system theme. `<html data-theme>` is the single source of truth: the
+  script sets it, `ThemeToggle` reads it through `useSyncExternalStore` and
+  its selection updates it, so every toggle on the page agrees. The server
+  renders the system option because it cannot know the stored choice. Storage
+  can be unavailable (private mode, blocked cookies); the choice then applies
+  to the current page view only.
+
+## Coverage map
+
+`/coverage` answers "who has an instrument on this subject, and where is
+there nothing?" as a table of themes (rows) by jurisdiction (columns). The
+nav calls it Coverage map, a view of the Register
+(`src/lib/site-nav.ts`). `/network` and any query string on it
+redirect there with a 308 (`next.config.ts`). `/api/network` is unchanged
+and still serves `buildNetworkData` nodes and edges.
+
+- **Data:** `buildCoverageData(policies, THEMES)` in `src/lib/coverage-data.ts`
+  is pure. It counts the public register read (`getPolicies()`: verified,
+  non-trashed, non-withheld) per `policy.themes` entry and jurisdiction, and
+  per `policy.type` for the "By instrument type" axis on the same code path.
+  Each cell holds record ids. Columns follow `COVERAGE_JURISDICTIONS`
+  (Federal, NSW, Vic, Qld, SA, WA, Tas, ACT, NT). Rows are sorted by total,
+  then label. A theme is charted when it has `COVERAGE_MIN_RECORDS` records.
+  The value is 1, so every theme in the controlled vocabulary with a public
+  record is a row: `validate:data` requires two non-trashed register records
+  per theme (fewer than two public records is only a warning), and a hidden
+  theme cannot show where coverage is missing. Raise the threshold if the
+  vocabulary grows past what one table can show; uncharted themes are then
+  counted in the footnote.
+- **Rendering:** the route is prerendered (`revalidate = 3600`, no `dynamic`
+  export). It never reads `searchParams` on the server: `CoverageMap` reads
+  the selection from the query string in the browser. The build reads
+  `policies.json` through the public `getPolicies()` projection and builds
+  the matrix in one pass over the public records.
+  `src/app/coverage/page.test.tsx` guards the export, asserts SSR table HTML,
+  and asserts that withheld, unverified and trashed records never reach a
+  cell or a drill-down list.
+- **Copy:** every count and sentence on the page (standfirst, footnote, empty
+  state) comes from `coverageStandfirst`, `coverageFootnote` and
+  `coverageEmptySentence`. Do not type numbers into the page. The footnote
+  agrees in number for 0, 1, 2 and many themes; its cases are a table in
+  `coverage-data.test.ts`. An empty register must read "None of the N themes
+  … has a verified record yet". Clauses join with "; ", so an empty chart
+  with both below-threshold and unused themes does not run "and" between
+  the two groups.
+- **URL:** `?theme=<key>&j=<jurisdiction>` selects a cell, `theme` alone a row,
+  `j` alone a column, and `by=type` (with `type=<key>`) switches the axis.
+  Unknown values are ignored. Opening and closing use `replaceState`; moving
+  from one selection to another uses `pushState`, so Back restores it
+  (`coverage-map.test.tsx`). `/coverage` is in `sitemap.ts`
+  (`sitemap.test.ts`).
+- **Markup:** one server-rendered `<table>` from the client component
+  `CoverageMap` (`src/components/coverage-map.tsx`). Count cells are buttons
+  in a roving-tabindex grid: one tab stop, arrows, Home and End, Enter or
+  Space to open the drill-down row under the selection, Escape or "Clear
+  selection" to close it and return focus. Below 768px the same rows are
+  restyled as CSS grid strips. Changing `display` on table elements drops
+  their table semantics in some browsers, so every table element carries its
+  explicit ARIA role (`table`, `rowgroup`, `row`, `columnheader`,
+  `rowheader`, `cell`). A selection loaded from the URL scrolls the
+  drill-down row (the `<tr class="coverage-drill-row">`, not the inner
+  `.coverage-drill` panel) into view. A `scroll-margin-top` only on the
+  panel leaves shared phone links under the sticky header and column strip.
+  The browser adds the row's `scroll-margin-top` to the document's
+  `scroll-padding-top` (`--scroll-clear-top` in `globals.css`: `6.5rem`, and
+  `9rem` from `min-width: 40rem`), so the margin is the clearance wanted, the
+  site header height (`--coverage-sticky-top`) plus, below 768px, the sticky
+  column strip (`--coverage-strip-height`) plus `--space-2`, minus
+  `--scroll-clear-top`.
+  `CoverageMap` measures both heights before it scrolls and again when either
+  element resizes (`ResizeObserver` with `box: 'border-box'`, so a
+  border or padding change on either sticky element is observed). Below
+  768px the drill-down head stacks "Clear selection" under the heading, so
+  the fixed "Scroll to top" button at the bottom right never covers it.
+  From 768px the clear control stays in the head row and uses padding so
+  its hit target clears that button. `coverage-css.test.ts` evaluates those
+  CSS rules, so a change to the margin, the scroll-padding or the head
+  layout fails CI, and asserts that padding plus margin still equals header
+  (+ strip below 768px) + `--space-2`, and pins the stacked head and
+  clear-button hit target; `coverage-map.test.tsx` pins what `CoverageMap`
+  observes and that the observer uses `border-box`.
+  `scripts/verify-coverage.mjs` is not in CI. It checks on phone and
+  desktop, light and dark, that the drill-down heading clears both after a
+  deep link and a click, sits within 48px of the strip on a phone, and (at
+  430x932 and 768x1024) that "Clear selection" is clear of "Scroll to top":
+  `POLICAI_VERIFY_URL=http://127.0.0.1:<port> POLICAI_EVIDENCE_DIR=<dir>
+  node scripts/verify-coverage.mjs` against a loopback production build.
+- **Styling:** `src/app/coverage/coverage.css`. The four cell levels are
+  `color-mix()` of `--primary` into `--background`, local to the page.
+
+## Related instruments
+
+`/policies/[id]` lists the instruments related to a record under its summary.
+`relatedInstruments(policy, publicPolicies)` in `src/lib/related-policies.ts`
+is pure. It runs `buildNetworkData` over the public read (`getPolicies()`)
+and takes `getNetworkConnections` for the record: two shared themes in one
+jurisdiction, three across jurisdictions. A record with no connection renders
+no heading.
+
+- **Order:** a superseding or superseded record first ("Superseded by" or
+  "Supersedes", in `--status-repealed`), then neighbours by shared-theme
+  count, descending. Ties go to a record in the viewed record's jurisdiction,
+  then the newest primary date, then the title in `en-AU` order. A superseded
+  record appears once. `related-policies.test.ts` pins every tie-breaker.
+- **Shares line:** the shared themes in the viewed record's theme order.
+- **Counts:** the page computes the list and the "Show all N related" total
+  from the data, so they move with the theme vocabulary.
+- **Rendering:** the server renders every item and the first eight are in
+  the HTML. Only `src/components/related/expandable-list.tsx` is a client
+  component (the expander). Do not re-add a `loading.{tsx,ts,jsx,js}` in
+  `src/app/policies/[id]/` or any parent segment up to `src/app`. React
+  outlines a Suspense boundary that large into hidden segments that a script
+  reveals, so without JavaScript the page stays on its skeleton and shows
+  6 of the 8 items. Trade-off: a first uncached client navigation keeps the
+  previous page until the server renders (about 40 to 80 ms; no pending cue).
+  `no-route-boundary.test.ts` guards the route and its parents, and
+  `scripts/verify-related.mjs` checks the rendered page with and without
+  JavaScript, light and dark, at 1440x900 and 390x844 (it is not in CI):
+  `POLICAI_VERIFY_URL=http://127.0.0.1:<port> POLICAI_EVIDENCE_DIR=<dir>
+  node scripts/verify-related.mjs` against a loopback production build.
