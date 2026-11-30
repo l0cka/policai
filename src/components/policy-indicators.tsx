@@ -7,8 +7,6 @@ import { cn } from '@/lib/utils';
 export function StatusPill({ status, dates = [] }: { status: Policy['status']; dates?: Policy['dates'] }) {
   const today = sydneyCalendarDate(new Date());
   const commencementDates = dates.filter(({ type }) => type === 'effective' || type === 'commenced');
-  // All known commencement dates must be future. Do not infer a day from a
-  // month/year date, or mistake publication/the legacy alias for commencement.
   const notYetEffective = (status === 'active' || status === 'amended') && commencementDates.length > 0 && commencementDates.every(({ date, precision }) => {
     const length = precision === 'year' ? 4 : precision === 'month' ? 7 : 10;
     const value = date instanceof Date ? date.toISOString() : date;
@@ -16,26 +14,27 @@ export function StatusPill({ status, dates = [] }: { status: Policy['status']; d
   });
   const tone =
     notYetEffective
-      ? 'border-[var(--caution)]/25 bg-[var(--status-proposed-bg)] text-[var(--status-proposed)]'
+      ? 'border-[var(--caution)]/30 bg-[var(--status-proposed-bg)] text-[var(--status-proposed)]'
       : status === 'active'
-      ? 'border-[var(--trust)]/25 bg-[var(--status-active-bg)] text-[var(--status-active)]'
-      : status === 'proposed'
-        ? 'border-[var(--caution)]/25 bg-[var(--status-proposed-bg)] text-[var(--status-proposed)]'
-        : status === 'amended'
-          ? 'border-primary/25 bg-[var(--status-amended-bg)] text-[var(--status-amended)]'
-          : 'border-border bg-[var(--status-repealed-bg)] text-[var(--status-repealed)]';
+        ? 'border-[var(--trust)]/30 bg-[var(--status-active-bg)] text-[var(--status-active)]'
+        : status === 'proposed'
+          ? 'border-[var(--caution)]/30 bg-[var(--status-proposed-bg)] text-[var(--status-proposed)]'
+          : status === 'amended'
+            ? 'border-primary/30 bg-[var(--status-amended-bg)] text-[var(--status-amended)]'
+            : 'border-[var(--rule-hair)] bg-[var(--status-repealed-bg)] text-[var(--status-repealed)]';
 
   return (
     <span
       className={cn(
-        'inline-flex items-center whitespace-nowrap rounded-md border px-2 py-1 text-xs font-medium',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-2 py-0.5 text-[11px] font-medium tracking-[0.02em]',
         tone,
       )}
     >
+      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
       {getPolicyStatusName(status)}
       {notYetEffective ? (
         <>
-          <span aria-hidden="true" className="mx-1.5 opacity-50">·</span>
+          <span aria-hidden="true" className="opacity-50">·</span>
           <span className="font-normal">Not yet in effect</span>
         </>
       ) : null}
@@ -43,7 +42,6 @@ export function StatusPill({ status, dates = [] }: { status: Policy['status']; d
   );
 }
 
-/** Jurisdiction name preceded by its livery colour, so rows group by eye. */
 export function JurisdictionMark({
   jurisdiction,
   className,

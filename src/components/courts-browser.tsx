@@ -329,19 +329,21 @@ export function CourtsBrowser({
 				</FilterBar>
 
 			{filteredNotes.length === 0 && !coverageGap ? (
-				<NoResultsState query={search.trim() || undefined} className="border-b border-border" />
+				<NoResultsState query={search.trim() || undefined} className="border-b border-[var(--rule-hair)]" />
 			) : sections.map((section) => {
 				const sectionJurisdiction = section.id === "newest" ? null : section.id as Jurisdiction;
 				return (
 					<section key={section.id} className="mt-8">
-						<h2 className="page-eyebrow mb-3 flex items-center gap-2">
+						<h2 className="page-eyebrow mb-3 flex items-center gap-2 text-foreground">
 							<span
 								aria-hidden="true"
-								className="h-1.5 w-1.5 shrink-0 rounded-full"
+								className="h-2 w-2 shrink-0 rounded-full"
 								style={{ background: sectionJurisdiction ? jurisdictionAccent(sectionJurisdiction) : "var(--primary)" }}
 							/>
 							{section.title}{" "}
-							<span className="tabular text-muted-foreground">{section.notes.length}</span>
+							<span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 tabular text-muted-foreground">
+								{section.notes.length}
+							</span>
 						</h2>
 
 						<div className="border-t-2 border-[var(--rule-heavy)]">
@@ -355,7 +357,7 @@ export function CourtsBrowser({
 									<div
 										key={note.id}
 										style={jurisdictionRailStyle(note.jurisdiction)}
-										className="ink-rail content-auto border-b border-border pl-3 transition-colors hover:bg-[var(--row-hover)]"
+										className="group/court ink-rail content-auto border-b border-[var(--rule-hair)] pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)]"
 									>
 										<button
 											type="button"
@@ -363,26 +365,26 @@ export function CourtsBrowser({
 											aria-expanded={isExpanded}
 											aria-controls={`court-panel-${note.id}`}
 											onClick={() => updateCourtUrl({ expanded: isExpanded ? null : note.id })}
-											className="w-full text-left py-3 pl-2 pr-1 flex items-start gap-3"
+											className="flex w-full items-start gap-3 py-3.5 pl-1.5 pr-1 text-left"
 										>
 											{isExpanded ? (
-												<ChevronDown className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
+												<ChevronDown className="mt-1.5 h-4 w-4 shrink-0 text-primary" />
 											) : (
-												<ChevronRight className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
+												<ChevronRight className="mt-1.5 h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover/court:text-primary" />
 											)}
-											<div className="flex-1 min-w-0">
-												<div className="sm:flex sm:items-start sm:justify-between sm:gap-4">
+											<div className="min-w-0 flex-1">
+												<div className="sm:flex sm:items-start sm:justify-between sm:gap-6">
 													<div className="min-w-0">
-														<div className="record-title text-foreground">
+														<div className="record-title text-foreground transition-colors duration-[var(--dur-fast)] group-hover/court:text-primary">
 															{note.title}
 														</div>
-														<div className="text-xs text-muted-foreground mt-0.5">
+														<div className="mt-1 text-xs text-muted-foreground">
 															{note.courtName} · {instrumentLabel(note)}
 														</div>
 													</div>
-													<div className="mt-2 flex items-center gap-3 sm:mt-0 sm:shrink-0 sm:gap-4">
+													<div className="mt-2 flex flex-wrap items-center gap-2.5 sm:mt-0.5 sm:shrink-0 sm:gap-3.5">
 														<StatusPill status={note.status} dates={note.dates} />
-														<span className="font-mono text-[length:var(--type-label)] text-muted-foreground sm:text-xs">
+														<span className="label text-muted-foreground tabular">
 															{getPolicyDateTypeName(primaryDate.type)}{" "}
 															{formatPolicyDate(primaryDate)}
 														</span>
@@ -393,26 +395,26 @@ export function CourtsBrowser({
 
 										<div id={`court-panel-${note.id}`} role="region" aria-labelledby={`court-toggle-${note.id}`} hidden={!isExpanded}>
 										{isExpanded && (
-											<div className="pl-8 pr-4 pb-4 space-y-3">
+											<div className="space-y-4 border-t border-[var(--rule-hair)] pb-5 pl-8 pr-4 pt-4">
 												{(note.aiSummary || note.description) && (
 													<div>
-														<span className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+														<span className="label-caps font-medium text-foreground">
 															Overview
 														</span>
-														<p className="text-sm text-muted-foreground mt-1">
+														<p className="mt-1.5 max-w-[68ch] text-sm leading-6 text-muted-foreground">
 															{note.aiSummary || note.description}
 														</p>
 													</div>
 												)}
 
-												<div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-border py-2">
+												<div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-[var(--rule-hair)] py-2.5">
 													<SourceState verification={note.verification} />
 													{note.sourceUrl && (
 														<a
 															href={note.sourceUrl}
 															target="_blank"
 															rel="noopener noreferrer"
-															className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+															className="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
 														>
 															Source document
 															<ExternalLink className="h-3 w-3" />
@@ -421,7 +423,7 @@ export function CourtsBrowser({
 													<Link
 														href={`/policies/${note.id}`}
 														onClick={() => window.history.replaceState({ ...window.history.state, courtsScroll: window.scrollY }, "")}
-														className="text-xs font-medium text-primary hover:underline"
+														className="text-xs font-medium text-primary underline-offset-4 hover:underline"
 													>
 														View full record
 													</Link>
@@ -442,16 +444,16 @@ export function CourtsBrowser({
 
 												{noteRelated.length > 0 ? (
 													<div>
-														<span className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+														<span className="label-caps font-medium text-foreground">
 															Related instruments
 														</span>
-														<ul className="mt-2 space-y-2">
+														<ul className="mt-2 divide-y divide-[var(--rule-hair)]">
 															{noteRelated.map((item) => (
-																<li key={item.id}>
+																<li key={item.id} className="py-2 first:pt-0 last:pb-0">
 																	<Link
 																		href={`/policies/${item.id}`}
 																		onClick={() => window.history.replaceState({ ...window.history.state, courtsScroll: window.scrollY }, "")}
-																		className="text-sm font-medium text-primary hover:underline"
+																		className="text-sm font-medium text-primary underline-offset-4 hover:underline"
 																	>
 																		{item.title}
 																	</Link>
@@ -464,7 +466,7 @@ export function CourtsBrowser({
 														<Link
 															href={`/policies/${note.id}`}
 															onClick={() => window.history.replaceState({ ...window.history.state, courtsScroll: window.scrollY }, "")}
-															className="mt-2 inline-block text-xs font-medium text-primary hover:underline"
+															className="mt-2 inline-block text-xs font-medium text-primary underline-offset-4 hover:underline"
 														>
 															All related on the full record
 														</Link>
@@ -473,15 +475,15 @@ export function CourtsBrowser({
 
 												{noteAnalyses.length > 0 ? (
 													<div>
-														<span className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+														<span className="label-caps font-medium text-foreground">
 															Analysis citing this record
 														</span>
-														<ul className="mt-2 space-y-2">
+														<ul className="mt-2 divide-y divide-[var(--rule-hair)]">
 															{noteAnalyses.map((article) => (
-																<li key={article.slug}>
+																<li key={article.slug} className="py-2 first:pt-0 last:pb-0">
 																	<Link
 																		href={`/analysis/${article.slug}`}
-																		className="text-sm font-medium text-primary hover:underline"
+																		className="text-sm font-medium text-primary underline-offset-4 hover:underline"
 																	>
 																		{article.title}
 																	</Link>
@@ -501,19 +503,17 @@ export function CourtsBrowser({
 													</div>
 												) : null}
 
-												{/* Key requirements */}
 												{note.content && (
 													<div>
-														<span className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+														<span className="label-caps font-medium text-foreground">
 															Key details
 														</span>
-														<p className="text-sm text-muted-foreground mt-1">
+														<p className="mt-1.5 max-w-[68ch] text-sm leading-6 text-muted-foreground">
 															{note.content}
 														</p>
 													</div>
 												)}
 
-												{/* Tags */}
 												{note.tags.length > 0 && (
 													<div className="flex flex-wrap gap-1.5">
 														{note.tags
@@ -521,7 +521,7 @@ export function CourtsBrowser({
 															.map((tag) => (
 																<span
 																	key={tag}
-																	className="font-mono text-[length:var(--type-label)] uppercase tracking-wider px-2 py-0.5 bg-muted rounded text-muted-foreground"
+																	className="rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-muted/60 px-2 py-0.5 label text-muted-foreground"
 																>
 																	{tag}
 																</span>
@@ -541,21 +541,21 @@ export function CourtsBrowser({
 			})}
 
 			{((sortMode === "jurisdiction" && !hasActiveFilters && jurisdictionsWithout.length > 0) || coverageGap) && (
-			<section className="mt-10">
-						<h2 className="page-eyebrow mb-3">
+			<section className="mt-10 border-t-2 border-[var(--rule-heavy)] pt-4">
+						<h2 className="page-eyebrow mb-3 text-foreground">
 							No currently verified instruments
 					</h2>
-					<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+					<div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
 						{(coverageGap ? [jurisdiction as Jurisdiction] : jurisdictionsWithout).map((j) => (
 							<div
 								key={j}
-								className="px-3 py-2 border border-dashed border-border rounded text-sm text-muted-foreground"
+								className="rounded-[var(--radius-control)] border border-dashed border-[var(--rule)] bg-card/60 px-3 py-2.5 text-sm text-muted-foreground"
 							>
 								{JURISDICTION_NAMES[j]}
 							</div>
 						))}
 					</div>
-					<p className="text-xs text-muted-foreground mt-3">
+					<p className="mt-3 max-w-[68ch] text-xs leading-5 text-muted-foreground">
 						Policai does not currently have a verified public AI practice note
 						for these jurisdictions. Records awaiting re-verification are
 						withheld until their official source evidence is current.

@@ -343,7 +343,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
                     if (count === 0) {
                       return (
                         <td role="cell" key={jurisdiction} className="coverage-cell is-empty">
-                          <span aria-hidden="true">·</span>
+                          <span aria-hidden="true" className="coverage-empty-mark">–</span>
                           <span className="sr-only">no records</span>
                         </td>
                       );

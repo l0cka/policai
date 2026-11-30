@@ -92,14 +92,14 @@ function DevelopmentFeed({
 
   if (items.length === 0) {
     return (
-      <div role="status" className="border-y border-border py-14 text-center">
+      <div role="status" className="border-y border-[var(--rule-hair)] py-14 text-center">
         <p className="section-title">No matching developments</p>
         <p className="mt-2 text-sm text-muted-foreground">Try a broader search or jurisdiction.</p>
         {onReset ? (
           <button
             type="button"
             onClick={onReset}
-            className="mt-4 min-h-11 border border-primary px-4 text-sm text-primary hover:bg-accent"
+            className="mt-4 min-h-11 rounded-[var(--radius-control)] border border-[var(--rule)] bg-card px-4 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-secondary"
           >
             Clear search and filters
           </button>
@@ -111,8 +111,10 @@ function DevelopmentFeed({
   return (
     <div>
       {Array.from(grouped.entries()).map(([month, developments]) => (
-        <section key={month} className="mb-3 sm:mb-4">
-          <h2 className="border-b border-[var(--rule-heavy)] py-2 label-caps font-medium">{month}</h2>
+        <section key={month} className="mt-6 first:mt-2">
+          <h2 className="border-t-2 border-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-2.5 label-caps font-medium text-foreground">
+            {month}
+          </h2>
           <div>
             {developments.map((development) => {
               const verified = development.verification.status === 'verified';
@@ -122,17 +124,35 @@ function DevelopmentFeed({
                   key={development.id}
                   id={development.id}
                   style={jurisdictionRailStyle(development.jurisdiction)}
-                  className="ink-rail scroll-mt-20 grid gap-1.5 border-b border-border py-3 pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:py-4 lg:grid-cols-[minmax(0,1fr)_9rem_10rem] lg:gap-x-4"
+                  className="ink-rail scroll-mt-20 grid gap-1.5 border-b border-[var(--rule-hair)] py-3.5 pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:py-4 lg:grid-cols-[minmax(0,1fr)_9rem_10rem] lg:gap-x-4"
                 >
                   <div className="min-w-0">
-                    <a href={development.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-1.5 record-title hover:text-primary">
+                    <a
+                      href={development.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-start gap-1.5 record-title text-foreground transition-colors hover:text-primary"
+                    >
                       {development.title}
-                      <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-50 group-hover:opacity-100" />
+                      <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 opacity-50 transition-opacity group-hover:opacity-100" />
                     </a>
-                    {development.summary ? <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{development.summary}</p> : null}
+                    {development.summary ? (
+                      <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-muted-foreground">
+                        {development.summary}
+                      </p>
+                    ) : null}
                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <time className="text-xs font-medium text-muted-foreground tabular">{developmentDate(development)}</time>
-                      <span className={cn('inline-flex rounded-md px-2 py-0.5 label', label === 'Consultation' || !verified ? 'bg-[var(--status-proposed-bg)] text-[var(--status-proposed)]' : 'bg-[var(--status-active-bg)] text-[var(--trust)]')}>
+                      <time className="label font-medium text-muted-foreground tabular">
+                        {developmentDate(development)}
+                      </time>
+                      <span
+                        className={cn(
+                          'inline-flex rounded-[var(--radius-control)] border px-2 py-0.5 label',
+                          label === 'Consultation' || !verified
+                            ? 'border-[var(--caution)]/30 bg-[var(--status-proposed-bg)] text-[var(--status-proposed)]'
+                            : 'border-[var(--trust)]/30 bg-[var(--status-active-bg)] text-[var(--trust)]',
+                        )}
+                      >
                         {label}
                       </span>
                       <span className={cn('inline-flex items-center gap-1 text-xs lg:hidden', verified ? 'text-[var(--trust)]' : 'text-[var(--caution)]')}>
@@ -145,7 +165,7 @@ function DevelopmentFeed({
                       {development.relatedPolicyId ? (
                         <>
                           {' · '}
-                          <Link href={`/policies/${development.relatedPolicyId}`} className="text-primary underline underline-offset-2 hover:no-underline">
+                          <Link href={`/policies/${development.relatedPolicyId}`} className="text-primary underline underline-offset-4 hover:no-underline">
                             In the register
                           </Link>
                         </>
@@ -160,7 +180,9 @@ function DevelopmentFeed({
                       {verified ? 'Verified' : 'Needs review'}
                     </p>
                     {development.relatedPolicyId ? (
-                      <Link href={`/policies/${development.relatedPolicyId}`} className="mt-1 inline-flex items-center gap-1 text-xs text-primary underline underline-offset-2 hover:no-underline">In the register <ArrowRight className="h-3 w-3" /></Link>
+                      <Link href={`/policies/${development.relatedPolicyId}`} className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-primary underline underline-offset-4 hover:no-underline">
+                        In the register <ArrowRight className="h-3 w-3" />
+                      </Link>
                     ) : null}
                   </div>
                 </article>
@@ -270,21 +292,54 @@ export function DevelopmentsBrowser({
         </p>
       </div>
 
-      <div className="mt-4 flex gap-4 border-b border-border sm:mt-5 sm:gap-8" role="tablist" aria-label="Development verification state">
-        <button type="button" role="tab" aria-selected={activeTab === 'verified'} onClick={() => setActiveTab('verified')} className={cn('-mb-px min-h-11 whitespace-nowrap border-b-[3px] px-1 text-base transition-colors sm:min-h-14 sm:px-2 sm:text-lg', activeTab === 'verified' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground')}>
-          Verified <span className="ml-1.5 font-mono text-sm">{verified.length}</span>
+      <div className="mt-5 flex gap-4 border-b border-[var(--rule)] sm:gap-8" role="tablist" aria-label="Development verification state">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'verified'}
+          onClick={() => setActiveTab('verified')}
+          className={cn(
+            '-mb-px inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-1 text-sm font-medium transition-colors sm:min-h-12 sm:px-2 sm:text-base',
+            activeTab === 'verified'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-muted-foreground hover:text-foreground',
+          )}
+        >
+          Verified
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-xs tabular-nums text-muted-foreground">
+            {verified.length}
+          </span>
         </button>
-        <button type="button" role="tab" aria-selected={activeTab === 'radar'} onClick={() => setActiveTab('radar')} className={cn('-mb-px min-h-11 whitespace-nowrap border-b-[3px] px-1 text-base transition-colors sm:min-h-14 sm:px-2 sm:text-lg', activeTab === 'radar' ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground')}>
-          Unconfirmed <span className="ml-1.5 font-mono text-sm">{radar.length}</span>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'radar'}
+          onClick={() => setActiveTab('radar')}
+          className={cn(
+            '-mb-px inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-1 text-sm font-medium transition-colors sm:min-h-12 sm:px-2 sm:text-base',
+            activeTab === 'radar'
+              ? 'border-primary text-primary'
+              : 'border-transparent text-muted-foreground hover:text-foreground',
+          )}
+        >
+          Unconfirmed
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-xs tabular-nums text-muted-foreground">
+            {radar.length}
+          </span>
         </button>
       </div>
 
-      <p className={cn('flex min-h-10 items-center gap-2 border-b border-border px-3 text-xs sm:min-h-11', activeTab === 'verified' ? 'bg-[var(--status-active-bg)]/35' : 'bg-[var(--status-proposed-bg)]/45')}>
+      <p
+        className={cn(
+          'flex min-h-10 items-center gap-2 border-b border-[var(--rule-hair)] px-3.5 py-2 text-xs sm:min-h-11',
+          activeTab === 'verified' ? 'bg-[var(--status-active-bg)]/35' : 'bg-[var(--status-proposed-bg)]/45',
+        )}
+      >
         {activeTab === 'verified' ? <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--trust)]" fill="currentColor" /> : <CircleAlert className="h-4 w-4 shrink-0 text-[var(--caution)]" />}
         {activeTab === 'verified' ? 'Checked against the linked official source.' : 'Detected automatically and not yet editorially verified. Months newest first; within a month ranked by relevance, then recency.'}
       </p>
 
-      <div className="mt-3 min-w-0">
+      <div className="mt-4 min-w-0">
           <FilterBar
             label="Find developments"
             shown={filteredItems.length}
