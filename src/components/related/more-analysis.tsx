@@ -13,17 +13,17 @@ export type MoreAnalysisItem = {
 export function MoreAnalysis({ articles }: { articles: MoreAnalysisItem[] }) {
   if (articles.length === 0) return null;
   return (
-    <section aria-labelledby="more-analysis" className="mt-10">
-      <h2 id="more-analysis" className="border-b border-[var(--rule-heavy)] py-2 label-caps font-medium">
+    <section aria-labelledby="more-analysis" className="mt-10 border-t-2 border-[var(--rule-heavy)] pt-3">
+      <h2 id="more-analysis" className="label-caps font-medium text-foreground">
         More analysis
       </h2>
-      <ul>
+      <ul className="mt-3 divide-y divide-[var(--rule-hair)]">
         {articles.map((article) => (
-          <li key={article.slug} className="border-b border-border py-4 last:border-b-0">
+          <li key={article.slug} className="py-3.5 first:pt-0 last:pb-0">
             <ArticleTypeLabel type={article.type} />
             <Link
               href={`/analysis/${article.slug}`}
-              className="mt-1 inline-block font-display text-base leading-snug hover:text-primary"
+              className="mt-1 inline-block font-display text-base leading-snug text-foreground hover:text-primary"
             >
               {article.title}
             </Link>

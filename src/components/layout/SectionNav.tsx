@@ -5,15 +5,14 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { sectionForView } from '@/lib/site-nav';
 
-/** Views of the current section, shown only on the pages those views name. */
 export function SectionNav() {
   const pathname = usePathname();
   const section = sectionForView(pathname);
   if (!section) return null;
 
   return (
-    <nav aria-label={`${section.label} views`} className="border-b border-[var(--rule-hair)]">
-      <div className="container mx-auto flex flex-wrap items-stretch gap-x-6 px-4 sm:px-6 lg:px-8">
+    <nav aria-label={`${section.label} views`} className="border-b border-[var(--rule-hair)] bg-muted/35">
+      <div className="container mx-auto flex flex-nowrap items-stretch gap-x-4 overflow-x-auto no-scrollbar px-4 sm:gap-x-6 sm:px-6 lg:px-8">
         {section.views.map((view) => {
           const active = view.href === pathname;
           return (
@@ -23,9 +22,9 @@ export function SectionNav() {
               prefetch={active ? false : undefined}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'relative flex min-h-11 shrink-0 items-center text-sm transition-colors duration-[var(--dur-fast)]',
+                'relative flex min-h-11 shrink-0 items-center whitespace-nowrap text-[13px] transition-colors duration-[var(--dur-fast)] sm:text-sm',
                 active
-                  ? 'text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-foreground'
+                  ? 'font-medium text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-primary'
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >

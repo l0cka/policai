@@ -12,13 +12,13 @@ export function KeepTrack({
 }) {
   const scopedFeeds = follows.flatMap(({ follow }) => feedForFollow(follow) ?? []);
   return (
-    <section aria-labelledby="keep-track" className="mt-8 max-w-[44rem] border-t border-[var(--rule-heavy)] pt-5">
+    <section aria-labelledby="keep-track" className="mt-10 max-w-[44rem] border-t-2 border-[var(--rule-heavy)] pt-4">
       <h2 id="keep-track" className="section-title">
         Keep track
       </h2>
       <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
         Follow to gather the records on your{' '}
-        <Link href="/following" className="text-primary underline underline-offset-4">
+        <Link href="/following" className="text-primary underline underline-offset-4 hover:no-underline">
           Following
         </Link>{' '}
         page. Follows stay in this browser and nothing is emailed.
@@ -32,13 +32,13 @@ export function KeepTrack({
       ) : null}
       <ul aria-label="Feeds" className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
         <li>
-          <a href={feed.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+          <a href={feed.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 hover:no-underline">
             {feed.label}
           </a>
         </li>
         {scopedFeeds.map((scoped) => (
           <li key={scoped.atom}>
-            <a href={scoped.atom} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+            <a href={scoped.atom} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 hover:no-underline">
               {scoped.label} feed
             </a>
           </li>

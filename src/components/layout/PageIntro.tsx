@@ -20,7 +20,7 @@ export function PageIntro({
           {eyebrow ? <p className="page-eyebrow mb-2.5">{eyebrow}</p> : null}
           <h1 className="page-title">{title}</h1>
           {description ? (
-            <div className="mt-2.5 max-w-[70ch] text-sm leading-6 text-muted-foreground">
+            <div className="mt-2.5 max-w-[66ch] text-sm leading-6 text-muted-foreground">
               {description}
             </div>
           ) : null}
@@ -31,10 +31,6 @@ export function PageIntro({
   );
 }
 
-/**
- * Column of figures under a page heading, set like a broadsheet statistics
- * band: a mono label above a display numeral, separated by hairline rules.
- */
 export function MetricStrip({
   metrics,
   className,
@@ -43,24 +39,28 @@ export function MetricStrip({
   className?: string;
 }) {
   return (
-    // Space separates the figures; a single hairline holds the band. Internal
-    // dividers made this read as a table of its own and competed with the data.
     <dl
       className={cn(
-        'reveal reveal-1 flex flex-wrap gap-x-10 gap-y-4 border-y border-[var(--rule-hair)] py-4',
+        'reveal reveal-1 flex flex-wrap gap-y-4 border-t-2 border-t-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-4 sm:divide-x sm:divide-[var(--rule-hair)]',
         className,
       )}
     >
-      {metrics.map((metric) => (
-        <div key={metric.label} className="flex items-baseline gap-2">
-          <dd className="font-mono text-lg leading-none tabular tracking-tight">
+      {metrics.map((metric, index) => (
+        <div
+          key={metric.label}
+          className={cn(
+            'flex flex-col pr-6 sm:px-6',
+            index === 0 && 'sm:pl-0',
+          )}
+        >
+          <dd className="font-display text-2xl leading-none tracking-tight text-foreground tabular sm:text-[1.75rem]">
             {typeof metric.value === 'number' ? (
               <CountUp value={metric.value} />
             ) : (
               metric.value
             )}
           </dd>
-          <dt className="page-eyebrow">{metric.label}</dt>
+          <dt className="page-eyebrow mt-1.5">{metric.label}</dt>
         </div>
       ))}
     </dl>

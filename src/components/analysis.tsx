@@ -35,7 +35,7 @@ export function ArticleTypeLabel({ type }: { type: ArticleType }) {
 export function AnalysisTierLabel({ type }: { type: ArticleType }) {
   return (
     <p className="flex flex-wrap items-center gap-2 label">
-      <span className="rounded-md border border-primary/25 bg-[var(--status-amended-bg)] px-2 py-1 font-medium text-[var(--status-amended)]">
+      <span className="rounded-[var(--radius-control)] border border-primary/25 bg-secondary px-2 py-0.5 font-medium text-primary">
         {ARTICLE_TIER_LABEL}
       </span>
       <span className="text-muted-foreground">{ARTICLE_TYPE_NAMES[type]}</span>
@@ -47,7 +47,7 @@ export function ArticleBreadcrumb({ type }: { type: ArticleType }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mb-4 flex gap-1.5 label text-muted-foreground"
+      className="mb-3 flex items-center gap-1.5 label text-muted-foreground"
     >
       <Link href="/analysis" className="hover:text-primary">
         {ARTICLE_TIER_LABEL}
@@ -66,7 +66,7 @@ export function SourceUnderReviewBanner() {
   return (
     <div
       role="status"
-      className="border-l-2 border-[var(--caution)] bg-[var(--status-proposed-bg)] px-4 py-3 text-sm"
+      className="border border-[var(--rule-hair)] border-l-[3px] border-l-[var(--caution)] bg-[var(--status-proposed-bg)] px-4 py-3 text-sm"
     >
       <p className="font-medium text-[var(--caution)]">Source under review</p>
       <p className="mt-1 leading-6">
@@ -82,7 +82,7 @@ export function StandardNotices() {
   return (
     <aside
       aria-label="About this piece"
-      className="space-y-2 border-y border-border py-4 text-xs leading-5 text-muted-foreground"
+      className="mt-8 space-y-2 border-y border-[var(--rule-hair)] bg-muted/30 px-4 py-3.5 text-xs leading-5 text-muted-foreground"
     >
       <p>{ARTICLE_DISCLOSURE}</p>
       <p>{ARTICLE_NOTICE}</p>
@@ -92,9 +92,9 @@ export function StandardNotices() {
 
 export function CitedRecords({ citations }: { citations: ArticleCitation[] }) {
   return (
-    <ul className="space-y-2 text-sm">
+    <ul className="divide-y divide-[var(--rule-hair)] text-sm">
       {citations.map((citation) => (
-        <li key={citation.policyId}>
+        <li key={citation.policyId} className="py-2.5 first:pt-0 last:pb-0">
           {citation.state === 'not_public' ? (
             <span className="text-muted-foreground">
               Register record under review
@@ -145,8 +145,8 @@ export function ArticleImageAttribution({ image }: { image: ArticleImage }) {
 
 export function ArticleLeadImage({ image }: { image: ArticleImage }) {
   return (
-    <figure className="mt-6">
-      <div className="aspect-[16/10] max-h-[28rem] w-full overflow-hidden rounded-md sm:aspect-[5/2]">
+    <figure className="mt-4 sm:mt-5">
+      <div className="aspect-[16/9] max-h-[12.5rem] w-full overflow-hidden rounded-[var(--radius-surface)] border border-[var(--rule-hair)] sm:aspect-[21/9] sm:max-h-[16rem]">
         <Image
           src={image.src}
           alt={image.alt}
@@ -171,11 +171,10 @@ export function ArticleThumbnail({
 }: {
   image: ArticleImage;
   sizes: string;
-  /** For the image that is the page's largest paint. */
   priority?: boolean;
 }) {
   return (
-    <div className="aspect-[3/2] w-full overflow-hidden rounded-md">
+    <div className="aspect-[3/2] w-full overflow-hidden rounded-[var(--radius-surface)] border border-[var(--rule-hair)]">
       <Image
         src={image.src}
         alt={image.alt}

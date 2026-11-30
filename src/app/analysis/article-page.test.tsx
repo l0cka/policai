@@ -70,6 +70,9 @@ describe('analysis article page', () => {
       expect(screen.getAllByText('By Policai').length).toBeGreaterThan(0);
       expect(screen.getByText(ARTICLE_DISCLOSURE)).toBeInTheDocument();
       expect(screen.getByText(ARTICLE_NOTICE)).toBeInTheDocument();
+      const firstBody = screen.getAllByTestId('body')[0];
+      const notices = screen.getByRole('complementary', { name: 'About this piece' });
+      expect(firstBody.compareDocumentPosition(notices) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
   });
 

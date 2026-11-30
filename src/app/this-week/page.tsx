@@ -73,10 +73,10 @@ function EvidenceLabel({ development }: { development: Development }) {
   return (
     <span
       className={cn(
-        'inline-flex rounded-md px-2 py-1 label',
+        'inline-flex rounded-[var(--radius-control)] border px-2 py-0.5 label',
         direct
-          ? 'bg-[var(--status-active-bg)] text-[var(--trust)]'
-          : 'bg-[var(--status-proposed-bg)] text-[var(--caution)]',
+          ? 'border-[var(--trust)]/30 bg-[var(--status-active-bg)] text-[var(--trust)]'
+          : 'border-[var(--caution)]/30 bg-[var(--status-proposed-bg)] text-[var(--caution)]',
       )}
     >
       {label}
@@ -88,9 +88,9 @@ function DevelopmentRow({ development }: { development: Development }) {
   return (
     <article
       style={jurisdictionRailStyle(development.jurisdiction)}
-      className="ink-rail grid gap-1.5 border-b border-border py-3 pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-2 sm:py-4"
+      className="ink-rail grid gap-1.5 border-b border-[var(--rule-hair)] py-3.5 pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-3 sm:py-4"
     >
-      <time dateTime={new Date(development.detectedAt).toISOString()} className="text-xs font-medium text-muted-foreground tabular">
+      <time dateTime={new Date(development.detectedAt).toISOString()} className="label font-medium text-muted-foreground tabular">
         {auDate(new Date(development.detectedAt), {
           day: 'numeric',
           month: 'short',
@@ -110,17 +110,17 @@ function DevelopmentRow({ development }: { development: Development }) {
           href={development.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group mt-1 inline-flex items-start gap-1.5 record-title hover:text-primary"
+          className="group mt-1.5 inline-flex items-start gap-1.5 record-title text-foreground transition-colors hover:text-primary"
         >
           {development.title}
-          <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-50 group-hover:opacity-100" />
+          <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 opacity-50 transition-opacity group-hover:opacity-100" />
         </a>
         {development.summary ? (
-          <p className="mt-1 line-clamp-2 text-sm leading-5 text-muted-foreground sm:leading-6 sm:line-clamp-none">
+          <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted-foreground sm:line-clamp-none">
             {development.summary}
           </p>
         ) : null}
-        <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs sm:mt-2">
+        <div className="mt-2 flex flex-wrap items-center gap-3 text-xs">
           <span
             className={cn(
               'flex items-center gap-1.5',
@@ -136,7 +136,7 @@ function DevelopmentRow({ development }: { development: Development }) {
           {development.relatedPolicyId ? (
             <Link
               href={`/policies/${development.relatedPolicyId}`}
-              className="text-primary hover:underline"
+              className="font-medium text-primary underline-offset-4 hover:underline"
             >
               Detail page
             </Link>
@@ -151,10 +151,10 @@ function UpcomingRow({ item }: { item: UpcomingDate }) {
   return (
     <article
       style={jurisdictionRailStyle(item.jurisdiction)}
-      className="ink-rail grid gap-1.5 border-b border-border py-3 pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-2 sm:py-4"
+      className="ink-rail grid gap-1.5 border-b border-[var(--rule-hair)] py-3.5 pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-3 sm:py-4"
     >
-      <div className="font-mono text-[length:var(--type-label)] font-medium uppercase text-muted-foreground">
-        <CalendarClock className="mb-1 h-3.5 w-3.5" />
+      <div className="label font-medium text-muted-foreground tabular">
+        <CalendarClock className="mb-1 h-3.5 w-3.5 text-primary" />
         <time dateTime={precisionDateTime(item.date, item.precision)}>
           {formatPolicyDate(
             {
@@ -165,7 +165,7 @@ function UpcomingRow({ item }: { item: UpcomingDate }) {
             { short: true },
           )}
         </time>
-        {item.precision !== 'day' ? <p className="mt-1 normal-case">Exact day not recorded</p> : null}
+        {item.precision !== 'day' ? <p className="mt-1 normal-case tracking-normal">Exact day not recorded</p> : null}
       </div>
       <div className="min-w-0">
         <p className="text-xs text-muted-foreground">
@@ -178,15 +178,15 @@ function UpcomingRow({ item }: { item: UpcomingDate }) {
           href={item.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group mt-1 inline-flex items-start gap-1.5 record-title hover:text-primary"
+          className="group mt-1 inline-flex items-start gap-1.5 record-title text-foreground transition-colors hover:text-primary"
         >
           {item.policyTitle}
-          <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-50 group-hover:opacity-100" />
+          <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 opacity-50 transition-opacity group-hover:opacity-100" />
         </a>
         <div className="mt-1.5 text-xs sm:mt-2">
           <Link
             href={`/policies/${item.policyId}`}
-            className="text-primary hover:underline"
+            className="font-medium text-primary underline-offset-4 hover:underline"
           >
             Detail page
           </Link>
@@ -237,38 +237,49 @@ export default async function ThisWeekPage() {
       <div className="reveal">
         <nav
           aria-label="On this page"
-          className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[var(--rule-hair)] py-2.5 text-sm"
         >
-          <a href="#verified" className="text-primary underline underline-offset-4 hover:no-underline">
+          <a href="#verified" className="font-medium text-primary underline underline-offset-4 hover:no-underline">
             {verifiedCount} verified
           </a>
-          <a href="#legislation" className="text-primary underline underline-offset-4 hover:no-underline">
+          <a href="#legislation" className="font-medium text-primary underline underline-offset-4 hover:no-underline">
             {stages.length} legislative {stages.length === 1 ? 'stage' : 'stages'}
           </a>
-          <a href="#coming-up" className="text-primary underline underline-offset-4 hover:no-underline">
+          <a href="#coming-up" className="font-medium text-primary underline underline-offset-4 hover:no-underline">
             {upcomingCount} coming up
           </a>
         </nav>
-        <p className="mt-2 flex flex-wrap gap-x-4 font-mono text-[length:var(--type-label)] uppercase text-muted-foreground">
+        <p className="mt-2.5 flex flex-wrap gap-x-4 label text-muted-foreground tabular">
           {lastCollected ? <span>Last collected {lastCollected}</span> : null}
           {lastHealthy ? <span>Last fully healthy {lastHealthy}</span> : null}
         </p>
-        {stale && window ? <p role="status" className="mt-4 border-l-2 border-[var(--caution)] pl-3 text-sm">The latest {meta.lastUsableAt ? 'usable collection' : 'collection'} is from {dateLabel(window.end)}. This is a historical snapshot, not current weekly coverage. <Link href="/status" className="underline">Check source status</Link>.</p> : null}
+        {stale && window ? (
+          <p
+            role="status"
+            className="mt-4 rounded-[var(--radius-control)] border border-[var(--rule-hair)] border-l-[3px] border-l-[var(--caution)] bg-card px-4 py-3 text-sm leading-6 text-foreground"
+          >
+            The latest {meta.lastUsableAt ? 'usable collection' : 'collection'} is from {dateLabel(window.end)}. This is a historical snapshot, not current weekly coverage.{' '}
+            <Link href="/status" className="font-medium text-primary underline underline-offset-4 hover:no-underline">
+              Check source status
+            </Link>
+            .
+          </p>
+        ) : null}
       </div>
 
-      <section id="verified" className="mt-6 scroll-mt-20 sm:mt-8">
-        <h2 className="border-b border-[var(--rule-heavy)] py-2 label-caps font-medium">
+      <section id="verified" className="mt-7 scroll-mt-20 sm:mt-9">
+        <h2 className="flex items-center gap-2 border-t-2 border-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-2.5 label-caps font-medium text-foreground">
           Verified developments{' '}
-          <span className="ml-0.5 font-mono text-muted-foreground normal-case tracking-normal">
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-muted-foreground normal-case tracking-normal tabular">
             {verifiedCount}
           </span>
         </h2>
-        <p className="mt-2 max-w-3xl text-xs leading-5 text-muted-foreground">
+        <p className="mt-2.5 max-w-3xl text-xs leading-5 text-muted-foreground">
           {window ? `Detected ${dateLabel(window.start)} – ${dateLabel(window.end)}. ` : 'No usable collection timestamp is available. '}
           Editorially verified entries only. A detection date is not the date the instrument changed.
         </p>
         {weeklyDevelopments.length > 0 ? (
-          <div>
+          <div className="mt-2">
             {weeklyDevelopments.map((development) => (
               <DevelopmentRow
                 key={development.id}
@@ -278,8 +289,8 @@ export default async function ThisWeekPage() {
           </div>
         ) : (
           <div>
-            <div className="border-b border-border py-6">
-              <p className="text-sm font-medium">{window ? 'No verified developments in this window' : 'Weekly coverage unavailable'}</p>
+            <div className="border-b border-[var(--rule-hair)] py-6">
+              <p className="text-sm font-medium text-foreground">{window ? 'No verified developments in this window' : 'Weekly coverage unavailable'}</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 Detections appear here once an editor has verified them. Unverified leads stay in the{' '}
                 <Link href="/developments" className="text-primary underline underline-offset-4 hover:no-underline">
@@ -314,25 +325,25 @@ export default async function ThisWeekPage() {
       </section>
 
       <section id="legislation" className="mt-8 scroll-mt-20 sm:mt-10">
-        <h2 className="border-b border-[var(--rule-heavy)] py-2 label-caps font-medium">
+        <h2 className="flex items-center gap-2 border-t-2 border-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-2.5 label-caps font-medium text-foreground">
           In Parliament and on the register{' '}
-          <span className="ml-0.5 font-mono text-muted-foreground normal-case tracking-normal">
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-muted-foreground normal-case tracking-normal tabular">
             {stages.length}
           </span>
         </h2>
-        <p className="mt-2 max-w-3xl text-xs leading-5 text-muted-foreground">
+        <p className="mt-2.5 max-w-3xl text-xs leading-5 text-muted-foreground">
           {window ? `Stages dated ${dateLabel(window.start)} – ${dateLabel(window.end)}` : 'Stages'} for the bills, Acts
           and instruments in the register, each read from its official source and approved by an editor. Dated by the
           stage, not by when it was found.
         </p>
         {stages.length > 0 ? (
-          <div>
+          <div className="mt-2">
             {stages.map((entry) => (
               <EntryRow key={`${entry.record.id}-${entry.date}-${entry.label}`} entry={entry} />
             ))}
           </div>
         ) : (
-          <p className="border-b border-border py-6 text-sm text-muted-foreground">
+          <p className="border-b border-[var(--rule-hair)] py-6 text-sm text-muted-foreground">
             No tracked bill, Act or instrument moved in this window. Every one is on the{' '}
             <Link href="/legislation" className="text-primary underline underline-offset-4 hover:no-underline">
               legislation page
@@ -343,13 +354,13 @@ export default async function ThisWeekPage() {
       </section>
 
       <section id="coming-up" className="mt-8 scroll-mt-20 sm:mt-10">
-        <h2 className="border-b border-[var(--rule-heavy)] py-2 label-caps font-medium">
+        <h2 className="flex items-center gap-2 border-t-2 border-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-2.5 label-caps font-medium text-foreground">
           Coming up{' '}
-          <span className="ml-0.5 font-mono text-muted-foreground normal-case tracking-normal">
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-muted-foreground normal-case tracking-normal tabular">
             {upcomingCount}
           </span>
         </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+        <p className="mt-2.5 max-w-3xl text-sm leading-6 text-muted-foreground">
           From today, {dateLabel(now.getTime())} (Sydney): commencement dates
           and deadlines (consultation closing, compliance due and scheduled
           review dates) recorded for verified proposed, active or amended
@@ -357,7 +368,7 @@ export default async function ThisWeekPage() {
           day is not implied. Check the linked source before acting.
         </p>
         {upcoming.length > 0 ? (
-          <div>
+          <div className="mt-2">
             {upcoming.map((item) => (
               <UpcomingRow
                 key={`${item.policyId}-${item.dateType}-${item.date}`}
@@ -366,8 +377,8 @@ export default async function ThisWeekPage() {
             ))}
           </div>
         ) : (
-          <div className="border-b border-border py-10 text-center">
-            <p className="text-sm font-medium">
+          <div className="border-b border-[var(--rule-hair)] py-10 text-center">
+            <p className="text-sm font-medium text-foreground">
               No upcoming dates in the register
             </p>
             <p className="mt-2 text-xs text-muted-foreground">

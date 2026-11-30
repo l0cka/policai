@@ -9,13 +9,9 @@ export type CitingArticle = {
   publishedAt: string;
 };
 
-/**
- * Published analysis pieces that cite this register id.
- * Always renders: a quiet one-line empty state when none, no fake suggestions.
- */
 export function CitedInAnalysis({ articles }: { articles: CitingArticle[] }) {
   return (
-    <section aria-labelledby="cited-in-analysis" className="mt-8 max-w-[44rem]">
+    <section aria-labelledby="cited-in-analysis" className="mt-10 max-w-[44rem] border-t-2 border-[var(--rule-heavy)] pt-4">
       <h2 id="cited-in-analysis" className="section-title mb-3">
         Analysis citing this record
       </h2>
@@ -24,13 +20,13 @@ export function CitedInAnalysis({ articles }: { articles: CitingArticle[] }) {
           No published analysis cites this record yet.
         </p>
       ) : (
-        <ul>
+        <ul className="divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
           {articles.map((article) => (
-            <li key={article.slug} className="border-b border-border py-4 last:border-b-0">
+            <li key={article.slug} className="py-4">
               <AnalysisTierLabel type={article.type} />
               <Link
                 href={`/analysis/${article.slug}`}
-                className="mt-1 inline-block font-display text-base leading-snug hover:text-primary"
+                className="mt-1.5 inline-block font-display text-base leading-snug text-foreground hover:text-primary"
               >
                 {article.title}
               </Link>
