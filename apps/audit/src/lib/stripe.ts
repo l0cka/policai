@@ -1,0 +1,105 @@
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import type { PackScopeParams } from './catalog';
+import { PACK_PRODUCTS } from './pricing';
+
+export interface CreatePackCheckoutInput {
+  secretKey: string;
+  scope: PackScopeParams;
+  customerEmail: string;
+  successUrl: string;
+  cancelUrl: string;
+  fetchImpl?: typeof fetch;
+}
+
+export interface CheckoutSessionResult {
+  id: string;
+  url: string;
+}
+
+export function generateDownloadToken(): string {
+  return randomBytes(32).toString('base64url');
+}
+
+export function hashToken(token: string): string {
+  return createHash('sha256').update(token).digest('hex');
+}
+
+export async function createPackCheckoutSession(
+  input: CreatePackCheckoutInput,
+): Promise<CheckoutSessionResult> {
+  const product = PACK_PRODUCTS[input.scope.packKind];
+  const fetchImpl = input.fetchImpl ?? fetch;
+
+  const form = new URLSearchParams();
+  form.set('mode', 'payment');
+  form.set('customer_email', input.customerEmail);
+  form.set('success_url', input.successUrl);
+  form.set('cancel_url', input.cancelUrl);
+  form.set('automatic_tax[enabled]', 'true');
+  form.set('tax_id_collection[enabled]', 'true');
+  form.set('line_items[0][quantity]', '1');
+  form.set('line_items[0][price_data][currency]', 'aud');
+  form.set('line_items[0][price_data][unit_amount]', String(product.amountCentsAud));
+  form.set('line_items[0][price_data][tax_behavior]', 'inclusive');
+  form.set('line_items[0][price_data][product_data][name]', product.name);
+  form.set('line_items[0][price_data][product_data][description]', product.description);
+  form.set('metadata[pack_kind]', input.scope.packKind);
+  form.set('metadata[audiences]', input.scope.audiences.join(','));
+  form.set('metadata[jurisdictions]', input.scope.jurisdictions.join(','));
+  form.set('metadata[policy_ids]', input.scope.policyIds.join(','));
+
+  const response = await fetchImpl('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${input.secretKey}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: form.toString(),
+  });
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    throw new Error(`Stripe Checkout error (${response.status}): ${detail}`);
+  }
+
+  const payload = (await response.json()) as { id?: string; url?: string };
+  if (!payload.id || !payload.url) {
+    throw new Error('Stripe Checkout response missing session id or url');
+  }
+
+  return { id: payload.id, url: payload.url };
+}
+
+export function verifyStripeWebhookSignature(
+  rawBody: string,
+  signatureHeader: string | null,
+  webhookSecret: string,
+  nowSeconds: number = Math.floor(Date.now() / 1000),
+  toleranceSeconds = 300,
+): boolean {
+  if (!signatureHeader) return false;
+  const parts = signatureHeader.split(',').map((segment) => segment.trim());
+  const timestampPart = parts.find((segment) => segment.startsWith('t='));
+  const signatures = parts
+    .filter((segment) => segment.startsWith('v1='))
+    .map((segment) => segment.slice(3));
+
+  if (!timestampPart || signatures.length === 0) return false;
+  const timestamp = Number(timestampPart.slice(2));
+  if (!Number.isFinite(timestamp)) return false;
+  if (Math.abs(nowSeconds - timestamp) > toleranceSeconds) return false;
+
+  const expected = createHmac('sha256', webhookSecret)
+    .update(`${timestamp}.${rawBody}`)
+    .digest('hex');
+  const expectedBuf = Buffer.from(expected, 'hex');
+
+  return signatures.some((sig) => {
+    if (sig.length !== expected.length) return false;
+    try {
+      return timingSafeEqual(expectedBuf, Buffer.from(sig, 'hex'));
+    } catch {
+      return false;
+    }
+  });
+}
