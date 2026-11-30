@@ -1817,5 +1817,95 @@
       "reviewedBy": "Daniel Alkurdi",
       "reviewedAt": "2026-11-02"
     }
+  },
+  {
+    "policyId": "art-generative-ai-practice-direction",
+    "kind": "rule",
+    "legalForce": "binding",
+    "appliesTo": [
+      "court_user"
+    ],
+    "scope": {
+      "quote": "The Administrative Review Tribunal (Common Procedures) Practice Direction 2026 prohibits the use of cameras and audio or video recording or transmission devices (including an Artificial Intelligence (AI) agent) in Tribunal case events without the express permission of the Presiding Member or Registrar.",
+      "pinpoint": "paragraph 1.8, Note 3",
+      "url": "https://www.art.gov.au/sites/default/files/2026-08/Administrative%20Review%20Tribunal%20%28Generative%20AI%29%20Practice%20Direction.pdf"
+    },
+    "review": {
+      "status": "draft",
+      "draftedBy": "Antigravity (agent)",
+      "draftedAt": "2026-11-30"
+    }
+  },
+  {
+    "policyId": "fwc-genai-guidance-note",
+    "kind": "rule",
+    "legalForce": "expectation",
+    "appliesTo": [
+      "court_user"
+    ],
+    "scope": {
+      "quote": "This Guidance Note applies when you use GenAI to help you create, write, edit, modify or otherwise prepare an application to the Commission or any other document to be lodged in a Commission case.",
+      "pinpoint": "paragraph 6",
+      "url": "https://www.fwc.gov.au/documents/resources/guidance-note-use-of-generative-ai-in-commission-cases.pdf"
+    },
+    "review": {
+      "status": "draft",
+      "draftedBy": "Antigravity (agent)",
+      "draftedAt": "2026-11-30"
+    }
+  },
+  {
+    "policyId": "qld-courts-genai-guidelines-non-lawyers",
+    "kind": "rule",
+    "legalForce": "expectation",
+    "appliesTo": [
+      "court_user"
+    ],
+    "scope": {
+      "quote": "Before using Generative AI chatbots (or any other AI tool) make sure you have a basic understanding of their capabilities and their limitations.",
+      "pinpoint": "section 1",
+      "url": "https://www.courts.qld.gov.au/__data/assets/pdf_file/0010/867502/artificial-intelligence-guidelines-for-non-lawyers.pdf"
+    },
+    "review": {
+      "status": "draft",
+      "draftedBy": "Antigravity (agent)",
+      "draftedAt": "2026-11-30"
+    }
+  },
+  {
+    "policyId": "qld-courts-genai-guidelines-judicial-officers",
+    "kind": "rule",
+    "legalForce": "expectation",
+    "appliesTo": [
+      "judicial_officer"
+    ],
+    "scope": {
+      "quote": "Any use of Generative AI tools by judicial officers and their staff must be consistent with the fulfilment of the judiciary’s obligation to do equal justice to all persons according to law, including by facilitating the just and expeditious resolution of civil and criminal proceedings in accordance with applicable substantive and procedural law.",
+      "pinpoint": "paragraph [1]",
+      "url": "https://www.courts.qld.gov.au/__data/assets/pdf_file/0004/890428/the-use-of-generative-ai-guidelines-for-judicial-officers.pdf"
+    },
+    "review": {
+      "status": "draft",
+      "draftedBy": "Antigravity (agent)",
+      "draftedAt": "2026-11-30"
+    }
+  },
+  {
+    "policyId": "sa-courts-gen-ai-self-represented-info",
+    "kind": "rule",
+    "legalForce": "expectation",
+    "appliesTo": [
+      "court_user"
+    ],
+    "scope": {
+      "quote": "You should familiarise yourself with these guidelines to ensure that if you use Gen AI to assist you in conducting your case, you do not breach any obligations you may owe to the Courts, to the other parties, or under other laws such as laws relating to confidentiality.",
+      "pinpoint": "Introduction, third paragraph",
+      "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796"
+    },
+    "review": {
+      "status": "draft",
+      "draftedBy": "Antigravity (agent)",
+      "draftedAt": "2026-11-30"
+    }
   }
 ]
