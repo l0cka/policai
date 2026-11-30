@@ -1,5 +1,40 @@
 [
   {
+    "id": "dev-artificial-intelligence-ai-7fg3es",
+    "title": "Artificial Intelligence (AI)",
+    "url": "https://www.nsw.gov.au/nsw-government/digital-nsw/strategy-policy-assurance/artificial-intelligence",
+    "sourceId": "nsw-digital-ai",
+    "sourceName": "Digital NSW — artificial intelligence",
+    "jurisdiction": "nsw",
+    "publishedAt": "2026-06-30",
+    "publishedAtPrecision": "day",
+    "detectedAt": "2026-11-30T19:32:04.700Z",
+    "summary": "Artificial Intelligence (AI) Strategy, policy and practical resources guiding Artificial Intelligence in government. Message from the MinisterArtificial Intelligence (AI) is transforming how we work and the government services we provide for the people of NSW. It presents significant opportunities to enhance productivity, drive economic growth, and improve the way we live and work. While the NSW Government must be ready to embrace these opportunities, we must do so in a safe, ethical, and responsible way. Transparency about the information and approaches we use is also critical to maintaining ",
+    "relevanceScore": 0.56,
+    "classification": "ai",
+    "assessment": {
+      "method": "ai",
+      "promptVersion": "clef-noul-v5",
+      "assessedAt": "2026-11-30T19:32:04.700Z"
+    },
+    "verification": {
+      "status": "needs_review",
+      "source": {
+        "url": "https://www.nsw.gov.au/nsw-government/digital-nsw/strategy-policy-assurance/artificial-intelligence",
+        "finalUrl": "https://www.nsw.gov.au/nsw-government/digital-nsw/strategy-policy-assurance/artificial-intelligence",
+        "retrievedAt": "2026-11-30T19:32:04.700Z",
+        "contentType": "text/html",
+        "contentHash": "9ee481fac744abe6b0f485ca85688b9c06151d1af8a5dea7001e11acc5954b6b",
+        "etag": "\"1796067218\"",
+        "lastModified": "Mon, 30 Nov 2026 19:33:38 GMT",
+        "title": "Artificial Intelligence (AI)",
+        "publishedAt": "2026-06-30",
+        "publishedAtPrecision": "day"
+      }
+    },
+    "status": "detected"
+  },
+  {
     "id": "dev-new-guidance-on-open-weight-ai-models-1qxdwx",
     "title": "New guidance on open-weight AI models",
     "url": "https://www.cyber.gov.au/news/new-guidance-on-open-weight-ai-models?ref=search",
