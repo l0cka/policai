@@ -16,6 +16,7 @@ export const CANONICAL = join(root, 'design/tokens.css');
 export const COPIES = [
   join(root, 'src/app/design-tokens.css'),
   join(root, 'apps/probono/dashboard/app/design-tokens.css'),
+  join(root, 'apps/audit/src/app/design-tokens.css'),
 ];
 
 const HEADER =

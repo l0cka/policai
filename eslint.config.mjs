@@ -25,8 +25,9 @@ const eslintConfig = defineConfig([
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Pro Bono has independent dependencies and checks.
+    // Child applications have independent dependencies and checks.
     "apps/probono/**",
+    "apps/audit/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     ".vercel/**",
