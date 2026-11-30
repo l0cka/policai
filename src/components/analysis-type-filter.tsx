@@ -16,17 +16,17 @@ const FILTERS = [
 
 export function AnalysisTypeNav({ active }: { active?: ArticleType }) {
   return (
-    <nav aria-label="Filter by format" className="flex flex-wrap gap-2 border-b border-[var(--rule-heavy)] pb-3">
+    <nav aria-label="Filter by format" className="flex flex-wrap gap-2 border-b border-[var(--rule-heavy)] pb-3.5">
       {FILTERS.map((filter) => (
         <Link
           key={filter.href}
           href={filter.href}
           aria-current={filter.type === active ? 'page' : undefined}
           className={cn(
-            'inline-flex min-h-9 items-center rounded-md border px-3 text-xs font-medium',
+            'inline-flex min-h-11 items-center rounded-[var(--radius-control)] border px-3.5 text-xs font-medium transition-colors duration-[var(--dur-fast)]',
             filter.type === active
               ? 'border-primary bg-primary text-primary-foreground'
-              : 'border-border text-muted-foreground hover:text-foreground',
+              : 'border-border bg-card text-muted-foreground hover:border-[var(--rule)] hover:text-foreground',
           )}
         >
           {filter.label}
@@ -36,10 +36,6 @@ export function AnalysisTypeNav({ active }: { active?: ArticleType }) {
   );
 }
 
-/**
- * The page is prerendered with every article, so ?type= filters in the
- * browser: articles of other formats are hidden by their data-article-type.
- */
 export function AnalysisTypeFilter({ publishedTypes }: { publishedTypes: ArticleType[] }) {
   const requested = useSearchParams().get('type');
   const type = requested && isArticleType(requested) ? requested : undefined;

@@ -48,47 +48,61 @@ export default async function AnalysisPage() {
 
       {articles.length > 0 ? (
         <div>
-          {articles.map((article, index) => (
-            <article
-              key={article.slug}
-              data-article-type={article.type}
-              className={cn(
-                'grid gap-2 border-b border-[var(--rule-hair)] py-[var(--space-6)] transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-[var(--space-8)] lg:grid-cols-[8rem_minmax(0,40rem)] lg:justify-start',
-                article.image && 'sm:grid-cols-[8rem_minmax(0,1fr)_10rem] lg:grid-cols-[8rem_minmax(0,40rem)_10rem]',
-              )}
-            >
-              <p className="label text-muted-foreground tabular">
-                <ArticleDate date={article.publishedAt} />
-              </p>
-              <div className="min-w-0">
-                <ArticleTypeLabel type={article.type} />
-                <h2 className="mt-2">
-                  <Link href={`/analysis/${article.slug}`} className="record-title hover:text-primary">
-                    {article.title}
+          {articles.map((article, index) => {
+            const isLead = index === 0;
+            return (
+              <article
+                key={article.slug}
+                data-article-type={article.type}
+                className={cn(
+                  '-mx-3 grid gap-3 rounded-[var(--radius-control)] px-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-8 lg:grid-cols-[8rem_minmax(0,40rem)] lg:justify-start',
+                  isLead
+                    ? 'border-b border-[var(--rule)] py-7 sm:py-8'
+                    : 'border-b border-[var(--rule-hair)] py-[var(--space-6)]',
+                  article.image && 'sm:grid-cols-[8rem_minmax(0,1fr)_10rem] lg:grid-cols-[8rem_minmax(0,40rem)_10rem]',
+                )}
+              >
+                <p className="label pt-0.5 text-muted-foreground tabular">
+                  <ArticleDate date={article.publishedAt} />
+                </p>
+                <div className="min-w-0">
+                  <ArticleTypeLabel type={article.type} />
+                  <h2 className="mt-2">
+                    <Link
+                      href={`/analysis/${article.slug}`}
+                      className={cn(
+                        'transition-colors hover:text-primary',
+                        isLead
+                          ? 'font-display text-[1.4rem] font-normal leading-tight tracking-[-0.01em] text-foreground sm:text-[1.6rem]'
+                          : 'record-title text-foreground',
+                      )}
+                    >
+                      {article.title}
+                    </Link>
+                  </h2>
+                  <p className={cn('mt-1.5 max-w-3xl text-muted-foreground', isLead ? 'text-[0.9375rem] leading-6' : 'text-sm leading-6')}>
+                    {article.summary}
+                  </p>
+                  <p className="mt-2.5 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
+                    <Byline />
+                    {article.updatedAt ? <ArticleDate label="Updated" date={article.updatedAt} /> : null}
+                    {article.sourceUnderReview ? (
+                      <span className="text-[var(--caution)]">Source under review</span>
+                    ) : null}
+                  </p>
+                </div>
+                {article.image ? (
+                  <Link href={`/analysis/${article.slug}`} tabIndex={-1} aria-hidden="true" className="order-first sm:order-last">
+                    <ArticleThumbnail
+                      image={article.image}
+                      sizes="(min-width: 640px) 160px, 100vw"
+                      priority={index === articles.findIndex((candidate) => candidate.image)}
+                    />
                   </Link>
-                </h2>
-                <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
-                  {article.summary}
-                </p>
-                <p className="mt-2 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
-                  <Byline />
-                  {article.updatedAt ? <ArticleDate label="Updated" date={article.updatedAt} /> : null}
-                  {article.sourceUnderReview ? (
-                    <span className="text-[var(--caution)]">Source under review</span>
-                  ) : null}
-                </p>
-              </div>
-              {article.image ? (
-                <Link href={`/analysis/${article.slug}`} tabIndex={-1} aria-hidden="true" className="order-first sm:order-last">
-                  <ArticleThumbnail
-                    image={article.image}
-                    sizes="(min-width: 640px) 160px, 100vw"
-                    priority={index === articles.findIndex((candidate) => candidate.image)}
-                  />
-                </Link>
-              ) : null}
-            </article>
-          ))}
+                ) : null}
+              </article>
+            );
+          })}
         </div>
       ) : (
         <div className="border-b border-border py-10 text-center">
