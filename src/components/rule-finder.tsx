@@ -2,8 +2,10 @@
 
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import { CopyTextButton } from '@/components/copy-text-button';
 import { addFollow, emptyFollows, readFollows, subscribeFollows } from '@/lib/follows';
 import { jurisdictionRailStyle } from '@/lib/jurisdiction-accent';
+import { formatFoundRulesMarkdown } from '@/lib/rule-finder/export';
 import {
   decodeAnswers,
   encodeAnswers,
@@ -191,16 +193,22 @@ function FinderResults({
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         {found.length > 0 ? (
-          <button
-            type="button"
-            disabled={allFollowed}
-            onClick={() => {
-              for (const { policy } of found) addFollow({ kind: 'policy', id: policy.id });
-            }}
-            className="inline-flex min-h-11 items-center rounded bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
-          >
-            {allFollowed ? 'Following all of these' : `Follow all ${found.length}`}
-          </button>
+          <>
+            <button
+              type="button"
+              disabled={allFollowed}
+              onClick={() => {
+                for (const { policy } of found) addFollow({ kind: 'policy', id: policy.id });
+              }}
+              className="inline-flex min-h-11 items-center rounded bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
+            >
+              {allFollowed ? 'Following all of these' : `Follow all ${found.length}`}
+            </button>
+            <CopyTextButton
+              text={formatFoundRulesMarkdown(groups, answers)}
+              label="Copy matching rules as Markdown"
+            />
+          </>
         ) : null}
         <button type="button" onClick={onRestart} className="text-sm text-primary underline underline-offset-4">
           Start again

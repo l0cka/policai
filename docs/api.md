@@ -115,6 +115,20 @@ Policai record URL. A record with no editorial review since publication says
 so explicitly. Records that are not public return the same JSON 404 as
 `GET /api/policies/{id}`.
 
+### Rule finder and analysis filters
+
+`GET /api/rule-finder` accepts `who` (comma-separated audience keys from `src/lib/rule-finder/scope.ts`) and `j` (comma-separated state or territory jurisdiction codes). It returns reviewed rules over verified public register records, grouped by legal force.
+
+```bash
+curl 'https://policai.org/api/rule-finder?who=privacy_act_entity&j=nsw,vic'
+```
+
+`GET /api/analysis` returns metadata for published analysis pieces (excluding raw Markdown bodies). It accepts `type` (`weekly_briefing`, `instrument_note`, or `explainer`), `citing` (a policy id), and `search` (up to 200 characters).
+
+```bash
+curl 'https://policai.org/api/analysis?type=instrument_note&search=DTA'
+```
+
 ### Status fields
 
 `GET /api/status` returns the last run's health in `collection`. It also returns two per-source freshness counts, computed from each source's last *completed* check in `data/watch-state.json`:

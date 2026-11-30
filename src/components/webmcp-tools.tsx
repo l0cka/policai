@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
+import { STATE_JURISDICTIONS } from '@/lib/rule-finder/questions';
+import { AUDIENCES } from '@/lib/rule-finder/scope';
 import {
   COURT_REQUIREMENT_MODALITIES,
   JURISDICTIONS,
@@ -313,6 +315,64 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           options?.signal,
         );
         return { total: developments.length, developments };
+      },
+    },
+    {
+      name: 'find_rules',
+      title: 'Find Australian AI rules by organisation profile',
+      description:
+        'Return verified Policai register instruments whose reviewed scope names the given audiences and state or territory jurisdictions, grouped by legal force.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          audiences: {
+            type: 'array',
+            items: { type: 'string', enum: AUDIENCES.map(({ key }) => key) },
+          },
+          jurisdictions: {
+            type: 'array',
+            items: { type: 'string', enum: [...STATE_JURISDICTIONS] },
+          },
+        },
+        additionalProperties: false,
+      },
+      annotations: { readOnlyHint: true, untrustedContentHint: true },
+      execute: async (input, options) => {
+        assertAllowedKeys(input, ['audiences', 'jurisdictions']);
+        const params = new URLSearchParams();
+        if (input.audiences !== undefined) {
+          if (!Array.isArray(input.audiences)) {
+            throw new TypeError('audiences must be an array of audience keys');
+          }
+          const allowed = new Set<string>(AUDIENCES.map(({ key }) => key));
+          const list = input.audiences.map((value) => {
+            if (typeof value !== 'string' || !allowed.has(value)) {
+              throw new TypeError(`Invalid audience: ${String(value)}`);
+            }
+            return value;
+          });
+          if (list.length > 0) params.set('who', list.join(','));
+        }
+        if (input.jurisdictions !== undefined) {
+          if (!Array.isArray(input.jurisdictions)) {
+            throw new TypeError('jurisdictions must be an array of state or territory keys');
+          }
+          const allowed = new Set<string>(STATE_JURISDICTIONS);
+          const list = input.jurisdictions.map((value) => {
+            if (typeof value !== 'string' || !allowed.has(value)) {
+              throw new TypeError(`Invalid jurisdiction: ${String(value)}`);
+            }
+            return value;
+          });
+          if (list.length > 0) params.set('j', list.join(','));
+        }
+        const query = params.toString();
+        const groups = await fetchApi<unknown[]>(
+          query ? `/api/rule-finder?${query}` : '/api/rule-finder',
+          fetchImpl,
+          options?.signal,
+        );
+        return { groups };
       },
     },
   ];
