@@ -68,22 +68,20 @@
   --focus-ring-color: var(--ring);
 
   /* -------------------------------------------------- semantic colour -- */
-  --background: light-dark(#f8f7f3, #151b18);
-  --foreground: light-dark(#202822, #eef0e9);
-  --card: light-dark(#fffefa, #1b231e);
-  --popover: light-dark(#fffefa, #1b231e);
+  --background: light-dark(#f7f5ef, #131916);
+  --foreground: light-dark(#1b241e, #eef1ea);
+  --card: light-dark(#fffefb, #1a221d);
+  --popover: light-dark(#fffefb, #1c2520);
   --primary: light-dark(#245847, #a3cfb3);
   --primary-foreground: light-dark(#ffffff, #151b18);
-  --muted: light-dark(#eeeee7, #27302a);
-  --muted-foreground: light-dark(#606760, #b0bbb1);
-  --border: light-dark(#dcded6, #38443b);
+  --muted: light-dark(#eceae1, #232c26);
+  --muted-foreground: light-dark(#566058, #aeb9b0);
+  --border: light-dark(#d6d7cd, #344138);
   --input: light-dark(#9da89c, #6b796e);
   --ring: light-dark(#245847, #a3cfb3);
-  /* Hover fill for list and table rows. */
-  --row-hover: light-dark(#eeeee7, #202c23);
+  --row-hover: light-dark(#efede4, #1e2a23);
 
   --trust: light-dark(#146b5a, #65d2b4);
-  /* AA-contrast caution ink (4.5:1 on paper). */
   --caution: light-dark(#8f5d12, #e7b96c);
   --alarm: light-dark(#b42318, #ff8175);
 
@@ -100,15 +98,13 @@
   --selected-fg: var(--primary-foreground);
   --selected-border: var(--primary);
 
-  /* Print-style rule weights: hairline, rule, heavy. */
-  --rule-hair: light-dark(rgba(16, 33, 58, 0.14), rgba(237, 242, 247, 0.13));
-  --rule: light-dark(rgba(16, 33, 58, 0.28), rgba(237, 242, 247, 0.24));
-  --rule-heavy: light-dark(rgba(16, 33, 58, 0.62), rgba(237, 242, 247, 0.5));
+  --rule-hair: light-dark(rgba(27, 36, 30, 0.12), rgba(238, 241, 234, 0.12));
+  --rule: light-dark(rgba(27, 36, 30, 0.26), rgba(238, 241, 234, 0.24));
+  --rule-heavy: light-dark(rgba(27, 36, 30, 0.62), rgba(238, 241, 234, 0.52));
 
-  /* Depth comes from ink on paper, not from drop shadows. */
-  --shadow-raise: light-dark(0 1px 2px rgba(16, 33, 58, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4));
+  --shadow-raise: light-dark(0 1px 2px rgba(27, 36, 30, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4));
   --shadow-lift: light-dark(
-    0 10px 24px -14px rgba(16, 33, 58, 0.4),
+    0 10px 24px -14px rgba(27, 36, 30, 0.36),
     0 12px 28px -16px rgba(0, 0, 0, 0.8)
   );
 

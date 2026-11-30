@@ -8,7 +8,6 @@ import {
   ChevronsUpDown,
 } from 'lucide-react';
 import {
-  getJurisdictionName,
   getPolicyDateTypeName,
   getPolicyTypeName,
   getPrimaryPolicyDate,
@@ -34,17 +33,20 @@ function PolicyCard({
   const primaryDate = getPrimaryPolicyDate(policy);
 
   return (
-    <article className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 border-b border-border py-5 sm:gap-x-6">
+    <article
+      style={jurisdictionRailStyle(policy.jurisdiction)}
+      className="ink-rail grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 border-b border-[var(--rule-hair)] py-5 pl-3 -ml-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:gap-x-6 sm:px-3"
+    >
       <div className="min-w-0">
-        <p className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-          <span>{getJurisdictionName(policy.jurisdiction)}</span>
-          <span aria-hidden="true">/</span>
+        <p className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 label text-muted-foreground">
+          <JurisdictionMark jurisdiction={policy.jurisdiction} />
+          <span aria-hidden="true" className="opacity-50">/</span>
           <span>{getPolicyTypeName(policy.type)}</span>
         </p>
         <h3 className="record-title">
           <Link
             href={`/policies/${policy.id}`}
-            className="text-foreground hover:text-primary hover:underline"
+            className="text-foreground underline-offset-4 transition-colors duration-[var(--dur-fast)] hover:text-primary hover:underline"
           >
             {policy.title}
           </Link>
@@ -61,17 +63,17 @@ function PolicyCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Official source for ${policy.title}`}
-            className="inline-flex min-h-11 items-center text-xs text-primary underline underline-offset-4"
+            className="inline-flex min-h-11 items-center text-xs font-medium text-primary underline underline-offset-4 hover:no-underline"
           >
             Official source ↗
           </a>
         </div>
       </div>
-      <div className="flex max-w-28 flex-col items-end gap-3 text-right">
+      <div className="flex max-w-32 flex-col items-end gap-2 text-right">
         <StatusPill status={policy.status} dates={policy.dates} />
-        <span className="mt-1 text-xs leading-5">
+        <span className="mt-1 font-mono text-[length:var(--type-label)] uppercase leading-4 text-muted-foreground tabular">
           {formatPolicyDate(primaryDate, { short: true })}
-          <span className="block text-xs text-muted-foreground">
+          <span className="mt-0.5 block opacity-85">
             {getPolicyDateTypeName(primaryDate.type)}
           </span>
         </span>
@@ -112,12 +114,18 @@ export function PolicyTable({
 
   if (paged.length === 0) {
     return (
-      <div className="border-y border-border py-14 text-center">
+      <div className="border-y border-[var(--rule-hair)] py-14 text-center">
         <p className="section-title">Nothing matches those filters</p>
         <p className="mt-2 text-sm text-muted-foreground">
           Remove a filter or search for a broader term.
         </p>
-        <button type="button" onClick={onReset} className="mt-4 min-h-11 rounded border border-input px-4 text-sm text-primary">Reset the register</button>
+        <button
+          type="button"
+          onClick={onReset}
+          className="mt-4 min-h-11 rounded-[var(--radius-control)] border border-[var(--rule)] bg-card px-4 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-secondary"
+        >
+          Reset the register
+        </button>
       </div>
     );
   }
@@ -143,7 +151,7 @@ export function PolicyTable({
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full table-fixed">
             <thead>
-              <tr className="border-y border-[var(--rule-heavy)]">
+              <tr className="border-y border-[var(--rule-heavy)] bg-muted/35">
                 {(
                   [
                     ['title', 'Policy', 'w-[32%] pl-3'],
@@ -210,42 +218,42 @@ export function PolicyTable({
                   <tr
                     key={policy.id}
                     style={jurisdictionRailStyle(policy.jurisdiction)}
-                    className="group/row content-auto border-b border-border transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)]"
+                    className="group/row content-auto border-b border-[var(--rule-hair)] transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)]"
                   >
-                    <td className="ink-rail py-3 pl-3 pr-5 align-top">
+                    <td className="ink-rail py-3.5 pl-3 pr-5 align-top">
                       <Link
                         href={`/policies/${policy.id}`}
-                        className="font-display text-base leading-6 text-primary hover:underline"
+                        className="font-display text-base leading-6 text-foreground underline-offset-4 transition-colors duration-[var(--dur-fast)] group-hover/row:text-primary hover:underline"
                       >
                         {policy.title}
                       </Link>
-                      <p className="mt-1 line-clamp-2 max-w-xl text-xs leading-4 text-muted-foreground">
+                      <p className="mt-1 line-clamp-2 max-w-xl text-xs leading-5 text-muted-foreground">
                         {policy.description}
                       </p>
                     </td>
-                    <td className="py-3 pr-3 align-top text-xs leading-5 text-muted-foreground">
+                    <td className="py-3.5 pr-3 align-top text-xs leading-5 text-muted-foreground">
                       <JurisdictionMark jurisdiction={policy.jurisdiction} />
                     </td>
-                    <td className="py-3 pr-3 align-top text-xs leading-5 text-muted-foreground">
+                    <td className="py-3.5 pr-3 align-top text-xs leading-5 text-muted-foreground">
                       {getPolicyTypeName(policy.type)}
                     </td>
-                    <td className="py-3 pr-3 align-top">
+                    <td className="py-3.5 pr-3 align-top">
                       <StatusPill status={policy.status} dates={policy.dates} />
                     </td>
-                    <td className="py-3 pr-3 align-top font-mono text-[length:var(--type-label)] font-medium uppercase leading-4 text-muted-foreground">
+                    <td className="py-3.5 pr-3 align-top font-mono text-[length:var(--type-label)] font-medium uppercase leading-4 text-muted-foreground tabular">
                       {formatPolicyDate(primaryDate, { short: true })}
-                      <span className="block">
+                      <span className="mt-0.5 block opacity-85">
                         {getPolicyDateTypeName(primaryDate.type)}
                       </span>
                     </td>
-                    <td className="py-3 align-top">
+                    <td className="py-3.5 align-top">
                       <SourceState verification={policy.verification} />
                     </td>
-                    <td className="py-3 align-top">
+                    <td className="py-3.5 align-top">
                       <Link
                         href={`/policies/${policy.id}`}
                         aria-label={`View ${policy.title}`}
-                        className="text-primary"
+                        className="text-muted-foreground transition-colors group-hover/row:text-primary"
                       >
                         <ArrowRight className="h-4 w-4 transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-quint)] group-hover/row:translate-x-1" />
                       </Link>
@@ -259,8 +267,8 @@ export function PolicyTable({
       )}
 
       {totalPages > 1 ? (
-        <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-          <span className="font-mono text-[length:var(--type-label)] text-muted-foreground">
+        <div className="mt-5 flex items-center justify-between border-t border-[var(--rule-hair)] pt-4">
+          <span className="label text-muted-foreground tabular">
             Page {safePage} of {totalPages}
           </span>
           <div className="flex gap-2">
@@ -268,7 +276,7 @@ export function PolicyTable({
               type="button"
               onClick={() => changePage(safePage - 1)}
               disabled={safePage === 1}
-              className="min-h-11 rounded-md border border-border px-4 text-xs font-medium transition-colors duration-[var(--dur-fast)] hover:bg-muted disabled:opacity-35 disabled:hover:bg-transparent"
+              className="min-h-11 rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-card px-4 text-xs font-medium text-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] hover:bg-muted disabled:opacity-35 disabled:hover:border-[var(--rule-hair)] disabled:hover:bg-card"
             >
               Previous
             </button>
@@ -276,7 +284,7 @@ export function PolicyTable({
               type="button"
               onClick={() => changePage(safePage + 1)}
               disabled={safePage >= totalPages}
-              className="min-h-11 rounded-md border border-border px-4 text-xs font-medium transition-colors duration-[var(--dur-fast)] hover:bg-muted disabled:opacity-35 disabled:hover:bg-transparent"
+              className="min-h-11 rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-card px-4 text-xs font-medium text-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] hover:bg-muted disabled:opacity-35 disabled:hover:border-[var(--rule-hair)] disabled:hover:bg-card"
             >
               Next
             </button>

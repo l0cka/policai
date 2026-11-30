@@ -49,14 +49,12 @@ export function FilterControls({
       </div>
 
       {groups.map((group) => (
-        // The rule sits on a wrapper rather than the fieldset: a <legend> is
-        // painted inside its fieldset's top border and would cut through it.
         <div
           key={group.id}
-          className="border-t border-border pt-4 first:border-t-0 first:pt-0"
+          className="border-t border-[var(--rule-hair)] pt-4 first:border-t-0 first:pt-0"
         >
           <fieldset>
-            <legend className="mb-3 text-sm font-medium">{group.label}</legend>
+            <legend className="mb-3 label-caps font-medium text-foreground">{group.label}</legend>
             <div className="space-y-1">
               {group.options.map((option) => {
                 const checked = group.selectedValues.includes(option.value);
@@ -64,10 +62,10 @@ export function FilterControls({
                   <label
                     key={option.value}
                     className={cn(
-                      'group -mx-2 flex min-h-8 cursor-pointer items-start gap-2.5 rounded px-2 py-1 text-sm transition-colors duration-[var(--dur-fast)]',
+                      'group -mx-2 flex min-h-8 cursor-pointer items-start gap-2.5 rounded-[var(--radius-control)] px-2 py-1 text-sm transition-colors duration-[var(--dur-fast)]',
                       checked
-                        ? 'text-foreground'
-                        : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
+                        ? 'bg-secondary/50 font-medium text-foreground'
+                        : 'text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground',
                     )}
                   >
                     <input
@@ -81,7 +79,7 @@ export function FilterControls({
                         'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border transition-all duration-[var(--dur-fast)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--ring)]',
                         checked
                           ? 'border-primary bg-primary text-primary-foreground'
-                          : 'border-input bg-background group-hover:border-foreground/50',
+                          : 'border-[var(--rule)] bg-card group-hover:border-primary/60',
                       )}
                       aria-hidden="true"
                     >
@@ -94,7 +92,7 @@ export function FilterControls({
                       />
                     </span>
                     <span className="flex-1 leading-5">{option.label}</span>
-                    <span className="mt-0.5 font-mono text-[length:var(--type-label)] font-medium tabular-nums text-muted-foreground/75">
+                    <span className="mt-0.5 font-mono text-[length:var(--type-label)] font-medium tabular-nums text-muted-foreground">
                       {option.count}
                     </span>
                   </label>

@@ -30,12 +30,9 @@ import { cn } from '@/lib/utils';
 
 interface PolicyBrowserProps {
   policies: RegisterPolicy[];
-  /** Upcoming recorded dates from public records, soonest first. */
   upcomingDates?: UpcomingPolicyDate[];
-  /** Server-rendered upcoming-deadlines rail, placed in the overview column. */
   deadlinesRail?: ReactNode;
   analysisHero?: ReactNode;
-  /** The Sydney calendar day (YYYY-MM-DD) countdowns are measured from. */
   today?: string;
 }
 
@@ -54,7 +51,7 @@ function ViewToggle({
 }) {
   return (
     <div
-      className="inline-flex h-11 rounded-md border border-input"
+      className="inline-flex h-11 overflow-hidden rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-card"
       role="group"
       aria-label="Policy view"
     >
@@ -63,10 +60,10 @@ function ViewToggle({
         onClick={() => onChange('table')}
         aria-pressed={value === 'table'}
         className={cn(
-          'inline-flex min-w-20 items-center justify-center gap-2 px-3 text-xs font-medium transition-colors',
+          'inline-flex min-w-20 items-center justify-center gap-2 px-3 text-xs font-medium transition-colors duration-[var(--dur-fast)]',
           value === 'table'
-            ? 'bg-muted text-foreground'
-            : 'text-muted-foreground hover:text-foreground',
+            ? 'bg-[var(--selected-bg)] text-[var(--selected-fg)]'
+            : 'text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground',
         )}
       >
         <Table2 className="h-4 w-4" strokeWidth={1.8} />
@@ -77,10 +74,10 @@ function ViewToggle({
         onClick={() => onChange('list')}
         aria-pressed={value === 'list'}
         className={cn(
-          'inline-flex min-w-20 items-center justify-center gap-2 border-l border-input px-3 text-xs font-medium transition-colors',
+          'inline-flex min-w-20 items-center justify-center gap-2 border-l border-[var(--rule-hair)] px-3 text-xs font-medium transition-colors duration-[var(--dur-fast)]',
           value === 'list'
-            ? 'bg-muted text-foreground'
-            : 'text-muted-foreground hover:text-foreground',
+            ? 'bg-[var(--selected-bg)] text-[var(--selected-fg)]'
+            : 'text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground',
         )}
       >
         <List className="h-4 w-4" strokeWidth={1.8} />
@@ -212,7 +209,7 @@ export function PolicyBrowser({
       ?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const jurisdictionShortcuts = (className: string) =>
+  const jurisdictionShortcuts = (className: string, countClassName: string) =>
     filterGroups[0].options.map((option) => (
       <button
         key={option.value}
@@ -222,21 +219,21 @@ export function PolicyBrowser({
         className={className}
       >
         <span>{option.label}</span>
-        <span className="tabular-nums">{option.count}</span>
+        <span className={countClassName}>{option.count}</span>
       </button>
     ));
 
   return (
-    <div className="editorial-register container mx-auto px-4 py-7 sm:px-6 lg:px-8">
+    <div className="editorial-register container mx-auto px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       {analysisHero}
-      <div className="mb-5">
+      <div className="mb-4">
         <h1 className="register-title">Australian AI policy.</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
+        <p className="mt-2 max-w-[60ch] text-sm leading-6 text-muted-foreground">
           Find Australian AI policies, regulation and court guidance. Go
           straight to the source.
         </p>
       </div>
-      <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_232px]">
+      <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_240px] xl:gap-10">
         <section
           id="policy-register"
           aria-labelledby="policy-register-heading"
@@ -247,9 +244,9 @@ export function PolicyBrowser({
             <label className="sr-only" htmlFor="register-search">
               Search policies, agencies or topics
             </label>
-            <div className="flex h-14 items-center gap-3 rounded border border-input bg-card px-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring">
+            <div className="flex h-12 sm:h-13 items-center gap-3 rounded-[var(--radius-control)] border border-[var(--rule)] bg-card px-3.5 sm:px-4 shadow-[var(--shadow-raise)] transition-colors duration-[var(--dur-fast)] focus-within:border-primary focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring">
               <Search
-                className="h-5 w-5 shrink-0 text-muted-foreground"
+                className="h-4.5 w-4.5 shrink-0 text-muted-foreground"
                 aria-hidden="true"
               />
               <input
@@ -259,9 +256,9 @@ export function PolicyBrowser({
                 placeholder="Search policies, agencies or topics…"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                className="h-full min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
               />
-              <kbd className="hidden whitespace-nowrap rounded border border-border px-1.5 py-1 text-[10px] text-muted-foreground sm:block">
+              <kbd className="hidden whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">
                 Ctrl / ⌘ K
               </kbd>
             </div>
@@ -271,53 +268,64 @@ export function PolicyBrowser({
             aria-label="Browse by jurisdiction"
             className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 xl:hidden"
           >
-            {jurisdictionShortcuts('inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded border border-input px-3 text-xs text-muted-foreground hover:bg-muted aria-pressed:border-primary/30 aria-pressed:bg-accent aria-pressed:font-semibold aria-pressed:text-primary')}
+            {jurisdictionShortcuts(
+              'inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-card px-3 text-xs text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] hover:bg-[var(--row-hover)] hover:text-foreground aria-pressed:border-primary/40 aria-pressed:bg-secondary aria-pressed:font-medium aria-pressed:text-primary',
+              'font-mono text-[length:var(--type-label)] tabular-nums opacity-80',
+            )}
           </div>
           <div
             role="group"
             aria-label="Register filters"
-            className="relative my-3 flex flex-wrap items-start gap-2"
+            className="relative my-3 flex flex-wrap items-center gap-2"
           >
-            {filterGroups.map((group) => (
-              <details
-                key={group.id}
-                name="register-filter"
-                className="editorial-filter"
-                onKeyDown={(event) => {
-                  if (event.key === 'Escape') {
-                    event.currentTarget.open = false;
-                    event.currentTarget.querySelector('summary')?.focus();
-                  }
-                }}
-              >
-                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded border border-input px-3 text-xs hover:bg-muted">
-                  {group.label}
-                  {group.selectedValues.length
-                    ? ` (${group.selectedValues.length})`
-                    : ''}
-                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                </summary>
-                <div className="editorial-filter-options">
-                  <FilterControls
-                    groups={[group]}
-                    onClear={clearFilters}
-                    hasActiveFilters={false}
-                  />
-                </div>
-              </details>
-            ))}
+            {filterGroups.map((group) => {
+              const selectedCount = group.selectedValues.length;
+              return (
+                <details
+                  key={group.id}
+                  name="register-filter"
+                  className="editorial-filter"
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape') {
+                      event.currentTarget.open = false;
+                      event.currentTarget.querySelector('summary')?.focus();
+                    }
+                  }}
+                >
+                  <summary
+                    className={cn(
+                      'flex min-h-11 cursor-pointer list-none items-center gap-2.5 rounded-[var(--radius-control)] border px-3 text-xs transition-colors duration-[var(--dur-fast)]',
+                      selectedCount > 0
+                        ? 'border-primary/40 bg-secondary font-medium text-primary'
+                        : 'border-[var(--rule-hair)] bg-card text-foreground hover:border-[var(--rule)] hover:bg-[var(--row-hover)]',
+                    )}
+                  >
+                    {group.label}
+                    {selectedCount ? ` (${selectedCount})` : ''}
+                    <ChevronDown className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+                  </summary>
+                  <div className="editorial-filter-options">
+                    <FilterControls
+                      groups={[group]}
+                      onClear={clearFilters}
+                      hasActiveFilters={false}
+                    />
+                  </div>
+                </details>
+              );
+            })}
             {(hasActiveFilters || search) && (
               <button
                 type="button"
                 onClick={resetSearch}
-                className="min-h-11 px-2 text-xs text-primary underline underline-offset-4"
+                className="min-h-11 px-2 text-xs font-medium text-primary underline underline-offset-4 hover:no-underline"
               >
                 Clear search and filters
               </button>
             )}
             <Link
               href="/following"
-              className="inline-flex min-h-11 items-center px-2 text-xs text-primary underline underline-offset-4"
+              className="inline-flex min-h-11 items-center px-2 text-xs font-medium text-primary underline underline-offset-4 hover:no-underline"
             >
               Following
             </Link>
@@ -335,10 +343,10 @@ export function PolicyBrowser({
                       type="button"
                       aria-label={`Remove filter: ${option.label}`}
                       onClick={() => group.onToggle(option.value)}
-                      className="inline-flex min-h-11 items-center gap-3 rounded border border-primary/30 bg-accent px-3 text-xs text-primary"
+                      className="inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-control)] border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary hover:bg-primary hover:text-primary-foreground"
                     >
                       {option.label}
-                      <span aria-hidden="true">×</span>
+                      <span aria-hidden="true" className="text-sm leading-none">×</span>
                     </button>
                   )),
               )}
@@ -348,10 +356,10 @@ export function PolicyBrowser({
                   type="button"
                   aria-label={`Remove filter: ${getThemeLabel(theme)}`}
                   onClick={() => updateState({ themes: themes.filter((item) => item !== theme) })}
-                  className="inline-flex min-h-11 items-center gap-3 rounded border border-primary/30 bg-accent px-3 text-xs text-primary"
+                  className="inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-control)] border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary hover:bg-primary hover:text-primary-foreground"
                 >
                   {getThemeLabel(theme)}
-                  <span aria-hidden="true">×</span>
+                  <span aria-hidden="true" className="text-sm leading-none">×</span>
                 </button>
               ))}
               {jurisdictions.length === 1 ? (
@@ -368,19 +376,19 @@ export function PolicyBrowser({
               ) : null}
             </div>
           )}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-            <p id="register-results" tabIndex={-1} role="status" className="scroll-mt-20 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-hair)] pb-3">
+            <p id="register-results" tabIndex={-1} role="status" className="scroll-mt-20 text-sm text-muted-foreground tabular">
               {filteredPolicies.length}{' '}
               {filteredPolicies.length === 1 ? 'policy' : 'policies'}
               {search ? ` matching “${search}”` : ' in the register'}
             </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <label className="flex items-center gap-2 text-xs text-muted-foreground">
                 <span className="sr-only">Sort policies</span>
                 <select
                   value={`${sortField}:${sortDirection}`}
                   onChange={(event) => handleMobileSort(event.target.value)}
-                  className="min-h-11 max-w-full rounded border border-border bg-background px-2 text-xs"
+                  className="min-h-11 max-w-full rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-card px-2.5 text-xs text-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] focus:border-primary"
                 >
                   <option value="effectiveDate:desc">Key date · newest</option>
                   <option value="effectiveDate:asc">Key date · oldest</option>
@@ -419,17 +427,20 @@ export function PolicyBrowser({
         </section>
         <aside
           aria-label="Register overview"
-          className="space-y-7 border-t border-border pt-6 xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0"
+          className="space-y-6 border-t border-[var(--rule-hair)] pt-6 xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0"
         >
-          <section className="hidden xl:block">
+          <section className="hidden border-t-2 border-[var(--rule-heavy)] pt-3 xl:block">
             <h2 className="section-title">Browse by jurisdiction</h2>
-            <div className="mt-3 grid grid-cols-2 gap-x-5 xl:grid-cols-1">
-              {jurisdictionShortcuts('flex min-h-11 items-center justify-between gap-3 text-left text-xs text-muted-foreground hover:text-primary aria-pressed:font-semibold aria-pressed:text-primary')}
+            <div className="mt-2.5 grid grid-cols-2 gap-x-5 gap-y-0.5 xl:grid-cols-1">
+              {jurisdictionShortcuts(
+                'flex min-h-10 items-center justify-between gap-3 rounded-[var(--radius-control)] px-2 -mx-2 text-left text-xs text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] hover:text-foreground aria-pressed:bg-secondary aria-pressed:font-semibold aria-pressed:text-primary',
+                'rounded-[var(--radius-control)] bg-muted/70 px-1.5 py-0.5 font-mono text-[length:var(--type-label)] tabular-nums',
+              )}
             </div>
           </section>
-          <section className="xl:border-t xl:border-border xl:pt-6">
+          <section className="border-t-2 border-[var(--rule-heavy)] pt-3 xl:border-t xl:border-[var(--rule-hair)] xl:pt-5">
             <h2 className="section-title">Browse by theme</h2>
-            <ul className="mt-3">
+            <ul className="mt-2.5 space-y-0.5">
               {DISCOVERY_THEMES.map((theme) => {
                 const selected = themes.length === 1 && themes[0] === theme;
                 return (
@@ -450,7 +461,7 @@ export function PolicyBrowser({
                         event.preventDefault();
                         updateState({ themes: [theme] });
                       }}
-                      className="flex min-h-11 items-center text-xs text-muted-foreground hover:text-primary aria-[current]:font-semibold aria-[current]:text-primary"
+                      className="flex min-h-11 items-center rounded-[var(--radius-control)] px-2 -mx-2 text-xs text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] hover:text-primary aria-[current]:bg-secondary aria-[current]:font-semibold aria-[current]:text-primary"
                     >
                       {getThemeLabel(theme)}
                     </a>
@@ -461,21 +472,24 @@ export function PolicyBrowser({
           </section>
           {deadlinesRail}
           {upcomingDates.length > 0 && today ? (
-            <section className="border-t border-border pt-6">
+            <section className="border-t border-[var(--rule-hair)] pt-5">
               <h2 className="section-title">Coming up</h2>
-              <ul className="mt-3 space-y-3">
+              <ul className="mt-3 divide-y divide-[var(--rule-hair)]">
                 {upcomingDates.slice(0, 5).map((item) => {
                   const countdown = upcomingDateCountdown(item, today);
                   return (
-                    <li key={`${item.policyId}-${item.dateType}-${item.date}`}>
-                      <p className="text-xs text-muted-foreground">
+                    <li
+                      key={`${item.policyId}-${item.dateType}-${item.date}`}
+                      className="py-2.5 first:pt-0 last:pb-0"
+                    >
+                      <p className="label text-muted-foreground tabular">
                         {item.label} ·{' '}
                         {formatPolicyDate({ type: item.dateType, date: item.date, precision: item.precision })}
                         {countdown ? ` · ${countdown}` : ''}
                       </p>
                       <Link
                         href={`/policies/${item.policyId}`}
-                        className="mt-1 inline-block text-xs leading-5 text-primary underline underline-offset-4"
+                        className="mt-1 inline-block font-display text-sm leading-snug text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
                       >
                         {item.policyTitle}
                       </Link>
@@ -485,9 +499,9 @@ export function PolicyBrowser({
               </ul>
               <Link
                 href="/this-week"
-                className="mt-2 inline-flex min-h-11 items-center gap-2 text-xs text-primary"
+                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline"
               >
-                All upcoming dates <ArrowUpRight className="h-3.5 w-3.5" />
+                All upcoming dates <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </section>
           ) : null}

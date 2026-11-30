@@ -33,10 +33,12 @@ describe('SectionNav', () => {
     ]);
   });
 
-  it('wraps tabs onto a second row instead of clipping them, and keeps 44px targets', () => {
+  it('keeps tabs on one scrollable row instead of wrapping to a second row, and keeps 44px targets', () => {
     const { container } = renderAt('/status/reuse');
-    expect(container.querySelector('.overflow-x-auto')).toBeNull();
-    expect(container.querySelector('.flex-wrap')).not.toBeNull();
+    expect(container.querySelector('.flex-nowrap')).not.toBeNull();
+    expect(container.querySelector('.overflow-x-auto')).not.toBeNull();
+    expect(container.querySelector('.no-scrollbar')).not.toBeNull();
+    expect(container.querySelector('.flex-wrap')).toBeNull();
     for (const link of screen.getAllByRole('link')) expect(link).toHaveClass('min-h-11');
   });
 

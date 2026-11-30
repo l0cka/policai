@@ -92,7 +92,7 @@ export function TimelineBrowser({
         { value: stats.verifiedEvents, label: 'verified events' },
       ]} />
 
-      <div className="mt-3 min-w-0">
+      <div className="mt-6 min-w-0">
           <FilterBar
             label="Filter timeline events"
             shown={filteredEvents.length}
@@ -115,9 +115,9 @@ export function TimelineBrowser({
             </FilterSelect>
           </FilterBar>
 
-          <ul aria-label="Event types" className="my-3 flex flex-wrap gap-x-5 gap-y-1.5">
+          <ul aria-label="Event types" className="my-4 flex flex-wrap gap-x-5 gap-y-2 border-b border-[var(--rule-hair)] pb-3.5">
             {POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES.map((type) => (
-              <li key={type} className="flex items-center gap-2 text-xs text-muted-foreground">
+              <li key={type} className="flex items-center gap-2 label text-muted-foreground">
                 <span aria-hidden="true" className={cn('inline-flex h-2 w-2 shrink-0 rounded-full', EVENT_TYPE_CONFIG[type].dot)} />
                 {EVENT_TYPE_CONFIG[type].label}
               </li>
@@ -130,13 +130,12 @@ export function TimelineBrowser({
           />
       </div>
 
-      {/* Event Detail Dialog */}
       <Dialog open={!!selectedEvent} onOpenChange={() => setSelectedEvent(null)}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-lg border-t-2 border-t-primary">
           <DialogHeader>
-            <DialogTitle>{selectedEvent?.title}</DialogTitle>
-            <DialogDescription className="flex items-center gap-2">
-              <Calendar className="h-4 w-4" />
+            <DialogTitle className="font-display text-xl font-normal leading-snug">{selectedEvent?.title}</DialogTitle>
+            <DialogDescription className="flex items-center gap-2 label">
+              <Calendar className="h-3.5 w-3.5" />
               {selectedEvent &&
                 formatPolicyDate({
                   type: 'published',
@@ -147,9 +146,9 @@ export function TimelineBrowser({
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               {selectedEvent ? (
-                <span className={cn('inline-flex rounded-md px-2 py-1 label', EVENT_TYPE_CONFIG[selectedEvent.type].tone)}>
+                <span className={cn('inline-flex rounded-[var(--radius-control)] px-2 py-0.5 label', EVENT_TYPE_CONFIG[selectedEvent.type].tone)}>
                   {EVENT_TYPE_CONFIG[selectedEvent.type].label}
                 </span>
               ) : null}
@@ -159,21 +158,21 @@ export function TimelineBrowser({
               {selectedEvent ? <SourceState verification={selectedEvent.verification} /> : null}
             </div>
 
-            <p className="text-muted-foreground">{selectedEvent?.description}</p>
+            <p className="text-sm leading-6 text-muted-foreground">{selectedEvent?.description}</p>
 
             {relatedPolicy && (
-              <div className="border border-border bg-muted/50 p-4">
-                <p className="text-sm font-semibold">Related policy</p>
-                <h4 className="mt-2 text-sm font-medium">{relatedPolicy.title}</h4>
-                <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+              <div className="rounded-[var(--radius-control)] border border-[var(--rule-hair)] border-t-2 border-t-primary bg-muted/40 p-4">
+                <p className="label-caps text-muted-foreground">Related policy</p>
+                <h4 className="mt-1.5 font-display text-base font-normal text-foreground">{relatedPolicy.title}</h4>
+                <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted-foreground">
                   {relatedPolicy.description}
                 </p>
-                <div className="mt-3 flex items-center gap-3">
+                <div className="mt-3 flex flex-wrap items-center gap-3">
                   <StatusPill status={relatedPolicy.status} />
                   <span className="text-xs text-muted-foreground">{getPolicyTypeName(relatedPolicy.type)}</span>
                   <Link
                     href={`/policies/${relatedPolicy.id}`}
-                    className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
                   >
                     View policy
                     <ArrowRight className="h-3 w-3" />
@@ -187,7 +186,7 @@ export function TimelineBrowser({
                 href={selectedEvent.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+                className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
               >
                 View source
                 <ArrowRight className="h-3 w-3" />
