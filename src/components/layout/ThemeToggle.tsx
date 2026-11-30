@@ -61,7 +61,7 @@ export function ThemeToggle({
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-0.5 rounded-full border border-border bg-card/60 p-0.5',
+        'inline-flex items-center gap-0.5 rounded-full border border-[var(--rule-hair)] bg-card p-0.5',
         className,
       )}
       role="radiogroup"
