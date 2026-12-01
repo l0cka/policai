@@ -20,7 +20,7 @@ import {
 	type CourtRequirementActor,
 } from "@/types";
 import { formatPolicyDate } from "@/lib/format-policy-date";
-import { AUDIT_URL } from "@/lib/site-nav";
+import { AUDIT_CTA_ENABLED, AUDIT_URL } from "@/lib/site-nav";
 import { jurisdictionAccent, jurisdictionRailStyle } from "@/lib/jurisdiction-accent";
 import type { CourtAnalysisLink } from "@/lib/court-cross-links";
 import type { RelatedInstrument } from "@/lib/related-policies";
@@ -295,16 +295,18 @@ export function CourtsBrowser({
 				{ value: judicialGuidanceCount, label: "for judicial officers" },
 				{ value: requirements.length, label: "verified requirements" },
 			]} />
-			<p className="mt-3 text-xs text-muted-foreground">
-				Need a timestamped, SHA-256-provenanced court compliance pack for a matter or firm audit?{" "}
-				<a
-					href={`${AUDIT_URL}/pack?pack=court`}
-					rel="noopener noreferrer"
-					className="text-primary underline underline-offset-4 hover:text-foreground"
-				>
-					Open Court AI Readiness Pack on Policai Audit →
-				</a>
-			</p>
+			{AUDIT_CTA_ENABLED ? (
+				<p className="mt-3 text-xs text-muted-foreground">
+					Need a timestamped, SHA-256-provenanced court compliance pack for a matter or firm audit?{" "}
+					<a
+						href={`${AUDIT_URL}/pack?pack=court`}
+						rel="noopener noreferrer"
+						className="text-primary underline underline-offset-4 hover:text-foreground"
+					>
+						Open Court AI Readiness Pack on Policai Audit →
+					</a>
+				</p>
+			) : null}
 
 			<div className="pt-7">
 				<FilterBar
