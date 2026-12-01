@@ -1,5 +1,38 @@
 [
   {
+    "id": "dev-26-297mr-asic-warns-australians-about-ai-bots-ca-v2nc37",
+    "title": "26-297MR ASIC warns Australians about AI bots calling to talk about superannuation | ASIC",
+    "url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation",
+    "sourceId": "asic-newsroom",
+    "sourceName": "ASIC — newsroom",
+    "jurisdiction": "federal",
+    "publishedAt": "2026-11-25",
+    "publishedAtPrecision": "day",
+    "detectedAt": "2026-12-01T19:30:56.202Z",
+    "summary": "ASIC is warning Australians to hang up on superannuation cold calls amid growing concern that artificial intelligence (AI) is enabling lead generators to target consumers at scale, increasing the risk of harm. ASIC is aware of some lead generators using AI bots to make unsolicited calls offering free super reviews or health checks, then referring consumers to a financial adviser who encourages them to switch super funds. ASIC is releasing audio recordings showing how AI bots seek to obtain consumers’ information and agreement to follow up calls. This development follows ASIC's review of lead g",
+    "relevanceScore": 0.65,
+    "classification": "ai",
+    "assessment": {
+      "method": "ai",
+      "promptVersion": "clef-noul-v5",
+      "assessedAt": "2026-12-01T19:30:56.202Z"
+    },
+    "verification": {
+      "status": "needs_review",
+      "source": {
+        "url": "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation",
+        "finalUrl": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation",
+        "retrievedAt": "2026-12-01T19:30:56.202Z",
+        "contentType": "text/html",
+        "contentHash": "14ecc1122a5cb639a8482aede8d8c335e34e6dd6952b491ae212cce9a939421c",
+        "title": "26-297MR ASIC warns Australians about AI bots calling to talk about superannuation | ASIC",
+        "publishedAt": "2026-11-25",
+        "publishedAtPrecision": "day"
+      }
+    },
+    "status": "detected"
+  },
+  {
     "id": "dev-artificial-intelligence-ai-7fg3es",
     "title": "Artificial Intelligence (AI)",
     "url": "https://www.nsw.gov.au/nsw-government/digital-nsw/strategy-policy-assurance/artificial-intelligence",
