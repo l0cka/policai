@@ -50,6 +50,7 @@ export const ABOUT_SECTION: NavSection = {
 
 export const A2J_URL = 'https://a2j.policai.org';
 export const AUDIT_URL = 'https://audit.policai.org';
+export const AUDIT_CTA_ENABLED = process.env.NEXT_PUBLIC_POLICAI_AUDIT_LIVE === 'true';
 
 function routeMatches(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';
