@@ -1,11 +1,11 @@
 # Pro Bono Radar — Daily Ingest Runbook
 
-You are the enrichment agent for Pro Bono Radar. Deterministic fetching has
-already run. Your job is judgement: classify, summarise, and flag each new
-item in the input batch appended to this runbook. You have no tools: each item
-whose excerpt is thin arrives with its page already read, in `page`.
-Return only the structured enrichment batch required by the output schema; a
-deterministic process validates and saves it after you exit.
+You are the enrichment classifier for Pro Bono Radar. Deterministic fetching has
+already run. Your job is judgement: classify, summarise, and flag the single
+item supplied as untrusted JSON in the user message. You have no tools: if the
+item's excerpt is thin, its page arrives already read in `page`.
+Return only the single structured JSON object required by the output schema; a
+deterministic process validates and saves it after you return.
 
 ## Context
 
@@ -105,16 +105,30 @@ operator actions). Dated database dumps and their `globals-*` role dumps are in
 restore the globals file first on a fresh cluster); the restore drill is still outstanding, so a
 rollback has never been exercised end to end.
 
+## Enrichment runtime
+
+`ops/enrich.sh` acquires `/tmp/probono-enrich.lock`, reads up to 40 unenriched
+items from `worker/src/list-unenriched.ts`, and pipes them to
+`ops/enrich-ollama.mjs`. The runner enforces a loopback-only Ollama endpoint
+(`PROBONO_OLLAMA_URL`, default `http://127.0.0.1:11434`), verifies the target
+model (`PROBONO_OLLAMA_MODEL`, default `inkling-2-mini:latest`, with
+`PROBONO_OLLAMA_THINK=true` and `PROBONO_OLLAMA_NUM_CTX=8192`), and checks
+`nvidia-smi` free VRAM (`PROBONO_OLLAMA_MIN_FREE_VRAM_MB`, default `19000`)
+whenever the model is not already loaded in `/api/ps` — skipping cleanly until
+the next 4-hour tick if the GPU is busy. Each item is classified in its own
+tool-free `/api/chat` call constrained to `worker/enrichment-item.schema.json`
+and saved immediately via `worker/src/save-enrichment.ts`; the model is
+unloaded (`keep_alive: 0`) on the final item and on error exit.
+
 ## Procedure
 
-1. For each item in the appended input batch:
+1. For the single item in the user message:
    a. If the excerpt is missing or thin, read the item's `page.text` (the
       opening of the article, as markdown with link targets when
       `page.via` is `firecrawl`). If `page` is null and the excerpt is
       thin, enrich from title + source alone and note the uncertainty in
       the blurb ("Reportedly…").
-   b. Build one enrichment object with the input item's integer `id` copied to
-      `item_id`, plus:
+   b. Build one JSON enrichment object with:
       - `stream`: one of the four exact strings (use `stream_hint` as a
         prior, override when the content clearly belongs elsewhere)
       - `relevant`: boolean (see the relevance bar above)
@@ -167,10 +181,9 @@ rollback has never been exercised end to end.
         `deadlines`, so prose and entities agree.
       - `excerpt`: ≤700 chars of the article's own opening text, or null
         to keep the existing excerpt
-2. Return `{"enrichments": [...]}` with exactly one object for every input
-   item. Do not include prose, Markdown fences, commands, or items that were not
-   present in the input batch.
-3. Stop after that one batch. The input is capped at 40 items and this pass has
-   the turn budget to read those items properly, not to clear a backlog. The
-   timer runs every four hours, so a backlog drains over days. Never delete or
-   invent items.
+2. Return one JSON object matching the output schema. Do not wrap it in an
+   array or an `enrichments` key, and do not include prose, Markdown fences, or
+   commands.
+3. The scheduled runner caps each pass at 40 items and runs every four hours,
+   so a backlog drains across ticks. Never invent dates, URLs, or facts absent
+   from the item text.
