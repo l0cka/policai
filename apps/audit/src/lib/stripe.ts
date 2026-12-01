@@ -16,8 +16,71 @@ export interface CheckoutSessionResult {
   url: string;
 }
 
+export interface RetrievedCheckoutSession {
+  id: string;
+  mode: string;
+  paymentStatus: string;
+  customerEmail: string;
+  metadata: Record<string, string>;
+}
+
+export async function retrieveCheckoutSession(
+  sessionId: string,
+  secretKey: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<RetrievedCheckoutSession> {
+  const response = await fetchImpl(
+    `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
+    {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${secretKey}`,
+        Accept: 'application/json',
+      },
+    },
+  );
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    throw new Error(`Stripe session retrieval error (${response.status}): ${detail}`);
+  }
+  const payload = (await response.json()) as {
+    id?: string;
+    mode?: string;
+    payment_status?: string;
+    customer_email?: string | null;
+    customer_details?: { email?: string | null } | null;
+    metadata?: Record<string, string> | null;
+  };
+  return {
+    id: String(payload.id ?? sessionId),
+    mode: String(payload.mode ?? ''),
+    paymentStatus: String(payload.payment_status ?? ''),
+    customerEmail: String(
+      payload.customer_details?.email ?? payload.customer_email ?? '',
+    ).trim(),
+    metadata: payload.metadata ?? {},
+  };
+}
+
 export function generateDownloadToken(): string {
   return randomBytes(32).toString('base64url');
+}
+
+export function derivePackDownloadToken(sessionId: string, secret: string): string {
+  return createHmac('sha256', secret)
+    .update(`policai-audit-pack-v1:${sessionId}`)
+    .digest('base64url');
+}
+
+export function resolvePackTokenSecret(): string {
+  const secret =
+    process.env.AUDIT_DOWNLOAD_TOKEN_SECRET?.trim() ||
+    process.env.STRIPE_SECRET_KEY?.trim() ||
+    process.env.STRIPE_WEBHOOK_SECRET?.trim();
+  if (!secret) {
+    throw new Error('AUDIT_DOWNLOAD_TOKEN_SECRET or STRIPE_SECRET_KEY is required.');
+  }
+  return secret;
 }
 
 export function hashToken(token: string): string {

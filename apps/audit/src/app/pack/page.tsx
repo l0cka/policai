@@ -1,5 +1,8 @@
 import { fetchAuditCatalog, parseScopeParams, selectPackScope } from '@/lib/catalog';
+import { withDbTransaction } from '@/lib/db';
+import { fulfillPaidCheckoutSession } from '@/lib/pack-fulfillment';
 import { PACK_PRODUCTS } from '@/lib/pricing';
+import { resolvePackTokenSecret, retrieveCheckoutSession } from '@/lib/stripe';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +19,88 @@ export default async function PackPreviewPage({
     } else if (value) {
       query.set(key, value);
     }
+  }
+
+  const purchased = query.get('purchased') === '1';
+  const sessionId = query.get('session_id')?.trim() ?? '';
+
+  if (purchased && sessionId) {
+    let downloadToken: string | null = null;
+    let claimError: string | null = null;
+
+    try {
+      const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
+      if (!secretKey) {
+        throw new Error('Stripe is not configured on this environment.');
+      }
+      const session = await retrieveCheckoutSession(sessionId, secretKey);
+      if (session.mode !== 'payment' || session.paymentStatus !== 'paid') {
+        throw new Error('Payment has not completed yet. Refresh in a moment to claim your pack.');
+      }
+      const catalog = await fetchAuditCatalog();
+      const tokenSecret = resolvePackTokenSecret();
+      const fulfilled = await withDbTransaction((dbQuery) =>
+        fulfillPaidCheckoutSession({
+          query: dbQuery,
+          session: {
+            sessionId: session.id,
+            purchaserEmail: session.customerEmail || 'buyer@policai.org',
+            metadata: session.metadata,
+          },
+          catalog,
+          tokenSecret,
+        }),
+      );
+      downloadToken = fulfilled.token;
+      if (!downloadToken) {
+        claimError =
+          'This Audit Pack was already issued under an earlier download link. Use the link in your receipt email or contact audit@policai.org.';
+      }
+    } catch (error) {
+      claimError = error instanceof Error ? error.message : 'Unable to claim your Audit Pack.';
+    }
+
+    return (
+      <section>
+        <p className="audit-eyebrow">Audit Pack · Purchase confirmed</p>
+        <h1 className="audit-title">Your Policai Audit Pack is ready.</h1>
+        {downloadToken ? (
+          <article className="audit-card" style={{ marginTop: '1.5rem' }}>
+            <p style={{ margin: 0 }}>
+              Download your timestamped, SHA-256-provenanced pack in any format below (active for 90
+              days). Bookmark or save your copies now.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <a href={`/api/packs/${downloadToken}?format=html`} className="audit-btn">
+                Open Print-Ready HTML / PDF
+              </a>
+              <a
+                href={`/api/packs/${downloadToken}?format=csv`}
+                className="audit-btn audit-btn-secondary"
+              >
+                Download CSV
+              </a>
+              <a
+                href={`/api/packs/${downloadToken}?format=md`}
+                className="audit-btn audit-btn-secondary"
+              >
+                Download Markdown
+              </a>
+              <a
+                href={`/api/packs/${downloadToken}?format=json`}
+                className="audit-btn audit-btn-secondary"
+              >
+                Download JSON
+              </a>
+            </div>
+          </article>
+        ) : (
+          <article className="audit-card" style={{ marginTop: '1.5rem' }}>
+            <p style={{ margin: 0 }}>{claimError}</p>
+          </article>
+        )}
+      </section>
+    );
   }
 
   const scope = parseScopeParams(query);
