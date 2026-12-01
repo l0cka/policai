@@ -284,8 +284,9 @@ maintenance and migration command.
 Flags). For the other scripts here, the header comment lists the flags.
 
 - `bundle-data.mjs` writes `data/` and `public/data/` into
-  `.open-next/assets/_bundled/files.json` for the Cloudflare Workers build.
-  Only `npm run build:cloudflare` runs it.
+  `.open-next/bundled-files.txt` (outside `.open-next/assets/`) for the
+  Cloudflare Workers build, where `worker.mjs` imports it as a Wrangler `Text`
+  module. Only `npm run build:cloudflare` runs it.
 - `sync-design-tokens.mjs` copies `design/tokens.css` into both apps. Add
   `--check` to fail on drift instead of writing.
 - `collector-proposals.ts` (`npm run collector:proposals`) lists automatic

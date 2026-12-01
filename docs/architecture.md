@@ -67,16 +67,27 @@ The boundaries are deliberately strict:
 - Server Components read repository data through `src/lib/data-service.ts`.
   On Cloudflare Workers there is no project filesystem, so
   `npm run build:cloudflare` ends with `scripts/bundle-data.mjs`, which writes
-  `data/` and `public/data/` to the asset `_bundled/files.json`. On Workers,
-  `readJsonFile` in `src/lib/file-store.ts` reads that bundle through the
-  `ASSETS` binding (`src/lib/bundled-files.ts`). The asset holds the
-  unfiltered editorial files, so `worker.mjs` answers public requests for
-  `/_bundled/*` with a 404. Everywhere else, including the CLIs, the MCP
-  servers, tests and `next dev`, it reads the disk. A data change
-  is public only after the deploy that bundles it.
-- On policai.org, prerendered pages are static assets that Cloudflare serves
-  without the Worker (`scripts/static-pages.mjs`; zone rules in
-  `docs/hosting-argus.md`).
+  `data/` and `public/data/` to `.open-next/bundled-files.txt` outside
+  `.open-next/assets/`. `wrangler.jsonc` loads that file as a Wrangler `Text`
+  module (`rules`), and `worker.mjs` imports it once and registers it on
+  `globalThis[Symbol.for("policai.bundledFiles")]`. On Workers, `readJsonFile`
+  in `src/lib/file-store.ts` and `src/lib/articles.ts` read through
+  `src/lib/bundled-files.ts`, which lazy-parses the registered Text bundle once
+  per isolate without touching `env.ASSETS` or exposing the unfiltered editorial
+  tree as a public asset. `worker.mjs` still answers `/_bundled/*` with a 404 as
+  defense-in-depth, strips the `/_rsc` prefix added by the zone URL rewrite for
+  Next client navigations (`RSC: 1`), falls back to the stored original image on
+  `/_next/image` optimization failures, and triggers the 00:05 Sydney nightly
+  rebuild via the two UTC cron triggers (`13:05` and `14:05` UTC) and
+  `DEPLOY_HOOK_URL`. Everywhere else, including the CLIs, the MCP servers, tests
+  and `next dev`, `src/lib/bundled-files.ts` returns `undefined` and callers
+  read the disk. A data change is public only after the deploy that bundles it.
+- On policai.org, prerendered pages are static assets that Cloudflare serves at
+  the edge without invoking the Worker (`scripts/static-pages.mjs`; zone rules
+  in `docs/hosting-argus.md`). `wrangler.jsonc` omits `run_worker_first` and
+  keeps the default `auto-trailing-slash` handling so static HTML assets answer
+  directly at the edge while unmatched paths (including `/_rsc/*`) fall through
+  to `worker.mjs`.
 - Client Components receive serialisable props and own only interactive state.
 - Route handlers exist for the public JSON API, not as an internal data layer
   for server-rendered pages.

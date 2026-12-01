@@ -1,8 +1,3 @@
-// Writes .open-next/assets/_bundled/files.json after the Cloudflare build: the
-// repository data files the site reads at request time, keyed by
-// repo-relative path. A Worker has no project filesystem, so it reads them
-// from this asset through the ASSETS binding. As a module they were compiled
-// into two server chunks, adding about 10 MB to the Worker script.
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -10,7 +5,7 @@ const ROOTS = [
 	{ dir: "data", match: /\.(json|md)$/ },
 	{ dir: "public/data", match: /\.json$/ },
 ];
-const OUT = ".open-next/assets/_bundled/files.json";
+const OUT = ".open-next/bundled-files.txt";
 
 async function walk(dir) {
 	const entries = await readdir(dir, { withFileTypes: true });

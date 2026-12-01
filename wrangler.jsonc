@@ -6,10 +6,11 @@
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {
 		"directory": ".open-next/assets",
-		"binding": "ASSETS",
-		// worker.mjs answers /_bundled/ with a 404 and strips /_rsc/; see there.
-		"run_worker_first": ["/_bundled/*", "/_rsc/*"]
+		"binding": "ASSETS"
 	},
+	"rules": [
+		{ "type": "Text", "globs": ["**/bundled-files.txt"], "fallthrough": true }
+	],
 	// OpenNext resizes /_next/image requests through this binding.
 	// Workers Logs keep exceptions and console output for a week, so a failure
 	// like the 6 Nov /_next/image 500s comes with a stack trace.

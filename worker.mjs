@@ -1,14 +1,9 @@
+import bundledFilesText from "./.open-next/bundled-files.txt";
 import openNext from "./.open-next/worker.js";
 import { withOriginalImageFallback } from "./src/lib/image-fallback.mjs";
 
-// The data bundle in .open-next/assets/_bundled/ is the unfiltered editorial
-// tree, read only through the ASSETS binding. wrangler.jsonc sends its public
-// path here instead of the asset server, and this keeps it from OpenNext,
-// which would otherwise serve it as a static file.
-//
-// Prerendered pages are static assets (scripts/static-pages.mjs), so a zone
-// URL rewrite moves Next client navigations (RSC: 1) under /_rsc/ to reach
-// the Worker, which renders their payload; the prefix comes off here.
+globalThis[Symbol.for("policai.bundledFiles")] = bundledFilesText;
+
 const worker = {
 	fetch(request, env, ctx) {
 		const url = new URL(request.url);
@@ -25,11 +20,6 @@ const worker = {
 		return openNext.fetch(request, env, ctx);
 	},
 
-	// Prerendered pages that count from today (/this-week) are only as fresh
-	// as the last deploy, and a stalled collection means no deploy. The crons
-	// in wrangler.jsonc fire at 13:05 and 14:05 UTC; whichever is 00:05 in
-	// Sydney that season rebuilds main through a Workers Builds deploy hook,
-	// whose URL is the DEPLOY_HOOK_URL secret.
 	async scheduled(controller, env) {
 		const hour = new Intl.DateTimeFormat("en-AU", {
 			timeZone: "Australia/Sydney",
