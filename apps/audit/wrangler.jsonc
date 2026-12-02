@@ -14,7 +14,7 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE_AUDIT",
-      "id": "REPLACE_WITH_NEON_SYDNEY_HYPERDRIVE_ID",
+      "id": "00b42c22d97b4e358055f63978f5ac17",
       "localConnectionString": "postgres://audit:audit@127.0.0.1:5434/policai_audit"
     }
   ],
