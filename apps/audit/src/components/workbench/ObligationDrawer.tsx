@@ -1,0 +1,771 @@
+'use client';
+
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  IconCheck,
+  IconCopy,
+  IconExternalLink,
+  IconLock,
+  IconPlus,
+  IconTrash,
+  IconX,
+} from '@/components/icons';
+import type { TrackerRow } from '@/lib/analytics';
+import type { OrgRole } from '@/lib/auth';
+import {
+  getJurisdictionLabel,
+  getLegalForceLabel,
+  getModalityLabel,
+  getPriorityLabel,
+  getReadinessStatusLabel,
+  getThemeLabel,
+  PRIORITIES,
+  type RemediationPriority,
+} from '@/lib/taxonomy';
+import type {
+  AttestationEventRecord,
+  EvidenceLink,
+  ReadinessStatus,
+} from '@/lib/workspace';
+import { DriftPanel, type DriftAcknowledgePayload } from './DriftPanel';
+import { StatusPill } from './StatusPill';
+import './workbench.css';
+
+export interface ObligationSavePayload {
+  responseId: string;
+  readinessStatus: ReadinessStatus;
+  controlRef: string | null;
+  priority: RemediationPriority;
+  ownerName: string | null;
+  dueDate: string | null;
+  evidenceLinks: EvidenceLink[];
+  controlNotes: string;
+  remediationPlan: string;
+  attestationNote: string | null;
+}
+
+export interface ObligationDrawerProps {
+  mode: 'workspace' | 'demo';
+  assessmentId: string;
+  actorRole: OrgRole;
+  row: TrackerRow | null;
+  initialEvents: AttestationEventRecord[];
+  onClose: () => void;
+  onSave: (payload: ObligationSavePayload) => Promise<void>;
+  onAcknowledgeDrift: (payload: DriftAcknowledgePayload) => Promise<void> | void;
+  returnFocusTo?: HTMLElement | null;
+}
+
+const ALL_STATUSES: readonly ReadinessStatus[] = [
+  'not_assessed',
+  'evidence_recorded',
+  'gap_identified',
+  'not_applicable_documented',
+  'drift_review_required',
+];
+
+const JD_COLOR_VARS: Readonly<Record<string, string>> = {
+  federal: 'var(--jd-federal)',
+  nsw: 'var(--jd-nsw)',
+  vic: 'var(--jd-vic)',
+  qld: 'var(--jd-qld)',
+  wa: 'var(--jd-wa)',
+  sa: 'var(--jd-sa)',
+  tas: 'var(--jd-tas)',
+  act: 'var(--jd-act)',
+  nt: 'var(--jd-nt)',
+};
+
+function canRoleEdit(role: OrgRole): boolean {
+  return role === 'owner' || role === 'auditor' || role === 'contributor';
+}
+
+function canRoleAttest(role: OrgRole): boolean {
+  return role === 'owner' || role === 'auditor';
+}
+
+export function ObligationDrawer({
+  mode,
+  assessmentId,
+  actorRole,
+  row,
+  initialEvents,
+  onClose,
+  onSave,
+  onAcknowledgeDrift,
+  returnFocusTo,
+}: ObligationDrawerProps) {
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  const [readinessStatus, setReadinessStatus] = useState<ReadinessStatus>('not_assessed');
+  const [controlRef, setControlRef] = useState<string>('');
+  const [priority, setPriority] = useState<RemediationPriority>('medium');
+  const [ownerName, setOwnerName] = useState<string>('');
+  const [dueDate, setDueDate] = useState<string>('');
+  const [evidenceLinks, setEvidenceLinks] = useState<EvidenceLink[]>([]);
+  const [controlNotes, setControlNotes] = useState<string>('');
+  const [remediationPlan, setRemediationPlan] = useState<string>('');
+  const [attestationNote, setAttestationNote] = useState<string>('');
+  const [saving, setSaving] = useState(false);
+  const [saveFeedback, setSaveFeedback] = useState<{ kind: 'ok' | 'error'; text: string } | null>(
+    null,
+  );
+  const [copiedHash, setCopiedHash] = useState(false);
+  const [historyEvents, setHistoryEvents] = useState<AttestationEventRecord[]>([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
+
+  const isOpen = row !== null;
+  const responseId = row?.response?.id ?? null;
+
+  useEffect(() => {
+    if (!row) return;
+    setReadinessStatus(row.readinessStatus);
+    setControlRef(row.controlRef ?? '');
+    setPriority(row.priority);
+    setOwnerName(row.ownerName ?? '');
+    setDueDate(row.dueDate ?? '');
+    setEvidenceLinks(row.response?.evidenceLinks.map((item) => ({ ...item })) ?? []);
+    setControlNotes(row.controlNotes);
+    setRemediationPlan(row.remediationPlan);
+    setAttestationNote('');
+    setSaveFeedback(null);
+    setCopiedHash(false);
+  }, [row?.key, row?.response?.updatedAt]);
+
+  useEffect(() => {
+    if (!row) {
+      setHistoryEvents([]);
+      return;
+    }
+    const matchingInitial = initialEvents.filter(
+      (ev) =>
+        (row.response && ev.responseId === row.response.id) ||
+        ev.obligationId === row.obligationId,
+    );
+    setHistoryEvents(matchingInitial);
+
+    if (mode !== 'workspace' || !row.response?.id) {
+      setHistoryLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setHistoryLoading(true);
+    fetch(
+      `/api/workspaces/assessments/${encodeURIComponent(assessmentId)}/responses/${encodeURIComponent(row.response.id)}/history`,
+      { signal: controller.signal },
+    )
+      .then(async (res) => {
+        if (!res.ok) return;
+        const payload = (await res.json()) as { events?: AttestationEventRecord[] };
+        if (Array.isArray(payload.events)) {
+          setHistoryEvents(payload.events);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setHistoryLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [assessmentId, initialEvents, mode, row?.key, row?.response?.id, row?.response?.updatedAt]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current =
+      returnFocusTo ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      const target = returnFocusTo ?? previousFocusRef.current;
+      if (target && document.contains(target)) {
+        target.focus();
+      }
+    };
+  }, [isOpen, onClose, returnFocusTo]);
+
+  if (!row) return null;
+
+  const editable = canRoleEdit(actorRole) && Boolean(responseId);
+  const canAttest = canRoleAttest(actorRole);
+  const currentStatusIsDrift = row.readinessStatus === 'drift_review_required';
+  const policyMap = new Map([[row.policy.id, row.policy]]);
+
+  async function handleCopyHash() {
+    if (!row) return;
+    try {
+      await navigator.clipboard.writeText(row.sourceContentHash);
+      setCopiedHash(true);
+      window.setTimeout(() => setCopiedHash(false), 1800);
+    } catch {
+      setCopiedHash(false);
+    }
+  }
+
+  function addEvidenceRow() {
+    setEvidenceLinks((prev) => [...prev, { label: '', url: '' }]);
+  }
+
+  function updateEvidenceRow(index: number, field: 'label' | 'url', value: string) {
+    setEvidenceLinks((prev) =>
+      prev.map((item, idx) => (idx === index ? { ...item, [field]: value } : item)),
+    );
+  }
+
+  function removeEvidenceRow(index: number) {
+    setEvidenceLinks((prev) => prev.filter((_, idx) => idx !== index));
+  }
+
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    if (!row || !responseId || !editable) return;
+
+    const cleanedEvidence: EvidenceLink[] = [];
+    for (const item of evidenceLinks) {
+      const url = item.url.trim();
+      const label = item.label.trim();
+      if (!url && !label) continue;
+      if (!url) {
+        setSaveFeedback({ kind: 'error', text: 'Every evidence link row requires an http(s) URL.' });
+        return;
+      }
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+          throw new Error('Protocol');
+        }
+      } catch {
+        setSaveFeedback({
+          kind: 'error',
+          text: `Invalid evidence URL: ${url}. Use a full https:// or http:// address.`,
+        });
+        return;
+      }
+      cleanedEvidence.push({ label: label || url, url });
+    }
+
+    setSaving(true);
+    setSaveFeedback(null);
+    try {
+      await onSave({
+        responseId,
+        readinessStatus,
+        controlRef: controlRef.trim() || null,
+        priority,
+        ownerName: ownerName.trim() || null,
+        dueDate: dueDate || null,
+        evidenceLinks: cleanedEvidence,
+        controlNotes,
+        remediationPlan,
+        attestationNote: attestationNote.trim() || null,
+      });
+      setAttestationNote('');
+      setSaveFeedback({
+        kind: 'ok',
+        text:
+          mode === 'demo'
+            ? 'Updated sample obligation in your browser session.'
+            : 'Saved control fields and updated attestation trail.',
+      });
+    } catch (error) {
+      setSaveFeedback({
+        kind: 'error',
+        text: error instanceof Error ? error.message : 'Unable to save obligation update.',
+      });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div
+      className="wb-drawer-backdrop"
+      role="presentation"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <aside
+        className="wb-drawer-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="obligation-drawer-title"
+      >
+        <div className="wb-drawer-header">
+          <div style={{ minWidth: 0 }}>
+            <div className="wb-instrument-eyebrow">
+              <span
+                className="jd-dot"
+                style={{ background: JD_COLOR_VARS[row.jurisdiction] ?? 'var(--primary)' }}
+                aria-hidden="true"
+              />
+              <span>{getJurisdictionLabel(row.jurisdiction)}</span>
+              <span>·</span>
+              <span>{getLegalForceLabel(row.legalForce)}</span>
+              <span>·</span>
+              <span>{row.isInstrumentLevel ? 'Instrument-level' : getModalityLabel(row.modality)}</span>
+            </div>
+            <h2 id="obligation-drawer-title" className="record-title" style={{ marginTop: '0.25rem' }}>
+              {row.policy.title}
+            </h2>
+          </div>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={onClose}
+            aria-label="Close obligation drawer"
+          >
+            <IconX size={16} />
+          </button>
+        </div>
+
+        <div className="wb-drawer-body">
+          <section className="wb-drawer-section" aria-label="Primary source and drift truth">
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
+              <span className="page-eyebrow">1. Primary Source &amp; Drift Truth</span>
+              <StatusPill status={row.readinessStatus} compact />
+            </div>
+
+            <p style={{ fontSize: 'var(--type-ui)', lineHeight: 1.55 }}>
+              <strong>{row.actor}:</strong> {row.action}
+            </p>
+
+            {row.quote ? (
+              <blockquote className="source-quote">
+                &ldquo;{row.quote}&rdquo;
+                <footer className="wb-cell-sub" style={{ marginTop: '0.4rem' }}>
+                  Pinpoint: <strong>{row.locator}</strong>
+                </footer>
+              </blockquote>
+            ) : (
+              <p className="wb-cell-sub">Pinpoint: {row.locator}</p>
+            )}
+
+            <div className="wb-drawer-meta-grid">
+              <div className="wb-drawer-meta-item">
+                <span className="label">Obligation ID</span>
+                <code style={{ wordBreak: 'break-all' }}>{row.obligationId}</code>
+              </div>
+              <div className="wb-drawer-meta-item">
+                <span className="label">Pinpoint / Locator</span>
+                <span>{row.locator}</span>
+              </div>
+            </div>
+
+            {row.conditions.length > 0 ? (
+              <div>
+                <p className="label" style={{ marginBottom: '0.25rem' }}>
+                  Conditions
+                </p>
+                <ul className="wb-drawer-list">
+                  {row.conditions.map((item, idx) => (
+                    <li key={`${item}-${idx}`}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {row.exceptions.length > 0 ? (
+              <div>
+                <p className="label" style={{ marginBottom: '0.25rem' }}>
+                  Exceptions
+                </p>
+                <ul className="wb-drawer-list">
+                  {row.exceptions.map((item, idx) => (
+                    <li key={`${item}-${idx}`}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {row.topics.length > 0 || row.themes.length > 0 ? (
+              <div className="wb-topic-row">
+                {row.themes.map((theme) => (
+                  <span key={`theme-${theme}`} className="wb-topic-pill">
+                    {getThemeLabel(theme)}
+                  </span>
+                ))}
+                {row.topics.map((topic) => (
+                  <span key={`topic-${topic}`} className="wb-topic-pill">
+                    {topic}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+
+            <div>
+              <p className="label" style={{ marginBottom: '0.25rem' }}>
+                Pinned Primary Source SHA-256
+              </p>
+              <div className="wb-hash-row">
+                <code className="wb-hash-full" title={row.sourceContentHash}>
+                  {row.sourceContentHash}
+                </code>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={handleCopyHash}
+                  aria-label="Copy source SHA-256 hash"
+                >
+                  {copiedHash ? <IconCheck size={14} /> : <IconCopy size={14} />}
+                  <span>{copiedHash ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="drift-links">
+              <a
+                href={row.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="wb-source-inline-link"
+              >
+                <span>Primary official source</span>
+                <IconExternalLink size={13} />
+              </a>
+              <a
+                href={`https://policai.org/policies/${encodeURIComponent(row.policyId)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="wb-source-inline-link"
+              >
+                <span>Verified record on policai.org</span>
+                <IconExternalLink size={13} />
+              </a>
+            </div>
+
+            {row.activeDriftEvent && !row.activeDriftEvent.acknowledgedAt ? (
+              <DriftPanel
+                mode={mode}
+                assessmentId={assessmentId}
+                actorRole={actorRole}
+                driftEvents={[row.activeDriftEvent]}
+                policiesById={policyMap}
+                onAcknowledge={onAcknowledgeDrift}
+                compact
+                heading="Source hash changed for this instrument"
+              />
+            ) : null}
+          </section>
+
+          <section className="wb-drawer-section" aria-label="Human controls and attestation history">
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.5rem' }}>
+              <span className="page-eyebrow">2. Human Controls &amp; Immutable History</span>
+              {row.response?.attestedAt ? (
+                <span className="wb-cell-sub tabular">
+                  Last attested {row.response.attestedAt.slice(0, 10)}
+                  {row.response.attestedByEmail ? ` by ${row.response.attestedByEmail}` : ''}
+                </span>
+              ) : null}
+            </div>
+
+            {!editable ? (
+              <div className="audit-banner" style={{ marginBlock: 0 }}>
+                <IconLock size={14} style={{ verticalAlign: 'middle', marginRight: '0.4rem' }} />
+                Viewer role is read-only. Ask a workspace owner to assign contributor or auditor
+                permissions to edit internal controls.
+              </div>
+            ) : null}
+
+            <form id="obligation-drawer-form" className="wb-form-grid" onSubmit={handleSubmit}>
+              <div className="wb-form-row-2">
+                <label className="field">
+                  <span className="label">Human-owned readiness status</span>
+                  <select
+                    className="select"
+                    value={readinessStatus}
+                    onChange={(event) => setReadinessStatus(event.target.value as ReadinessStatus)}
+                    disabled={!editable || saving}
+                  >
+                    {ALL_STATUSES.map((statusOption) => {
+                      const auditorLocked =
+                        !canAttest &&
+                        (statusOption === 'evidence_recorded' ||
+                          statusOption === 'not_applicable_documented' ||
+                          (currentStatusIsDrift && statusOption !== 'drift_review_required'));
+                      return (
+                        <option key={statusOption} value={statusOption} disabled={auditorLocked}>
+                          {getReadinessStatusLabel(statusOption)}
+                          {auditorLocked ? ' (auditor only)' : ''}
+                        </option>
+                      );
+                    })}
+                  </select>
+                </label>
+
+                <label className="field">
+                  <span className="label">Remediation priority</span>
+                  <select
+                    className="select"
+                    value={priority}
+                    onChange={(event) => setPriority(event.target.value as RemediationPriority)}
+                    disabled={!editable || saving}
+                  >
+                    {PRIORITIES.map((item) => (
+                      <option key={item} value={item}>
+                        {getPriorityLabel(item)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <div className="wb-form-row-2">
+                <label className="field">
+                  <span className="label">Internal control reference</span>
+                  <input
+                    className="input"
+                    type="text"
+                    value={controlRef}
+                    onChange={(event) => setControlRef(event.target.value)}
+                    placeholder="e.g. CTRL-AI-014"
+                    maxLength={80}
+                    disabled={!editable || saving}
+                  />
+                </label>
+
+                <label className="field">
+                  <span className="label">Assigned owner</span>
+                  <input
+                    className="input"
+                    type="text"
+                    value={ownerName}
+                    onChange={(event) => setOwnerName(event.target.value)}
+                    placeholder="e.g. Chief Privacy Officer"
+                    maxLength={120}
+                    disabled={!editable || saving}
+                  />
+                </label>
+              </div>
+
+              <label className="field">
+                <span className="label">Target remediation due date</span>
+                <input
+                  className="input"
+                  type="date"
+                  value={dueDate}
+                  onChange={(event) => setDueDate(event.target.value)}
+                  disabled={!editable || saving}
+                />
+              </label>
+
+              <div className="field">
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.5rem',
+                  }}
+                >
+                  <span className="label">Evidence links ({evidenceLinks.length})</span>
+                  {editable ? (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={addEvidenceRow}
+                      disabled={saving || evidenceLinks.length >= 20}
+                    >
+                      <IconPlus size={14} />
+                      <span>Add link</span>
+                    </button>
+                  ) : null}
+                </div>
+
+                {evidenceLinks.length === 0 ? (
+                  <p className="wb-cell-sub">
+                    No evidence URLs linked yet. Attach internal policy, SOP, or ticket links.
+                  </p>
+                ) : (
+                  <div className="wb-evidence-list">
+                    {evidenceLinks.map((link, idx) => (
+                      <div key={`ev-${idx}`} className="wb-evidence-row">
+                        <input
+                          className="input"
+                          type="text"
+                          value={link.label}
+                          onChange={(event) => updateEvidenceRow(idx, 'label', event.target.value)}
+                          placeholder="Label (e.g. AI Policy v2.1)"
+                          maxLength={140}
+                          disabled={!editable || saving}
+                          aria-label={`Evidence link ${idx + 1} label`}
+                        />
+                        <input
+                          className="input"
+                          type="url"
+                          value={link.url}
+                          onChange={(event) => updateEvidenceRow(idx, 'url', event.target.value)}
+                          placeholder="https://intranet.example.com.au/..."
+                          maxLength={1000}
+                          disabled={!editable || saving}
+                          aria-label={`Evidence link ${idx + 1} URL`}
+                        />
+                        {editable ? (
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-sm"
+                            onClick={() => removeEvidenceRow(idx)}
+                            disabled={saving}
+                            aria-label={`Remove evidence link ${idx + 1}`}
+                          >
+                            <IconTrash size={14} />
+                          </button>
+                        ) : link.url ? (
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="wb-source-inline-link"
+                          >
+                            <span>Open</span>
+                            <IconExternalLink size={12} />
+                          </a>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <label className="field">
+                <span className="label">Control notes</span>
+                <textarea
+                  className="textarea"
+                  value={controlNotes}
+                  onChange={(event) => setControlNotes(event.target.value)}
+                  placeholder="Document internal control mapping, verification checks, or rationale."
+                  maxLength={4000}
+                  disabled={!editable || saving}
+                />
+              </label>
+
+              <label className="field">
+                <span className="label">Remediation plan</span>
+                <textarea
+                  className="textarea"
+                  value={remediationPlan}
+                  onChange={(event) => setRemediationPlan(event.target.value)}
+                  placeholder="Action steps required to close an open gap or verify updated source text."
+                  maxLength={2000}
+                  disabled={!editable || saving}
+                />
+              </label>
+
+              <label className="field">
+                <span className="label">Attestation log note (appended to immutable trail)</span>
+                <input
+                  className="input"
+                  type="text"
+                  value={attestationNote}
+                  onChange={(event) => setAttestationNote(event.target.value)}
+                  placeholder="e.g. Reviewed court filing checklist against pinned SHA-256"
+                  maxLength={500}
+                  disabled={!editable || saving}
+                />
+              </label>
+
+              {saveFeedback ? (
+                <div
+                  className={
+                    saveFeedback.kind === 'error'
+                      ? 'audit-banner audit-banner--alarm'
+                      : 'audit-banner'
+                  }
+                  style={{ marginBlock: 0 }}
+                  role={saveFeedback.kind === 'error' ? 'alert' : 'status'}
+                >
+                  {saveFeedback.text}
+                </div>
+              ) : null}
+            </form>
+
+            <div className="wb-drawer-section">
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                }}
+              >
+                <span className="label">
+                  Immutable attestation timeline ({historyEvents.length})
+                </span>
+                {historyLoading ? <span className="wb-cell-sub">Loading full history…</span> : null}
+              </div>
+
+              {historyEvents.length === 0 ? (
+                <p className="wb-cell-sub">
+                  No attestation transitions logged for this obligation yet. Every status transition
+                  records the actor, timestamp, note, and pinned SHA-256 fingerprint.
+                </p>
+              ) : (
+                <ol className="wb-timeline">
+                  {historyEvents.map((ev) => (
+                    <li key={ev.id} className="wb-timeline-item">
+                      <div className="wb-timeline-meta tabular">
+                        <span>{ev.createdAt.slice(0, 19).replace('T', ' ')}Z</span>
+                        <span>·</span>
+                        <span>{ev.actorEmail ?? 'system'}</span>
+                        <span>·</span>
+                        <code title={ev.sourceContentHash}>
+                          {ev.sourceContentHash.slice(0, 10)}…
+                        </code>
+                      </div>
+                      <div style={{ fontSize: 'var(--type-small)' }}>
+                        <code>{ev.previousStatus ?? 'initial'}</code> →{' '}
+                        <strong>{getReadinessStatusLabel(ev.newStatus)}</strong>
+                      </div>
+                      {ev.note ? <p className="wb-timeline-note">{ev.note}</p> : null}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </section>
+        </div>
+
+        <div className="wb-drawer-footer">
+          <span className="wb-cell-sub">
+            Internal readiness record only; not legal advice.
+          </span>
+          <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={onClose}>
+              Close
+            </button>
+            {editable ? (
+              <button
+                type="submit"
+                form="obligation-drawer-form"
+                className="btn btn-sm"
+                disabled={saving}
+              >
+                {saving
+                  ? 'Saving…'
+                  : mode === 'demo'
+                    ? 'Update sample record'
+                    : 'Save & record'}
+              </button>
+            ) : null}
+          </div>
+        </div>
+      </aside>
+    </div>
+  );
+}
