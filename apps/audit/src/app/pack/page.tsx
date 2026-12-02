@@ -1,10 +1,36 @@
-import { fetchAuditCatalog, parseScopeParams, selectPackScope } from '@/lib/catalog';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import {
+  IconAlertOctagon,
+  IconArrowRight,
+  IconCheckCircle,
+  IconClock,
+  IconDownload,
+  IconFileText,
+  IconShield,
+} from '@/components/icons';
+import { PageIntro } from '@/components/layout/PageIntro';
+import { formatAuditDate } from '@/components/packs/pack-explorer-helpers';
+import { PackScopeBuilder } from '@/components/packs/PackScopeBuilder';
+import { fetchAuditCatalog, parseScopeParams, type AuditCatalog } from '@/lib/catalog';
 import { withDbTransaction } from '@/lib/db';
-import { fulfillPaidCheckoutSession } from '@/lib/pack-fulfillment';
+import { NON_LEGAL_ADVICE_NOTICE } from '@/lib/export-pack';
+import {
+  fulfillPaidCheckoutSession,
+  getPaidPackByToken,
+  type PaidPackLookupResult,
+} from '@/lib/pack-fulfillment';
 import { PACK_PRODUCTS } from '@/lib/pricing';
 import { resolvePackTokenSecret, retrieveCheckoutSession } from '@/lib/stripe';
+import '@/components/packs/packs.css';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Audit Packs | Policai Audit',
+  description:
+    'Configure and generate a SHA-256-verified Australian AI Court or Organisation Audit Pack with interactive Web Pack Explorer and print-ready board brief.',
+};
 
 export default async function PackPreviewPage({
   searchParams,
@@ -27,6 +53,7 @@ export default async function PackPreviewPage({
   if (purchased && sessionId) {
     let downloadToken: string | null = null;
     let claimError: string | null = null;
+    let packDetails: Extract<PaidPackLookupResult, { status: 'ok' }> | null = null;
 
     try {
       const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
@@ -39,8 +66,8 @@ export default async function PackPreviewPage({
       }
       const catalog = await fetchAuditCatalog();
       const tokenSecret = resolvePackTokenSecret();
-      const fulfilled = await withDbTransaction((dbQuery) =>
-        fulfillPaidCheckoutSession({
+      const outcome = await withDbTransaction(async (dbQuery) => {
+        const fulfilled = await fulfillPaidCheckoutSession({
           query: dbQuery,
           session: {
             sessionId: session.id,
@@ -49,9 +76,16 @@ export default async function PackPreviewPage({
           },
           catalog,
           tokenSecret,
-        }),
-      );
-      downloadToken = fulfilled.token;
+        });
+        const lookup = fulfilled.token
+          ? await getPaidPackByToken(dbQuery, fulfilled.token)
+          : null;
+        return { fulfilled, lookup };
+      });
+      downloadToken = outcome.fulfilled.token;
+      if (outcome.lookup?.status === 'ok') {
+        packDetails = outcome.lookup;
+      }
       if (!downloadToken) {
         claimError =
           'This Audit Pack was already issued under an earlier download link. Use the link in your receipt email or contact audit@policai.org.';
@@ -60,143 +94,230 @@ export default async function PackPreviewPage({
       claimError = error instanceof Error ? error.message : 'Unable to claim your Audit Pack.';
     }
 
+    const encodedToken = downloadToken ? encodeURIComponent(downloadToken) : null;
+    const product = packDetails ? PACK_PRODUCTS[packDetails.packKind] : null;
+
     return (
       <section>
-        <p className="audit-eyebrow">Audit Pack · Purchase confirmed</p>
-        <h1 className="audit-title">Your Policai Audit Pack is ready.</h1>
-        {downloadToken ? (
-          <article className="audit-card" style={{ marginTop: '1.5rem' }}>
-            <p style={{ margin: 0 }}>
-              Download your timestamped, SHA-256-provenanced pack in any format below (active for 90
-              days). Bookmark or save your copies now.
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-              <a href={`/api/packs/${downloadToken}?format=html`} className="audit-btn">
-                Open Print-Ready HTML / PDF
-              </a>
-              <a
-                href={`/api/packs/${downloadToken}?format=csv`}
-                className="audit-btn audit-btn-secondary"
-              >
-                Download CSV
-              </a>
-              <a
-                href={`/api/packs/${downloadToken}?format=md`}
-                className="audit-btn audit-btn-secondary"
-              >
-                Download Markdown
-              </a>
-              <a
-                href={`/api/packs/${downloadToken}?format=json`}
-                className="audit-btn audit-btn-secondary"
-              >
-                Download JSON
-              </a>
+        <PageIntro
+          eyebrow="Audit Pack · Purchase confirmed"
+          title="Your Policai Audit Pack is ready."
+          lead={
+            downloadToken
+              ? 'Your primary-sourced Australian AI obligation snapshot has been frozen with SHA-256 provenance and is ready to inspect online or download in four formats.'
+              : 'We could not automatically claim your Audit Pack link for this session.'
+          }
+          actions={
+            encodedToken ? (
+              <Link href={`/packs/${encodedToken}`} className="btn">
+                <span>Open Interactive Web Pack Explorer</span>
+                <IconArrowRight size={16} />
+              </Link>
+            ) : (
+              <Link href="/pack" className="btn btn-secondary">
+                Back to Pack Builder
+              </Link>
+            )
+          }
+        />
+
+        {encodedToken ? (
+          <>
+            <div className="pack-confirm-grid">
+              <article className="pack-confirm-hero">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                  <IconCheckCircle size={20} style={{ color: 'var(--readiness-evidence)' }} />
+                  <p className="page-eyebrow" style={{ color: 'var(--readiness-evidence)' }}>
+                    Interactive Explorer · Active for 90 days
+                  </p>
+                </div>
+
+                <h2 className="record-title">
+                  {packDetails?.document.packTitle ?? 'Interactive Web Pack Explorer'}
+                </h2>
+
+                <p className="pack-kind-desc">
+                  Search obligations, cross-filter by Australian jurisdiction, legal force,
+                  modality, and theme, inspect verbatim source quotes and SHA-256 pinpoints, and
+                  print a clean executive board summary directly from your browser.
+                </p>
+
+                {packDetails ? (
+                  <dl className="pack-checkout-summary">
+                    <div className="pack-checkout-summary-row">
+                      <dt>Prepared for</dt>
+                      <dd>{packDetails.purchaserEmail}</dd>
+                    </div>
+                    <div className="pack-checkout-summary-row">
+                      <dt>Scope frozen</dt>
+                      <dd>
+                        {packDetails.document.policies.length} instruments ·{' '}
+                        {packDetails.document.obligations.length} structured obligations
+                      </dd>
+                    </div>
+                    <div className="pack-checkout-summary-row">
+                      <dt>Pinned catalog SHA-256</dt>
+                      <dd>{packDetails.document.catalogVersion.slice(0, 16)}…</dd>
+                    </div>
+                    <div className="pack-checkout-summary-row">
+                      <dt>Hosted access expires</dt>
+                      <dd>{formatAuditDate(packDetails.expiresAt)}</dd>
+                    </div>
+                  </dl>
+                ) : null}
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+                  <Link href={`/packs/${encodedToken}`} className="btn">
+                    <span>Open Interactive Web Pack Explorer</span>
+                    <IconArrowRight size={16} />
+                  </Link>
+                  <a
+                    href={`/api/packs/${encodedToken}?format=html&view=summary`}
+                    className="btn btn-secondary"
+                  >
+                    <IconFileText size={15} />
+                    <span>Board Summary Print View</span>
+                  </a>
+                </div>
+              </article>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+                <article className="card">
+                  <div>
+                    <p className="page-eyebrow">Direct file downloads</p>
+                    <h2 className="section-title" style={{ marginTop: 'var(--space-1)' }}>
+                      Save local copies now
+                    </h2>
+                    <p className="field-hint" style={{ marginTop: 'var(--space-1)' }}>
+                      All four formats reflect the exact frozen SHA-256 snapshot and remain active
+                      for 90 days.
+                    </p>
+                  </div>
+                  <div className="pack-confirm-downloads">
+                    <a
+                      href={`/api/packs/${encodedToken}?format=html`}
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <IconDownload size={14} />
+                      <span>Full HTML / PDF</span>
+                    </a>
+                    <a
+                      href={`/api/packs/${encodedToken}?format=csv`}
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <IconDownload size={14} />
+                      <span>Structured CSV</span>
+                    </a>
+                    <a
+                      href={`/api/packs/${encodedToken}?format=md`}
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <IconDownload size={14} />
+                      <span>Markdown</span>
+                    </a>
+                    <a
+                      href={`/api/packs/${encodedToken}?format=json`}
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <IconDownload size={14} />
+                      <span>JSON</span>
+                    </a>
+                  </div>
+                </article>
+
+                <article className="pack-credit-card">
+                  <p className="page-eyebrow">30-day 100% upgrade credit</p>
+                  <h2 className="section-title">Upgrade to a drift-monitored workspace</h2>
+                  {packDetails?.creditPromoCode ? (
+                    <div className="pack-promo-box" style={{ padding: 'var(--space-3)' }}>
+                      <span className="label">Credit promo code</span>
+                      <code className="pack-promo-code">{packDetails.creditPromoCode}</code>
+                      <span
+                        className="field-hint"
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                      >
+                        <IconClock size={12} />
+                        <span>Valid until {formatAuditDate(packDetails.creditExpiresAt)}</span>
+                      </span>
+                    </div>
+                  ) : (
+                    <p className="pack-kind-desc">
+                      100% of your {product ? product.displayPrice : 'pack fee'} can be credited
+                      toward a Practitioner or Team workspace subscription within 30 days
+                      {packDetails
+                        ? ` (before ${formatAuditDate(packDetails.creditExpiresAt)})`
+                        : ''}
+                      .
+                    </p>
+                  )}
+                  <Link
+                    href="/login?redirectTo=%2Fworkspaces%3Fupgrade%3D1"
+                    className="btn btn-secondary btn-sm"
+                  >
+                    <span>Activate Live Workspace</span>
+                    <IconArrowRight size={14} />
+                  </Link>
+                </article>
+              </div>
             </div>
-          </article>
+
+            <div className="audit-banner" style={{ marginTop: 'var(--space-6)', display: 'flex', gap: '0.75rem' }}>
+              <IconShield
+                size={18}
+                style={{ flexShrink: 0, marginTop: '0.15rem', color: 'var(--primary)' }}
+              />
+              <p style={{ margin: 0, fontSize: 'var(--type-small)' }}>{NON_LEGAL_ADVICE_NOTICE}</p>
+            </div>
+          </>
         ) : (
-          <article className="audit-card" style={{ marginTop: '1.5rem' }}>
-            <p style={{ margin: 0 }}>{claimError}</p>
-          </article>
+          <div className="audit-banner audit-banner--alarm" style={{ display: 'flex', gap: '0.75rem' }}>
+            <IconAlertOctagon
+              size={18}
+              style={{ flexShrink: 0, marginTop: '0.15rem', color: 'var(--alarm)' }}
+            />
+            <div>
+              <p style={{ margin: 0 }}>{claimError}</p>
+              <p className="field-hint" style={{ marginTop: 'var(--space-2)' }}>
+                Need help locating your receipt or download link? Contact{' '}
+                <a href="mailto:audit@policai.org">audit@policai.org</a>.
+              </p>
+            </div>
+          </div>
         )}
       </section>
     );
   }
 
   const scope = parseScopeParams(query);
-  const product = PACK_PRODUCTS[scope.packKind];
-
+  let catalog: AuditCatalog | null = null;
   let catalogError: string | null = null;
-  let policyCount = 0;
-  let obligationCount = 0;
-  let catalogVersion = '';
-  let sampleTitles: string[] = [];
 
   try {
-    const catalog = await fetchAuditCatalog();
-    const selected = selectPackScope(catalog, scope);
-    policyCount = selected.policies.length;
-    obligationCount = selected.obligations.length;
-    catalogVersion = catalog.catalogVersion;
-    sampleTitles = selected.policies.slice(0, 6).map((policy) => policy.title);
+    catalog = await fetchAuditCatalog();
   } catch (error) {
     catalogError = error instanceof Error ? error.message : 'Unable to load Policai catalog';
   }
 
   return (
     <section>
-      <p className="audit-eyebrow">Audit Pack Preview · {product.displayPrice}</p>
-      <h1 className="audit-title">{product.name}</h1>
-      <p style={{ maxWidth: '68ch' }}>{product.description}</p>
+      <PageIntro
+        eyebrow="Audit Packs · One-off verified deliverables"
+        title="Build an Australian AI Audit Pack"
+        lead="Configure your jurisdiction and audience scope, inspect live primary-sourced coverage across all nine Australian jurisdictions, and generate a SHA-256-provenanced snapshot with interactive Web Explorer and print-ready board exports."
+        actions={
+          <>
+            <Link href="/demo" className="btn btn-secondary btn-sm">
+              <span>Try Interactive Demo</span>
+              <IconArrowRight size={14} />
+            </Link>
+            <Link href="/workspaces" className="btn btn-ghost btn-sm">
+              Open Workspaces
+            </Link>
+          </>
+        }
+      />
 
-      <div className="audit-grid">
-        <article className="audit-card">
-          <div>
-            <p className="audit-eyebrow">Scope summary</p>
-            {catalogError ? (
-              <p style={{ fontSize: '0.9rem' }}>
-                Live catalog preview unavailable right now ({catalogError}). Your pack will be
-                generated against the latest verified snapshot on policai.org at checkout.
-              </p>
-            ) : (
-              <>
-                <p className="audit-price">
-                  {policyCount} instruments · {obligationCount} structured obligations
-                </p>
-                <p style={{ fontSize: '0.82rem' }}>
-                  Pinned catalog SHA-256: <code>{catalogVersion.slice(0, 16)}…</code>
-                </p>
-                {sampleTitles.length > 0 ? (
-                  <ul style={{ paddingLeft: '1.1rem', fontSize: '0.88rem' }}>
-                    {sampleTitles.map((title) => (
-                      <li key={title}>{title}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </>
-            )}
-          </div>
-          <p style={{ fontSize: '0.82rem', margin: 0 }}>
-            Includes print-ready HTML/PDF, structured CSV, machine-readable JSON, and Markdown.
-          </p>
-        </article>
-
-        <article className="audit-card">
-          <div>
-            <p className="audit-eyebrow">Purchase via Stripe Checkout</p>
-            <p className="audit-price">{product.displayPrice}</p>
-            <p style={{ fontSize: '0.88rem' }}>
-              GST invoice and ABN capture via Stripe Tax. 100% of your pack fee can be credited
-              toward a Practitioner or Team subscription within 30 days.
-            </p>
-          </div>
-          <form action="/api/checkout/pack" method="POST" style={{ display: 'grid', gap: '0.75rem' }}>
-            <input type="hidden" name="packKind" value={scope.packKind} />
-            <input type="hidden" name="who" value={scope.audiences.join(',')} />
-            <input type="hidden" name="j" value={scope.jurisdictions.join(',')} />
-            <input type="hidden" name="policies" value={scope.policyIds.join(',')} />
-            <label style={{ display: 'grid', gap: '0.3rem', fontSize: '0.85rem' }}>
-              <span>Work email (for receipt and download link)</span>
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="name@organisation.com.au"
-                style={{
-                  minHeight: '44px',
-                  padding: '0 0.75rem',
-                  border: '1px solid var(--rule)',
-                  background: 'var(--paper)',
-                  color: 'var(--ink)',
-                }}
-              />
-            </label>
-            <button type="submit" className="audit-btn">
-              Continue to Stripe Checkout →
-            </button>
-          </form>
-        </article>
-      </div>
+      <PackScopeBuilder catalog={catalog} catalogError={catalogError} initialScope={scope} />
     </section>
   );
 }
