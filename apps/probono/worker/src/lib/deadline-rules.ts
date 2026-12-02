@@ -62,20 +62,14 @@ export function looksLikeNonDeadline(...texts: (string | undefined)[]): boolean 
   return NON_DEADLINE_RE.test(text) && !CLOSE_VERB_RE.test(text);
 }
 
-/* Kind for stored rows: explicit kind, overridden by the non-deadline guard. */
 export function effectiveKind(d: Pick<StoredDeadline, 'kind' | 'label' | 'quote'>): DeadlineKind {
   if (looksLikeNonDeadline(d.label, d.quote)) return 'milestone';
-  if (d.kind) return d.kind;
+  if (d.kind === 'action' || d.kind === 'milestone') return d.kind;
   return ACTION_LABEL_RE.test(d.label) ? 'action' : 'milestone';
 }
 
-/*
- * Rows without a precision predate the field. The model then had nowhere to put
- * "in 2027" and wrote 1 January, so treat a bare 1 January as year precision;
- * every other legacy date is taken at face value.
- */
 export function effectivePrecision(d: Pick<StoredDeadline, 'date' | 'precision'>): Precision {
-  if (d.precision) return d.precision;
+  if (d.precision === 'day' || d.precision === 'month' || d.precision === 'year') return d.precision;
   return d.date.slice(5) === '01-01' ? 'year' : 'day';
 }
 

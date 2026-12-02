@@ -15,9 +15,9 @@ export type { DeadlineCard, DeadlineView } from './deadline-model';
  */
 export const NON_DEADLINE_SQL =
   `'\\y(open(s|ed|ing)?|launch(es|ed|ing)?|commenc(e|es|ed|ement|ing)|takes? effect|comes? into (force|effect)|meeting|webinar|event|expo|forum|conference|symposium|summit|info(rmation)? session|workshop|hearing|election|agm|general meeting)\\y'`;
-const CLOSE_VERB_SQL =
+export const CLOSE_VERB_SQL =
   `'\\y(close[sd]?|closing|due|deadline|lodge[sd]?|lodg(e|ing|ement)|apply by|register by|until|no later than|before [0-9]|by ([0-9]|5 ?pm|midnight|cob|close|mon|tue|wed|thu|fri|sat|sun))'`;
-const ACTION_LABEL_SQL =
+export const ACTION_LABEL_SQL =
   `'\\y(close[sd]?|closing|due|deadline|submi|lodg|apply|register by|registrations? close|nominat|expressions? of interest|eoi|tender)'`;
 const KIND_SQL = `
   CASE

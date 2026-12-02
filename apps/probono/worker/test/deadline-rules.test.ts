@@ -183,6 +183,8 @@ describe('legacy rows (no precision / primary / quote)', () => {
     expect(effectivePrecision({ date: '2027-01-01' })).toBe('year');
     expect(effectivePrecision({ date: '2026-10-16' })).toBe('day');
     expect(effectivePrecision({ date: '2027-01-01', precision: 'day' })).toBe('day');
+    expect(effectivePrecision({ date: '2027-01-01', precision: 'quarter' as never })).toBe('year');
+    expect(effectivePrecision({ date: '2026-10-16', precision: 'quarter' as never })).toBe('day');
   });
 
   it('overrides an explicit action kind for openings and meetings, and requires a close word otherwise', () => {
@@ -194,6 +196,8 @@ describe('legacy rows (no precision / primary / quote)', () => {
     }
     expect(effectiveKind({ label: 'Submissions close' })).toBe('action');
     expect(effectiveKind({ label: 'UN report due', kind: 'milestone' })).toBe('milestone');
+    expect(effectiveKind({ label: 'Submissions close', kind: 'unknown' as never })).toBe('action');
+    expect(effectiveKind({ label: 'Report released', kind: 'unknown' as never })).toBe('milestone');
   });
 
   it('takes the latest day-precision action as the primary of a legacy item (61587)', () => {

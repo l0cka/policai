@@ -18,13 +18,8 @@
  * the document head, not a rendered page, and it should cost nothing.
  */
 
-import {
-  assertPublicDestination,
-  assertPublicScrape,
-  publicFetch,
-  readCapped,
-  type ScrapeMetadata,
-} from './public-fetch.js';
+import { scrapeViaFirecrawl } from './firecrawl-client.js';
+import { publicFetch, readCapped } from './public-fetch.js';
 
 const UA =
   'Mozilla/5.0 (compatible; ProBonoRadar/1.0; +https://a2j.policai.org) title-resolver';
@@ -334,31 +329,15 @@ async function fetchPageTitleDirect(url: string): Promise<string | null> {
   }
 }
 
-/*
- * The same read, through the Firecrawl instance that already fetches these
- * sources' listing pages. It renders the page rather than reading the wire, so
- * it reaches two kinds of page a plain GET cannot: those that build their
- * markup client-side, and those whose front door turns away a bare HTTP client.
- *
- * It is a fallback, not the default — a scrape costs seconds and a socket-woken
- * service, against a few milliseconds for a GET that usually works.
- */
 export async function fetchPageTitleViaFirecrawl(url: string): Promise<string | null> {
-  const base = process.env.FIRECRAWL_URL ?? 'http://127.0.0.1:3003';
   try {
-    await assertPublicDestination(url);
-    const res = await fetch(`${base}/v1/scrape`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: 'Bearer self-hosted' },
-      body: JSON.stringify({ url, formats: ['rawHtml'] }),
-      signal: AbortSignal.timeout(FIRECRAWL_TIMEOUT_MS),
+    const data = await scrapeViaFirecrawl(url, {
+      formats: ['rawHtml'],
+      timeoutMs: FIRECRAWL_TIMEOUT_MS,
     });
-    if (!res.ok) return null;
-    const body = (await res.json()) as { data?: { rawHtml?: string; metadata?: ScrapeMetadata } };
-    await assertPublicScrape(body.data?.metadata);
-    const html = body.data?.rawHtml;
+    const html = data.rawHtml;
     if (!html) return null;
-    return extractPageTitle(html, url, body.data?.metadata?.sourceURL || url);
+    return extractPageTitle(html, url, data.metadata?.sourceURL || url);
   } catch {
     return null;
   }

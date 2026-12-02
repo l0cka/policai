@@ -126,8 +126,7 @@ a {
 /* Figures line up in columns wherever they are compared. */
 th,
 td,
-time,
-.tabular {
+time {
   font-variant-numeric: tabular-nums;
 }
 
@@ -1439,10 +1438,6 @@ main {
 
 .signal-warn {
   color: var(--status-proposed);
-}
-
-.signal-bad {
-  color: var(--alarm);
 }
 
 /* Coverage bars in the rail. */
@@ -3541,8 +3536,6 @@ tbody th[scope='row'] {
   color: var(--caution);
 }
 
-/* ---------------------------------------------------------------- health -- */
-
 .completeness {
   margin-top: var(--space-8);
 }
@@ -4201,10 +4194,6 @@ tbody th[scope='row'] {
   .filters a {
     flex: none;
     scroll-snap-align: start;
-  }
-
-  .radar-pagination-top nav {
-    display: none;
   }
 
   .observatory-grid {

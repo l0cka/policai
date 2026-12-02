@@ -25,7 +25,6 @@ export const dynamic = 'force-dynamic';
  * convention; it is Policai's own mark, copied byte-for-byte from the register.
  */
 export const metadata: Metadata = {
-  // pi-lens-ignore: unchecked-throwing-call
   metadataBase: new URL(SITE_URL),
   ...pageMetadata({ description: SITE_DESCRIPTION, path: '/' }),
   title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },

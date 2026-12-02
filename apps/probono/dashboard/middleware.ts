@@ -25,7 +25,6 @@ export function middleware(request: NextRequest) {
   const host = request.headers.get('host')?.split(':')[0].toLowerCase();
   if (host !== OLD_HOST) return NextResponse.next();
 
-  // pi-lens-ignore: unchecked-throwing-call
   const target = URL.parse(request.url);
   if (!target) return NextResponse.next();
   target.protocol = 'https:';

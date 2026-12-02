@@ -116,31 +116,3 @@ export function CircleDash(props: IconProps) {
     </svg>
   );
 }
-
-/*
- * The radar mark: three sweep arcs opening from a fixed origin, with the
- * returned blip sitting on the outer arc. It reads at 28px in the masthead.
- */
-export function RadarMark(props: IconProps) {
-  return (
-    <svg viewBox="0 0 32 32" width="1em" height="1em" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M6 26a14 14 0 0 1 14-14"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity="0.35"
-      />
-      <path
-        d="M6 26a9 9 0 0 1 9-9"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity="0.6"
-      />
-      <path d="M6 26a4 4 0 0 1 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="6" cy="26" r="2" fill="currentColor" />
-      <circle cx="24" cy="8" r="2.75" fill="currentColor" />
-    </svg>
-  );
-}

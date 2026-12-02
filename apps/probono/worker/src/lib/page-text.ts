@@ -1,11 +1,6 @@
 import { decodeEntities } from './page-title.js';
-import {
-  assertPublicDestination,
-  assertPublicScrape,
-  publicFetch,
-  readCapped,
-  type ScrapeMetadata,
-} from './public-fetch.js';
+import { scrapeViaFirecrawl } from './firecrawl-client.js';
+import { publicFetch, readCapped } from './public-fetch.js';
 
 /*
  * The source page as plain text, for the deadline verifier. Firecrawl first
@@ -64,19 +59,13 @@ export async function fetchViaFirecrawl(
   timeoutMs = 120_000,
   { keepLinks = false }: { keepLinks?: boolean } = {},
 ): Promise<string | null> {
-  const base = process.env.FIRECRAWL_URL ?? 'http://127.0.0.1:3003';
   try {
-    await assertPublicDestination(url);
-    const res = await fetch(`${base}/v1/scrape`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: 'Bearer self-hosted' },
-      body: JSON.stringify({ url, formats: ['markdown'], onlyMainContent: true }),
-      signal: AbortSignal.timeout(timeoutMs),
+    const data = await scrapeViaFirecrawl(url, {
+      formats: ['markdown'],
+      onlyMainContent: true,
+      timeoutMs,
     });
-    if (!res.ok) return null;
-    const body = (await res.json()) as { data?: { markdown?: string; metadata?: ScrapeMetadata } };
-    await assertPublicScrape(body.data?.metadata);
-    const md = body.data?.markdown;
+    const md = data.markdown;
     const text = md ? (keepLinks ? dropImages(md) : compactMarkdown(md)) : null;
     return isUsablePage(text) ? text : null;
   } catch {

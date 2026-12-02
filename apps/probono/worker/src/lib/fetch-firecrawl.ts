@@ -1,4 +1,4 @@
-import { assertPublicDestination, assertPublicScrape, type ScrapeMetadata } from './public-fetch.js';
+import { scrapeViaFirecrawl } from './firecrawl-client.js';
 import { fetchPageTitle, mapWithConcurrency } from './page-title.js';
 import { cleanListingTitle } from './listing-title.js';
 
@@ -161,18 +161,8 @@ export function countRepeats(titles: (string | null)[]): Set<string> {
 }
 
 export async function fetchFirecrawl(url: string, itemLinkPattern: string): Promise<RawItem[]> {
-  await assertPublicDestination(url);
-  const base = process.env.FIRECRAWL_URL ?? 'http://127.0.0.1:3003';
-  const res = await fetch(`${base}/v1/scrape`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: 'Bearer self-hosted' },
-    body: JSON.stringify({ url, formats: ['markdown'] }),
-    signal: AbortSignal.timeout(60_000),
-  });
-  if (!res.ok) throw new Error(`page fetch ${res.status} for ${url}`);
-  const body = (await res.json()) as { data?: { markdown?: string; metadata?: ScrapeMetadata } };
-  await assertPublicScrape(body.data?.metadata);
-  const markdown = body.data?.markdown;
+  const data = await scrapeViaFirecrawl(url, { formats: ['markdown'], timeoutMs: 60_000 });
+  const markdown = data.markdown;
   if (!markdown) throw new Error(`page fetch returned no text for ${url}`);
   return resolveSlugTitles(extractListingLinks(markdown, url, itemLinkPattern));
 }
