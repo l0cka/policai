@@ -1,13 +1,25 @@
 export const JURISDICTIONS = [
-  { key: 'federal', label: 'Federal', shortLabel: 'FED', order: 0 },
-  { key: 'nsw', label: 'New South Wales', shortLabel: 'NSW', order: 1 },
-  { key: 'vic', label: 'Victoria', shortLabel: 'VIC', order: 2 },
-  { key: 'qld', label: 'Queensland', shortLabel: 'QLD', order: 3 },
-  { key: 'wa', label: 'Western Australia', shortLabel: 'WA', order: 4 },
-  { key: 'sa', label: 'South Australia', shortLabel: 'SA', order: 5 },
-  { key: 'tas', label: 'Tasmania', shortLabel: 'TAS', order: 6 },
-  { key: 'act', label: 'Australian Capital Territory', shortLabel: 'ACT', order: 7 },
-  { key: 'nt', label: 'Northern Territory', shortLabel: 'NT', order: 8 },
+  { key: 'federal', label: 'Federal', shortLabel: 'FED', colorVar: 'var(--jd-federal)', order: 0 },
+  { key: 'nsw', label: 'New South Wales', shortLabel: 'NSW', colorVar: 'var(--jd-nsw)', order: 1 },
+  { key: 'vic', label: 'Victoria', shortLabel: 'VIC', colorVar: 'var(--jd-vic)', order: 2 },
+  { key: 'qld', label: 'Queensland', shortLabel: 'QLD', colorVar: 'var(--jd-qld)', order: 3 },
+  { key: 'wa', label: 'Western Australia', shortLabel: 'WA', colorVar: 'var(--jd-wa)', order: 4 },
+  { key: 'sa', label: 'South Australia', shortLabel: 'SA', colorVar: 'var(--jd-sa)', order: 5 },
+  { key: 'tas', label: 'Tasmania', shortLabel: 'TAS', colorVar: 'var(--jd-tas)', order: 6 },
+  {
+    key: 'act',
+    label: 'Australian Capital Territory',
+    shortLabel: 'ACT',
+    colorVar: 'var(--jd-act)',
+    order: 7,
+  },
+  {
+    key: 'nt',
+    label: 'Northern Territory',
+    shortLabel: 'NT',
+    colorVar: 'var(--jd-nt)',
+    order: 8,
+  },
 ] as const;
 
 export type JurisdictionKey = (typeof JURISDICTIONS)[number]['key'];
@@ -96,6 +108,10 @@ export const AUDIENCES = [
 export type AudienceKey = (typeof AUDIENCES)[number]['key'];
 
 export const NON_UNIVERSAL_AUDIENCES = AUDIENCES.filter((item) => !item.universal);
+
+export const UNIVERSAL_AUDIENCE_KEYS: ReadonlySet<string> = new Set(
+  AUDIENCES.filter((item) => item.universal).map((item) => item.key),
+);
 
 export const MODALITIES = [
   { key: 'prohibited', label: 'Prohibited', order: 0 },
@@ -221,6 +237,10 @@ export function getJurisdictionOrder(key: string): number {
   return JURISDICTION_BY_KEY.get(key)?.order ?? 99;
 }
 
+export function getJurisdictionColorVar(jurisdiction: string): string {
+  return JURISDICTION_BY_KEY.get(jurisdiction.toLowerCase())?.colorVar ?? 'var(--primary)';
+}
+
 export function getLegalForceLabel(key: string): string {
   if (!key || key === 'unscoped') return 'Scope pending review';
   return LEGAL_FORCE_BY_KEY.get(key)?.label ?? fallbackLabel(key);
@@ -268,11 +288,4 @@ export function getReadinessStatusLabel(status: string): string {
     return READINESS_STATUS_META[status as TaxonomyReadinessStatus].label;
   }
   return fallbackLabel(status);
-}
-
-export function getReadinessStatusOrder(status: string): number {
-  if (Object.hasOwn(READINESS_STATUS_META, status)) {
-    return READINESS_STATUS_META[status as TaxonomyReadinessStatus].order;
-  }
-  return 99;
 }

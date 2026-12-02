@@ -132,7 +132,7 @@ function normalizeScopeMap(
   return new Map(Object.entries(ruleScopes));
 }
 
-function addDaysIso(dateIso: string, days: number): string {
+export function addDaysIso(dateIso: string, days: number): string {
   const base = new Date(`${dateIso}T00:00:00.000Z`);
   base.setUTCDate(base.getUTCDate() + days);
   return base.toISOString().slice(0, 10);

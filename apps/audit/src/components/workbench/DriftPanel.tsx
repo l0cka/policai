@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { IconAlertOctagon, IconArrowRight, IconExternalLink } from '@/components/icons';
-import type { OrgRole } from '@/lib/auth';
+import { hasMinimumRole, type OrgRole } from '@/lib/roles';
 import type { AuditCatalogPolicy } from '@/lib/catalog';
 import { getJurisdictionLabel, getReadinessStatusLabel } from '@/lib/taxonomy';
 import type { AcknowledgedDriftNextStatus, DriftEventRecord } from '@/lib/workspace';
@@ -34,10 +34,6 @@ const NEXT_STATUS_OPTIONS: readonly AcknowledgedDriftNextStatus[] = [
   'not_applicable_documented',
 ];
 
-function isAuditorRole(role: OrgRole): boolean {
-  return role === 'owner' || role === 'auditor';
-}
-
 export function DriftPanel({
   mode,
   actorRole,
@@ -59,7 +55,7 @@ export function DriftPanel({
     return null;
   }
 
-  const canAcknowledge = !archived && isAuditorRole(actorRole);
+  const canAcknowledge = !archived && hasMinimumRole(actorRole, 'auditor');
 
   async function handleSubmit(event: FormEvent, driftEventId: string) {
     event.preventDefault();

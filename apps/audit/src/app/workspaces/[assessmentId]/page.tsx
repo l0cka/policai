@@ -1,23 +1,11 @@
 import { notFound, redirect } from 'next/navigation';
-import {
-  AssessmentWorkbench,
-  type WorkbenchTab,
-} from '@/components/workbench/AssessmentWorkbench';
+import { AssessmentWorkbench } from '@/components/workbench/AssessmentWorkbench';
+import { parseInitialTab } from '@/components/workbench/workbench-tabs';
 import { withDb } from '@/lib/db';
 import { getCurrentSession } from '@/lib/session';
 import { getOrgAssessmentDetail } from '@/lib/workspace';
 
 export const dynamic = 'force-dynamic';
-
-const VALID_TABS = new Set<WorkbenchTab>(['overview', 'tracker', 'gaps', 'audit']);
-
-function parseInitialTab(value: string | string[] | undefined): WorkbenchTab {
-  const raw = Array.isArray(value) ? value[0] : value;
-  if (raw && VALID_TABS.has(raw as WorkbenchTab)) {
-    return raw as WorkbenchTab;
-  }
-  return 'overview';
-}
 
 export default async function AssessmentDetailPage({
   params,

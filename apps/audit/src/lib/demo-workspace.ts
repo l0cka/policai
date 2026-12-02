@@ -1,3 +1,4 @@
+import { addDaysIso } from './analytics';
 import type {
   AuditCatalog,
   AuditCatalogPolicy,
@@ -1557,12 +1558,6 @@ const RESPONSE_SEEDS_BY_OBLIGATION: Readonly<Record<string, DemoResponseSeed>> =
     attestedByEmail: null,
   },
 };
-
-function addDaysIso(baseDate: string, offsetDays: number): string {
-  const date = new Date(`${baseDate}T00:00:00.000Z`);
-  date.setUTCDate(date.getUTCDate() + offsetDays);
-  return date.toISOString().slice(0, 10);
-}
 
 function daysAgoTimestamp(baseDate: string, daysAgo: number, hourOffset: number): string {
   const date = new Date(`${baseDate}T09:00:00.000Z`);

@@ -86,18 +86,6 @@ export const DEFAULT_PACK_FILTERS: PackExplorerFilters = {
   viewMode: 'obligations',
 };
 
-export const JURISDICTION_COLOR_VARS: Readonly<Record<string, string>> = {
-  federal: 'var(--jd-federal)',
-  nsw: 'var(--jd-nsw)',
-  vic: 'var(--jd-vic)',
-  qld: 'var(--jd-qld)',
-  wa: 'var(--jd-wa)',
-  sa: 'var(--jd-sa)',
-  tas: 'var(--jd-tas)',
-  act: 'var(--jd-act)',
-  nt: 'var(--jd-nt)',
-};
-
 const DATE_FORMATTER = new Intl.DateTimeFormat('en-AU', {
   day: 'numeric',
   month: 'short',
@@ -115,10 +103,6 @@ const DATETIME_FORMATTER = new Intl.DateTimeFormat('en-AU', {
   timeZone: 'Australia/Sydney',
   timeZoneName: 'short',
 });
-
-export function getJurisdictionColorVar(jurisdiction: string): string {
-  return JURISDICTION_COLOR_VARS[jurisdiction.toLowerCase()] ?? 'var(--primary)';
-}
 
 export function formatAuditDate(iso: string): string {
   const parsed = new Date(iso);

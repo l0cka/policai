@@ -14,6 +14,7 @@ import {
   type TrackerRow,
 } from '@/lib/analytics';
 import {
+  getJurisdictionColorVar,
   getJurisdictionLabel,
   getLegalForceLabel,
   getPriorityLabel,
@@ -32,18 +33,6 @@ export interface GapRegisterProps {
 }
 
 type QuickGapFilter = 'all' | 'overdue' | 'drift' | 'critical_high' | 'unassigned';
-
-const JD_COLOR_VARS: Readonly<Record<string, string>> = {
-  federal: 'var(--jd-federal)',
-  nsw: 'var(--jd-nsw)',
-  vic: 'var(--jd-vic)',
-  qld: 'var(--jd-qld)',
-  wa: 'var(--jd-wa)',
-  sa: 'var(--jd-sa)',
-  tas: 'var(--jd-tas)',
-  act: 'var(--jd-act)',
-  nt: 'var(--jd-nt)',
-};
 
 export function GapRegister({
   mode,
@@ -143,7 +132,7 @@ export function GapRegister({
         <div className="gap-row-list">
           {items.map((row) => {
             const overdue = row.dueDate !== null && row.dueDate < todayDate;
-            const railColor = JD_COLOR_VARS[row.jurisdiction] ?? 'var(--primary)';
+            const railColor = getJurisdictionColorVar(row.jurisdiction);
             return (
               <button
                 key={row.key}

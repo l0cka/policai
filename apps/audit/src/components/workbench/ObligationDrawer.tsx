@@ -11,8 +11,9 @@ import {
   IconX,
 } from '@/components/icons';
 import type { TrackerRow } from '@/lib/analytics';
-import type { OrgRole } from '@/lib/auth';
+import { hasMinimumRole, type OrgRole } from '@/lib/roles';
 import {
+  getJurisdictionColorVar,
   getJurisdictionLabel,
   getLegalForceLabel,
   getModalityLabel,
@@ -67,26 +68,6 @@ const ALL_STATUSES: readonly ReadinessStatus[] = [
   'not_applicable_documented',
   'drift_review_required',
 ];
-
-const JD_COLOR_VARS: Readonly<Record<string, string>> = {
-  federal: 'var(--jd-federal)',
-  nsw: 'var(--jd-nsw)',
-  vic: 'var(--jd-vic)',
-  qld: 'var(--jd-qld)',
-  wa: 'var(--jd-wa)',
-  sa: 'var(--jd-sa)',
-  tas: 'var(--jd-tas)',
-  act: 'var(--jd-act)',
-  nt: 'var(--jd-nt)',
-};
-
-function canRoleEdit(role: OrgRole): boolean {
-  return role === 'owner' || role === 'auditor' || role === 'contributor';
-}
-
-function canRoleAttest(role: OrgRole): boolean {
-  return role === 'owner' || role === 'auditor';
-}
 
 export function ObligationDrawer({
   mode,
@@ -224,8 +205,8 @@ export function ObligationDrawer({
 
   if (!row) return null;
 
-  const editable = !archived && canRoleEdit(actorRole) && Boolean(responseId);
-  const canAttest = canRoleAttest(actorRole);
+  const editable = !archived && hasMinimumRole(actorRole, 'contributor') && Boolean(responseId);
+  const canAttest = hasMinimumRole(actorRole, 'auditor');
   const currentStatusIsDrift = row.readinessStatus === 'drift_review_required';
   const policyMap = new Map([[row.policy.id, row.policy]]);
 
@@ -335,7 +316,7 @@ export function ObligationDrawer({
             <div className="wb-instrument-eyebrow">
               <span
                 className="jd-dot"
-                style={{ background: JD_COLOR_VARS[row.jurisdiction] ?? 'var(--primary)' }}
+                style={{ background: getJurisdictionColorVar(row.jurisdiction) }}
                 aria-hidden="true"
               />
               <span>{getJurisdictionLabel(row.jurisdiction)}</span>

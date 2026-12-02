@@ -1,3 +1,5 @@
+import { UNIVERSAL_AUDIENCE_KEYS } from './taxonomy';
+
 export interface AuditCatalogPolicy {
   id: string;
   title: string;
@@ -64,8 +66,6 @@ export interface SelectedPackScope {
   obligations: AuditObligation[];
 }
 
-const UNIVERSAL_AUDIENCES = new Set(['any_organisation', 'anyone']);
-
 export function parseScopeParams(searchParams: URLSearchParams): PackScopeParams {
   const splitList = (key: string) =>
     Array.from(
@@ -118,7 +118,7 @@ export function selectPackScope(
     }
     return scope.appliesTo.some(
       (audience) =>
-        UNIVERSAL_AUDIENCES.has(audience) || params.audiences.includes(audience),
+        UNIVERSAL_AUDIENCE_KEYS.has(audience) || params.audiences.includes(audience),
     );
   });
 

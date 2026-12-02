@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import {
-  DemoWorkspaceShell,
-  type WorkbenchTab,
-} from '@/components/workbench/AssessmentWorkbench';
+import { DemoWorkspaceShell } from '@/components/workbench/DemoWorkspaceShell';
+import { parseInitialTab } from '@/components/workbench/workbench-tabs';
 import {
   DEMO_ACTOR_EMAIL,
   DEMO_ORG_NAME,
@@ -16,16 +14,6 @@ export const metadata: Metadata = {
   description:
     'Explore a sample Australian AI governance readiness assessment mapped to primary-sourced Policai obligations with zero sign-in required.',
 };
-
-const VALID_TABS = new Set<WorkbenchTab>(['overview', 'tracker', 'gaps', 'audit']);
-
-function parseInitialTab(value: string | string[] | undefined): WorkbenchTab {
-  const raw = Array.isArray(value) ? value[0] : value;
-  if (raw && VALID_TABS.has(raw as WorkbenchTab)) {
-    return raw as WorkbenchTab;
-  }
-  return 'overview';
-}
 
 export default async function DemoWorkspacePage({
   searchParams,

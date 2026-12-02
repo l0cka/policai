@@ -25,6 +25,7 @@ import type { PackScopeParams } from '@/lib/catalog';
 import type { AuditPackDocument } from '@/lib/export-pack';
 import { PACK_PRODUCTS } from '@/lib/pricing';
 import {
+  getJurisdictionColorVar,
   getJurisdictionLabel,
   getJurisdictionShortLabel,
   getLegalForceLabel,
@@ -42,7 +43,6 @@ import {
   filterPackObligationRows,
   formatAuditDate,
   formatAuditDateTime,
-  getJurisdictionColorVar,
   getModalityTone,
   type PackExplorerFilters,
   type PackViewMode,

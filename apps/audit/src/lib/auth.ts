@@ -1,21 +1,15 @@
 import { randomBytes } from 'node:crypto';
 import type { DbQuery } from './db';
 import type { SubscriptionPlan } from './pricing';
+import { hasMinimumRole, isOrgRole, type OrgRole } from './roles';
 import { generateDownloadToken, hashToken } from './stripe';
 import { ValidationError } from './errors';
 
-export type OrgRole = 'owner' | 'auditor' | 'contributor' | 'viewer';
+export { hasMinimumRole, isOrgRole, type OrgRole };
 
 export const SESSION_COOKIE_NAME = 'policai_audit_session';
 export const MAGIC_LINK_TTL_MS = 15 * 60 * 1000;
 export const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
-
-const ROLE_RANK: Readonly<Record<OrgRole, number>> = {
-  viewer: 1,
-  contributor: 2,
-  auditor: 3,
-  owner: 4,
-};
 
 export interface AuthUser {
   id: string;
@@ -52,14 +46,6 @@ export class AuthError extends Error {
     super(message);
     this.status = status;
   }
-}
-
-export function isOrgRole(value: unknown): value is OrgRole {
-  return value === 'owner' || value === 'auditor' || value === 'contributor' || value === 'viewer';
-}
-
-export function hasMinimumRole(role: OrgRole, minimum: OrgRole): boolean {
-  return ROLE_RANK[role] >= ROLE_RANK[minimum];
 }
 
 export function assertOrgRole(

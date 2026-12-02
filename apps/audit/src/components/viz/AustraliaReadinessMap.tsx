@@ -9,6 +9,7 @@ import {
   AUSTRALIA_MAP_VIEWBOX,
   AUSTRALIA_STATE_PATHS,
 } from '@/lib/australia-map-paths';
+import { getJurisdictionColorVar, getJurisdictionLabel } from '@/lib/taxonomy';
 import './viz.css';
 
 export interface JurisdictionMapStat {
@@ -35,34 +36,10 @@ export interface AustraliaReadinessMapProps {
   className?: string;
 }
 
-const DEFAULT_LABELS: Record<string, string> = {
-  federal: 'Federal / Commonwealth',
-  nsw: 'New South Wales',
-  vic: 'Victoria',
-  qld: 'Queensland',
-  wa: 'Western Australia',
-  sa: 'South Australia',
-  tas: 'Tasmania',
-  act: 'Australian Capital Territory',
-  nt: 'Northern Territory',
-};
-
-const JD_COLOR_VARS: Record<string, string> = {
-  federal: 'var(--jd-federal)',
-  nsw: 'var(--jd-nsw)',
-  vic: 'var(--jd-vic)',
-  qld: 'var(--jd-qld)',
-  wa: 'var(--jd-wa)',
-  sa: 'var(--jd-sa)',
-  tas: 'var(--jd-tas)',
-  act: 'var(--jd-act)',
-  nt: 'var(--jd-nt)',
-};
-
 function emptyStat(jurisdiction: string): JurisdictionMapStat {
   return {
     jurisdiction,
-    label: DEFAULT_LABELS[jurisdiction] ?? jurisdiction.toUpperCase(),
+    label: getJurisdictionLabel(jurisdiction),
     policyCount: 0,
     obligationCount: 0,
     total: 0,
@@ -258,7 +235,7 @@ export function AustraliaReadinessMap({
         <span className="au-map-federal-main">
           <span
             className="au-jd-dot"
-            style={{ background: JD_COLOR_VARS.federal }}
+            style={{ background: getJurisdictionColorVar('federal') }}
             aria-hidden="true"
           />
           <span className="au-map-federal-title">Federal / Commonwealth</span>
@@ -595,7 +572,7 @@ export function AustraliaReadinessMap({
             >
               <span
                 className="au-jd-dot"
-                style={{ background: JD_COLOR_VARS[jur] ?? 'var(--primary)' }}
+                style={{ background: getJurisdictionColorVar(jur) }}
                 aria-hidden="true"
               />
               <span>{jur === 'federal' ? 'FED' : jur.toUpperCase()}</span>

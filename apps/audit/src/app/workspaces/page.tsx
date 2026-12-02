@@ -14,6 +14,7 @@ import { withDb } from '@/lib/db';
 import { SUBSCRIPTION_PLANS } from '@/lib/pricing';
 import { getCurrentSession } from '@/lib/session';
 import {
+  getJurisdictionColorVar,
   getJurisdictionShortLabel,
   JURISDICTIONS,
   NON_UNIVERSAL_AUDIENCES,
@@ -24,18 +25,6 @@ import { listOrgAssessments, PLAN_ASSESSMENT_LIMITS } from '@/lib/workspace';
 export const dynamic = 'force-dynamic';
 
 type StatusFilter = 'active' | 'archived' | 'all';
-
-const JD_COLOR_VARS: Readonly<Record<string, string>> = {
-  federal: 'var(--jd-federal)',
-  nsw: 'var(--jd-nsw)',
-  vic: 'var(--jd-vic)',
-  qld: 'var(--jd-qld)',
-  wa: 'var(--jd-wa)',
-  sa: 'var(--jd-sa)',
-  tas: 'var(--jd-tas)',
-  act: 'var(--jd-act)',
-  nt: 'var(--jd-nt)',
-};
 
 function parseStatusFilter(value: string | string[] | undefined): StatusFilter {
   const raw = Array.isArray(value) ? value[0] : value;
@@ -319,7 +308,7 @@ export default async function WorkspacesPage({
                           <span key={jur} className="jd-chip">
                             <span
                               className="jd-dot"
-                              style={{ background: JD_COLOR_VARS[jur] ?? 'var(--primary)' }}
+                              style={{ background: getJurisdictionColorVar(jur) }}
                               aria-hidden="true"
                             />
                             <span>{getJurisdictionShortLabel(jur)}</span>

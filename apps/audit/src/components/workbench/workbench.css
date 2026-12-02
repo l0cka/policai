@@ -146,16 +146,6 @@
   color: var(--readiness-drift);
 }
 
-.wb-export-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--rule-hair);
-}
-
 .wb-export-group {
   display: flex;
   flex-wrap: wrap;
@@ -1405,7 +1395,6 @@
   .wb-tabs-bar,
   .wb-filter-bar,
   .wb-bulk-bar,
-  .wb-export-strip,
   .sample-banner,
   .wb-drawer-backdrop {
     display: none !important;

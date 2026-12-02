@@ -13,20 +13,42 @@ import {
 } from '@/components/viz/AustraliaReadinessMap';
 import { AUSTRALIA_JURISDICTION_ORDER } from '@/lib/australia-map-paths';
 import { fetchAuditCatalog, type AuditCatalog } from '@/lib/catalog';
+import {
+  getJurisdictionColorVar,
+  getJurisdictionLabel,
+  getJurisdictionOrder,
+  getJurisdictionShortLabel,
+  getLegalForceLabel,
+  getLegalForceOrder,
+} from '@/lib/taxonomy';
 
 export const dynamic = 'force-dynamic';
 
-const JURISDICTION_LABELS: Record<string, string> = {
-  federal: 'Federal / Commonwealth',
-  nsw: 'New South Wales',
-  vic: 'Victoria',
-  qld: 'Queensland',
-  wa: 'Western Australia',
-  sa: 'South Australia',
-  tas: 'Tasmania',
-  act: 'Australian Capital Territory',
-  nt: 'Northern Territory',
-};
+interface FeaturedInstrument {
+  id: string;
+  title: string;
+  jurisdiction: string;
+  legalForce: string;
+  obligationCount: number;
+}
+
+const WORKFLOW_STEPS = [
+  {
+    step: '01',
+    title: 'Scope & pin',
+    detail: 'Select Commonwealth, state, or court instruments pinned to live SHA-256 hashes.',
+  },
+  {
+    step: '02',
+    title: 'Record evidence & attest',
+    detail: 'Assign internal control owners, due dates, and auditor-gated readiness states.',
+  },
+  {
+    step: '03',
+    title: 'Monitor SHA-256 drift',
+    detail: 'Surface daily source-text changes and re-attest affected obligations.',
+  },
+] as const;
 
 function buildCoverageStats(catalog: AuditCatalog | null): {
   stats: Record<string, JurisdictionMapStat>;
@@ -34,12 +56,13 @@ function buildCoverageStats(catalog: AuditCatalog | null): {
   obligationCount: number;
   courtCount: number;
   catalogHash: string | null;
+  featuredInstruments: FeaturedInstrument[];
 } {
   const stats: Record<string, JurisdictionMapStat> = {};
   for (const jur of AUSTRALIA_JURISDICTION_ORDER) {
     stats[jur] = {
       jurisdiction: jur,
-      label: JURISDICTION_LABELS[jur] ?? jur.toUpperCase(),
+      label: getJurisdictionLabel(jur),
       policyCount: 0,
       obligationCount: 0,
       total: 0,
@@ -60,10 +83,13 @@ function buildCoverageStats(catalog: AuditCatalog | null): {
       obligationCount: 0,
       courtCount: 31,
       catalogHash: null,
+      featuredInstruments: [],
     };
   }
 
   const policyJurisdiction = new Map<string, string>();
+  const obligationsByPolicy = new Map<string, number>();
+  const scopeByPolicy = new Map(catalog.ruleScopes.map((scope) => [scope.policyId, scope]));
   let courtCount = 0;
 
   for (const policy of catalog.policies) {
@@ -79,6 +105,10 @@ function buildCoverageStats(catalog: AuditCatalog | null): {
   }
 
   for (const obligation of catalog.obligations) {
+    obligationsByPolicy.set(
+      obligation.policyId,
+      (obligationsByPolicy.get(obligation.policyId) ?? 0) + 1,
+    );
     const jur = policyJurisdiction.get(obligation.policyId);
     if (!jur) continue;
     const target = stats[jur];
@@ -89,12 +119,52 @@ function buildCoverageStats(catalog: AuditCatalog | null): {
     }
   }
 
+  const rankedCandidates: FeaturedInstrument[] = catalog.policies
+    .map((policy) => {
+      const scope = scopeByPolicy.get(policy.id);
+      const legalForce =
+        scope && scope.kind === 'rule' && scope.legalForce ? scope.legalForce : 'unscoped';
+      return {
+        id: policy.id,
+        title: policy.title,
+        jurisdiction: policy.jurisdiction.toLowerCase(),
+        legalForce,
+        obligationCount: obligationsByPolicy.get(policy.id) ?? 0,
+      };
+    })
+    .sort((a, b) => {
+      if ((b.obligationCount > 0 ? 1 : 0) !== (a.obligationCount > 0 ? 1 : 0)) {
+        return (b.obligationCount > 0 ? 1 : 0) - (a.obligationCount > 0 ? 1 : 0);
+      }
+      const forceDiff = getLegalForceOrder(a.legalForce) - getLegalForceOrder(b.legalForce);
+      if (forceDiff !== 0) return forceDiff;
+      if (b.obligationCount !== a.obligationCount) return b.obligationCount - a.obligationCount;
+      const jurDiff = getJurisdictionOrder(a.jurisdiction) - getJurisdictionOrder(b.jurisdiction);
+      if (jurDiff !== 0) return jurDiff;
+      return a.title.localeCompare(b.title);
+    });
+
+  const featuredInstruments: FeaturedInstrument[] = [];
+  const seenJurisdictions = new Set<string>();
+  for (const item of rankedCandidates) {
+    if (featuredInstruments.length >= 3) break;
+    if (seenJurisdictions.has(item.jurisdiction)) continue;
+    seenJurisdictions.add(item.jurisdiction);
+    featuredInstruments.push(item);
+  }
+  for (const item of rankedCandidates) {
+    if (featuredInstruments.length >= 3) break;
+    if (featuredInstruments.some((picked) => picked.id === item.id)) continue;
+    featuredInstruments.push(item);
+  }
+
   return {
     stats,
     instrumentCount: catalog.policies.length,
     obligationCount: catalog.obligations.length,
     courtCount: courtCount > 0 ? courtCount : 31,
     catalogHash: catalog.catalogVersion,
+    featuredInstruments,
   };
 }
 
@@ -165,12 +235,75 @@ export default async function AuditHomePage() {
               LATEST SNAPSHOT SHA-256 · <code>{coverage.catalogHash.slice(0, 16)}…</code>
             </p>
           ) : null}
+
+          <div className="landing-hero-ledger" aria-label="Primary-sourced instruments and audit workflow">
+            {coverage.featuredInstruments.length > 0 ? (
+              <>
+                <div className="landing-ledger-head">
+                  <span className="page-eyebrow">Live register highlights</span>
+                  <Link href="/pack" className="landing-ledger-more underline-grow">
+                    Explore full scope →
+                  </Link>
+                </div>
+                <ul className="landing-ledger-list">
+                  {coverage.featuredInstruments.map((item) => (
+                    <li key={item.id} className="landing-ledger-item">
+                      <Link
+                        href={`/pack?policies=${encodeURIComponent(item.id)}`}
+                        className="landing-ledger-link"
+                      >
+                        <div className="landing-ledger-main">
+                          <span className="landing-ledger-meta">
+                            <span
+                              className="landing-ledger-dot"
+                              style={{ background: getJurisdictionColorVar(item.jurisdiction) }}
+                              aria-hidden="true"
+                            />
+                            <span>{getJurisdictionShortLabel(item.jurisdiction)}</span>
+                            <span>·</span>
+                            <span>{getLegalForceLabel(item.legalForce)}</span>
+                          </span>
+                          <span className="landing-ledger-title">{item.title}</span>
+                        </div>
+                        <span className="landing-ledger-count tabular">
+                          {item.obligationCount > 0
+                            ? `${item.obligationCount} ${item.obligationCount === 1 ? 'obligation' : 'obligations'}`
+                            : 'Instrument scope'}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <>
+                <div className="landing-ledger-head">
+                  <span className="page-eyebrow">How Policai Audit works</span>
+                  <Link href="/demo" className="landing-ledger-more underline-grow">
+                    Inspect sample →
+                  </Link>
+                </div>
+                <ol className="landing-ledger-list">
+                  {WORKFLOW_STEPS.map((item) => (
+                    <li key={item.step} className="landing-ledger-item landing-ledger-step-row">
+                      <span className="landing-ledger-step tabular">{item.step}</span>
+                      <div className="landing-ledger-main">
+                        <span className="landing-ledger-title">{item.title}</span>
+                        <span className="landing-ledger-desc">{item.detail}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </div>
         </div>
 
         <AustraliaReadinessMap
           mode="coverage"
           stats={coverage.stats}
           title="Live Australian catalog footprint"
+          className="landing-hero-map"
         />
       </section>
 

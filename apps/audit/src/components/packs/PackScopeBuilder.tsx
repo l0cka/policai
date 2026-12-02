@@ -18,6 +18,7 @@ import { NON_LEGAL_ADVICE_NOTICE } from '@/lib/export-pack';
 import { PACK_PRODUCTS, type PackKind } from '@/lib/pricing';
 import {
   getAudienceLabel,
+  getJurisdictionColorVar,
   getJurisdictionLabel,
   getJurisdictionShortLabel,
   getLegalForceLabel,
@@ -29,7 +30,6 @@ import {
   computePackCoverage,
   evaluateScopePreview,
   formatAuditDateTime,
-  getJurisdictionColorVar,
   getModalityTone,
   selectSampleObligations,
   toggleListValue,
