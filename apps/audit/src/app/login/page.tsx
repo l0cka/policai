@@ -1,8 +1,14 @@
+import Link from 'next/link';
+import { IconArrowRight, IconLock, IconMail } from '@/components/icons';
+import { PageIntro } from '@/components/layout/PageIntro';
+import { sanitizeRedirectPath } from '@/lib/auth';
+
 export const dynamic = 'force-dynamic';
 
 const ERROR_MESSAGES: Record<string, string> = {
   missing_token: 'Sign-in link was missing a token. Request a fresh link below.',
-  invalid_or_expired: 'That sign-in link has already been used or expired. Request a new one below.',
+  invalid_or_expired:
+    'That sign-in link has already been used or expired. Request a fresh link below.',
 };
 
 export default async function LoginPage({
@@ -14,62 +20,94 @@ export default async function LoginPage({
   const sent = params.sent === '1';
   const email = typeof params.email === 'string' ? params.email : '';
   const errorKey = typeof params.error === 'string' ? params.error : '';
-  const errorMessage = errorKey ? ERROR_MESSAGES[errorKey] ?? 'Unable to complete sign-in.' : null;
+  const rawRedirect = typeof params.redirectTo === 'string' ? params.redirectTo : '';
+  const redirectTo = sanitizeRedirectPath(rawRedirect || '/workspaces');
+  const errorMessage = errorKey
+    ? (ERROR_MESSAGES[errorKey] ?? 'Unable to complete sign-in. Request a new link below.')
+    : null;
 
   return (
-    <section style={{ maxWidth: '520px' }}>
-      <p className="audit-eyebrow">Passwordless workspace access</p>
-      <h1 className="audit-title">Sign in to Policai Audit</h1>
-      <p style={{ fontSize: '0.92rem' }}>
-        Enter your work email and we will send a single-use sign-in link valid for 15 minutes. New
-        accounts automatically provision a private Australian workspace.
-      </p>
+    <div className="login-shell">
+      <PageIntro
+        eyebrow="Passwordless workspace access"
+        title="Sign in to Policai Audit"
+        lead="Enter your work email and we will send a single-use sign-in link valid for 15 minutes. First-time sign-ins automatically provision a private Australian workspace."
+        rule="heavy"
+      />
 
       {sent ? (
         <div className="audit-banner" role="status">
-          Sign-in link sent to <strong>{email || 'your email'}</strong>. Check your inbox and open
-          the link within 15 minutes.
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
+            <IconMail size={18} style={{ flexShrink: 0, marginTop: '0.15rem', color: 'var(--primary)' }} />
+            <div>
+              <strong>Sign-in link sent</strong> to <strong>{email || 'your email'}</strong>. Check
+              your inbox and open the link within 15 minutes to enter your workspace.
+            </div>
+          </div>
         </div>
       ) : null}
 
       {errorMessage ? (
-        <div className="audit-banner" style={{ borderLeftColor: '#9e2a2b' }} role="alert">
+        <div className="audit-banner audit-banner--alarm" role="alert">
           {errorMessage}
         </div>
       ) : null}
 
-      <article className="audit-card" style={{ marginTop: '1.5rem' }}>
-        <form
-          action="/api/auth/request-link"
-          method="POST"
-          style={{ display: 'grid', gap: '1rem' }}
-        >
-          <label className="audit-label">
+      <section className="login-card" aria-label="Email sign-in form">
+        <form action="/api/auth/request-link" method="POST" className="login-form">
+          <input type="hidden" name="redirectTo" value={redirectTo} />
+
+          <label className="field">
             <span>Work email</span>
             <input
-              className="audit-input"
+              className="input"
               type="email"
               name="email"
               required
               autoComplete="email"
+              defaultValue={email}
               placeholder="name@organisation.com.au"
             />
           </label>
-          <label className="audit-label">
+
+          <label className="field">
             <span>Organisation name (optional, for first-time sign-in)</span>
             <input
-              className="audit-input"
+              className="input"
               type="text"
               name="orgName"
               maxLength={120}
               placeholder="e.g. Harbour Legal Partners"
             />
+            <span className="field-hint">
+              Leave blank if you are signing in to an existing workspace or accepting a team invite.
+            </span>
           </label>
-          <button type="submit" className="audit-btn">
-            Email me a sign-in link →
+
+          <button type="submit" className="btn">
+            <span>Email me a sign-in link</span>
+            <IconArrowRight size={16} />
           </button>
         </form>
-      </article>
-    </section>
+
+        <div className="login-footnote">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+            <IconLock size={14} style={{ flexShrink: 0 }} />
+            <span>Single-use token · 15-minute expiry · Hosted in AWS Sydney (ap-southeast-2)</span>
+          </div>
+          <p>
+            Want to inspect the workbench first?{' '}
+            <Link href="/demo" className="underline-grow">
+              Explore the interactive demo
+            </Link>{' '}
+            or{' '}
+            <Link href="/pack" className="underline-grow">
+              preview a one-off Audit Pack
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }
