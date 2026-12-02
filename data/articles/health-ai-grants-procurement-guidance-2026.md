@@ -16,19 +16,6 @@ sources:
   - https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices
   - https://www.industry.gov.au/publications/voluntary-ai-safety-standard
   - https://www.digital.gov.au/ai/ai-in-government-policy
-image:
-  src: "/images/articles/health-ai-grants-procurement-guidance-2026/lead.jpg"
-  alt: "A nurse in a blue polo shirt smiles as she checks the hand of an older man lying in a hospital bed, with a patient monitor on the wall behind them."
-  width: 2048
-  height: 1365
-  title: "457 Canberra Hospital (20)"
-  creator: "DIAC images"
-  creatorUrl: "https://www.flickr.com/people/59224689@N03"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:457_Canberra_Hospital_(20)_(5475106467).jpg"
-  licence: "CC-BY-2.0"
-  licenceUrl: "https://creativecommons.org/licenses/by/2.0/"
-  modifications: "resized"
-  licenceCheckedAt: "2026-12-02"
 ---
 
 On 1 December 2026 the Department of Health, Disability and Ageing published its Guidance for Artificial Intelligence Use in Grants and Procurement ([publication page](https://www.health.gov.au/resources/publications/guidance-for-artificial-intelligence-use-in-grants-and-procurement)). The document, dated November 2026, sets out the department's expectations for "safe, responsible and ethical artificial intelligence (AI) use" by grant applicants, grantees, tenderers and suppliers, which it calls service providers ([guidance](https://www.health.gov.au/sites/default/files/2026-12/guidance-for-artificial-intelligence-use-in-grants-and-procurement.pdf)). It states that it "does not change service providers' legal or contractual obligations" ([guidance](https://www.health.gov.au/sites/default/files/2026-12/guidance-for-artificial-intelligence-use-in-grants-and-procurement.pdf)).
