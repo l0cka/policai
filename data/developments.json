@@ -65,7 +65,8 @@
         "publishedAtPrecision": "day"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Generic Digital NSW Artificial Intelligence landing/hub page rather than a discrete policy instrument or dated development; underlying NSW AI instruments are already tracked in the register."
   },
   {
     "id": "dev-new-guidance-on-open-weight-ai-models-1qxdwx",
@@ -100,7 +101,9 @@
         "publishedAtPrecision": "day"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "relatedPolicyId": "asd-open-weight-ai-opportunities-risks-2026",
+    "dismissalReason": "ACSC news announcement for two open-weight AI publications already verified and tracked in the register (asd-open-weight-ai-opportunities-risks-2026 and asd-open-weight-ai-secure-operation-2026), with no newer substantive change."
   },
   {
     "id": "dev-australia-singapore-cooperation-on-artificial-in-s05ma2",
@@ -226,7 +229,9 @@
         "title": "Rapid review into Australian Government arrangements for an AI-driven cyber incident"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "relatedPolicyId": "pmc-rapid-review-ai-driven-cyber-incident-2026",
+    "dismissalReason": "Superseded duplicate change-detection (sourceVersionSequence 2, 10 Nov 2026) for pmc-rapid-review-ai-driven-cyber-incident-2026; superseded by newer detection dev-rapid-review-into-australian-government-arrangem-1hss5x2 (sourceVersionSequence 3, 20 Nov 2026)."
   },
   {
     "id": "dev-australia-must-act-now-on-growing-risks-from-dee-njq0yh",
@@ -326,7 +331,8 @@
         "title": "ACT Supreme Court"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Generic ACT Supreme Court practice directions index page containing unrelated non-AI practice directions, not a discrete AI policy development."
   },
   {
     "id": "dev-latest-news-ylua6y",
@@ -359,7 +365,8 @@
         "publishedAtPrecision": "day"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Generic Queensland Courts newsroom index page listing unrelated non-AI court announcements and practice directions, not a discrete AI policy development."
   },
   {
     "id": "dev-education-ministers-digital-detox-2026",
@@ -552,7 +559,8 @@
         "publishedAtPrecision": "day"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Duplicate detection of the generic Queensland Courts newsroom index page (same URL as dev-latest-news-ylua6y) listing unrelated non-AI court news."
   },
   {
     "id": "dev-administrative-guideline-for-the-safe-and-respon-gmhnpg",
