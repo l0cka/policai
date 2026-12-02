@@ -8,10 +8,39 @@ const DEFAULT_OLLAMA_URL = 'http://127.0.0.1:11434';
 const DEFAULT_MODEL = 'inkling-2-mini:latest';
 const DEFAULT_MIN_FREE_VRAM_MB = 19_000;
 const DEFAULT_NUM_CTX = 8192;
+const DEFAULT_NUM_PREDICT = 4096;
+const RETRY_NO_THINK_NUM_PREDICT = 1024;
 const DEFAULT_ITEM_TIMEOUT_MS = 120_000;
 const CHECK_TIMEOUT_MS = 15_000;
 const MAX_BATCH_ITEMS = 40;
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
+
+class RetryableClassificationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'RetryableClassificationError';
+  }
+}
+
+function isRetryableThinkError(error) {
+  if (error instanceof RetryableClassificationError || error instanceof SyntaxError) {
+    return true;
+  }
+  return error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError');
+}
+
+function describeRetryReason(error) {
+  if (error instanceof RetryableClassificationError) {
+    return error.message;
+  }
+  if (error instanceof SyntaxError) {
+    return 'malformed JSON response';
+  }
+  if (error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError')) {
+    return error.name;
+  }
+  return 'classification error';
+}
 
 function resolveLoopbackBaseUrl(rawUrl) {
   const parsed = new URL(rawUrl);
@@ -132,16 +161,17 @@ async function unloadModel(baseUrl, model) {
   }
 }
 
-async function classifyItem({
+async function requestClassification({
   baseUrl,
   model,
   think,
   numCtx,
+  numPredict,
   itemTimeoutMs,
   systemPrompt,
   itemSchema,
   item,
-  isLast,
+  keepAlive,
 }) {
   const payload = await fetchJson(`${baseUrl}/api/chat`, {
     method: 'POST',
@@ -150,9 +180,9 @@ async function classifyItem({
       model,
       stream: false,
       think,
-      keep_alive: isLast ? 0 : '2m',
+      keep_alive: keepAlive,
       format: itemSchema,
-      options: { temperature: 0.1, num_ctx: numCtx },
+      options: { temperature: 0.1, num_ctx: numCtx, num_predict: numPredict },
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: JSON.stringify(item) },
@@ -161,15 +191,77 @@ async function classifyItem({
     signal: AbortSignal.timeout(itemTimeoutMs),
   });
 
+  if (payload?.done_reason === 'length') {
+    throw new RetryableClassificationError('truncated Ollama response (done_reason=length)');
+  }
   const content = payload?.message?.content;
   if (typeof content !== 'string' || !content.trim()) {
-    throw new Error('empty Ollama response content');
+    throw new RetryableClassificationError('empty Ollama response content');
   }
-  const parsed = JSON.parse(content);
+  let parsed;
+  try {
+    parsed = JSON.parse(content);
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new RetryableClassificationError('malformed JSON response');
+    }
+    throw error;
+  }
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    throw new Error('Ollama response was not a JSON object');
+    throw new RetryableClassificationError('Ollama response was not a JSON object');
   }
   return JSON.stringify(parsed);
+}
+
+async function classifyItem({
+  baseUrl,
+  model,
+  think,
+  numCtx,
+  numPredict,
+  itemTimeoutMs,
+  systemPrompt,
+  itemSchema,
+  item,
+  isLast,
+}) {
+  const initialKeepAlive = isLast && !think ? 0 : '2m';
+  try {
+    const enrichmentJson = await requestClassification({
+      baseUrl,
+      model,
+      think,
+      numCtx,
+      numPredict,
+      itemTimeoutMs,
+      systemPrompt,
+      itemSchema,
+      item,
+      keepAlive: initialKeepAlive,
+    });
+    return { enrichmentJson, unloaded: initialKeepAlive === 0 };
+  } catch (error) {
+    if (!think || !isRetryableThinkError(error)) {
+      throw error;
+    }
+    console.error(
+      `[enrich] item ${item.id} retrying with think=false after ${describeRetryReason(error)}`,
+    );
+    const retryKeepAlive = isLast ? 0 : '2m';
+    const enrichmentJson = await requestClassification({
+      baseUrl,
+      model,
+      think: false,
+      numCtx,
+      numPredict: Math.min(numPredict, RETRY_NO_THINK_NUM_PREDICT),
+      itemTimeoutMs,
+      systemPrompt,
+      itemSchema,
+      item,
+      keepAlive: retryKeepAlive,
+    });
+    return { enrichmentJson, unloaded: retryKeepAlive === 0 };
+  }
 }
 
 function saveEnrichment({ dockerBin, appDir, itemId, enrichmentJson }) {
@@ -200,6 +292,10 @@ async function main() {
     DEFAULT_MIN_FREE_VRAM_MB,
   );
   const numCtx = parsePositiveIntEnv(process.env.PROBONO_OLLAMA_NUM_CTX, DEFAULT_NUM_CTX);
+  const numPredict = parsePositiveIntEnv(
+    process.env.PROBONO_OLLAMA_NUM_PREDICT,
+    DEFAULT_NUM_PREDICT,
+  );
   const itemTimeoutMs = parsePositiveIntEnv(
     process.env.PROBONO_OLLAMA_ITEM_TIMEOUT_MS,
     DEFAULT_ITEM_TIMEOUT_MS,
@@ -257,23 +353,29 @@ async function main() {
       modelInvoked = true;
       let enrichmentJson;
       try {
-        enrichmentJson = await classifyItem({
+        const result = await classifyItem({
           baseUrl,
           model,
           think,
           numCtx,
+          numPredict,
           itemTimeoutMs,
           systemPrompt,
           itemSchema,
           item,
           isLast,
         });
-        if (isLast) unloadedOnLast = true;
+        enrichmentJson = result.enrichmentJson;
+        if (isLast && result.unloaded) unloadedOnLast = true;
       } catch (error) {
         failed += 1;
-        console.error(
-          `[enrich] item ${item.id} failed classification: ${error instanceof Error ? error.message : String(error)}`,
-        );
+        const reason =
+          error instanceof SyntaxError
+            ? 'malformed JSON response'
+            : error instanceof Error
+              ? error.message
+              : String(error);
+        console.error(`[enrich] item ${item.id} failed classification: ${reason}`);
         continue;
       }
 
