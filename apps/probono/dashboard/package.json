@@ -26,11 +26,19 @@
     },
     "@node-minify/core": {
       "glob": "10.5.0"
+    },
+    "miniflare": {
+      "ws": "8.23.1"
+    },
+    "@node-minify/terser": {
+      "terser": "5.51.4"
     }
   },
   "dependencyOverrideNotes": {
     "next>postcss": "Next 15.5.28 pins vulnerable PostCSS 8.4.31. Use same-major 8.5.23 to fix GHSA-qx2v-qp2m-jg93, GHSA-6g55-p6wh-862q, GHSA-fxqj-rqcc-2cmp and GHSA-r28c-9q8g-f849. Scoped to Next only; remove once Next declares a patched PostCSS. Sharp and Nanoid are updated within upstream ranges in package-lock.json, without overrides.",
-    "@node-minify/core>glob": "@node-minify/core 9.0.2 (via @opennextjs/aws) pins glob 10.3.3, affected by GHSA-5j98-mcp5-4vw2. Use same-major 10.5.0. Scoped to @node-minify/core only; remove once @opennextjs/aws ships a patched @node-minify/core."
+    "@node-minify/core>glob": "@node-minify/core 9.0.2 (via @opennextjs/aws) pins glob 10.3.3, affected by GHSA-5j98-mcp5-4vw2. Use same-major 10.5.0. Scoped to @node-minify/core only; remove once @opennextjs/aws ships a patched @node-minify/core.",
+    "miniflare>ws": "miniflare (via wrangler and @opennextjs/cloudflare) pins ws 8.21.0, below the 8.23.0 fix Dependabot requires. Use same-major 8.23.1. Scoped to miniflare only; remove once miniflare declares a patched ws.",
+    "@node-minify/terser>terser": "@node-minify/terser 10.5.0 (via @opennextjs/aws) pins terser 5.46.0, below the 5.51.3 fix Dependabot requires. Use same-major 5.51.4. Scoped to @node-minify/terser only; remove once it declares a patched terser."
   },
   "devDependencies": {
     "@types/node": "^22.5.0",
