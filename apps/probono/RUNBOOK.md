@@ -108,17 +108,22 @@ rollback has never been exercised end to end.
 ## Enrichment runtime
 
 `ops/enrich.sh` acquires `/tmp/probono-enrich.lock`, reads up to 40 unenriched
-items from `worker/src/list-unenriched.ts`, and pipes them to
-`ops/enrich-ollama.mjs`. The runner enforces a loopback-only Ollama endpoint
-(`PROBONO_OLLAMA_URL`, default `http://127.0.0.1:11434`), verifies the target
-model (`PROBONO_OLLAMA_MODEL`, default `inkling-2-mini:latest`, with
-`PROBONO_OLLAMA_THINK=true` and `PROBONO_OLLAMA_NUM_CTX=8192`), and checks
-`nvidia-smi` free VRAM (`PROBONO_OLLAMA_MIN_FREE_VRAM_MB`, default `19000`)
-whenever the model is not already loaded in `/api/ps` — skipping cleanly until
-the next 4-hour tick if the GPU is busy. Each item is classified in its own
-tool-free `/api/chat` call constrained to `worker/enrichment-item.schema.json`
-and saved immediately via `worker/src/save-enrichment.ts`; the model is
-unloaded (`keep_alive: 0`) on the final item and on error exit.
+items newest-first (`created_at DESC`) from `worker/src/list-unenriched.ts`, and
+pipes them to `ops/enrich-ollama.mjs`. The runner enforces a loopback-only
+Ollama endpoint (`PROBONO_OLLAMA_URL`, default `http://127.0.0.1:11434`),
+verifies the target model (`PROBONO_OLLAMA_MODEL`, default
+`inkling-2-mini:latest`, with `PROBONO_OLLAMA_THINK=true`,
+`PROBONO_OLLAMA_NUM_CTX=8192`, and `PROBONO_OLLAMA_NUM_PREDICT=4096`), and
+checks `nvidia-smi` free VRAM (`PROBONO_OLLAMA_MIN_FREE_VRAM_MB`, default
+`19000`) whenever the model is not already loaded in `/api/ps` — skipping
+cleanly until the next 4-hour tick if the GPU is busy. Each item is classified
+in its own tool-free `/api/chat` call constrained to
+`worker/enrichment-item.schema.json` and saved immediately via
+`worker/src/save-enrichment.ts`; if a thinking call truncates
+(`done_reason=length`), times out, or returns empty or malformed JSON, the
+runner retries that item once with `think=false` and `num_predict` capped at
+`1024`. The model is unloaded (`keep_alive: 0`) on the final item and on error
+exit.
 
 ## Procedure
 

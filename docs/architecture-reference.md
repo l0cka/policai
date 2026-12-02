@@ -89,7 +89,7 @@ src/
 │   ├── data-service.ts           # File-backed reads/writes over the repo JSON
 │   ├── file-store.ts             # JSON I/O; reads the build-time bundle on Workers, disk elsewhere
 │   ├── validate-data.ts          # Data schema enforcement (used by CI + collector)
-│   ├── validate/                 # Modular validators (court-requirements, coverage, obligations, primitives)
+│   ├── validate/                 # Modular validators (articles, collector, court-requirements, coverage, dta-framework, obligations, primitives, verification)
 │   ├── obligations.ts            # Audit catalog projection builder (/data/audit-catalog.json)
 │   ├── legislation/              # Lifecycle model, parliamentary progress, and FRL/state bill parsers
 │   ├── rule-finder/              # Rule-scope parsing, questions, and exports
@@ -321,7 +321,7 @@ cloud variables (`USE_CLAUDE_CLASSIFIER`, `CLASSIFIER_BASE_URL`,
 - PascalCase components; camelCase functions/variables; types centralised in
   `@/types`.
 - Use `readJsonFile`/`writeJsonFile` from `@/lib/file-store`;
-  `cleanHtmlContent`/`extractJsonFromResponse` from `@/lib/utils`.
+  `cleanHtmlContent` from `@/lib/utils`.
 - Public pages read via `src/lib/data-service.ts` server-side; keep interactive
   parts in client components fed by server props.
 - API routes are read-only and export named HTTP methods with

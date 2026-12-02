@@ -8,8 +8,6 @@ import { describe, expect, it } from 'vitest';
 const dashboard = path.join(process.cwd(), 'apps/probono/dashboard');
 const source = readFileSync(path.join(dashboard, 'next.config.ts'), 'utf8');
 
-// Next 15 transpiles next.config.ts to CommonJS with a filename in the
-// package directory. Exercise that contract without requiring child installs.
 function loadConfig(directory: string) {
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
@@ -28,10 +26,12 @@ describe('Pro Bono Next build root', () => {
     });
   });
 
-  it('retains the flat standalone server layout expected by Docker', () => {
-    const dockerfile = readFileSync(path.join(dashboard, 'Dockerfile'), 'utf8');
-    expect(dockerfile).toContain('WORKDIR /app');
-    expect(dockerfile).toContain('COPY --chown=node:node --from=build /app/.next/standalone ./');
-    expect(dockerfile).toContain('CMD ["node", "server.js"]');
+  it('targets Cloudflare Workers via OpenNext instead of a Docker standalone image', () => {
+    const wrangler = readFileSync(path.join(dashboard, 'wrangler.jsonc'), 'utf8');
+    const openNext = readFileSync(path.join(dashboard, 'open-next.config.ts'), 'utf8');
+    expect(wrangler).toContain('"name": "a2j"');
+    expect(wrangler).toContain('"main": ".open-next/worker.js"');
+    expect(wrangler).toContain('"directory": ".open-next/assets"');
+    expect(openNext).toContain('defineCloudflareConfig');
   });
 });

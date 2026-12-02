@@ -43,11 +43,11 @@ the focus-ring width and colour with a 1px offset, so the ring stays inside
 the cell grid; the selected cell keeps its own outline.
 
 `src/lib/design-tokens-unused.test.ts` (also in `npm run test`) fails when a
-custom property declared in root Policai (`src`) or A2J
-(`apps/probono/dashboard`) CSS is never read (while `sync-design-tokens.mjs` and
-`design-tokens-sync.test.ts` cover all three apps including `apps/audit`). Each
-scanned app is checked against its own files, and a shared token passes when
-either scanned app reads it. A property counts as read when:
+custom property declared in root Policai (`src`), A2J
+(`apps/probono/dashboard`), or Policai Audit (`apps/audit/src`) CSS is never
+read. Each app is checked against its own files, and a shared token from
+`design/tokens.css` passes when any of the three apps reads it. A property
+counts as read when:
 
 - a rule reads it with `var()`, or another property that is itself read does;
 - a script names it, or builds it from a template (`var(--jd-${id})`);
@@ -55,14 +55,10 @@ either scanned app reads it. A property counts as read when:
   by `bg-card`, the `md` radius by `rounded-md`);
 - it is a `--tw-prose-*` variable and the `prose` class is rendered.
 
-Delete a property the test reports, or its `@theme` mapping; do not add it to
-the allowlist. `NOT_YET_ADOPTED` in that file lists the shared tokens no app
-reads yet; it is empty now. Add a name with a new shared token no app reads
-yet, and remove it in the change that first uses the token. The test does not
-fail on a stale entry, so that parallel changes can adopt a token in any
-order. Its fixtures use made-up token names on purpose: Tailwind scans test
-files and Markdown for class and variable names, so a real theme name there
-adds CSS to the build.
+Delete a property the test reports, or its `@theme` mapping; there is no
+allowlist (`NOT_YET_ADOPTED` has been removed). Its fixtures use made-up token
+names on purpose: Tailwind scans test files and Markdown for class and
+variable names, so a real theme name there adds CSS to the build.
 
 ## Header, Client Boundary, and Theme Init
 

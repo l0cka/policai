@@ -145,20 +145,24 @@ for them. Unmasking requires explicit approval and verified SMTP configuration. 
 changes, timer changes, deployment and live writes also require separate approval. See [AGENTS.md](./AGENTS.md) for child-specific rules.
 
 `ops/enrich.sh` acquires `/tmp/probono-enrich.lock`, reads up to 40 unenriched
-items from `worker/src/list-unenriched.ts`, and pipes them to
-`ops/enrich-ollama.mjs`. The runner enforces a loopback-only Ollama endpoint
-(`PROBONO_OLLAMA_URL`, default `http://127.0.0.1:11434`), verifies the target
-model (`PROBONO_OLLAMA_MODEL`, default `inkling-2-mini:latest`), and checks
-`nvidia-smi` free VRAM before classifying each item in a tool-free `/api/chat`
-call constrained to `worker/enrichment-item.schema.json` (no Claude CLI; see
-[RUNBOOK.md](./RUNBOOK.md)). `worker/src/save-enrichment.ts` exits 2 for a
-payload it rejects (malformed JSON or failed validation). Before exiting it
-marks the item screened out (`relevant = false`, `enriched_at` set, `blurb`
-holding the reason), so a payload that keeps failing leaves the
-`list-unenriched.ts` queue instead of heading every later batch. `ops/enrich.sh`
-counts each item as saved, rejected (exit 2) or failed (any other status),
-attempts every item, and exits non-zero only when an item failed or none was
-saved. `ops/requeue-rejected.sh` puts rejected items back in the queue.
+items newest-first (`created_at DESC`) from `worker/src/list-unenriched.ts`, and
+pipes them to `ops/enrich-ollama.mjs`. The runner enforces a loopback-only
+Ollama endpoint (`PROBONO_OLLAMA_URL`, default `http://127.0.0.1:11434`),
+verifies the target model (`PROBONO_OLLAMA_MODEL`, default
+`inkling-2-mini:latest`, with `PROBONO_OLLAMA_NUM_PREDICT` default `4096`), and
+checks `nvidia-smi` free VRAM before classifying each item in a tool-free
+`/api/chat` call constrained to `worker/enrichment-item.schema.json` (no Claude
+CLI; see [RUNBOOK.md](./RUNBOOK.md)). When a thinking pass truncates
+(`done_reason=length`), times out, or returns empty or malformed JSON, the
+runner retries that item once with `think=false` and `num_predict` capped at
+`1024`. `worker/src/save-enrichment.ts` exits 2 for a payload it rejects
+(malformed JSON or failed validation). Before exiting it marks the item screened
+out (`relevant = false`, `enriched_at` set, `blurb` holding the reason), so a
+payload that keeps failing leaves the `list-unenriched.ts` queue instead of
+heading every later batch. `ops/enrich.sh` counts each item as saved, rejected
+(exit 2) or failed (any other status), attempts every item, and exits non-zero
+only when an item failed or none was saved. `ops/requeue-rejected.sh` puts
+rejected items back in the queue.
 
 `worker/src/digest.ts` defaults to a dry run that prints the HTML. It sends only
 when invoked with `--send` and `PROBONO_DIGEST_SEND_APPROVED=yes` is set, and
