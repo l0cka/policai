@@ -130,6 +130,7 @@ describe('catalog selection and multi-format audit pack exporter', () => {
     expect(html).toContain('#245847');
     expect(html).toContain('@page');
     expect(html).toContain('<svg ');
+    expect(html).toMatch(/<svg [^>]*preserveAspectRatio="none"[^>]*width="100%"/);
     expect(html).toContain('tabular-nums');
 
     const parsedJson = JSON.parse(renderAuditPackJson(doc)) as typeof doc;
@@ -218,6 +219,42 @@ describe('catalog selection and multi-format audit pack exporter', () => {
 
     for (const rendered of [fullCsv, gapsCsv, execHtml, gapsHtml, summaryHtml]) {
       expect(rendered).not.toMatch(/\bNon-Compliant\b|\bCompliant\b/i);
+    }
+  });
+
+  it('neutralises spreadsheet formulas in user-entered CSV cells', () => {
+    const doc = buildAuditPackDocument({
+      catalog: SAMPLE_CATALOG,
+      scope: { packKind: 'organisation_pack', audiences: [], jurisdictions: [], policyIds: [] },
+      preparedFor: 'Southern Cross Pty Ltd',
+      generatedAt: '2026-12-02T00:00:00.000Z',
+      responsesByObligationId: {
+        'court-1-001': {
+          readinessStatus: 'gap_identified',
+          ownerName: '=HYPERLINK("https://evil.example","Open")',
+          controlRef: '@SUM(A1)',
+          priority: 'high',
+          remediationPlan: '+cmd|calc',
+          controlNotes: '-2+3',
+          evidenceLinks: [],
+          dueDate: null,
+          attestedByEmail: null,
+          attestedAt: null,
+        },
+      },
+    });
+
+    const rows = renderAuditPackCsv(doc).split('\n');
+    const header = rows[0].split(',');
+    const row = rows.find((line) => line.startsWith('court-1,') && line.includes('HYPERLINK'));
+    expect(row).toBeDefined();
+    expect(row).toContain(`"'=HYPERLINK(""https://evil.example"",""Open"")"`);
+    expect(row).toContain(",'@SUM(A1),");
+    expect(row).toContain(",'+cmd|calc,");
+    expect(row).toContain(",'-2+3");
+    expect(header).toContain('owner');
+    for (const cell of row!.split(',')) {
+      expect(cell).not.toMatch(/^[=+\-@\t\r]/);
     }
   });
 });

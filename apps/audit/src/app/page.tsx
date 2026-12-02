@@ -139,24 +139,24 @@ export default async function AuditHomePage() {
 
           <dl className="landing-stats-strip">
             <div className="landing-stat-cell">
+              <dt className="landing-stat-label">Verified instruments</dt>
               <dd className="landing-stat-value">
                 {coverage.instrumentCount > 0 ? coverage.instrumentCount : 'Live'}
               </dd>
-              <dt className="landing-stat-label">Verified instruments</dt>
             </div>
             <div className="landing-stat-cell">
+              <dt className="landing-stat-label">Pinned obligations</dt>
               <dd className="landing-stat-value">
                 {coverage.obligationCount > 0 ? coverage.obligationCount : 'Pinned'}
               </dd>
-              <dt className="landing-stat-label">Pinned obligations</dt>
             </div>
             <div className="landing-stat-cell">
-              <dd className="landing-stat-value">{coverage.courtCount}</dd>
               <dt className="landing-stat-label">Courts &amp; tribunals</dt>
+              <dd className="landing-stat-value">{coverage.courtCount}</dd>
             </div>
             <div className="landing-stat-cell">
-              <dd className="landing-stat-value">9</dd>
               <dt className="landing-stat-label">AU jurisdictions</dt>
+              <dd className="landing-stat-value">9</dd>
             </div>
           </dl>
 

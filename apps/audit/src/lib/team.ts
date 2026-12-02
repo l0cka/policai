@@ -2,6 +2,7 @@ import type { OrgRole } from './auth';
 import { isOrgRole, normalizeEmail } from './auth';
 import type { DbQuery } from './db';
 import { generateDownloadToken, hashToken } from './stripe';
+import { ConflictError, ValidationError } from './errors';
 
 const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -86,7 +87,7 @@ export async function createOrgInvitation(
 ): Promise<{ inviteId: string; token: string; email: string; role: OrgRole; expiresAt: string }> {
   const email = normalizeEmail(input.email);
   if (!isOrgRole(input.role)) {
-    throw new Error('Invalid member role.');
+    throw new ValidationError('Invalid member role.');
   }
 
   const nowMs = input.nowMs ?? Date.now();
@@ -100,7 +101,7 @@ export async function createOrgInvitation(
     [input.orgId, email],
   );
   if (existingMember.rows.length > 0) {
-    throw new Error('That email address is already a member of this workspace.');
+    throw new ConflictError('That email address is already a member of this workspace.');
   }
 
   const seatCounts = await query<{ count: string }>(
@@ -111,7 +112,7 @@ export async function createOrgInvitation(
     [input.orgId, nowIso],
   );
   if (Number(seatCounts.rows[0]?.count ?? 0) >= input.seatLimit) {
-    throw new Error(
+    throw new ConflictError(
       `Seat limit (${input.seatLimit}) reached. Upgrade to Team (10 seats) or Enterprise to add more members.`,
     );
   }

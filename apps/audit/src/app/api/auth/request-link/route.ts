@@ -1,42 +1,37 @@
 import { NextResponse } from 'next/server';
+import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
 import { createMagicLink, sanitizeRedirectPath } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
-import { createPostmarkTransport } from '@/lib/email';
+import { createPostmarkTransportFromEnv } from '@/lib/email';
 
 export async function POST(request: Request) {
-  const contentType = request.headers.get('content-type') ?? '';
-  let email = '';
-  let orgName = '';
-  let redirectTo = '/workspaces';
-
-  if (contentType.includes('application/json')) {
-    const body = (await request.json()) as Record<string, unknown>;
-    email = String(body.email ?? '');
-    orgName = String(body.orgName ?? '');
-    redirectTo = sanitizeRedirectPath(String(body.redirectTo ?? '/workspaces'));
-  } else {
-    const form = await request.formData();
-    email = String(form.get('email') ?? '');
-    orgName = String(form.get('orgName') ?? '');
-    redirectTo = sanitizeRedirectPath(String(form.get('redirectTo') ?? '/workspaces'));
-  }
-
   try {
+    const json = isJsonRequest(request);
+    let email = '';
+    let orgName = '';
+    let redirectTo = '/workspaces';
+
+    if (json) {
+      const body = await readJsonBody(request);
+      email = String(body.email ?? '');
+      orgName = String(body.orgName ?? '');
+      redirectTo = sanitizeRedirectPath(String(body.redirectTo ?? '/workspaces'));
+    } else {
+      const form = await readFormBody(request);
+      email = String(form.get('email') ?? '');
+      orgName = String(form.get('orgName') ?? '');
+      redirectTo = sanitizeRedirectPath(String(form.get('redirectTo') ?? '/workspaces'));
+    }
+
     const issued = await withDbTransaction((query) =>
       createMagicLink(query, { email, orgName, redirectTo }),
     );
 
     const origin = process.env.AUDIT_APP_ORIGIN ?? new URL(request.url).origin;
     const verifyUrl = `${origin}/api/auth/verify?token=${encodeURIComponent(issued.token)}`;
-    const postmarkToken = process.env.POSTMARK_SERVER_TOKEN?.trim();
-    const fromEmail =
-      process.env.AUDIT_FROM_EMAIL?.trim() ?? 'Policai Audit <audit@policai.org>';
+    const transport = createPostmarkTransportFromEnv();
 
-    if (postmarkToken) {
-      const transport = createPostmarkTransport({
-        serverToken: postmarkToken,
-        from: fromEmail,
-      });
+    if (transport) {
       await transport.send({
         to: issued.email,
         subject: 'Sign in to Policai Audit',
@@ -56,11 +51,11 @@ export async function POST(request: Request) {
       );
     }
 
-    if (contentType.includes('application/json')) {
+    if (json) {
       return NextResponse.json({
         sent: true,
         email: issued.email,
-        ...(process.env.NODE_ENV !== 'production' && !postmarkToken
+        ...(process.env.NODE_ENV !== 'production' && !transport
           ? { devVerifyUrl: verifyUrl }
           : {}),
       });
@@ -71,7 +66,6 @@ export async function POST(request: Request) {
     sentUrl.searchParams.set('email', issued.email);
     return NextResponse.redirect(sentUrl, 303);
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unable to send sign-in link.';
-    return NextResponse.json({ error: message }, { status: 400 });
+    return errorResponse(error);
   }
 }

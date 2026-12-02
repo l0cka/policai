@@ -5,6 +5,7 @@ import { selectPackScope } from './catalog';
 import type { DbQuery } from './db';
 import type { SubscriptionPlan } from './pricing';
 import { isRemediationPriority, type RemediationPriority } from './taxonomy';
+import { ConflictError, ValidationError } from './errors';
 
 export const READINESS_STATUSES = [
   'not_assessed',
@@ -176,10 +177,10 @@ export function parseEvidenceLinks(input: unknown): EvidenceLink[] {
     try {
       parsedUrl = new URL(rawUrl);
     } catch {
-      throw new Error(`Invalid evidence URL: ${rawUrl}`);
+      throw new ValidationError(`Invalid evidence URL: ${rawUrl}`);
     }
     if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
-      throw new Error(`Evidence URL must use http or https: ${rawUrl}`);
+      throw new ValidationError(`Evidence URL must use http or https: ${rawUrl}`);
     }
     parsed.push({
       label: (rawLabel || parsedUrl.hostname).slice(0, 140),
@@ -194,21 +195,21 @@ function validateControlRef(value: string | null): string | null {
   const trimmed = value.trim();
   if (!trimmed) return null;
   if (trimmed.length > 80) {
-    throw new Error('controlRef must be 80 characters or fewer.');
+    throw new ValidationError('controlRef must be 80 characters or fewer.');
   }
   return trimmed;
 }
 
 function validatePriority(value: unknown): RemediationPriority {
   if (!isRemediationPriority(value)) {
-    throw new Error('priority must be one of critical, high, medium, or low.');
+    throw new ValidationError('priority must be one of critical, high, medium, or low.');
   }
   return value;
 }
 
 function validateRemediationPlan(value: string): string {
   if (value.length > 2000) {
-    throw new Error('remediationPlan must be 2000 characters or fewer.');
+    throw new ValidationError('remediationPlan must be 2000 characters or fewer.');
   }
   return value;
 }
@@ -216,7 +217,7 @@ function validateRemediationPlan(value: string): string {
 function validateDueDate(value: string | null): string | null {
   if (!value) return null;
   if (!DATE_RE.test(value)) {
-    throw new Error('dueDate must be formatted as YYYY-MM-DD.');
+    throw new ValidationError('dueDate must be formatted as YYYY-MM-DD.');
   }
   return value;
 }
@@ -241,6 +242,15 @@ interface ObligationResponseDbRow {
   attested_by_email?: string | null;
   attested_at: string | null;
   updated_at: string;
+}
+
+export const ARCHIVED_ASSESSMENT_MESSAGE =
+  'This assessment is archived and read-only. An auditor or owner can reactivate it to make changes.';
+
+export function assertAssessmentWritable(status: string | null | undefined): void {
+  if (status === 'archived') {
+    throw new ConflictError(ARCHIVED_ASSESSMENT_MESSAGE);
+  }
 }
 
 function mapResponseRow(
@@ -364,7 +374,7 @@ export async function createAssessment(
 ): Promise<{ assessmentId: string; policyCount: number; obligationCount: number }> {
   const title = input.title.trim();
   if (title.length < 3 || title.length > 160) {
-    throw new Error('Assessment title must be between 3 and 160 characters.');
+    throw new ValidationError('Assessment title must be between 3 and 160 characters.');
   }
 
   const limit = PLAN_ASSESSMENT_LIMITS[input.plan];
@@ -374,7 +384,7 @@ export async function createAssessment(
       [input.orgId],
     );
     if (Number(activeCount.rows[0]?.count ?? 0) >= limit) {
-      throw new Error(
+      throw new ConflictError(
         `Your ${input.plan} plan allows up to ${limit} active assessment(s). Upgrade to Practitioner or Team for more.`,
       );
     }
@@ -382,7 +392,7 @@ export async function createAssessment(
 
   const selected = selectPackScope(input.catalog, input.scope);
   if (selected.policies.length === 0) {
-    throw new Error('No verified Policai instruments matched that scope.');
+    throw new ValidationError('No verified Policai instruments matched that scope.');
   }
 
   await query(
@@ -668,7 +678,7 @@ export async function updateAssessmentMeta(
   if (input.patch.title !== undefined) {
     const trimmed = input.patch.title.trim();
     if (trimmed.length < 3 || trimmed.length > 160) {
-      throw new Error('Assessment title must be between 3 and 160 characters.');
+      throw new ValidationError('Assessment title must be between 3 and 160 characters.');
     }
     nextTitle = trimmed;
   }
@@ -680,7 +690,7 @@ export async function updateAssessmentMeta(
     } else {
       const trimmed = input.patch.matterOrSystemRef.trim();
       if (trimmed.length > 120) {
-        throw new Error('matterOrSystemRef must be 120 characters or fewer.');
+        throw new ValidationError('matterOrSystemRef must be 120 characters or fewer.');
       }
       nextRef = trimmed || null;
     }
@@ -689,7 +699,7 @@ export async function updateAssessmentMeta(
   let nextStatus = existing.status;
   if (input.patch.status !== undefined) {
     if (input.patch.status !== 'active' && input.patch.status !== 'archived') {
-      throw new Error('Assessment status must be active or archived.');
+      throw new ValidationError('Assessment status must be active or archived.');
     }
     nextStatus = input.patch.status;
   }
@@ -820,24 +830,28 @@ export async function updateObligationResponse(
     return null;
   }
 
-  const existingRes = await query<ObligationResponseDbRow>(
+  const existingRes = await query<ObligationResponseDbRow & { assessment_status?: string }>(
     `SELECT r.id, r.org_id, r.assessment_id, r.policy_id, r.obligation_id, r.readiness_status,
             r.control_ref, r.priority, r.remediation_plan,
             r.owner_name, r.control_notes, r.evidence_links, r.due_date,
             r.pinned_policy_revision_hash, r.pinned_source_content_hash,
-            r.attested_by, u.email AS attested_by_email, r.attested_at, r.updated_at
+            r.attested_by, u.email AS attested_by_email, r.attested_at, r.updated_at,
+            a.status AS assessment_status
      FROM obligation_responses r
+     JOIN assessments a ON a.id = r.assessment_id AND a.org_id = r.org_id
      LEFT JOIN users u ON u.id = r.attested_by
-     WHERE r.id = $1 AND r.assessment_id = $2 AND r.org_id = $3`,
+     WHERE r.id = $1 AND r.assessment_id = $2 AND r.org_id = $3
+     FOR SHARE OF a`,
     [input.responseId, input.assessmentId, input.orgId],
   );
 
   const existing = existingRes.rows[0];
   if (!existing) return null;
+  assertAssessmentWritable(existing.assessment_status);
 
   const nextStatus = input.patch.readinessStatus ?? existing.readiness_status;
   if (!isReadinessStatus(nextStatus)) {
-    throw new Error('Invalid readiness status.');
+    throw new ValidationError('Invalid readiness status.');
   }
 
   const requiresAuditor =
@@ -1023,24 +1037,24 @@ export async function bulkUpdateObligationResponses(
     throw new AuthError(403, 'Contributor role or higher is required for bulk updates.');
   }
   if (input.patch.readinessStatus !== undefined) {
-    throw new Error(
+    throw new ValidationError(
       'Bulk updates cannot modify readinessStatus; update individual obligations to preserve attestation integrity.',
     );
   }
   if (!isUuid(input.orgId) || !isUuid(input.assessmentId)) {
-    throw new Error('Invalid assessment or organisation identifier.');
+    throw new ValidationError('Invalid assessment or organisation identifier.');
   }
   if (!Array.isArray(input.responseIds) || input.responseIds.length === 0) {
-    throw new Error('Select between 1 and 100 responses to update.');
+    throw new ValidationError('Select between 1 and 100 responses to update.');
   }
 
   const uniqueIds = Array.from(new Set(input.responseIds));
   if (uniqueIds.length > 100) {
-    throw new Error('Bulk updates support at most 100 responses per request.');
+    throw new ValidationError('Bulk updates support at most 100 responses per request.');
   }
   for (const id of uniqueIds) {
     if (typeof id !== 'string' || !isUuid(id)) {
-      throw new Error(`Invalid response UUID: ${String(id)}`);
+      throw new ValidationError(`Invalid response UUID: ${String(id)}`);
     }
   }
 
@@ -1065,8 +1079,14 @@ export async function bulkUpdateObligationResponses(
   }
 
   if (setClauses.length === 0) {
-    throw new Error('Provide at least one field (ownerName, dueDate, priority, controlRef) to update.');
+    throw new ValidationError('Provide at least one field (ownerName, dueDate, priority, controlRef) to update.');
   }
+
+  const assessmentRes = await query<{ status: string }>(
+    `SELECT status FROM assessments WHERE id = $1 AND org_id = $2 FOR SHARE`,
+    [input.assessmentId, input.orgId],
+  );
+  assertAssessmentWritable(assessmentRes.rows[0]?.status);
 
   const nowIso = new Date().toISOString();
   params.push(nowIso);

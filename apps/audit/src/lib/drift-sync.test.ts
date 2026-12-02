@@ -98,6 +98,18 @@ describe('SHA-256 regulatory drift engine and alerts', () => {
       /public HTTPS/i,
     );
     expect(() => validateDriftWebhookUrl('https://localhost/hook')).toThrow(/public HTTPS/i);
+    for (const hostile of [
+      'https://localhost./hook',
+      'https://api.localhost/hook',
+      'https://[::ffff:127.0.0.1]/hook',
+      'https://[::ffff:a9fe:a9fe]/hook',
+      'https://[::]/hook',
+      'https://0x7f000001/hook',
+      'https://100.64.0.1/hook',
+      'https://metadata.google.internal/hook',
+    ]) {
+      expect(() => validateDriftWebhookUrl(hostile), hostile).toThrow(/public HTTPS/i);
+    }
 
     expect(verifyDriftSyncSecret('secret-abc', 'secret-abc')).toBe(true);
     expect(verifyDriftSyncSecret('secret-abd', 'secret-abc')).toBe(false);

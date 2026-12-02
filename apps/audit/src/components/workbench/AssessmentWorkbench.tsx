@@ -8,6 +8,7 @@ import {
   IconClock,
   IconDownload,
   IconExternalLink,
+  IconLock,
   IconPrinter,
   IconRefreshCw,
   IconSearch,
@@ -178,7 +179,31 @@ export function AssessmentWorkbench({
 
   const todayDate = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const assessmentId = detail.assessment.id;
-  const canEdit = isContributorRole(actorRole);
+  const archived = detail.assessment.status === 'archived';
+  const canEdit = !archived && isContributorRole(actorRole);
+  const canReactivate = archived && mode === 'workspace' && (actorRole === 'auditor' || actorRole === 'owner');
+  const [reactivating, setReactivating] = useState(false);
+  const [reactivateError, setReactivateError] = useState<string | null>(null);
+
+  async function reactivateAssessment() {
+    setReactivating(true);
+    setReactivateError(null);
+    try {
+      const res = await fetch(`/api/workspaces/assessments/${encodeURIComponent(assessmentId)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'active' }),
+      });
+      if (!res.ok) {
+        const payload = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(payload.error ?? 'Unable to reactivate this assessment.');
+      }
+      window.location.reload();
+    } catch (error) {
+      setReactivateError(error instanceof Error ? error.message : 'Unable to reactivate this assessment.');
+      setReactivating(false);
+    }
+  }
 
   useEffect(() => {
     setResponses(detail.responses);
@@ -1052,6 +1077,37 @@ export function AssessmentWorkbench({
         actions={exportActions}
       />
 
+      {archived ? (
+        <div className="audit-banner wb-archived-banner" role="status" data-print-hidden>
+          <IconLock size={14} aria-hidden="true" />
+          <div className="wb-archived-banner-body">
+            <p>
+              <strong>Archived assessment: read-only.</strong> Readiness records, bulk assignments
+              and drift acknowledgements are locked. Exports and the audit trail remain available.
+            </p>
+            {canReactivate ? (
+              <div className="wb-archived-banner-actions">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={reactivateAssessment}
+                  disabled={reactivating}
+                >
+                  {reactivating ? 'Reactivating…' : 'Reactivate assessment'}
+                </button>
+                {reactivateError ? (
+                  <span className="wb-cell-sub" role="alert">
+                    {reactivateError}
+                  </span>
+                ) : null}
+              </div>
+            ) : (
+              <p className="wb-cell-sub">An auditor or workspace owner can reactivate it.</p>
+            )}
+          </div>
+        </div>
+      ) : null}
+
       <nav className="wb-tabs-bar" role="tablist" aria-label="Assessment views" data-print-hidden>
         <button
           type="button"
@@ -1157,6 +1213,7 @@ export function AssessmentWorkbench({
             mode={mode}
             assessmentId={assessmentId}
             actorRole={actorRole}
+            archived={archived}
             driftEvents={driftEvents}
             policiesById={policiesById}
             onAcknowledge={handleAcknowledgeDrift}
@@ -1803,6 +1860,7 @@ export function AssessmentWorkbench({
         mode={mode}
         assessmentId={assessmentId}
         actorRole={actorRole}
+        archived={archived}
         row={activeDrawerRow}
         initialEvents={attestations}
         onClose={closeDrawer}

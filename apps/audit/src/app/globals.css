@@ -1042,6 +1042,11 @@ time,
     align-items: start;
     gap: var(--space-10);
   }
+
+  .landing-hero-copy {
+    position: sticky;
+    top: 5.25rem;
+  }
 }
 
 .landing-hero-copy {
@@ -1103,6 +1108,7 @@ time,
 }
 
 .landing-stat-value {
+  order: -1;
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.75rem;

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { assertOrgRole, AuthError } from '@/lib/auth';
+import { errorResponse, optionalText, readJsonBody } from '@/lib/api';
+import { assertOrgRole } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
 import { getCurrentSession } from '@/lib/session';
 import { isRemediationPriority } from '@/lib/taxonomy';
@@ -13,35 +14,23 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ assessmentId: string; responseId: string }> },
 ) {
-  const session = await getCurrentSession();
   try {
+    const session = await getCurrentSession();
     assertOrgRole(session, 'contributor');
-  } catch (error) {
-    if (error instanceof AuthError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
+
+    const { assessmentId, responseId } = await context.params;
+    const body = await readJsonBody(request);
+
+    if (body.readinessStatus !== undefined && !isReadinessStatus(body.readinessStatus)) {
+      return NextResponse.json({ error: 'Invalid readinessStatus.' }, { status: 400 });
     }
-    throw error;
-  }
+    if (body.priority !== undefined && !isRemediationPriority(body.priority)) {
+      return NextResponse.json(
+        { error: 'Invalid priority. Must be critical, high, medium, or low.' },
+        { status: 400 },
+      );
+    }
 
-  const { assessmentId, responseId } = await context.params;
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
-  }
-
-  if (body.readinessStatus !== undefined && !isReadinessStatus(body.readinessStatus)) {
-    return NextResponse.json({ error: 'Invalid readinessStatus.' }, { status: 400 });
-  }
-  if (body.priority !== undefined && !isRemediationPriority(body.priority)) {
-    return NextResponse.json(
-      { error: 'Invalid priority. Must be critical, high, medium, or low.' },
-      { status: 400 },
-    );
-  }
-
-  try {
     const result = await withDbTransaction((query) =>
       updateObligationResponse(query, {
         orgId: session.activeOrg.id,
@@ -55,42 +44,19 @@ export async function PATCH(
             body.readinessStatus !== undefined && isReadinessStatus(body.readinessStatus)
               ? body.readinessStatus
               : undefined,
-          controlRef:
-            body.controlRef !== undefined
-              ? body.controlRef === null
-                ? null
-                : String(body.controlRef)
-              : undefined,
+          controlRef: optionalText(body.controlRef),
           priority:
             body.priority !== undefined && isRemediationPriority(body.priority)
               ? body.priority
               : undefined,
           remediationPlan:
             body.remediationPlan !== undefined ? String(body.remediationPlan) : undefined,
-          ownerName:
-            body.ownerName !== undefined
-              ? body.ownerName === null
-                ? null
-                : String(body.ownerName)
-              : undefined,
-          controlNotes:
-            body.controlNotes !== undefined ? String(body.controlNotes) : undefined,
+          ownerName: optionalText(body.ownerName),
+          controlNotes: body.controlNotes !== undefined ? String(body.controlNotes) : undefined,
           evidenceLinks:
-            body.evidenceLinks !== undefined
-              ? parseEvidenceLinks(body.evidenceLinks)
-              : undefined,
-          dueDate:
-            body.dueDate !== undefined
-              ? body.dueDate === null
-                ? null
-                : String(body.dueDate)
-              : undefined,
-          attestationNote:
-            body.attestationNote !== undefined
-              ? body.attestationNote === null
-                ? null
-                : String(body.attestationNote)
-              : undefined,
+            body.evidenceLinks !== undefined ? parseEvidenceLinks(body.evidenceLinks) : undefined,
+          dueDate: optionalText(body.dueDate),
+          attestationNote: optionalText(body.attestationNote),
         },
       }),
     );
@@ -101,10 +67,6 @@ export async function PATCH(
 
     return NextResponse.json(result);
   } catch (error) {
-    if (error instanceof AuthError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
-    }
-    const message = error instanceof Error ? error.message : 'Unable to update response.';
-    return NextResponse.json({ error: message }, { status: 400 });
+    return errorResponse(error);
   }
 }

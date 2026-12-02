@@ -1,4 +1,5 @@
 .au-map-panel {
+  container-type: inline-size;
   border-top: 2px solid var(--rule-heavy);
   border-bottom: 1px solid var(--rule);
   padding-block: var(--space-5);
@@ -140,7 +141,7 @@
   align-items: start;
 }
 
-@media (min-width: 860px) {
+@container (min-width: 760px) {
   .au-map-body {
     grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
   }

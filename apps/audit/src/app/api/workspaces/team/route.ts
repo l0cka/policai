@@ -1,60 +1,51 @@
 import { NextResponse } from 'next/server';
-import { assertOrgRole, AuthError, isOrgRole } from '@/lib/auth';
+import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
+import { assertOrgRole, isOrgRole } from '@/lib/auth';
 import { withDb, withDbTransaction } from '@/lib/db';
-import { createPostmarkTransport } from '@/lib/email';
+import { createPostmarkTransportFromEnv } from '@/lib/email';
 import { getCurrentSession } from '@/lib/session';
 import { createOrgInvitation, listOrgMembersAndInvites } from '@/lib/team';
 
 export async function GET() {
-  const session = await getCurrentSession();
   try {
+    const session = await getCurrentSession();
     assertOrgRole(session, 'viewer');
-  } catch (error) {
-    if (error instanceof AuthError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
-    }
-    throw error;
-  }
 
-  const team = await withDb((query) =>
-    listOrgMembersAndInvites(query, session.activeOrg.id),
-  );
-  return NextResponse.json({
-    seatLimit: session.activeOrg.seatLimit,
-    ...team,
-  });
+    const team = await withDb((query) =>
+      listOrgMembersAndInvites(query, session.activeOrg.id),
+    );
+    return NextResponse.json({
+      seatLimit: session.activeOrg.seatLimit,
+      ...team,
+    });
+  } catch (error) {
+    return errorResponse(error);
+  }
 }
 
 export async function POST(request: Request) {
-  const session = await getCurrentSession();
   try {
+    const session = await getCurrentSession();
     assertOrgRole(session, 'owner');
-  } catch (error) {
-    if (error instanceof AuthError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
+
+    const json = isJsonRequest(request);
+    let email = '';
+    let role: unknown = 'contributor';
+
+    if (json) {
+      const body = await readJsonBody(request);
+      email = String(body.email ?? '');
+      role = body.role ?? 'contributor';
+    } else {
+      const form = await readFormBody(request);
+      email = String(form.get('email') ?? '');
+      role = form.get('role') ?? 'contributor';
     }
-    throw error;
-  }
 
-  const contentType = request.headers.get('content-type') ?? '';
-  let email = '';
-  let role: unknown = 'contributor';
+    if (!isOrgRole(role)) {
+      return NextResponse.json({ error: 'Invalid role.' }, { status: 400 });
+    }
 
-  if (contentType.includes('application/json')) {
-    const body = (await request.json()) as Record<string, unknown>;
-    email = String(body.email ?? '');
-    role = body.role ?? 'contributor';
-  } else {
-    const form = await request.formData();
-    email = String(form.get('email') ?? '');
-    role = form.get('role') ?? 'contributor';
-  }
-
-  if (!isOrgRole(role)) {
-    return NextResponse.json({ error: 'Invalid role.' }, { status: 400 });
-  }
-
-  try {
     const invite = await withDbTransaction((query) =>
       createOrgInvitation(query, {
         orgId: session.activeOrg.id,
@@ -66,15 +57,9 @@ export async function POST(request: Request) {
     );
 
     const origin = process.env.AUDIT_APP_ORIGIN ?? new URL(request.url).origin;
-    const postmarkToken = process.env.POSTMARK_SERVER_TOKEN?.trim();
-    const fromEmail =
-      process.env.AUDIT_FROM_EMAIL?.trim() ?? 'Policai Audit <audit@policai.org>';
+    const transport = createPostmarkTransportFromEnv();
 
-    if (postmarkToken) {
-      const transport = createPostmarkTransport({
-        serverToken: postmarkToken,
-        from: fromEmail,
-      });
+    if (transport) {
       await transport.send({
         to: invite.email,
         subject: `You have been invited to ${session.activeOrg.name} on Policai Audit`,
@@ -89,7 +74,7 @@ export async function POST(request: Request) {
       });
     }
 
-    if (contentType.includes('application/json')) {
+    if (json) {
       return NextResponse.json(
         {
           inviteId: invite.inviteId,
@@ -103,7 +88,6 @@ export async function POST(request: Request) {
 
     return NextResponse.redirect(new URL('/workspaces?invited=1', origin), 303);
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unable to invite member.';
-    return NextResponse.json({ error: message }, { status: 400 });
+    return errorResponse(error);
   }
 }

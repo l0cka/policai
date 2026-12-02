@@ -47,6 +47,15 @@ describe('auth, sessions, and RBAC', () => {
     expect(sanitizeRedirectPath('https://evil.example')).toBe('/workspaces');
   });
 
+  it('rejects redirect paths that a URL parser resolves to another origin', () => {
+    for (const hostile of ['/\\evil.example', '/\t/evil.example', '/\n/evil.example', '\\\\evil.example']) {
+      const safe = sanitizeRedirectPath(hostile);
+      expect(new URL(safe, 'https://audit.policai.org').origin).toBe('https://audit.policai.org');
+      expect(safe).toBe('/workspaces');
+    }
+    expect(sanitizeRedirectPath('/workspaces?tab=gaps#top')).toBe('/workspaces?tab=gaps#top');
+  });
+
   it('enforces role hierarchy on assertOrgRole', () => {
     expect(hasMinimumRole('owner', 'auditor')).toBe(true);
     expect(hasMinimumRole('auditor', 'contributor')).toBe(true);

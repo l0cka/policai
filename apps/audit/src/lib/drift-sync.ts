@@ -4,7 +4,8 @@ import { AuthError, hasMinimumRole } from './auth';
 import type { AuditCatalog } from './catalog';
 import type { DbQuery } from './db';
 import type { EmailTransport } from './email';
-import { isUuid, type ReadinessStatus } from './workspace';
+import { assertAssessmentWritable, isUuid, type ReadinessStatus } from './workspace';
+import { ValidationError } from './errors';
 
 export interface ActivePinnedResponse {
   id: string;
@@ -41,17 +42,16 @@ export interface DriftSyncSummary {
 }
 
 const PRIVATE_HOST_PATTERNS = [
-  /^localhost$/i,
+  /^localhost$/,
+  /\.(localhost|local|internal)$/,
   /^127\./,
   /^10\./,
   /^192\.168\./,
   /^169\.254\./,
   /^172\.(1[6-9]|2\d|3[0-1])\./,
+  /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./,
   /^0\./,
-  /^\[?::1\]?$/,
-  /^\[?fc/i,
-  /^\[?fd/i,
-  /^\[?fe80:/i,
+  /^\[/,
 ];
 
 export function validateDriftWebhookUrl(rawUrl: string | null | undefined): string | null {
@@ -60,13 +60,14 @@ export function validateDriftWebhookUrl(rawUrl: string | null | undefined): stri
   try {
     parsed = new URL(rawUrl.trim());
   } catch {
-    throw new Error('Drift webhook URL is not a valid URL.');
+    throw new ValidationError('Drift webhook URL is not a valid URL.');
   }
   if (parsed.protocol !== 'https:') {
-    throw new Error('Drift webhook URL must use https://.');
+    throw new ValidationError('Drift webhook URL must use https://.');
   }
-  if (PRIVATE_HOST_PATTERNS.some((pattern) => pattern.test(parsed.hostname))) {
-    throw new Error('Drift webhook URL must target a public HTTPS endpoint.');
+  const hostname = parsed.hostname.toLowerCase().replace(/\.+$/, '');
+  if (PRIVATE_HOST_PATTERNS.some((pattern) => pattern.test(hostname))) {
+    throw new ValidationError('Drift webhook URL must target a public HTTPS endpoint.');
   }
   return parsed.toString();
 }
@@ -406,15 +407,20 @@ export async function acknowledgeDriftEvent(
     new_revision_hash: string;
     new_source_hash: string;
     acknowledged_at: string | null;
+    assessment_status?: string;
   }>(
-    `SELECT id, policy_id, new_revision_hash, new_source_hash, acknowledged_at
-     FROM drift_events
-     WHERE id = $1 AND assessment_id = $2 AND org_id = $3`,
+    `SELECT d.id, d.policy_id, d.new_revision_hash, d.new_source_hash, d.acknowledged_at,
+            a.status AS assessment_status
+     FROM drift_events d
+     JOIN assessments a ON a.id = d.assessment_id AND a.org_id = d.org_id
+     WHERE d.id = $1 AND d.assessment_id = $2 AND d.org_id = $3
+     FOR SHARE OF a`,
     [input.driftEventId, input.assessmentId, input.orgId],
   );
 
   const drift = eventRes.rows[0];
   if (!drift) return null;
+  assertAssessmentWritable(drift.assessment_status);
 
   const nextStatus = input.nextStatus ?? 'evidence_recorded';
   const note = input.note?.trim().slice(0, 600) || 'Auditor reviewed regulatory drift and advanced pinned SHA-256 hashes';

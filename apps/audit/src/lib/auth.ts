@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import type { DbQuery } from './db';
 import type { SubscriptionPlan } from './pricing';
 import { generateDownloadToken, hashToken } from './stripe';
+import { ValidationError } from './errors';
 
 export type OrgRole = 'owner' | 'auditor' | 'contributor' | 'viewer';
 
@@ -76,13 +77,13 @@ export function assertOrgRole(
 export function normalizeEmail(raw: string): string {
   const email = raw.trim().toLowerCase();
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    throw new Error('A valid work email address is required.');
+    throw new ValidationError('A valid work email address is required.');
   }
   return email;
 }
 
 export function sanitizeRedirectPath(raw: string | null | undefined): string {
-  if (!raw || !raw.startsWith('/') || raw.startsWith('//')) {
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || /[\\\u0000-\u001f\u007f]/.test(raw)) {
     return '/workspaces';
   }
   return raw;

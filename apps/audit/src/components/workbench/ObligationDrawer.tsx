@@ -48,6 +48,7 @@ export interface ObligationDrawerProps {
   mode: 'workspace' | 'demo';
   assessmentId: string;
   actorRole: OrgRole;
+  archived?: boolean;
   row: TrackerRow | null;
   initialEvents: AttestationEventRecord[];
   onClose: () => void;
@@ -55,6 +56,9 @@ export interface ObligationDrawerProps {
   onAcknowledgeDrift: (payload: DriftAcknowledgePayload) => Promise<void> | void;
   returnFocusTo?: HTMLElement | null;
 }
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const ALL_STATUSES: readonly ReadinessStatus[] = [
   'not_assessed',
@@ -88,6 +92,7 @@ export function ObligationDrawer({
   mode,
   assessmentId,
   actorRole,
+  archived = false,
   row,
   initialEvents,
   onClose,
@@ -97,6 +102,7 @@ export function ObligationDrawer({
 }: ObligationDrawerProps) {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
 
   const [readinessStatus, setReadinessStatus] = useState<ReadinessStatus>('not_assessed');
   const [controlRef, setControlRef] = useState<string>('');
@@ -185,6 +191,23 @@ export function ObligationDrawer({
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key !== 'Tab' || !panelRef.current) return;
+      const focusable = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      const inside = active instanceof Node && panelRef.current.contains(active);
+      if (event.shiftKey && (active === first || !inside)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !inside)) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -201,7 +224,7 @@ export function ObligationDrawer({
 
   if (!row) return null;
 
-  const editable = canRoleEdit(actorRole) && Boolean(responseId);
+  const editable = !archived && canRoleEdit(actorRole) && Boolean(responseId);
   const canAttest = canRoleAttest(actorRole);
   const currentStatusIsDrift = row.readinessStatus === 'drift_review_required';
   const policyMap = new Map([[row.policy.id, row.policy]]);
@@ -301,6 +324,7 @@ export function ObligationDrawer({
       }}
     >
       <aside
+        ref={panelRef}
         className="wb-drawer-panel"
         role="dialog"
         aria-modal="true"
@@ -455,6 +479,7 @@ export function ObligationDrawer({
                 mode={mode}
                 assessmentId={assessmentId}
                 actorRole={actorRole}
+                archived={archived}
                 driftEvents={[row.activeDriftEvent]}
                 policiesById={policyMap}
                 onAcknowledge={onAcknowledgeDrift}
@@ -478,8 +503,9 @@ export function ObligationDrawer({
             {!editable ? (
               <div className="audit-banner" style={{ marginBlock: 0 }}>
                 <IconLock size={14} style={{ verticalAlign: 'middle', marginRight: '0.4rem' }} />
-                Viewer role is read-only. Ask a workspace owner to assign contributor or auditor
-                permissions to edit internal controls.
+                {archived
+                  ? 'This assessment is archived and read-only. An auditor or workspace owner can reactivate it to edit internal controls.'
+                  : 'Viewer role is read-only. Ask a workspace owner to assign contributor or auditor permissions to edit internal controls.'}
               </div>
             ) : null}
 

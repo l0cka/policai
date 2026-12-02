@@ -5,7 +5,7 @@ import {
 } from '@/lib/billing';
 import { fetchAuditCatalog } from '@/lib/catalog';
 import { withDb, withDbTransaction } from '@/lib/db';
-import { createPostmarkTransport } from '@/lib/email';
+import { createPostmarkTransportFromEnv } from '@/lib/email';
 import { fulfillPaidCheckoutSession, parseSessionScope } from '@/lib/pack-fulfillment';
 import { resolvePackTokenSecret, verifyStripeWebhookSignature } from '@/lib/stripe';
 
@@ -39,34 +39,43 @@ export async function POST(request: Request) {
   }
 
   const event = JSON.parse(rawBody) as StripeEvent;
-  const alreadyProcessed = await withDb(async (query) => {
-    const res = await query<{ event_id: string }>(
+  const isPaidPackEvent = isPaidPackCheckoutEvent(event);
+  const checkoutSessionId = isPaidPackEvent ? String(event.data.object.id ?? '') : '';
+
+  const prior = await withDb(async (query) => {
+    const processed = await query<{ event_id: string }>(
       `SELECT event_id FROM stripe_webhook_events WHERE event_id = $1`,
       [event.id],
     );
-    return res.rows.length > 0;
+    const pack = checkoutSessionId
+      ? await query<{ credit_promo_code: string | null }>(
+          `SELECT credit_promo_code FROM paid_audit_packs WHERE stripe_checkout_session_id = $1`,
+          [checkoutSessionId],
+        )
+      : null;
+    return {
+      eventProcessed: processed.rows.length > 0,
+      creditAlreadyIssued: Boolean(pack?.rows[0]?.credit_promo_code),
+    };
   });
-  if (alreadyProcessed) {
+  if (prior.eventProcessed) {
     return NextResponse.json({ received: true, duplicate: true });
   }
 
-  const isPaidPackEvent = isPaidPackCheckoutEvent(event);
   const tokenSecret = isPaidPackEvent ? resolvePackTokenSecret() : null;
   const catalog = isPaidPackEvent ? await fetchAuditCatalog() : null;
 
-  let creditPromoCode: string | null = null;
+  let mintedPromoCode: string | null = null;
   const stripeSecretKey = process.env.STRIPE_SECRET_KEY?.trim();
-  if (isPaidPackEvent && stripeSecretKey) {
-    const session = event.data.object;
-    const sessionId = String(session.id ?? '');
-    const scope = parseSessionScope((session.metadata ?? {}) as Record<string, unknown>);
-    if (sessionId) {
-      creditPromoCode = await createPackCreditPromoCode({
-        secretKey: stripeSecretKey,
-        packKind: scope.packKind,
-        checkoutSessionId: sessionId,
-      }).catch(() => null);
-    }
+  if (isPaidPackEvent && stripeSecretKey && checkoutSessionId && !prior.creditAlreadyIssued) {
+    const scope = parseSessionScope(
+      (event.data.object.metadata ?? {}) as Record<string, unknown>,
+    );
+    mintedPromoCode = await createPackCreditPromoCode({
+      secretKey: stripeSecretKey,
+      packKind: scope.packKind,
+      checkoutSessionId,
+    }).catch(() => null);
   }
 
   const outcome = await withDbTransaction(async (query) => {
@@ -84,7 +93,7 @@ export async function POST(request: Request) {
 
     if (isPaidPackEvent && catalog && tokenSecret) {
       const session = event.data.object;
-      const sessionId = String(session.id ?? '');
+      const sessionId = checkoutSessionId;
       const metadata = (session.metadata ?? {}) as Record<string, unknown>;
       const customerDetails = (session.customer_details ?? {}) as Record<string, unknown>;
       const purchaserEmail = String(
@@ -98,25 +107,22 @@ export async function POST(request: Request) {
         tokenSecret,
       });
 
-      if (creditPromoCode && sessionId) {
-        await query(
-          `UPDATE paid_audit_packs
-           SET credit_promo_code = COALESCE(credit_promo_code, $2)
-           WHERE stripe_checkout_session_id = $1`,
-          [sessionId, creditPromoCode],
-        );
-      }
+      const claimed = mintedPromoCode
+        ? await query<{ credit_promo_code: string }>(
+            `UPDATE paid_audit_packs
+             SET credit_promo_code = $2
+             WHERE stripe_checkout_session_id = $1 AND credit_promo_code IS NULL
+             RETURNING credit_promo_code`,
+            [sessionId, mintedPromoCode],
+          )
+        : null;
+      const creditPromoCode = claimed?.rows[0]?.credit_promo_code ?? null;
+      const receiptDue = creditPromoCode !== null || (!mintedPromoCode && !prior.creditAlreadyIssued);
 
-      const postmarkToken = process.env.POSTMARK_SERVER_TOKEN?.trim();
-      const fromEmail =
-        process.env.AUDIT_FROM_EMAIL?.trim() ?? 'Policai Audit <audit@policai.org>';
+      const transport = createPostmarkTransportFromEnv();
       const origin = process.env.AUDIT_APP_ORIGIN ?? 'https://audit.policai.org';
 
-      if (postmarkToken && fulfilled.token && purchaserEmail) {
-        const transport = createPostmarkTransport({
-          serverToken: postmarkToken,
-          from: fromEmail,
-        });
+      if (transport && receiptDue && fulfilled.token && purchaserEmail) {
         const baseDownload = `${origin}/api/packs/${fulfilled.token}`;
         const bodyLines = [
           'Thank you for purchasing a Policai Audit Pack.',

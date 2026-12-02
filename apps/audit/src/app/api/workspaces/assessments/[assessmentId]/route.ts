@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { assertOrgRole, AuthError } from '@/lib/auth';
+import { errorResponse, readJsonBody } from '@/lib/api';
+import { assertOrgRole } from '@/lib/auth';
 import { withDb, withDbTransaction } from '@/lib/db';
 import { getCurrentSession } from '@/lib/session';
 import { getOrgAssessmentDetail, updateAssessmentMeta } from '@/lib/workspace';
@@ -8,64 +9,48 @@ export async function GET(
   _request: Request,
   context: { params: Promise<{ assessmentId: string }> },
 ) {
-  const session = await getCurrentSession();
   try {
+    const session = await getCurrentSession();
     assertOrgRole(session, 'viewer');
-  } catch (error) {
-    if (error instanceof AuthError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
+
+    const { assessmentId } = await context.params;
+    const detail = await withDb((query) =>
+      getOrgAssessmentDetail(query, {
+        orgId: session.activeOrg.id,
+        assessmentId,
+      }),
+    );
+
+    if (!detail) {
+      return NextResponse.json({ error: 'Assessment not found.' }, { status: 404 });
     }
-    throw error;
+    return NextResponse.json(detail);
+  } catch (error) {
+    return errorResponse(error);
   }
-
-  const { assessmentId } = await context.params;
-  const detail = await withDb((query) =>
-    getOrgAssessmentDetail(query, {
-      orgId: session.activeOrg.id,
-      assessmentId,
-    }),
-  );
-
-  if (!detail) {
-    return NextResponse.json({ error: 'Assessment not found.' }, { status: 404 });
-  }
-  return NextResponse.json(detail);
 }
 
 export async function PATCH(
   request: Request,
   context: { params: Promise<{ assessmentId: string }> },
 ) {
-  const session = await getCurrentSession();
   try {
+    const session = await getCurrentSession();
     assertOrgRole(session, 'auditor');
-  } catch (error) {
-    if (error instanceof AuthError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
+
+    const body = await readJsonBody(request);
+    if (
+      body.status !== undefined &&
+      body.status !== 'active' &&
+      body.status !== 'archived'
+    ) {
+      return NextResponse.json(
+        { error: 'Assessment status must be active or archived.' },
+        { status: 400 },
+      );
     }
-    throw error;
-  }
 
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
-  }
-
-  if (
-    body.status !== undefined &&
-    body.status !== 'active' &&
-    body.status !== 'archived'
-  ) {
-    return NextResponse.json(
-      { error: 'Assessment status must be active or archived.' },
-      { status: 400 },
-    );
-  }
-
-  const { assessmentId } = await context.params;
-  try {
+    const { assessmentId } = await context.params;
     const assessment = await withDbTransaction((query) =>
       updateAssessmentMeta(query, {
         orgId: session.activeOrg.id,
@@ -92,10 +77,6 @@ export async function PATCH(
     }
     return NextResponse.json({ assessment });
   } catch (error) {
-    if (error instanceof AuthError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
-    }
-    const message = error instanceof Error ? error.message : 'Unable to update assessment.';
-    return NextResponse.json({ error: message }, { status: 400 });
+    return errorResponse(error);
   }
 }

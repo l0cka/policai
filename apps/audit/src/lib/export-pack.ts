@@ -177,7 +177,8 @@ function getOverlayForRow(
 }
 
 function escapeCsvCell(value: string): string {
-  const normalized = value.replace(/\r\n/g, '\n');
+  const crlfNormalized = value.replace(/\r\n/g, '\n');
+  const normalized = /^[=+\-@\t\r]/.test(crlfNormalized) ? `'${crlfNormalized}` : crlfNormalized;
   if (/[",\n]/.test(normalized)) {
     return `"${normalized.replace(/"/g, '""')}"`;
   }
@@ -437,7 +438,7 @@ function renderStatusSvgBar(segments: readonly { label: string; count: number; c
   const width = 640;
   const height = 14;
   if (total <= 0) {
-    return `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="No items tracked" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="${width}" height="${height}" fill="#e6e3da" rx="2" /></svg>`;
+    return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" width="100%" height="${height}" role="img" aria-label="No items tracked" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="${width}" height="${height}" fill="#e6e3da" rx="2" /></svg>`;
   }
 
   let cursor = 0;
@@ -458,7 +459,7 @@ function renderStatusSvgBar(segments: readonly { label: string; count: number; c
     .map((s) => `${s.label}: ${s.count}`)
     .join(', ');
 
-  return `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="${escapeHtml(ariaSummary)}" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="${width}" height="${height}" fill="#e6e3da" rx="2" />${rects.join('')}</svg>`;
+  return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" width="100%" height="${height}" role="img" aria-label="${escapeHtml(ariaSummary)}" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="${width}" height="${height}" fill="#e6e3da" rx="2" />${rects.join('')}</svg>`;
 }
 
 function viewEyebrowLabel(view: ExportView, hasWorkspace: boolean): string {
@@ -824,7 +825,8 @@ export function renderAuditPackHtml(
     .legend { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.45rem; font-size: 0.78rem; color: #3d4941; }
     .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
     .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
-    .split-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .split-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 1rem; margin-top: 1rem; }
+    .split-tables > div { min-width: 0; }
     .summary-block { margin-top: 1.25rem; }
     .drift-callout { border: 1px solid #9e2a2b; border-left: 3px solid #9e2a2b; background: #fdf5f5; padding: 0.75rem 1rem; margin-top: 0.85rem; font-size: 0.82rem; }
     .drift-callout ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }

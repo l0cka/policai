@@ -1,34 +1,28 @@
 import { NextResponse } from 'next/server';
-import { assertOrgRole, AuthError, normalizeEmail } from '@/lib/auth';
+import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
+import { assertOrgRole, normalizeEmail } from '@/lib/auth';
 import { withDb } from '@/lib/db';
 import { validateDriftWebhookUrl } from '@/lib/drift-sync';
 import { getCurrentSession } from '@/lib/session';
 
 export async function POST(request: Request) {
-  const session = await getCurrentSession();
   try {
+    const session = await getCurrentSession();
     assertOrgRole(session, 'owner');
-  } catch (error) {
-    if (error instanceof AuthError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
+
+    const json = isJsonRequest(request);
+    let rawEmail = '';
+    let rawWebhook = '';
+    if (json) {
+      const body = await readJsonBody(request);
+      rawEmail = String(body.driftAlertEmail ?? '');
+      rawWebhook = String(body.driftWebhookUrl ?? '');
+    } else {
+      const form = await readFormBody(request);
+      rawEmail = String(form.get('driftAlertEmail') ?? '');
+      rawWebhook = String(form.get('driftWebhookUrl') ?? '');
     }
-    throw error;
-  }
 
-  const contentType = request.headers.get('content-type') ?? '';
-  let rawEmail = '';
-  let rawWebhook = '';
-  if (contentType.includes('application/json')) {
-    const body = (await request.json()) as Record<string, unknown>;
-    rawEmail = String(body.driftAlertEmail ?? '');
-    rawWebhook = String(body.driftWebhookUrl ?? '');
-  } else {
-    const form = await request.formData();
-    rawEmail = String(form.get('driftAlertEmail') ?? '');
-    rawWebhook = String(form.get('driftWebhookUrl') ?? '');
-  }
-
-  try {
     const email = rawEmail.trim() ? normalizeEmail(rawEmail) : null;
     const webhookUrl = validateDriftWebhookUrl(rawWebhook);
 
@@ -42,13 +36,12 @@ export async function POST(request: Request) {
       ),
     );
 
-    if (contentType.includes('application/json')) {
+    if (json) {
       return NextResponse.json({ saved: true, driftAlertEmail: email, driftWebhookUrl: webhookUrl });
     }
     const origin = process.env.AUDIT_APP_ORIGIN ?? new URL(request.url).origin;
     return NextResponse.redirect(new URL('/workspaces?alerts_saved=1', origin), 303);
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unable to save alert settings.';
-    return NextResponse.json({ error: message }, { status: 400 });
+    return errorResponse(error);
   }
 }

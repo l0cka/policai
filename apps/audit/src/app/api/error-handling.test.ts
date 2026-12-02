@@ -1,0 +1,156 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { SessionContext } from '@/lib/auth';
+import type { DbQuery } from '@/lib/db';
+
+const db = vi.hoisted(() => ({
+  run: null as null | ((fn: (query: DbQuery) => unknown) => unknown),
+}));
+
+vi.mock('@/lib/db', () => ({
+  withDb: (fn: (query: DbQuery) => unknown) => db.run!(fn),
+  withDbTransaction: (fn: (query: DbQuery) => unknown) => db.run!(fn),
+}));
+
+vi.mock('@/lib/session', () => {
+  const org = {
+    id: '11111111-1111-4111-8111-111111111111',
+    name: 'Harbour Legal',
+    slug: 'harbour-legal',
+    abn: null,
+    stripeCustomerId: null,
+    stripeSubscriptionId: null,
+    plan: 'team',
+    planStatus: 'active',
+    billingInterval: 'month',
+    seatLimit: 10,
+    role: 'owner',
+  };
+  const session: SessionContext = {
+    sessionId: 'session-1',
+    user: { id: '66666666-6666-4666-8666-666666666666', email: 'owner@harbour.example', displayName: null },
+    activeOrg: org as SessionContext['activeOrg'],
+    role: 'owner',
+    orgs: [org as SessionContext['activeOrg']],
+  };
+  return { getCurrentSession: async () => session };
+});
+
+const ASSESSMENT = '22222222-2222-4222-8222-222222222222';
+const RESPONSE = '33333333-3333-4333-8333-333333333333';
+const DRIFT = '44444444-4444-4444-8444-444444444444';
+
+function jsonRequest(path: string, body: string, method = 'POST') {
+  return new Request(`https://audit.policai.org${path}`, {
+    method,
+    headers: { 'content-type': 'application/json' },
+    body,
+  });
+}
+
+function params<T>(value: T) {
+  return { params: Promise.resolve(value) };
+}
+
+type Call = (body: string) => Promise<Response>;
+
+async function jsonRoutes(): Promise<Record<string, Call>> {
+  const requestLink = await import('./auth/request-link/route');
+  const packCheckout = await import('./checkout/pack/route');
+  const billingCheckout = await import('./billing/checkout/route');
+  const team = await import('./workspaces/team/route');
+  const alerts = await import('./workspaces/alerts/route');
+  const assessments = await import('./workspaces/assessments/route');
+  const assessment = await import('./workspaces/assessments/[assessmentId]/route');
+  const response = await import('./workspaces/assessments/[assessmentId]/responses/[responseId]/route');
+  const bulk = await import('./workspaces/assessments/[assessmentId]/responses/bulk/route');
+  const acknowledge = await import(
+    './workspaces/assessments/[assessmentId]/drift/[driftEventId]/acknowledge/route'
+  );
+  return {
+    'auth/request-link': (b) => requestLink.POST(jsonRequest('/api/auth/request-link', b)),
+    'checkout/pack': (b) => packCheckout.POST(jsonRequest('/api/checkout/pack', b)),
+    'billing/checkout': (b) => billingCheckout.POST(jsonRequest('/api/billing/checkout', b)),
+    'workspaces/team': (b) => team.POST(jsonRequest('/api/workspaces/team', b)),
+    'workspaces/alerts': (b) => alerts.POST(jsonRequest('/api/workspaces/alerts', b)),
+    'workspaces/assessments': (b) => assessments.POST(jsonRequest('/api/workspaces/assessments', b)),
+    'assessments/[id] PATCH': (b) =>
+      assessment.PATCH(jsonRequest(`/api/workspaces/assessments/${ASSESSMENT}`, b, 'PATCH'), params({ assessmentId: ASSESSMENT })),
+    'responses/[id] PATCH': (b) =>
+      response.PATCH(
+        jsonRequest(`/api/workspaces/assessments/${ASSESSMENT}/responses/${RESPONSE}`, b, 'PATCH'),
+        params({ assessmentId: ASSESSMENT, responseId: RESPONSE }),
+      ),
+    'responses/bulk': (b) =>
+      bulk.POST(jsonRequest(`/api/workspaces/assessments/${ASSESSMENT}/responses/bulk`, b), params({ assessmentId: ASSESSMENT })),
+    'drift acknowledge': (b) =>
+      acknowledge.POST(
+        jsonRequest(`/api/workspaces/assessments/${ASSESSMENT}/drift/${DRIFT}/acknowledge`, b),
+        params({ assessmentId: ASSESSMENT, driftEventId: DRIFT }),
+      ),
+  };
+}
+
+describe('API error handling', () => {
+  let consoleError: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    process.env.STRIPE_SECRET_KEY = 'sk_test_example';
+    db.run = () => {
+      throw new Error('database must not be reached');
+    };
+    consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    consoleError.mockRestore();
+  });
+
+  it('answers malformed JSON with 400 on every JSON route without touching the database', async () => {
+    const routes = await jsonRoutes();
+    expect(Object.keys(routes)).toHaveLength(10);
+    for (const [name, call] of Object.entries(routes)) {
+      for (const malformed of ['{"email": ', '[1,2]', 'null']) {
+        const res = await call(malformed);
+        expect(res.status, `${name} ${malformed}`).toBe(400);
+        expect(await res.json(), name).toEqual({ error: 'Invalid JSON request body.' });
+      }
+    }
+  });
+
+  it('hides unexpected database errors behind a generic 500', async () => {
+    const leak = 'duplicate key value violates unique constraint "org_invitations_pkey" on host 10.0.0.5';
+    db.run = async () => {
+      throw new Error(leak);
+    };
+    const routes = await jsonRoutes();
+    const res = await routes['workspaces/team'](JSON.stringify({ email: 'new@harbour.example', role: 'viewer' }));
+    expect(res.status).toBe(500);
+    const text = await res.text();
+    expect(text).not.toContain('duplicate key');
+    expect(text).not.toContain('10.0.0.5');
+    expect(JSON.parse(text)).toEqual({ error: 'Something went wrong on our side. Please try again.' });
+    expect(consoleError).toHaveBeenCalled();
+  });
+
+  it('keeps intentional validation and conflict messages with 400 and 409', async () => {
+    const routes = await jsonRoutes();
+    const invalidWebhook = await routes['workspaces/alerts'](
+      JSON.stringify({ driftWebhookUrl: 'https://localhost/hook' }),
+    );
+    expect(invalidWebhook.status).toBe(400);
+    expect(await invalidWebhook.json()).toEqual({
+      error: 'Drift webhook URL must target a public HTTPS endpoint.',
+    });
+
+    db.run = (fn) =>
+      fn((async (sql: string) => {
+        if (sql.includes('FROM assessments')) return { rows: [{ status: 'archived' }], rowCount: 1 };
+        throw new Error(`unexpected write: ${sql}`);
+      }) as unknown as DbQuery);
+    const archived = await routes['responses/bulk'](
+      JSON.stringify({ responseIds: [RESPONSE], patch: { priority: 'high' } }),
+    );
+    expect(archived.status).toBe(409);
+    expect((await archived.json()).error).toMatch(/archived and read-only/);
+  });
+});

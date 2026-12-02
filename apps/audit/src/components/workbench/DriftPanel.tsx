@@ -18,6 +18,7 @@ export interface DriftPanelProps {
   mode: 'workspace' | 'demo';
   assessmentId: string;
   actorRole: OrgRole;
+  archived?: boolean;
   driftEvents: DriftEventRecord[];
   policiesById: ReadonlyMap<string, AuditCatalogPolicy>;
   onAcknowledge: (payload: DriftAcknowledgePayload) => Promise<void> | void;
@@ -40,6 +41,7 @@ function isAuditorRole(role: OrgRole): boolean {
 export function DriftPanel({
   mode,
   actorRole,
+  archived = false,
   driftEvents,
   policiesById,
   onAcknowledge,
@@ -57,7 +59,7 @@ export function DriftPanel({
     return null;
   }
 
-  const canAcknowledge = isAuditorRole(actorRole);
+  const canAcknowledge = !archived && isAuditorRole(actorRole);
 
   async function handleSubmit(event: FormEvent, driftEventId: string) {
     event.preventDefault();
@@ -228,8 +230,9 @@ export function DriftPanel({
                 </form>
               ) : (
                 <p className="wb-cell-sub">
-                  Auditor or workspace owner role is required to acknowledge source drift and update
-                  pinned hashes.
+                  {archived
+                    ? 'This assessment is archived. Reactivate it to acknowledge source drift and update pinned hashes.'
+                    : 'Auditor or workspace owner role is required to acknowledge source drift and update pinned hashes.'}
                 </p>
               )}
             </article>

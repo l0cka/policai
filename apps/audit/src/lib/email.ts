@@ -22,6 +22,19 @@ export interface PostmarkConfig {
   fetchImpl?: typeof fetch;
 }
 
+export const DEFAULT_FROM_EMAIL = 'Policai Audit <audit@policai.org>';
+
+export function createPostmarkTransportFromEnv(
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): EmailTransport | null {
+  const serverToken = env.POSTMARK_SERVER_TOKEN?.trim();
+  if (!serverToken) return null;
+  return createPostmarkTransport({
+    serverToken,
+    from: env.AUDIT_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL,
+  });
+}
+
 export function createPostmarkTransport(config: PostmarkConfig): EmailTransport {
   const fetchImpl = config.fetchImpl ?? fetch;
   const messageStream = config.messageStream ?? 'outbound';

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createPostmarkTransport } from './email';
+import { createPostmarkTransport, createPostmarkTransportFromEnv } from './email';
 
 describe('createPostmarkTransport', () => {
   it('posts transactional mail to Postmark outbound stream over native fetch', async () => {
@@ -53,5 +53,27 @@ describe('createPostmarkTransport', () => {
         textBody: 'Hello',
       }),
     ).rejects.toThrow('Postmark error (401)');
+  });
+});
+
+describe('createPostmarkTransportFromEnv', () => {
+  it('returns null without a server token and falls back to the default sender when AUDIT_FROM_EMAIL is blank', async () => {
+    expect(createPostmarkTransportFromEnv({ POSTMARK_SERVER_TOKEN: '  ' })).toBeNull();
+
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ MessageID: 'pm-1' }), { status: 200 }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const transport = createPostmarkTransportFromEnv({
+        POSTMARK_SERVER_TOKEN: 'pm-token-test',
+        AUDIT_FROM_EMAIL: '   ',
+      });
+      await transport!.send({ to: 'gc@firm.com.au', subject: 'S', textBody: 'B' });
+      const init = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+      expect(JSON.parse(String(init[1].body)).From).toBe('Policai Audit <audit@policai.org>');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
