@@ -5,7 +5,7 @@ import { withDbTransaction } from '@/lib/db';
 import { createPostmarkTransportFromEnv } from '@/lib/email';
 import { allowSignInRequest } from '@/lib/rate-limit';
 
-const RATE_LIMITED_MESSAGE = 'Too many sign-in requests. Wait a minute, then try again.';
+const RATE_LIMITED_MESSAGE = 'Too many sign-in requests. Wait a while, then try again.';
 
 export async function POST(request: Request) {
   try {
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
     }
 
     const origin = process.env.AUDIT_APP_ORIGIN ?? new URL(request.url).origin;
-    if (!(await allowSignInRequest(request, normalizeEmail(email)))) {
+    const rateLimited = () => {
       if (json) {
         return NextResponse.json(
           { error: RATE_LIMITED_MESSAGE },
@@ -37,11 +37,13 @@ export async function POST(request: Request) {
       const limitedUrl = new URL('/login', origin);
       limitedUrl.searchParams.set('error', 'rate_limited');
       return NextResponse.redirect(limitedUrl, 303);
-    }
+    };
+    if (!(await allowSignInRequest(request, normalizeEmail(email)))) return rateLimited();
 
     const issued = await withDbTransaction((query) =>
       createMagicLink(query, { email, orgName, redirectTo }),
     );
+    if (!issued) return rateLimited();
 
     const verifyUrl = `${origin}/api/auth/verify?token=${encodeURIComponent(issued.token)}`;
     const transport = createPostmarkTransportFromEnv();

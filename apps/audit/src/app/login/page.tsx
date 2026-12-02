@@ -9,7 +9,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   missing_token: 'Sign-in link was missing a token. Request a fresh link below.',
   invalid_or_expired:
     'That sign-in link has already been used or expired. Request a fresh link below.',
-  rate_limited: 'Too many sign-in requests. Wait a minute, then request a new link.',
+  rate_limited: 'Too many sign-in requests for this address. Wait a while, then request a new link.',
 };
 
 export default async function LoginPage({

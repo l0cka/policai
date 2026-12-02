@@ -5,6 +5,7 @@ import {
   buildSessionCookie,
   consumeMagicLink,
   createMagicLink,
+  MAGIC_LINKS_PER_EMAIL_PER_HOUR,
   hasMinimumRole,
   normalizeEmail,
   readSessionTokenFromCookieHeader,
@@ -79,10 +80,28 @@ describe('auth, sessions, and RBAC', () => {
     expect(readSessionTokenFromCookieHeader('other=1')).toBeNull();
   });
 
+  it('refuses a new magic link once an address had its hourly quota', async () => {
+    const inserts: string[] = [];
+    const query: DbQuery = vi.fn(async (sql: string, values) => {
+      if (sql.includes('count(*)')) {
+        return { rows: [{ count: MAGIC_LINKS_PER_EMAIL_PER_HOUR }], rowCount: 1 } as never;
+      }
+      if (sql.includes('INSERT INTO magic_link_tokens')) inserts.push(String(values?.[1]));
+      return { rows: [], rowCount: 1 } as never;
+    });
+
+    expect(await createMagicLink(query, { email: 'Victim@Example.com' })).toBeNull();
+    expect(inserts).toEqual([]);
+    expect(query).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE email = $1'),
+      ['victim@example.com'],
+    );
+  });
+
   it('stores only hashed magic-link tokens and consumes them single-use', async () => {
     const storedHashes: string[] = [];
-    const createQuery: DbQuery = vi.fn(async (_sql, values) => {
-      storedHashes.push(String(values?.[0] ?? ''));
+    const createQuery: DbQuery = vi.fn(async (sql: string, values) => {
+      if (sql.includes('INSERT INTO magic_link_tokens')) storedHashes.push(String(values?.[0] ?? ''));
       return { rows: [], rowCount: 1 } as never;
     });
 
@@ -91,6 +110,7 @@ describe('auth, sessions, and RBAC', () => {
       orgName: 'Firm LLP',
       nowMs: Date.UTC(2026, 11, 2, 0, 0, 0),
     });
+    if (!issued) throw new Error('expected a magic link');
     expect(storedHashes[0]).toBe(hashToken(issued.token));
     expect(storedHashes[0]).not.toBe(issued.token);
 

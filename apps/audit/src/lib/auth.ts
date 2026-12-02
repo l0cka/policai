@@ -142,6 +142,13 @@ export function readSessionTokenFromCookieHeader(cookieHeader: string | null): s
   return null;
 }
 
+export const MAGIC_LINKS_PER_EMAIL_PER_HOUR = 5;
+
+/**
+ * Issues a sign-in link, or returns null when the address already had
+ * MAGIC_LINKS_PER_EMAIL_PER_HOUR links in the past hour. Run it in a
+ * transaction: the advisory lock serialises concurrent requests for one address.
+ */
 export async function createMagicLink(
   query: DbQuery,
   input: {
@@ -150,8 +157,17 @@ export async function createMagicLink(
     redirectTo?: string | null;
     nowMs?: number;
   },
-): Promise<{ token: string; email: string; expiresAt: string }> {
+): Promise<{ token: string; email: string; expiresAt: string } | null> {
   const email = normalizeEmail(input.email);
+  await query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [`magic-link:${email}`]);
+  const recent = await query<{ count: number }>(
+    `SELECT count(*)::int AS count
+     FROM magic_link_tokens
+     WHERE email = $1 AND created_at > now() - interval '1 hour'`,
+    [email],
+  );
+  if ((recent.rows[0]?.count ?? 0) >= MAGIC_LINKS_PER_EMAIL_PER_HOUR) return null;
+
   const token = generateDownloadToken();
   const tokenHash = hashToken(token);
   const nowMs = input.nowMs ?? Date.now();
