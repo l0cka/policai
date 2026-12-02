@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
+import { hasMinimumRole } from '@/lib/auth';
 import { withDb } from '@/lib/db';
 import { getCurrentSession } from '@/lib/session';
 import { getOrgAssessmentDetail } from '@/lib/workspace';
@@ -75,6 +76,23 @@ export default async function AssessmentDetailPage({
           {detail.driftEvents.filter((ev) => !ev.acknowledgedAt).length} instrument(s) changed on
           policai.org since your last attestation. Filter by <code>drift_review_required</code>{' '}
           below to review and re-attest.
+          {hasMinimumRole(session.role, 'auditor') ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.6rem' }}>
+              {detail.driftEvents
+                .filter((ev) => !ev.acknowledgedAt)
+                .map((ev) => (
+                  <form
+                    key={ev.id}
+                    action={`/api/workspaces/assessments/${assessmentId}/drift/${ev.id}/acknowledge`}
+                    method="POST"
+                  >
+                    <button type="submit" className="audit-btn audit-btn-secondary">
+                      Acknowledge &amp; advance {ev.policyId} ({ev.newSourceHash.slice(0, 8)}…)
+                    </button>
+                  </form>
+                ))}
+            </div>
+          ) : null}
         </div>
       ) : null}
 

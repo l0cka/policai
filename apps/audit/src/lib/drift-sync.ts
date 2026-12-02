@@ -1,0 +1,477 @@
+import { timingSafeEqual } from 'node:crypto';
+import type { OrgRole } from './auth';
+import { AuthError, hasMinimumRole } from './auth';
+import type { AuditCatalog } from './catalog';
+import type { DbQuery } from './db';
+import type { EmailTransport } from './email';
+import { isUuid, type ReadinessStatus } from './workspace';
+
+export interface ActivePinnedResponse {
+  id: string;
+  orgId: string;
+  assessmentId: string;
+  assessmentTitle: string;
+  policyId: string;
+  obligationId: string;
+  readinessStatus: ReadinessStatus;
+  pinnedPolicyRevisionHash: string;
+  pinnedSourceContentHash: string;
+}
+
+export interface PolicyDriftGroup {
+  orgId: string;
+  assessmentId: string;
+  assessmentTitle: string;
+  policyId: string;
+  policyTitle: string;
+  previousRevisionHash: string;
+  newRevisionHash: string;
+  previousSourceHash: string;
+  newSourceHash: string;
+  responseIds: string[];
+  previousStatusByResponseId: Record<string, ReadinessStatus>;
+}
+
+export interface DriftSyncSummary {
+  catalogVersion: string;
+  snapshotInserted: boolean;
+  driftedPolicies: number;
+  driftedResponses: number;
+  alertsSent: number;
+}
+
+const PRIVATE_HOST_PATTERNS = [
+  /^localhost$/i,
+  /^127\./,
+  /^10\./,
+  /^192\.168\./,
+  /^169\.254\./,
+  /^172\.(1[6-9]|2\d|3[0-1])\./,
+  /^0\./,
+  /^\[?::1\]?$/,
+  /^\[?fc/i,
+  /^\[?fd/i,
+  /^\[?fe80:/i,
+];
+
+export function validateDriftWebhookUrl(rawUrl: string | null | undefined): string | null {
+  if (!rawUrl || !rawUrl.trim()) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl.trim());
+  } catch {
+    throw new Error('Drift webhook URL is not a valid URL.');
+  }
+  if (parsed.protocol !== 'https:') {
+    throw new Error('Drift webhook URL must use https://.');
+  }
+  if (PRIVATE_HOST_PATTERNS.some((pattern) => pattern.test(parsed.hostname))) {
+    throw new Error('Drift webhook URL must target a public HTTPS endpoint.');
+  }
+  return parsed.toString();
+}
+
+export function verifyDriftSyncSecret(
+  provided: string | null,
+  expected: string | undefined,
+): boolean {
+  if (!provided || !expected) return false;
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
+export function detectResponseDrifts(
+  responses: readonly ActivePinnedResponse[],
+  catalog: AuditCatalog,
+): PolicyDriftGroup[] {
+  const policyById = new Map(catalog.policies.map((policy) => [policy.id, policy]));
+  const obligationById = new Map(
+    catalog.obligations.map((obligation) => [obligation.id, obligation]),
+  );
+
+  const grouped = new Map<string, PolicyDriftGroup>();
+
+  for (const response of responses) {
+    const policy = policyById.get(response.policyId);
+    if (!policy) continue;
+    const obligation = obligationById.get(response.obligationId);
+    const latestRevisionHash = policy.revisionHash;
+    const latestSourceHash = obligation?.source.contentHash || policy.sourceContentHash;
+
+    const drifted =
+      response.pinnedPolicyRevisionHash !== latestRevisionHash ||
+      response.pinnedSourceContentHash !== latestSourceHash;
+
+    if (!drifted) continue;
+
+    const key = `${response.orgId}::${response.assessmentId}::${response.policyId}`;
+    const existing = grouped.get(key);
+    if (existing) {
+      existing.responseIds.push(response.id);
+      existing.previousStatusByResponseId[response.id] = response.readinessStatus;
+    } else {
+      grouped.set(key, {
+        orgId: response.orgId,
+        assessmentId: response.assessmentId,
+        assessmentTitle: response.assessmentTitle,
+        policyId: response.policyId,
+        policyTitle: policy.title,
+        previousRevisionHash: response.pinnedPolicyRevisionHash,
+        newRevisionHash: latestRevisionHash,
+        previousSourceHash: response.pinnedSourceContentHash,
+        newSourceHash: latestSourceHash,
+        responseIds: [response.id],
+        previousStatusByResponseId: {
+          [response.id]: response.readinessStatus,
+        },
+      });
+    }
+  }
+
+  return Array.from(grouped.values()).sort((a, b) =>
+    `${a.orgId}:${a.assessmentId}:${a.policyId}`.localeCompare(
+      `${b.orgId}:${b.assessmentId}:${b.policyId}`,
+    ),
+  );
+}
+
+export function formatDriftDigestText(input: {
+  orgName: string;
+  catalogVersion: string;
+  appOrigin: string;
+  groups: readonly PolicyDriftGroup[];
+}): string {
+  const lines: string[] = [
+    `Policai Audit — Regulatory Drift Digest for ${input.orgName}`,
+    '',
+    `Verified catalog snapshot: ${input.catalogVersion.slice(0, 16)}…`,
+    `${input.groups.length} mapped instrument(s) changed on policai.org and now require auditor review:`,
+    '',
+  ];
+
+  for (const group of input.groups) {
+    lines.push(`- ${group.policyTitle} (${group.assessmentTitle})`);
+    lines.push(
+      `  Affected obligations: ${group.responseIds.length} · Source SHA-256: ${group.previousSourceHash.slice(0, 10)}… -> ${group.newSourceHash.slice(0, 10)}…`,
+    );
+    lines.push(`  Primary record: https://policai.org/policies/${group.policyId}`);
+    lines.push(`  Review workspace: ${input.appOrigin}/workspaces/${group.assessmentId}`);
+  }
+
+  lines.push(
+    '',
+    'General information and source-evidence change monitoring only, not legal advice.',
+  );
+  return lines.join('\n');
+}
+
+export async function runDriftSync(input: {
+  query: DbQuery;
+  catalog: AuditCatalog;
+  emailTransport?: EmailTransport | null;
+  webhookFetch?: typeof fetch;
+  appOrigin?: string;
+}): Promise<DriftSyncSummary> {
+  const appOrigin = input.appOrigin ?? 'https://audit.policai.org';
+  const webhookFetch = input.webhookFetch ?? fetch;
+
+  const snapRes = await input.query<{ catalog_version: string }>(
+    `INSERT INTO catalog_snapshots (catalog_version, generated_at, policy_count, obligation_count, payload)
+     VALUES ($1, $2, $3, $4, $5::jsonb)
+     ON CONFLICT (catalog_version) DO NOTHING
+     RETURNING catalog_version`,
+    [
+      input.catalog.catalogVersion,
+      input.catalog.generatedAt,
+      input.catalog.policies.length,
+      input.catalog.obligations.length,
+      JSON.stringify(input.catalog),
+    ],
+  );
+  const snapshotInserted = (snapRes.rowCount ?? 0) > 0;
+
+  const activeRows = await input.query<{
+    id: string;
+    org_id: string;
+    assessment_id: string;
+    assessment_title: string;
+    policy_id: string;
+    obligation_id: string;
+    readiness_status: ReadinessStatus;
+    pinned_policy_revision_hash: string;
+    pinned_source_content_hash: string;
+  }>(
+    `SELECT r.id, r.org_id, r.assessment_id, a.title AS assessment_title, r.policy_id,
+            r.obligation_id, r.readiness_status, r.pinned_policy_revision_hash,
+            r.pinned_source_content_hash
+     FROM obligation_responses r
+     JOIN assessments a ON a.id = r.assessment_id AND a.org_id = r.org_id
+     WHERE a.status = 'active'`,
+  );
+
+  const drifts = detectResponseDrifts(
+    activeRows.rows.map((row) => ({
+      id: row.id,
+      orgId: row.org_id,
+      assessmentId: row.assessment_id,
+      assessmentTitle: row.assessment_title,
+      policyId: row.policy_id,
+      obligationId: row.obligation_id,
+      readinessStatus: row.readiness_status,
+      pinnedPolicyRevisionHash: row.pinned_policy_revision_hash,
+      pinnedSourceContentHash: row.pinned_source_content_hash,
+    })),
+    input.catalog,
+  );
+
+  const newlyDriftedByOrg = new Map<string, { eventIds: string[]; groups: PolicyDriftGroup[] }>();
+  let driftedPolicies = 0;
+  let driftedResponses = 0;
+
+  for (const group of drifts) {
+    const insertedEvent = await input.query<{ id: string }>(
+      `INSERT INTO drift_events (
+         org_id, assessment_id, policy_id, previous_revision_hash, new_revision_hash,
+         previous_source_hash, new_source_hash, affected_obligation_count
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       ON CONFLICT (assessment_id, policy_id, new_revision_hash, new_source_hash) DO NOTHING
+       RETURNING id`,
+      [
+        group.orgId,
+        group.assessmentId,
+        group.policyId,
+        group.previousRevisionHash,
+        group.newRevisionHash,
+        group.previousSourceHash,
+        group.newSourceHash,
+        group.responseIds.length,
+      ],
+    );
+
+    const eventId = insertedEvent.rows[0]?.id;
+    if (!eventId) continue;
+
+    driftedPolicies += 1;
+    for (const responseId of group.responseIds) {
+      const prevStatus = group.previousStatusByResponseId[responseId];
+      if (prevStatus !== 'drift_review_required') {
+        await input.query(
+          `UPDATE obligation_responses
+           SET readiness_status = 'drift_review_required', updated_at = now()
+           WHERE id = $1 AND org_id = $2`,
+          [responseId, group.orgId],
+        );
+        await input.query(
+          `INSERT INTO attestation_events (
+             org_id, response_id, actor_user_id, previous_status, new_status, note, source_content_hash
+           )
+           VALUES ($1, $2, NULL, $3, 'drift_review_required', $4, $5)`,
+          [
+            group.orgId,
+            responseId,
+            prevStatus,
+            `Automated SHA-256 drift detected for ${group.policyId}`,
+            group.newSourceHash,
+          ],
+        );
+        driftedResponses += 1;
+      }
+    }
+
+    const bucket = newlyDriftedByOrg.get(group.orgId) ?? { eventIds: [], groups: [] };
+    bucket.eventIds.push(eventId);
+    bucket.groups.push(group);
+    newlyDriftedByOrg.set(group.orgId, bucket);
+  }
+
+  let alertsSent = 0;
+  for (const [orgId, bucket] of newlyDriftedByOrg.entries()) {
+    const orgRes = await input.query<{
+      name: string;
+      drift_alert_email: string | null;
+      drift_webhook_url: string | null;
+      owner_email: string | null;
+    }>(
+      `SELECT o.name, o.drift_alert_email, o.drift_webhook_url,
+              (
+                SELECT u.email
+                FROM memberships m
+                JOIN users u ON u.id = m.user_id
+                WHERE m.org_id = o.id AND m.role = 'owner'
+                ORDER BY m.created_at ASC
+                LIMIT 1
+              ) AS owner_email
+       FROM organisations o
+       WHERE o.id = $1`,
+      [orgId],
+    );
+
+    const org = orgRes.rows[0];
+    if (!org) continue;
+
+    const digestText = formatDriftDigestText({
+      orgName: org.name,
+      catalogVersion: input.catalog.catalogVersion,
+      appOrigin,
+      groups: bucket.groups,
+    });
+
+    let delivered = false;
+    const recipient = org.drift_alert_email?.trim() || org.owner_email?.trim() || null;
+    if (input.emailTransport && recipient) {
+      await input.emailTransport.send({
+        to: recipient,
+        subject: `Policai Audit: ${bucket.groups.length} mapped AI instrument(s) changed`,
+        tag: 'audit-drift-digest',
+        textBody: digestText,
+      });
+      delivered = true;
+    }
+
+    if (org.drift_webhook_url) {
+      const safeUrl = validateDriftWebhookUrl(org.drift_webhook_url);
+      if (safeUrl) {
+        const res = await webhookFetch(safeUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: digestText,
+            catalogVersion: input.catalog.catalogVersion,
+            organisation: org.name,
+            changes: bucket.groups.map((group) => ({
+              assessmentId: group.assessmentId,
+              assessmentTitle: group.assessmentTitle,
+              policyId: group.policyId,
+              policyTitle: group.policyTitle,
+              affectedObligations: group.responseIds.length,
+              previousSourceHash: group.previousSourceHash,
+              newSourceHash: group.newSourceHash,
+              workspaceUrl: `${appOrigin}/workspaces/${group.assessmentId}`,
+            })),
+          }),
+          redirect: 'error',
+        });
+        if (!res.ok) {
+          throw new Error(`Drift webhook responded ${res.status}`);
+        }
+        delivered = true;
+      }
+    }
+
+    if (delivered) {
+      for (const eventId of bucket.eventIds) {
+        await input.query(
+          `UPDATE drift_events SET notified_at = now() WHERE id = $1 AND org_id = $2`,
+          [eventId, orgId],
+        );
+      }
+      alertsSent += 1;
+    }
+  }
+
+  return {
+    catalogVersion: input.catalog.catalogVersion,
+    snapshotInserted,
+    driftedPolicies,
+    driftedResponses,
+    alertsSent,
+  };
+}
+
+export async function acknowledgeDriftEvent(
+  query: DbQuery,
+  input: {
+    orgId: string;
+    assessmentId: string;
+    driftEventId: string;
+    actorUserId: string;
+    actorRole: OrgRole;
+    nextStatus?: Exclude<ReadinessStatus, 'drift_review_required'>;
+    note?: string | null;
+  },
+): Promise<{ acknowledged: boolean; updatedResponses: number } | null> {
+  if (!hasMinimumRole(input.actorRole, 'auditor')) {
+    throw new AuthError(403, 'Auditor or owner role is required to acknowledge regulatory drift.');
+  }
+  if (!isUuid(input.orgId) || !isUuid(input.assessmentId) || !isUuid(input.driftEventId)) {
+    return null;
+  }
+
+  const eventRes = await query<{
+    id: string;
+    policy_id: string;
+    new_revision_hash: string;
+    new_source_hash: string;
+    acknowledged_at: string | null;
+  }>(
+    `SELECT id, policy_id, new_revision_hash, new_source_hash, acknowledged_at
+     FROM drift_events
+     WHERE id = $1 AND assessment_id = $2 AND org_id = $3`,
+    [input.driftEventId, input.assessmentId, input.orgId],
+  );
+
+  const drift = eventRes.rows[0];
+  if (!drift) return null;
+
+  const nextStatus = input.nextStatus ?? 'evidence_recorded';
+  const note = input.note?.trim().slice(0, 600) || 'Auditor reviewed regulatory drift and advanced pinned SHA-256 hashes';
+
+  const affected = await query<{ id: string; readiness_status: ReadinessStatus }>(
+    `SELECT id, readiness_status
+     FROM obligation_responses
+     WHERE assessment_id = $1 AND policy_id = $2 AND org_id = $3`,
+    [input.assessmentId, drift.policy_id, input.orgId],
+  );
+
+  for (const row of affected.rows) {
+    await query(
+      `UPDATE obligation_responses
+       SET pinned_policy_revision_hash = $4,
+           pinned_source_content_hash = $5,
+           readiness_status = CASE WHEN readiness_status = 'drift_review_required' THEN $6 ELSE readiness_status END,
+           attested_by = $7,
+           attested_at = now(),
+           updated_at = now()
+       WHERE id = $1 AND assessment_id = $2 AND org_id = $3`,
+      [
+        row.id,
+        input.assessmentId,
+        input.orgId,
+        drift.new_revision_hash,
+        drift.new_source_hash,
+        nextStatus,
+        input.actorUserId,
+      ],
+    );
+    await query(
+      `INSERT INTO attestation_events (
+         org_id, response_id, actor_user_id, previous_status, new_status, note, source_content_hash
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [
+        input.orgId,
+        row.id,
+        input.actorUserId,
+        row.readiness_status,
+        row.readiness_status === 'drift_review_required' ? nextStatus : row.readiness_status,
+        note,
+        drift.new_source_hash,
+      ],
+    );
+  }
+
+  await query(
+    `UPDATE drift_events
+     SET acknowledged_by = $4, acknowledged_at = COALESCE(acknowledged_at, now())
+     WHERE id = $1 AND assessment_id = $2 AND org_id = $3`,
+    [input.driftEventId, input.assessmentId, input.orgId, input.actorUserId],
+  );
+
+  return {
+    acknowledged: true,
+    updatedResponses: affected.rows.length,
+  };
+}

@@ -24,6 +24,7 @@ export default async function WorkspacesPage({
   const params = await searchParams;
   const subscribed = params.subscribed === '1';
   const invited = params.invited === '1';
+  const alertsSaved = params.alerts_saved === '1';
 
   const [{ assessments, team }] = await Promise.all([
     withDb(async (query) => ({
@@ -78,6 +79,12 @@ export default async function WorkspacesPage({
       {invited ? (
         <div className="audit-banner" role="status">
           Workspace invitation created and emailed.
+        </div>
+      ) : null}
+
+      {alertsSaved ? (
+        <div className="audit-banner" role="status">
+          Regulatory drift alert preferences saved.
         </div>
       ) : null}
 
@@ -336,6 +343,54 @@ export default async function WorkspacesPage({
           </div>
         </article>
       </div>
+
+      {isOwner ? (
+        <article className="audit-card" style={{ marginTop: '1.25rem' }}>
+          <div>
+            <p className="audit-eyebrow">Automated SHA-256 drift alerts</p>
+            <h2 style={{ fontFamily: 'Georgia, serif', margin: '0.35rem 0 0.75rem' }}>
+              Change-Impact Digest Channels
+            </h2>
+            <p style={{ fontSize: '0.88rem' }}>
+              When Policai publishes an updated SHA-256 hash for an instrument in your active
+              assessments, we send a single Change-Impact Digest to the email address and optional
+              Slack/Teams HTTPS webhook below.
+            </p>
+            <form
+              action="/api/workspaces/alerts"
+              method="POST"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                gap: '0.75rem',
+                alignItems: 'end',
+              }}
+            >
+              <label className="audit-label">
+                <span>Digest email (defaults to workspace owner)</span>
+                <input
+                  className="audit-input"
+                  type="email"
+                  name="driftAlertEmail"
+                  placeholder="compliance@organisation.com.au"
+                />
+              </label>
+              <label className="audit-label">
+                <span>Slack / Teams webhook URL (optional, HTTPS only)</span>
+                <input
+                  className="audit-input"
+                  type="url"
+                  name="driftWebhookUrl"
+                  placeholder="https://hooks.slack.com/services/..."
+                />
+              </label>
+              <button type="submit" className="audit-btn audit-btn-secondary">
+                Save Alert Settings
+              </button>
+            </form>
+          </div>
+        </article>
+      ) : null}
     </section>
   );
 }

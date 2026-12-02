@@ -24,6 +24,7 @@ jobs:
     runs-on: [self-hosted, linux, argus]
     outputs:
       probono: ${{ steps.diff.outputs.probono }}
+      audit: ${{ steps.diff.outputs.audit }}
       host: ${{ steps.diff.outputs.host }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -40,6 +41,7 @@ jobs:
           workflow='^\.github/workflows/pull-request-checks\.yml$'
           {
             echo "probono=$(matches "^apps/probono/|$workflow")"
+            echo "audit=$(matches "^apps/audit/|^design/tokens\.css$|$workflow")"
             echo "host=$(matches "^ops/host/|$workflow")"
           } >> "$GITHUB_OUTPUT"
 
@@ -288,3 +290,32 @@ jobs:
           name: host-verification
           path: ops/host/logs/FINAL-VERIFICATION.json
           if-no-files-found: error
+
+  audit-app:
+    name: Audit app
+    needs: changes
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && (needs.changes.result != 'success' || needs.changes.outputs.audit == 'true') }}
+    runs-on: [self-hosted, linux, argus]
+    defaults:
+      run:
+        working-directory: apps/audit
+    env:
+      DATABASE_URL: ''
+      STRIPE_SECRET_KEY: ''
+      STRIPE_WEBHOOK_SECRET: ''
+      POSTMARK_SERVER_TOKEN: ''
+      AUDIT_DRIFT_SYNC_SECRET: ''
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install Audit app dependencies
+        run: npm ci
+      - name: Typecheck Audit app
+        run: npm run typecheck
+      - name: Test Audit app
+        run: npm test
+      - name: Build Audit app
+        run: npm run build
