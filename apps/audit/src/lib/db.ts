@@ -1,4 +1,5 @@
 import { Pool, type QueryResult, type QueryResultRow } from 'pg';
+import { getCloudflareContext } from '@opennextjs/cloudflare';
 
 interface HyperdriveBinding {
   connectionString: string;
@@ -13,9 +14,20 @@ export type DbQuery = <R extends QueryResultRow>(
   values?: readonly unknown[],
 ) => Promise<QueryResult<R>>;
 
+function onWorkers(): boolean {
+  return typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
+}
+
+function readWorkersHyperdriveUrl(): string | undefined {
+  if (!onWorkers()) return undefined;
+  return (getCloudflareContext().env as CloudflareEnv).HYPERDRIVE_AUDIT?.connectionString;
+}
+
 export function resolveConnectionString(env?: CloudflareEnv): string {
-  const fromHyperdrive = env?.HYPERDRIVE_AUDIT?.connectionString;
-  if (fromHyperdrive) return fromHyperdrive;
+  const fromExplicit = env?.HYPERDRIVE_AUDIT?.connectionString;
+  if (fromExplicit) return fromExplicit;
+  const fromWorkers = readWorkersHyperdriveUrl();
+  if (fromWorkers) return fromWorkers;
   const fromEnv = process.env.DATABASE_URL?.trim();
   if (fromEnv) return fromEnv;
   throw new Error('DATABASE_URL or HYPERDRIVE_AUDIT binding is required');
