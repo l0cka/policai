@@ -91,6 +91,36 @@ data changed. The site can lag Argus by up to an hour. There is no rollback
 to Argus: the dashboard container there is retired, and the host dispatcher
 no longer builds it.
 
+## audit.policai.org on Workers
+
+Policai Audit lives in `apps/audit` as an independent Next.js + OpenNext
+Cloudflare Worker (`name: "policai-audit"`, route `audit.policai.org/*` in
+`apps/audit/wrangler.jsonc`, entrypoint `apps/audit/worker.mjs`). It is
+database-isolated from both `policai.org` (static Git-backed JSON) and
+`a2j.policai.org` (Pro Bono Radar Postgres):
+
+- **Database:** Separate Neon PostgreSQL 18 project in AWS Sydney
+  (`ap-southeast-2`), bound via Cloudflare Hyperdrive (`HYPERDRIVE_AUDIT`).
+  Apply `apps/audit/db/migrations/0001_init.sql` through `0003_drift_alerts.sql`
+  before cutover.
+- **Worker secrets:** Set via `wrangler secret put` (in `apps/audit`) or the
+  Cloudflare dashboard: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
+  `POSTMARK_SERVER_TOKEN`, `AUDIT_DRIFT_SYNC_SECRET`, and optionally
+  `AUDIT_DOWNLOAD_TOKEN_SECRET`, `AUDIT_FROM_EMAIL`, `AUDIT_APP_ORIGIN`, and
+  `POLICAI_CATALOG_URL`.
+- **Stripe webhook:** Point a Stripe endpoint at
+  `https://audit.policai.org/api/webhooks/stripe` subscribed to
+  `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+  `customer.subscription.created`, `customer.subscription.updated`, and
+  `customer.subscription.deleted`.
+- **Daily SHA-256 drift cron:** `apps/audit/wrangler.jsonc` schedules
+  `30 13 * * *` and `30 14 * * *` UTC; `apps/audit/worker.mjs` fires whichever
+  matches 00:30 Sydney time (25 minutes after `policai.org`'s nightly rebuild)
+  and invokes `POST /api/internal/drift-sync` with `X-Policai-Drift-Secret`.
+- **Public CTAs on `policai.org`:** Kept off by default until cutover; set
+  `NEXT_PUBLIC_POLICAI_AUDIT_LIVE=true` on the `policai` Workers Builds project
+  once `audit.policai.org` is live.
+
 ## Argus
 
 A timer on Argus runs a guarded dispatcher that keeps the Pro Bono release

@@ -16,6 +16,12 @@ These rules apply to `apps/audit/**`. Root engineering and documentation convent
 
 - Policai Audit is audit-readiness and source-evidence infrastructure, never legal advice. Never compute automated "Compliant / Non-Compliant" legal determinations; statuses record human-owned internal readiness (`not_assessed`, `evidence_recorded`, `gap_identified`, `not_applicable_documented`, `drift_review_required`) bound to verbatim source quotes, pinpoints, and SHA-256 `contentHash` values.
 
+## Auth, tenancy, and drift engine
+
+- Every workspace query and mutation MUST scope strictly by `org_id` derived from the server-side session (`src/lib/auth.ts`, `src/lib/session.ts`) and enforce RBAC (`viewer < contributor < auditor < owner`). Never trust a client-supplied `org_id`.
+- Migrations live in `db/migrations/` (`0001_init.sql` core tables, `0002_auth_and_invites.sql` magic-link tokens & team invites, `0003_drift_alerts.sql` alert channels & drift deduplication index).
+- `worker.mjs` wraps `.open-next/worker.js` and invokes `POST /api/internal/drift-sync` with `X-Policai-Drift-Secret` at 00:30 Sydney time to diff `https://policai.org/data/audit-catalog.json` against pinned `obligation_responses`, log `drift_events`, and send Postmark + HTTPS Slack/Teams Change-Impact Digests.
+
 ## Commands
 
 Run inside `apps/audit/`:
