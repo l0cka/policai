@@ -10,6 +10,7 @@ import {
 } from '@/lib/watch-coverage/refusals';
 import { MetricStrip, PageIntro } from '@/components/layout';
 import { getJurisdictionName } from '@/types';
+import { utcShortDate } from '@/lib/au-date';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
 
 export const revalidate = 3600;
@@ -40,15 +41,6 @@ const RESPONSE_LABEL: Record<RefusalResponse, string> = {
 const HEADER_CELL =
   'py-2.5 pr-3 text-left label-caps font-medium text-muted-foreground';
 const WIDE_ONLY = 'hidden sm:table-cell';
-
-function day(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
 
 export default async function RefusalsPage() {
   const [bodies, sourceHealth] = await Promise.all([getBodies(), getSourceHealth()]);
@@ -128,7 +120,7 @@ export default async function RefusalsPage() {
                             {row.linked ? ' (a linked document)' : null}
                           </td>
                           <td className={`py-2.5 pr-3 align-top text-muted-foreground ${WIDE_ONLY}`}>
-                            {day(row.since)}
+                            {utcShortDate(row.since)}
                           </td>
                           <td className="py-2.5 align-top">{RESPONSE_LABEL[row.response]}</td>
                         </tr>

@@ -31,7 +31,7 @@ describe('independent Pro Bono subtree', () => {
       expect(manifest.workspaces).toBeUndefined();
       expect(existsSync(path.join(root, directory, 'package-lock.json'))).toBe(true);
     }
-    const vitest = readFileSync(path.join(root, 'vitest.config.ts'), 'utf8');
+    const vitest = readFileSync(path.join(root, 'vitest.config.mts'), 'utf8');
     expect(vitest).toContain("include: ['src/**/*.{test,spec}.{ts,tsx}']");
   });
 });

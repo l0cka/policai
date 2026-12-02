@@ -30,7 +30,6 @@ const eslintConfig = defineConfig([
     "apps/audit/**",
     // Default ignores of eslint-config-next:
     ".next/**",
-    ".vercel/**",
     "coverage/**",
     "out/**",
     "build/**",

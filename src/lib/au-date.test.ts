@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { auDate, sydneyShortDate } from './au-date';
+import { auDate, sydneyShortDate, utcShortDate } from './au-date';
 
 describe('sydneyShortDate', () => {
   it.each([
@@ -30,5 +30,19 @@ describe('auDate', () => {
     expect(auDate(new Date('2026-09-05T00:00:00Z'), { month: 'long', year: 'numeric', timeZone: 'UTC' })).toBe(
       'September 2026',
     );
+  });
+});
+
+describe('utcShortDate', () => {
+  it.each([
+    ['2026-09-05', '5 Sep 2026'],
+    ['2026-09-30', '30 Sep 2026'],
+    ['2026-05-17', '17 May 2026'],
+  ])('renders %s as %s', (isoDay, text) => {
+    expect(utcShortDate(isoDay)).toBe(text);
+  });
+
+  it('rejects a value that is not a date', () => {
+    expect(() => utcShortDate('not-a-date')).toThrow(RangeError);
   });
 });

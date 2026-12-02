@@ -3,7 +3,7 @@ import { parseSourceUrl } from '@/lib/source-url';
 
 export const RELEVANCE_RULESET_VERSION = 'keyword-rules-v1';
 
-const GOVERNANCE_TITLE_KEYWORDS = [
+export const GOVERNANCE_TITLE_KEYWORDS = [
   'policy',
   'framework',
   'guideline',
@@ -13,7 +13,7 @@ const GOVERNANCE_TITLE_KEYWORDS = [
   'practice note',
   'practice direction',
   'assurance',
-];
+] as const;
 
 const POLICY_TYPE_RULES = [
   ['practice note', 'practice_note'],
@@ -95,16 +95,6 @@ export interface ContentAnalysis {
   relatedTopics: string[];
 }
 
-export interface PolicySummary {
-  summary: string;
-  keyPoints: string[];
-  implications: string[];
-  affectedSectors: string[];
-}
-
-// Deterministically analyse web content for AI policy relevance. Confidence is
-// deliberately capped below the automatic-promotion band so editorial review
-// remains mandatory.
 export async function analyseContentRelevance(
   content: string,
   sourceUrl: string,
@@ -149,22 +139,5 @@ export async function analyseContentRelevance(
     agencies: [],
     keyDates: [],
     relatedTopics: tags,
-  };
-}
-
-// Generate a deterministic extractive summary. This remains async to preserve
-// the existing call contract without introducing an external service.
-export async function summarizePolicy(
-  _title: string,
-  content: string
-): Promise<PolicySummary> {
-  const sentences = compactText(content)
-    .split(/(?<=[.!?])\s+/)
-    .filter(Boolean);
-  return {
-    summary: summarizeText(content),
-    keyPoints: sentences.slice(0, 4),
-    implications: [],
-    affectedSectors: [],
   };
 }

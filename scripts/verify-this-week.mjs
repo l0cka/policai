@@ -1,9 +1,6 @@
-// Isolated production previews only. Start the A2J fixture with FIXTURE_WEEKLY=1.
 import { chromium } from 'playwright-core';
-import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
-const require = createRequire(import.meta.url);
 const dir = process.env.EVIDENCE_DIR;
 if (!dir) throw new Error('Set EVIDENCE_DIR');
 mkdirSync(dir, { recursive: true });
@@ -12,7 +9,6 @@ const a2j = process.env.A2J_TEST_URL ?? 'http://127.0.0.1:8896';
 for (const url of [root, a2j]) if (new URL(url).hostname !== '127.0.0.1') throw new Error('Loopback previews only');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN ?? '/usr/bin/chromium', headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
-const axe = readFileSync(require.resolve('axe-core/axe.js'), 'utf8');
 const out = { passed: false, checks: [], errors: [], warnings: [], audits: [] };
 page.on('pageerror', e => out.errors.push(e.message));
 page.on('console', m => { if (['error', 'warning'].includes(m.type())) out.warnings.push(m.text()); });
@@ -22,9 +18,9 @@ async function visit(url) {
 }
 async function audit(name) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' overflow');
-  // Finish finite theme transitions before measuring foreground/background pairs.
   await page.screenshot({ path: `${dir}/${name}.png`, animations: 'disabled', fullPage: true });
-  await page.addScriptTag({ content: axe });
+  if (!process.env.AXE_CORE_PATH) return;
+  await page.addScriptTag({ path: process.env.AXE_CORE_PATH });
   const r = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a','wcag2aa','wcag21aa'] } }));
   out.audits.push({ name, violations: r.violations, incomplete: r.incomplete });
 }

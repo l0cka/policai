@@ -19,6 +19,7 @@ import {
 	type ShownCourtRequirement,
 	type CourtRequirementActor,
 } from "@/types";
+import { auDate } from "@/lib/au-date";
 import { formatPolicyDate } from "@/lib/format-policy-date";
 import { AUDIT_CTA_ENABLED, AUDIT_URL } from "@/lib/site-nav";
 import { jurisdictionAccent, jurisdictionRailStyle } from "@/lib/jurisdiction-accent";
@@ -443,7 +444,7 @@ export function CourtsBrowser({
 												</div>
 
 												{note.verification.checkedAt && (
-													<p className="text-xs leading-5 text-muted-foreground">Record source checked: {new Date(note.verification.checkedAt).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Sydney" })}. Collection freshness is not a new editorial review of this record. Always check the official source.</p>
+													<p className="text-xs leading-5 text-muted-foreground">Record source checked: {auDate(new Date(note.verification.checkedAt), { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Sydney" })}. Collection freshness is not a new editorial review of this record. Always check the official source.</p>
 												)}
 												{noteRequirementCount > 0 && details.status !== "ready" ? (
 													<p className="text-xs text-muted-foreground" role="status">

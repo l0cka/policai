@@ -9,6 +9,7 @@ import {
 } from '@/lib/watch-coverage/site-reuse';
 import { MetricStrip, PageIntro } from '@/components/layout';
 import { getJurisdictionName } from '@/types';
+import { utcShortDate } from '@/lib/au-date';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
 
 export const revalidate = 3600;
@@ -28,15 +29,6 @@ const HEADER_CELL =
   'py-2.5 pr-3 text-left label-caps font-medium text-muted-foreground';
 const WIDE_ONLY = 'hidden sm:table-cell';
 const LINK = 'text-primary underline underline-offset-4 hover:no-underline';
-
-function day(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
 
 function Terms({ entry }: { entry: SiteReuse | undefined }) {
   if (!entry) return <span className="text-muted-foreground">Not yet checked</span>;
@@ -146,7 +138,7 @@ export default async function ReusePage() {
                           <Terms entry={row.entry} />
                         </td>
                         <td className={`py-2.5 align-top whitespace-nowrap text-muted-foreground ${WIDE_ONLY}`}>
-                          {row.entry ? day(row.entry.checkedAt) : null}
+                          {row.entry ? utcShortDate(row.entry.checkedAt) : null}
                         </td>
                       </tr>
                     ))}

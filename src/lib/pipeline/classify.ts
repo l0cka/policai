@@ -1,3 +1,4 @@
+import { GOVERNANCE_TITLE_KEYWORDS } from '@/lib/analysis';
 import { countAiMentions, isRelevantScrapedCandidate } from '@/lib/scraper-filter';
 import {
   type Jurisdiction,
@@ -41,23 +42,6 @@ export interface Classification {
  */
 export const MACHINE_CONFIDENCE_CAP = 0.65;
 
-const GOVERNANCE_TITLE_KEYWORDS = [
-  'policy',
-  'framework',
-  'guideline',
-  'guidance',
-  'standard',
-  'regulation',
-  'practice note',
-  'practice direction',
-  'assurance',
-];
-
-/**
- * Deterministic keyword scoring. Confidence is deliberately capped below the
- * auto-confidence band (MACHINE_CONFIDENCE_CAP) so detections always read as
- * "needs review".
- */
 export function heuristicClassification(candidate: Candidate): Classification {
   if (!isRelevantScrapedCandidate(candidate)) {
     return {
@@ -146,27 +130,6 @@ export function classifyBySearchMatch(candidate: Candidate): Classification {
   };
 }
 
-/**
- * Classify a candidate with the deterministic ruleset. The fetched page is
- * accepted for call-site compatibility; extraction already supplies the
- * bounded candidate excerpt used by the rules.
- */
-export async function classifyCandidate(
-  candidate: Candidate,
-  pageHtml: string | null,
-): Promise<Classification> {
-  void pageHtml;
-  return heuristicClassification(candidate);
-}
-
-/**
- * Applies a model's relevance probability to a candidate. Summary, type and
- * jurisdiction still come from the keyword rules; the model only decides
- * whether the item is AI policy. `relevanceScore` (stored, shown to editors)
- * is capped at MACHINE_CONFIDENCE_CAP so it always reads as "needs review",
- * while `rawConfidence` (never persisted) keeps the real probability for the
- * review-creation gate. No score means the keyword rules decide alone.
- */
 export function classificationFromScore(
   score: number | undefined,
   candidate: Candidate,

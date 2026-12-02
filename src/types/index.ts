@@ -484,7 +484,6 @@ export interface ContentAssessment {
 	method: "ai" | "heuristic" | "editorial";
 	assessedAt: string;
 	promptVersion: string;
-	provider?: "anthropic" | "openrouter";
 	model?: string;
 }
 
@@ -600,12 +599,6 @@ export interface SourceMonitoringState {
 	manualReviews: ManualSourceReview[];
 }
 
-export function isDevelopmentStatus(
-	value: string | null | undefined,
-): value is DevelopmentStatus {
-	return isOneOf(DEVELOPMENT_STATUSES, value);
-}
-
 export interface McpAuditLog {
 	id: string;
 	createdAt: string;
@@ -697,36 +690,10 @@ export function isPolicyStatus(
 	return isOneOf(POLICY_STATUSES, value);
 }
 
-export function normalizePolicyStatus(
-	value: string | null | undefined,
-	fallback: PolicyStatus = "active",
-): PolicyStatus {
-	return isPolicyStatus(value) ? value : fallback;
-}
-
-export function isTimelineEventType(
-	value: string | null | undefined,
-): value is TimelineEventType {
-	return isOneOf(TIMELINE_EVENT_TYPES, value);
-}
-
-export function normalizeTimelineEventType(
-	value: string | null | undefined,
-	fallback: TimelineEventType = "announcement",
-): TimelineEventType {
-	return isTimelineEventType(value) ? value : fallback;
-}
-
 export function isSourceReviewStatus(
 	value: string | null | undefined,
 ): value is SourceReviewStatus {
 	return isOneOf(SOURCE_REVIEW_STATUSES, value);
-}
-
-export function isSourceReviewEntryKind(
-	value: string | null | undefined,
-): value is SourceReviewEntryKind {
-	return isOneOf(SOURCE_REVIEW_ENTRY_KINDS, value);
 }
 
 export function getJurisdictionName(

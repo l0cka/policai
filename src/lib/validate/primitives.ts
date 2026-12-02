@@ -38,3 +38,17 @@ export function isTimestampString(value: unknown): value is string {
     Number.isFinite(Date.parse(value))
   );
 }
+
+export function occursAfter(earlier: unknown, later: unknown): boolean {
+  return (
+    isTimestampString(earlier) &&
+    isTimestampString(later) &&
+    new Date(earlier).getTime() > new Date(later).getTime()
+  );
+}
+
+export function dateOnly(value: Date | string): string {
+  return value instanceof Date
+    ? value.toISOString().slice(0, 10)
+    : value.slice(0, 10);
+}

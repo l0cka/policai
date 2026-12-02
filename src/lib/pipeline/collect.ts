@@ -15,8 +15,8 @@ import { normalizeJurisdiction, normalizePolicyType } from '@/types';
 import {
   classifyByBodyMentions,
   classifyBySearchMatch,
-  classifyCandidate,
   classificationFromScore,
+  heuristicClassification,
   type Classification,
 } from './classify';
 import type { RelevanceScorer } from './clef-classify';
@@ -1823,7 +1823,7 @@ async function processCandidate(
               modelScoresById.get(candidateStateKey(candidate)),
               enrichedCandidate,
             )
-          : await classifyCandidate(enrichedCandidate, document.text);
+          : heuristicClassification(enrichedCandidate);
   if (
     !classification.isRelevant ||
     classification.relevanceScore < minScoreForDevelopment

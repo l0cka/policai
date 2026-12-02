@@ -435,17 +435,6 @@ export async function updatePolicy(
 	return policies[idx];
 }
 
-export async function policyExistsBySourceUrl(
-	sourceUrl: string,
-): Promise<boolean> {
-	const policy = await getPolicyBySourceUrl(sourceUrl, { access: "admin" });
-	return policy !== null;
-}
-
-// ---------------------------------------------------------------------------
-// Source review operations
-// ---------------------------------------------------------------------------
-
 async function readSourceReviewsFromJson(): Promise<SourceReview[]> {
 	return readJsonFile<SourceReview[]>(dataFile("sourceReviews"), []);
 }

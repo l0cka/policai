@@ -20,7 +20,6 @@ import {
   validateReconfirmLedger,
   type ReconfirmLedger,
 } from '../src/lib/register-reconfirm';
-import { countUnsubstantiatedSecondaryDates } from '../src/lib/validate-data';
 import { readArticleImageFiles } from '../src/lib/article-image-files';
 import { readArticleSources } from '../src/lib/articles';
 import {
@@ -36,6 +35,7 @@ import {
 import { readArticleBaseline } from '../src/lib/article-baseline';
 import { getPolicies } from '../src/lib/data-service';
 import {
+  countUnsubstantiatedSecondaryDates,
   mergeReports,
   validateAgencies,
   validateArticles,

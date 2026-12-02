@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import {
   analyseContentRelevance,
   RELEVANCE_RULESET_VERSION,
-  summarizePolicy,
 } from './analysis';
 
 describe('deterministic source analysis', () => {
@@ -36,21 +35,5 @@ describe('deterministic source analysis', () => {
     expect(result.isRelevant).toBe(false);
     expect(result.relevanceScore).toBe(0);
     expect(result.summary).toBe('');
-  });
-
-  it('creates an extractive summary locally', async () => {
-    const result = await summarizePolicy(
-      'AI policy',
-      'First key point. Second key point. Third key point.',
-    );
-
-    expect(result.summary).toBe(
-      'First key point. Second key point. Third key point.',
-    );
-    expect(result.keyPoints).toEqual([
-      'First key point.',
-      'Second key point.',
-      'Third key point.',
-    ]);
   });
 });

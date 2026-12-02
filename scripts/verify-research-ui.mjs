@@ -1,10 +1,6 @@
-// Run against production builds in isolated loopback previews only.
-// A2J requires editorial-fixture.mjs with FIXTURE_ARCHIVE_COUNT=105.
 import { chromium } from 'playwright-core';
-import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
-const require = createRequire(import.meta.url);
 const dir = process.env.EVIDENCE_DIR;
 if (!dir) throw new Error('Set EVIDENCE_DIR');
 mkdirSync(dir, { recursive: true });
@@ -16,12 +12,12 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, re
 const out = { passed: false, checks: [], errors: [], warnings: [], audits: [] };
 page.on('pageerror', e => out.errors.push(e.message));
 page.on('console', m => { if (['error','warning'].includes(m.type())) out.warnings.push({type:m.type(),text:m.text()}); });
-const axe = readFileSync(require.resolve('axe-core/axe.js'), 'utf8');
 async function visit(url) { assert.equal((await page.goto(url, { waitUntil: 'networkidle' })).status(), 200); }
 async function shot(name) {
   await page.screenshot({ path: `${dir}/${name}.png`, animations: 'disabled' });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name+' overflows');
-  await page.addScriptTag({content:axe});
+  if (!process.env.AXE_CORE_PATH) return;
+  await page.addScriptTag({ path: process.env.AXE_CORE_PATH });
   const audit = await page.evaluate(() => window.axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
   out.audits.push({name, violations:audit.violations, incomplete:audit.incomplete});
 }

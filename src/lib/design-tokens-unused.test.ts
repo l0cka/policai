@@ -7,8 +7,6 @@ type App = { stylesheets: string[]; sources: string[] };
 const ROOT = path.resolve(__dirname, '../..');
 const SKIPPED_DIRECTORIES = new Set(['node_modules', '.next', '.open-next', '.wrangler', 'test', 'public']);
 
-const NOT_YET_ADOPTED: string[] = [];
-
 const COLOUR_UTILITIES =
   'bg|text|border(?:-[trblxyse])?|ring(?:-offset)?|outline|fill|stroke|from|via|to|divide|decoration|accent|caret|shadow|placeholder';
 const RADIUS_UTILITIES = 'rounded(?:-(?:[trblse]|tl|tr|bl|br|ss|se|es|ee))?';
@@ -155,12 +153,12 @@ describe('unused custom property detection', () => {
   });
 });
 
-describe('custom properties in both apps', () => {
-  it('are all referenced, apart from shared tokens not yet adopted', () => {
+describe('custom properties across all three apps', () => {
+  it('are all referenced', () => {
     const unused = unreferenced(
-      [loadApp('src'), loadApp('apps/probono/dashboard')],
+      [loadApp('src'), loadApp('apps/probono/dashboard'), loadApp('apps/audit/src')],
       fs.readFileSync(path.join(ROOT, 'design/tokens.css'), 'utf8'),
     );
-    expect(unused.filter((name) => !NOT_YET_ADOPTED.includes(name))).toEqual([]);
+    expect(unused).toEqual([]);
   });
 });
