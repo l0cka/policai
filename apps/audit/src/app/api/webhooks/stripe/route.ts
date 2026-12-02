@@ -121,6 +121,7 @@ export async function POST(request: Request) {
         const bodyLines = [
           'Thank you for purchasing a Policai Audit Pack.',
           '',
+          `Interactive Pack Explorer: ${origin}/packs/${fulfilled.token}`,
           `Print-ready HTML/PDF: ${baseDownload}?format=html`,
           `Structured CSV: ${baseDownload}?format=csv`,
           `Markdown: ${baseDownload}?format=md`,

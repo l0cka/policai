@@ -4,6 +4,7 @@ import { withDb } from '@/lib/db';
 import {
   buildAuditPackDocument,
   type ExportResponseOverlay,
+  type ExportView,
   renderAuditPackCsv,
   renderAuditPackHtml,
   renderAuditPackJson,
@@ -11,6 +12,8 @@ import {
 } from '@/lib/export-pack';
 import { getCurrentSession } from '@/lib/session';
 import { getOrgAssessmentDetail } from '@/lib/workspace';
+
+const WORKSPACE_VIEWS = new Set<ExportView>(['full', 'executive', 'gaps']);
 
 export async function GET(
   request: Request,
@@ -26,10 +29,20 @@ export async function GET(
     throw error;
   }
 
-  const format = new URL(request.url).searchParams.get('format') ?? 'html';
+  const url = new URL(request.url);
+  const format = url.searchParams.get('format') ?? 'html';
   if (!['html', 'csv', 'json', 'md'].includes(format)) {
     return NextResponse.json({ error: 'Unsupported format.' }, { status: 400 });
   }
+
+  const rawView = url.searchParams.get('view') ?? 'full';
+  if (!WORKSPACE_VIEWS.has(rawView as ExportView)) {
+    return NextResponse.json(
+      { error: 'Unsupported view. Must be full, executive, or gaps.' },
+      { status: 400 },
+    );
+  }
+  const view = rawView as ExportView;
 
   const { assessmentId } = await context.params;
   const detail = await withDb((query) =>
@@ -52,6 +65,10 @@ export async function GET(
       evidenceLinks: response.evidenceLinks,
       dueDate: response.dueDate,
       attestedAt: response.attestedAt,
+      attestedByEmail: response.attestedByEmail,
+      controlRef: response.controlRef,
+      priority: response.priority,
+      remediationPlan: response.remediationPlan,
     };
   }
 
@@ -66,6 +83,7 @@ export async function GET(
     packTitle: detail.assessment.title,
     preparedFor: `${session.activeOrg.name} (${session.user.email})`,
     responsesByObligationId,
+    driftEvents: detail.driftEvents,
   });
 
   const safeSlug = detail.assessment.title
@@ -73,10 +91,11 @@ export async function GET(
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 40);
-  const filenameBase = `policai-audit-${safeSlug || 'workspace'}-${doc.catalogVersion.slice(0, 8)}`;
+  const viewSuffix = view === 'full' ? '' : `-${view}`;
+  const filenameBase = `policai-audit-${safeSlug || 'workspace'}${viewSuffix}-${doc.catalogVersion.slice(0, 8)}`;
 
   if (format === 'csv') {
-    return new NextResponse(renderAuditPackCsv(doc), {
+    return new NextResponse(renderAuditPackCsv(doc, { view }), {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
         'Content-Disposition': `attachment; filename="${filenameBase}.csv"`,
@@ -85,7 +104,7 @@ export async function GET(
     });
   }
   if (format === 'json') {
-    return new NextResponse(renderAuditPackJson(doc), {
+    return new NextResponse(renderAuditPackJson(doc, { view }), {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
         'Content-Disposition': `attachment; filename="${filenameBase}.json"`,
@@ -94,7 +113,7 @@ export async function GET(
     });
   }
   if (format === 'md') {
-    return new NextResponse(renderAuditPackMarkdown(doc), {
+    return new NextResponse(renderAuditPackMarkdown(doc, { view }), {
       headers: {
         'Content-Type': 'text/markdown; charset=utf-8',
         'Content-Disposition': `attachment; filename="${filenameBase}.md"`,
@@ -103,7 +122,7 @@ export async function GET(
     });
   }
 
-  return new NextResponse(renderAuditPackHtml(doc), {
+  return new NextResponse(renderAuditPackHtml(doc, { view }), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'private, no-store',

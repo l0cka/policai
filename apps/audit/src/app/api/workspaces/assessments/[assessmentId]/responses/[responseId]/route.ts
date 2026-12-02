@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { assertOrgRole, AuthError } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
 import { getCurrentSession } from '@/lib/session';
+import { isRemediationPriority } from '@/lib/taxonomy';
 import {
   isReadinessStatus,
   parseEvidenceLinks,
@@ -33,6 +34,12 @@ export async function PATCH(
   if (body.readinessStatus !== undefined && !isReadinessStatus(body.readinessStatus)) {
     return NextResponse.json({ error: 'Invalid readinessStatus.' }, { status: 400 });
   }
+  if (body.priority !== undefined && !isRemediationPriority(body.priority)) {
+    return NextResponse.json(
+      { error: 'Invalid priority. Must be critical, high, medium, or low.' },
+      { status: 400 },
+    );
+  }
 
   try {
     const result = await withDbTransaction((query) =>
@@ -41,12 +48,25 @@ export async function PATCH(
         assessmentId,
         responseId,
         actorUserId: session.user.id,
+        actorEmail: session.user.email,
         actorRole: session.role,
         patch: {
           readinessStatus:
             body.readinessStatus !== undefined && isReadinessStatus(body.readinessStatus)
               ? body.readinessStatus
               : undefined,
+          controlRef:
+            body.controlRef !== undefined
+              ? body.controlRef === null
+                ? null
+                : String(body.controlRef)
+              : undefined,
+          priority:
+            body.priority !== undefined && isRemediationPriority(body.priority)
+              ? body.priority
+              : undefined,
+          remediationPlan:
+            body.remediationPlan !== undefined ? String(body.remediationPlan) : undefined,
           ownerName:
             body.ownerName !== undefined
               ? body.ownerName === null

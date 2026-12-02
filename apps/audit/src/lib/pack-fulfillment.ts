@@ -1,5 +1,6 @@
 import type { AuditCatalog, PackScopeParams } from './catalog';
 import type { DbQuery } from './db';
+import { buildAuditPackDocument, type AuditPackDocument } from './export-pack';
 import { isPackKind } from './pricing';
 import { derivePackDownloadToken, hashToken } from './stripe';
 
@@ -15,6 +16,29 @@ export interface FulfillPackResult {
   packKind: PackScopeParams['packKind'];
   purchaserEmail: string;
 }
+
+export type PaidPackLookupResult =
+  | { status: 'not_found' }
+  | {
+      status: 'expired';
+      packKind: PackScopeParams['packKind'];
+      purchaserEmail: string;
+      createdAt: string;
+      expiresAt: string;
+    }
+  | {
+      status: 'ok';
+      document: AuditPackDocument;
+      packKind: PackScopeParams['packKind'];
+      purchaserEmail: string;
+      createdAt: string;
+      expiresAt: string;
+      creditPromoCode: string | null;
+      creditExpiresAt: string;
+    };
+
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
 function splitMetadata(value: unknown): string[] {
   if (typeof value !== 'string' || !value.trim()) return [];
@@ -60,7 +84,7 @@ export async function fulfillPaidCheckoutSession(input: {
   const token = derivePackDownloadToken(input.session.sessionId, input.tokenSecret);
   const tokenHash = hashToken(token);
   const nowMs = input.nowMs ?? Date.now();
-  const expiresAt = new Date(nowMs + 90 * 24 * 60 * 60 * 1000).toISOString();
+  const expiresAt = new Date(nowMs + NINETY_DAYS_MS).toISOString();
 
   const inserted = await input.query<{ download_token_hash: string }>(
     `INSERT INTO paid_audit_packs (
@@ -107,5 +131,73 @@ export async function fulfillPaidCheckoutSession(input: {
     token: storedHash === tokenHash ? token : null,
     packKind: scopeParams.packKind,
     purchaserEmail: input.session.purchaserEmail,
+  };
+}
+
+export async function getPaidPackByToken(
+  query: DbQuery,
+  rawToken: string,
+  nowMs: number = Date.now(),
+): Promise<PaidPackLookupResult> {
+  const trimmed = rawToken.trim();
+  if (!trimmed || trimmed.length < 20) {
+    return { status: 'not_found' };
+  }
+
+  const tokenHash = hashToken(trimmed);
+  const result = await query<{
+    purchaser_email: string;
+    pack_kind: PackScopeParams['packKind'];
+    scope_params: PackScopeParams;
+    expires_at: string;
+    created_at: string;
+    credit_promo_code: string | null;
+    payload: AuditCatalog;
+  }>(
+    `SELECT p.purchaser_email, p.pack_kind, p.scope_params, p.expires_at,
+            p.created_at, p.credit_promo_code, s.payload
+     FROM paid_audit_packs p
+     JOIN catalog_snapshots s ON s.catalog_version = p.catalog_version
+     WHERE p.download_token_hash = $1`,
+    [tokenHash],
+  );
+
+  const row = result.rows[0];
+  if (!row) {
+    return { status: 'not_found' };
+  }
+
+  const createdAtDate = new Date(row.created_at);
+  const expiresAtDate = new Date(row.expires_at);
+  const createdAt = createdAtDate.toISOString();
+  const expiresAt = expiresAtDate.toISOString();
+
+  if (expiresAtDate.getTime() < nowMs) {
+    return {
+      status: 'expired',
+      packKind: row.pack_kind,
+      purchaserEmail: row.purchaser_email,
+      createdAt,
+      expiresAt,
+    };
+  }
+
+  const creditExpiresAt = new Date(createdAtDate.getTime() + THIRTY_DAYS_MS).toISOString();
+  const document = buildAuditPackDocument({
+    catalog: row.payload,
+    scope: row.scope_params,
+    preparedFor: row.purchaser_email,
+    generatedAt: createdAt,
+  });
+
+  return {
+    status: 'ok',
+    document,
+    packKind: row.pack_kind,
+    purchaserEmail: row.purchaser_email,
+    createdAt,
+    expiresAt,
+    creditPromoCode: row.credit_promo_code ?? null,
+    creditExpiresAt,
   };
 }

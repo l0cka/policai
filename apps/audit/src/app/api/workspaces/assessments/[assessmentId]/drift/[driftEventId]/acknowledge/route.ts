@@ -3,6 +3,10 @@ import { assertOrgRole, AuthError } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
 import { acknowledgeDriftEvent } from '@/lib/drift-sync';
 import { getCurrentSession } from '@/lib/session';
+import {
+  isAcknowledgedDriftNextStatus,
+  type AcknowledgedDriftNextStatus,
+} from '@/lib/workspace';
 
 export async function POST(
   request: Request,
@@ -21,13 +25,34 @@ export async function POST(
   const { assessmentId, driftEventId } = await context.params;
   const contentType = request.headers.get('content-type') ?? '';
   let note: string | null = null;
+  let rawNextStatus: unknown = undefined;
+
   if (contentType.includes('application/json')) {
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
     note = typeof body.note === 'string' ? body.note : null;
+    rawNextStatus = body.nextStatus;
   } else if (contentType.includes('form')) {
     const form = await request.formData();
     const rawNote = form.get('note');
     note = typeof rawNote === 'string' ? rawNote : null;
+    const formNextStatus = form.get('nextStatus');
+    if (typeof formNextStatus === 'string' && formNextStatus.trim()) {
+      rawNextStatus = formNextStatus.trim();
+    }
+  }
+
+  let nextStatus: AcknowledgedDriftNextStatus = 'evidence_recorded';
+  if (rawNextStatus !== undefined && rawNextStatus !== null && rawNextStatus !== '') {
+    if (!isAcknowledgedDriftNextStatus(rawNextStatus)) {
+      return NextResponse.json(
+        {
+          error:
+            'Invalid nextStatus. Must be evidence_recorded, gap_identified, not_assessed, or not_applicable_documented.',
+        },
+        { status: 400 },
+      );
+    }
+    nextStatus = rawNextStatus;
   }
 
   try {
@@ -38,6 +63,7 @@ export async function POST(
         driftEventId,
         actorUserId: session.user.id,
         actorRole: session.role,
+        nextStatus,
         note,
       }),
     );

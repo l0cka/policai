@@ -9,6 +9,7 @@ import {
   renderAuditPackJson,
   renderAuditPackMarkdown,
 } from './export-pack';
+import { makeInstrumentObligationId } from './workspace';
 
 const SAMPLE_CATALOG: AuditCatalog = {
   catalogVersion: 'c'.repeat(64),
@@ -32,7 +33,7 @@ const SAMPLE_CATALOG: AuditCatalog = {
       jurisdiction: 'federal',
       type: 'legislation',
       status: 'active',
-      themes: ['privacy'],
+      themes: ['privacy-data'],
       sourceUrl: 'https://www.legislation.gov.au/C2024A00128/asmade/text',
       checkedAt: '2026-11-20T00:00:00.000Z',
       revisionHash: 'p'.repeat(64),
@@ -109,6 +110,9 @@ describe('catalog selection and multi-format audit pack exporter', () => {
 
     const csv = renderAuditPackCsv(doc);
     expect(csv).toContain('policy_id,instrument_title');
+    expect(csv).toContain(
+      'readiness_status,owner,control_ref,priority,due_date,remediation_plan,attested_by,attested_at,evidence_notes',
+    );
     expect(csv).toContain('"Verify all AI-generated citations, authorities, and quotes."');
     expect(csv).toContain('""citations""');
     expect(csv).toContain('a'.repeat(64));
@@ -122,9 +126,98 @@ describe('catalog selection and multi-format audit pack exporter', () => {
     expect(html).toContain('<!doctype html>');
     expect(html).toContain('&lt;before&gt;');
     expect(html).toContain(NON_LEGAL_ADVICE_NOTICE);
+    expect(html).toContain('#1b241e');
+    expect(html).toContain('#245847');
+    expect(html).toContain('@page');
+    expect(html).toContain('<svg ');
+    expect(html).toContain('tabular-nums');
 
     const parsedJson = JSON.parse(renderAuditPackJson(doc)) as typeof doc;
     expect(parsedJson.catalogVersion).toBe('c'.repeat(64));
     expect(parsedJson.preparedFor).toBe('Acme Legal Pty Ltd');
+  });
+
+  it('supports executive, gaps, and summary views with enriched tracker fields and strict legal-advice boundary', () => {
+    const doc = buildAuditPackDocument({
+      catalog: SAMPLE_CATALOG,
+      scope: { packKind: 'organisation_pack', audiences: [], jurisdictions: [], policyIds: [] },
+      packTitle: 'Southern Cross FY2026 AI Readiness',
+      preparedFor: 'Southern Cross Pty Ltd',
+      generatedAt: '2026-12-02T00:00:00.000Z',
+      responsesByObligationId: {
+        'court-1-001': {
+          readinessStatus: 'evidence_recorded',
+          ownerName: 'Head of Litigation',
+          controlRef: 'CTRL-AI-001',
+          priority: 'medium',
+          remediationPlan: '',
+          controlNotes: 'Citation verification SOP published.',
+          evidenceLinks: [{ label: 'SOP', url: 'https://intranet.example.com.au/sop' }],
+          dueDate: null,
+          attestedByEmail: 'auditor@example.com.au',
+          attestedAt: '2026-12-01T00:00:00.000Z',
+        },
+        [makeInstrumentObligationId('privacy-1')]: {
+          readinessStatus: 'gap_identified',
+          ownerName: 'Chief Privacy Officer',
+          controlRef: 'CTRL-AI-002',
+          priority: 'critical',
+          remediationPlan: 'Update privacy notice for automated decisions.',
+          controlNotes: 'Draft awaiting approval.',
+          evidenceLinks: [],
+          dueDate: '2026-11-15',
+          attestedByEmail: null,
+          attestedAt: null,
+        },
+      },
+      driftEvents: [
+        {
+          id: 'drift-1',
+          policyId: 'court-1',
+          previousRevisionHash: 'r'.repeat(64),
+          newRevisionHash: 'x'.repeat(64),
+          previousSourceHash: 'a'.repeat(64),
+          newSourceHash: 'z'.repeat(64),
+          affectedObligationCount: 1,
+          detectedAt: '2026-12-02T00:00:00.000Z',
+          acknowledgedAt: null,
+          acknowledgedByEmail: null,
+        },
+      ],
+    });
+
+    const fullCsv = renderAuditPackCsv(doc, { view: 'full', todayDate: '2026-12-02' });
+    expect(fullCsv).toContain('CTRL-AI-001');
+    expect(fullCsv).toContain('CTRL-AI-002');
+    expect(fullCsv).toContain('auditor@example.com.au');
+    expect(fullCsv).toContain('Update privacy notice for automated decisions.');
+
+    const gapsCsv = renderAuditPackCsv(doc, { view: 'gaps', todayDate: '2026-12-02' });
+    expect(gapsCsv).toContain('CTRL-AI-002');
+    expect(gapsCsv).not.toContain('CTRL-AI-001');
+
+    const gapsJson = JSON.parse(
+      renderAuditPackJson(doc, { view: 'gaps', todayDate: '2026-12-02' }),
+    ) as { view: string; items: { controlRef: string }[] };
+    expect(gapsJson.view).toBe('gaps');
+    expect(gapsJson.items).toHaveLength(1);
+    expect(gapsJson.items[0].controlRef).toBe('CTRL-AI-002');
+
+    const execHtml = renderAuditPackHtml(doc, { view: 'executive', todayDate: '2026-12-02' });
+    expect(execHtml).toContain('BOARD EXECUTIVE READINESS REPORT');
+    expect(execHtml).toContain('Unacknowledged Primary-Source Drift');
+    expect(execHtml).toContain('CTRL-AI-002');
+
+    const gapsHtml = renderAuditPackHtml(doc, { view: 'gaps', todayDate: '2026-12-02' });
+    expect(gapsHtml).toContain('GAP &amp; REMEDIATION REGISTER');
+    expect(gapsHtml).toContain('OVERDUE');
+
+    const summaryHtml = renderAuditPackHtml(doc, { view: 'summary', todayDate: '2026-12-02' });
+    expect(summaryHtml).toContain('BOARD COVERAGE SUMMARY');
+    expect(summaryHtml).toContain('Instrument Scope Ledger');
+
+    for (const rendered of [fullCsv, gapsCsv, execHtml, gapsHtml, summaryHtml]) {
+      expect(rendered).not.toMatch(/\bNon-Compliant\b|\bCompliant\b/i);
+    }
   });
 });
