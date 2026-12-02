@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { fetchAuditCatalog } from '@/lib/catalog';
 import { withDbTransaction } from '@/lib/db';
-import { runDriftSync, verifyDriftSyncSecret } from '@/lib/drift-sync';
+import { deliverDriftAlerts, recordDriftEvents, verifyDriftSyncSecret } from '@/lib/drift-sync';
 import { createPostmarkTransportFromEnv } from '@/lib/email';
 
 export async function POST(request: Request) {
@@ -21,16 +21,13 @@ export async function POST(request: Request) {
   const catalog = await fetchAuditCatalog();
   const appOrigin = process.env.AUDIT_APP_ORIGIN ?? 'https://audit.policai.org';
 
-  const emailTransport = createPostmarkTransportFromEnv();
+  const recorded = await withDbTransaction((query) => recordDriftEvents({ query, catalog }));
+  const alerts = await deliverDriftAlerts({
+    runInTransaction: withDbTransaction,
+    catalog,
+    emailTransport: createPostmarkTransportFromEnv(),
+    appOrigin,
+  });
 
-  const summary = await withDbTransaction((query) =>
-    runDriftSync({
-      query,
-      catalog,
-      emailTransport,
-      appOrigin,
-    }),
-  );
-
-  return NextResponse.json(summary);
+  return NextResponse.json({ ...recorded, ...alerts });
 }

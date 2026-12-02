@@ -5,7 +5,9 @@ import type { DbQuery } from './db';
 import {
   acknowledgeDriftEvent,
   detectResponseDrifts,
-  runDriftSync,
+  deliverDriftAlerts,
+  recordDriftEvents,
+  type RunInTransaction,
   validateDriftWebhookUrl,
   verifyDriftSyncSecret,
 } from './drift-sync';
@@ -17,6 +19,61 @@ const RESP_CHANGED = '33333333-3333-4333-8333-333333333333';
 const RESP_STABLE = '44444444-4444-4444-8444-444444444444';
 const DRIFT_EVENT_ID = '55555555-5555-4555-8555-555555555555';
 const USER_ID = '66666666-6666-4666-8666-666666666666';
+const OTHER_ORG_ID = '77777777-7777-4777-8777-777777777777';
+
+interface FakeOrg {
+  id: string;
+  name: string;
+  drift_alert_email: string | null;
+  drift_webhook_url: string | null;
+}
+
+/** One pending drift event per organisation, with commit and rollback. */
+function createAlertDb(orgs: FakeOrg[]) {
+  let notified = new Set<string>();
+
+  const query: DbQuery = async (sql: string, values) => {
+    const orgId = String(values?.[0] ?? '');
+    if (sql.includes('SELECT DISTINCT org_id')) {
+      const rows = orgs.filter((org) => !notified.has(org.id)).map((org) => ({ org_id: org.id }));
+      return { rows, rowCount: rows.length } as never;
+    }
+    if (sql.includes('FROM organisations o')) {
+      const rows = orgs
+        .filter((org) => org.id === orgId)
+        .map((org) => ({ ...org, owner_email: null }));
+      return { rows, rowCount: rows.length } as never;
+    }
+    if (sql.includes('UPDATE drift_events')) {
+      if (notified.has(orgId)) return { rows: [], rowCount: 0 } as never;
+      notified.add(orgId);
+      const rows = [
+        {
+          assessment_id: ASSESS_ID,
+          assessment_title: 'Court Readiness 2026',
+          policy_id: 'nsw-sc-gen-23',
+          affected_obligation_count: 1,
+          previous_source_hash: 'c'.repeat(64),
+          new_source_hash: 'd'.repeat(64),
+        },
+      ];
+      return { rows, rowCount: rows.length } as never;
+    }
+    throw new Error(`Unexpected SQL in alert fake: ${sql}`);
+  };
+
+  const runInTransaction: RunInTransaction = async (fn) => {
+    const before = new Set(notified);
+    try {
+      return await fn(query);
+    } catch (error) {
+      notified = before;
+      throw error;
+    }
+  };
+
+  return { runInTransaction, notifiedOrgs: () => [...notified].sort() };
+}
 
 const CATALOG_V2: AuditCatalog = {
   catalogVersion: '2'.repeat(64),
@@ -152,22 +209,9 @@ describe('SHA-256 regulatory drift engine and alerts', () => {
     expect(drifts[0].newSourceHash).toBe('d'.repeat(64));
   });
 
-  it('flips drifted responses, delivers email + webhook digests once, and stays idempotent on rerun', async () => {
+  it('records drifted responses once and stays idempotent on rerun', async () => {
     const seenEvents = new Set<string>();
     const updatedResponses: string[] = [];
-    const sentEmails: { to: string; subject: string; textBody: string }[] = [];
-    const webhookBodies: string[] = [];
-
-    const emailTransport: EmailTransport = {
-      async send(msg) {
-        sentEmails.push({ to: msg.to, subject: msg.subject, textBody: msg.textBody });
-        return { provider: 'postmark', messageId: 'pm-drift-1' };
-      },
-    };
-    const webhookFetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
-      webhookBodies.push(String(init?.body ?? ''));
-      return new Response('ok', { status: 200 });
-    }) as unknown as typeof fetch;
 
     const query: DbQuery = vi.fn(async (sql: string, values) => {
       if (sql.includes('INSERT INTO catalog_snapshots')) {
@@ -201,52 +245,97 @@ describe('SHA-256 regulatory drift engine and alerts', () => {
         updatedResponses.push(String(values?.[0]));
         return { rows: [], rowCount: 1 } as never;
       }
-      if (sql.includes('FROM organisations o')) {
-        return {
-          rows: [
-            {
-              name: 'Harbour Legal',
-              drift_alert_email: 'compliance@harbour.com.au',
-              drift_webhook_url: 'https://hooks.slack.com/services/T1/B1/SECRET',
-              owner_email: 'owner@harbour.com.au',
-            },
-          ],
-          rowCount: 1,
-        } as never;
-      }
       return { rows: [], rowCount: 1 } as never;
     });
 
-    const first = await runDriftSync({
-      query,
-      catalog: CATALOG_V2,
-      emailTransport,
-      webhookFetch,
-    });
+    const first = await recordDriftEvents({ query, catalog: CATALOG_V2 });
     expect(first).toEqual({
       catalogVersion: CATALOG_V2.catalogVersion,
       snapshotInserted: true,
       driftedPolicies: 1,
       driftedResponses: 1,
-      alertsSent: 1,
     });
     expect(updatedResponses).toEqual([RESP_CHANGED]);
+
+    const second = await recordDriftEvents({ query, catalog: CATALOG_V2 });
+    expect(second.driftedPolicies).toBe(0);
+    expect(second.driftedResponses).toBe(0);
+    expect(updatedResponses).toEqual([RESP_CHANGED]);
+  });
+
+  it('isolates a failing organisation and never resends a delivered digest', async () => {
+    const db = createAlertDb([
+      {
+        id: ORG_ID,
+        name: 'Harbour Legal',
+        drift_alert_email: 'compliance@harbour.com.au',
+        drift_webhook_url: null,
+      },
+      {
+        id: OTHER_ORG_ID,
+        name: 'Broken Hooks Pty Ltd',
+        drift_alert_email: null,
+        drift_webhook_url: 'https://hooks.example.com/broken',
+      },
+    ]);
+    const sentEmails: { to: string; textBody: string }[] = [];
+    const emailTransport: EmailTransport = {
+      async send(msg) {
+        sentEmails.push({ to: msg.to, textBody: msg.textBody });
+        return { provider: 'postmark', messageId: 'pm-drift-1' };
+      },
+    };
+    const webhookFetch = vi.fn(
+      async () => new Response('nope', { status: 500 }),
+    ) as unknown as typeof fetch;
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    const deliver = () =>
+      deliverDriftAlerts({
+        runInTransaction: db.runInTransaction,
+        catalog: CATALOG_V2,
+        emailTransport,
+        webhookFetch,
+      });
+
+    expect(await deliver()).toEqual({ alertsSent: 1, alertFailures: 1 });
     expect(sentEmails).toHaveLength(1);
     expect(sentEmails[0].to).toBe('compliance@harbour.com.au');
     expect(sentEmails[0].textBody).toContain('NSW Supreme Court Practice Note SC Gen 23');
-    expect(webhookBodies).toHaveLength(1);
+    expect(db.notifiedOrgs()).toEqual([ORG_ID]);
 
-    const second = await runDriftSync({
-      query,
-      catalog: CATALOG_V2,
-      emailTransport,
-      webhookFetch,
-    });
-    expect(second.driftedPolicies).toBe(0);
-    expect(second.driftedResponses).toBe(0);
-    expect(second.alertsSent).toBe(0);
+    expect(await deliver()).toEqual({ alertsSent: 0, alertFailures: 1 });
     expect(sentEmails).toHaveLength(1);
-    expect(webhookBodies).toHaveLength(1);
+    expect(webhookFetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('marks a digest notified when one channel delivered and another failed', async () => {
+    const db = createAlertDb([
+      {
+        id: ORG_ID,
+        name: 'Harbour Legal',
+        drift_alert_email: 'compliance@harbour.com.au',
+        drift_webhook_url: 'https://hooks.example.com/broken',
+      },
+    ]);
+    const send = vi.fn(async () => ({ provider: 'postmark' as const, messageId: 'pm-1' }));
+    const webhookFetch = vi.fn(
+      async () => new Response('nope', { status: 502 }),
+    ) as unknown as typeof fetch;
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    const deliver = () =>
+      deliverDriftAlerts({
+        runInTransaction: db.runInTransaction,
+        catalog: CATALOG_V2,
+        emailTransport: { send },
+        webhookFetch,
+      });
+
+    expect(await deliver()).toEqual({ alertsSent: 1, alertFailures: 1 });
+    expect(await deliver()).toEqual({ alertsSent: 0, alertFailures: 0 });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(webhookFetch).toHaveBeenCalledTimes(1);
   });
 
   it('requires auditor+ role to acknowledge drift and advances pinned SHA-256 hashes', async () => {

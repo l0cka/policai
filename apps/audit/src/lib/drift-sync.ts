@@ -33,13 +33,29 @@ export interface PolicyDriftGroup {
   previousStatusByResponseId: Record<string, ReadinessStatus>;
 }
 
-export interface DriftSyncSummary {
+export interface DriftRecordSummary {
   catalogVersion: string;
   snapshotInserted: boolean;
   driftedPolicies: number;
   driftedResponses: number;
-  alertsSent: number;
 }
+
+export interface DriftAlertSummary {
+  alertsSent: number;
+  alertFailures: number;
+}
+
+export interface DriftAlertItem {
+  assessmentId: string;
+  assessmentTitle: string;
+  policyId: string;
+  policyTitle: string;
+  affectedObligations: number;
+  previousSourceHash: string;
+  newSourceHash: string;
+}
+
+export type RunInTransaction = <T>(fn: (query: DbQuery) => Promise<T>) => Promise<T>;
 
 const PRIVATE_HOST_PATTERNS = [
   /^localhost$/,
@@ -142,23 +158,23 @@ export function formatDriftDigestText(input: {
   orgName: string;
   catalogVersion: string;
   appOrigin: string;
-  groups: readonly PolicyDriftGroup[];
+  items: readonly DriftAlertItem[];
 }): string {
   const lines: string[] = [
     `Policai Audit — Regulatory Drift Digest for ${input.orgName}`,
     '',
     `Verified catalog snapshot: ${input.catalogVersion.slice(0, 16)}…`,
-    `${input.groups.length} mapped instrument(s) changed on policai.org and now require auditor review:`,
+    `${input.items.length} mapped instrument(s) changed on policai.org and now require auditor review:`,
     '',
   ];
 
-  for (const group of input.groups) {
-    lines.push(`- ${group.policyTitle} (${group.assessmentTitle})`);
+  for (const item of input.items) {
+    lines.push(`- ${item.policyTitle} (${item.assessmentTitle})`);
     lines.push(
-      `  Affected obligations: ${group.responseIds.length} · Source SHA-256: ${group.previousSourceHash.slice(0, 10)}… -> ${group.newSourceHash.slice(0, 10)}…`,
+      `  Affected obligations: ${item.affectedObligations} · Source SHA-256: ${item.previousSourceHash.slice(0, 10)}… -> ${item.newSourceHash.slice(0, 10)}…`,
     );
-    lines.push(`  Primary record: https://policai.org/policies/${group.policyId}`);
-    lines.push(`  Review workspace: ${input.appOrigin}/workspaces/${group.assessmentId}`);
+    lines.push(`  Primary record: https://policai.org/policies/${item.policyId}`);
+    lines.push(`  Review workspace: ${input.appOrigin}/workspaces/${item.assessmentId}`);
   }
 
   lines.push(
@@ -168,16 +184,14 @@ export function formatDriftDigestText(input: {
   return lines.join('\n');
 }
 
-export async function runDriftSync(input: {
+/**
+ * Records drift in the database only. It makes no network calls, so the caller
+ * can run it in one transaction without a delivery failure rolling it back.
+ */
+export async function recordDriftEvents(input: {
   query: DbQuery;
   catalog: AuditCatalog;
-  emailTransport?: EmailTransport | null;
-  webhookFetch?: typeof fetch;
-  appOrigin?: string;
-}): Promise<DriftSyncSummary> {
-  const appOrigin = input.appOrigin ?? 'https://audit.policai.org';
-  const webhookFetch = input.webhookFetch ?? fetch;
-
+}): Promise<DriftRecordSummary> {
   const snapRes = await input.query<{ catalog_version: string }>(
     `INSERT INTO catalog_snapshots (catalog_version, generated_at, policy_count, obligation_count, payload)
      VALUES ($1, $2, $3, $4, $5::jsonb)
@@ -227,7 +241,6 @@ export async function runDriftSync(input: {
     input.catalog,
   );
 
-  const newlyDriftedByOrg = new Map<string, { eventIds: string[]; groups: PolicyDriftGroup[] }>();
   let driftedPolicies = 0;
   let driftedResponses = 0;
 
@@ -252,8 +265,7 @@ export async function runDriftSync(input: {
       ],
     );
 
-    const eventId = insertedEvent.rows[0]?.id;
-    if (!eventId) continue;
+    if (!insertedEvent.rows[0]?.id) continue;
 
     driftedPolicies += 1;
     for (const responseId of group.responseIds) {
@@ -281,96 +293,6 @@ export async function runDriftSync(input: {
         driftedResponses += 1;
       }
     }
-
-    const bucket = newlyDriftedByOrg.get(group.orgId) ?? { eventIds: [], groups: [] };
-    bucket.eventIds.push(eventId);
-    bucket.groups.push(group);
-    newlyDriftedByOrg.set(group.orgId, bucket);
-  }
-
-  let alertsSent = 0;
-  for (const [orgId, bucket] of newlyDriftedByOrg.entries()) {
-    const orgRes = await input.query<{
-      name: string;
-      drift_alert_email: string | null;
-      drift_webhook_url: string | null;
-      owner_email: string | null;
-    }>(
-      `SELECT o.name, o.drift_alert_email, o.drift_webhook_url,
-              (
-                SELECT u.email
-                FROM memberships m
-                JOIN users u ON u.id = m.user_id
-                WHERE m.org_id = o.id AND m.role = 'owner'
-                ORDER BY m.created_at ASC
-                LIMIT 1
-              ) AS owner_email
-       FROM organisations o
-       WHERE o.id = $1`,
-      [orgId],
-    );
-
-    const org = orgRes.rows[0];
-    if (!org) continue;
-
-    const digestText = formatDriftDigestText({
-      orgName: org.name,
-      catalogVersion: input.catalog.catalogVersion,
-      appOrigin,
-      groups: bucket.groups,
-    });
-
-    let delivered = false;
-    const recipient = org.drift_alert_email?.trim() || org.owner_email?.trim() || null;
-    if (input.emailTransport && recipient) {
-      await input.emailTransport.send({
-        to: recipient,
-        subject: `Policai Audit: ${bucket.groups.length} mapped AI instrument(s) changed`,
-        tag: 'audit-drift-digest',
-        textBody: digestText,
-      });
-      delivered = true;
-    }
-
-    if (org.drift_webhook_url) {
-      const safeUrl = validateDriftWebhookUrl(org.drift_webhook_url);
-      if (safeUrl) {
-        const res = await webhookFetch(safeUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            text: digestText,
-            catalogVersion: input.catalog.catalogVersion,
-            organisation: org.name,
-            changes: bucket.groups.map((group) => ({
-              assessmentId: group.assessmentId,
-              assessmentTitle: group.assessmentTitle,
-              policyId: group.policyId,
-              policyTitle: group.policyTitle,
-              affectedObligations: group.responseIds.length,
-              previousSourceHash: group.previousSourceHash,
-              newSourceHash: group.newSourceHash,
-              workspaceUrl: `${appOrigin}/workspaces/${group.assessmentId}`,
-            })),
-          }),
-          redirect: 'error',
-        });
-        if (!res.ok) {
-          throw new Error(`Drift webhook responded ${res.status}`);
-        }
-        delivered = true;
-      }
-    }
-
-    if (delivered) {
-      for (const eventId of bucket.eventIds) {
-        await input.query(
-          `UPDATE drift_events SET notified_at = now() WHERE id = $1 AND org_id = $2`,
-          [eventId, orgId],
-        );
-      }
-      alertsSent += 1;
-    }
   }
 
   return {
@@ -378,8 +300,204 @@ export async function runDriftSync(input: {
     snapshotInserted,
     driftedPolicies,
     driftedResponses,
-    alertsSent,
   };
+}
+
+interface AlertContext {
+  catalog: AuditCatalog;
+  policyTitleById: ReadonlyMap<string, string>;
+  emailTransport: EmailTransport | null;
+  webhookFetch: typeof fetch;
+  appOrigin: string;
+}
+
+type OrgAlertOutcome = 'sent' | 'partly_sent' | 'nothing_pending' | 'no_channel';
+
+/**
+ * Sends one digest per organisation for drift events not yet notified. Each
+ * organisation runs in its own transaction: the claim on its events commits
+ * only when at least one channel delivered, so a failing organisation is
+ * retried the next night and never undoes or resends another's alerts.
+ */
+export async function deliverDriftAlerts(input: {
+  runInTransaction: RunInTransaction;
+  catalog: AuditCatalog;
+  emailTransport?: EmailTransport | null;
+  webhookFetch?: typeof fetch;
+  appOrigin?: string;
+}): Promise<DriftAlertSummary> {
+  const context: AlertContext = {
+    catalog: input.catalog,
+    policyTitleById: new Map(input.catalog.policies.map((policy) => [policy.id, policy.title])),
+    emailTransport: input.emailTransport ?? null,
+    webhookFetch: input.webhookFetch ?? fetch,
+    appOrigin: input.appOrigin ?? 'https://audit.policai.org',
+  };
+
+  const pending = await input.runInTransaction((query) =>
+    query<{ org_id: string }>(
+      `SELECT DISTINCT org_id
+       FROM drift_events
+       WHERE notified_at IS NULL AND acknowledged_at IS NULL
+       ORDER BY org_id`,
+    ),
+  );
+
+  let alertsSent = 0;
+  let alertFailures = 0;
+  for (const { org_id: orgId } of pending.rows) {
+    try {
+      const outcome = await input.runInTransaction((query) =>
+        alertOrganisation(query, orgId, context),
+      );
+      if (outcome === 'sent' || outcome === 'partly_sent') alertsSent += 1;
+      if (outcome === 'partly_sent') alertFailures += 1;
+    } catch (error) {
+      alertFailures += 1;
+      console.error(`Drift alert delivery failed for organisation ${orgId}`, error);
+    }
+  }
+
+  return { alertsSent, alertFailures };
+}
+
+async function alertOrganisation(
+  query: DbQuery,
+  orgId: string,
+  context: AlertContext,
+): Promise<OrgAlertOutcome> {
+  const orgRes = await query<{
+    name: string;
+    drift_alert_email: string | null;
+    drift_webhook_url: string | null;
+    owner_email: string | null;
+  }>(
+    `SELECT o.name, o.drift_alert_email, o.drift_webhook_url,
+            (
+              SELECT u.email
+              FROM memberships m
+              JOIN users u ON u.id = m.user_id
+              WHERE m.org_id = o.id AND m.role = 'owner'
+              ORDER BY m.created_at ASC
+              LIMIT 1
+            ) AS owner_email
+     FROM organisations o
+     WHERE o.id = $1`,
+    [orgId],
+  );
+  const org = orgRes.rows[0];
+  if (!org) return 'no_channel';
+
+  const recipient = org.drift_alert_email?.trim() || org.owner_email?.trim() || null;
+  const sendEmail = context.emailTransport && recipient ? context.emailTransport : null;
+  const webhookUrl = org.drift_webhook_url?.trim() || null;
+  if (!sendEmail && !webhookUrl) return 'no_channel';
+
+  // Claiming marks the events notified. The row locks make a concurrent run
+  // wait, then skip them; a throw below rolls the claim back for a retry.
+  const claimed = await query<{
+    assessment_id: string;
+    assessment_title: string;
+    policy_id: string;
+    affected_obligation_count: number;
+    previous_source_hash: string;
+    new_source_hash: string;
+  }>(
+    `WITH claimed AS (
+       UPDATE drift_events
+       SET notified_at = now()
+       WHERE org_id = $1 AND notified_at IS NULL AND acknowledged_at IS NULL
+       RETURNING assessment_id, policy_id, affected_obligation_count,
+                 previous_source_hash, new_source_hash
+     )
+     SELECT c.assessment_id, a.title AS assessment_title, c.policy_id,
+            c.affected_obligation_count, c.previous_source_hash, c.new_source_hash
+     FROM claimed c
+     JOIN assessments a ON a.id = c.assessment_id AND a.org_id = $1
+     ORDER BY a.title, c.policy_id`,
+    [orgId],
+  );
+  if (claimed.rows.length === 0) return 'nothing_pending';
+
+  const items: DriftAlertItem[] = claimed.rows.map((row) => ({
+    assessmentId: row.assessment_id,
+    assessmentTitle: row.assessment_title,
+    policyId: row.policy_id,
+    policyTitle: context.policyTitleById.get(row.policy_id) ?? row.policy_id,
+    affectedObligations: row.affected_obligation_count,
+    previousSourceHash: row.previous_source_hash,
+    newSourceHash: row.new_source_hash,
+  }));
+  const digestText = formatDriftDigestText({
+    orgName: org.name,
+    catalogVersion: context.catalog.catalogVersion,
+    appOrigin: context.appOrigin,
+    items,
+  });
+
+  const failures: unknown[] = [];
+  let delivered = false;
+
+  if (sendEmail && recipient) {
+    try {
+      await sendEmail.send({
+        to: recipient,
+        subject: `Policai Audit: ${items.length} mapped AI instrument(s) changed`,
+        tag: 'audit-drift-digest',
+        textBody: digestText,
+      });
+      delivered = true;
+    } catch (error) {
+      failures.push(error);
+    }
+  }
+
+  if (webhookUrl) {
+    try {
+      await postDriftWebhook(webhookUrl, digestText, org.name, items, context);
+      delivered = true;
+    } catch (error) {
+      failures.push(error);
+    }
+  }
+
+  if (!delivered) {
+    throw new AggregateError(failures, 'Every drift alert channel failed');
+  }
+  if (failures.length > 0) {
+    console.error(`Drift alert partly delivered for organisation ${orgId}`, failures);
+    return 'partly_sent';
+  }
+  return 'sent';
+}
+
+async function postDriftWebhook(
+  rawUrl: string,
+  digestText: string,
+  orgName: string,
+  items: readonly DriftAlertItem[],
+  context: AlertContext,
+): Promise<void> {
+  const safeUrl = validateDriftWebhookUrl(rawUrl);
+  if (!safeUrl) return;
+  const res = await context.webhookFetch(safeUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      text: digestText,
+      catalogVersion: context.catalog.catalogVersion,
+      organisation: orgName,
+      changes: items.map((item) => ({
+        ...item,
+        workspaceUrl: `${context.appOrigin}/workspaces/${item.assessmentId}`,
+      })),
+    }),
+    redirect: 'error',
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!res.ok) {
+    throw new Error(`Drift webhook responded ${res.status}`);
+  }
 }
 
 export async function acknowledgeDriftEvent(
