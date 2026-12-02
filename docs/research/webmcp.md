@@ -1,22 +1,26 @@
-# WebMCP research note
+# WebMCP reference note
 
-**Status at 26 August 2026:** WebMCP is a Web Machine Learning Community Group draft. It is not a W3C Standard or on the W3C Standards Track. Policai should therefore add it as progressive enhancement only. The site must keep working when the API is absent. [WebMCP status](https://webmachinelearning.github.io/webmcp/#status-of-this-document)
+WebMCP is a Web Machine Learning Community Group draft (not a W3C Standard or on the W3C Standards Track). Both Policai and Policai A2J ship it strictly as progressive enhancement: when `document.modelContext` is absent, both sites work identically with no runtime dependency or polyfill. [WebMCP status](https://webmachinelearning.github.io/webmcp/#status-of-this-document)
 
-## Recommended Policai scope
+## Live implementation
 
-The first implementation should expose the smallest useful set of existing
-public, read-only functions:
+### Policai (`src/components/webmcp-tools.tsx`)
 
-- `search_policies`;
-- `get_policy`;
-- `list_developments`.
+When `document.modelContext` is available, `WebMcpTools` registers **five** read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`, `additionalProperties: false`), validating every input at the callback boundary and unregistering via `AbortController` on unmount:
 
-The WebMCP callbacks should call the same public API and filtering paths as the
-site. The developments tool must say that radar detections may need editorial
-review and return each item's verification status. Timeline, agency and status
-tools can be added if a real consumer needs them. WebMCP should not expose
-staging, approval, publication, rejection, source review or collector controls.
-This preserves the existing editorial boundary.
+- `search_policies` → `GET /api/policies` (`search`, `jurisdiction`, `type`, `status`, `limit` 1–50 default 20)
+- `get_policy` → `GET /api/policies/{id}` (`id`)
+- `search_court_requirements` → `GET /api/court-requirements` (`search`, `jurisdiction`, `policyId`, `actor`, `modality`, `topic`, `limit` 1–100 default 50)
+- `list_developments` → `GET /api/developments` (`search`, `jurisdiction`, `status`, `since`, `limit` 1–100 default 20; states that radar detections may need editorial review and returns each item's verification status)
+- `find_rules` → `GET /api/rule-finder` (`audiences`, `jurisdictions`, grouped by legal force)
+
+### Policai A2J (`apps/probono/dashboard/app/first-contact-webmcp.tsx`)
+
+`FirstContactWebMcp` registers the read-only first-contact referral lookup tool (`TOOL_DEFINITION` from `apps/probono/dashboard/lib/first-contact.ts`) backed by `GET /api/first-contact`, using the same `document.modelContext` feature detection and `AbortController` cleanup.
+
+### Editorial boundary
+
+All WebMCP callbacks call the same public read APIs and verification filters as the sites. WebMCP never exposes staging, approval, publication, rejection, source review, or collector controls.
 
 Use the imperative API only. The draft's declarative form API is still marked as a TODO and its execution steps are not specified. [Declarative WebMCP](https://webmachinelearning.github.io/webmcp/#declarative-webmcp)
 

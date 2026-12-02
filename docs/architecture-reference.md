@@ -16,9 +16,11 @@ policy activity.
 **Git is the database.** All canonical data is JSON committed to this
 repository (`public/data/`, `data/`). The deployed site only reads that data.
 [policai.org](https://policai.org) runs on the Cloudflare Worker `policai`. At
-build time `scripts/bundle-data.mjs` writes `data/` and `public/data/` to an
-asset the Worker reads. Workers Builds redeploys on every push to `main` that
-changes more than `apps/probono/`, so a data commit is public once its build
+build time `scripts/bundle-data.mjs` writes `data/` and `public/data/` to
+`.open-next/bundled-files.txt`, which `worker.mjs` imports as a Wrangler `Text`
+module and registers on `globalThis[Symbol.for("policai.bundledFiles")]`.
+Workers Builds redeploys on every push to `main` that changes files outside
+`apps/probono/` and `apps/audit/`, so a data commit is public once its build
 finishes. Collection runs daily on Argus and opens a collection PR that merges
 once the maintainer approves it and checks pass. There is no runtime database,
 no auth, and no admin dashboard.
@@ -59,25 +61,39 @@ src/
 ├── app/
 │   ├── page.tsx                  # Policy register (server component → client PolicyBrowser)
 │   ├── developments/page.tsx     # Automated developments feed
-│   ├── this-week/page.tsx        # Weekly verified developments + upcoming dates
-│   ├── courts/page.tsx           # Court AI guidance view
+│   ├── this-week/page.tsx        # Weekly verified developments, legislative stages, and upcoming dates
+│   ├── legislation/page.tsx      # Bills, Acts and legislative instruments with lifecycle stages
+│   ├── rule-finder/page.tsx      # Interactive rule-scope finder over reviewed instruments
+│   ├── following/page.tsx        # Browser-local jurisdiction/theme follow list and scoped feeds
+│   ├── courts/                   # Court AI guidance view + requirements.json projection
 │   ├── analysis/                 # Analysis index, [slug] pieces and tombstones, feed.xml (Atom)
 │   ├── coverage/                 # Coverage map: themes by jurisdiction (see ui-reference.md)
 │   ├── timeline/                 # Timeline visualisation
-│   ├── methodology|status/       # Verification method and source health
+│   ├── approve/                  # Editor passkey signing (/approve) and passkey registration (/approve/register)
+│   ├── methodology/              # Verification method and public machine-feeds index
+│   ├── status/                   # Source health (/status), refusing sites (/status/refusals), reuse terms (/status/reuse)
+│   ├── feed.xml/                 # Primary Atom feed of public developments
+│   ├── feeds/                    # Per-jurisdiction and per-theme Atom + JSON Feed 1.1 routes
+│   ├── data/                     # Filtered public JSON projections (policies, developments, timeline, agencies, audit-catalog)
 │   ├── not-found.tsx             # Site 404 with onward links
 │   ├── agencies/                 # Temporary 307 to apsaitracker.app (owner's permission; force-dynamic
 │   │                             #   so no CDN caches it). To withdraw, restore notFound()
 │   ├── policies/[id]/            # Policy detail (server) + client tabs
-│   └── api/                      # Public read API + Signal write exception:
-│                                 #   policies, policies/[id], agencies, timeline, network,
-│                                 #   status, developments, court-requirements (JSON),
-│                                 #   policies/[id]/markdown, and signal/reviews (tokenized)
-├── components/                   # UI, layout, visualisation components
+│   └── api/                      # Public read API + authenticated write routes:
+│                                 #   policies, policies/[id], policies/[id]/markdown, agencies,
+│                                 #   timeline, network, status, developments, legislation,
+│                                 #   court-requirements, rule-finder, analysis,
+│                                 #   signal/reviews (Bearer token), approvals (passkey signed)
+├── components/                   # UI, layout, visualisation, and browser WebMCP components
 ├── lib/
 │   ├── data-service.ts           # File-backed reads/writes over the repo JSON
 │   ├── file-store.ts             # JSON I/O; reads the build-time bundle on Workers, disk elsewhere
 │   ├── validate-data.ts          # Data schema enforcement (used by CI + collector)
+│   ├── validate/                 # Modular validators (court-requirements, coverage, obligations, primitives)
+│   ├── obligations.ts            # Audit catalog projection builder (/data/audit-catalog.json)
+│   ├── legislation/              # Lifecycle model, parliamentary progress, and FRL/state bill parsers
+│   ├── rule-finder/              # Rule-scope parsing, questions, and exports
+│   ├── watch-coverage/           # Watch body registry, discovery, refusals, reports, and site-reuse
 │   ├── articles.ts               # Article frontmatter parser, standard notice text, citation state
 │   ├── article-figures.ts        # Figure blocks in article bodies, register chart counts
 │   ├── article-baseline.ts       # Reads the base revision of data/articles/ from Git
@@ -85,8 +101,8 @@ src/
 │   ├── related-policies.ts       # Ranked related instruments for /policies/[id] (see ui-reference.md)
 │   ├── scraper-filter.ts         # Keyword heuristics shared by the pipeline
 │   ├── source-ingest.ts          # Curated publish path (used by the MCP server)
-│   └── pipeline/                 # Collector: sources.ts, extract.ts, classify.ts, clef-classify.ts, firecrawl.ts, collect.ts
-├── mcp/                          # Local MCP server for staging/publishing records
+│   └── pipeline/                 # Collector: sources.ts, sources-states.ts, extract.ts, classify.ts, clef-classify.ts, firecrawl.ts, collect.ts
+├── mcp/                          # Local editorial and public read-only MCP servers
 └── types/index.ts                # All shared domain types
 
 public/data/                      # Public-safe canonical data served directly
@@ -222,9 +238,8 @@ it, `THEMES` and the theme helpers from `@/lib/themes`.
   only, so CI fails on the same condition as `validate:data`. Adding, renaming
   or removing a theme is an editorial decision made in a PR that edits
   `src/lib/themes.ts`. A new theme must be on at least 2 records in the same
-  PR. Renaming or removing a theme needs a data migration of
-  `data/policies.json` in the same PR: a rerunnable codemod like
-  `scripts/apply-themes-2026-10-17.ts`. `tags` stay free-form keywords for
+  PR. Renaming or removing a theme needs a rerunnable data migration of
+  `data/policies.json` in the same PR. `tags` stay free-form keywords for
   search, `keywords` metadata, related records and the courts view; they are
   not themes. `/coverage` charts records by `themes` and jurisdiction, and
   `/api/network` connects records that share `themes`.
@@ -279,14 +294,22 @@ tokens from `design/tokens.css` (the `StatusPill` in
 None are required to run the site or collector. Optional (see `.env.example`):
 
 ```bash
-POLICAI_SIGNAL_TOKEN=     # HTTPS /api/signal/* Bearer token (Grok Bot product path)
-POLICAI_SIGNAL_GITHUB_TOKEN= # Worker secret; Signal POST reads GitHub main and commits changed files as a PR (or main push); never writes the checkout
-POLICAI_SIGNAL_REVIEWERS= # allowlist for Signal reviewer (default: Daniel Alkurdi,Daniel)
-POLICAI_MCP_WRITE=        # 1 = npm run mcp registers its write tools; unset, the server is read-only
-POLICAI_MCP_ADMIN_TOKEN=  # signal:reviews recovery apply only (laptop recovery; not the bot path)
-USE_CLEF_CLASSIFIER=      # 1 = score relevance with local clef-flash instead of keyword rules (collection host only)
-FIRECRAWL_URL=            # self-hosted Firecrawl base URL, defaults to http://127.0.0.1:3003
-POLICAI_ARTICLES_DIR=     # read articles from this directory instead of data/articles (previews only)
+POLICAI_SIGNAL_TOKEN=          # HTTPS /api/signal/* Bearer token (Grok Bot product path)
+POLICAI_SIGNAL_GITHUB_TOKEN=   # Worker secret; Signal POST and /api/approvals commit changed files through GitHub
+POLICAI_SIGNAL_COMMIT_TARGET=  # pr (default) | main for Signal persistence
+POLICAI_SIGNAL_GITHUB_REPO=    # optional owner/repo for Signal persistence (default: l0cka/policai)
+POLICAI_SIGNAL_REVIEWERS=      # allowlist for Signal dismiss actions (default: Daniel Alkurdi,Daniel)
+POLICAI_MCP_WRITE=             # 1 = npm run mcp registers its write tools; unset, the server is read-only
+POLICAI_MCP_ADMIN_TOKEN=       # signal:reviews recovery apply only (laptop recovery; not the bot path)
+AUDIT_REGISTER_TIMEOUT_MS=     # per-attempt timeout in ms for audit-register.ts (default: 45000)
+AUDIT_REGISTER_ATTEMPTS=       # attempts for audit-register.ts (default: 2)
+AUDIT_REGISTER_RETRY_DELAY_MS= # retry backoff in ms for audit-register.ts (default: 1000)
+USE_CLEF_CLASSIFIER=           # 1 = score relevance with local clef-flash instead of keyword rules (collection host only)
+FIRECRAWL_URL=                 # self-hosted Firecrawl base URL, defaults to http://127.0.0.1:3003
+POLICAI_CORS_ORIGIN=           # optional single CORS origin for public API routes (default: *)
+POLICAI_API_BASE_URL=          # optional API base URL for npm run mcp:public (default: https://policai.org)
+POLICAI_ARTICLES_DIR=          # read articles from this directory instead of data/articles (previews only)
+NEXT_PUBLIC_POLICAI_AUDIT_LIVE= # true = enable navigation links to https://audit.policai.org
 ```
 
 Clef needs no key: it talks only to Ollama on `127.0.0.1:11434`. The retired

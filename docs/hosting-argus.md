@@ -1,8 +1,10 @@
 # Hosting
 
-policai.org and a2j.policai.org are served from Cloudflare Workers named
-`policai` and `a2j`, built with OpenNext. The Pro Bono database and its jobs,
-the collector and the CI runners stay on the maintainer's host, Argus. The operational runbook (server topology, units,
+policai.org, a2j.policai.org, and audit.policai.org are served from Cloudflare
+Workers named `policai`, `a2j`, and `policai-audit`, built with OpenNext. The
+Pro Bono database and its jobs, the collector and the CI runners stay on the
+maintainer's host, Argus; Policai Audit stores its data in Neon Postgres
+(Sydney) via Hyperdrive. The operational runbook (server topology, units,
 cutover and rollback procedure) is kept privately by the maintainer.
 
 ## policai.org on Workers
@@ -10,22 +12,27 @@ cutover and rollback procedure) is kept privately by the maintainer.
 Cloudflare Workers Builds deploys the Worker on every push to `main`,
 including auto-merges, which start no GitHub workflow. It runs
 `npm run build:cloudflare`, then `npx opennextjs-cloudflare deploy`, with
-`NODE_VERSION=24`. A commit that changes only `apps/probono/` is skipped.
-The build settings live on the Worker in the Cloudflare dashboard, not in
-this repository.
+`NODE_VERSION=24`. A commit that changes only `apps/probono/` or `apps/audit/`
+is skipped. The build settings live on the Worker in the Cloudflare dashboard,
+not in this repository.
 
 The `build` job in `.github/workflows/pull-request-checks.yml` runs the same
-`npm run build:cloudflare`, and the `Pro Bono dashboard` job runs it in
-`apps/probono/dashboard`, so a pull request that breaks the OpenNext build
-fails its checks before it can merge and deploy. The command runs
-`next build` itself, so the jobs do not also run `npm run build`. It needs
-no Cloudflare credentials: only the deploy step talks to Cloudflare.
+`npm run build:cloudflare`, the `Pro Bono dashboard` job runs it in
+`apps/probono/dashboard`, and the `Audit app` job runs typecheck, tests, and
+`npm run build` in `apps/audit` whenever `apps/audit/` or `design/tokens.css`
+changes, so a pull request that breaks any app fails its checks before it can
+merge and deploy. `npm run build:cloudflare` runs `next build` itself, so the
+root and A2J jobs do not also run `npm run build`. None of these CI jobs need
+Cloudflare credentials: only the deploy step talks to Cloudflare.
 
 Workers have no project filesystem, so `scripts/bundle-data.mjs` writes
-`data/` and `public/data/` to a static asset the Worker reads through its
-`ASSETS` binding. Every commit to
-`main`, data included, is public only after its build deploys, about three
-minutes after the merge.
+`data/` and `public/data/` to `.open-next/bundled-files.txt` outside
+`.open-next/assets/`. `wrangler.jsonc` loads it as a Wrangler `Text` module
+(`rules`), and `worker.mjs` imports it once and registers it on
+`globalThis[Symbol.for("policai.bundledFiles")]` without touching `env.ASSETS`
+or exposing unfiltered editorial files publicly. Every commit to `main`, data
+included, is public only after its build deploys, about three minutes after the
+merge.
 
 Pages prerendered at build are served as static files, without starting the
 Worker: `scripts/static-pages.mjs` copies their HTML into the assets and
@@ -42,8 +49,9 @@ go with this:
   rewrites the path to
   `concat("/_rsc", http.request.uri.path)`. The asset server ignores headers
   and query strings, so without it an in-site click gets the page's HTML,
-  not its RSC payload, and Next falls back to a full page load. `/_rsc/*` is
-  in `run_worker_first`, and `worker.mjs` strips the prefix.
+  not its RSC payload, and Next falls back to a full page load.
+  `wrangler.jsonc` omits `run_worker_first`, so unmatched `/_rsc/*` paths fall
+  through directly to `worker.mjs`, which strips the prefix.
 
 The routes for `policai.org/*` and `www.policai.org/*` are in
 `wrangler.jsonc`. The workers.dev URL is off, so the Signal write API
@@ -101,8 +109,8 @@ database-isolated from both `policai.org` (static Git-backed JSON) and
 
 - **Database:** Separate Neon PostgreSQL 18 project in AWS Sydney
   (`ap-southeast-2`), bound via Cloudflare Hyperdrive (`HYPERDRIVE_AUDIT`).
-  Apply `apps/audit/db/migrations/0001_init.sql` through `0003_drift_alerts.sql`
-  before cutover.
+  Apply `apps/audit/db/migrations/0001_init.sql` through
+  `0004_enterprise_tracker.sql` before cutover.
 - **Worker secrets:** Set via `wrangler secret put` (in `apps/audit`) or the
   Cloudflare dashboard: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
   `POSTMARK_SERVER_TOKEN`, `AUDIT_DRIFT_SYNC_SECRET`, and optionally

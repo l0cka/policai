@@ -12,7 +12,7 @@ We will acknowledge receipt within 48 hours and aim to provide a fix or mitigati
 
 ## Scope
 
-This policy covers the Policai application code and its deployment configuration. It does not cover third-party services such as Vercel — please report vulnerabilities in those services to their respective maintainers.
+This policy covers the Policai repository code (`policai.org`, `a2j.policai.org`, and `audit.policai.org`) and its deployment configuration (Cloudflare Workers and the Argus host jobs). It does not cover vulnerabilities in third-party infrastructure providers such as Cloudflare, Neon, Stripe, or Postmark — please report those to their respective security teams.
 
 ## Supported Versions
 

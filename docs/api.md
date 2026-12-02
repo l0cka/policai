@@ -35,6 +35,10 @@ Error responses use this form:
 | --- | --- | --- |
 | `GET` | `/api/policies` | Search public policy records. |
 | `GET` | `/api/policies/{id}` | Get one public policy record. |
+| `GET` | `/api/policies/{id}/markdown` | Get one public policy record as Markdown with provenance. |
+| `GET` | `/api/court-requirements` | Search reviewer-verified Australian court and tribunal AI requirements. |
+| `GET` | `/api/rule-finder` | Filter reviewed register rules by audience and state/territory jurisdiction, grouped by legal force. |
+| `GET` | `/api/analysis` | List metadata for published analysis pieces (excluding raw Markdown bodies). |
 | `GET` | `/api/developments` | Search public policy developments. |
 | `GET` | `/api/timeline` | List public timeline events. |
 | `GET` | `/api/legislation` | List public bills, Acts and instruments with their lifecycle events and stage. |
@@ -45,8 +49,25 @@ Error responses use this form:
 | `POST` | `/api/signal/reviews` | Signal dismiss with attestation (same token). Signal cannot approve. |
 | `POST` | `/api/approvals` | Editor passkey signature from `/approve`. Stored only if it verifies against `data/editor-passkeys.json`. |
 
-The Signal routes are the only public-site write API. They are not part of the
-anonymous public register API. See [collector.md](./collector.md#policai-signal-grok-bot).
+`POST /api/signal/reviews` (Bearer-tokenized Signal dismiss) and
+`POST /api/approvals` (WebAuthn passkey-verified editor approval) are the only
+public-site write routes. Neither is part of the anonymous public read API. See
+[collector.md](./collector.md#policai-signal-grok-bot).
+
+### Static JSON projections
+
+In addition to `/api/*`, prerendered read-only JSON routes expose public
+projections of the register and related datasets:
+
+- `/data/policies.json`, `/data/developments.json`, `/data/timeline.json`,
+  `/data/agencies.json`, `/data/commonwealth-agencies.json`, and
+  `/data/dta-ai-policy-framework.json` — filtered public projections matching
+  the site's verification rules.
+- `/data/audit-catalog.json` — force-static projection combining verified
+  policies, reviewed rule scopes, verified court requirements, and obligations
+  (consumed by `audit.policai.org`).
+- `/courts/requirements.json` — prerendered JSON of public verified court
+  requirements loaded by the `/courts` page on demand.
 
 ### Policy filters
 
@@ -114,6 +135,24 @@ URL, verification status and check date, last editorial review, and the
 Policai record URL. A record with no editorial review since publication says
 so explicitly. Records that are not public return the same JSON 404 as
 `GET /api/policies/{id}`.
+
+### Court requirements filters
+
+`GET /api/court-requirements` returns reviewer-verified requirements extracted from Australian court and tribunal AI instruments, each carrying its actor, modality, source quote, pinpoint, and source hash. It accepts:
+
+| Parameter | Values |
+| --- | --- |
+| `search` | Text with a maximum length of 200 characters. |
+| `jurisdiction` | A supported jurisdiction code. |
+| `policyId` | A register policy id (up to 200 characters). |
+| `actor` | Actor filter string (up to 200 characters). |
+| `modality` | A supported modality from `COURT_REQUIREMENT_MODALITIES` in `src/types/index.ts`. |
+| `topic` | Topic filter string (up to 200 characters). |
+| `limit` | An integer from 1 through 100. The default is 50. |
+
+```bash
+curl 'https://policai.org/api/court-requirements?jurisdiction=nsw&limit=20'
+```
 
 ### Rule finder and analysis filters
 
@@ -260,6 +299,18 @@ Use the command, arguments, and repository path in your MCP client configuration
 | `get_status` | Get collection health and freshness data. |
 
 All tools are read-only and idempotent. Search and list tools return compact records to reduce agent context use.
+
+## Browser WebMCP surface
+
+When a browser exposes `document.modelContext`, `src/components/webmcp-tools.tsx` registers five read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`):
+
+- `search_policies` (`GET /api/policies`)
+- `get_policy` (`GET /api/policies/{id}`)
+- `search_court_requirements` (`GET /api/court-requirements`)
+- `list_developments` (`GET /api/developments`)
+- `find_rules` (`GET /api/rule-finder`)
+
+See [docs/research/webmcp.md](./research/webmcp.md) for scope and safety boundaries (including A2J's separate `FirstContactWebMcp` tool).
 
 ## Editorial boundary
 

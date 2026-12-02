@@ -1,6 +1,6 @@
 # Policai UI redesign — concept 01
 
-Status: awaiting design approval before implementation.
+Status: superseded (historical archive). Replaced by the shipped editorial-index identity documented in [docs/ui-editorial-index.md](../ui-editorial-index.md) and [docs/design-direction.md](../design-direction.md).
 
 Generated with the built-in `imagegen` workflow on 19 July 2026. The existing
 Policai logo was supplied as a reference image. No application code was changed

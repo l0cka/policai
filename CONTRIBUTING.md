@@ -15,7 +15,7 @@ Thanks for your interest in contributing to Policai! This guide covers the basic
    ```bash
    npm install
    ```
-4. Copy the environment file and fill in your keys:
+4. Optionally copy `.env.example` if you are configuring local MCP, Firecrawl, or Signal settings (the site and collector run with no environment variables):
    ```bash
    cp .env.example .env.local
    ```
@@ -52,17 +52,17 @@ Thanks for your interest in contributing to Policai! This guide covers the basic
 Before submitting a PR, make sure everything passes:
 
 ```bash
-npm run check       # ESLint, strict TypeScript, Vitest, data validation, and production build
+npm run check       # ESLint, strict TypeScript, knip unused checks, Vitest, data validation, and production build
 ```
 
-For narrower local loops, run `npm run lint`, `npm run test`, or `npm run build` individually.
+For narrower local loops, run `npm run lint`, `npm run typecheck`, `npm run check:unused`, `npm run test`, or `npm run build` individually.
 
 ## Pull Requests
 
 1. Push your branch and open a PR against `main`
 2. Fill in the PR template
 3. Ensure CI checks pass (`npm run check` locally covers lint, strict
-   TypeScript, tests, data validation, and the production build)
+   TypeScript, `check:unused`, tests, data validation, and the production build)
 4. Keep the PR description clear — explain what and why
 
 ### PR Size

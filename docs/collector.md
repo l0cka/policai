@@ -34,21 +34,23 @@ The collector is the automation behind the Developments feed: it watches officia
      [`sources.ts`](../src/lib/pipeline/sources.ts),
    - coverage health, per-source item/candidate counts, and errors →
      `public/data/meta.json`.
-   The site header strip reads `lastCollectedAt` ("Collected 17 Oct 2026,
-   06:35 AEDT", Australia/Sydney) and shows `collector.health` and the
-   `successfulSourceCount/dueSourceCount` ratio beside it
-   ([`collection-strip.ts`](../src/lib/collection-strip.ts)). Below `sm` the
-   detailed count cluster is hidden; a degraded run still shows a `degraded`
-   marker next to the collected date so a phone reader sees the run is not
-   fully healthy. `lastHealthyAt` is the last run with no failed due source,
-   and is never shown as the collection date. `lastUsableAt` is the latest
-   run whose health was not `failed` (healthy or `degraded`), and anchors the
-   weekly window and the register freshness date (`collectionAnchor` in
-   [`this-week.ts`](../src/lib/this-week.ts); Daniel, #324, closes #314). A
-   run that fails one source stays `degraded` and still advances
-   `lastUsableAt`, so one standing failure does not freeze the window. Only a
-   `failed` run leaves it where it was; the register line then labels the
-   older date "last passing collection" instead of "last collected".
+   The site header strip reads `lastCollectedAt` (`formatCollectedAt` in
+   [`collection-strip.ts`](../src/lib/collection-strip.ts), Australia/Sydney)
+   and derives its status label from `collectionStatusLabel`. It never prints
+   `collector.health` or a `degraded` marker; instead it renders `"Sources
+   reached"`, `"N of M sources unreachable"`, `"Collection incomplete"`, or —
+   first in priority once `lastCollectedAt` is older than 36 hours
+   (`COLLECTION_STALE_MS`) — `"Last collected <date>"` (see
+   [ui-reference.md](./ui-reference.md)). Below `sm` only `"Sources reached"`
+   is hidden; every other label remains visible. `lastHealthyAt` is the last
+   run with no failed due source, and is never shown as the collection date.
+   `lastUsableAt` is the latest run whose health was not `failed` (healthy or
+   `degraded`), and anchors the weekly window and the register freshness date
+   (`collectionAnchor` in [`this-week.ts`](../src/lib/this-week.ts); Daniel,
+   #324, closes #314). A run that fails one source stays `degraded` and still
+   advances `lastUsableAt`, so one standing failure does not freeze the window.
+   Only a `failed` run leaves it where it was; the register line then labels
+   the older date "last passing collection" instead of "last collected".
    `/status` puts the two dates side by side and, from the ledger, names
    each automatic source that is failing and has had no successful check at
    or after that anchor (`sourcesNotReachedSince`), so the window states what it may miss.
@@ -56,7 +58,7 @@ The collector is the automation behind the Developments feed: it watches officia
    unchanged. `validate:data` checks the order: `lastHealthyAt` is no later
    than `lastUsableAt`, which is no later than `lastCollectedAt`, and a
    failing ledger record's `lastSuccessAt` precedes its `firstFailureAt`.
-4. The collector **never writes `data/policies.json`** — the register only changes through reviewed commits. The host wrapper `ops/collector/policai-collect.sh` fails a collection run that changes it. No GitHub workflow checks this, so a hand-made PR that edits the register is caught only by review.
+4. The collector **never writes `data/policies.json`** — the register only changes through reviewed commits. The host wrapper `ops/collector/policai-collect.sh` fails a collection run that changes it. On pull requests, both `validate:data` and the trusted `.github/workflows/signed-records.yml` workflow (`signed-records`, running from `main`'s code) fail any change to what readers see of a published policy, timeline event, or development unless a passkey-signed decision covers it (see [Reviewing detections into the register](#reviewing-detections-into-the-register)).
 
 Non-dry-run collection holds the same cross-process data transaction lock as
 the editorial MCP workflow from its initial reads through its final atomic
@@ -948,8 +950,10 @@ version cannot be lost merely because its state write completed first.
 **Repository configuration:**
 
 - The "Protect main" ruleset requires a PR, squash merges, linear history,
-  resolved review threads and the `lint`, `test`, `build`, `Pro Bono
-  dashboard` and `Pro Bono worker` checks. The "require-approval" ruleset
+  resolved review threads and the `lint`, `test`, `build`, `signed-records`,
+  `Pro Bono dashboard` and `Pro Bono worker` checks (plus the conditional
+  `Audit app` check in `.github/workflows/pull-request-checks.yml` when
+  `apps/audit/` or `design/tokens.css` changes). The "require-approval" ruleset
   adds the maintainer's approving review, with no bypass (AGENTS.md, "Pull
   requests and review").
 - The collector's `GH_TOKEN` (`~/.config/policai-collector/github.env`) is an

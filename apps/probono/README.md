@@ -1,7 +1,8 @@
 # Pro Bono Radar
 
-Monitors the Australian Pro Bono sector with a Postgres-backed dashboard and
-agent-driven collection/enrichment workers. Public dashboard: https://a2j.policai.org.
+Monitors the Australian Pro Bono sector with a Postgres-backed dashboard
+(`https://a2j.policai.org`) and scheduled ingestion, deterministic deadline
+verification, and local Ollama (`inkling-2-mini:latest`) enrichment workers.
 Digest delivery is approval-gated; preserve the digest service and timer masks.
 
 ## Source, package and data boundaries
@@ -87,8 +88,8 @@ counts through a `ratelimits` binding in `dashboard/wrangler.jsonc`, so every
 isolate in a Cloudflare location shares one count, and
 `dashboard/test/rate-limit.test.mjs` fails when the two disagree.
 `namespace_id` is any integer unique in the Cloudflare account; the root
-Worker uses 1001 to 1004. Without the binding (`next dev`, tests, the Docker
-image) the limiter counts in memory, within one process.
+Worker uses 1001 to 1004. Without the binding (`next dev`, tests) the limiter
+counts in memory, within one process.
 
 Over budget, the routes answer 429 with `Retry-After` before any lookup or
 query. A page cannot set its own status, so the search answers 200 with a
@@ -143,14 +144,21 @@ backups remain a separate operational responsibility. Preserve masks on both
 for them. Unmasking requires explicit approval and verified SMTP configuration. Schema
 changes, timer changes, deployment and live writes also require separate approval. See [AGENTS.md](./AGENTS.md) for child-specific rules.
 
-`worker/src/save-enrichment.ts` exits 2 for a payload it rejects (malformed JSON or
-failed validation). Before exiting it marks the item screened out
-(`relevant = false`, `enriched_at` set, `blurb` holding the reason), so a payload
-that keeps failing leaves the `list-unenriched.ts` queue instead of heading every
-later batch. `ops/enrich.sh` counts each item as saved, rejected (exit 2) or failed
-(any other status), attempts every item, and exits non-zero only when an item
-failed or none was saved. `ops/requeue-rejected.sh` puts rejected items back in the
-queue.
+`ops/enrich.sh` acquires `/tmp/probono-enrich.lock`, reads up to 40 unenriched
+items from `worker/src/list-unenriched.ts`, and pipes them to
+`ops/enrich-ollama.mjs`. The runner enforces a loopback-only Ollama endpoint
+(`PROBONO_OLLAMA_URL`, default `http://127.0.0.1:11434`), verifies the target
+model (`PROBONO_OLLAMA_MODEL`, default `inkling-2-mini:latest`), and checks
+`nvidia-smi` free VRAM before classifying each item in a tool-free `/api/chat`
+call constrained to `worker/enrichment-item.schema.json` (no Claude CLI; see
+[RUNBOOK.md](./RUNBOOK.md)). `worker/src/save-enrichment.ts` exits 2 for a
+payload it rejects (malformed JSON or failed validation). Before exiting it
+marks the item screened out (`relevant = false`, `enriched_at` set, `blurb`
+holding the reason), so a payload that keeps failing leaves the
+`list-unenriched.ts` queue instead of heading every later batch. `ops/enrich.sh`
+counts each item as saved, rejected (exit 2) or failed (any other status),
+attempts every item, and exits non-zero only when an item failed or none was
+saved. `ops/requeue-rejected.sh` puts rejected items back in the queue.
 
 `worker/src/digest.ts` defaults to a dry run that prints the HTML. It sends only
 when invoked with `--send` and `PROBONO_DIGEST_SEND_APPROVED=yes` is set, and

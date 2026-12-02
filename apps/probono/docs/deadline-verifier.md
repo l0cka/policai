@@ -118,8 +118,9 @@ change:
      `src/list-deadlines-to-verify.ts` is a manual inspection tool; it is not
      allowlisted.
    - `run_worker`: has `"verify-deadlines"` among the permitted names (the
-     script is `ops/verify-deadlines.sh`). `PROBONO_CLAUDE_BIN` is not used
-     by it.
+     script is `ops/verify-deadlines.sh`). Neither verification nor enrichment
+     invokes a Claude CLI (verification is deterministic code; enrichment uses
+     local Ollama via `ops/enrich-ollama.mjs`).
    - `worker_compose`: permits stdin when the allowed command contains
      `src/save-deadline-verification.ts`.
    - Installation proof: the preflight `required` set includes
@@ -138,23 +139,14 @@ change:
    container needs the source pages (it uses host networking, as
    enrichment's fetches do) and the existing Firecrawl entry point.
 
-## Open incident: 2026-09-24 Refused runs
-
-All three guarded probono jobs refused on 2026-09-24 — `worker ingest`
-(06:00), `worker backup` (02:35) and `worker verify-deadlines` (07:10) each
-logged "Refused: guarded operation failed. Inspect status and reviewed
-prerequisites; no automatic retry." and exited 1, so the systemd units
-`probono-ingest.service`, `probono-backup.service` and
-`probono-verify-deadlines.service` show failed results. The root cause is
-unknown: the documented diagnostic route is the dispatcher's nonsecret
-transaction view, `sudo /usr/local/libexec/policai-host/cli.py status`, which
-has deliberately not been run yet (root operator action; nothing in the
-dispatcher or units may be changed or retried automatically). Next scheduled
-runs are the observation points if the incident is still open: ingest 06:00,
-backup 02:30, verify-deadlines 07:10 (all Sydney time, next morning).
+## Runtime notes
 
 Each save is its own `docker compose run` like enrichment, so a batch of 25
-starts up to 26 containers; the verify step itself is page fetches only.
+starts up to 26 containers; the verify step itself is page fetches only. If a
+guarded job refuses (`Refused: guarded operation failed`), inspect the
+dispatcher's nonsecret transaction view with
+`sudo /usr/local/libexec/policai-host/cli.py status` (root operator action; do
+not retry automatically).
 
 ## Running by hand (read-only)
 

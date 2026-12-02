@@ -101,11 +101,10 @@ themes, mobile navigation, the sector map/system and signal-network disclosure.
 A quoted exact title is used for its one-result search now that source names also
 match. Stop both previews and the fixture after verification.
 
-## Scope retained
+## Boundaries
 
-Collector/retention work belongs to its separate coordinator. Canonical data,
-publication rules, database schema, worker packages, production services, timers,
-credentials and the unfinished `this-week` work in the other checkout are not
-part of this change. A passing source check does not authorize publication or
-deployment. Existing data-validation warnings and editorial content issues are
-not repaired by a UI refactor.
+Both research interfaces are read-only projections. Canonical data, publication
+rules, database schema, worker packages, production services, timers, and
+credentials remain owned by their respective subsystems. Passing UI checks do
+not authorise data publication or deployment, and editorial validation warnings
+are resolved through the data-review workflow rather than UI changes.

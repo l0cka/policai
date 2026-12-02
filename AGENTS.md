@@ -2,17 +2,17 @@
 
 ## Repository boundaries and hosting
 
-This repository contains two independent applications. This file covers the root Policai application. Pro Bono Radar lives in `apps/probono`; read [apps/probono/AGENTS.md](./apps/probono/AGENTS.md) before working there. Its dashboard and worker keep separate manifests and lockfiles; do not install them as root npm workspaces.
+This repository contains three independent applications. This file covers the root Policai application (`policai.org`). Pro Bono Radar / Policai A2J lives in `apps/probono` (`a2j.policai.org`); read [apps/probono/AGENTS.md](./apps/probono/AGENTS.md) before working there. Policai Audit lives in `apps/audit` (`audit.policai.org`); read [apps/audit/AGENTS.md](./apps/audit/AGENTS.md) before working there. All child packages keep separate manifests and lockfiles; do not install them as root npm workspaces.
 
-- **Data isolation:** Policai's canonical data is Git-backed JSON (`public/data/`, `data/`). Pro Bono Radar uses PostgreSQL; its database, credentials, and backups must never enter Git. The two applications keep separate publication rules, processes, and deployment authority.
-- **Git is the database:** [policai.org](https://policai.org) runs on the Cloudflare Worker `policai` (no runtime database, no auth, no admin dashboard). At build time `scripts/bundle-data.mjs` writes `data/` and `public/data/` to a bundled asset the Worker reads.
-- **A push to `main` deploys:** Cloudflare Workers Builds redeploys `policai` (any push changing more than `apps/probono/`) and `a2j` (`apps/probono/dashboard`), and the Argus host dispatcher rebuilds the Pro Bono worker image for code changes under `apps/probono/` outside `dashboard/` ("Lane routing" in [docs/hosting-argus.md](./docs/hosting-argus.md)). Keep production runtimes independent. Run root `npm run check` and affected child checks before handing off a cross-app change.
+- **Data isolation:** Policai's canonical data is Git-backed JSON (`public/data/`, `data/`). Pro Bono Radar uses PostgreSQL on Argus, and Policai Audit uses Neon Postgres (Sydney, `ap-southeast-2`) via Cloudflare Hyperdrive (`HYPERDRIVE_AUDIT`) plus Stripe and Postmark (migrations `0001`–`0004`); databases, credentials, and backups must never enter Git. The three applications keep separate publication rules, processes, and deployment authority.
+- **Git is the database:** [policai.org](https://policai.org) runs on the Cloudflare Worker `policai` (no runtime database, no auth, no admin dashboard). At build time `scripts/bundle-data.mjs` writes `data/` and `public/data/` to `.open-next/bundled-files.txt`, which `worker.mjs` imports as a Wrangler `Text` module.
+- **A push to `main` deploys:** Cloudflare Workers Builds redeploys `policai` (any push changing root files outside `apps/probono/` and `apps/audit/`), `a2j` (`apps/probono/dashboard`), and `policai-audit` (`apps/audit`), and the Argus host dispatcher rebuilds the Pro Bono worker image for code changes under `apps/probono/` outside `dashboard/` ("Lane routing" in [docs/hosting-argus.md](./docs/hosting-argus.md)). PR CI runs root checks, conditional Pro Bono dashboard/worker jobs, and the `Audit app` job (`apps/audit/` or `design/tokens.css` changes). Keep production runtimes independent. Run root `npm run check` and affected child checks before handing off a cross-app change.
 
 ## Safety invariants and approval gates
 
 - **Register and editorial gates:** `data/policies.json` changes only through explicit editorial approval (human or MCP-assisted); the collector never writes it (`ops/collector/policai-collect.sh` fails if it changes). `validate:data` fails any PR that changes what readers see of a published policy, timeline event or development unless a passkey-signed decision covers it (`src/lib/signed-record-changes.ts`). Every policy needs a verified official `sourceUrl`, 1–5 themes from `src/lib/themes.ts`, and accurate dates (never invent precision). Mark replaced instruments `superseded` (+ `supersededBy`) and dead consultations `closed`; never delete history.
 - **Collector identity:** Always `Policai/1.0 (+policai.org)` on every retrieval path (`src/lib/pipeline/identity.ts`, through one `HostGate`). Refusal of that identity is a block we respect (move source to manual tracking); no source carries an identity exception without Daniel's approval. Retired cloud classifier env vars (`USE_CLAUDE_CLASSIFIER`, `CLASSIFIER_BASE_URL`, `CLASSIFIER_API_KEY`) make the host wrapper refuse to run.
-- **Shared design tokens:** Edit `design/tokens.css` only, then run `node scripts/sync-design-tokens.mjs`; never edit `src/app/design-tokens.css` or `apps/probono/dashboard/app/design-tokens.css`.
+- **Shared design tokens:** Edit `design/tokens.css` only, then run `node scripts/sync-design-tokens.mjs`; never edit `src/app/design-tokens.css`, `apps/probono/dashboard/app/design-tokens.css`, or `apps/audit/src/app/design-tokens.css`.
 - **Client-boundary rule:** A server module (without `'use client'`) imports only components from a `'use client'` module; put shared values in a plain module (`src/app/client-boundary.test.ts`; prevents React #418 in `<head>`).
 - **Articles and images:** Frontmatter is YAML-only (`parseFrontmatter`); every body link appears in `cites` or `sources`; allowed Creative Commons licences only (no NC/ND, no Unsplash/Pexels); never delete, re-date, or revert a published or withdrawn piece.
 - **Approval gates:** Identity exceptions, editorial policy changes, theme vocabulary changes, deployments, and merges require maintainer approval (`l0cka`).
@@ -38,7 +38,7 @@ npm run audit:register       # compare curated source fingerprints
 npm run mcp                  # local MCP source-ingest server (read-only unless POLICAI_MCP_WRITE=1)
 npm run signal:reviews       # pending cards reprint; product Signal path is HTTPS /api/signal/reviews
 npm run add:article-image -- <url> <slug> # download & re-encode CC lead image (pass --replace to overwrite)
-node scripts/sync-design-tokens.mjs       # sync design/tokens.css to both apps
+node scripts/sync-design-tokens.mjs       # sync design/tokens.css to all three apps
 ```
 
 ## Pull requests and review
@@ -64,7 +64,7 @@ Keep docs HADS-aligned (see [docs/README.md](./docs/README.md)). Load the releva
 | Editorial voice, article formats, figure/image editorial limits, citations, notices, corrections/withdrawals | [docs/editorial-policy.md](./docs/editorial-policy.md) |
 | Daily collector operations, politeness (`HostGate`), Signal, review workflow, adding sources | [docs/collector.md](./docs/collector.md) |
 | Where scheduled collection runs on Argus | [docs/collector-argus.md](./docs/collector-argus.md) |
-| Cloudflare Workers (`policai`, `a2j`), Worker secrets, Argus dispatcher lane routing & recovery | [docs/hosting-argus.md](./docs/hosting-argus.md) |
+| Cloudflare Workers (`policai`, `a2j`, `policai-audit`), Worker secrets, Argus dispatcher lane routing & recovery | [docs/hosting-argus.md](./docs/hosting-argus.md) |
 | Public read API endpoints, filters, response formats, MCP tools | [docs/api.md](./docs/api.md) |
 | Suggested citation patterns on `/policies/[id]` | [docs/citations.md](./docs/citations.md) |
 | `/this-week` window and item selection on both sites | [docs/this-week.md](./docs/this-week.md) |
@@ -73,6 +73,7 @@ Keep docs HADS-aligned (see [docs/README.md](./docs/README.md)). Load the releva
 | Pro Bono Radar amalgamation and cutover record | [docs/amalgamation.md](./docs/amalgamation.md) |
 | Docs index and HADS documentation standard | [docs/README.md](./docs/README.md) |
 | Pro Bono Radar (`apps/probono/`) child app instructions | [apps/probono/AGENTS.md](./apps/probono/AGENTS.md) |
+| Policai Audit (`apps/audit/`) child app instructions | [apps/audit/AGENTS.md](./apps/audit/AGENTS.md) |
 | Court instrument and requirement domain glossary | [CONTEXT.md](./CONTEXT.md) |
 
 <!-- BEGIN:nextjs-agent-rules -->

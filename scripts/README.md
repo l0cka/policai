@@ -287,8 +287,14 @@ Flags). For the other scripts here, the header comment lists the flags.
   `.open-next/bundled-files.txt` (outside `.open-next/assets/`) for the
   Cloudflare Workers build, where `worker.mjs` imports it as a Wrangler `Text`
   module. Only `npm run build:cloudflare` runs it.
-- `sync-design-tokens.mjs` copies `design/tokens.css` into both apps. Add
-  `--check` to fail on drift instead of writing.
+- `static-pages.mjs` copies build-time prerendered HTML into
+  `.open-next/assets/` and restates security headers in `_headers` so Cloudflare
+  serves static pages at the edge without starting the Worker. Only
+  `npm run build:cloudflare` runs it.
+- `sync-design-tokens.mjs` copies `design/tokens.css` into all three apps
+  (`src/app/design-tokens.css`, `apps/probono/dashboard/app/design-tokens.css`,
+  and `apps/audit/src/app/design-tokens.css`). Add `--check` to fail on drift
+  instead of writing.
 - `collector-proposals.ts` (`npm run collector:proposals`) lists automatic
   sources that failed three runs in a row as proposals to move them to manual.
   It moves nothing.
@@ -302,6 +308,18 @@ Flags). For the other scripts here, the header comment lists the flags.
 - `report-watch-coverage.ts` (`npm run report:watch-coverage`) reports which
   bodies the collector watches, by jurisdiction and tier, with every gap and
   decided block. Add `--json` for JSON.
+- `report-data-quality.ts` (`npm run report:data-quality`) summarises register
+  data-quality metrics across policies, rule scopes, court requirements, watch
+  bodies, and site-reuse terms.
+- `renew-developments.ts` (`npm run renew:developments -- --review=<id> [--dry-run]`)
+  renews promoted developments from a passkey-signed published source review
+  that predated the automatic publication renewal rule.
+- `add-editor-passkey.ts` (`npm run passkey:add -- --reviewer=... --label=... '<json>'`)
+  registers the editor's WebAuthn approval passkey from `/approve/register` into
+  `data/editor-passkeys.json` once.
+- `replay-signed-record-check.ts` (`npx tsx scripts/replay-signed-record-check.ts [--limit=15] [--attested-as-signed]`)
+  replays recent merged data commits on `main` through
+  `validateSignedRecordChanges` against their first parent.
 - `survey-site-reuse.ts` (`npm run survey:site-reuse -- --out=<file>`) finds
   each host's copyright or licence statements as evidence for
   `data/site-reuse.json`. It never writes that file.
@@ -314,6 +332,23 @@ Flags). For the other scripts here, the header comment lists the flags.
 - `compare-classifier.ts` scores `data/developments.json` with the local Clef
   model and compares its verdicts with editors' decisions. Run it on Argus.
 
+## Browser verification scripts
+
+Playwright scripts that check rendered pages against isolated local loopback
+builds (never live production URLs) and write screenshots/reports into an
+external evidence directory (`POLICAI_EVIDENCE_DIR` or `EVIDENCE_DIR`):
+
+- `verify-coverage.mjs` — checks `/coverage` desktop/phone layouts, light/dark
+  themes, and deep-link filtering.
+- `verify-editorial.mjs` — checks core editorial routes and optional axe-core
+  WCAG 2 A/AA checks (`AXE_CORE_PATH`).
+- `verify-related.mjs` — checks `/policies/[id]` related-instrument lists across
+  long, superseded, and empty cases.
+- `verify-research-ui.mjs` — checks root Policai (`POLICAI_TEST_URL`) and A2J
+  (`A2J_TEST_URL`) research interfaces together against fixture data.
+- `verify-this-week.mjs` — checks `/this-week` on both Policai and A2J across
+  themes, viewports, and axe-core checks (`FIXTURE_WEEKLY=1`).
+
 ## Dated migrations and reconciliations
 
 Scripts whose names include a date are retained as an audit trail for material
@@ -324,18 +359,6 @@ entrypoints.
 from the 16 July register audit as `lastSourceAuditAt`, keeps them distinct from
 the earlier editorial `checkedAt`, and marks first-time post-review fingerprints
 stale until an editor compares the fingerprinted source version.
-
-`apply-themes-2026-10-17.ts` sets `themes` on every register record from
-`policy-themes-2026-10-17.json`, the per-record table approved in issue #305
-(theme labels, transcribed from the issue). It inserts `themes` after `tags`
-and changes nothing else. It fails when a record has no row, a row has no
-record, or a label is not in `src/lib/themes.ts`. A second run leaves the file
-byte-identical. After merging `main` into the branch that carries it, rerun it
-rather than resolving `data/policies.json` by hand.
-
-```bash
-npx tsx scripts/apply-themes-2026-10-17.ts
-```
 
 `codemod-label-tokens.mjs` rewrites the hand-written mono label recipe in
 `src/**/*.tsx` class strings to the `.label` and `.label-caps` classes from

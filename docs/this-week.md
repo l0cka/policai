@@ -21,11 +21,18 @@ The server route reads `getPolicies()` and `getDevelopments()` with their defaul
 public access. That preserves withholding, stale-verification projection and
 related-record filtering. Selection helpers are not replacements for these gates.
 
+Between the weekly developments feed and Coming up, `#legislation` ("In
+Parliament and on the register") lists dated, sourced legislative lifecycle
+stages (`stagesBetween` in `src/lib/legislation/overview.ts`) for tracked bills,
+Acts, and instruments in the register whose stage date falls inside the same
+seven-day window. Entries are dated by the legislative stage rather than when
+the collector found them.
+
 Coming up uses today's Sydney date, independently of collection freshness.
-The page is prerendered, so "today" is the build's date; the `policai` Worker
-rebuilds `main` every night at 00:05 Sydney time (`scheduled` in
-`worker.mjs`, through a Workers Builds deploy hook) so it never lags by more
-than the day. It
+The page is prerendered (`export const revalidate = 3600`), so "today" is the
+build's date; the `policai` Worker rebuilds `main` every night at 00:05 Sydney
+time (`scheduled` in `worker.mjs`, through a Workers Builds deploy hook) so it
+never lags by more than the day. It
 includes verified proposed, active and amended policies with effective or
 commenced dates, or a deadline date, today or later. Current month/year-only
 dates remain visible with their original precision and an exact-day warning.
@@ -61,9 +68,10 @@ list deadline dates under "Deadlines" in the "At a glance" panel, not under
 Adding deadline values is an editorial step: record the date with its source
 evidence like any other verified date.
 
-The route is dynamic so deadlines advance even when collection stalls. No
-canonical JSON is modified. The page does not generate legal significance claims
-or summaries beyond the existing records.
+Because the route is prerendered (`export const revalidate = 3600`), deadlines
+advance through the nightly 00:05 Sydney Workers rebuild even when collection
+stalls. No canonical JSON is modified. The page does not generate legal
+significance claims or summaries beyond the existing records.
 
 ## A2J
 

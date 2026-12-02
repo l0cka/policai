@@ -48,7 +48,7 @@ High-confidence detections are staged in `data/source-reviews.json`; a reviewer 
 ## Stack
 
 - Next.js 16 App Router, React 19, TypeScript 5 (strict)
-- Tailwind CSS 4, shadcn/ui on Radix UI, D3.js
+- Tailwind CSS 4, shadcn/ui on Radix UI
 - Cheerio for scraping; keyword rules or the local Clef model for relevance classification
 - Vitest; daily scheduled collection on the maintainer's server; site served from Cloudflare Workers
 
@@ -67,19 +67,26 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Commands
 
 ```bash
-npm run dev            # local dev server
-npm run build          # production build
-npm run start          # run the production server
-npm run lint           # ESLint
-npm run test           # Vitest
-npm run validate:data  # structural validation of the repo data files
-npm run canonicalize:urls # normalize legacy/manual source URL variants
-npm run check          # lint + strict typecheck + test + validate + build
-npm run collect        # run one collection pass (add -- --dry-run to preview)
-npm run audit:sources  # live health check of automatic discovery sources
-npm run audit:register # compare curated source fingerprints
-npm run mcp            # run the local editorial MCP server
-npm run mcp:public     # run the read-only public MCP server
+npm run dev                 # local dev server
+npm run build               # production build
+npm run build:cloudflare    # OpenNext Cloudflare Worker build + data bundle + static pages
+npm run start               # run the production server
+npm run lint                # ESLint
+npm run typecheck           # strict TypeScript check (tsc --noEmit)
+npm run check:unused        # knip check for unused files, exports and dependencies
+npm run test                # Vitest
+npm run validate:data       # structural validation of the repo data files
+npm run check:freshness     # overdue-review ratchet (data/freshness-budget.json)
+npm run canonicalize:urls   # normalize legacy/manual source URL variants
+npm run check               # lint + typecheck + check:unused + test + validate:data + build
+npm run collect             # run one collection pass (add -- --dry-run to preview)
+npm run audit:sources       # live health check of automatic discovery sources
+npm run audit:register      # compare curated source fingerprints
+npm run reconfirm:register  # batch-reconfirm unchanged curated records
+npm run source-review:batch # inspect or triage staged source reviews in bulk
+npm run report:data-quality # summarise register data-quality metrics
+npm run mcp                 # run the local editorial MCP server
+npm run mcp:public          # run the read-only public MCP server
 ```
 
 ## Repository Layout
@@ -94,9 +101,10 @@ src/types/          shared domain types
 public/data/        public-safe canonical data served directly as open JSON
 data/               editorial register/data, collector state, reviews, coverage
 scripts/            collector, source audits, validation and migrations
-design/             shared design tokens (colour, type) for Policai and Policai A2J
+design/             shared design tokens (colour, type) for Policai, Policai A2J, and Policai Audit
 docs/               operational documentation
-apps/probono/       independent Pro Bono dashboard and worker packages
+apps/probono/       independent Pro Bono dashboard (a2j.policai.org) and worker packages
+apps/audit/         independent Policai Audit app (audit.policai.org) on Cloudflare Workers + Neon Postgres
 ops/host/           guarded host dispatcher for the Pro Bono jobs on the maintainer's server
 ```
 
@@ -106,6 +114,12 @@ PostgreSQL data and production releases. Follow its [application guide](./apps/p
 for installation and checks. Its site runs on Cloudflare Workers; its database and
 jobs run on the maintainer's server through the [host dispatcher](./ops/host/README.txt).
 
+Policai Audit ([audit.policai.org](https://audit.policai.org)) lives in `apps/audit/`
+with its own manifest, lockfile, and Cloudflare Worker (`policai-audit`). It reads the
+public `/data/audit-catalog.json` projection from `policai.org` and stores customer
+audit packs, workspaces, and drift alerts in Neon Postgres (Sydney) via Hyperdrive,
+with Stripe billing and Postmark email. See [apps/audit/AGENTS.md](./apps/audit/AGENTS.md).
+
 ## Open data
 
 Everything the site shows is also available as plain JSON, for example:
@@ -113,6 +127,7 @@ Everything the site shows is also available as plain JSON, for example:
 - `https://policai.org/data/policies.json`
 - `https://policai.org/data/developments.json`
 - `https://policai.org/data/timeline.json`
+- `https://policai.org/data/audit-catalog.json`
 
 Read-only route handlers serve policy, agency, and timeline JSON. They apply the
 same public verification filters as the site.
