@@ -146,7 +146,7 @@ export default async function AuditHomePage() {
             </div>
             <div className="landing-stat-cell">
               <dd className="landing-stat-value">
-                {coverage.obligationCount > 0 ? coverage.obligationCount : 'Structured'}
+                {coverage.obligationCount > 0 ? coverage.obligationCount : 'Pinned'}
               </dd>
               <dt className="landing-stat-label">Pinned obligations</dt>
             </div>
