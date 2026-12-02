@@ -25,8 +25,8 @@ const TIERS = [
     price: 'From $149/mo',
     summary:
       'Persistent obligation registers, owner & evidence mapping, immutable auditor attestation trails, and automated SHA-256 regulatory drift alerts when official instruments change.',
-    href: '/pack',
-    cta: 'Explore Workspace Plans',
+    href: '/workspaces',
+    cta: 'Open Workspace',
   },
 ];
 

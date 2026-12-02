@@ -11,6 +11,15 @@ import { PACK_PRODUCTS } from './pricing';
 export const NON_LEGAL_ADVICE_NOTICE =
   'General information and source-evidence record-keeping infrastructure only, not legal advice. Every instrument and obligation is reproduced from primary official sources with its verified SHA-256 fingerprint on policai.org. Obtain qualified legal advice for your specific circumstances.';
 
+export interface ExportResponseOverlay {
+  readinessStatus: string;
+  ownerName: string | null;
+  controlNotes: string;
+  evidenceLinks: { label: string; url: string }[];
+  dueDate: string | null;
+  attestedAt: string | null;
+}
+
 export interface AuditPackDocument {
   packTitle: string;
   packKind: PackScopeParams['packKind'];
@@ -22,6 +31,7 @@ export interface AuditPackDocument {
   policies: AuditCatalogPolicy[];
   scopesByPolicyId: Record<string, AuditRuleScope>;
   obligations: AuditObligation[];
+  responsesByObligationId?: Record<string, ExportResponseOverlay>;
   notice: string;
 }
 
@@ -29,11 +39,13 @@ export function buildAuditPackDocument(input: {
   catalog: AuditCatalog;
   scope: PackScopeParams;
   preparedFor: string;
+  packTitle?: string;
   generatedAt?: string;
+  responsesByObligationId?: Record<string, ExportResponseOverlay>;
 }): AuditPackDocument {
   const selected = selectPackScope(input.catalog, input.scope);
   return {
-    packTitle: PACK_PRODUCTS[input.scope.packKind].name,
+    packTitle: input.packTitle ?? PACK_PRODUCTS[input.scope.packKind].name,
     packKind: input.scope.packKind,
     preparedFor: input.preparedFor,
     generatedAt: input.generatedAt ?? new Date().toISOString(),
@@ -43,6 +55,7 @@ export function buildAuditPackDocument(input: {
     policies: selected.policies,
     scopesByPolicyId: selected.scopesByPolicyId,
     obligations: selected.obligations,
+    responsesByObligationId: input.responsesByObligationId,
     notice: NON_LEGAL_ADVICE_NOTICE,
   };
 }
@@ -83,6 +96,14 @@ export function renderAuditPackCsv(doc: AuditPackDocument): string {
   for (const obligation of doc.obligations) {
     const policy = policyById.get(obligation.policyId);
     const scope = doc.scopesByPolicyId[obligation.policyId];
+    const response = doc.responsesByObligationId?.[obligation.id];
+    const evidenceSummary = [
+      response?.controlNotes ?? '',
+      ...(response?.evidenceLinks ?? []).map((link) => `${link.label}: ${link.url}`),
+      response?.attestedAt ? `Attested: ${response.attestedAt}` : '',
+    ]
+      .filter(Boolean)
+      .join(' | ');
     rows.push([
       obligation.policyId,
       policy?.title ?? obligation.policyId,
@@ -100,9 +121,9 @@ export function renderAuditPackCsv(doc: AuditPackDocument): string {
       obligation.source.url,
       obligation.source.contentHash,
       obligation.reviewedAt ?? policy?.checkedAt ?? '',
-      'not_assessed',
-      '',
-      '',
+      response?.readinessStatus ?? 'not_assessed',
+      response?.ownerName ?? '',
+      evidenceSummary,
     ]);
   }
 
@@ -168,10 +189,23 @@ export function renderAuditPackMarkdown(doc: AuditPackDocument): string {
     if (items.length > 0) {
       lines.push('');
       for (const item of items) {
+        const response = doc.responsesByObligationId?.[item.id];
         lines.push(
-          `- **[${item.modality.toUpperCase()}] ${item.actor}:** ${item.action} _(${item.source.locator})_`,
+          `- **[${item.modality.toUpperCase()}] ${item.actor}:** ${item.action} _(${item.source.locator})_${response ? ` — Status: \`${response.readinessStatus}\`` : ''}`,
         );
         lines.push(`  > "${item.source.quote}"`);
+        if (response?.ownerName || response?.controlNotes || response?.evidenceLinks.length) {
+          const detailParts = [
+            response.ownerName ? `Owner: ${response.ownerName}` : '',
+            response.dueDate ? `Due: ${response.dueDate}` : '',
+            response.attestedAt ? `Attested: ${response.attestedAt}` : '',
+            response.controlNotes ? `Notes: ${response.controlNotes}` : '',
+            response.evidenceLinks.length
+              ? `Evidence: ${response.evidenceLinks.map((link) => `[${link.label}](${link.url})`).join(', ')}`
+              : '',
+          ].filter(Boolean);
+          lines.push(`  - ${detailParts.join(' · ')}`);
+        }
       }
     }
     lines.push('');
@@ -195,15 +229,26 @@ export function renderAuditPackHtml(doc: AuditPackDocument): string {
       const scope = doc.scopesByPolicyId[policy.id];
       const items = doc.obligations.filter((item) => item.policyId === policy.id);
       const itemRows = items
-        .map(
-          (item) => `<tr>
+        .map((item) => {
+          const response = doc.responsesByObligationId?.[item.id];
+          const status = response?.readinessStatus ?? 'not_assessed';
+          const ownerParts = [
+            response?.ownerName ? `<strong>${escapeHtml(response.ownerName)}</strong>` : '',
+            response?.dueDate ? `Due ${escapeHtml(response.dueDate)}` : '',
+            response?.controlNotes ? escapeHtml(response.controlNotes) : '',
+            ...(response?.evidenceLinks ?? []).map(
+              (link) => `<a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a>`,
+            ),
+            response?.attestedAt ? `Attested ${escapeHtml(response.attestedAt.slice(0, 10))}` : '',
+          ].filter(Boolean);
+          return `<tr>
             <td><code>${escapeHtml(item.modality)}</code></td>
             <td>${escapeHtml(item.actor)}</td>
             <td>${escapeHtml(item.action)}<div class="quote">&ldquo;${escapeHtml(item.source.quote)}&rdquo; (${escapeHtml(item.source.locator)})</div></td>
-            <td>not_assessed</td>
-            <td></td>
-          </tr>`,
-        )
+            <td><code>${escapeHtml(status)}</code></td>
+            <td>${ownerParts.join('<br />')}</td>
+          </tr>`;
+        })
         .join('\n');
 
       return `<section class="instrument">

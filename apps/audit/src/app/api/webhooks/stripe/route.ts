@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
+import {
+  applySubscriptionWebhookEvent,
+  createPackCreditPromoCode,
+} from '@/lib/billing';
 import { fetchAuditCatalog } from '@/lib/catalog';
-import { withDbTransaction } from '@/lib/db';
+import { withDb, withDbTransaction } from '@/lib/db';
 import { createPostmarkTransport } from '@/lib/email';
-import { fulfillPaidCheckoutSession } from '@/lib/pack-fulfillment';
+import { fulfillPaidCheckoutSession, parseSessionScope } from '@/lib/pack-fulfillment';
 import { resolvePackTokenSecret, verifyStripeWebhookSignature } from '@/lib/stripe';
 
 interface StripeEvent {
@@ -35,9 +39,35 @@ export async function POST(request: Request) {
   }
 
   const event = JSON.parse(rawBody) as StripeEvent;
+  const alreadyProcessed = await withDb(async (query) => {
+    const res = await query<{ event_id: string }>(
+      `SELECT event_id FROM stripe_webhook_events WHERE event_id = $1`,
+      [event.id],
+    );
+    return res.rows.length > 0;
+  });
+  if (alreadyProcessed) {
+    return NextResponse.json({ received: true, duplicate: true });
+  }
+
   const isPaidPackEvent = isPaidPackCheckoutEvent(event);
   const tokenSecret = isPaidPackEvent ? resolvePackTokenSecret() : null;
   const catalog = isPaidPackEvent ? await fetchAuditCatalog() : null;
+
+  let creditPromoCode: string | null = null;
+  const stripeSecretKey = process.env.STRIPE_SECRET_KEY?.trim();
+  if (isPaidPackEvent && stripeSecretKey) {
+    const session = event.data.object;
+    const sessionId = String(session.id ?? '');
+    const scope = parseSessionScope((session.metadata ?? {}) as Record<string, unknown>);
+    if (sessionId) {
+      creditPromoCode = await createPackCreditPromoCode({
+        secretKey: stripeSecretKey,
+        packKind: scope.packKind,
+        checkoutSessionId: sessionId,
+      }).catch(() => null);
+    }
+  }
 
   const outcome = await withDbTransaction(async (query) => {
     const inserted = await query<{ event_id: string }>(
@@ -68,6 +98,15 @@ export async function POST(request: Request) {
         tokenSecret,
       });
 
+      if (creditPromoCode && sessionId) {
+        await query(
+          `UPDATE paid_audit_packs
+           SET credit_promo_code = COALESCE(credit_promo_code, $2)
+           WHERE stripe_checkout_session_id = $1`,
+          [sessionId, creditPromoCode],
+        );
+      }
+
       const postmarkToken = process.env.POSTMARK_SERVER_TOKEN?.trim();
       const fromEmail =
         process.env.AUDIT_FROM_EMAIL?.trim() ?? 'Policai Audit <audit@policai.org>';
@@ -79,22 +118,31 @@ export async function POST(request: Request) {
           from: fromEmail,
         });
         const baseDownload = `${origin}/api/packs/${fulfilled.token}`;
+        const bodyLines = [
+          'Thank you for purchasing a Policai Audit Pack.',
+          '',
+          `Print-ready HTML/PDF: ${baseDownload}?format=html`,
+          `Structured CSV: ${baseDownload}?format=csv`,
+          `Markdown: ${baseDownload}?format=md`,
+          `JSON: ${baseDownload}?format=json`,
+          '',
+          'This download link remains active for 90 days and is pinned to the verified SHA-256 Policai catalog snapshot at purchase time.',
+        ];
+        if (creditPromoCode) {
+          bodyLines.push(
+            '',
+            `Upgrade credit (valid 30 days): apply code ${creditPromoCode} at checkout to credit 100% of this pack toward a Practitioner or Team workspace subscription (${origin}/workspaces).`,
+          );
+        }
         await transport.send({
           to: purchaserEmail,
           subject: 'Your Policai Audit Pack is ready to download',
           tag: 'audit-pack-receipt',
-          textBody: [
-            'Thank you for purchasing a Policai Audit Pack.',
-            '',
-            `Print-ready HTML/PDF: ${baseDownload}?format=html`,
-            `Structured CSV: ${baseDownload}?format=csv`,
-            `Markdown: ${baseDownload}?format=md`,
-            `JSON: ${baseDownload}?format=json`,
-            '',
-            'This download link remains active for 90 days and is pinned to the verified SHA-256 Policai catalog snapshot at purchase time.',
-          ].join('\n'),
+          textBody: bodyLines.join('\n'),
         });
       }
+    } else {
+      await applySubscriptionWebhookEvent(query, event);
     }
 
     return { duplicate: false as const };

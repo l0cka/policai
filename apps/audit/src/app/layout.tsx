@@ -18,8 +18,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link href="/" className="audit-brand">
               Policai Audit
             </Link>
-            <nav style={{ display: 'flex', gap: '1.25rem', fontSize: '0.9rem' }}>
+            <nav style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', fontSize: '0.9rem' }}>
               <Link href="/pack">Audit Packs</Link>
+              <Link href="/workspaces">Workspaces</Link>
+              <Link href="/login">Sign in</Link>
               <a href="https://policai.org" rel="noopener noreferrer">
                 Public Register ↗
               </a>
