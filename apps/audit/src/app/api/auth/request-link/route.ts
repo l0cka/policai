@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
 import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
-import { createMagicLink, sanitizeRedirectPath } from '@/lib/auth';
+import { createMagicLink, normalizeEmail, sanitizeRedirectPath } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
 import { createPostmarkTransportFromEnv } from '@/lib/email';
+import { allowSignInRequest } from '@/lib/rate-limit';
+
+const RATE_LIMITED_MESSAGE = 'Too many sign-in requests. Wait a minute, then try again.';
 
 export async function POST(request: Request) {
   try {
@@ -23,11 +26,23 @@ export async function POST(request: Request) {
       redirectTo = sanitizeRedirectPath(String(form.get('redirectTo') ?? '/workspaces'));
     }
 
+    const origin = process.env.AUDIT_APP_ORIGIN ?? new URL(request.url).origin;
+    if (!(await allowSignInRequest(request, normalizeEmail(email)))) {
+      if (json) {
+        return NextResponse.json(
+          { error: RATE_LIMITED_MESSAGE },
+          { status: 429, headers: { 'Retry-After': '60' } },
+        );
+      }
+      const limitedUrl = new URL('/login', origin);
+      limitedUrl.searchParams.set('error', 'rate_limited');
+      return NextResponse.redirect(limitedUrl, 303);
+    }
+
     const issued = await withDbTransaction((query) =>
       createMagicLink(query, { email, orgName, redirectTo }),
     );
 
-    const origin = process.env.AUDIT_APP_ORIGIN ?? new URL(request.url).origin;
     const verifyUrl = `${origin}/api/auth/verify?token=${encodeURIComponent(issued.token)}`;
     const transport = createPostmarkTransportFromEnv();
 
