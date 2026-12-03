@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { cliRun, parseCli } from '../src/lib/cli-args';
@@ -112,6 +113,7 @@ async function main() {
         `Embedding parity below threshold (${parity.minCosine.toFixed(4)} < ${parity.threshold}); embed chunks via --embed-workers-ai instead`,
       );
     }
+    return;
   }
 
   let files: string[];
@@ -146,11 +148,13 @@ async function main() {
         for (const vec of emb.vectors) {
           const chunk = chunkById.get(vec.chunkId);
           if (!chunk || vec.values.length !== EMBEDDING_DIMENSIONS) continue;
+          const vectorId = createHash('sha256').update(chunk.id).digest('hex').slice(0, 48);
           vectorRows.push(
             JSON.stringify({
-              id: chunk.id,
+              id: vectorId,
               values: vec.values,
               metadata: {
+                chunkId: chunk.id,
                 policyId: bundle.policyId,
                 jurisdiction: bundle.jurisdiction,
                 policyType: bundle.policyType,

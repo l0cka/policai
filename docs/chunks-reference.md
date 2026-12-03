@@ -49,6 +49,6 @@ npm run stage:obligations -- --dry-run
 npm run eval:clauses
 ```
 
-## Optional Edge Vector Provisioning
+## Edge Vector Bindings
 
-Root `wrangler.jsonc` intentionally omits `r2_buckets` (`CORPUS_R2`) and `vectorize` (`VECTORIZE_CHUNKS`) until those Cloudflare resources are created so `main` Workers Builds stays green. Once created (`wrangler r2 bucket create policai-corpus` and `wrangler vectorize create policai-chunks --dimensions=1024 --metric=cosine`), add the bindings to `wrangler.jsonc`, pull `bge-m3` on Argus (`ollama pull bge-m3`), and run `build:chunks` + `publish:chunks`.
+`wrangler.jsonc` binds `CORPUS_R2` (`policai-corpus`, Oceania R2), `VECTORIZE_CHUNKS` (`policai-chunks`, 1024-dim cosine with string metadata indexes on `jurisdiction`, `policyType`, `legalForce`, `clauseKind`, and `policyId`), and `AI` (`@cf/baai/bge-m3`). Vectorize vector IDs use a 48-byte SHA-256 digest of `chunk.id` (staying within Vectorize's 64-byte ID limit) while storing the canonical `chunkId` in vector metadata for lookup against R2 bundles.

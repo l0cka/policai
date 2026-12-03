@@ -133,12 +133,18 @@ describe('searchPolicyClauses', () => {
                 {
                   id: 'withheld-policy::s1',
                   score: 0.99,
-                  metadata: { policyId: 'withheld-policy' },
+                  metadata: {
+                    chunkId: 'withheld-policy::s1',
+                    policyId: 'withheld-policy',
+                  },
                 },
                 {
-                  id: 'federal-privacy-act-app-1-7::overview',
+                  id: 'f'.repeat(48),
                   score: 0.91,
-                  metadata: { policyId: 'federal-privacy-act-app-1-7' },
+                  metadata: {
+                    chunkId: 'federal-privacy-act-app-1-7::overview',
+                    policyId: 'federal-privacy-act-app-1-7',
+                  },
                 },
               ],
             }),

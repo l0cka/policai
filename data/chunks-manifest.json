@@ -1,7 +1,2191 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T00:00:00.000Z",
+  "generatedAt": "2026-12-03T10:52:36.134Z",
   "embeddingModel": "@cf/baai/bge-m3",
   "embeddingDimensions": 1024,
-  "entries": []
+  "entries": [
+    {
+      "policyId": "acsc-opportunities-ai-cyber-defence-2026",
+      "sourceContentHash": "7bdcd602242add3a352e86fb63ef9ab694735d29e78b9a028d54c3063616bd74",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "acsc-opportunities-ai-cyber-defence-2026::opportunities-for-ai-in-cyber-defence",
+          "anchorSlug": "opportunities-for-ai-in-cyber-defence",
+          "locator": "Opportunities for AI in cyber defence",
+          "headingPath": [
+            "Opportunities for AI in cyber defence"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "act-ai-policy",
+      "sourceContentHash": "3bdbd8db21249763b2b6668f1d03b6bdb5ccadc8a17925bd1223a262c4622b76",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "act-ai-policy::act-government-artificial-intelligence-policy",
+          "anchorSlug": "act-government-artificial-intelligence-policy",
+          "locator": "ACT Government Artificial Intelligence Policy",
+          "headingPath": [
+            "ACT Government Artificial Intelligence Policy"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "afp-ai-strategy-2026-28",
+      "sourceContentHash": "2901c59ea817b7a28a7e02852e7118b606bb76c1702011dba292225420e77c98",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 2,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "afp-ai-strategy-2026-28::artificial-intelligence-strategy-2026-28",
+          "anchorSlug": "artificial-intelligence-strategy-2026-28",
+          "locator": "Artificial Intelligence Strategy 2026-28",
+          "headingPath": [
+            "Artificial Intelligence Strategy 2026-28"
+          ],
+          "clauseKind": "background"
+        },
+        {
+          "chunkId": "afp-ai-strategy-2026-28::artificial-intelligence-strategy-2026-28-2",
+          "anchorSlug": "artificial-intelligence-strategy-2026-28-2",
+          "locator": "Artificial Intelligence Strategy 2026-28",
+          "headingPath": [
+            "Artificial Intelligence Strategy 2026-28"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "agd-privacy-reform-exposure-draft-2026",
+      "sourceContentHash": "dcd7bc9b4522e80b269c738e323c6be4d7d24e0bbaeeaa40670773088512ce2e",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "agd-privacy-reform-exposure-draft-2026::privacy-reform-consultation-on-exposure-draft-pr",
+          "anchorSlug": "privacy-reform-consultation-on-exposure-draft-pr",
+          "locator": "Privacy Reform – Consultation on Exposure Draft Privacy Amendment (Personal Data Protection) Bill 2026",
+          "headingPath": [
+            "Privacy Reform – Consultation on Exposure Draft Privacy Amendment (Personal Data Protection) Bill 2026"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "agentic-ai-addendum-technical-standard-2026",
+      "sourceContentHash": "f19fde8f2747a83d962b98a0d865c43411bd1c59ec009c2ab490b8cbf81b8d4c",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "agentic-ai-addendum-technical-standard-2026::agentic-ai-addendum-to-the-ai-technical-standard",
+          "anchorSlug": "agentic-ai-addendum-to-the-ai-technical-standard",
+          "locator": "Agentic AI addendum to the AI technical standard for Australian Government",
+          "headingPath": [
+            "Agentic AI addendum to the AI technical standard for Australian Government"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "ai-in-recruitment",
+      "sourceContentHash": "4f0eaca36c21d2aae60fe50a40069b3760c115c53f0d837a68deef41395dc7e6",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "ai-in-recruitment::aps-principles-for-the-use-of-ai-in-recruitment",
+          "anchorSlug": "aps-principles-for-the-use-of-ai-in-recruitment",
+          "locator": "APS principles for the use of AI in recruitment",
+          "headingPath": [
+            "APS principles for the use of AI in recruitment"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "ai-technical-standard",
+      "sourceContentHash": "20bfb484e1b9062b37a0f6248d9e61b92f4e31c5ac2969535d96aa25538986df",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "ai-technical-standard::australian-government-ai-technical-standard",
+          "anchorSlug": "australian-government-ai-technical-standard",
+          "locator": "Australian Government AI technical standard",
+          "headingPath": [
+            "Australian Government AI technical standard"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "apra-ai-industry-letter-2026",
+      "sourceContentHash": "fe4c092159fc11bdcca4651ab67c3a1ae634c58c99c8c3c2f58c9013a88b309d",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "apra-ai-industry-letter-2026::apra-letter-to-industry-on-artificial-intelligen",
+          "anchorSlug": "apra-letter-to-industry-on-artificial-intelligen",
+          "locator": "APRA Letter to Industry on Artificial Intelligence (AI)",
+          "headingPath": [
+            "APRA Letter to Industry on Artificial Intelligence (AI)"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "aps-ai-plan-2025",
+      "sourceContentHash": "7f704dc041e9d4c044345e3a25c2e36c79fbf0c21fcb251073e2e265472c73f9",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "aps-ai-plan-2025::ai-plan-for-the-australian-public-service-2025",
+          "anchorSlug": "ai-plan-for-the-australian-public-service-2025",
+          "locator": "AI Plan for the Australian Public Service 2025",
+          "headingPath": [
+            "AI Plan for the Australian Public Service 2025"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "art-generative-ai-practice-direction",
+      "sourceContentHash": "0c870bd4ff1236cd4747703e46aa7fa2bb8ef7caee265461c18448887769f051",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 2,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "art-generative-ai-practice-direction::administrative-review-tribunal-generative-ai-pra",
+          "anchorSlug": "administrative-review-tribunal-generative-ai-pra",
+          "locator": "Administrative Review Tribunal (Generative AI) Practice Direction 2026 (part 1)",
+          "headingPath": [
+            "Administrative Review Tribunal (Generative AI) Practice Direction 2026"
+          ],
+          "clauseKind": "prohibition"
+        },
+        {
+          "chunkId": "art-generative-ai-practice-direction::administrative-review-tribunal-generative-ai-pra-2",
+          "anchorSlug": "administrative-review-tribunal-generative-ai-pra-2",
+          "locator": "Administrative Review Tribunal (Generative AI) Practice Direction 2026 (part 2)",
+          "headingPath": [
+            "Administrative Review Tribunal (Generative AI) Practice Direction 2026"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "asd-agentic-ai-harnesses-2026",
+      "sourceContentHash": "cc83a3bd8320f3d779a1315beb96ed16c2a610e7fc9e4fa525ba09f092f83144",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asd-agentic-ai-harnesses-2026::agentic-ai-harnesses",
+          "anchorSlug": "agentic-ai-harnesses",
+          "locator": "Agentic AI harnesses",
+          "headingPath": [
+            "Agentic AI harnesses"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "asd-blueprint-secure-cloud-ai-usage-policy",
+      "sourceContentHash": "26fc80900e29100acc656fb0c54317de37275059c52719743aea5061f51c907e",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asd-blueprint-secure-cloud-ai-usage-policy::asd-blueprint-for-secure-cloud-artificial-intell",
+          "anchorSlug": "asd-blueprint-for-secure-cloud-artificial-intell",
+          "locator": "ASD Blueprint for Secure Cloud — Artificial intelligence usage policy requirement",
+          "headingPath": [
+            "ASD Blueprint for Secure Cloud — Artificial intelligence usage policy requirement"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "asd-careful-adoption-agentic-ai-services-2026",
+      "sourceContentHash": "2aba9ff8b3843a75ba8115fc53a06e363aeca814e0e97d3ede4bd4b4735d666d",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asd-careful-adoption-agentic-ai-services-2026::careful-adoption-of-agentic-ai-services",
+          "anchorSlug": "careful-adoption-of-agentic-ai-services",
+          "locator": "Careful adoption of agentic AI services",
+          "headingPath": [
+            "Careful adoption of agentic AI services"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "asd-frontier-ai-models-cyber-security-2026",
+      "sourceContentHash": "8e0357750e7de57bb00e5783e72162c39298fa834edf8c3c55a992f4f4f6c542",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asd-frontier-ai-models-cyber-security-2026::frontier-ai-models-and-their-impact-on-cyber-sec",
+          "anchorSlug": "frontier-ai-models-and-their-impact-on-cyber-sec",
+          "locator": "Frontier AI models and their impact on cyber security",
+          "headingPath": [
+            "Frontier AI models and their impact on cyber security"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "asd-open-weight-ai-opportunities-risks-2026",
+      "sourceContentHash": "c2535120157bf9a2175b10e2508c23750c9ef6bf87116caf3a19431b69bf2cf4",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asd-open-weight-ai-opportunities-risks-2026::open-weight-ai-models-opportunities-and-cyber-se",
+          "anchorSlug": "open-weight-ai-models-opportunities-and-cyber-se",
+          "locator": "Open-weight AI models: Opportunities and cyber security risks",
+          "headingPath": [
+            "Open-weight AI models: Opportunities and cyber security risks"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "asd-open-weight-ai-secure-operation-2026",
+      "sourceContentHash": "48056cddfec2842523a5a99ee225921972c937aa36897d430907c88babd9f0cb",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 2,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asd-open-weight-ai-secure-operation-2026::open-weight-ai-models-selecting-deploying-and-op",
+          "anchorSlug": "open-weight-ai-models-selecting-deploying-and-op",
+          "locator": "Open-weight AI models: Selecting, deploying and operating open-weight AI Models securely (part 1)",
+          "headingPath": [
+            "Open-weight AI models: Selecting, deploying and operating open-weight AI Models securely"
+          ],
+          "clauseKind": "obligation"
+        },
+        {
+          "chunkId": "asd-open-weight-ai-secure-operation-2026::open-weight-ai-models-selecting-deploying-and-op-2",
+          "anchorSlug": "open-weight-ai-models-selecting-deploying-and-op-2",
+          "locator": "Open-weight AI models: Selecting, deploying and operating open-weight AI Models securely (part 2)",
+          "headingPath": [
+            "Open-weight AI models: Selecting, deploying and operating open-weight AI Models securely"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "asd-protect-organisations-ai-services-2026",
+      "sourceContentHash": "7b8e211df5ac7c93eb4b1f95cb1f0ad4acd286eaca744a4cddf85039d752b4c2",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asd-protect-organisations-ai-services-2026::protect-your-organisations-ai-services",
+          "anchorSlug": "protect-your-organisations-ai-services",
+          "locator": "Protect your organisations’ AI services",
+          "headingPath": [
+            "Protect your organisations’ AI services"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "asd-risks-ai-misalignment-2026",
+      "sourceContentHash": "87e3040b098fdebeeae1dce0e479135f5ffcf1b9080c7e2216ba38233cd86ec1",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asd-risks-ai-misalignment-2026::risks-of-ai-misalignment-to-australian-organisat",
+          "anchorSlug": "risks-of-ai-misalignment-to-australian-organisat",
+          "locator": "Risks of AI misalignment to Australian organisations",
+          "headingPath": [
+            "Risks of AI misalignment to Australian organisations"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "asic-apra-resilience-at-frontier-ai-speed-2026",
+      "sourceContentHash": "9b8658e9da9dbd16cf52e92b1f8765ec1783a2f3046f812e11032594b25b4bd7",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asic-apra-resilience-at-frontier-ai-speed-2026::resilience-at-frontier-ai-speed-insights-from-th",
+          "anchorSlug": "resilience-at-frontier-ai-speed-insights-from-th",
+          "locator": "Resilience at Frontier AI Speed: Insights from the APRA-ASIC Industry Roundtables",
+          "headingPath": [
+            "Resilience at Frontier AI Speed: Insights from the APRA-ASIC Industry Roundtables"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "asic-market-integrity-rules-ai-trading-2026",
+      "sourceContentHash": "e7fa9e82e71022e776f0cbd92addc28d668d64b7d85223724c520e7b4f225dd6",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "asic-market-integrity-rules-ai-trading-2026::asic-market-integrity-rules-amendments-for-ai-en",
+          "anchorSlug": "asic-market-integrity-rules-amendments-for-ai-en",
+          "locator": "ASIC Market Integrity Rules amendments for AI-enabled and automated trading",
+          "headingPath": [
+            "ASIC Market Integrity Rules amendments for AI-enabled and automated trading"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "australian-framework-generative-ai-in-schools",
+      "sourceContentHash": "8575f43af1c06544006434e299219185c58aa35192a0ce7eddcc55574fda7fb3",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "australian-framework-generative-ai-in-schools::australian-framework-for-generative-artificial-i",
+          "anchorSlug": "australian-framework-for-generative-artificial-i",
+          "locator": "Australian Framework for Generative Artificial Intelligence (AI) in Schools",
+          "headingPath": [
+            "Australian Framework for Generative Artificial Intelligence (AI) in Schools"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "australias-ai-ethics-framework",
+      "sourceContentHash": "71b3cd1d51dec114287f2d86344a59d12681a45d698445c19d812f756a9af657",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "australias-ai-ethics-framework::australia-s-ai-ethics-principles",
+          "anchorSlug": "australia-s-ai-ethics-principles",
+          "locator": "Australia's AI Ethics Principles",
+          "headingPath": [
+            "Australia's AI Ethics Principles"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "automated-decision-making-ai-regulation-issues-paper",
+      "sourceContentHash": "449f18e3e29ac523efcb5f83658a9e49def8ce96faf76c9de8a3f1cf009feb22",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "automated-decision-making-ai-regulation-issues-paper::positioning-australia-as-a-leader-in-digital-eco",
+          "anchorSlug": "positioning-australia-as-a-leader-in-digital-eco",
+          "locator": "Positioning Australia as a leader in digital economy regulation — Automated Decision Making and AI Regulation",
+          "headingPath": [
+            "Positioning Australia as a leader in digital economy regulation — Automated Decision Making and AI Regulation"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "dta-ai-reference-architecture",
+      "sourceContentHash": "5b666aee92deaed420f29d07114cacccffb425897e73506eb3fc5ba72cee6835",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "dta-ai-reference-architecture::ai-reference-architecture",
+          "anchorSlug": "ai-reference-architecture",
+          "locator": "AI Reference Architecture",
+          "headingPath": [
+            "AI Reference Architecture"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "education-ministers-digital-detox-2026",
+      "sourceContentHash": "9ed810f5ded4cf4c90f6c59d8ef0b9d21138c1f6c2227f1f49469feaeeaf1ba7",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 2,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "education-ministers-digital-detox-2026::a-digital-detox-education-ministers-decisions-on",
+          "anchorSlug": "a-digital-detox-education-ministers-decisions-on",
+          "locator": "A Digital Detox: Education Ministers’ decisions on technology and generative AI in schools",
+          "headingPath": [
+            "A Digital Detox: Education Ministers’ decisions on technology and generative AI in schools"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "education-ministers-digital-detox-2026::a-digital-detox-education-ministers-decisions-on-2",
+          "anchorSlug": "a-digital-detox-education-ministers-decisions-on-2",
+          "locator": "A Digital Detox: Education Ministers’ decisions on technology and generative AI in schools",
+          "headingPath": [
+            "A Digital Detox: Education Ministers’ decisions on technology and generative AI in schools"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "esafety-genai-industry-codes",
+      "sourceContentHash": "42ba202256cb86c45120d1d39e36535da048641ee2edaa030702fb5ab1ac25f9",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "esafety-genai-industry-codes::online-safety-industry-codes-covering-generative",
+          "anchorSlug": "online-safety-industry-codes-covering-generative",
+          "locator": "Online safety industry codes covering generative AI and AI companions",
+          "headingPath": [
+            "Online safety industry codes covering generative AI and AI companions"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "expectations-data-centres-ai-infrastructure-2026",
+      "sourceContentHash": "e0824e047206520d2d599b82002a0745b90bb1c2948d794d03ce44a29ce7bb82",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "expectations-data-centres-ai-infrastructure-2026::expectations-of-data-centres-and-ai-infrastructu",
+          "anchorSlug": "expectations-of-data-centres-and-ai-infrastructu",
+          "locator": "Expectations of data centres and AI infrastructure developers",
+          "headingPath": [
+            "Expectations of data centres and AI infrastructure developers"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "family-court-ai-practice-direction",
+      "sourceContentHash": "66e676b4d5921228fef29b7969b06d62752362a1ec8612ddbb71dcb682245ba9",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "CC BY-ND 3.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "family-court-ai-practice-direction::fcfcoa-practice-direction-use-of-artificial-inte",
+          "anchorSlug": "fcfcoa-practice-direction-use-of-artificial-inte",
+          "locator": "FCFCOA Practice Direction — Use of Artificial Intelligence (PD-AI)",
+          "headingPath": [
+            "FCFCOA Practice Direction — Use of Artificial Intelligence (PD-AI)"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-ai-kill-switch-and-data-centre-control-bill-2026",
+      "sourceContentHash": "1f7734d1a8facfbaf392fc55d4f02f3dd480f6723a93e1915c458b19c22077ef",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "CC BY-NC-ND 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-ai-kill-switch-and-data-centre-control-bill-2026::ai-kill-switch-and-data-centre-control-bill-2026",
+          "anchorSlug": "ai-kill-switch-and-data-centre-control-bill-2026",
+          "locator": "AI Kill Switch and Data Centre Control Bill 2026",
+          "headingPath": [
+            "AI Kill Switch and Data Centre Control Bill 2026"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-court-gpn-ai",
+      "sourceContentHash": "3ea3f9b8c96454eeeceee3f67ab4fc8fe170b303f36381eafd892de01101ba22",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-court-gpn-ai::gpn-ai-use-of-generative-artificial-intelligence",
+          "anchorSlug": "gpn-ai-use-of-generative-artificial-intelligence",
+          "locator": "GPN-AI — Use of Generative Artificial Intelligence",
+          "headingPath": [
+            "GPN-AI — Use of Generative Artificial Intelligence"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-court-gpn-lip-ai",
+      "sourceContentHash": "8903d29026929406d007e0906b6e133519ca68a6546049c58c45d9ee058531be",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-court-gpn-lip-ai::litigants-in-person-practice-note-gpn-lip",
+          "anchorSlug": "litigants-in-person-practice-note-gpn-lip",
+          "locator": "Litigants in Person Practice Note (GPN-LIP)",
+          "headingPath": [
+            "Litigants in Person Practice Note (GPN-LIP)"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-criminal-code-amendment-deepfake-sexual-material-act-2024",
+      "sourceContentHash": "5c4e2dc4b6ccf7be081d54aab8acddb7d8c866ea8129d0f48c2275e20c2636da",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-criminal-code-amendment-deepfake-sexual-material-act-2024::criminal-code-amendment-deepfake-sexual-material",
+          "anchorSlug": "criminal-code-amendment-deepfake-sexual-material",
+          "locator": "Criminal Code Amendment (Deepfake Sexual Material) Act 2024",
+          "headingPath": [
+            "Criminal Code Amendment (Deepfake Sexual Material) Act 2024"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-online-safety-amendment-digital-duty-of-care-bill-2026",
+      "sourceContentHash": "ce61339ed67cbb14bdd0fbd32ccfa39908ad71e52d276ca2ccdb37849ffd97a5",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "CC BY-NC-ND 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-online-safety-amendment-digital-duty-of-care-bill-2026::online-safety-amendment-digital-duty-of-care-bil",
+          "anchorSlug": "online-safety-amendment-digital-duty-of-care-bil",
+          "locator": "Online Safety Amendment (Digital Duty of Care) Bill 2026",
+          "headingPath": [
+            "Online Safety Amendment (Digital Duty of Care) Bill 2026"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-online-safety-basic-online-safety-expectations-determination-2022",
+      "sourceContentHash": "c061bd82e674259fc0c10ba029e7c16b0b3f0c6261c9022b0d37cb314a6374ec",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-online-safety-basic-online-safety-expectations-determination-2022::online-safety-basic-online-safety-expectations-d",
+          "anchorSlug": "online-safety-basic-online-safety-expectations-d",
+          "locator": "Online Safety (Basic Online Safety Expectations) Determination 2022",
+          "headingPath": [
+            "Online Safety (Basic Online Safety Expectations) Determination 2022"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-online-safety-designated-internet-services-industry-standard-2024",
+      "sourceContentHash": "de0429579f0a7371c9c98756905fa4c783df373a7971ad17178500574727d041",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-online-safety-designated-internet-services-industry-standard-2024::online-safety-designated-internet-services-class",
+          "anchorSlug": "online-safety-designated-internet-services-class",
+          "locator": "Online Safety (Designated Internet Services—Class 1A and Class 1B Material) Industry Standard 2024",
+          "headingPath": [
+            "Online Safety (Designated Internet Services—Class 1A and Class 1B Material) Industry Standard 2024"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-online-safety-other-legislation-amendment-my-face-my-rights-bill-2025",
+      "sourceContentHash": "0f0cf060bf5df0ea7e64216713c8092fa38759ca062aaaa5260739a0e643d5a0",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "CC BY-NC-ND 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-online-safety-other-legislation-amendment-my-face-my-rights-bill-2025::online-safety-and-other-legislation-amendment-my",
+          "anchorSlug": "online-safety-and-other-legislation-amendment-my",
+          "locator": "Online Safety and Other Legislation Amendment (My Face, My Rights) Bill 2025",
+          "headingPath": [
+            "Online Safety and Other Legislation Amendment (My Face, My Rights) Bill 2025"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-online-safety-relevant-electronic-services-industry-standard-2024",
+      "sourceContentHash": "af123d07f0aeddcce2256c3159688da8f6f10641f2a0aef808c7469ebbafb26f",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-online-safety-relevant-electronic-services-industry-standard-2024::online-safety-relevant-electronic-services-class",
+          "anchorSlug": "online-safety-relevant-electronic-services-class",
+          "locator": "Online Safety (Relevant Electronic Services—Class 1A and Class 1B Material) Industry Standard 2024",
+          "headingPath": [
+            "Online Safety (Relevant Electronic Services—Class 1A and Class 1B Material) Industry Standard 2024"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "federal-privacy-and-other-legislation-amendment-act-2024",
+      "sourceContentHash": "17970bf12e0df01c2f88197417a4b118113f87d7f4ed87cd13b53f7be5b4e8e2",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "federal-privacy-and-other-legislation-amendment-act-2024::privacy-and-other-legislation-amendment-act-2024",
+          "anchorSlug": "privacy-and-other-legislation-amendment-act-2024",
+          "locator": "Privacy and Other Legislation Amendment Act 2024 — Schedule 1",
+          "headingPath": [
+            "Privacy and Other Legislation Amendment Act 2024"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "fwc-genai-guidance-note",
+      "sourceContentHash": "2715d2249a14946d6a931856b9c8adb5a3cf8fb4c5c8a68ef4a4f7073a378e55",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "fwc-genai-guidance-note::guidance-note-use-of-generative-artificial-intel",
+          "anchorSlug": "guidance-note-use-of-generative-artificial-intel",
+          "locator": "Guidance Note: Use of Generative Artificial Intelligence in Commission Cases",
+          "headingPath": [
+            "Guidance Note: Use of Generative Artificial Intelligence in Commission Cases"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "government-response-privacy-act-review-report",
+      "sourceContentHash": "6bb7ca79708249901950530a7b03fcc6af84925fc09e132461783983fa563ec4",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "government-response-privacy-act-review-report::government-response-to-the-privacy-act-review-re",
+          "anchorSlug": "government-response-to-the-privacy-act-review-re",
+          "locator": "Government Response to the Privacy Act Review Report",
+          "headingPath": [
+            "Government Response to the Privacy Act Review Report"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "guidance-for-ai-adoption",
+      "sourceContentHash": "a23da00b99819014897715988c3a6ab711ffc5be94d52db7dcf80e27cd3c6ba8",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "guidance-for-ai-adoption::guidance-for-ai-adoption",
+          "anchorSlug": "guidance-for-ai-adoption",
+          "locator": "Guidance for AI Adoption",
+          "headingPath": [
+            "Guidance for AI Adoption"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "implementation-plan-policy-responsible-use-ai-government-2025",
+      "sourceContentHash": "e75234753d1f3c1568b6ad9102100d5707b0daf77815816ac6af12fee0978180",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "implementation-plan-policy-responsible-use-ai-government-2025::artificial-intelligence-2025-implementation-plan",
+          "anchorSlug": "artificial-intelligence-2025-implementation-plan",
+          "locator": "Artificial intelligence | 2025 Implementation Plan",
+          "headingPath": [
+            "Artificial intelligence | 2025 Implementation Plan"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "national-ai-plan-2025",
+      "sourceContentHash": "f9212eef7aee92b0acfc77c1394146bf4388ccfa946d811121abb34ba5b93737",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "national-ai-plan-2025::national-ai-plan",
+          "anchorSlug": "national-ai-plan",
+          "locator": "National AI Plan",
+          "headingPath": [
+            "National AI Plan"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "national-framework-assurance-ai-government",
+      "sourceContentHash": "4b3a35e9e6480e15584c53d9637e91a7ca1a510670416fd4ce3d4754d5eaa100",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "national-framework-assurance-ai-government::national-framework-for-the-assurance-of-artifici",
+          "anchorSlug": "national-framework-for-the-assurance-of-artifici",
+          "locator": "National framework for the assurance of artificial intelligence in government",
+          "headingPath": [
+            "National framework for the assurance of artificial intelligence in government"
+          ],
+          "clauseKind": "governance"
+        }
+      ]
+    },
+    {
+      "policyId": "new-ai-frontier-cyber-threat-guidance-for-boards-of-director",
+      "sourceContentHash": "23d2a01bab5476d7f81ff7c14e80535938ec164ebcb7a4d7561699487632610a",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Not checked: site refuses Policai",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "new-ai-frontier-cyber-threat-guidance-for-boards-of-director::new-ai-frontier-cyber-threat-guidance-for-boards",
+          "anchorSlug": "new-ai-frontier-cyber-threat-guidance-for-boards",
+          "locator": "New AI frontier cyber threat guidance for boards of directors",
+          "headingPath": [
+            "New AI frontier cyber threat guidance for boards of directors"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-ai-operational-policy",
+      "sourceContentHash": "ab6aac49fdfd29bbe3b7f6a365501c0d79824a7a763344c082fc4ab8cc6d4475",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-ai-operational-policy::nsw-ai-operational-policy",
+          "anchorSlug": "nsw-ai-operational-policy",
+          "locator": "NSW AI Operational Policy",
+          "headingPath": [
+            "NSW AI Operational Policy"
+          ],
+          "clauseKind": "exception"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-ai-procurement-essentials",
+      "sourceContentHash": "1e692eb1c4aedf84573a86cfea784d93041e0efba7cf2c0aba03f7bbc879fdc1",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 3,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-ai-procurement-essentials::artificial-intelligence-ai-procurement-essential",
+          "anchorSlug": "artificial-intelligence-ai-procurement-essential",
+          "locator": "Artificial intelligence (AI) procurement essentials",
+          "headingPath": [
+            "Artificial intelligence (AI) procurement essentials"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "nsw-ai-procurement-essentials::artificial-intelligence-ai-procurement-essential-2",
+          "anchorSlug": "artificial-intelligence-ai-procurement-essential-2",
+          "locator": "Artificial intelligence (AI) procurement essentials",
+          "headingPath": [
+            "Artificial intelligence (AI) procurement essentials"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "nsw-ai-procurement-essentials::artificial-intelligence-ai-procurement-essential-3",
+          "anchorSlug": "artificial-intelligence-ai-procurement-essential-3",
+          "locator": "Artificial intelligence (AI) procurement essentials",
+          "headingPath": [
+            "Artificial intelligence (AI) procurement essentials"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-artificial-intelligence-assessment-framework",
+      "sourceContentHash": "e91bf00aad4e907f07302c07f7d657ca938df70a64b60cfdf68d4583cf1b3cdd",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-artificial-intelligence-assessment-framework::nsw-ai-assessment-framework",
+          "anchorSlug": "nsw-ai-assessment-framework",
+          "locator": "NSW AI Assessment Framework",
+          "headingPath": [
+            "NSW AI Assessment Framework"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-district-court-genai-practice-note",
+      "sourceContentHash": "ebdf82f866f587516787eff5a13c59b279afc57ba62a9615fc6d3354c5656987",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-district-court-genai-practice-note::district-court-general-practice-note-2-generativ",
+          "anchorSlug": "district-court-general-practice-note-2-generativ",
+          "locator": "District Court General Practice Note 2 — Generative AI Practice Note",
+          "headingPath": [
+            "District Court General Practice Note 2 — Generative AI Practice Note"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-electoral-legislation-amendment-elections-act-2026",
+      "sourceContentHash": "84844e580712abc37da7b6b42b4063d68e79f432967b5f122f08a20b637745b0",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-electoral-legislation-amendment-elections-act-2026::electoral-legislation-amendment-elections-act-20",
+          "anchorSlug": "electoral-legislation-amendment-elections-act-20",
+          "locator": "Electoral Legislation Amendment (Elections) Act 2026 — Schedule 1",
+          "headingPath": [
+            "Electoral Legislation Amendment (Elections) Act 2026"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-identifying-ai-guidance",
+      "sourceContentHash": "c50e5054fd4c9ee6f7f6183ef8919b6e913881d5073142d807f2f7b43d37c13b",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-identifying-ai-guidance::identifying-ai",
+          "anchorSlug": "identifying-ai",
+          "locator": "Identifying AI",
+          "headingPath": [
+            "Identifying AI"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-irc-practice-note-33-genai",
+      "sourceContentHash": "e97652ed1b4b4a41d4d91fc8dee9175a5b77a0290eff42f60b199c1964d47fc8",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-irc-practice-note-33-genai::practice-note-no-33-use-of-generative-artificial",
+          "anchorSlug": "practice-note-no-33-use-of-generative-artificial",
+          "locator": "Practice Note No 33 — Use of Generative Artificial Intelligence (Gen AI)",
+          "headingPath": [
+            "Practice Note No 33 — Use of Generative Artificial Intelligence (Gen AI)"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-judicial-gen-ai-guidelines",
+      "sourceContentHash": "044419c46de275247f265f3d53036b2178c94939a77f43c398a633e05999d4ee",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-judicial-gen-ai-guidelines::guidelines-for-new-south-wales-judges-in-respect",
+          "anchorSlug": "guidelines-for-new-south-wales-judges-in-respect",
+          "locator": "Guidelines for New South Wales Judges in respect of Use of Generative AI",
+          "headingPath": [
+            "Guidelines for New South Wales Judges in respect of Use of Generative AI"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-lec-practice-note-genai",
+      "sourceContentHash": "d8e2da9c5b74f1d09435de7ac8c75d60ef9584a6d21b2e74de6d442131226aa8",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-lec-practice-note-genai::land-and-environment-court-practice-note-use-of-",
+          "anchorSlug": "land-and-environment-court-practice-note-use-of-",
+          "locator": "Land and Environment Court Practice Note — Use of Generative Artificial Intelligence (Gen AI)",
+          "headingPath": [
+            "Land and Environment Court Practice Note — Use of Generative Artificial Intelligence (Gen AI)"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-local-court-practice-note-genai",
+      "sourceContentHash": "88cb86d71bfe7f53dc757383692f4245257b502ffe0d3da02280dfc757ec77d2",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-local-court-practice-note-genai::local-court-practice-note-generative-artificial-",
+          "anchorSlug": "local-court-practice-note-generative-artificial-",
+          "locator": "Local Court Practice Note — Generative Artificial Intelligence",
+          "headingPath": [
+            "Local Court Practice Note — Generative Artificial Intelligence"
+          ],
+          "clauseKind": "scope"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-ncat-procedural-direction-7-genai",
+      "sourceContentHash": "16166188601235ed6a416d6e1354e0960301995a6b484ceab52f365d59178e97",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 2,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-ncat-procedural-direction-7-genai::ncat-procedural-direction-7-use-of-generative-ar",
+          "anchorSlug": "ncat-procedural-direction-7-use-of-generative-ar",
+          "locator": "NCAT Procedural Direction 7 — Use of Generative Artificial Intelligence (Gen AI) (part 1)",
+          "headingPath": [
+            "NCAT Procedural Direction 7 — Use of Generative Artificial Intelligence (Gen AI)"
+          ],
+          "clauseKind": "exception"
+        },
+        {
+          "chunkId": "nsw-ncat-procedural-direction-7-genai::ncat-procedural-direction-7-use-of-generative-ar-2",
+          "anchorSlug": "ncat-procedural-direction-7-use-of-generative-ar-2",
+          "locator": "NCAT Procedural Direction 7 — Use of Generative Artificial Intelligence (Gen AI) (part 2)",
+          "headingPath": [
+            "NCAT Procedural Direction 7 — Use of Generative Artificial Intelligence (Gen AI)"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-nesa-stage-6-take-home-assessment-ai-rules",
+      "sourceContentHash": "fae8545d8ca4d6d2681af71387d214a2424fab03d56b764a306744331094a61a",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-nesa-stage-6-take-home-assessment-ai-rules::nesa-stage-6-take-home-assessment-and-generative",
+          "anchorSlug": "nesa-stage-6-take-home-assessment-and-generative",
+          "locator": "NESA Stage 6 take-home assessment and generative AI rules",
+          "headingPath": [
+            "NESA Stage 6 take-home assessment and generative AI rules"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-pic-procedural-direction-pic13-genai",
+      "sourceContentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-pic-procedural-direction-pic13-genai::procedural-direction-pic13-use-of-generative-art",
+          "anchorSlug": "procedural-direction-pic13-use-of-generative-art",
+          "locator": "Procedural Direction PIC13 — Use of Generative Artificial Intelligence",
+          "headingPath": [
+            "Procedural Direction PIC13 — Use of Generative Artificial Intelligence"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-responsible-ai-guidance",
+      "sourceContentHash": "df3a0cccc5bc8d640c28927ba614535c239b783e280c46daf0f9fab8b8a8fc57",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 2,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-responsible-ai-guidance::understanding-responsibilities-in-ai-practices",
+          "anchorSlug": "understanding-responsibilities-in-ai-practices",
+          "locator": "Understanding Responsibilities in AI Practices",
+          "headingPath": [
+            "Understanding Responsibilities in AI Practices"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "nsw-responsible-ai-guidance::understanding-responsibilities-in-ai-practices-2",
+          "anchorSlug": "understanding-responsibilities-in-ai-practices-2",
+          "locator": "Understanding Responsibilities in AI Practices",
+          "headingPath": [
+            "Understanding Responsibilities in AI Practices"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "nsw-supreme-court-sc-gen-23",
+      "sourceContentHash": "8e87e71ecfcd9d3ada6cd1cf3ec8b3abd36e9dd2f51e68cc5c649db6eb01bbab",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nsw-supreme-court-sc-gen-23::sc-gen-23-use-of-artificial-intelligence-in-cour",
+          "anchorSlug": "sc-gen-23-use-of-artificial-intelligence-in-cour",
+          "locator": "SC Gen 23 — Use of Artificial Intelligence in Court Proceedings",
+          "headingPath": [
+            "SC Gen 23 — Use of Artificial Intelligence in Court Proceedings"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "nt-artificial-intelligence-assurance-framework",
+      "sourceContentHash": "4815d228196159377db31c72d06bbb513aadcf79b8a9caacb02a5fdeae349730",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "nt-artificial-intelligence-assurance-framework::artificial-intelligence-assurance-framework",
+          "anchorSlug": "artificial-intelligence-assurance-framework",
+          "locator": "Artificial Intelligence Assurance Framework",
+          "headingPath": [
+            "Artificial Intelligence Assurance Framework"
+          ],
+          "clauseKind": "governance"
+        }
+      ]
+    },
+    {
+      "policyId": "oaic-app-1-7-adm-transparency-guidance",
+      "sourceContentHash": "a6b01db6ba23d8d261250dce50d26bcfdd3ba994a9d822786fa20b63aa0dc206",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "oaic-app-1-7-adm-transparency-guidance::oaic-guidance-on-app-1-7-1-9-transparency-for-au",
+          "anchorSlug": "oaic-guidance-on-app-1-7-1-9-transparency-for-au",
+          "locator": "OAIC guidance on APP 1.7–1.9 transparency for automated decision-making",
+          "headingPath": [
+            "OAIC guidance on APP 1.7–1.9 transparency for automated decision-making"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "oaic-guidance-commercial-ai-products",
+      "sourceContentHash": "86c9e669f71a18ff40c41c5ed1390bc3ec1aa3cacdd491dd218d5475b8952114",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "oaic-guidance-commercial-ai-products::oaic-guidance-on-privacy-and-the-use-of-commerci",
+          "anchorSlug": "oaic-guidance-on-privacy-and-the-use-of-commerci",
+          "locator": "OAIC guidance on privacy and the use of commercially available AI products",
+          "headingPath": [
+            "OAIC guidance on privacy and the use of commercially available AI products"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "oaic-guidance-developing-training-genai",
+      "sourceContentHash": "2585ef9f84072a2201612b677ad671081aa8d953d08a7715d62ba3361bf78086",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "oaic-guidance-developing-training-genai::oaic-guidance-on-privacy-and-developing-and-trai",
+          "anchorSlug": "oaic-guidance-on-privacy-and-developing-and-trai",
+          "locator": "OAIC guidance on privacy and developing and training generative AI models",
+          "headingPath": [
+            "OAIC guidance on privacy and developing and training generative AI models"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "pmc-ai-infrastructure-consultation-2026",
+      "sourceContentHash": "4772b2a6ba2d2cd68f8e14ee19163cd9c88435d654be1a578adedf87f334b648",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "pmc-ai-infrastructure-consultation-2026::getting-it-right-building-ai-infrastructure-that",
+          "anchorSlug": "getting-it-right-building-ai-infrastructure-that",
+          "locator": "Getting it right: Building AI infrastructure that works for Australia",
+          "headingPath": [
+            "Getting it right: Building AI infrastructure that works for Australia"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "pmc-rapid-review-ai-driven-cyber-incident-2026",
+      "sourceContentHash": "72e04c0756d8b67c3f4238504bf48220ac63e8c1281e0f60791f219631430391",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "pmc-rapid-review-ai-driven-cyber-incident-2026::rapid-review-into-australian-government-arrangem",
+          "anchorSlug": "rapid-review-into-australian-government-arrangem",
+          "locator": "Rapid review into Australian Government arrangements for an AI-driven cyber incident",
+          "headingPath": [
+            "Rapid review into Australian Government arrangements for an AI-driven cyber incident"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "policy-responsible-use-ai-government-v2",
+      "sourceContentHash": "f17696ba41d95b102e214ea9eccafa33ad3f2a469b8b4132bc7349efdf2635d4",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "policy-responsible-use-ai-government-v2::policy-for-the-responsible-use-of-ai-in-governme",
+          "anchorSlug": "policy-for-the-responsible-use-of-ai-in-governme",
+          "locator": "Policy for the Responsible Use of AI in Government",
+          "headingPath": [
+            "Policy for the Responsible Use of AI in Government"
+          ],
+          "clauseKind": "scope"
+        }
+      ]
+    },
+    {
+      "policyId": "qld-courts-genai-guidelines-judicial-officers",
+      "sourceContentHash": "b9dc819137b1f5fe0385415b299bcaf4c2b05b2f13a10ac637fe48d77a81c736",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "qld-courts-genai-guidelines-judicial-officers::the-use-of-generative-ai-guidelines-for-judicial",
+          "anchorSlug": "the-use-of-generative-ai-guidelines-for-judicial",
+          "locator": "The Use of Generative AI — Guidelines for Judicial Officers",
+          "headingPath": [
+            "The Use of Generative AI — Guidelines for Judicial Officers"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "qld-courts-genai-guidelines-non-lawyers",
+      "sourceContentHash": "fd9a288e119f57051f998c1aa5a63c2acf5f6cf0339ce1e127afdab25d8a7c2b",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "qld-courts-genai-guidelines-non-lawyers::the-use-of-generative-artificial-intelligence-ai",
+          "anchorSlug": "the-use-of-generative-artificial-intelligence-ai",
+          "locator": "The Use of Generative Artificial Intelligence (AI) — Guidelines for Responsible Use by Non-Lawyers",
+          "headingPath": [
+            "The Use of Generative Artificial Intelligence (AI) — Guidelines for Responsible Use by Non-Lawyers"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "qld-district-court-practice-direction-12-2025",
+      "sourceContentHash": "f41471f855f554cd076ef194dc3653fc7288b3b332d6db842d33de9f25bbabe4",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "qld-district-court-practice-direction-12-2025::district-court-practice-direction-number-12-of-2",
+          "anchorSlug": "district-court-practice-direction-number-12-of-2",
+          "locator": "District Court Practice Direction Number 12 of 2025 — Accuracy of References in Submissions",
+          "headingPath": [
+            "District Court Practice Direction Number 12 of 2025 — Accuracy of References in Submissions"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "qld-land-court-practice-direction-4-2025",
+      "sourceContentHash": "f02ad68c3f951a33e716378a3fcf0c345adf3daa1bbd76907a11ad6e8934ff26",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "qld-land-court-practice-direction-4-2025::land-court-practice-direction-4-of-2025-accuracy",
+          "anchorSlug": "land-court-practice-direction-4-of-2025-accuracy",
+          "locator": "Land Court Practice Direction 4 of 2025 — Accuracy of References in Submissions",
+          "headingPath": [
+            "Land Court Practice Direction 4 of 2025 — Accuracy of References in Submissions"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "qld-planning-environment-court-practice-direction-7-2025",
+      "sourceContentHash": "d74c26b3b50adfd198ea3cb5d7cff45f54d72fe5bce4a109f76c2503a3c4c462",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "qld-planning-environment-court-practice-direction-7-2025::planning-and-environment-court-practice-directio",
+          "anchorSlug": "planning-and-environment-court-practice-directio",
+          "locator": "Planning and Environment Court Practice Direction Number 7 of 2025 — Accuracy of References in Submissions",
+          "headingPath": [
+            "Planning and Environment Court Practice Direction Number 7 of 2025 — Accuracy of References in Submissions"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "qld-qcat-practice-direction-10-2025",
+      "sourceContentHash": "17a2b32761ea0b74d6e2216f5e199612c7c5516e698574adac576c712b1cd739",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "All rights reserved",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "qld-qcat-practice-direction-10-2025::qcat-practice-direction-no-10-of-2025-accuracy-o",
+          "anchorSlug": "qcat-practice-direction-no-10-of-2025-accuracy-o",
+          "locator": "QCAT Practice Direction No 10 of 2025 — Accuracy of References in Submissions",
+          "headingPath": [
+            "QCAT Practice Direction No 10 of 2025 — Accuracy of References in Submissions"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "qld-supreme-court-ai-practice-direction",
+      "sourceContentHash": "400251380baf927c289d6c8e974b5d330b160904260f47b968670ccabc4b8a72",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "qld-supreme-court-ai-practice-direction::practice-direction-5-of-2025-accuracy-of-referen",
+          "anchorSlug": "practice-direction-5-of-2025-accuracy-of-referen",
+          "locator": "Practice Direction 5 of 2025 - Accuracy of References in Submissions",
+          "headingPath": [
+            "Practice Direction 5 of 2025 - Accuracy of References in Submissions"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "qld-supreme-court-practice-direction-14-2024-expert-evidence",
+      "sourceContentHash": "9da8c29accdc0805573d22b07815011f8d9abcce484c27bc22582b6ef707fee8",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "qld-supreme-court-practice-direction-14-2024-expert-evidence::supreme-court-practice-direction-number-14-of-20",
+          "anchorSlug": "supreme-court-practice-direction-number-14-of-20",
+          "locator": "Supreme Court Practice Direction Number 14 of 2024 — Expert Evidence in Criminal Proceedings (Other than Sentences)",
+          "headingPath": [
+            "Supreme Court Practice Direction Number 14 of 2024 — Expert Evidence in Criminal Proceedings (Other than Sentences)"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "queensland-ai-governance-policy",
+      "sourceContentHash": "f80962af801d5af96b5e8d637271e83df2e9e2ee0309a4dfb8e5d6474cc1fbd2",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "queensland-ai-governance-policy::artificial-intelligence-governance-policy",
+          "anchorSlug": "artificial-intelligence-governance-policy",
+          "locator": "Artificial intelligence governance policy",
+          "headingPath": [
+            "Artificial intelligence governance policy"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "queensland-foundational-ai-risk-assessment-guideline",
+      "sourceContentHash": "de40b17f5916ff8369ca0e4c1e13db5259ce95ede4aef31db45435f1af78a961",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::foundational-artificial-intelligence-risk-assess",
+          "anchorSlug": "foundational-artificial-intelligence-risk-assess",
+          "locator": "Foundational artificial intelligence risk assessment guideline",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "queensland-use-of-generative-ai-in-government",
+      "sourceContentHash": "3d5e72739bb3fe7ae8bd7bc456766292a664472190e2c46cb8cfbaed5d60f0a8",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "queensland-use-of-generative-ai-in-government::use-of-generative-ai-in-government",
+          "anchorSlug": "use-of-generative-ai-in-government",
+          "locator": "Use of generative AI in government",
+          "headingPath": [
+            "Use of generative AI in government"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "sa-ai-for-better-government-discussion-paper",
+      "sourceContentHash": "639c1d415808a6e1ec51b8aa481e9a3cb82ac55eb1f7e2d150e110346b915979",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "sa-ai-for-better-government-discussion-paper::an-artificial-intelligence-strategy-for-the-sout",
+          "anchorSlug": "an-artificial-intelligence-strategy-for-the-sout",
+          "locator": "An artificial intelligence strategy for the South Australian Government",
+          "headingPath": [
+            "An artificial intelligence strategy for the South Australian Government"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "sa-artificial-intelligence-ethics-policy",
+      "sourceContentHash": "03b6ff4249d686e98f4d09766eab493dabf4f02c88c596380119756f276e8a6f",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "sa-artificial-intelligence-ethics-policy::artificial-intelligence-ethics-policy",
+          "anchorSlug": "artificial-intelligence-ethics-policy",
+          "locator": "Artificial Intelligence Ethics Policy",
+          "headingPath": [
+            "Artificial Intelligence Ethics Policy"
+          ],
+          "clauseKind": "scope"
+        }
+      ]
+    },
+    {
+      "policyId": "sa-courts-gen-ai-self-represented-info",
+      "sourceContentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "All rights reserved",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "sa-courts-gen-ai-self-represented-info::information-for-self-represented-litigants-regar",
+          "anchorSlug": "information-for-self-represented-litigants-regar",
+          "locator": "Information for self-represented litigants regarding the use of Generative artificial intelligence in litigation",
+          "headingPath": [
+            "Information for self-represented litigants regarding the use of Generative artificial intelligence in litigation"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "sa-courts-genai-guidelines",
+      "sourceContentHash": "6438901d0c9513b7cbd94ac3d25e65ef50bbea472cd85ce40124fff38225a81b",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "All rights reserved",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "sa-courts-genai-guidelines::guidelines-for-the-use-of-generative-ai-in-south",
+          "anchorSlug": "guidelines-for-the-use-of-generative-ai-in-south",
+          "locator": "Guidelines for the use of Generative AI in South Australian courts",
+          "headingPath": [
+            "Guidelines for the use of Generative AI in South Australian courts"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "sa-electoral-ai-generated-advertisements",
+      "sourceContentHash": "84f0b942eebc7f1256cf96fcd82ddd5556d0001f53bdaa38b6a1f860eb112dce",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "sa-electoral-ai-generated-advertisements::electoral-miscellaneous-amendment-act-2024-ai-ge",
+          "anchorSlug": "electoral-miscellaneous-amendment-act-2024-ai-ge",
+          "locator": "Electoral (Miscellaneous) Amendment Act 2024 — AI-generated electoral advertisements — Section 32",
+          "headingPath": [
+            "Electoral (Miscellaneous) Amendment Act 2024 — AI-generated electoral advertisements"
+          ],
+          "clauseKind": "exception"
+        }
+      ]
+    },
+    {
+      "policyId": "sa-guideline-use-of-generative-ai-and-llm-tools",
+      "sourceContentHash": "61d74ef98a688b9a67bd1eabfec6b40c29cdd8576ec8b04d04c32f998a1fcc6c",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "sa-guideline-use-of-generative-ai-and-llm-tools::guideline-for-the-use-of-generative-artificial-i",
+          "anchorSlug": "guideline-for-the-use-of-generative-artificial-i",
+          "locator": "Guideline for the use of Generative Artificial Intelligence and Large Language Model Tools",
+          "headingPath": [
+            "Guideline for the use of Generative Artificial Intelligence and Large Language Model Tools"
+          ],
+          "clauseKind": "scope"
+        }
+      ]
+    },
+    {
+      "policyId": "sa-summary-offences-ai-generated-depictions",
+      "sourceContentHash": "6a503b2e0ce6684bf15635c6ae1804bc3a7383237e97a04f47dce4f6d0150748",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "sa-summary-offences-ai-generated-depictions::summary-offences-humiliating-degrading-or-invasi",
+          "anchorSlug": "summary-offences-humiliating-degrading-or-invasi",
+          "locator": "Summary Offences (Humiliating, Degrading or Invasive Depictions) Amendment Act 2025",
+          "headingPath": [
+            "Summary Offences (Humiliating, Degrading or Invasive Depictions) Amendment Act 2025"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "safe-and-responsible-ai-australia-proposals-paper",
+      "sourceContentHash": "f98e90a8940dd19aecabc70cfba261efcacbbb9a9b507c88b2d1921d5ca81106",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "safe-and-responsible-ai-australia-proposals-paper::introducing-mandatory-guardrails-for-ai-in-high-",
+          "anchorSlug": "introducing-mandatory-guardrails-for-ai-in-high-",
+          "locator": "Introducing mandatory guardrails for AI in high-risk settings: proposals paper",
+          "headingPath": [
+            "Introducing mandatory guardrails for AI in high-risk settings: proposals paper"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "tas-guidance-for-the-use-of-artificial-intelligence-in-government",
+      "sourceContentHash": "6f9a8baefb397941b8defdcf7d433458d5bfcc4114e3c523362f882eca29e628",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "tas-guidance-for-the-use-of-artificial-intelligence-in-government::guidance-for-the-use-of-artificial-intelligence-",
+          "anchorSlug": "guidance-for-the-use-of-artificial-intelligence-",
+          "locator": "Guidance for the use of artificial intelligence in Tasmanian Government",
+          "headingPath": [
+            "Guidance for the use of artificial intelligence in Tasmanian Government"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "tas-supreme-court-ai-guidelines-2026",
+      "sourceContentHash": "8d4b2d5d6d616db124bbd9587ed34615cdc0147f0db31e63d709976efa19f4b7",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "tas-supreme-court-ai-guidelines-2026::guidelines-for-the-use-of-generative-artificial-",
+          "anchorSlug": "guidelines-for-the-use-of-generative-artificial-",
+          "locator": "Guidelines for the Use of Generative Artificial Intelligence",
+          "headingPath": [
+            "Guidelines for the Use of Generative Artificial Intelligence"
+          ],
+          "clauseKind": "exception"
+        }
+      ]
+    },
+    {
+      "policyId": "vic-county-court-judicial-ai-guidelines",
+      "sourceContentHash": "080410f7f572d1fb1a331fb3048ae04bb858a268717c912942f2600bd32a729f",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "vic-county-court-judicial-ai-guidelines::guidelines-the-use-of-artificial-intelligence-by",
+          "anchorSlug": "guidelines-the-use-of-artificial-intelligence-by",
+          "locator": "Guidelines: The Use of Artificial Intelligence by Judicial Officers (County Court of Victoria)",
+          "headingPath": [
+            "Guidelines: The Use of Artificial Intelligence by Judicial Officers (County Court of Victoria)"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "vic-county-court-pnccv-1-2026",
+      "sourceContentHash": "1177d0ce865a13d6f02144b2e94c0f5f91b756b479cbd44d3d05702fb3a5c8bf",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "vic-county-court-pnccv-1-2026::pnccv-1-2026-the-use-of-artificial-intelligence-",
+          "anchorSlug": "pnccv-1-2026-the-use-of-artificial-intelligence-",
+          "locator": "PNCCV 1-2026 — The Use of Artificial Intelligence by Court Users",
+          "headingPath": [
+            "PNCCV 1-2026 — The Use of Artificial Intelligence by Court Users"
+          ],
+          "clauseKind": "scope"
+        }
+      ]
+    },
+    {
+      "policyId": "vic-ovic-enterprise-generative-ai-guidance",
+      "sourceContentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 9,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "vic-ovic-enterprise-generative-ai-guidance::use-of-enterprise-generative-ai-tools-in-the-vic",
+          "anchorSlug": "use-of-enterprise-generative-ai-tools-in-the-vic",
+          "locator": "Use of enterprise Generative AI tools in the Victorian public sector (part 1)",
+          "headingPath": [
+            "Use of enterprise Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "vic-ovic-enterprise-generative-ai-guidance::use-of-enterprise-generative-ai-tools-in-the-vic-2",
+          "anchorSlug": "use-of-enterprise-generative-ai-tools-in-the-vic-2",
+          "locator": "Use of enterprise Generative AI tools in the Victorian public sector (part 2)",
+          "headingPath": [
+            "Use of enterprise Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "prohibition"
+        },
+        {
+          "chunkId": "vic-ovic-enterprise-generative-ai-guidance::use-of-enterprise-generative-ai-tools-in-the-vic-3",
+          "anchorSlug": "use-of-enterprise-generative-ai-tools-in-the-vic-3",
+          "locator": "Use of enterprise Generative AI tools in the Victorian public sector (part 3)",
+          "headingPath": [
+            "Use of enterprise Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "prohibition"
+        },
+        {
+          "chunkId": "vic-ovic-enterprise-generative-ai-guidance::use-of-enterprise-generative-ai-tools-in-the-vic-4",
+          "anchorSlug": "use-of-enterprise-generative-ai-tools-in-the-vic-4",
+          "locator": "Use of enterprise Generative AI tools in the Victorian public sector — Paragraph 10 (part 4)",
+          "headingPath": [
+            "Use of enterprise Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "prohibition"
+        },
+        {
+          "chunkId": "vic-ovic-enterprise-generative-ai-guidance::use-of-enterprise-generative-ai-tools-in-the-vic-5",
+          "anchorSlug": "use-of-enterprise-generative-ai-tools-in-the-vic-5",
+          "locator": "Use of enterprise Generative AI tools in the Victorian public sector (part 5)",
+          "headingPath": [
+            "Use of enterprise Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "prohibition"
+        },
+        {
+          "chunkId": "vic-ovic-enterprise-generative-ai-guidance::use-of-enterprise-generative-ai-tools-in-the-vic-6",
+          "anchorSlug": "use-of-enterprise-generative-ai-tools-in-the-vic-6",
+          "locator": "Use of enterprise Generative AI tools in the Victorian public sector (part 6)",
+          "headingPath": [
+            "Use of enterprise Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "vic-ovic-enterprise-generative-ai-guidance::use-of-enterprise-generative-ai-tools-in-the-vic-7",
+          "anchorSlug": "use-of-enterprise-generative-ai-tools-in-the-vic-7",
+          "locator": "Use of enterprise Generative AI tools in the Victorian public sector (part 7)",
+          "headingPath": [
+            "Use of enterprise Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "vic-ovic-enterprise-generative-ai-guidance::use-of-enterprise-generative-ai-tools-in-the-vic-8",
+          "anchorSlug": "use-of-enterprise-generative-ai-tools-in-the-vic-8",
+          "locator": "Use of enterprise Generative AI tools in the Victorian public sector (part 8)",
+          "headingPath": [
+            "Use of enterprise Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "obligation"
+        },
+        {
+          "chunkId": "vic-ovic-enterprise-generative-ai-guidance::use-of-enterprise-generative-ai-tools-in-the-vic-9",
+          "anchorSlug": "use-of-enterprise-generative-ai-tools-in-the-vic-9",
+          "locator": "Use of enterprise Generative AI tools in the Victorian public sector (part 9)",
+          "headingPath": [
+            "Use of enterprise Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "vic-ovic-public-generative-ai-guidance",
+      "sourceContentHash": "f6a64e4609f4d294176e3f169dd9716e12e0ff5039372dc779cfc312d5df276f",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 5,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "vic-ovic-public-generative-ai-guidance::use-of-publicly-available-generative-ai-tools-in",
+          "anchorSlug": "use-of-publicly-available-generative-ai-tools-in",
+          "locator": "Use of publicly available Generative AI tools in the Victorian public sector (part 1)",
+          "headingPath": [
+            "Use of publicly available Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "vic-ovic-public-generative-ai-guidance::use-of-publicly-available-generative-ai-tools-in-2",
+          "anchorSlug": "use-of-publicly-available-generative-ai-tools-in-2",
+          "locator": "Use of publicly available Generative AI tools in the Victorian public sector (part 2)",
+          "headingPath": [
+            "Use of publicly available Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "vic-ovic-public-generative-ai-guidance::use-of-publicly-available-generative-ai-tools-in-3",
+          "anchorSlug": "use-of-publicly-available-generative-ai-tools-in-3",
+          "locator": "Use of publicly available Generative AI tools in the Victorian public sector (part 3)",
+          "headingPath": [
+            "Use of publicly available Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "vic-ovic-public-generative-ai-guidance::use-of-publicly-available-generative-ai-tools-in-4",
+          "anchorSlug": "use-of-publicly-available-generative-ai-tools-in-4",
+          "locator": "Use of publicly available Generative AI tools in the Victorian public sector (part 4)",
+          "headingPath": [
+            "Use of publicly available Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "vic-ovic-public-generative-ai-guidance::use-of-publicly-available-generative-ai-tools-in-5",
+          "anchorSlug": "use-of-publicly-available-generative-ai-tools-in-5",
+          "locator": "Use of publicly available Generative AI tools in the Victorian public sector (part 5)",
+          "headingPath": [
+            "Use of publicly available Generative AI tools in the Victorian public sector"
+          ],
+          "clauseKind": "exception"
+        }
+      ]
+    },
+    {
+      "policyId": "vic-supreme-court-ai-guidelines",
+      "sourceContentHash": "57b63b3263985ecdbc3544e10527372a4e657973bd76091045dd9a12a57c7a08",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 2,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "vic-supreme-court-ai-guidelines::guidelines-for-litigants-responsible-use-of-arti",
+          "anchorSlug": "guidelines-for-litigants-responsible-use-of-arti",
+          "locator": "Guidelines for Litigants: Responsible Use of Artificial Intelligence in Litigation (part 1)",
+          "headingPath": [
+            "Guidelines for Litigants: Responsible Use of Artificial Intelligence in Litigation"
+          ],
+          "clauseKind": "prohibition"
+        },
+        {
+          "chunkId": "vic-supreme-court-ai-guidelines::guidelines-for-litigants-responsible-use-of-arti-2",
+          "anchorSlug": "guidelines-for-litigants-responsible-use-of-arti-2",
+          "locator": "Guidelines for Litigants: Responsible Use of Artificial Intelligence in Litigation (part 2)",
+          "headingPath": [
+            "Guidelines for Litigants: Responsible Use of Artificial Intelligence in Litigation"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "vic-supreme-court-ai-guidelines-judicial-officers",
+      "sourceContentHash": "f609f3d5331057376c92a79e17743eace5bedeafb4f892b3d360f89169b96e6b",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "vic-supreme-court-ai-guidelines-judicial-officers::guidelines-the-use-of-artificial-intelligence-by",
+          "anchorSlug": "guidelines-the-use-of-artificial-intelligence-by",
+          "locator": "Guidelines: The Use of Artificial Intelligence by Judicial Officers",
+          "headingPath": [
+            "Guidelines: The Use of Artificial Intelligence by Judicial Officers"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    },
+    {
+      "policyId": "vic-supreme-court-sc-gen-25",
+      "sourceContentHash": "02378834e8aedeac841e030150ff0fa66954890317413f8fc257ef46af0dd477",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "vic-supreme-court-sc-gen-25::practice-note-sc-gen-25-use-of-artificial-intell",
+          "anchorSlug": "practice-note-sc-gen-25-use-of-artificial-intell",
+          "locator": "Practice Note SC GEN 25 — Use of Artificial Intelligence by Court Users",
+          "headingPath": [
+            "Practice Note SC GEN 25 — Use of Artificial Intelligence by Court Users"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "vic-vcat-pnvcat-11-genai",
+      "sourceContentHash": "e8ddb193be361e8d367637877430eee59fa75814a3b6a9e2dd080f3e31a34339",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "vic-vcat-pnvcat-11-genai::practice-note-pnvcat-11-use-of-generative-artifi",
+          "anchorSlug": "practice-note-pnvcat-11-use-of-generative-artifi",
+          "locator": "Practice Note PNVCAT 11 — Use of Generative Artificial Intelligence",
+          "headingPath": [
+            "Practice Note PNVCAT 11 — Use of Generative Artificial Intelligence"
+          ],
+          "clauseKind": "exception"
+        }
+      ]
+    },
+    {
+      "policyId": "victoria-ai-recordkeeping-guidance",
+      "sourceContentHash": "af360ec1cb4cadd9b274587134f8eeda59f62264376643e2513c64676d63c25f",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 3,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "victoria-ai-recordkeeping-guidance::artificial-intelligence-ai",
+          "anchorSlug": "artificial-intelligence-ai",
+          "locator": "Artificial Intelligence (AI)",
+          "headingPath": [
+            "Artificial Intelligence (AI)"
+          ],
+          "clauseKind": "background"
+        },
+        {
+          "chunkId": "victoria-ai-recordkeeping-guidance::artificial-intelligence-ai-2",
+          "anchorSlug": "artificial-intelligence-ai-2",
+          "locator": "Artificial Intelligence (AI)",
+          "headingPath": [
+            "Artificial Intelligence (AI)"
+          ],
+          "clauseKind": "obligation"
+        },
+        {
+          "chunkId": "victoria-ai-recordkeeping-guidance::artificial-intelligence-ai-3",
+          "anchorSlug": "artificial-intelligence-ai-3",
+          "locator": "Artificial Intelligence (AI)",
+          "headingPath": [
+            "Artificial Intelligence (AI)"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "victoria-genai-guideline-vps",
+      "sourceContentHash": "d1c1a6106b2aa2ace73c411d87ba2601c113fcc492c2f7f173379905c966c1ba",
+      "reproductionTier": "verbatim_full",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "victoria-genai-guideline-vps::administrative-guideline-for-the-safe-and-respon",
+          "anchorSlug": "administrative-guideline-for-the-safe-and-respon",
+          "locator": "Administrative Guideline for the safe and responsible use of Generative Artificial Intelligence in the Victorian Public Sector",
+          "headingPath": [
+            "Administrative Guideline for the safe and responsible use of Generative Artificial Intelligence in the Victorian Public Sector"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "victorian-ai-mission-statement",
+      "sourceContentHash": "729b1de5985ab65f8973d54a26e1ebb15d25cf3b2779dbd5fb65dc33425291e3",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "victorian-ai-mission-statement::ai-mission-statement",
+          "anchorSlug": "ai-mission-statement",
+          "locator": "AI Mission Statement",
+          "headingPath": [
+            "AI Mission Statement"
+          ],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
+      "policyId": "voluntary-ai-safety-standard",
+      "sourceContentHash": "59b81d514eb2cd5978f91c7b8326cb1d1567b9ba2e95f712ded3089f221bb402",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "voluntary-ai-safety-standard::voluntary-ai-safety-standard",
+          "anchorSlug": "voluntary-ai-safety-standard",
+          "locator": "Voluntary AI Safety Standard",
+          "headingPath": [
+            "Voluntary AI Safety Standard"
+          ],
+          "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "wa-ai-assurance-self-assessment",
+      "sourceContentHash": "a77f0c2955e1013e60f8df324705784ac9e92d9a166431999001ae599d565bd0",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "wa-ai-assurance-self-assessment::wa-government-ai-assurance-framework-paragraph-1",
+          "anchorSlug": "wa-government-ai-assurance-framework-paragraph-1",
+          "locator": "WA Government AI Assurance Framework — Paragraph 1",
+          "headingPath": [
+            "WA Government AI Assurance Framework"
+          ],
+          "clauseKind": "governance"
+        }
+      ]
+    },
+    {
+      "policyId": "wa-ai-governance-toolkit",
+      "sourceContentHash": "14146211a95e393485b21f61711c0ae58c9c6f7c617f2e4ae6af855c43202e57",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "wa-ai-governance-toolkit::artificial-intelligence-governance-toolkit-for-w",
+          "anchorSlug": "artificial-intelligence-governance-toolkit-for-w",
+          "locator": "Artificial Intelligence governance toolkit for WA public sector entities",
+          "headingPath": [
+            "Artificial Intelligence governance toolkit for WA public sector entities"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "wa-ai-policy-assurance-framework",
+      "sourceContentHash": "f06764aba978257689f78a3344751fd55bb4734dd8f457d3a927ce6f778e1376",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "wa-ai-policy-assurance-framework::wa-government-artificial-intelligence-policy-and",
+          "anchorSlug": "wa-government-artificial-intelligence-policy-and",
+          "locator": "WA Government Artificial Intelligence Policy and Assurance Framework",
+          "headingPath": [
+            "WA Government Artificial Intelligence Policy and Assurance Framework"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
+      "policyId": "wa-supreme-court-genai-guidelines",
+      "sourceContentHash": "e24334d7a4fd060df81ef65580112139eac5bd0f2cac509f877c53e2cc6c57de",
+      "reproductionTier": "pinpoint_excerpt",
+      "licenceLabel": "Custom terms",
+      "chunkCount": 1,
+      "generatedAt": "2026-12-03T10:52:36.134Z",
+      "outline": [
+        {
+          "chunkId": "wa-supreme-court-genai-guidelines::guidelines-for-the-use-of-generative-ai",
+          "anchorSlug": "guidelines-for-the-use-of-generative-ai",
+          "locator": "Guidelines for the use of generative AI",
+          "headingPath": [
+            "Guidelines for the use of generative AI"
+          ],
+          "clauseKind": "prohibition"
+        }
+      ]
+    }
+  ]
 }

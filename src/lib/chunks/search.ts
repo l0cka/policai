@@ -287,12 +287,16 @@ export async function searchPolicyClauses(
         const vectorRankByChunk = new Map<string, number>();
         const candidatePolicyIds = new Set<string>();
         queried.matches.forEach((match, idx) => {
+          const matchedChunkId =
+            typeof match.metadata?.chunkId === 'string' && match.metadata.chunkId
+              ? match.metadata.chunkId
+              : match.id;
           const policyId =
             typeof match.metadata?.policyId === 'string'
               ? match.metadata.policyId
-              : match.id.split('::')[0];
+              : matchedChunkId.split('::')[0];
           if (!eligibleById.has(policyId)) return;
-          vectorRankByChunk.set(match.id, idx + 1);
+          vectorRankByChunk.set(matchedChunkId, idx + 1);
           candidatePolicyIds.add(policyId);
         });
 
