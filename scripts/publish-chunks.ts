@@ -122,7 +122,7 @@ async function deleteVectorizeIds(input: {
   indexName: string;
   ids: readonly string[];
 }): Promise<void> {
-  const BATCH = 200;
+  const BATCH = 100;
   for (let i = 0; i < input.ids.length; i += BATCH) {
     const response = await fetch(
       `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(input.accountId)}/vectorize/v2/indexes/${encodeURIComponent(input.indexName)}/delete_by_ids`,
