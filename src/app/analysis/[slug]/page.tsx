@@ -110,10 +110,11 @@ export default async function ArticlePage({ params }: Params) {
 
   if (article.status === 'withdrawn') {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-5 sm:px-6 sm:py-7">
+      <div>
         <ArticleBreadcrumb type={article.type} />
+        <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
         <h1 className="article-title">{article.title}</h1>
-        <div role="status" className="mt-6 border border-[var(--rule-hair)] border-l-[3px] border-l-[var(--caution)] bg-[var(--status-proposed-bg)] px-4 py-3 text-sm">
+        <div role="status" className="mt-6 rounded-md border border-[var(--caution)]/30 bg-[var(--status-proposed-bg)] px-4 py-3 text-sm">
           <p className="font-medium text-[var(--caution)]">
             <ArticleDate label="Withdrawn on" date={article.withdrawnAt} />
           </p>
@@ -127,6 +128,7 @@ export default async function ArticlePage({ params }: Params) {
             All analysis
           </Link>
         </p>
+        </div>
       </div>
     );
   }
@@ -140,12 +142,13 @@ export default async function ArticlePage({ params }: Params) {
   };
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-5 sm:px-6 sm:py-7">
+    <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleJsonLd(article) }} />
       <ArticleBreadcrumb type={article.type} />
+      <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
       <header className="space-y-2.5 border-b border-[var(--rule-hair)] pb-4">
         <h1 className="article-title">{article.title}</h1>
-        <p className="font-display text-base leading-6 text-muted-foreground sm:text-[1.0625rem] sm:leading-7">
+        <p className="text-base leading-6 text-muted-foreground sm:text-[1.0625rem] sm:leading-7">
           {article.summary}
         </p>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-xs text-muted-foreground">
@@ -184,8 +187,8 @@ export default async function ArticlePage({ params }: Params) {
       <StandardNotices />
 
       {article.corrections.length > 0 ? (
-        <section className="mt-10 border-t-2 border-[var(--rule-heavy)] pt-3" aria-labelledby="corrections">
-          <h2 id="corrections" className="label-caps font-medium text-foreground">
+        <section className="mt-10 border-t border-border pt-4" aria-labelledby="corrections">
+          <h2 id="corrections" className="text-sm font-semibold text-foreground">
             Corrections and updates
           </h2>
           <ol className="mt-3 divide-y divide-[var(--rule-hair)] text-sm">
@@ -204,8 +207,8 @@ export default async function ArticlePage({ params }: Params) {
         </section>
       ) : null}
 
-      <section className="mt-10 border-t-2 border-[var(--rule-heavy)] pt-3" aria-labelledby="cited-records">
-        <h2 id="cited-records" className="label-caps font-medium text-foreground">
+      <section className="mt-10 border-t border-border pt-4" aria-labelledby="cited-records">
+        <h2 id="cited-records" className="text-sm font-semibold text-foreground">
           Cited register records
         </h2>
         <div className="mt-3">
@@ -214,8 +217,8 @@ export default async function ArticlePage({ params }: Params) {
       </section>
 
       {article.sources.length > 0 ? (
-        <section className="mt-8 border-t-2 border-[var(--rule-heavy)] pt-3" aria-labelledby="official-sources">
-          <h2 id="official-sources" className="label-caps font-medium text-foreground">
+        <section className="mt-8 border-t border-border pt-4" aria-labelledby="official-sources">
+          <h2 id="official-sources" className="text-sm font-semibold text-foreground">
             Official sources
           </h2>
           <ul className="mt-3 divide-y divide-[var(--rule-hair)] text-sm">
@@ -235,6 +238,7 @@ export default async function ArticlePage({ params }: Params) {
         follows={followsForCitedRecords(citedRecords)}
         feed={{ href: '/analysis/feed.xml', label: 'New analysis by RSS' }}
       />
+      </div>
     </article>
   );
 }

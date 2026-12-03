@@ -8,6 +8,7 @@ import {
   type SiteReuse,
 } from '@/lib/watch-coverage/site-reuse';
 import { MetricStrip, PageIntro } from '@/components/layout';
+import { PageSection, TABLE_HEAD_ROW, TABLE_HEADER_CELL } from '@/components/layout/PageIntro';
 import { getJurisdictionName } from '@/types';
 import { utcShortDate } from '@/lib/au-date';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
@@ -25,8 +26,6 @@ export const metadata: Metadata = {
   ...pageSocialMeta({ title: TITLE, description: DESCRIPTION, path: '/status/reuse' }),
 };
 
-const HEADER_CELL =
-  'py-2.5 pr-3 text-left label-caps font-medium text-muted-foreground';
 const WIDE_ONLY = 'hidden sm:table-cell';
 const LINK = 'text-primary underline underline-offset-4 hover:no-underline';
 
@@ -68,25 +67,30 @@ export default async function ReusePage() {
   const stated = entries.filter((entry) => entry.status === 'stated');
 
   return (
-    <article className="container mx-auto px-4 py-7 sm:px-6 lg:px-8">
-      <PageIntro title={TITLE} description={DESCRIPTION} />
-      <MetricStrip
-        metrics={[
-          { value: rows.length, label: 'websites' },
-          {
-            value: stated.filter((entry) => entry.terms.kind === 'creative_commons').length,
-            label: 'Creative Commons',
-          },
-          {
-            value: stated.filter((entry) => entry.terms.kind !== 'creative_commons').length,
-            label: 'other terms',
-          },
-          { value: rows.filter((row) => row.entry?.status !== 'stated').length, label: 'unknown' },
-        ]}
+    <article>
+      <PageIntro
+        title={TITLE}
+        meta={
+          <MetricStrip
+            metrics={[
+              { value: rows.length, label: 'websites' },
+              {
+                value: stated.filter((entry) => entry.terms.kind === 'creative_commons').length,
+                label: 'Creative Commons',
+              },
+              {
+                value: stated.filter((entry) => entry.terms.kind !== 'creative_commons').length,
+                label: 'other terms',
+              },
+              { value: rows.filter((row) => row.entry?.status !== 'stated').length, label: 'unknown' },
+            ]}
+          />
+        }
+        description={DESCRIPTION}
       />
-      <div className="space-y-10 py-9 text-sm leading-6">
-        <section>
-          <p className="max-w-3xl text-muted-foreground">
+      <div>
+        <PageSection>
+          <p className="max-w-[90ch] text-muted-foreground">
             Most of the sites Policai has checked license their content under
             Creative Commons, usually excluding the Coat of Arms, logos and
             material owned by others. Courts, parliaments and some agencies
@@ -100,11 +104,10 @@ export default async function ReusePage() {
             </Link>
             .
           </p>
-        </section>
+        </PageSection>
 
         {jurisdictions.map((jurisdiction) => (
-          <section key={jurisdiction} className="border-t border-border pt-7">
-            <h2 className="section-title">{getJurisdictionName(jurisdiction)}</h2>
+          <PageSection key={jurisdiction} title={getJurisdictionName(jurisdiction)}>
             <div
               className="overflow-x-auto"
               role="region"
@@ -113,18 +116,18 @@ export default async function ReusePage() {
             >
               <table className="w-full">
                 <thead>
-                  <tr className="border-y border-[var(--rule-heavy)]">
-                    <th scope="col" className={HEADER_CELL}>Site</th>
-                    <th scope="col" className={HEADER_CELL}>Terms</th>
-                    <th scope="col" className={`${HEADER_CELL} ${WIDE_ONLY}`}>Checked</th>
+                  <tr className={TABLE_HEAD_ROW}>
+                    <th scope="col" className={TABLE_HEADER_CELL}>Site</th>
+                    <th scope="col" className={TABLE_HEADER_CELL}>Terms</th>
+                    <th scope="col" className={`${TABLE_HEADER_CELL} ${WIDE_ONLY}`}>Checked</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows
                     .filter((row) => row.jurisdiction === jurisdiction)
                     .map((row) => (
-                      <tr key={row.host} className="border-b border-border">
-                        <td className="py-2.5 pr-3 align-top">
+                      <tr key={row.host} className="border-b border-[var(--rule-hair)]">
+                        <td className="py-2 pr-3 align-top">
                           {row.bodyNames.join('; ')}
                           {row.entry?.status === 'stated' ? (
                             <a href={row.entry.termsUrl} className={`block text-xs ${LINK}`}>
@@ -134,10 +137,10 @@ export default async function ReusePage() {
                             <code className="block text-xs text-muted-foreground">{row.host}</code>
                           )}
                         </td>
-                        <td className="py-2.5 pr-3 align-top">
+                        <td className="py-2 pr-3 align-top">
                           <Terms entry={row.entry} />
                         </td>
-                        <td className={`py-2.5 align-top whitespace-nowrap text-muted-foreground ${WIDE_ONLY}`}>
+                        <td className={`py-2 align-top whitespace-nowrap text-muted-foreground ${WIDE_ONLY}`}>
                           {row.entry ? utcShortDate(row.entry.checkedAt) : null}
                         </td>
                       </tr>
@@ -145,9 +148,9 @@ export default async function ReusePage() {
                 </tbody>
               </table>
             </div>
-          </section>
+          </PageSection>
         ))}
-        <p className="text-xs text-muted-foreground">
+        <p className="px-4 py-3 text-xs text-muted-foreground sm:px-5">
           Each site links to the copyright page Policai read. “Unknown” counts
           sites that refuse Policai’s declared collector and sites whose terms
           Policai has not yet found.

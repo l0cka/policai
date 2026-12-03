@@ -30,6 +30,7 @@ import {
   summarizeReviewQueue,
 } from '@/lib/coverage-report';
 import { MetricStrip, PageIntro } from '@/components/layout';
+import { PageSection, TABLE_HEAD_ROW, TABLE_HEADER_CELL } from '@/components/layout/PageIntro';
 import { HealthSignal } from '@/components/ui/health-signal';
 import { getJurisdictionName } from '@/types';
 import { EDITORIAL_REVIEW_INTERVAL_DAYS } from '@/lib/verification';
@@ -60,8 +61,6 @@ const STATE_LABEL: Record<SourceFreshnessState, string> = {
   manual: 'Manual review',
 };
 
-const HEADER_CELL =
-  'py-2.5 pr-3 text-left label-caps font-medium text-muted-foreground first:pl-2.5';
 const WIDE_ONLY = 'hidden sm:table-cell';
 
 const WATCH_TIERS = ['A', 'B', 'C'] as const;
@@ -128,27 +127,28 @@ export default async function StatusPage() {
   const otherGaps = watch.gaps.length - tierAGaps.length;
 
   return (
-    <article className="container mx-auto px-4 py-7 sm:px-6 lg:px-8">
+    <article>
       <PageIntro
         title="Source status"
+        meta={
+          <MetricStrip
+            metrics={[
+              {
+                value: `${meta.collector.successfulSourceCount}/${meta.collector.dueSourceCount}`,
+                label: `due sources reached in the run of ${sydneyDate(meta.lastCollectedAt)}`,
+              },
+              { value: freshness.overdue, label: 'sources overdue for a check today' },
+              { value: freshness.neverChecked, label: 'never checked' },
+              { value: queue.pending, label: 'awaiting review' },
+            ]}
+          />
+        }
         description="When each official source was last checked successfully, and where the register is thin."
         actions={<HealthSignal health={meta.collector.health} />}
       />
-      <MetricStrip
-        metrics={[
-          {
-            value: `${meta.collector.successfulSourceCount}/${meta.collector.dueSourceCount}`,
-            label: `due sources reached in the run of ${sydneyDate(meta.lastCollectedAt)}`,
-          },
-          { value: freshness.overdue, label: 'sources overdue for a check today' },
-          { value: freshness.neverChecked, label: 'never checked' },
-          { value: queue.pending, label: 'awaiting review' },
-        ]}
-      />
 
-      <div className="space-y-10 py-9 text-sm leading-6 [&_section>p]:max-w-3xl">
-        <section>
-          <h2 className="section-title">Editorial queue</h2>
+      <div>
+        <PageSection title="Editorial queue">
           <p className="text-muted-foreground">
             {queue.pending === 1
               ? '1 detection awaiting editorial review'
@@ -160,11 +160,10 @@ export default async function StatusPage() {
               ? `${manual.current} of ${manual.total} manual ${manual.total === 1 ? 'source' : 'sources'} reviewed within cadence.`
               : null}
           </p>
-        </section>
+        </PageSection>
 
-        <section className="border-t-2 border-[var(--rule-heavy)] pt-6">
-          <h2 className="section-title">Record review</h2>
-          <p className="mt-1.5 text-muted-foreground">
+        <PageSection title="Record review">
+          <p className="max-w-[90ch] text-muted-foreground">
             {records.overdue} of {policies.length} public{' '}
             {policies.length === 1 ? 'record' : 'records'}{' '}
             {records.overdue === 1 ? 'is' : 'are'} due for editorial
@@ -178,31 +177,31 @@ export default async function StatusPage() {
             is re-checked.
           </p>
           {reviewSchedule.length > 0 ? (
-            <div className="mt-4 overflow-x-auto" role="region" aria-label="Records due for re-verification" tabIndex={0}>
+            <div className="overflow-x-auto" role="region" aria-label="Records due for re-verification" tabIndex={0}>
               <table className="w-full">
                 <thead>
-                  <tr className="border-y border-[var(--rule-heavy)] bg-muted/35">
-                    <th scope="col" className={HEADER_CELL}>Record</th>
-                    <th scope="col" className={`${HEADER_CELL} ${WIDE_ONLY}`}>Last verified</th>
-                    <th scope="col" className={HEADER_CELL}>Re-check</th>
+                  <tr className={TABLE_HEAD_ROW}>
+                    <th scope="col" className={TABLE_HEADER_CELL}>Record</th>
+                    <th scope="col" className={`${TABLE_HEADER_CELL} ${WIDE_ONLY}`}>Last verified</th>
+                    <th scope="col" className={TABLE_HEADER_CELL}>Re-check</th>
                   </tr>
                 </thead>
                 <tbody>
                   {reviewSchedule.map((row) => (
                     <tr key={row.id} className="border-b border-[var(--rule-hair)] transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)]">
-                      <td className="py-2.5 pl-2.5 pr-3 align-top">
+                      <td className="py-2 pl-2.5 pr-3 align-top">
                         <Link href={`/policies/${row.id}`} className="text-foreground underline-offset-4 hover:text-primary hover:underline">
                           {row.title}
                         </Link>
                       </td>
-                      <td className={`py-2.5 pr-3 align-top text-xs text-muted-foreground tabular ${WIDE_ONLY}`}>
+                      <td className={`py-2 pr-3 align-top text-xs text-muted-foreground tabular ${WIDE_ONLY}`}>
                         {row.reviewedAt?.slice(0, 10) ?? '—'}
                       </td>
                       <td
                         className={
                           row.overdue
-                            ? 'py-2.5 pr-2.5 align-top font-medium text-[var(--caution)] tabular'
-                            : 'py-2.5 pr-2.5 align-top text-muted-foreground tabular'
+                            ? 'py-2 pr-2.5 align-top font-medium text-[var(--caution)] tabular'
+                            : 'py-2 pr-2.5 align-top text-muted-foreground tabular'
                         }
                       >
                         {dueLabel(row.daysLeft)}
@@ -213,15 +212,14 @@ export default async function StatusPage() {
               </table>
             </div>
           ) : (
-            <p className="mt-3 text-muted-foreground">
+            <p className="max-w-[90ch] text-muted-foreground">
               No record is due for re-verification in the next {REVIEW_SOON_DAYS} days.
             </p>
           )}
-        </section>
+        </PageSection>
 
-        <section className="border-t-2 border-[var(--rule-heavy)] pt-6">
-          <h2 className="section-title">Record completeness</h2>
-          <p className="mt-1.5 text-muted-foreground">
+        <PageSection title="Record completeness">
+          <p className="max-w-[90ch] text-muted-foreground">
             {completeness.complete} of {completeness.total} public{' '}
             {completeness.total === 1 ? 'record carries' : 'records carry'}{' '}
             every expected field. Required fields are enforced before
@@ -229,7 +227,7 @@ export default async function StatusPage() {
             measures the records that exist, not how much Australian AI policy
             the register covers.
           </p>
-          <dl className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+          <dl className="grid gap-x-8 sm:grid-cols-2">
             {EXPECTED_RECORD_FIELDS.map((field) => (
               <div key={field} className="flex justify-between gap-4 border-b border-[var(--rule-hair)] py-2">
                 <dt>{EXPECTED_RECORD_FIELD_LABELS[field]}</dt>
@@ -241,26 +239,24 @@ export default async function StatusPage() {
               </div>
             ))}
           </dl>
-        </section>
+        </PageSection>
 
         {meta.collector.robotsUnverified?.length ? (
-          <section className="border-t-2 border-[var(--rule-heavy)] pt-6">
-            <h2 className="section-title">Robots unverified</h2>
-            <p className="mt-1.5 text-muted-foreground">
+          <PageSection title="Robots unverified">
+            <p className="max-w-[90ch] text-muted-foreground">
               robots.txt for these hosts has not been readable for 3 or more
               runs; the collector still paces requests to them.
             </p>
-            <ul className="mt-3 space-y-1 text-xs">
+            <ul className="space-y-1 text-xs">
               {meta.collector.robotsUnverified.map((host) => (
                 <li key={host}>{host}</li>
               ))}
             </ul>
-          </section>
+          </PageSection>
         ) : null}
 
-        <section className="border-t-2 border-[var(--rule-heavy)] pt-6">
-          <h2 className="section-title">Not reached since the last passing run</h2>
-          <p className="mt-1.5 text-muted-foreground">
+        <PageSection title="Not reached since the last passing run">
+          <p className="max-w-[90ch] text-muted-foreground">
             Last collected {sydneyDate(meta.lastCollectedAt)}. Last passing
             run {sydneyDate(anchor)}, which anchors the weekly window.{' '}
             {Object.keys(sourceHealth).length === 0
@@ -270,7 +266,7 @@ export default async function StatusPage() {
                 : 'These automatic sources are failing and have had no successful check since then, so the window may miss what they published.'}
           </p>
           {unreached.length > 0 ? (
-            <ul className="mt-3 space-y-1">
+            <ul className="space-y-1">
               {unreached.map((row) => (
                 <li key={row.sourceId}>
                   {nameOf.get(row.sourceId) ?? row.sourceId}{' '}
@@ -284,11 +280,10 @@ export default async function StatusPage() {
               ))}
             </ul>
           ) : null}
-        </section>
+        </PageSection>
 
-        <section className="border-t-2 border-[var(--rule-heavy)] pt-6">
-          <h2 className="section-title">Sources</h2>
-          <p className="mb-3 mt-1.5 text-muted-foreground">
+        <PageSection title="Sources">
+          <p className="max-w-[90ch] text-muted-foreground">
             A source is overdue when its last completed check is older than{' '}
             {FRESHNESS_LIMIT_DAYS.daily} days (daily sources) or{' '}
             {FRESHNESS_LIMIT_DAYS.weekly} days (weekly sources). A run can
@@ -303,37 +298,37 @@ export default async function StatusPage() {
           <div className="overflow-x-auto" role="region" aria-label="Source freshness table" tabIndex={0}>
             <table className="w-full">
               <thead>
-                <tr className="border-y border-[var(--rule-heavy)] bg-muted/35">
-                  <th scope="col" className={HEADER_CELL}>Source</th>
-                  <th scope="col" className={`${HEADER_CELL} ${WIDE_ONLY}`}>Jurisdiction</th>
-                  <th scope="col" className={`${HEADER_CELL} ${WIDE_ONLY}`}>Cadence</th>
-                  <th scope="col" className={HEADER_CELL}>Last completed check</th>
-                  <th scope="col" className={HEADER_CELL}>State</th>
+                <tr className={TABLE_HEAD_ROW}>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Source</th>
+                  <th scope="col" className={`${TABLE_HEADER_CELL} ${WIDE_ONLY}`}>Jurisdiction</th>
+                  <th scope="col" className={`${TABLE_HEADER_CELL} ${WIDE_ONLY}`}>Cadence</th>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Last completed check</th>
+                  <th scope="col" className={TABLE_HEADER_CELL}>State</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((row) => (
                   <tr key={row.sourceId} className="border-b border-[var(--rule-hair)] transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)]">
-                    <td className="py-2.5 pl-2.5 pr-3 align-top">
+                    <td className="py-2 pl-2.5 pr-3 align-top">
                       <span className="block text-foreground">{row.name}</span>
                       <code className="text-xs text-muted-foreground">
                         {row.sourceId}
                       </code>
                     </td>
-                    <td className={`py-2.5 pr-3 align-top text-muted-foreground ${WIDE_ONLY}`}>
+                    <td className={`py-2 pr-3 align-top text-muted-foreground ${WIDE_ONLY}`}>
                       {getJurisdictionName(row.jurisdiction)}
                     </td>
-                    <td className={`py-2.5 pr-3 align-top text-muted-foreground ${WIDE_ONLY}`}>
+                    <td className={`py-2 pr-3 align-top text-muted-foreground ${WIDE_ONLY}`}>
                       {row.schedule}
                     </td>
-                    <td className="py-2.5 pr-3 align-top text-muted-foreground tabular">
+                    <td className="py-2 pr-3 align-top text-muted-foreground tabular">
                       {age(row.ageDays)}
                     </td>
                     <td
                       className={
                         row.state === 'overdue' || row.state === 'never_checked'
-                          ? 'py-2.5 pr-2.5 align-top font-medium text-[var(--caution)]'
-                          : 'py-2.5 pr-2.5 align-top text-muted-foreground'
+                          ? 'py-2 pr-2.5 align-top font-medium text-[var(--caution)]'
+                          : 'py-2 pr-2.5 align-top text-muted-foreground'
                       }
                     >
                       {STATE_LABEL[row.state]}
@@ -343,11 +338,10 @@ export default async function StatusPage() {
               </tbody>
             </table>
           </div>
-        </section>
+        </PageSection>
 
-        <section className="border-t-2 border-[var(--rule-heavy)] pt-6">
-          <h2 className="section-title">Coverage by jurisdiction</h2>
-          <p className="mb-3 mt-1.5 text-muted-foreground">
+        <PageSection title="Coverage by jurisdiction">
+          <p className="max-w-[90ch] text-muted-foreground">
             Counts of public register records and watched sources. This is a
             measure of what Policai tracks, not a measure of how much
             Australian AI policy exists in each jurisdiction.
@@ -355,38 +349,37 @@ export default async function StatusPage() {
           <div className="overflow-x-auto" role="region" aria-label="Coverage by jurisdiction table" tabIndex={0}>
             <table className="w-full">
               <thead>
-                <tr className="border-y border-[var(--rule-heavy)] bg-muted/35">
-                  <th scope="col" className={HEADER_CELL}>Jurisdiction</th>
-                  <th scope="col" className={HEADER_CELL}>Public records</th>
-                  <th scope="col" className={HEADER_CELL}>Binding instruments</th>
-                  <th scope="col" className={HEADER_CELL}>Automatic sources</th>
-                  <th scope="col" className={HEADER_CELL}>Manual sources</th>
+                <tr className={TABLE_HEAD_ROW}>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Jurisdiction</th>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Public records</th>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Binding instruments</th>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Automatic sources</th>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Manual sources</th>
                 </tr>
               </thead>
               <tbody>
                 {jurisdictions.map((row) => (
                   <tr key={row.jurisdiction} className="border-b border-[var(--rule-hair)] transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)]">
-                    <td className="py-2.5 pl-2.5 pr-3">
+                    <td className="py-2 pl-2.5 pr-3">
                       {getJurisdictionName(row.jurisdiction)}
                     </td>
-                    <td className="py-2.5 pr-3 tabular-nums">{row.publicRecords}</td>
-                    <td className="py-2.5 pr-3 tabular-nums">{row.bindingRecords}</td>
-                    <td className="py-2.5 pr-3 tabular-nums">{row.automaticSources}</td>
-                    <td className="py-2.5 pr-2.5 tabular-nums">{row.manualSources}</td>
+                    <td className="py-2 pr-3 tabular-nums">{row.publicRecords}</td>
+                    <td className="py-2 pr-3 tabular-nums">{row.bindingRecords}</td>
+                    <td className="py-2 pr-3 tabular-nums">{row.automaticSources}</td>
+                    <td className="py-2 pr-2.5 tabular-nums">{row.manualSources}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Binding instruments are register records typed as legislation or
             regulation.
           </p>
-        </section>
+        </PageSection>
 
-        <section className="border-t-2 border-[var(--rule-heavy)] pt-6">
-          <h2 className="section-title">Watch coverage by publishing body</h2>
-          <p className="mb-3 mt-1.5 text-muted-foreground">
+        <PageSection title="Watch coverage by publishing body">
+          <p className="max-w-[90ch] text-muted-foreground">
             Each cell counts the bodies that have a working automatic source
             or a manual source, out of the bodies in that jurisdiction and
             tier. Tier A is each government&apos;s central, digital or AI and
@@ -399,23 +392,23 @@ export default async function StatusPage() {
           <div className="overflow-x-auto" role="region" aria-label="Watch coverage table" tabIndex={0}>
             <table className="w-full">
               <thead>
-                <tr className="border-y border-[var(--rule-heavy)] bg-muted/35">
-                  <th scope="col" className={HEADER_CELL}>Jurisdiction</th>
+                <tr className={TABLE_HEAD_ROW}>
+                  <th scope="col" className={TABLE_HEADER_CELL}>Jurisdiction</th>
                   {WATCH_TIERS.map((tier) => (
-                    <th key={tier} scope="col" className={HEADER_CELL}>Tier {tier}</th>
+                    <th key={tier} scope="col" className={TABLE_HEADER_CELL}>Tier {tier}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {watchJurisdictions.map((jurisdiction) => (
                   <tr key={jurisdiction} className="border-b border-[var(--rule-hair)] transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)]">
-                    <td className="py-2.5 pl-2.5 pr-3">{getJurisdictionName(jurisdiction)}</td>
+                    <td className="py-2 pl-2.5 pr-3">{getJurisdictionName(jurisdiction)}</td>
                     {WATCH_TIERS.map((tier) => {
                       const cell = watch.cells.find(
                         (c) => c.jurisdiction === jurisdiction && c.tier === tier,
                       );
                       return (
-                        <td key={tier} className="py-2.5 pr-3 tabular-nums">
+                        <td key={tier} className="py-2 pr-3 tabular-nums">
                           {cell ? `${cell.automatic + cell.manual} of ${cell.bodies}` : '–'}
                         </td>
                       );
@@ -425,7 +418,7 @@ export default async function StatusPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-muted-foreground">
+          <p className="max-w-[90ch] text-muted-foreground">
             {tierAGaps.length === 0
               ? 'Every tier A body has a working source.'
               : `Tier A bodies with no working source: ${tierAGaps
@@ -437,8 +430,8 @@ export default async function StatusPage() {
           </p>
           {watch.undecidedRefusals.length > 0 ? (
             <>
-              <h3 className="mt-5 font-medium">Refusals awaiting a decision</h3>
-              <ul className="mt-2 space-y-1">
+              <h3 className="pt-2 font-medium">Refusals awaiting a decision</h3>
+              <ul className="space-y-1">
                 {watch.undecidedRefusals.map((row) => (
                   <li key={row.sourceId}>
                     {row.sourceId}{' '}
@@ -450,7 +443,7 @@ export default async function StatusPage() {
               </ul>
             </>
           ) : null}
-          <p className="mt-3 text-muted-foreground">
+          <p className="max-w-[90ch] text-muted-foreground">
             <Link
               href="/status/refusals"
               className="text-primary underline underline-offset-4 hover:no-underline"
@@ -460,7 +453,7 @@ export default async function StatusPage() {
             lists every official site that blocks the collector and how each is
             covered instead.
           </p>
-          <p className="mt-3 text-muted-foreground">
+          <p className="max-w-[90ch] text-muted-foreground">
             <Link
               href="/status/reuse"
               className="text-primary underline underline-offset-4 hover:no-underline"
@@ -471,8 +464,8 @@ export default async function StatusPage() {
           </p>
           {watch.blocks.length > 0 ? (
             <>
-              <h3 className="mt-5 font-medium">Decided blocks</h3>
-              <ul className="mt-2 space-y-1">
+              <h3 className="pt-2 font-medium">Decided blocks</h3>
+              <ul className="space-y-1">
                 {watch.blocks.map((block) => (
                   <li key={block.sourceId}>
                     {block.sourceId}{' '}
@@ -489,8 +482,8 @@ export default async function StatusPage() {
           ) : null}
           {watch.skippedLinked.length > 0 ? (
             <>
-              <h3 className="mt-5 font-medium">Linked documents not requested</h3>
-              <ul className="mt-2 space-y-1">
+              <h3 className="pt-2 font-medium">Linked documents not requested</h3>
+              <ul className="space-y-1">
                 {watch.skippedLinked.map((row) => (
                   <li key={`${row.sourceId} ${row.url}`}>
                     {row.sourceId}{' '}
@@ -507,11 +500,10 @@ export default async function StatusPage() {
               </ul>
             </>
           ) : null}
-        </section>
+        </PageSection>
 
-        <section className="border-t-2 border-[var(--rule-heavy)] pt-6">
-          <h2 className="section-title">Machine feeds and API</h2>
-          <p className="mt-1.5 text-muted-foreground">
+        <PageSection title="Machine feeds and API">
+          <p className="max-w-[90ch] text-muted-foreground">
             Feed readers and agents already hit these public surfaces. Full
             descriptions live on{' '}
             <Link
@@ -522,7 +514,7 @@ export default async function StatusPage() {
             </Link>
             .
           </p>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
+          <ul className="list-disc space-y-1.5 pl-5 text-muted-foreground">
             <li>
               <a
                 href="/feed.xml"
@@ -578,7 +570,7 @@ export default async function StatusPage() {
               — this page as JSON
             </li>
           </ul>
-        </section>
+        </PageSection>
       </div>
     </article>
   );

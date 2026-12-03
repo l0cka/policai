@@ -9,12 +9,14 @@ export const metadata: Metadata = {
 
 export default function RegisterPasskeyPage() {
   return (
-    <div className="container mx-auto max-w-2xl px-4 py-7 sm:px-6 lg:px-8">
+    <div>
       <PageIntro
         title="Set up your approval passkey"
         description="Creates the passkey that signs your publishing decisions. Copy the result into the Policai project chat; it goes into the register of editor keys once, and that register then cannot change."
       />
-      <RegisterPasskey />
+      <div className="max-w-2xl px-4 py-6 sm:px-5">
+        <RegisterPasskey />
+      </div>
     </div>
   );
 }

@@ -48,33 +48,39 @@ export default async function MethodologyPage() {
   );
 
   return (
-    <article className="container mx-auto px-4 py-7 sm:px-6 lg:px-8">
+    <article>
       <PageIntro
         title="Methodology and verification"
+        meta={<MetricStrip metrics={[
+          { value: publicPolicies.length, label: 'public records' },
+          { value: withheldCount, label: 'withheld for review' },
+          { value: meta.collector.automaticSourceCount, label: 'automatic sources' },
+          { value: manualCoverage.total, label: 'manual sources' },
+        ]} />}
         description="How records are discovered, verified and published."
       />
-      <MetricStrip metrics={[
-        { value: publicPolicies.length, label: 'public records' },
-        { value: withheldCount, label: 'withheld for review' },
-        { value: meta.collector.automaticSourceCount, label: 'automatic sources' },
-        { value: manualCoverage.total, label: 'manual sources' },
-      ]} />
 
-      <div className="grid gap-10 py-9 lg:grid-cols-[minmax(0,1fr)_14rem]">
-      <div className="max-w-3xl space-y-10 text-sm leading-6">
-        <section>
-          <h2 id="trust-levels" className="section-title scroll-mt-20">Trust levels</h2>
-          <dl className="space-y-4">
-            <div className="border-l-2 border-[var(--trust)] bg-[var(--status-active-bg)]/25 px-4 py-3">
-              <dt className="font-medium">Verified register record</dt>
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem]">
+      <div className="max-w-[72ch] space-y-8 px-4 py-6 text-sm leading-6 sm:px-6 lg:px-10 lg:py-8">
+        <section className="space-y-2">
+          <h2 id="trust-levels" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Trust levels</h2>
+          <dl className="space-y-2">
+            <div className="rounded-md border border-border bg-card px-4 py-3">
+              <dt className="flex items-center gap-2 font-medium">
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[var(--trust)]" />
+                Verified register record
+              </dt>
               <dd className="text-muted-foreground">
                 Title, jurisdiction, issuer, type, status, displayed date, and
                 summary checked against an official primary source by an
                 editor.
               </dd>
             </div>
-            <div className="border-l-2 border-[var(--caution)] bg-[var(--status-proposed-bg)]/30 px-4 py-3">
-              <dt className="font-medium">Automated radar item</dt>
+            <div className="rounded-md border border-border bg-card px-4 py-3">
+              <dt className="flex items-center gap-2 font-medium">
+                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full border-2 border-dashed border-[var(--caution)]" />
+                Automated radar item
+              </dt>
               <dd className="text-muted-foreground">
                 A lead detected on an official source. Keyword rules, or a
                 language model running on our own server, decide whether it
@@ -90,8 +96,8 @@ export default async function MethodologyPage() {
           </dl>
         </section>
 
-        <section className="border-t border-border pt-7">
-          <h2 id="source-and-date-rules" className="section-title scroll-mt-20">Source and date rules</h2>
+        <section className="space-y-2 border-t border-border pt-6">
+          <h2 id="source-and-date-rules" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Source and date rules</h2>
           <ul className="list-disc pl-5 text-muted-foreground space-y-2">
             <li>
               Verified records use the official instrument page or document.
@@ -111,8 +117,8 @@ export default async function MethodologyPage() {
           </ul>
         </section>
 
-        <section className="border-t border-border pt-7">
-          <h2 id="register-state" className="section-title scroll-mt-20">Current register state</h2>
+        <section className="space-y-2 border-t border-border pt-6">
+          <h2 id="register-state" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Current register state</h2>
           <p className="text-muted-foreground">
             {publicPolicies.length} records are currently publishable in the
             public register.
@@ -122,8 +128,8 @@ export default async function MethodologyPage() {
           </p>
         </section>
 
-        <section className="border-t border-border pt-7">
-          <h2 id="collection-health" className="section-title scroll-mt-20">Collection health</h2>
+        <section className="space-y-2 border-t border-border pt-6">
+          <h2 id="collection-health" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Collection health</h2>
           <p className="text-muted-foreground">
             The latest run is <strong>{meta.collector.health}</strong>, with{' '}
             {meta.collector.successfulSourceCount} of{' '}
@@ -151,8 +157,8 @@ export default async function MethodologyPage() {
           </p>
         </section>
 
-        <section className="border-t border-border pt-7">
-          <h2 id="machine-feeds" className="section-title scroll-mt-20">
+        <section className="space-y-2 border-t border-border pt-6">
+          <h2 id="machine-feeds" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">
             Machine feeds and API
           </h2>
           <p className="text-muted-foreground">
@@ -291,8 +297,8 @@ export default async function MethodologyPage() {
           </p>
         </section>
 
-        <section className="border-t border-border pt-7">
-          <h2 id="open-data" className="section-title scroll-mt-20">Open data and corrections</h2>
+        <section className="space-y-2 border-t border-border pt-6">
+          <h2 id="open-data" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Open data and corrections</h2>
           <p className="text-muted-foreground">
             Canonical records are versioned in Git and available as{' '}
             <a
@@ -325,16 +331,18 @@ export default async function MethodologyPage() {
           </p>
         </section>
       </div>
-        <nav aria-label="On this page" className="hidden self-start border-l border-border pl-6 text-sm lg:sticky lg:top-20 lg:block">
-          <p className="label-caps font-medium text-muted-foreground">On this page</p>
-          <ul className="mt-3">
-            <li><a href="#trust-levels" className="block py-1 text-muted-foreground hover:text-primary">Trust levels</a></li>
-            <li><a href="#source-and-date-rules" className="block py-1 text-muted-foreground hover:text-primary">Source and date rules</a></li>
-            <li><a href="#register-state" className="block py-1 text-muted-foreground hover:text-primary">Current register state</a></li>
-            <li><a href="#collection-health" className="block py-1 text-muted-foreground hover:text-primary">Collection health</a></li>
-            <li><a href="#machine-feeds" className="block py-1 text-muted-foreground hover:text-primary">Machine feeds and API</a></li>
-            <li><a href="#open-data" className="block py-1 text-muted-foreground hover:text-primary">Open data and corrections</a></li>
+        <nav aria-label="On this page" className="hidden border-l border-border px-5 py-8 text-[0.8125rem] lg:block">
+          <div className="sticky top-6">
+          <p className="text-xs font-medium text-muted-foreground">On this page</p>
+          <ul className="mt-2">
+            <li><a href="#trust-levels" className="flex min-h-8 items-center rounded-md px-2 -mx-2 text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground">Trust levels</a></li>
+            <li><a href="#source-and-date-rules" className="flex min-h-8 items-center rounded-md px-2 -mx-2 text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground">Source and date rules</a></li>
+            <li><a href="#register-state" className="flex min-h-8 items-center rounded-md px-2 -mx-2 text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground">Current register state</a></li>
+            <li><a href="#collection-health" className="flex min-h-8 items-center rounded-md px-2 -mx-2 text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground">Collection health</a></li>
+            <li><a href="#machine-feeds" className="flex min-h-8 items-center rounded-md px-2 -mx-2 text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground">Machine feeds and API</a></li>
+            <li><a href="#open-data" className="flex min-h-8 items-center rounded-md px-2 -mx-2 text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground">Open data and corrections</a></li>
           </ul>
+          </div>
         </nav>
       </div>
     </article>

@@ -9,6 +9,7 @@ import {
   type RefusalResponse,
 } from '@/lib/watch-coverage/refusals';
 import { MetricStrip, PageIntro } from '@/components/layout';
+import { PageSection, TABLE_HEAD_ROW, TABLE_HEADER_CELL } from '@/components/layout/PageIntro';
 import { getJurisdictionName } from '@/types';
 import { utcShortDate } from '@/lib/au-date';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
@@ -38,8 +39,6 @@ const RESPONSE_LABEL: Record<RefusalResponse, string> = {
   undecided: 'Still requested each run; decision pending',
 };
 
-const HEADER_CELL =
-  'py-2.5 pr-3 text-left label-caps font-medium text-muted-foreground';
 const WIDE_ONLY = 'hidden sm:table-cell';
 
 export default async function RefusalsPage() {
@@ -48,19 +47,24 @@ export default async function RefusalsPage() {
   const jurisdictions = [...new Set(rows.map((row) => row.jurisdiction))];
 
   return (
-    <article className="container mx-auto px-4 py-7 sm:px-6 lg:px-8">
-      <PageIntro title={TITLE} description={DESCRIPTION} />
-      <MetricStrip
-        metrics={[
-          { value: rows.length, label: 'sources refused' },
-          { value: new Set(rows.map((row) => row.host)).size, label: 'websites' },
-          { value: new Set(rows.filter((row) => row.tier === 'A').map((row) => row.bodyName)).size, label: 'tier A bodies' },
-          { value: rows.filter((row) => row.response === 'undecided').length, label: 'awaiting a decision' },
-        ]}
+    <article>
+      <PageIntro
+        title={TITLE}
+        meta={
+          <MetricStrip
+            metrics={[
+              { value: rows.length, label: 'sources refused' },
+              { value: new Set(rows.map((row) => row.host)).size, label: 'websites' },
+              { value: new Set(rows.filter((row) => row.tier === 'A').map((row) => row.bodyName)).size, label: 'tier A bodies' },
+              { value: rows.filter((row) => row.response === 'undecided').length, label: 'awaiting a decision' },
+            ]}
+          />
+        }
+        description={DESCRIPTION}
       />
-      <div className="space-y-10 py-9 text-sm leading-6">
-        <section>
-          <p className="max-w-3xl text-muted-foreground">
+      <div>
+        <PageSection>
+          <p className="max-w-[90ch] text-muted-foreground">
             Policai’s collector identifies itself as{' '}
             <code className="text-xs">{COLLECTOR_IDENTITY_TOKEN}</code> and follows
             robots.txt. When a site refuses it, Policai respects the block and
@@ -74,14 +78,13 @@ export default async function RefusalsPage() {
             </Link>{' '}
             for the full watch coverage.
           </p>
-        </section>
+        </PageSection>
 
         {rows.length === 0 ? (
-          <p className="text-muted-foreground">No watched site refuses Policai at present.</p>
+          <p className="px-4 py-4 text-[0.8125rem] text-muted-foreground sm:px-5">No watched site refuses Policai at present.</p>
         ) : (
           jurisdictions.map((jurisdiction) => (
-            <section key={jurisdiction} className="border-t border-border pt-7">
-              <h2 className="section-title">{getJurisdictionName(jurisdiction)}</h2>
+            <PageSection key={jurisdiction} title={getJurisdictionName(jurisdiction)}>
               <div
                 className="overflow-x-auto"
                 role="region"
@@ -90,20 +93,20 @@ export default async function RefusalsPage() {
               >
                 <table className="w-full">
                   <thead>
-                    <tr className="border-y border-[var(--rule-heavy)]">
-                      <th scope="col" className={HEADER_CELL}>Body</th>
-                      <th scope="col" className={HEADER_CELL}>Source</th>
-                      <th scope="col" className={HEADER_CELL}>How it refuses</th>
-                      <th scope="col" className={`${HEADER_CELL} ${WIDE_ONLY}`}>Since</th>
-                      <th scope="col" className={HEADER_CELL}>What Policai does</th>
+                    <tr className={TABLE_HEAD_ROW}>
+                      <th scope="col" className={TABLE_HEADER_CELL}>Body</th>
+                      <th scope="col" className={TABLE_HEADER_CELL}>Source</th>
+                      <th scope="col" className={TABLE_HEADER_CELL}>How it refuses</th>
+                      <th scope="col" className={`${TABLE_HEADER_CELL} ${WIDE_ONLY}`}>Since</th>
+                      <th scope="col" className={TABLE_HEADER_CELL}>What Policai does</th>
                     </tr>
                   </thead>
                   <tbody>
                     {rows
                       .filter((row) => row.jurisdiction === jurisdiction)
                       .map((row) => (
-                        <tr key={row.sourceId} className="border-b border-border">
-                          <td className="py-2.5 pr-3 align-top">
+                        <tr key={row.sourceId} className="border-b border-[var(--rule-hair)]">
+                          <td className="py-2 pr-3 align-top">
                             {row.bodyName}
                             {row.tier ? (
                               <span className="block text-xs text-muted-foreground">
@@ -111,27 +114,27 @@ export default async function RefusalsPage() {
                               </span>
                             ) : null}
                           </td>
-                          <td className="py-2.5 pr-3 align-top">
+                          <td className="py-2 pr-3 align-top">
                             {row.sourceName}
                             <code className="block text-xs text-muted-foreground">{row.host}</code>
                           </td>
-                          <td className="py-2.5 pr-3 align-top text-muted-foreground">
+                          <td className="py-2 pr-3 align-top text-muted-foreground">
                             {KIND_LABEL[row.kind]}
                             {row.linked ? ' (a linked document)' : null}
                           </td>
-                          <td className={`py-2.5 pr-3 align-top text-muted-foreground ${WIDE_ONLY}`}>
+                          <td className={`py-2 pr-3 align-top text-muted-foreground ${WIDE_ONLY}`}>
                             {utcShortDate(row.since)}
                           </td>
-                          <td className="py-2.5 align-top">{RESPONSE_LABEL[row.response]}</td>
+                          <td className="py-2 align-top">{RESPONSE_LABEL[row.response]}</td>
                         </tr>
                       ))}
                   </tbody>
                 </table>
               </div>
-            </section>
+            </PageSection>
           ))
         )}
-        <p className="text-xs text-muted-foreground">
+        <p className="px-4 py-3 text-xs text-muted-foreground sm:px-5">
           “Since” is the date the decision was recorded, or the first refused
           run for a refusal still awaiting a decision. The evidence for each
           decision is kept with the source in Policai’s source catalogue, in

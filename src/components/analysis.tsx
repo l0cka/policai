@@ -35,7 +35,7 @@ export function ArticleTypeLabel({ type }: { type: ArticleType }) {
 export function AnalysisTierLabel({ type }: { type: ArticleType }) {
   return (
     <p className="flex flex-wrap items-center gap-2 label">
-      <span className="rounded-[var(--radius-control)] border border-primary/25 bg-secondary px-2 py-0.5 font-medium text-primary">
+      <span className="inline-flex h-5 items-center rounded-full border border-primary/25 bg-secondary px-2 font-medium text-primary">
         {ARTICLE_TIER_LABEL}
       </span>
       <span className="text-muted-foreground">{ARTICLE_TYPE_NAMES[type]}</span>
@@ -47,13 +47,13 @@ export function ArticleBreadcrumb({ type }: { type: ArticleType }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mb-3 flex items-center gap-1.5 label text-muted-foreground"
+      className="flex min-h-14 items-center gap-2 border-b border-border px-4 py-3 text-[0.8125rem] sm:px-5"
     >
-      <Link href="/analysis" className="hover:text-primary">
+      <Link href="/analysis" className="font-medium text-muted-foreground hover:text-foreground">
         {ARTICLE_TIER_LABEL}
       </Link>
-      <span aria-hidden="true">·</span>
-      <span>{ARTICLE_TYPE_NAMES[type]}</span>
+      <span aria-hidden="true" className="text-muted-foreground">/</span>
+      <span className="text-foreground">{ARTICLE_TYPE_NAMES[type]}</span>
     </nav>
   );
 }
@@ -66,7 +66,7 @@ export function SourceUnderReviewBanner() {
   return (
     <div
       role="status"
-      className="border border-[var(--rule-hair)] border-l-[3px] border-l-[var(--caution)] bg-[var(--status-proposed-bg)] px-4 py-3 text-sm"
+      className="rounded-md border border-[var(--caution)]/30 bg-[var(--status-proposed-bg)] px-4 py-3 text-sm"
     >
       <p className="font-medium text-[var(--caution)]">Source under review</p>
       <p className="mt-1 leading-6">
@@ -82,7 +82,7 @@ export function StandardNotices() {
   return (
     <aside
       aria-label="About this piece"
-      className="mt-8 space-y-2 border-y border-[var(--rule-hair)] bg-muted/30 px-4 py-3.5 text-xs leading-5 text-muted-foreground"
+      className="mt-8 space-y-2 rounded-md border border-[var(--rule-hair)] bg-muted/30 px-4 py-3 text-xs leading-5 text-muted-foreground"
     >
       <p>{ARTICLE_DISCLOSURE}</p>
       <p>{ARTICLE_NOTICE}</p>

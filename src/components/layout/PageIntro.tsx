@@ -1,29 +1,34 @@
 import type { ReactNode } from 'react';
-import { CountUp } from '@/components/ui/count-up';
 import { cn } from '@/lib/utils';
 
 export function PageIntro({
   title,
+  meta,
   description,
   actions,
+  children,
 }: {
   title: string;
+  meta?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
+  children?: ReactNode;
 }) {
   return (
-    <header className="pb-5">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div className="reveal">
-          <h1 className="page-title">{title}</h1>
-          {description ? (
-            <div className="mt-2.5 max-w-[66ch] text-sm leading-6 text-muted-foreground">
-              {description}
-            </div>
-          ) : null}
+    <header className="border-b border-border">
+      <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          <h1 className="text-[0.9375rem] font-semibold leading-6 tracking-[-0.01em] text-foreground">{title}</h1>
+          {meta ? <div className="text-[0.8125rem] text-muted-foreground">{meta}</div> : null}
         </div>
-        {actions ? <div className="reveal reveal-1 shrink-0">{actions}</div> : null}
+        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
       </div>
+      {description ? (
+        <div className="-mt-1.5 max-w-[140ch] px-4 pb-3 text-[0.8125rem] leading-5 text-muted-foreground sm:px-5">
+          {description}
+        </div>
+      ) : null}
+      {children}
     </header>
   );
 }
@@ -36,30 +41,48 @@ export function MetricStrip({
   className?: string;
 }) {
   return (
-    <dl
-      className={cn(
-        'reveal reveal-1 flex flex-wrap gap-y-4 border-t-2 border-t-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-4 sm:divide-x sm:divide-[var(--rule-hair)]',
-        className,
-      )}
-    >
-      {metrics.map((metric, index) => (
-        <div
-          key={metric.label}
-          className={cn(
-            'flex flex-col pr-6 sm:px-6',
-            index === 0 && 'sm:pl-0',
-          )}
-        >
-          <dd className="font-display text-2xl leading-none tracking-tight text-foreground tabular sm:text-[1.75rem]">
-            {typeof metric.value === 'number' ? (
-              <CountUp value={metric.value} />
-            ) : (
-              metric.value
-            )}
-          </dd>
-          <dt className="page-eyebrow mt-1.5">{metric.label}</dt>
+    <dl className={cn('flex flex-wrap gap-x-3 gap-y-0.5 text-[0.8125rem] text-muted-foreground', className)}>
+      {metrics.map((metric) => (
+        <div key={metric.label} className="flex items-baseline gap-1">
+          <dd className="font-medium text-foreground tabular-nums">{metric.value}</dd>
+          <dt>{metric.label}</dt>
         </div>
       ))}
     </dl>
   );
 }
+
+export function PageSection({
+  title,
+  id,
+  label,
+  children,
+}: {
+  title?: ReactNode;
+  id?: string;
+  label?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      aria-label={label}
+      className={cn(
+        'space-y-2.5 border-b border-[var(--rule-hair)] px-4 pb-4 text-[0.8125rem] leading-5 sm:px-5',
+        !title && 'pt-4',
+      )}
+    >
+      {title ? (
+        <h2
+          id={id}
+          className="-mx-4 flex min-h-9 scroll-mt-20 items-center border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-2 text-[0.8125rem] font-medium text-foreground sm:-mx-5 sm:px-5"
+        >
+          {title}
+        </h2>
+      ) : null}
+      {children}
+    </section>
+  );
+}
+
+export const TABLE_HEAD_ROW = 'border-y border-[var(--rule-hair)] bg-muted/35';
+export const TABLE_HEADER_CELL = 'py-2 pr-3 text-left text-xs font-medium text-muted-foreground first:pl-2.5';

@@ -11,25 +11,25 @@ export function LegislativeProgress({
   const steps = progressSteps(policy);
   return (
     <section aria-labelledby="legislative-progress" className="mt-7 max-w-[44rem]">
-      <h2 id="legislative-progress" className="section-title">Progress</h2>
-      <ol className="mt-3 border-l border-border">
+      <h2 id="legislative-progress" className="text-sm font-semibold">Progress</h2>
+      <ol className="mt-2 border-l border-border">
         {steps.map((step, index) => (
-          <li key={`${step.label}-${index}`} className="relative pb-4 pl-5 last:pb-0">
+          <li key={`${step.label}-${index}`} className="relative pb-3 pl-5 last:pb-0">
             <span
               aria-hidden="true"
               className={
                 step.state === 'done'
-                  ? 'absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--trust)]'
-                  : 'absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-muted-foreground bg-background'
+                  ? 'absolute -left-[5px] top-[7px] h-2.5 w-2.5 rounded-full bg-[var(--trust)]'
+                  : 'absolute -left-[5px] top-[7px] h-2.5 w-2.5 rounded-full border-2 border-dashed border-muted-foreground bg-background'
               }
             />
             {step.state === 'done' ? (
               <>
-                <p className="text-sm font-medium leading-6">
+                <p className="text-[0.8125rem] font-medium leading-6">
                   {step.label}
                   <span className="sr-only">, done</span>
                 </p>
-                <p className="label text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   <time dateTime={step.date}>
                     {formatPolicyDate({ type: 'published', date: step.date, precision: step.precision })}
                   </time>
@@ -41,7 +41,7 @@ export function LegislativeProgress({
                 {step.detail ? <p className="mt-0.5 text-[0.8125rem] leading-5 text-muted-foreground">{step.detail}</p> : null}
               </>
             ) : (
-              <p className="text-sm leading-6 text-muted-foreground">
+              <p className="text-[0.8125rem] leading-6 text-muted-foreground">
                 {step.label}
                 {step.date ? (
                   <>

@@ -16,17 +16,17 @@ const FILTERS = [
 
 export function AnalysisTypeNav({ active }: { active?: ArticleType }) {
   return (
-    <nav aria-label="Filter by format" className="flex flex-wrap gap-2 border-b border-[var(--rule-heavy)] pb-3.5">
+    <nav aria-label="Filter by format" className="flex flex-wrap gap-1.5 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5">
       {FILTERS.map((filter) => (
         <Link
           key={filter.href}
           href={filter.href}
           aria-current={filter.type === active ? 'page' : undefined}
           className={cn(
-            'inline-flex min-h-11 items-center rounded-[var(--radius-control)] border px-3.5 text-xs font-medium transition-colors duration-[var(--dur-fast)]',
+            'inline-flex h-8 items-center rounded-md border px-2.5 text-[0.8125rem] font-medium transition-colors duration-[var(--dur-fast)] pointer-coarse:h-11',
             filter.type === active
-              ? 'border-primary bg-primary text-primary-foreground'
-              : 'border-border bg-card text-muted-foreground hover:border-[var(--rule)] hover:text-foreground',
+              ? 'border-primary/40 bg-secondary text-primary'
+              : 'border-border bg-card text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground',
           )}
         >
           {filter.label}
@@ -44,7 +44,7 @@ export function AnalysisTypeFilter({ publishedTypes }: { publishedTypes: Article
       <AnalysisTypeNav active={type} />
       {type ? <style>{`[data-article-type]:not([data-article-type="${type}"]){display:none}`}</style> : null}
       {type && !publishedTypes.includes(type) ? (
-        <p className="border-b border-border py-10 text-center text-sm font-medium">
+        <p className="border-b border-[var(--rule-hair)] px-4 py-10 text-center text-[0.8125rem] font-medium sm:px-5">
           No published {ARTICLE_TYPE_NAMES[type].toLowerCase()} yet
         </p>
       ) : null}
