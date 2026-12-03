@@ -258,7 +258,7 @@ export function PolicyBrowser({
                 onChange={(event) => setSearch(event.target.value)}
                 className="h-full min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
               />
-              <kbd className="hidden whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">
+              <kbd className="hidden whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-muted/60 px-1.5 py-0.5 font-sans text-xs text-muted-foreground sm:block">
                 Ctrl / ⌘ K
               </kbd>
             </div>
@@ -270,7 +270,7 @@ export function PolicyBrowser({
           >
             {jurisdictionShortcuts(
               'inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-card px-3 text-xs text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] hover:bg-[var(--row-hover)] hover:text-foreground aria-pressed:border-primary/40 aria-pressed:bg-secondary aria-pressed:font-medium aria-pressed:text-primary',
-              'font-mono text-[length:var(--type-label)] tabular-nums opacity-80',
+              'text-[length:var(--type-label)] tabular-nums opacity-80',
             )}
           </div>
           <div
@@ -434,7 +434,7 @@ export function PolicyBrowser({
             <div className="mt-2.5 grid grid-cols-2 gap-x-5 gap-y-0.5 xl:grid-cols-1">
               {jurisdictionShortcuts(
                 'flex min-h-10 items-center justify-between gap-3 rounded-[var(--radius-control)] px-2 -mx-2 text-left text-xs text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] hover:text-foreground aria-pressed:bg-secondary aria-pressed:font-semibold aria-pressed:text-primary',
-                'rounded-[var(--radius-control)] bg-muted/70 px-1.5 py-0.5 font-mono text-[length:var(--type-label)] tabular-nums',
+                'rounded-[var(--radius-control)] bg-muted/70 px-1.5 py-0.5 text-[length:var(--type-label)] tabular-nums',
               )}
             </div>
           </section>

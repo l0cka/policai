@@ -24,21 +24,25 @@ for A2J, `apps/audit` for Audit), so apps do not import across boundaries.
 `globals.css`. Never edit a copy. `src/lib/design-tokens-sync.test.ts` (in
 `npm run test`, so `npm run check`) fails when any of the three copies drifts.
 Keep app-only values (Policai's `--jd-*`, A2J's `--s-*` stream colours) in each
-app's `globals.css`, and don't redeclare a shared token there. When an app-only
-token has the same value as a shared one, write it as an alias
+app's `globals.css`. A2J and Audit don't redeclare a shared token there. Root
+Policai does, on purpose: the `:root` block in `src/app/globals.css` overrides
+the shared colour tokens, the font roles (`--font-sans`, `--font-display`) and
+the three heading sizes, and adds `--chrome` (sidebar and page ground) and
+`--font-reading` (article body). That block is the only place the override
+lives; [design-direction.md](./design-direction.md) says why the sites differ.
+When an app-only token has the same value as a shared one, write it as an alias
 (`--destructive: var(--alarm)`), not a second copy of the hex pair.
 
 In Policai's stylesheets (`src/app/globals.css`,
 `src/app/coverage/coverage.css`) a font size, radius or tracking value that
-equals a token is written as the token. Three values stay literal on purpose:
-`.coverage-clear` keeps `2.75rem` because `coverage-css.test.ts` pins it, the
-coverage labels keep `0.1em` and `0.04em` tracking because no token has those
-values, and a `min-height` that sets a row height, not a hit target, does not
-use `--touch-target`. Tailwind's `rounded-md` reads `--radius-surface` through
+equals a token is written as the token. Two values stay literal on purpose:
+`.coverage-clear` keeps `2.75rem` because `coverage-css.test.ts` pins it, and a
+`min-height` that sets a row height, not a hit target, does not use
+`--touch-target`. The sticky phone bar and the focus clearance it needs
+(`--scroll-clear-top`, WCAG 2.4.11) are set in the `html` rule of `@layer base`. Tailwind's `rounded-md` reads `--radius-surface` through
 the `@theme` block, and `rounded-lg` reads `--radius`; the other radius
 utilities use Tailwind's defaults. `.label` and `.label-caps` (`@layer
-components`) are the mono uppercase label at `--type-label`, with
-`--tracking-label` and `--tracking-caps`. A coverage cell's keyboard focus uses
+components`) are the sentence-case label at `--type-small`, weight 500. A coverage cell's keyboard focus uses
 the focus-ring width and colour with a 1px offset, so the ring stays inside
 the cell grid; the selected cell keeps its own outline.
 

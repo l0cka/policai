@@ -306,7 +306,7 @@ export function DevelopmentsBrowser({
           )}
         >
           Verified
-          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-xs tabular-nums text-muted-foreground">
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 text-xs tabular-nums text-muted-foreground">
             {verified.length}
           </span>
         </button>
@@ -323,7 +323,7 @@ export function DevelopmentsBrowser({
           )}
         >
           Unconfirmed
-          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-xs tabular-nums text-muted-foreground">
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 text-xs tabular-nums text-muted-foreground">
             {radar.length}
           </span>
         </button>

@@ -106,7 +106,7 @@ export default async function RefusalsPage() {
                           <td className="py-2.5 pr-3 align-top">
                             {row.bodyName}
                             {row.tier ? (
-                              <span className="block font-mono text-xs text-muted-foreground">
+                              <span className="block text-xs text-muted-foreground">
                                 Tier {row.tier}
                               </span>
                             ) : null}

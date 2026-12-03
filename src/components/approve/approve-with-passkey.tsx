@@ -74,9 +74,9 @@ export function ApproveWithPasskey() {
         <dt className="text-muted-foreground">Decision</dt>
         <dd>{what}</dd>
         <dt className="text-muted-foreground">Record</dt>
-        <dd className="break-all font-mono">{id}</dd>
+        <dd className="break-all ">{id}</dd>
         <dt className="text-muted-foreground">Proposal code</dt>
-        <dd className="font-mono text-base font-semibold">{code}</dd>
+        <dd className="text-base font-semibold">{code}</dd>
       </dl>
       <p className="text-sm text-muted-foreground">
         Check that the proposal code matches the one you were shown. Approving signs this exact proposal; if it changes, you will be asked again.

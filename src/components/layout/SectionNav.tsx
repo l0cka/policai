@@ -11,7 +11,7 @@ export function SectionNav() {
   if (!section) return null;
 
   return (
-    <nav aria-label={`${section.label} views`} className="border-b border-[var(--rule-hair)] bg-muted/35">
+    <nav aria-label={`${section.label} views`} className="border-b border-[var(--rule-hair)] bg-chrome lg:hidden">
       <div className="container mx-auto flex flex-nowrap items-stretch gap-x-4 overflow-x-auto no-scrollbar px-4 sm:gap-x-6 sm:px-6 lg:px-8">
         {section.views.map((view) => {
           const active = view.href === pathname;

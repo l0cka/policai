@@ -167,7 +167,7 @@ export default async function MethodologyPage() {
             <li>
               <a
                 href="/feed.xml"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /feed.xml
               </a>
@@ -185,7 +185,7 @@ export default async function MethodologyPage() {
             <li>
               <a
                 href="/analysis/feed.xml"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /analysis/feed.xml
               </a>
@@ -198,29 +198,29 @@ export default async function MethodologyPage() {
             <li>
               <a
                 href="/api/policies"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/policies
               </a>
               {' '}
               — search the public register;{' '}
-              <span className="font-mono text-xs">/api/policies/&#123;id&#125;</span>{' '}
+              <span className="text-xs">/api/policies/&#123;id&#125;</span>{' '}
               returns one record.
             </li>
             <li>
-              <span className="font-mono text-xs">
+              <span className="text-xs">
                 /api/policies/&#123;id&#125;/markdown
               </span>
               {' '}
               — one public record as{' '}
-              <span className="font-mono text-xs">text/markdown</span> with
+              <span className="text-xs">text/markdown</span> with
               source URL, verification and review stamps. Linked from each
               policy page.
             </li>
             <li>
               <a
                 href="/api/developments"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/developments
               </a>
@@ -231,7 +231,7 @@ export default async function MethodologyPage() {
             <li>
               <a
                 href="/api/status"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/status
               </a>
@@ -249,28 +249,28 @@ export default async function MethodologyPage() {
               Also public and read-only:{' '}
               <a
                 href="/api/timeline"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/timeline
               </a>
               ,{' '}
               <a
                 href="/api/agencies"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/agencies
               </a>
               ,{' '}
               <a
                 href="/api/network"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/network
               </a>
               , and{' '}
               <a
                 href="/api/court-requirements"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/court-requirements
               </a>

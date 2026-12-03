@@ -196,7 +196,7 @@ export default async function StatusPage() {
                           {row.title}
                         </Link>
                       </td>
-                      <td className={`py-2.5 pr-3 align-top font-mono text-xs text-muted-foreground tabular ${WIDE_ONLY}`}>
+                      <td className={`py-2.5 pr-3 align-top text-xs text-muted-foreground tabular ${WIDE_ONLY}`}>
                         {row.reviewedAt?.slice(0, 10) ?? '—'}
                       </td>
                       <td
@@ -234,7 +234,7 @@ export default async function StatusPage() {
             {EXPECTED_RECORD_FIELDS.map((field) => (
               <div key={field} className="flex justify-between gap-4 border-b border-[var(--rule-hair)] py-2">
                 <dt>{EXPECTED_RECORD_FIELD_LABELS[field]}</dt>
-                <dd className="font-mono text-xs text-muted-foreground tabular">
+                <dd className="text-xs text-muted-foreground tabular">
                   {completeness.missing[field].length === 0
                     ? 'All present'
                     : `${completeness.missing[field].length} missing`}
@@ -251,7 +251,7 @@ export default async function StatusPage() {
               robots.txt for these hosts has not been readable for 3 or more
               runs; the collector still paces requests to them.
             </p>
-            <ul className="mt-3 space-y-1 font-mono text-xs">
+            <ul className="mt-3 space-y-1 text-xs">
               {meta.collector.robotsUnverified.map((host) => (
                 <li key={host}>{host}</li>
               ))}
@@ -275,7 +275,7 @@ export default async function StatusPage() {
               {unreached.map((row) => (
                 <li key={row.sourceId}>
                   {nameOf.get(row.sourceId) ?? row.sourceId}{' '}
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     failing since {sydneyDate(row.firstFailureAt)},{' '}
                     {row.consecutiveFailures} run
                     {row.consecutiveFailures === 1 ? '' : 's'}
@@ -443,7 +443,7 @@ export default async function StatusPage() {
                 {watch.undecidedRefusals.map((row) => (
                   <li key={row.sourceId}>
                     {row.sourceId}{' '}
-                    <span className="font-mono text-xs text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {row.cls} since {sydneyDate(row.since)}
                     </span>
                   </li>
@@ -477,7 +477,7 @@ export default async function StatusPage() {
                 {watch.blocks.map((block) => (
                   <li key={block.sourceId}>
                     {block.sourceId}{' '}
-                    <span className="font-mono text-xs text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {block.automation.because}, {block.automation.decision} since{' '}
                       {sydneyDate(block.automation.since)}, last reviewed{' '}
                       {sydneyDate(block.lastReviewedAt)}
@@ -495,7 +495,7 @@ export default async function StatusPage() {
                 {watch.skippedLinked.map((row) => (
                   <li key={`${row.sourceId} ${row.url}`}>
                     {row.sourceId}{' '}
-                    <span className="font-mono text-xs text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {row.url},{' '}
                       {row.because === 'decided_block'
                         ? `host decided by ${row.decidedBy}`
@@ -527,7 +527,7 @@ export default async function StatusPage() {
             <li>
               <a
                 href="/feed.xml"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /feed.xml
               </a>
@@ -537,7 +537,7 @@ export default async function StatusPage() {
             <li>
               <a
                 href="/analysis/feed.xml"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /analysis/feed.xml
               </a>
@@ -547,13 +547,13 @@ export default async function StatusPage() {
             <li>
               <a
                 href="/api/policies"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/policies
               </a>
               {' '}
               — public register JSON;{' '}
-              <span className="font-mono text-xs">
+              <span className="text-xs">
                 /api/policies/&#123;id&#125;/markdown
               </span>{' '}
               for one record as markdown
@@ -561,7 +561,7 @@ export default async function StatusPage() {
             <li>
               <a
                 href="/api/developments"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/developments
               </a>
@@ -571,7 +571,7 @@ export default async function StatusPage() {
             <li>
               <a
                 href="/api/status"
-                className="font-mono text-xs text-primary underline underline-offset-4 hover:no-underline"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/status
               </a>

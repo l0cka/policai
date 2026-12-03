@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { collectionStripProps } from '@/lib/collection-strip';
@@ -19,6 +20,13 @@ import {
   siteJsonLd,
 } from '@/lib/site-seo';
 import { parseSourceUrl } from '@/lib/source-url';
+
+const inter = localFont({
+  src: '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  variable: '--font-inter',
+  weight: '100 900',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -54,6 +62,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en-AU"
+      className={inter.variable}
       suppressHydrationWarning
     >
       <head>
@@ -63,15 +72,17 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: siteJsonLd() }}
         />
       </head>
-      <body className="antialiased min-h-screen flex flex-col">
+      <body className="antialiased flex min-h-screen flex-col bg-chrome">
         <WebMcpTools />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:text-sm focus:font-medium">
           Skip to content
         </a>
         <Header {...collectionStripProps(collectionMeta)} />
-        <SectionNav />
-        <main id="main-content" className="flex-1">{children}</main>
-        <Footer collectedAt={collectionMeta.lastCollectedAt} />
+        <div className="flex flex-1 flex-col bg-background lg:my-2 lg:ml-60 lg:mr-2 lg:overflow-clip lg:rounded-[10px] lg:border lg:border-border">
+          <SectionNav />
+          <main id="main-content" className="flex-1">{children}</main>
+          <Footer collectedAt={collectionMeta.lastCollectedAt} />
+        </div>
         <BackToTop />
       </body>
     </html>

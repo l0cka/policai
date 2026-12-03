@@ -26,7 +26,7 @@ export function FilterBar({
     <section aria-label={label} className="border-y border-[var(--rule)] bg-muted/35 px-3.5 py-3.5 sm:px-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">{children}</div>
       <div className="mt-2.5 flex min-h-8 items-center justify-between gap-3 text-xs text-muted-foreground">
-        <p className="font-mono text-[length:var(--type-label)] uppercase tracking-[var(--tracking-label)] tabular" aria-live="polite">
+        <p className="text-[length:var(--type-label)] tracking-[var(--tracking-label)] tabular" aria-live="polite">
           {shown} of {total} {noun}
         </p>
         {active ? (

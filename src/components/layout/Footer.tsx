@@ -40,7 +40,7 @@ export function Footer({ collectedAt }: { collectedAt: string | null }) {
             A register, not legal advice. Check the official document for
             scope, commencement and current obligations.
           </p>
-          <p className="font-mono text-[10px] tracking-[0.04em]">{formatCollectedAt(collectedAt)}</p>
+          <p className="text-xs ">{formatCollectedAt(collectedAt)}</p>
           <ThemeToggle className="mt-2 self-start" />
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-6 text-xs sm:grid-cols-4">

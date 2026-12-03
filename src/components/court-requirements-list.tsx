@@ -16,14 +16,14 @@ export function CourtRequirementsList({ title, requirements }: {
   if (!requirements.length) return null;
   return (
     <section aria-label={`Verified requirements from ${title}`}>
-      <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+      <h3 className="text-xs font-medium text-foreground">
         Verified requirements ({requirements.length})
       </h3>
       <div className="mt-2 divide-y divide-border border-y border-border">
         {requirements.map((requirement) => (
           <article key={requirement.id} className="py-3">
             <p className="text-sm text-foreground">
-              <span className="mr-2 inline-flex rounded border border-primary/25 bg-primary/10 px-1.5 py-0.5 font-mono text-[length:var(--type-label)] font-medium uppercase tracking-wide text-primary">
+              <span className="mr-2 inline-flex rounded border border-primary/25 bg-primary/10 px-1.5 py-0.5 text-[length:var(--type-label)] font-medium text-primary">
                 {MODALITY_LABELS[requirement.modality]}
               </span>
               {requirement.action}

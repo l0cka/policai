@@ -1,7 +1,17 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/*.{ts,mjs}", "open-next.config.ts"],
-  "project": ["src/**/*.{ts,tsx,mjs,css}", "scripts/**/*.{ts,mjs}", "data/*.ts"],
-  "ignoreDependencies": ["pdfjs-dist"],
+  "entry": [
+    "scripts/*.{ts,mjs}",
+    "open-next.config.ts"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx,mjs,css}",
+    "scripts/**/*.{ts,mjs}",
+    "data/*.ts"
+  ],
+  "ignoreDependencies": [
+    "pdfjs-dist",
+    "@fontsource-variable/inter"
+  ],
   "ignoreExportsUsedInFile": true
 }

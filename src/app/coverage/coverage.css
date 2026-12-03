@@ -103,11 +103,8 @@
 
 .coverage-table th[scope='col'] {
   padding: 0 2px var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--type-label);
+  font-size: var(--type-small);
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
   text-align: center;
 }
@@ -282,10 +279,7 @@
 
 .coverage-group h3 {
   margin-top: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--type-label);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: var(--type-small);
   color: var(--muted-foreground);
 }
 
@@ -322,10 +316,7 @@
 }
 
 .coverage-record-type {
-  font-family: var(--font-mono);
-  font-size: var(--type-label);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: var(--type-small);
   color: var(--muted-foreground);
 }
 
@@ -372,7 +363,6 @@
   .coverage-table thead th[scope='col'] {
     padding: var(--space-2) 0;
     font-size: var(--type-floor);
-    letter-spacing: 0.04em;
   }
 
   .coverage-table th.coverage-corner,

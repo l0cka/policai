@@ -270,7 +270,7 @@ export default async function ThisWeekPage() {
       <section id="verified" className="mt-7 scroll-mt-20 sm:mt-9">
         <h2 className="flex items-center gap-2 border-t-2 border-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-2.5 label-caps font-medium text-foreground">
           Verified developments{' '}
-          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-muted-foreground normal-case tracking-normal tabular">
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 text-muted-foreground normal-case tracking-normal tabular">
             {verifiedCount}
           </span>
         </h2>
@@ -327,7 +327,7 @@ export default async function ThisWeekPage() {
       <section id="legislation" className="mt-8 scroll-mt-20 sm:mt-10">
         <h2 className="flex items-center gap-2 border-t-2 border-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-2.5 label-caps font-medium text-foreground">
           In Parliament and on the register{' '}
-          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-muted-foreground normal-case tracking-normal tabular">
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 text-muted-foreground normal-case tracking-normal tabular">
             {stages.length}
           </span>
         </h2>
@@ -356,7 +356,7 @@ export default async function ThisWeekPage() {
       <section id="coming-up" className="mt-8 scroll-mt-20 sm:mt-10">
         <h2 className="flex items-center gap-2 border-t-2 border-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-2.5 label-caps font-medium text-foreground">
           Coming up{' '}
-          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 font-mono text-muted-foreground normal-case tracking-normal tabular">
+          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 text-muted-foreground normal-case tracking-normal tabular">
             {upcomingCount}
           </span>
         </h2>

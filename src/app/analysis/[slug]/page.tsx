@@ -194,7 +194,7 @@ export default async function ArticlePage({ params }: Params) {
                 key={`${correction.date}-${correction.text}`}
                 className="grid gap-1 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[8rem_minmax(0,1fr)]"
               >
-                <span className="font-mono text-xs font-medium text-muted-foreground tabular">
+                <span className="text-xs font-medium text-muted-foreground tabular">
                   <ArticleDate date={correction.date} />
                 </span>
                 <span className="leading-6">{correction.text}</span>

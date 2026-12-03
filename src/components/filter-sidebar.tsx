@@ -92,7 +92,7 @@ export function FilterControls({
                       />
                     </span>
                     <span className="flex-1 leading-5">{option.label}</span>
-                    <span className="mt-0.5 font-mono text-[length:var(--type-label)] font-medium tabular-nums text-muted-foreground">
+                    <span className="mt-0.5 text-[length:var(--type-label)] font-medium tabular-nums text-muted-foreground">
                       {option.count}
                     </span>
                   </label>

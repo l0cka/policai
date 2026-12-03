@@ -21,7 +21,8 @@ function renderHeader(path = '/') {
 describe('Editorial identity and navigation', () => {
   it('links collection freshness to Source status, separately from record verification', () => {
     renderHeader();
-    const status = screen.getByRole('link', { name: /^Source status:/ });
+    const sidebar = screen.getByRole('complementary', { name: 'Site' });
+    const status = within(sidebar).getByRole('link', { name: /^Source status:/ });
     expect(status).toHaveAttribute('href', '/status');
     expect(status.getAttribute('aria-label')).toMatch(/collected 21 sept? 2026/);
     expect(screen.queryByText(/DATA CURRENT TO/)).not.toBeInTheDocument();
@@ -33,12 +34,17 @@ describe('Editorial identity and navigation', () => {
     expect(screen.getByText('policai')).toBeInTheDocument();
   });
 
-  it('shows the five sections and no dropdown', () => {
+  it('lists the five sections in the sidebar, each with its other views under it, and no dropdown', () => {
     renderHeader();
     const primary = screen.getByRole('navigation', { name: 'Primary' });
     expect(within(primary).getAllByRole('link').map((link) => link.textContent)).toEqual([
       'Register',
+      'Timeline',
+      'Coverage map',
+      'Rule finder',
+      'Following',
       'Updates',
+      'Developments',
       'Legislation',
       'Courts',
       'Analysis',
@@ -49,11 +55,11 @@ describe('Editorial identity and navigation', () => {
   it.each([
     ['/', 'Register'],
     ['/policies/some-record', 'Register'],
-    ['/timeline', 'Register'],
-    ['/coverage', 'Register'],
-    ['/following', 'Register'],
+    ['/timeline', 'Timeline'],
+    ['/coverage', 'Coverage map'],
+    ['/following', 'Following'],
     ['/this-week', 'Updates'],
-    ['/developments', 'Updates'],
+    ['/developments', 'Developments'],
     ['/legislation', 'Legislation'],
     ['/courts', 'Courts'],
     ['/analysis/some-piece', 'Analysis'],
@@ -61,7 +67,7 @@ describe('Editorial identity and navigation', () => {
     ['/status', 'About'],
     ['/status/refusals', 'About'],
     ['/status/reuse', 'About'],
-  ])('marks the section for %s as %s', (path, section) => {
+  ])('marks %s as %s in the sidebar', (path, section) => {
     renderHeader(path);
     const current = screen
       .getAllByRole('link')
@@ -156,10 +162,14 @@ describe('Editorial identity and navigation', () => {
     );
   });
 
-  it('gives the status and A2J links in the header bar a 44px target at every width', () => {
+  it('gives the phone bar status link a 44px target and sidebar links one on touch screens', () => {
     renderHeader();
-    expect(screen.getByRole('link', { name: /^Source status:/ })).toHaveClass('min-h-11');
-    expect(screen.getByRole('link', { name: 'A2J' })).toHaveClass('min-h-11');
+    const bar = screen.getByRole('banner');
+    expect(within(bar).getByRole('link', { name: /^Source status:/ })).toHaveClass('min-h-11');
+    const sidebar = screen.getByRole('complementary', { name: 'Site' });
+    for (const link of within(sidebar).getAllByRole('link').filter((item) => item.textContent !== 'policai')) {
+      expect(link).toHaveClass('pointer-coarse:min-h-11');
+    }
   });
 
   it('keeps the mobile menu open when focus returns to its toggle', () => {

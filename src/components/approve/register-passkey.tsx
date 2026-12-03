@@ -53,7 +53,7 @@ export function RegisterPasskey() {
             readOnly
             value={result}
             aria-label="Passkey setup result"
-            className="h-40 w-full rounded-md border border-border bg-muted/40 p-3 font-mono text-xs"
+            className="h-40 w-full rounded-md border border-border bg-muted/40 p-3 text-xs"
           />
           <Button onClick={copy}>{copied ? 'Copied' : 'Copy'}</Button>
         </>

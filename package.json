@@ -40,6 +40,7 @@
     "check:unused": "knip --no-progress"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-slot": "^1.2.4",

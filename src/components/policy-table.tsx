@@ -71,7 +71,7 @@ function PolicyCard({
       </div>
       <div className="flex max-w-32 flex-col items-end gap-2 text-right">
         <StatusPill status={policy.status} dates={policy.dates} />
-        <span className="mt-1 font-mono text-[length:var(--type-label)] uppercase leading-4 text-muted-foreground tabular">
+        <span className="mt-1 text-[length:var(--type-label)] leading-4 text-muted-foreground tabular">
           {formatPolicyDate(primaryDate, { short: true })}
           <span className="mt-0.5 block opacity-85">
             {getPolicyDateTypeName(primaryDate.type)}
@@ -240,7 +240,7 @@ export function PolicyTable({
                     <td className="py-3.5 pr-3 align-top">
                       <StatusPill status={policy.status} dates={policy.dates} />
                     </td>
-                    <td className="py-3.5 pr-3 align-top font-mono text-[length:var(--type-label)] font-medium uppercase leading-4 text-muted-foreground tabular">
+                    <td className="py-3.5 pr-3 align-top text-[length:var(--type-label)] font-medium leading-4 text-muted-foreground tabular">
                       {formatPolicyDate(primaryDate, { short: true })}
                       <span className="mt-0.5 block opacity-85">
                         {getPolicyDateTypeName(primaryDate.type)}

@@ -283,7 +283,7 @@ export function PolicyDetailTabs({
                 <ol className="mt-3 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule)]">
                   {requirements.slice(0, 3).map((requirement, index) => (
                     <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
-                      <span className="w-6 shrink-0 pt-1 font-mono text-xs font-medium text-primary tabular">
+                      <span className="w-6 shrink-0 pt-1 text-xs font-medium text-primary tabular">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <SummaryText text={requirement} />
@@ -306,7 +306,7 @@ export function PolicyDetailTabs({
               <ol className="mt-4 max-w-4xl divide-y divide-[var(--rule-hair)] border-y border-[var(--rule)]">
                 {requirements.map((requirement, index) => (
                   <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
-                    <span className="w-6 shrink-0 pt-1 font-mono text-xs font-medium text-primary tabular">
+                    <span className="w-6 shrink-0 pt-1 text-xs font-medium text-primary tabular">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <SummaryText text={requirement} />

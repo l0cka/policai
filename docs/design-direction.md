@@ -1,30 +1,31 @@
 # Design direction
 
-The register, policy pages, feeds, and `/analysis` share the editorial-index identity described in [ui-editorial-index.md](./ui-editorial-index.md): warm paper, forest ink, Georgia for titles, Arial for the interface, mono small caps for metadata, rules instead of shadows. The 2026-10-16 review (`~/Reports/2026-10-16-policai-design-review/`) confirmed that identity and identified reading-surface improvements for `/analysis` and policy pages, which were completed in the visual overhaul (PR #828, `ff064519`).
+Policai is an app shell around a register. Since the 2026-12 redesign the root site (`policai.org`) uses a neutral grey palette with one green accent, Inter for every interface role, a left sidebar for navigation, and a content panel that sits on the chrome. Dark and light are equal themes. This replaced the editorial-index identity (warm paper, Georgia titles, mono small-caps labels) that the 2026-10-16 review (`~/Reports/2026-10-16-policai-design-review/`) had confirmed; Daniel chose the app direction on 2026-12-03 from three prototypes.
+
+Policai A2J and Policai Audit keep the editorial identity. They read the shared values in `design/tokens.css`; root Policai overrides colour, font roles and heading sizes in the `:root` block of `src/app/globals.css` (see [ui-reference.md](./ui-reference.md#shared-design-tokens)).
 
 ## Principles
 
-- **A publication first, a dashboard second.** Pages people read for minutes (analysis pieces, policy summaries) get reading typography. Pages people scan (register, developments) keep the dense interface type.
-- **One voice per role.** Georgia carries titles and section heads. Arial carries interface and short text. Long-form body text is the one place the roles may change, and only for written pieces.
-- **Quiet chrome on reading pages.** Collection status, pills and repeated labels belong to the data surfaces. A written piece shows its type once, its title, its byline and its text.
-- **Calm colour.** Forest, paper and ink carry the identity. A second hue (the lavender "Analysis" pill borrows `--status-amended`) needs a reason, and status colours stay for status.
+- **A tool first.** Pages people scan (register, developments, courts) are dense: 13 to 15px interface type, 36px navigation rows, hairline borders, no decorative rules.
+- **One typeface.** Inter carries titles, interface text and metadata. Weight and size make the hierarchy: 600 for titles, 500 for labels, 400 for text. Labels are sentence case; nothing is set in uppercase or tracked-out mono.
+- **Long-form keeps a reading face.** The body of an analysis piece uses `--font-reading` (Georgia) at a 66-character measure. Its headings and chrome use Inter.
+- **Neutral surfaces, one accent.** `--chrome` is the sidebar and page ground, `--background` the content panel, `--card` a raised surface. Green (`--primary`) marks the primary action, links and the current selection. Status colours stay for status and jurisdiction colours for jurisdictions.
 - **Images support the text.** A lead image never pushes the first paragraph below the fold at 1440 x 900 or 390 x 844.
 
-## Shipped visual overhaul (PR #828)
+## Shell
 
-The four reading-surface items from the 2026-10-16 review are live on `main`:
-
-1. **Article reading typography:** serif body, 66-character measure, Georgia section heads, and `.article-title` applied (`src/app/globals.css`, `src/app/analysis/[slug]/page.tsx`).
-2. **Article header:** single type label, capped lead image, and quiet header chrome.
-3. **Analysis index responsive layout:** full-width thumbnails on phones and clear text/image separation on desktop.
-4. **Policy page summary:** structured, wider reading column.
+From 1024px a fixed 15rem sidebar (`Header.tsx`, `aside[aria-label="Site"]`) lists each section with its other views under it, then About, A2J, source status and the theme toggle. The content panel is inset by 0.5rem with a border and a 10px radius. Below 1024px the sidebar is replaced by a 3.5rem sticky bar (`[data-site-header]`) with a menu button, and `SectionNav` shows the current section's views as a tab strip. `src/lib/site-nav.ts` is the single source for both.
 
 ## Constraints
 
-- System fonts only, no web fonts and no external images. Images follow [editorial-policy.md](./editorial-policy.md#images).
-- Token changes go in `design/tokens.css`, then `node scripts/sync-design-tokens.mjs`. Policai, Policai A2J (`apps/probono/dashboard`), and Policai Audit (`apps/audit`) all import synced copies of those tokens, so a token that only one app needs stays in that app's `globals.css`.
+- No runtime external font fetches and no external images. Inter is self-hosted: `next/font/local` in `src/app/layout.tsx` reads the Latin variable file from the `@fontsource-variable/inter` package at build time. Images follow [editorial-policy.md](./editorial-policy.md#images).
+- Values all three apps share go in `design/tokens.css`, then `node scripts/sync-design-tokens.mjs`. A value only one app needs stays in that app's `globals.css`.
 - Light and dark must both pass: AA contrast, no horizontal scroll at 390 px, long titles wrap.
+
+## Register home
+
+The shell, palette and type are sitewide. The register home keeps the analysis carousel and the card rows of `policy-browser.tsx`, restyled by the tokens.
 
 ## Review method
 
-Playwright at 1440 x 900 and 390 x 844, light and dark, full-page and above-the-fold shots, console and response errors recorded. Replay with `scripts/verify-editorial.mjs` against a loopback production build.
+Playwright at 1440 x 900 and 390 x 844, light and dark, through the project `verify` skill (`.claude/skills/verify`) against a loopback production build. Console errors, failed requests and horizontal overflow fail a snapshot.
