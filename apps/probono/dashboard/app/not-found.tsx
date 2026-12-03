@@ -15,23 +15,25 @@ const DESTINATIONS: Array<[string, string, string]> = [
 
 export default function NotFound() {
   return (
-    <div className="container not-found">
-      <p className="page-eyebrow">Error 404</p>
-      <h1 className="page-title">This page could not be found.</h1>
-      <p className="not-found-intro">The address may be mistyped, or the page may have moved.</p>
+    <>
+      <header className="page-bar">
+        <div className="page-bar-title">
+          <h1>This page could not be found</h1>
+          <span className="page-count">Error 404</span>
+        </div>
+      </header>
+      <p className="page-intro">The address may be mistyped, or the page may have moved.</p>
       <ul className="not-found-links">
         {DESTINATIONS.map(([href, label, note]) => (
           <li key={href}>
             <Link href={href}>
-              <span>
-                <strong>{label}</strong>
-                <span>{note}</span>
-              </span>
+              <strong>{label}</strong>
+              <span>{note}</span>
               <ArrowRight />
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

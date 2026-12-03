@@ -149,9 +149,9 @@ export default function SectorDirectory({
 
       {visible.length === 0 ? (
         <div className="empty-state" role="status">
-          <p className="section-title">Nothing matches</p>
+          <p className="empty-title">Nothing matches</p>
           <p>Try a broader search or fewer filters.</p>
-          <button type="button" className="button-primary" onClick={clearAll}>
+          <button type="button" className="button" onClick={clearAll}>
             Clear search and filters
           </button>
         </div>
@@ -165,9 +165,9 @@ export default function SectorDirectory({
         const mon = rows.filter((r) => r.monitored).length;
         return (
           <section className="sector-tier" key={t.key} aria-label={t.label}>
-            <h3 className="day-heading">
+            <h3 className="list-heading">
               {t.label}
-              <span className="day-count">{rows.length}</span>
+              <span className="list-count">{rows.length}</span>
             </h3>
             <p className="sector-tier-blurb">
               {t.blurb}

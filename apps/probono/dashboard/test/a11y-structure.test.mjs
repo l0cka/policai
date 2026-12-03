@@ -44,9 +44,7 @@ describe('stat-strip description lists', () => {
       const rules = [...css.matchAll(new RegExp(`${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{[^}]*\\}`, 'g'))];
       return rules.some((rule) => pattern.test(rule[0]));
     };
-    for (const selector of ['.observatory-stats > div', '.signal-network-summary > div']) {
-      assert.ok(ruleMatches(selector, /flex-direction:\s*column-reverse/), `${selector} has a column-reverse rule`);
-    }
+    assert.ok(ruleMatches('.signal-network-summary > div', /flex-direction:\s*column-reverse/), '.signal-network-summary > div has a column-reverse rule');
     assert.ok(ruleMatches('.stat', /flex-direction:\s*row-reverse/));
   });
 });
@@ -88,19 +86,6 @@ describe('sector map accessibility', () => {
   });
 });
 
-describe('hero search focus ring', () => {
-  it('is consolidated on :focus-visible with the shared tokens', async () => {
-    const css = await readApp('globals.css');
-    const visible = css.match(/\.hero-search input:focus-visible\s*\{[^}]*\}/);
-    assert.ok(visible, ':focus-visible rule exists in globals.css');
-    assert.match(visible[0], /--focus-ring-width/);
-    assert.match(visible[0], /--focus-ring-color/);
-    const focusRules = [...css.matchAll(/\.hero-search input:focus\s*\{[^}]*\}/g)];
-    assert.equal(focusRules.length, 1, 'one .hero-search input:focus rule');
-    assert.doesNotMatch(focusRules[0][0], /outline/);
-  });
-});
-
 const cssRules = (css) =>
   [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((match) => ({
     selectors: match[1].split(',').map((selector) => selector.trim()),
@@ -108,15 +93,21 @@ const cssRules = (css) =>
   }));
 
 describe('search inputs', () => {
-  const inputs = ['.sector-search input', '.radar-search input', '.hero-search input'];
+  const inputs = ['.sector-search input', '.radar-search input'];
 
   it('share one rule for border, radius and minimum height', async () => {
     const rules = cssRules(await readApp('globals.css'));
     const shared = rules.filter((rule) => inputs.every((input) => rule.selectors.includes(input)));
-    assert.equal(shared.length, 1, 'one rule lists all three search inputs');
-    assert.match(shared[0].body, /border:\s*1px solid var\(--input\)/);
-    assert.match(shared[0].body, /border-radius:\s*var\(--radius-control\)/);
-    assert.match(shared[0].body, /min-height:\s*var\(--touch-target\)/);
+    const box = shared.filter((rule) => /border:/.test(rule.body));
+    assert.equal(box.length, 1, 'one rule draws the box for both search inputs');
+    assert.match(box[0].body, /border:\s*1px solid var\(--input\)/);
+    assert.match(box[0].body, /border-radius:\s*var\(--radius-control\)/);
+    assert.match(box[0].body, /min-height:\s*var\(--control-height\)/);
+    assert.ok(
+      shared.some((rule) => /min-height:\s*var\(--touch-target\)/.test(rule.body)),
+      'a coarse-pointer rule raises both inputs to the touch target',
+    );
+    assert.match(await readApp('globals.css'), /@media \(pointer: coarse\) \{\s*\.sector-search input,\s*\.radar-search input,/);
     const own = rules.filter((rule) => rule.selectors.length === 1 && inputs.some((input) => rule.selectors[0].startsWith(input)));
     for (const rule of own) {
       assert.doesNotMatch(rule.body, /border|background|box-shadow/, `${rule.selectors[0]} leaves the box to the shared rule`);
@@ -130,9 +121,12 @@ describe('search inputs', () => {
       assert.doesNotMatch(rule.body, /box-shadow/, `${rule.selectors.join(', ')} draws no box-shadow`);
     }
     const visible = rules.filter((rule) => inputs.every((input) => rule.selectors.includes(`${input}:focus-visible`)));
-    assert.equal(visible.length, 1, 'one :focus-visible rule lists all three search inputs');
+    assert.equal(visible.length, 1, 'one :focus-visible rule lists both search inputs');
     assert.match(visible[0].body, /--focus-ring-width/);
     assert.match(visible[0].body, /--focus-ring-color/);
+    const focus = rules.filter((rule) => inputs.every((input) => rule.selectors.includes(`${input}:focus`)));
+    assert.equal(focus.length, 1, 'one :focus rule lists both search inputs');
+    assert.doesNotMatch(focus[0].body, /outline/, 'a pointer focus draws no outline');
   });
 });
 

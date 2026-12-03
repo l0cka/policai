@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import Link from 'next/link';
 import Nav from './nav';
 import { themeInitScript } from './theme-init';
 import ThemeToggle from './theme-toggle';
 import BackToTop from './back-to-top';
-import CompanionMark from './companion-mark';
 import FirstContactWebMcp from './first-contact-webmcp';
 import { getPool } from '../lib/db';
 import { getLastHealthyAt, getRadarSourceStats, headerStatus, type SourceHealthCounts } from '../lib/health-data';
@@ -14,22 +14,17 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, pageMetadata, siteJs
 
 export const dynamic = 'force-dynamic';
 
+const inter = localFont({
+  src: '../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  variable: '--font-inter',
+  weight: '100 900',
+  display: 'swap',
+});
 
-/*
- * The site answers on two hostnames: a2j.policai.org, and probono.policai.org
- * from before the rename. Both serve the same pages, so a canonical is what
- * stops the pair reading as duplicated content — and it names which of the two
- * is the address.
- *
- * The favicon is `app/favicon.ico`, picked up by the App Router's file
- * convention; it is Policai's own mark, copied byte-for-byte from the register.
- */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...pageMetadata({ description: SITE_DESCRIPTION, path: '/' }),
   title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },
-  // './' resolves against metadataBase *and* the current path, so every page
-  // gets its own canonical rather than all four claiming the home page.
   alternates: { canonical: './' },
 };
 
@@ -44,18 +39,17 @@ async function collectionStatus(): Promise<{ at: string | null; counts: SourceHe
 }
 
 function formatDataDate(value: string | null): string {
-  if (!value) return 'COLLECTION STATUS UNAVAILABLE';
-  return `DATA CURRENT TO ${auDate(new Date(value), {
-      timeZone: 'Australia/Sydney',
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-      timeZoneName: 'short',
-    })
-    .toUpperCase()}`;
+  if (!value) return 'Collection status unavailable';
+  return `Data current to ${auDate(new Date(value), {
+    timeZone: 'Australia/Sydney',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZoneName: 'short',
+  })}`;
 }
 
 const FOOTER_GROUPS: Array<{ label: string; links: Array<[href: string, label: string, external?: 'external']> }> = [
@@ -75,18 +69,22 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { at: dataCurrentAt, counts } = await collectionStatus();
   const dataCurrent = formatDataDate(dataCurrentAt);
   const status = headerStatus(counts, dataCurrentAt, new Date());
+  const statusLink = (
+    <Link
+      href="/health"
+      className="header-status"
+      data-state={status.state}
+      title={`${status.detail}. ${dataCurrent}`}
+      aria-label={`Source health: ${[status.label, status.detail, dataCurrent].join('. ').toLowerCase()}.`}
+    >
+      <i aria-hidden="true" />
+      <span>{status.label}</span>
+    </Link>
+  );
 
   return (
-    <html
-      lang="en-AU"
-      suppressHydrationWarning
-    >
+    <html lang="en-AU" className={inter.variable} suppressHydrationWarning>
       <head>
-        {/*
-          Static, developer-authored string with no interpolated input. It sets
-          the stored theme before first paint so the page never flashes the
-          system theme on the way to the chosen one.
-        */}
         <script>{themeInitScript}</script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd() }} />
       </head>
@@ -95,56 +93,29 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main-content" className="sr-only skip-link">
           Skip to content
         </a>
-
-        <header className="site-header rule-masthead">
-          <div className="container masthead">
-            <Link href="/" aria-label="Policai A2J home" className="brand">
-              <CompanionMark />
-              <span className="brand-wordmark">policai<span className="brand-edition">A2J</span></span>
-            </Link>
-            <Nav />
-            <Link
-              href="/health"
-              className="header-status"
-              data-state={status.state}
-              title={`${status.detail}. ${dataCurrent}`}
-              aria-label={`Source health: ${[status.label, status.detail, dataCurrent].join('. ').toLowerCase()}.`}
-            >
-              <i aria-hidden="true" />
-              <span>{status.label}</span>
-            </Link>
-            <ThemeToggle label="Colour theme, header" className="header-theme" />
-          </div>
-        </header>
-
-        <main id="main-content">{children}</main>
-
-        <footer className="site-footer">
-          <div className="container footer-grid">
+        <Nav status={statusLink} />
+        <div className="panel">
+          <main id="main-content">{children}</main>
+          <footer className="site-footer">
             <div className="footer-about">
               <p>
                 A standing watch on Australian pro bono and access to justice. Every item links to the
                 source it was collected from, and the collector&rsquo;s run history is public.
               </p>
-              <p className="footer-current">{dataCurrent}</p>
+              <p>{dataCurrent}</p>
               <ThemeToggle />
             </div>
             <nav aria-label="Footer" className="footer-groups">
               {FOOTER_GROUPS.map((group) => (
                 <div key={group.label}>
-                  <p className="page-eyebrow">{group.label}</p>
+                  <p className="footer-group-label">{group.label}</p>
                   {group.links.map(([href, label, external]) =>
                     href.startsWith('http') ? (
-                      <a
-                        key={href}
-                        href={href}
-                        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="underline-grow"
-                      >
+                      <a key={href} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                         {label}
                       </a>
                     ) : (
-                      <Link key={href} href={href} className="underline-grow">
+                      <Link key={href} href={href}>
                         {label}
                       </Link>
                     ),
@@ -152,8 +123,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </div>
               ))}
             </nav>
-          </div>
-        </footer>
+          </footer>
+        </div>
         <BackToTop />
       </body>
     </html>

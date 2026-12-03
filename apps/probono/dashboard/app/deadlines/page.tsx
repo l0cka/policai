@@ -15,54 +15,52 @@ export default async function DeadlinesPage() {
   const { closing: upcoming, calendar: milestones, closed: passed } = await getDeadlineView(30);
 
   return (
-    <div className="container page">
-      <header className="page-head reveal">
-        <p className="page-eyebrow">Consultations · submissions · grants</p>
-        <h1 className="page-title">Deadlines</h1>
-        <p className="page-intro">
-          Closing dates read from the sources on the radar, soonest first. Each links to its source.
-        </p>
-        <DeadlineWeekStrip rows={upcoming} />
+    <>
+      <header className="page-bar">
+        <div className="page-bar-title">
+          <h1>Deadlines</h1>
+          <span className="page-count">{upcoming.length} closing · {milestones.length} in the calendar</span>
+        </div>
       </header>
+      <p className="page-intro">
+        Consultation, submission and grant closing dates read from the sources on the radar, soonest first. Each links to its source.
+      </p>
+      <DeadlineWeekStrip rows={upcoming} />
 
-      <div className="workspace workspace-single reveal reveal-1">
-        <section className="workspace-main" aria-labelledby="closing-heading">
-          <h2 id="closing-heading" className="day-heading">
-            Closing soon
-            {upcoming.length ? <span className="day-count">{upcoming.length}</span> : null}
+      <section aria-labelledby="closing-heading">
+        <h2 id="closing-heading" className="list-heading">
+          Closing soon
+          {upcoming.length ? <span className="list-count">{upcoming.length}</span> : null}
+        </h2>
+        <DeadlineTimeline rows={upcoming} />
+      </section>
+
+      {milestones.length > 0 ? (
+        <section aria-labelledby="calendar-heading">
+          <h2 id="calendar-heading" className="list-heading">
+            Sector calendar
+            <span className="list-count">{milestones.length}</span>
           </h2>
-          <DeadlineTimeline rows={upcoming} />
-
-          {milestones.length > 0 ? (
-            <section className="dated-section" aria-labelledby="calendar-heading">
-              <h2 id="calendar-heading" className="day-heading">
-                Sector calendar
-                <span className="day-count">{milestones.length}</span>
-              </h2>
-              <p className="dated-note">
-                Dates worth knowing that carry no action: inquiries reporting, schemes commencing,
-                events and openings, and dates a source gives only as a month or a year.
-              </p>
-              <DeadlineList rows={milestones} />
-            </section>
-          ) : null}
-
-          {passed.length > 0 ? (
-            <section className="dated-section dated-closed" aria-labelledby="closed-heading">
-              <h2 id="closed-heading" className="day-heading">
-                Recently closed
-                <span className="day-count">{passed.length}</span>
-              </h2>
-              <details>
-                <summary>
-                  {passed.length} closed in the last 30 days
-                </summary>
-                <DeadlineList rows={passed} showYear={false} />
-              </details>
-            </section>
-          ) : null}
+          <p className="list-note">
+            Dates worth knowing that carry no action: inquiries reporting, schemes commencing,
+            events and openings, and dates a source gives only as a month or a year.
+          </p>
+          <DeadlineList rows={milestones} />
         </section>
-      </div>
-    </div>
+      ) : null}
+
+      {passed.length > 0 ? (
+        <section className="dated-closed" aria-labelledby="closed-heading">
+          <h2 id="closed-heading" className="list-heading">
+            Recently closed
+            <span className="list-count">{passed.length}</span>
+          </h2>
+          <details>
+            <summary>{passed.length} closed in the last 30 days</summary>
+            <DeadlineList rows={passed} showYear={false} />
+          </details>
+        </section>
+      ) : null}
+    </>
   );
 }
