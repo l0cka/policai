@@ -19,7 +19,7 @@ export function CourtRequirementsList({ title, requirements }: {
       <h3 className="text-xs font-medium text-foreground">
         Verified requirements ({requirements.length})
       </h3>
-      <div className="mt-1.5 max-w-5xl divide-y divide-[var(--rule-hair)] rounded-md border border-[var(--rule-hair)] bg-background">
+      <div className="mt-1.5 divide-y divide-[var(--rule-hair)] rounded-md border border-[var(--rule-hair)] bg-background">
         {requirements.map((requirement) => (
           <article key={requirement.id} className="px-3 py-2.5">
             <p className="text-[0.8125rem] leading-5 text-foreground">

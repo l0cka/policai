@@ -4,6 +4,7 @@ import type { BillListId } from '@/lib/legislation/state-bill-lists';
 import { hostOf, type Host } from './host';
 import type { SourceIdentityException } from './identity';
 import { STATE_AND_TERRITORY_WATCH_SOURCES } from './sources-states';
+import { DIRECTORY_WATCH_SOURCES } from './sources-directory';
 
 /**
  * Watch-source registry — the official pages and feeds the collector monitors.
@@ -1073,6 +1074,7 @@ export const WATCH_SOURCES: WatchSource[] = [
       'Direct-document monitor for the VCAT practice note on the use of generative artificial intelligence; the content hash covers the landing page and its single linked PDF, detecting edits or reissue of the note. Plain HTTP verified 2026-09-24.',
   },
   ...STATE_AND_TERRITORY_WATCH_SOURCES,
+  ...DIRECTORY_WATCH_SOURCES,
 ];
 
 /**

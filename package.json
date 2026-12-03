@@ -93,7 +93,7 @@
     "typescript": "5.9.3",
     "vite": "^8.1.5",
     "vitest": "^4.1.12",
-    "wrangler": "^4.152.0"
+    "wrangler": "^4.171.0"
   },
   "overrides": {
     "@node-minify/core": {
@@ -101,6 +101,7 @@
     },
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.5"
-    }
+    },
+    "terser": "^5.51.4"
   }
 }

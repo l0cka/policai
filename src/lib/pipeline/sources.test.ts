@@ -5,6 +5,7 @@ import { isAllowedSourceHost, sourceIdentityUrls, sourceUrlsEqual } from '@/lib/
 import { buildManualDecision } from '@/test/factories';
 import type { Policy } from '@/types';
 import { WATCH_SOURCES, getAutomaticSources, refusedHosts } from './sources';
+import { DIRECTORY_WATCH_SOURCES } from './sources-directory';
 
 const STATE_LEGISLATION_SOURCES: Record<string, string> = {
   'vic-legislation-whats-new': 'vic',
@@ -117,5 +118,22 @@ describe('WATCH_SOURCES', () => {
     expect(
       WATCH_SOURCES.filter((source) => source.identityException).map((source) => source.id),
     ).toEqual([]);
+  });
+
+  it('admits every directory watch source with an admission date, weekly schedule, and registered body', () => {
+    const bodies = JSON.parse(
+      readFileSync(join(process.cwd(), 'data', 'bodies.json'), 'utf8'),
+    ) as Array<{ id: string; hosts: string[] }>;
+    const bodyHosts = new Map(bodies.map((body) => [body.id, new Set(body.hosts)]));
+    expect(DIRECTORY_WATCH_SOURCES.length).toBeGreaterThan(100);
+    for (const source of DIRECTORY_WATCH_SOURCES) {
+      expect(source.admittedAt, source.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(source.schedule, source.id).toBe('weekly');
+      expect(source.automation, source.id).toBe('automatic');
+      expect(source.enabled, source.id).toBe(true);
+      const hosts = bodyHosts.get(source.bodyId);
+      expect(hosts, `${source.id} body ${source.bodyId}`).toBeDefined();
+      expect(hosts?.has(new URL(source.url).hostname.toLowerCase()), source.id).toBe(true);
+    }
   });
 });

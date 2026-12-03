@@ -185,7 +185,8 @@
     "jurisdiction": "federal",
     "tier": "B",
     "hosts": [
-      "www.accc.gov.au"
+      "www.accc.gov.au",
+      "www.scamwatch.gov.au"
     ],
     "scope": {
       "status": "unassessed"
@@ -533,7 +534,8 @@
     "jurisdiction": "federal",
     "tier": "C",
     "hosts": [
-      "www.cer.gov.au"
+      "www.cer.gov.au",
+      "cer.gov.au"
     ],
     "scope": {
       "status": "unassessed"
@@ -1044,7 +1046,8 @@
     "tier": "A",
     "hosts": [
       "prod-internet-salt-functionapp.azurewebsites.net",
-      "salt.parliament.sa.gov.au"
+      "salt.parliament.sa.gov.au",
+      "www.parliament.sa.gov.au"
     ],
     "scope": {
       "status": "unassessed"
@@ -1202,6 +1205,1230 @@
     "tier": "B",
     "hosts": [
       "ntcat.nt.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "aged-care-quality-and-safety-commission",
+    "name": "Aged Care Quality and Safety Commission",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.agedcarequality.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "aircraft-noise-ombudsman",
+    "name": "Aircraft Noise Ombudsman",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "ano.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "asbestos-and-silica-safety-and-eradication",
+    "name": "Asbestos and Silica Safety and Eradication Agency",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.asbestossafety.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-building-codes-board",
+    "name": "Australian Building Codes Board",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.abcb.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-centre-for-disease-control",
+    "name": "Australian Centre for Disease Control",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.cdc.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-charities-and-not-for-profits",
+    "name": "Australian Charities and Not-for-profits Commission",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.acnc.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-civil-military-centre",
+    "name": "Australian Civil-Military Centre",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.acmc.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-commission-on-safety",
+    "name": "Australian Commission on Safety and Quality in Health Care",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.safetyandquality.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-defence-force-financial",
+    "name": "Australian Defence Force Financial Services Consumer Centre",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "adfconsumer.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-digital-health-agency",
+    "name": "Australian Digital Health Agency",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.digitalhealth.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-financial-security-authority",
+    "name": "Australian Financial Security Authority",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.afsa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-fisheries-management-authority",
+    "name": "Australian Fisheries Management Authority",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.afma.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-government-actuary",
+    "name": "Australian Government Actuary",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "aga.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-institute-of-aboriginal",
+    "name": "Australian Institute of Aboriginal and Torres Strait Islander Studies",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "aiatsis.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-institute-of-health-and-welfare",
+    "name": "Australian Institute of Health and Welfare",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.aihw.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-law-reform-commission",
+    "name": "Australian Law Reform Commission",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.alrc.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-maritime-safety-authority",
+    "name": "Australian Maritime Safety Authority",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.amsa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-naval-nuclear-power-safety",
+    "name": "Australian Naval Nuclear Power Safety Regulator",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.annpsr.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-nuclear-science-and-technology",
+    "name": "Australian Nuclear Science and Technology Organisation",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.ansto.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-office-of-financial-management",
+    "name": "Australian Office of Financial Management",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.aofm.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-radiation-protection",
+    "name": "Australian Radiation Protection and Nuclear Safety Agency",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.arpansa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-reinsurance-pool-corporation",
+    "name": "Australian Reinsurance Pool Corporation",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "arpc.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-renewable-energy-agency",
+    "name": "Australian Renewable Energy Agency",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "arena.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-skills-quality-authority",
+    "name": "Australian Skills Quality Authority",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.asqa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-small-business-and-family",
+    "name": "Australian Small Business and Family Enterprise Ombudsman",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.asbfeo.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-strategic-and-technical",
+    "name": "Australian Strategic and Technical Advisory Group on AMR",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.amr.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-transport-safety-bureau",
+    "name": "Australian Transport Safety Bureau",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.atsb.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "australian-war-memorial",
+    "name": "Australian War Memorial",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.awm.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "board-of-taxation",
+    "name": "Board of Taxation",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "taxboard.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "civil-aviation-safety-authority",
+    "name": "Civil Aviation Safety Authority",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.casa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "companies-auditors-disciplinary-board",
+    "name": "Companies Auditors Disciplinary Board",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.cadb.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "creative-australia",
+    "name": "Creative Australia",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "creative.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "dsb",
+    "name": "Data Standards Body (Consumer Data Right)",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "dsb.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "defence-and-veterans-service-commission",
+    "name": "Defence and Veterans' Service Commission",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.dvsc.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "energy-gov-au",
+    "name": "Australian Government Energy Portal",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.energy.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "export-finance-australia",
+    "name": "Export Finance Australia (EFA)",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.exportfinance.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "food-standards-australia-new-zealand",
+    "name": "Food Standards Australia New Zealand",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.foodstandards.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "future-fund-management-agency",
+    "name": "Future Fund Management Agency",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.futurefund.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "hcourt",
+    "name": "High Court of Australia",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.hcourt.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "inspector-general-of-biosecurity",
+    "name": "Inspector-General of Biosecurity",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.igb.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "inspector-general-of-taxation",
+    "name": "Inspector-General of Taxation",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "taxombudsman.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "jobs-and-skills-australia",
+    "name": "Jobs and Skills Australia",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.jobsandskills.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "joint-council-on-closing-the-gap",
+    "name": "Joint Council on Closing the Gap",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.closingthegap.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "murray-darling-basin-authority",
+    "name": "Murray-Darling Basin Authority",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.mdba.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "national-emergency-management-agency",
+    "name": "National Emergency Management Agency",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.nema.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "national-heavy-vehicle-regulator",
+    "name": "National Heavy Vehicle Regulator",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.nhvr.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "national-housing-supply-and-affordability",
+    "name": "National Housing Supply and Affordability Council",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "nhsac.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "national-library-of-australia",
+    "name": "National Library of Australia",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.library.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "national-reconstruction-fund-corporation",
+    "name": "National Reconstruction Fund Corporation",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.nrf.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "national-transport-commission",
+    "name": "National Transport Commission",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.ntc.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "office-of-the-auditing-and-assurance",
+    "name": "Office of the Auditing and Assurance Standards Board",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.auasb.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "office-of-the-registrar-of-aboriginal",
+    "name": "Office of the Registrar of Aboriginal and Torres Strait Islander Corporations",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.oric.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "old-parliament-house",
+    "name": "Old Parliament House",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "moadoph.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "pspf",
+    "name": "Protective Security Policy Framework",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.protectivesecurity.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "regional-investment-corporation",
+    "name": "Regional Investment Corporation",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.ric.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "repatriation-medical-authority",
+    "name": "Repatriation Medical Authority",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.rma.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "reserve-bank-of-australia",
+    "name": "Reserve Bank of Australia",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.rba.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "raaf",
+    "name": "Royal Australian Air Force",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.airforce.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "sport-integrity-australia",
+    "name": "Sport Integrity Australia",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.sportintegrity.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "sydney-harbour-federation-trust",
+    "name": "Sydney Harbour Federation Trust",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.harbourtrust.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "takeovers-panel",
+    "name": "Takeovers Panel",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "takeovers.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "torres-strait-protected-zone-joint",
+    "name": "Torres Strait Protected Zone Joint Authority",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.pzja.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "torres-strait-regional-authority",
+    "name": "Torres Strait Regional Authority",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.tsra.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "tourism-research-committee",
+    "name": "Tourism Research Committee",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "www.tra.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "transport-certification-australia-limited",
+    "name": "Transport Certification Australia Limited",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.tca.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "workplace-gender-equality-agency",
+    "name": "Workplace Gender Equality Agency",
+    "jurisdiction": "federal",
+    "tier": "B",
+    "hosts": [
+      "www.wgea.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "young-endeavour-youth-scheme",
+    "name": "Young Endeavour Youth Scheme",
+    "jurisdiction": "federal",
+    "tier": "C",
+    "hosts": [
+      "youngendeavour.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "nsw-audit-office",
+    "name": "Audit Office of New South Wales",
+    "jurisdiction": "nsw",
+    "tier": "B",
+    "hosts": [
+      "www.audit.nsw.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "nsw-ipc",
+    "name": "Information and Privacy Commission NSW",
+    "jurisdiction": "nsw",
+    "tier": "B",
+    "hosts": [
+      "www.ipc.nsw.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "nsw-department-of-planning-housing",
+    "name": "NSW Department of Planning, Housing and Infrastructure",
+    "jurisdiction": "nsw",
+    "tier": "B",
+    "hosts": [
+      "www.planning.nsw.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "nsw-electoral-commission",
+    "name": "NSW Electoral Commission",
+    "jurisdiction": "nsw",
+    "tier": "B",
+    "hosts": [
+      "elections.nsw.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "nsw-energy",
+    "name": "NSW Energy",
+    "jurisdiction": "nsw",
+    "tier": "C",
+    "hosts": [
+      "www.energy.nsw.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "nsw-transport",
+    "name": "Transport for NSW",
+    "jurisdiction": "nsw",
+    "tier": "B",
+    "hosts": [
+      "www.transport.nsw.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "vic-childrens-court",
+    "name": "Childrens Court of Victoria",
+    "jurisdiction": "vic",
+    "tier": "B",
+    "hosts": [
+      "www.childrenscourt.vic.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "vic-consumer-affairs",
+    "name": "Consumer Affairs Victoria",
+    "jurisdiction": "vic",
+    "tier": "B",
+    "hosts": [
+      "www.consumer.vic.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "vic-coroners-court",
+    "name": "Coroners Court of Victoria",
+    "jurisdiction": "vic",
+    "tier": "B",
+    "hosts": [
+      "www.coronerscourt.vic.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "vic-department-of-justice-and-community-safety",
+    "name": "Department of Justice and Community Safety Victoria",
+    "jurisdiction": "vic",
+    "tier": "B",
+    "hosts": [
+      "www.justice.vic.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "vic-essential-services-commission",
+    "name": "Essential Services Commission Victoria",
+    "jurisdiction": "vic",
+    "tier": "B",
+    "hosts": [
+      "www.esc.vic.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "vic-health-complaints-commissioner",
+    "name": "Health Complaints Commissioner Victoria",
+    "jurisdiction": "vic",
+    "tier": "B",
+    "hosts": [
+      "www.hcc.vic.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "vic-independent-broad-based-anti-corruption",
+    "name": "Independent Broad-based Anti-corruption Commission Victoria",
+    "jurisdiction": "vic",
+    "tier": "B",
+    "hosts": [
+      "www.ibac.vic.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "vic-auditor-general-office",
+    "name": "Victorian Auditor-General Office",
+    "jurisdiction": "vic",
+    "tier": "B",
+    "hosts": [
+      "www.audit.vic.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "vic-law-reform-commission",
+    "name": "Victorian Law Reform Commission",
+    "jurisdiction": "vic",
+    "tier": "B",
+    "hosts": [
+      "www.lawreform.vic.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "qld-crime-and-corruption-commission",
+    "name": "Crime and Corruption Commission Queensland",
+    "jurisdiction": "qld",
+    "tier": "B",
+    "hosts": [
+      "www.ccc.qld.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "qld-audit-office",
+    "name": "Queensland Audit Office",
+    "jurisdiction": "qld",
+    "tier": "B",
+    "hosts": [
+      "www.qao.qld.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "qld-ombudsman",
+    "name": "Queensland Ombudsman",
+    "jurisdiction": "qld",
+    "tier": "B",
+    "hosts": [
+      "www.ombudsman.qld.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "wa-corruption-and-crime-commission",
+    "name": "Corruption and Crime Commission WA",
+    "jurisdiction": "wa",
+    "tier": "B",
+    "hosts": [
+      "www.ccc.wa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "wa-office-of-the-auditor-general",
+    "name": "Office of the Auditor General Western Australia",
+    "jurisdiction": "wa",
+    "tier": "B",
+    "hosts": [
+      "audit.wa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "wa-oic",
+    "name": "Office of the Information Commissioner WA",
+    "jurisdiction": "wa",
+    "tier": "B",
+    "hosts": [
+      "www.wa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "wa-ombudsman",
+    "name": "Ombudsman Western Australia",
+    "jurisdiction": "wa",
+    "tier": "B",
+    "hosts": [
+      "ombudsman.wa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "wa-department-of-health",
+    "name": "WA Department of Health",
+    "jurisdiction": "wa",
+    "tier": "B",
+    "hosts": [
+      "www.health.wa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "wa-electoral-commission",
+    "name": "Western Australian Electoral Commission",
+    "jurisdiction": "wa",
+    "tier": "B",
+    "hosts": [
+      "www.elections.wa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "wa-industrial-relations-commission",
+    "name": "Western Australian Industrial Relations Commission",
+    "jurisdiction": "wa",
+    "tier": "B",
+    "hosts": [
+      "www.wairc.wa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "sa-audit-office",
+    "name": "Audit Office of South Australia",
+    "jurisdiction": "sa",
+    "tier": "B",
+    "hosts": [
+      "www.audit.sa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "sa-electoral-commission",
+    "name": "Electoral Commission of South Australia",
+    "jurisdiction": "sa",
+    "tier": "B",
+    "hosts": [
+      "www.ecsa.sa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "sa-essential-services-commission",
+    "name": "Essential Services Commission of South Australia",
+    "jurisdiction": "sa",
+    "tier": "B",
+    "hosts": [
+      "www.escosa.sa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "sa-safework",
+    "name": "SafeWork SA",
+    "jurisdiction": "sa",
+    "tier": "B",
+    "hosts": [
+      "www.safework.sa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "sa-employment-tribunal",
+    "name": "South Australian Employment Tribunal",
+    "jurisdiction": "sa",
+    "tier": "B",
+    "hosts": [
+      "www.saet.sa.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "tas-department-for-education-children",
+    "name": "Department for Education, Children and Young People Tasmania",
+    "jurisdiction": "tas",
+    "tier": "B",
+    "hosts": [
+      "www.decyp.tas.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "tas-department-of-health",
+    "name": "Department of Health Tasmania",
+    "jurisdiction": "tas",
+    "tier": "B",
+    "hosts": [
+      "www.health.tas.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "tas-audit-office",
+    "name": "Tasmanian Audit Office",
+    "jurisdiction": "tas",
+    "tier": "B",
+    "hosts": [
+      "audit.tas.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "act-human-rights-commission",
+    "name": "ACT Human Rights Commission",
+    "jurisdiction": "act",
+    "tier": "B",
+    "hosts": [
+      "www.hrc.act.gov.au"
+    ],
+    "scope": {
+      "status": "unassessed"
+    }
+  },
+  {
+    "id": "nt-local-court",
+    "name": "Local Court of the Northern Territory",
+    "jurisdiction": "nt",
+    "tier": "B",
+    "hosts": [
+      "localcourt.nt.gov.au"
     ],
     "scope": {
       "status": "unassessed"

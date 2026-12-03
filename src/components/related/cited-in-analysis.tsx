@@ -11,7 +11,7 @@ export type CitingArticle = {
 
 export function CitedInAnalysis({ articles }: { articles: CitingArticle[] }) {
   return (
-    <section aria-labelledby="cited-in-analysis" className="mt-10 max-w-[44rem] border-t border-border pt-5">
+    <section aria-labelledby="cited-in-analysis" className="mt-10 border-t border-border pt-5">
       <h2 id="cited-in-analysis" className="section-title mb-3">
         Analysis citing this record
       </h2>

@@ -10,7 +10,7 @@ export function LegislativeProgress({
 }) {
   const steps = progressSteps(policy);
   return (
-    <section aria-labelledby="legislative-progress" className="mt-7 max-w-[44rem]">
+    <section aria-labelledby="legislative-progress" className="mt-7">
       <h2 id="legislative-progress" className="text-sm font-semibold">Progress</h2>
       <ol className="mt-2 border-l border-border">
         {steps.map((step, index) => (

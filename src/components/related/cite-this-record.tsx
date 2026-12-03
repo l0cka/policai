@@ -6,7 +6,7 @@ export function CiteThisRecord({ citation, permalink }: { citation: string; perm
     { id: 'cite-policai', label: 'This record', text: permalink, copyLabel: 'Copy the Policai record link' },
   ];
   return (
-    <section aria-labelledby="cite-this-record" className="mt-10 max-w-[44rem] border-t border-border pt-5">
+    <section aria-labelledby="cite-this-record" className="mt-10 border-t border-border pt-5">
       <h2 id="cite-this-record" className="section-title">
         Cite this record
       </h2>

@@ -101,7 +101,7 @@ src/
 │   ├── related-policies.ts       # Ranked related instruments for /policies/[id] (see ui-reference.md)
 │   ├── scraper-filter.ts         # Keyword heuristics shared by the pipeline
 │   ├── source-ingest.ts          # Curated publish path (used by the MCP server)
-│   └── pipeline/                 # Collector: sources.ts, sources-states.ts, extract.ts, classify.ts, clef-classify.ts, firecrawl.ts, collect.ts
+│   └── pipeline/                 # Collector: sources.ts, sources-states.ts, sources-directory.ts, extract.ts, classify.ts, clef-classify.ts, firecrawl.ts, collect.ts
 ├── mcp/                          # Local editorial and public read-only MCP servers
 └── types/index.ts                # All shared domain types
 

@@ -71,7 +71,7 @@ function WhatChanged({ before, after }: { before: string; after: string }) {
   const unchanged = diff.added.length === 0 && diff.removed.length === 0;
 
   return (
-    <section className="mt-6 min-w-0 max-w-4xl rounded-lg border border-border p-4 sm:p-5" aria-labelledby="what-changed-heading">
+    <section className="mt-6 min-w-0 rounded-lg border border-border p-4 sm:p-5" aria-labelledby="what-changed-heading">
       <h2 id="what-changed-heading" className="section-title">What changed</h2>
       {unchanged ? (
         <p className="mt-3 text-sm leading-6">The text is unchanged.</p>
@@ -105,7 +105,7 @@ function SummaryText({ text }: { text: string }) {
   return (
     <div className="min-w-0 flex-1 break-words text-[0.9375rem] leading-[1.7] text-foreground [overflow-wrap:anywhere]">
       {splitSummaryBlocks(text).map((block, blockIndex) => (
-        <div key={blockIndex} className="max-w-[68ch] space-y-3 [&:not(:first-child)]:mt-4">
+        <div key={blockIndex} className="space-y-3 [&:not(:first-child)]:mt-4">
           {block.paragraphs.map((paragraph, index) => (
             <p key={index}>
               {index === 0 && block.label ? <strong className="font-semibold text-foreground">{block.label} </strong> : null}
@@ -220,10 +220,10 @@ export function PolicyDetailTabs({
             </span>
           </div>
 
-          <h1 className="article-title mt-3 max-w-[30ch]">
+          <h1 className="article-title mt-3">
             {policy.title}
           </h1>
-          <p className="mt-3 max-w-[68ch] text-base leading-7 text-muted-foreground">
+          <p className="mt-3 text-base leading-7 text-muted-foreground">
             {policy.description}
           </p>
 
@@ -317,7 +317,7 @@ export function PolicyDetailTabs({
           {activeTab === 'overview' ? (
             <div className="py-6">
               {policy.aiSummary && !summaryRepeatsDescription(policy) ? (
-                <section className="max-w-[68ch] rounded-lg border border-border bg-[var(--chrome)] p-4 sm:p-5">
+                <section className="rounded-lg border border-border bg-[var(--chrome)] p-4 sm:p-5">
                   <p className="label-caps text-muted-foreground">Machine-assisted editorial summary</p>
                   <h2 className="section-title mt-1.5">What this means</h2>
                   <p className="mt-2 text-[0.9375rem] leading-7 text-foreground/90">{policy.aiSummary}</p>
@@ -349,7 +349,7 @@ export function PolicyDetailTabs({
             <div className="py-6">
               <CourtRequirementsList title={policy.title} requirements={courtRequirements} />
               <h2 className="section-title">Editorial summary</h2>
-              <ol className="mt-4 max-w-4xl divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
+              <ol className="mt-4 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
                 {requirements.map((requirement, index) => (
                   <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
                     <span className="w-6 shrink-0 pt-1 text-xs font-medium text-primary tabular">
@@ -365,7 +365,7 @@ export function PolicyDetailTabs({
           {activeTab === 'clauses' ? (
             <div className="py-6">
               {chunkBundle && chunkBundle.chunks.length > 0 ? (
-                <div className="max-w-4xl space-y-6">
+                <div className="space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)] px-4 py-3 text-xs text-muted-foreground">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium text-foreground">
@@ -478,7 +478,7 @@ export function PolicyDetailTabs({
                             </p>
                           ) : null}
 
-                          <div className="mt-3 max-w-[70ch] whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-foreground/90 [overflow-wrap:anywhere]">
+                          <div className="mt-3 whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-foreground/90 [overflow-wrap:anywhere]">
                             {bodyText}
                           </div>
 
@@ -519,7 +519,7 @@ export function PolicyDetailTabs({
           {activeTab === 'content' ? (
             <div className="py-6">
               {policy.content ? (
-                <div className="relative max-w-4xl">
+                <div className="relative">
                   <CopyContentButton text={policy.content} />
                   <div className="whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-foreground/90 [overflow-wrap:anywhere]">{policy.content}</div>
                 </div>

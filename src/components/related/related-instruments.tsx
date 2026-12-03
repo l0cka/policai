@@ -35,7 +35,7 @@ export function RelatedInstruments({ items }: { items: RelatedInstrument[] }) {
     entries.map((item) => <RelatedItem key={item.id} item={item} />);
 
   return (
-    <section aria-labelledby="related-instruments" className="mt-10 max-w-[44rem] border-t border-border pt-5">
+    <section aria-labelledby="related-instruments" className="mt-10 border-t border-border pt-5">
       <h2 id="related-instruments" className="section-title mb-3">
         Related instruments
       </h2>
