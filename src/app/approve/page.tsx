@@ -13,7 +13,6 @@ export default function ApprovePage() {
     <div className="container mx-auto max-w-2xl px-4 py-7 sm:px-6 lg:px-8">
       <PageIntro
         title="Approve"
-        eyebrow="Editor · decision"
         description="Sign this decision with your passkey. Publishing checks the signature, so nothing publishes without it."
       />
       <Suspense>

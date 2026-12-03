@@ -1,6 +1,6 @@
 # Research interface architecture
 
-Policai and Policai A2J share a visual identity, not a runtime or data store.
+Policai and Policai A2J share design tokens for spacing, radii and motion, not a visual identity, runtime or data store ([design-direction.md](./design-direction.md)).
 The register remains Git-backed and uses the existing public-data verification
 gates. A2J remains a separate PostgreSQL application. Neither interface writes
 canonical records, approves detections, runs a collector or changes schema.
@@ -51,11 +51,7 @@ The current offset approach is suitable for this small, daily-collected archive.
 
 ## Design decisions
 
-Retain the existing paper/forest identity, native controls and light/dark themes.
-Use the IBM/Carbon reference from `popular-web-designs` for functional hierarchy:
-flat surfaces, explicit labels, 44–48px actions, visible result ranges and clear
-recovery. Do not import IBM branding, a new font service or another UI framework.
-Policai list summaries use 14px text rather than 12px.
+Root Policai follows [design-direction.md](./design-direction.md): native controls, flat surfaces, visible result ranges and clear recovery, in light and dark. A2J keeps the paper and forest identity. Register rows are two lines and omit the summary; the record preview beside the list (`policy-preview.tsx`, from 1280px) carries it. Preview selection is local state in `PolicyBrowser`, not a URL field: opening moves focus to the pane, closing returns it to the row's Preview button, and a filter that removes the record closes the pane. Controls are 32 to 36px with a 44px minimum on touch screens (`pointer-coarse:min-h-11`).
 
 ## Verification
 

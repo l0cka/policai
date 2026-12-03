@@ -22,7 +22,7 @@ import {
   SITE_SHARE_IMAGE,
   SITE_URL,
 } from '@/lib/site-seo';
-import { getJurisdictionName } from '@/types';
+import { getJurisdictionName, getPolicyTypeName } from '@/types';
 import { PolicyDetailTabs } from './policy-detail-tabs';
 
 export const revalidate = 3600;
@@ -93,9 +93,9 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
       <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 label text-muted-foreground">
         <Link href="/" className="hover:text-primary">Register</Link>
         <span aria-hidden="true">/</span>
-        <span>{policy.jurisdiction}</span>
+        <span>{getJurisdictionName(policy.jurisdiction)}</span>
         <span aria-hidden="true">/</span>
-        <span className="text-foreground">Policy</span>
+        <span className="text-foreground">{getPolicyTypeName(policy.type)}</span>
       </nav>
 
       <PolicyDetailTabs

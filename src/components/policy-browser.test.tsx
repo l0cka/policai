@@ -221,8 +221,10 @@ describe('Editorial register', () => {
   it('previews a record beside the list and returns to the overview when closed', () => {
     render(<PolicyBrowser {...props} />);
     expect(screen.queryByRole('region', { name: 'Record preview' })).not.toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole('button', { name: 'Preview Federal framework' })[0]);
+    const opener = screen.getAllByRole('button', { name: 'Preview Federal framework' })[0];
+    fireEvent.click(opener);
     const preview = screen.getByRole('region', { name: 'Record preview' });
+    expect(preview).toHaveFocus();
     expect(within(preview).getByRole('heading', { level: 2, name: 'Federal framework' })).toBeInTheDocument();
     expect(within(preview).getByRole('link', { name: 'Open record' })).toHaveAttribute('href', '/policies/record-0');
     expect(within(preview).getByRole('link', { name: 'Official source' })).toHaveAttribute(
@@ -231,6 +233,7 @@ describe('Editorial register', () => {
     );
     fireEvent.click(within(preview).getByRole('button', { name: 'Close preview' }));
     expect(screen.queryByRole('region', { name: 'Record preview' })).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
   });
 
   it('lists upcoming recorded dates with an honest countdown', () => {

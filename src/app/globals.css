@@ -132,6 +132,11 @@
       --scroll-clear-top: 9rem;
     }
   }
+  @media (min-width: 64rem) {
+    html {
+      --scroll-clear-top: 1rem;
+    }
+  }
   body {
     @apply bg-background text-foreground font-sans;
     font-feature-settings: 'cv11', 'ss03';

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, X } from 'lucide-react';
 import { formatPolicyDate } from '@/lib/format-policy-date';
@@ -15,8 +16,13 @@ export function PolicyPreview({ policy, onClose }: { policy: RegisterPolicy; onC
     ['Themes', policy.themes.map(getThemeLabel).join(', ')],
   ];
 
+  const pane = useRef<HTMLElement>(null);
+  useEffect(() => pane.current?.focus(), [policy.id]);
+
   return (
     <section
+      ref={pane}
+      tabIndex={-1}
       aria-label="Record preview"
       className="sticky top-4 flex max-h-[calc(100vh-3rem)] flex-col gap-4 overflow-y-auto rounded-lg border border-border bg-card p-5 shadow-[var(--shadow-raise)]"
     >

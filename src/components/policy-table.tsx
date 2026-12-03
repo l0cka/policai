@@ -70,6 +70,7 @@ function PolicyCard({
           <button
             type="button"
             aria-pressed={previewed}
+            data-preview-for={policy.id}
             aria-label={`Preview ${policy.title}`}
             onClick={() => onPreview(policy.id)}
             className="hidden h-8 items-center rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground opacity-0 transition-opacity duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] focus-visible:opacity-100 group-hover/row:opacity-100 aria-pressed:opacity-100 xl:inline-flex"
@@ -170,11 +171,11 @@ export function PolicyTable({
               <tr className="border-y border-[var(--rule-heavy)] bg-muted/35">
                 {(
                   [
-                    ['title', 'Policy', 'w-[32%] pl-3'],
-                    ['jurisdiction', 'Jurisdiction', 'w-[15%]'],
+                    ['title', 'Policy', 'w-[42%] pl-3'],
+                    ['jurisdiction', 'Jurisdiction', 'w-[13%]'],
                     ['type', 'Type', 'w-[10%]'],
                     ['status', 'Status', 'w-[10%]'],
-                    ['effectiveDate', 'Key date', 'w-[13%]'],
+                    ['effectiveDate', 'Key date', 'w-[11%]'],
                   ] as const
                 ).map(([field, label, width]) => {
                   const isSorted = sortField === field;
@@ -219,7 +220,7 @@ export function PolicyTable({
                     </th>
                   );
                 })}
-                <th className="w-[15%] whitespace-nowrap py-2.5 text-left label-caps font-medium text-muted-foreground">
+                <th className="w-[14%] whitespace-nowrap py-2.5 text-left label-caps font-medium text-muted-foreground">
                   Source
                 </th>
                 <th className="w-6">
@@ -236,36 +237,36 @@ export function PolicyTable({
                     style={jurisdictionRailStyle(policy.jurisdiction)}
                     className="group/row content-auto border-b border-[var(--rule-hair)] transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)]"
                   >
-                    <td className="ink-rail py-3.5 pl-3 pr-5 align-top">
+                    <td className="ink-rail py-2.5 pl-3 pr-5 align-top">
                       <Link
                         href={`/policies/${policy.id}`}
-                        className="font-display text-base leading-6 text-foreground underline-offset-4 transition-colors duration-[var(--dur-fast)] group-hover/row:text-primary hover:underline"
+                        className="text-sm font-medium leading-5 text-foreground underline-offset-4 transition-colors duration-[var(--dur-fast)] group-hover/row:text-primary hover:underline"
                       >
                         {policy.title}
                       </Link>
-                      <p className="mt-1 line-clamp-2 max-w-xl text-xs leading-5 text-muted-foreground">
+                      <p className="mt-0.5 line-clamp-1 max-w-xl text-xs leading-5 text-muted-foreground">
                         {policy.description}
                       </p>
                     </td>
-                    <td className="py-3.5 pr-3 align-top text-xs leading-5 text-muted-foreground">
+                    <td className="py-2.5 pr-3 align-top text-xs leading-5 text-muted-foreground">
                       <JurisdictionMark jurisdiction={policy.jurisdiction} />
                     </td>
-                    <td className="py-3.5 pr-3 align-top text-xs leading-5 text-muted-foreground">
+                    <td className="py-2.5 pr-3 align-top text-xs leading-5 text-muted-foreground">
                       {getPolicyTypeName(policy.type)}
                     </td>
-                    <td className="py-3.5 pr-3 align-top">
+                    <td className="py-2.5 pr-3 align-top">
                       <StatusPill status={policy.status} dates={policy.dates} />
                     </td>
-                    <td className="py-3.5 pr-3 align-top text-[length:var(--type-label)] font-medium leading-4 text-muted-foreground tabular">
+                    <td className="py-2.5 pr-3 align-top text-[length:var(--type-label)] font-medium leading-4 text-muted-foreground tabular">
                       {formatPolicyDate(primaryDate, { short: true })}
                       <span className="mt-0.5 block opacity-85">
                         {getPolicyDateTypeName(primaryDate.type)}
                       </span>
                     </td>
-                    <td className="py-3.5 align-top">
+                    <td className="py-2.5 align-top">
                       <SourceState verification={policy.verification} />
                     </td>
-                    <td className="py-3.5 align-top">
+                    <td className="py-2.5 align-top">
                       <Link
                         href={`/policies/${policy.id}`}
                         aria-label={`View ${policy.title}`}

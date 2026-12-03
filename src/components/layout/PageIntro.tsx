@@ -5,19 +5,16 @@ import { cn } from '@/lib/utils';
 export function PageIntro({
   title,
   description,
-  eyebrow,
   actions,
 }: {
   title: string;
   description?: ReactNode;
-  eyebrow?: string;
   actions?: ReactNode;
 }) {
   return (
     <header className="pb-5">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="reveal">
-          {eyebrow ? <p className="page-eyebrow mb-2.5">{eyebrow}</p> : null}
           <h1 className="page-title">{title}</h1>
           {description ? (
             <div className="mt-2.5 max-w-[66ch] text-sm leading-6 text-muted-foreground">

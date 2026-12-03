@@ -121,6 +121,11 @@ export function PolicyBrowser({
   const filteredPolicies = useMemo(() => selectRegisterPolicies(policies, deferredState), [policies, deferredState]);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const previewed = filteredPolicies.find((policy) => policy.id === previewId) ?? null;
+  const closePreview = () => {
+    const opener = document.querySelector<HTMLElement>(`[data-preview-for=${JSON.stringify(previewId)}]`);
+    setPreviewId(null);
+    opener?.focus();
+  };
 
   const countFor = (
     key: keyof Pick<Policy, 'jurisdiction' | 'type' | 'status'>,
@@ -437,7 +442,7 @@ export function PolicyBrowser({
         >
           {previewed ? (
             <div className="hidden h-full xl:block">
-              <PolicyPreview policy={previewed} onClose={() => setPreviewId(null)} />
+              <PolicyPreview policy={previewed} onClose={closePreview} />
             </div>
           ) : null}
           <div className={cn('space-y-6', previewed && 'xl:hidden')}>
