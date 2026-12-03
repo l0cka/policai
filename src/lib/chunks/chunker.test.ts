@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chunkStructuredDocument } from './chunker';
+import { chunkStructuredDocument, inferClauseKind } from './chunker';
 import { extractStructuredHtml } from './structured-extract';
 
 describe('chunkStructuredDocument', () => {
@@ -79,5 +79,22 @@ describe('chunkStructuredDocument', () => {
     expect(result.publicBundle.chunks[1].text).toBeUndefined();
     expect(result.publicBundle.chunks[1].excerpt).toContain('must not be used');
     expect(result.embeddingInputs[1].contextualText).toContain('verify all citations');
+  });
+
+  it('does not mislabel non-binding guidance or Overview headings as obligations', () => {
+    expect(
+      inferClauseKind(
+        'This overview describes what an organisation must consider when adopting open-weight models.',
+        ['Open-weight AI models', 'Overview'],
+        'guidance',
+      ),
+    ).toBe('background');
+    expect(
+      inferClauseKind(
+        'Organisations must monitor model updates as part of good practice.',
+        ['Monitoring and maintenance'],
+        'guidance',
+      ),
+    ).toBe('guidance');
   });
 });

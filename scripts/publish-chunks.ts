@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { cliRun, parseCli } from '../src/lib/cli-args';
 import {
@@ -14,6 +14,7 @@ const ROOT = process.cwd();
 const CACHE_ROOT = path.join(ROOT, '.cache', 'corpus');
 const PUBLIC_DIR = path.join(CACHE_ROOT, 'public');
 const EMBEDDINGS_DIR = path.join(CACHE_ROOT, 'embeddings');
+const PUBLISHED_STATE_FILE = path.join(CACHE_ROOT, 'published-state.json');
 
 const PARITY_PROBES = [
   'Supreme Court of New South Wales prohibition on using generative AI for affidavits and witness statements.',
@@ -35,6 +36,15 @@ interface StoredEmbeddings {
   model: string;
   dimensions: number;
   vectors: Array<{ chunkId: string; values: number[] }>;
+}
+
+interface PublishedState {
+  policyIds: string[];
+  vectorIds: string[];
+}
+
+function toVectorId(chunkId: string): string {
+  return createHash('sha256').update(chunkId).digest('hex').slice(0, 48);
 }
 
 async function putR2Object(input: {
@@ -62,6 +72,27 @@ async function putR2Object(input: {
   }
 }
 
+async function deleteR2Object(input: {
+  accountId: string;
+  apiToken: string;
+  bucket: string;
+  key: string;
+}): Promise<void> {
+  const response = await fetch(
+    `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(input.accountId)}/r2/buckets/${encodeURIComponent(input.bucket)}/objects/${input.key}`,
+    {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${input.apiToken}`,
+      },
+    },
+  );
+  if (!response.ok && response.status !== 404) {
+    const detail = await response.text().catch(() => '');
+    throw new Error(`R2 DELETE ${input.key} failed (${response.status}): ${detail.slice(0, 200)}`);
+  }
+}
+
 async function upsertVectorizeBatch(input: {
   accountId: string;
   apiToken: string;
@@ -83,6 +114,47 @@ async function upsertVectorizeBatch(input: {
     const detail = await response.text().catch(() => '');
     throw new Error(`Vectorize upsert failed (${response.status}): ${detail.slice(0, 200)}`);
   }
+}
+
+async function deleteVectorizeIds(input: {
+  accountId: string;
+  apiToken: string;
+  indexName: string;
+  ids: readonly string[];
+}): Promise<void> {
+  const BATCH = 200;
+  for (let i = 0; i < input.ids.length; i += BATCH) {
+    const response = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(input.accountId)}/vectorize/v2/indexes/${encodeURIComponent(input.indexName)}/delete_by_ids`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${input.apiToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ids: input.ids.slice(i, i + BATCH) }),
+      },
+    );
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      throw new Error(`Vectorize delete_by_ids failed (${response.status}): ${detail.slice(0, 200)}`);
+    }
+  }
+}
+
+async function mapConcurrent<T>(
+  items: readonly T[],
+  concurrency: number,
+  worker: (item: T) => Promise<void>,
+): Promise<void> {
+  let cursor = 0;
+  const runners = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      await worker(items[idx]);
+    }
+  });
+  await Promise.all(runners);
 }
 
 async function main() {
@@ -136,6 +208,7 @@ async function main() {
   }
 
   const vectorRows: string[] = [];
+  const nextVectorIds: string[] = [];
   if (!skipVectorize) {
     for (const bundle of bundles) {
       try {
@@ -148,7 +221,8 @@ async function main() {
         for (const vec of emb.vectors) {
           const chunk = chunkById.get(vec.chunkId);
           if (!chunk || vec.values.length !== EMBEDDING_DIMENSIONS) continue;
-          const vectorId = createHash('sha256').update(chunk.id).digest('hex').slice(0, 48);
+          const vectorId = toVectorId(chunk.id);
+          nextVectorIds.push(vectorId);
           vectorRows.push(
             JSON.stringify({
               id: vectorId,
@@ -171,6 +245,18 @@ async function main() {
     }
   }
 
+  let prevState: PublishedState = { policyIds: [], vectorIds: [] };
+  try {
+    prevState = JSON.parse(await readFile(PUBLISHED_STATE_FILE, 'utf8')) as PublishedState;
+  } catch {
+    prevState = { policyIds: [], vectorIds: [] };
+  }
+
+  const nextPolicyIdSet = new Set(bundles.map((b) => b.policyId));
+  const nextVectorIdSet = new Set(nextVectorIds);
+  const stalePolicyIds = prevState.policyIds.filter((id) => !nextPolicyIdSet.has(id));
+  const staleVectorIds = prevState.vectorIds.filter((id) => !nextVectorIdSet.has(id));
+
   if (dryRun) {
     console.log(
       JSON.stringify(
@@ -181,6 +267,8 @@ async function main() {
           bundles: bundles.length,
           totalChunks: corpusLines.length,
           vectorRows: vectorRows.length,
+          stalePolicyIds: stalePolicyIds.length,
+          staleVectorIds: staleVectorIds.length,
         },
         null,
         2,
@@ -193,7 +281,7 @@ async function main() {
     throw new Error('CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are required to publish');
   }
 
-  for (const bundle of bundles) {
+  await mapConcurrent(bundles, 8, async (bundle) => {
     await putR2Object({
       accountId,
       apiToken,
@@ -202,7 +290,17 @@ async function main() {
       body: JSON.stringify(bundle),
       contentType: 'application/json; charset=utf-8',
     });
-  }
+  });
+
+  await mapConcurrent(stalePolicyIds, 8, async (policyId) => {
+    await deleteR2Object({
+      accountId,
+      apiToken,
+      bucket,
+      key: `chunks/v1/${policyId}.json`,
+    });
+  });
+
   await putR2Object({
     accountId,
     apiToken,
@@ -211,6 +309,15 @@ async function main() {
     body: `${corpusLines.join('\n')}\n`,
     contentType: 'application/x-ndjson; charset=utf-8',
   });
+
+  if (staleVectorIds.length > 0 && !skipVectorize) {
+    await deleteVectorizeIds({
+      accountId,
+      apiToken,
+      indexName,
+      ids: staleVectorIds,
+    });
+  }
 
   const BATCH_SIZE = 200;
   for (let i = 0; i < vectorRows.length; i += BATCH_SIZE) {
@@ -222,8 +329,14 @@ async function main() {
     });
   }
 
+  await writeFile(
+    PUBLISHED_STATE_FILE,
+    `${JSON.stringify({ policyIds: [...nextPolicyIdSet].sort(), vectorIds: nextVectorIds }, null, 2)}\n`,
+    'utf8',
+  );
+
   console.log(
-    `publish-chunks: uploaded ${bundles.length} bundles (${corpusLines.length} chunks) to R2/${bucket} and upserted ${vectorRows.length} vectors to Vectorize/${indexName}`,
+    `publish-chunks: uploaded ${bundles.length} bundles (${corpusLines.length} chunks), pruned ${stalePolicyIds.length} stale bundles / ${staleVectorIds.length} stale vectors, upserted ${vectorRows.length} vectors to Vectorize/${indexName}`,
   );
 }
 

@@ -72,24 +72,38 @@ export function slugifyAnchor(value: string): string {
   return slug || 'clause';
 }
 
-export function inferClauseKind(text: string, headingPath: readonly string[]): ClauseKind {
+export function inferClauseKind(
+  text: string,
+  headingPath: readonly string[],
+  legalForce?: string | null,
+): ClauseKind {
   const headingJoined = headingPath.join(' ').toLowerCase();
+  const leafHeading = (headingPath[headingPath.length - 1] ?? '').trim().toLowerCase();
   const sample = text.toLowerCase();
+  const isNonBindingGuidance = legalForce === 'guidance' || legalForce === 'voluntary';
 
-  if (/\b(?:must not|shall not|prohibited|forbidden|may not|is not permitted|do not enter)\b/.test(sample)) {
-    return 'prohibition';
-  }
-  if (/\b(?:except|exception|exemption|does not apply|subject to|unless)\b/.test(sample) && /\b(?:apply|applies|requirement|prohibition|exempt)\b/.test(sample)) {
-    return 'exception';
-  }
   if (/\b(?:definition|definitions|glossary|interpretation|meaning of)\b/.test(headingJoined) || /\bmeans\b/.test(sample.slice(0, 140))) {
     return 'definition';
   }
   if (/\b(?:scope|application|who this applies to|commencement|purpose)\b/.test(headingJoined) || /\bapplies to all\b/.test(sample)) {
     return 'scope';
   }
-  if (/\b(?:must|shall|required to|mandatory|is required|obliged to)\b/.test(sample)) {
-    return 'obligation';
+  if (!isNonBindingGuidance) {
+    if (/\b(?:must not|shall not|prohibited|forbidden|may not|is not permitted|do not enter)\b/.test(sample)) {
+      return 'prohibition';
+    }
+    if (/\b(?:except|exception|exemption|does not apply|subject to|unless)\b/.test(sample) && /\b(?:apply|applies|requirement|prohibition|exempt)\b/.test(sample)) {
+      return 'exception';
+    }
+    if (
+      leafHeading !== 'overview' &&
+      leafHeading !== 'introduction' &&
+      leafHeading !== 'background' &&
+      leafHeading !== 'summary' &&
+      /\b(?:must|shall|required to|mandatory|is required|obliged to)\b/.test(sample)
+    ) {
+      return 'obligation';
+    }
   }
   if (/\b(?:governance|accountability|oversight|risk assessment|assurance|audit|register)\b/.test(headingJoined)) {
     return 'governance';
@@ -97,7 +111,10 @@ export function inferClauseKind(text: string, headingPath: readonly string[]): C
   if (/\b(?:procedure|process|filing|affidavit|submission|leave of the court|disclosure)\b/.test(headingJoined)) {
     return 'procedural';
   }
-  if (/\b(?:should|recommended|best practice|guidance|consider|encouraged)\b/.test(sample)) {
+  if (leafHeading === 'overview' || leafHeading === 'introduction' || leafHeading === 'background' || leafHeading === 'summary') {
+    return 'background';
+  }
+  if (isNonBindingGuidance || /\b(?:should|recommended|best practice|guidance|consider|encouraged)\b/.test(sample)) {
     return 'guidance';
   }
   return 'background';
@@ -281,7 +298,7 @@ export function chunkStructuredDocument(
       const anchorSlug = count === 1 ? rawSlug : `${rawSlug}-${count}`;
       const id = `${input.policyId}::${anchorSlug}`;
       const chunkHash = computeChunkHash(fullText);
-      const clauseKind = inferClauseKind(fullText, group.headingPath);
+      const clauseKind = inferClauseKind(fullText, group.headingPath, input.legalForce);
       const excerpt = boundPinpointExcerpt(fullText);
 
       const chunk: PolicyChunk = {
@@ -330,6 +347,7 @@ export function chunkStructuredDocument(
     sourceUrl: input.sourceUrl,
     sourceContentHash: input.sourceContentHash,
     reproductionTier: input.reproduction.tier,
+    origin: 'source_document',
     licenceLabel: input.reproduction.licenceLabel,
     ...(input.reproduction.licenceUrl
       ? { licenceUrl: input.reproduction.licenceUrl }
@@ -345,6 +363,7 @@ export function chunkStructuredDocument(
     policyId: input.policyId,
     sourceContentHash: input.sourceContentHash,
     reproductionTier: input.reproduction.tier,
+    origin: 'source_document',
     licenceLabel: input.reproduction.licenceLabel,
     chunkCount: publicBundle.chunkCount,
     generatedAt,

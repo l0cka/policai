@@ -2,6 +2,10 @@ export const REPRODUCTION_TIERS = ['verbatim_full', 'pinpoint_excerpt'] as const
 
 export type ReproductionTier = (typeof REPRODUCTION_TIERS)[number];
 
+export const CHUNK_BUNDLE_ORIGINS = ['source_document', 'verified_clauses'] as const;
+
+export type ChunkBundleOrigin = (typeof CHUNK_BUNDLE_ORIGINS)[number];
+
 export const CLAUSE_KINDS = [
   'obligation',
   'prohibition',
@@ -55,6 +59,7 @@ export interface PolicyChunk {
   sourceContentHash: string;
   chunkHash: string;
   reproductionTier: ReproductionTier;
+  origin?: ChunkBundleOrigin;
   licenceLabel: string;
   headingPath: string[];
   locator: string;
@@ -78,6 +83,7 @@ export interface PolicyChunkBundle {
   sourceUrl: string;
   sourceContentHash: string;
   reproductionTier: ReproductionTier;
+  origin?: ChunkBundleOrigin;
   licenceLabel: string;
   licenceUrl?: string;
   generatedAt: string;
@@ -97,6 +103,7 @@ export interface ChunkManifestEntry {
   policyId: string;
   sourceContentHash: string;
   reproductionTier: ReproductionTier;
+  origin?: ChunkBundleOrigin;
   licenceLabel: string;
   chunkCount: number;
   generatedAt: string;

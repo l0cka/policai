@@ -9,7 +9,6 @@ import type { CourtRequirement, Policy } from '@/types';
 import {
   computeChunkHash,
   estimateTokens,
-  inferClauseKind,
   slugifyAnchor,
 } from './chunker';
 import { EMBEDDING_DIMENSIONS, EMBEDDING_MODEL_WORKERS_AI } from './embeddings';
@@ -103,7 +102,7 @@ export async function getChunkDiffs(): Promise<ChunkDiffsFile> {
   });
 }
 
-function synthesizeBundleFromRegister(input: {
+export function synthesizeBundleFromRegister(input: {
   policy: Policy;
   courtRequirements: readonly CourtRequirement[];
   ruleScope?: RuleScope;
@@ -189,36 +188,6 @@ function synthesizeBundleFromRegister(input: {
     });
   }
 
-  if (chunks.length === 0) {
-    const paragraphs = (policy.content || policy.aiSummary || policy.description || '')
-      .split(/\n{2,}/)
-      .map((item) => item.trim())
-      .filter((item) => item.length >= 20);
-    const blocks = paragraphs.length > 0 ? paragraphs : [policy.description];
-    blocks.forEach((paragraph, idx) => {
-      const locator = blocks.length === 1 ? 'Overview' : `Section ${idx + 1}`;
-      const anchorSlug = nextSlug(locator);
-      chunks.push({
-        id: `${policy.id}::${anchorSlug}`,
-        policyId: policy.id,
-        sequence: chunks.length,
-        sourceUrl,
-        sourceContentHash,
-        chunkHash: computeChunkHash(paragraph),
-        reproductionTier: reproduction.tier,
-        licenceLabel: reproduction.licenceLabel,
-        headingPath: [policy.title, locator],
-        locator,
-        anchorSlug,
-        clauseKind: inferClauseKind(paragraph, [locator]),
-        themes: [...policy.themes],
-        excerpt: boundPinpointExcerpt(paragraph),
-        text: paragraph,
-        tokenEstimate: estimateTokens(paragraph),
-      });
-    });
-  }
-
   const rawBundle: PolicyChunkBundle = {
     schemaVersion: 1,
     policyId: policy.id,
@@ -229,6 +198,7 @@ function synthesizeBundleFromRegister(input: {
     sourceUrl,
     sourceContentHash,
     reproductionTier: reproduction.tier,
+    origin: 'verified_clauses',
     licenceLabel: reproduction.licenceLabel,
     ...(reproduction.licenceUrl ? { licenceUrl: reproduction.licenceUrl } : {}),
     generatedAt: policy.verification?.checkedAt || '2026-12-03T00:00:00.000Z',

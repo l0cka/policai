@@ -304,7 +304,7 @@ export function PolicyDetailTabs({
                   )}
                 >
                   {tab.label}
-                  {tab.id === 'clauses' && chunkBundle ? (
+                  {tab.id === 'clauses' && chunkBundle && chunkBundle.chunkCount > 0 ? (
                     <span className="ml-1.5 rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular">
                       {chunkBundle.chunkCount}
                     </span>
@@ -372,6 +372,11 @@ export function PolicyDetailTabs({
                         {chunkBundle.chunkCount} {chunkBundle.chunkCount === 1 ? 'indexed clause' : 'indexed clauses'}
                       </span>
                       <span aria-hidden="true">·</span>
+                      <span className="rounded border border-border bg-background px-1.5 py-0.5 font-medium text-foreground">
+                        {chunkBundle.origin === 'verified_clauses'
+                          ? 'Verified source clauses'
+                          : 'Official source sections'}
+                      </span>
                       <span className="rounded border border-border bg-background px-1.5 py-0.5 font-medium text-foreground">
                         {getReproductionTierLabel(chunkBundle.reproductionTier)}
                       </span>
@@ -500,8 +505,12 @@ export function PolicyDetailTabs({
               ) : (
                 <EmptyState
                   icon={FileText}
-                  title="No indexed clauses yet"
-                  description="Clause-level indexing is not yet available for this record."
+                  title="Clause-level indexing unavailable"
+                  description={
+                    chunkBundle?.licenceLabel.toLowerCase().includes('refuses')
+                      ? `${sourceHost ?? 'The publisher'} refuses automated retrieval by Policai/1.0, so official source sections are not indexed here. Read Policai's editorial summary under Overview or open the official source directly.`
+                      : 'Official source sections have not been indexed for this instrument yet. Read Policai\'s editorial summary under Overview or open the official source directly.'
+                  }
                 />
               )}
             </div>

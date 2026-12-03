@@ -120,7 +120,27 @@ describe('searchPolicyClauses', () => {
       {
         policies: [POLICIES[1]],
         courtRequirements: [],
-        ruleScopes: [],
+        ruleScopes: [
+          {
+            policyId: 'federal-privacy-act-app-1-7',
+            kind: 'rule',
+            legalForce: 'binding',
+            appliesTo: ['privacy_act_entity'],
+            scope: {
+              quote:
+                'APP 1.7 requires APP entities to include automated decision-making information in their privacy policy.',
+              pinpoint: 'APP 1.7',
+              url: 'https://www.oaic.gov.au/app-1-7',
+            },
+            review: {
+              status: 'reviewed',
+              draftedBy: 'agent',
+              draftedAt: '2026-11-01',
+              reviewedBy: 'l0cka',
+              reviewedAt: '2026-11-01',
+            },
+          },
+        ],
         siteReuse: SITE_REUSE,
         overrides: [],
         bindings: {
@@ -142,7 +162,7 @@ describe('searchPolicyClauses', () => {
                   id: 'f'.repeat(48),
                   score: 0.91,
                   metadata: {
-                    chunkId: 'federal-privacy-act-app-1-7::overview',
+                    chunkId: 'federal-privacy-act-app-1-7::scope-app-1-7',
                     policyId: 'federal-privacy-act-app-1-7',
                   },
                 },
@@ -162,6 +182,22 @@ describe('searchPolicyClauses', () => {
     ]);
     expect(res.results[0].reproductionTier).toBe('verbatim_full');
     expect(res.results[0].text).toContain('APP 1.7');
+  });
+
+  it('never fabricates chunks from editorial summaries when no official bundle or verified clauses exist', async () => {
+    const res = await searchPolicyClauses(
+      { q: 'APP 1.7 automated decision privacy' },
+      {
+        policies: [POLICIES[1]],
+        courtRequirements: [],
+        ruleScopes: [],
+        siteReuse: SITE_REUSE,
+        overrides: [],
+        bindings: {},
+      },
+    );
+
+    expect(res.results).toEqual([]);
   });
 
   it('computes reciprocal rank fusion monotonically', () => {
