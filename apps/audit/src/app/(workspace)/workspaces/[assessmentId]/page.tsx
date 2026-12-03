@@ -37,7 +37,7 @@ export default async function AssessmentDetailPage({
   return (
     <div>
       {acknowledged ? (
-        <div className="audit-banner" role="status">
+        <div className="audit-banner app-flash" role="status">
           Source drift event acknowledged and pinned hashes updated.
         </div>
       ) : null}

@@ -640,7 +640,7 @@ export function PackExplorer({
                 return (
                   <article
                     key={row.key}
-                    className="pack-accordion-item ink-rail"
+                    className="pack-accordion-item"
                     style={railStyle}
                   >
                     <button
@@ -820,7 +820,7 @@ export function PackExplorer({
               return (
                 <article
                   key={row.policy.id}
-                  className="pack-accordion-item ink-rail"
+                  className="pack-accordion-item"
                   style={railStyle}
                 >
                   <button

@@ -3,13 +3,12 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  IconArrowLeft,
   IconDownload,
   IconLock,
   IconPrinter,
   IconRefreshCw,
 } from '@/components/icons';
-import { PageIntro } from '@/components/layout/PageIntro';
+import { PageBar } from '@/components/layout/PageBar';
 import {
   buildTrackerRows,
   computeDashboardMetrics,
@@ -593,189 +592,184 @@ export function AssessmentWorkbench({
 
   return (
     <div className="wb-shell">
-      <PageIntro
-        eyebrow={
-          mode === 'workspace' ? (
-            <span
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}
-            >
-              <Link href="/workspaces" className="wb-back-link">
-                <IconArrowLeft size={13} />
-                <span>{orgName}</span>
-              </Link>
-              <span>·</span>
-              <span>Role: {actorRole}</span>
-              <span>·</span>
-              <span>
-                Catalog <code>{detail.assessment.catalogVersion.slice(0, 12)}…</code>
-              </span>
-            </span>
-          ) : (
-            <span>
-              {orgName} · Catalog <code>{detail.assessment.catalogVersion.slice(0, 12)}…</code>
-            </span>
-          )
+      <PageBar
+        breadcrumb={
+          <>
+            {mode === 'workspace' ? (
+              <Link href="/workspaces">{orgName}</Link>
+            ) : (
+              <span>{orgName}</span>
+            )}
+            <span aria-hidden="true">/</span>
+          </>
         }
         title={detail.assessment.title}
-        meta={
-          detail.assessment.matterOrSystemRef
-            ? `Ref: ${detail.assessment.matterOrSystemRef} · ${metrics.totalPolicies} instruments · ${metrics.total} tracked items`
-            : `${metrics.totalPolicies} instruments · ${metrics.total} tracked items`
+        count={
+          <>
+            {detail.assessment.matterOrSystemRef
+              ? `Ref: ${detail.assessment.matterOrSystemRef} · `
+              : ''}
+            {metrics.totalPolicies} instruments · {metrics.total} tracked items
+            {mode === 'workspace' ? ` · Role: ${actorRole}` : ''} · Catalog{' '}
+            <code>{detail.assessment.catalogVersion.slice(0, 12)}…</code>
+          </>
         }
         actions={exportActions}
-      />
+      >
+        <nav className="wb-tabs-bar" role="tablist" aria-label="Assessment views" data-print-hidden>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'overview'}
+            className="wb-tab"
+            onClick={() => switchTab('overview')}
+          >
+            <span>Overview</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'tracker'}
+            className="wb-tab"
+            onClick={() => switchTab('tracker')}
+          >
+            <span>Obligation Tracker</span>
+            <span className="wb-tab-chip">{metrics.total}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'gaps'}
+            className="wb-tab"
+            onClick={() => switchTab('gaps')}
+          >
+            <span>Gaps &amp; Remediation</span>
+            {metrics.openGapsCount > 0 ? (
+              <span className="wb-tab-chip wb-tab-chip--gap">{metrics.openGapsCount}</span>
+            ) : null}
+            {metrics.driftReviewRequired > 0 ? (
+              <span className="wb-tab-chip wb-tab-chip--drift">
+                {metrics.driftReviewRequired} drift
+              </span>
+            ) : null}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'audit'}
+            className="wb-tab"
+            onClick={() => switchTab('audit')}
+          >
+            <span>Audit Trail</span>
+            <span className="wb-tab-chip">{attestations.length + driftEvents.length}</span>
+          </button>
+        </nav>
+      </PageBar>
 
-      {archived ? (
-        <div className="audit-banner wb-archived-banner" role="status" data-print-hidden>
-          <IconLock size={14} aria-hidden="true" />
-          <div className="wb-archived-banner-body">
-            <p>
-              <strong>Archived assessment: read-only.</strong> Readiness records, bulk assignments
-              and drift acknowledgements are locked. Exports and the audit trail remain available.
-            </p>
-            {canReactivate ? (
-              <div className="wb-archived-banner-actions">
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={reactivateAssessment}
-                  disabled={reactivating}
-                >
-                  {reactivating ? 'Reactivating…' : 'Reactivate assessment'}
-                </button>
-                {reactivateError ? (
-                  <span className="wb-cell-sub" role="alert">
-                    {reactivateError}
-                  </span>
-                ) : null}
-              </div>
-            ) : (
-              <p className="wb-cell-sub">An auditor or workspace owner can reactivate it.</p>
-            )}
+      <div className="wb-body">
+        {archived ? (
+          <div className="audit-banner wb-archived-banner" role="status" data-print-hidden>
+            <IconLock size={14} aria-hidden="true" />
+            <div className="wb-archived-banner-body">
+              <p>
+                <strong>Archived assessment: read-only.</strong> Readiness records, bulk assignments
+                and drift acknowledgements are locked. Exports and the audit trail remain available.
+              </p>
+              {canReactivate ? (
+                <div className="wb-archived-banner-actions">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={reactivateAssessment}
+                    disabled={reactivating}
+                  >
+                    {reactivating ? 'Reactivating…' : 'Reactivate assessment'}
+                  </button>
+                  {reactivateError ? (
+                    <span className="wb-cell-sub" role="alert">
+                      {reactivateError}
+                    </span>
+                  ) : null}
+                </div>
+              ) : (
+                <p className="wb-cell-sub">An auditor or workspace owner can reactivate it.</p>
+              )}
+            </div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
 
-      <nav className="wb-tabs-bar" role="tablist" aria-label="Assessment views" data-print-hidden>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'overview'}
-          className="wb-tab"
-          onClick={() => switchTab('overview')}
-        >
-          <span>Overview</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'tracker'}
-          className="wb-tab"
-          onClick={() => switchTab('tracker')}
-        >
-          <span>Obligation Tracker</span>
-          <span className="wb-tab-chip">{metrics.total}</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'gaps'}
-          className="wb-tab"
-          onClick={() => switchTab('gaps')}
-        >
-          <span>Gaps &amp; Remediation</span>
-          {metrics.openGapsCount > 0 ? (
-            <span className="wb-tab-chip wb-tab-chip--gap">{metrics.openGapsCount}</span>
-          ) : null}
-          {metrics.driftReviewRequired > 0 ? (
-            <span className="wb-tab-chip wb-tab-chip--drift">
-              {metrics.driftReviewRequired} drift
-            </span>
-          ) : null}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'audit'}
-          className="wb-tab"
-          onClick={() => switchTab('audit')}
-        >
-          <span>Audit Trail</span>
-          <span className="wb-tab-chip">{attestations.length + driftEvents.length}</span>
-        </button>
-      </nav>
+        {activeTab === 'overview' ? (
+          <WorkbenchOverviewTab
+            mode={mode}
+            assessmentId={assessmentId}
+            actorRole={actorRole}
+            archived={archived}
+            metrics={metrics}
+            driftEvents={driftEvents}
+            attestations={attestations}
+            policiesById={policiesById}
+            selectedJurisdiction={filters.jurisdiction === 'all' ? null : filters.jurisdiction}
+            onClearJurisdiction={() => updateFilters({ jurisdiction: 'all' })}
+            onJumpToTracker={jumpToTrackerWith}
+            onOpenAuditTrail={() => switchTab('audit')}
+            onAcknowledgeDrift={handleAcknowledgeDrift}
+          />
+        ) : null}
 
-      {activeTab === 'overview' ? (
-        <WorkbenchOverviewTab
+        {activeTab === 'tracker' ? (
+          <WorkbenchTrackerTab
+            assessmentId={assessmentId}
+            mode={mode}
+            canEdit={canEdit}
+            todayDate={todayDate}
+            trackerRows={trackerRows}
+            filters={filters}
+            onUpdateFilters={updateFilters}
+            onResetFilters={resetAllFilters}
+            onOpenRow={openDrawerForRow}
+            onBulkApply={handleBulkApply}
+          />
+        ) : null}
+
+        {activeTab === 'gaps' ? (
+          <GapRegister
+            mode={mode}
+            assessmentId={assessmentId}
+            rows={trackerRows}
+            todayDate={todayDate}
+            onOpenRow={openDrawerForRow}
+            onExportCsv={mode === 'demo' ? () => handleDemoExport('csv', 'gaps') : undefined}
+            onPrintBrief={mode === 'demo' ? () => handleDemoExport('html', 'gaps') : undefined}
+          />
+        ) : null}
+
+        {activeTab === 'audit' ? (
+          <WorkbenchAuditTrailTab
+            attestations={attestations}
+            driftEvents={driftEvents}
+            policiesById={policiesById}
+          />
+        ) : null}
+
+        <ObligationDrawer
           mode={mode}
           assessmentId={assessmentId}
           actorRole={actorRole}
           archived={archived}
-          metrics={metrics}
-          driftEvents={driftEvents}
-          attestations={attestations}
-          policiesById={policiesById}
-          selectedJurisdiction={filters.jurisdiction === 'all' ? null : filters.jurisdiction}
-          onClearJurisdiction={() => updateFilters({ jurisdiction: 'all' })}
-          onJumpToTracker={jumpToTrackerWith}
-          onOpenAuditTrail={() => switchTab('audit')}
+          row={activeDrawerRow}
+          initialEvents={attestations}
+          onClose={closeDrawer}
+          onSave={handleSaveObligation}
           onAcknowledgeDrift={handleAcknowledgeDrift}
+          returnFocusTo={drawerTriggerRef.current}
         />
-      ) : null}
 
-      {activeTab === 'tracker' ? (
-        <WorkbenchTrackerTab
-          assessmentId={assessmentId}
-          mode={mode}
-          canEdit={canEdit}
-          todayDate={todayDate}
-          trackerRows={trackerRows}
-          filters={filters}
-          onUpdateFilters={updateFilters}
-          onResetFilters={resetAllFilters}
-          onOpenRow={openDrawerForRow}
-          onBulkApply={handleBulkApply}
-        />
-      ) : null}
-
-      {activeTab === 'gaps' ? (
-        <GapRegister
-          mode={mode}
-          assessmentId={assessmentId}
-          rows={trackerRows}
-          todayDate={todayDate}
-          onOpenRow={openDrawerForRow}
-          onExportCsv={mode === 'demo' ? () => handleDemoExport('csv', 'gaps') : undefined}
-          onPrintBrief={mode === 'demo' ? () => handleDemoExport('html', 'gaps') : undefined}
-        />
-      ) : null}
-
-      {activeTab === 'audit' ? (
-        <WorkbenchAuditTrailTab
-          attestations={attestations}
-          driftEvents={driftEvents}
-          policiesById={policiesById}
-        />
-      ) : null}
-
-      <ObligationDrawer
-        mode={mode}
-        assessmentId={assessmentId}
-        actorRole={actorRole}
-        archived={archived}
-        row={activeDrawerRow}
-        initialEvents={attestations}
-        onClose={closeDrawer}
-        onSave={handleSaveObligation}
-        onAcknowledgeDrift={handleAcknowledgeDrift}
-        returnFocusTo={drawerTriggerRef.current}
-      />
-
-      <p className="audit-notice">
-        Policai Audit provides structured primary-source records, SHA-256 verification fingerprints,
-        and human-owned internal readiness tracking only. It does not provide legal advice or
-        automated compliance determinations.
-      </p>
+        <p className="audit-notice">
+          Policai Audit provides structured primary-source records, SHA-256 verification fingerprints,
+          and human-owned internal readiness tracking only. It does not provide legal advice or
+          automated compliance determinations.
+        </p>
+      </div>
     </div>
   );
 }

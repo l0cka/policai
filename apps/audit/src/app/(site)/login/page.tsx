@@ -33,7 +33,6 @@ export default async function LoginPage({
         eyebrow="Passwordless workspace access"
         title="Sign in to Policai Audit"
         lead="Enter your work email and we will send a single-use sign-in link valid for 15 minutes. First-time sign-ins automatically provision a private Australian workspace."
-        rule="heavy"
       />
 
       {sent ? (
@@ -98,11 +97,11 @@ export default async function LoginPage({
           </div>
           <p>
             Want to inspect the workbench first?{' '}
-            <Link href="/demo" className="underline-grow">
+            <Link href="/demo">
               Explore the interactive demo
             </Link>{' '}
             or{' '}
-            <Link href="/pack" className="underline-grow">
+            <Link href="/pack">
               preview a one-off Audit Pack
             </Link>
             .

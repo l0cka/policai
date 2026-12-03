@@ -259,7 +259,7 @@ export function AustraliaReadinessMap({
           <svg
             viewBox={AUSTRALIA_MAP_VIEWBOX}
             className="au-map-svg"
-            role="img"
+            role="group"
             aria-label="Interactive map of Australian states and territories"
           >
             <defs>
