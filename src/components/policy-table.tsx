@@ -23,6 +23,8 @@ import { REGISTER_PAGE_SIZE, type RegisterPolicy, type PolicySortField, type Pol
 import { JurisdictionMark, SourceState, StatusDot, StatusPill } from './policy-indicators';
 
 
+const PREVIEW_MEDIA = '(min-width: 80rem)';
+
 function PolicyCard({
   policy,
   previewed = false,
@@ -39,6 +41,7 @@ function PolicyCard({
     <article
       onClick={(event) => {
         if (!onPreview || (event.target as HTMLElement).closest('a, button')) return;
+        if (!window.matchMedia(PREVIEW_MEDIA).matches) return;
         onPreview(policy.id);
       }}
       className={cn(
@@ -56,6 +59,11 @@ function PolicyCard({
           >
             {policy.title}
           </Link>
+          {policy.verification.status === 'verified' ? null : (
+            <span className="ml-2.5 text-xs font-medium text-[var(--caution)]">
+              {policy.verification.status === 'stale' ? 'Review due' : 'Needs review'}
+            </span>
+          )}
           {policy.agencies[0] ? (
             <span className="ml-2.5 hidden text-[13px] font-normal text-muted-foreground lg:inline">
               {policy.agencies[0]}

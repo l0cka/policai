@@ -952,9 +952,6 @@
   }
 }
 
-.editorial-filter {
-  position: relative;
-}
 .editorial-filter-options {
   position: absolute;
   left: 0;
@@ -975,9 +972,3 @@
 .editorial-filter-options fieldset { border: 0; }
 .editorial-filter-options label span:last-child { color: var(--muted-foreground); }
 .editorial-register article { overflow-wrap: anywhere; }
-@media (min-width: 1024px) {
-  .editorial-filter-options {
-    left: auto;
-    right: 0;
-  }
-}

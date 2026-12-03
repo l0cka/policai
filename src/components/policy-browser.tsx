@@ -266,7 +266,7 @@ export function PolicyBrowser({
         </div>
       </header>
       <div className="flex flex-wrap items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5">
-        <div role="group" aria-label="Register filters" className="flex flex-wrap items-center gap-2">
+        <div role="group" aria-label="Register filters" className="relative flex flex-wrap items-center gap-2">
           {filterGroups.map((group) => {
             const selectedCount = group.selectedValues.length;
             return (
@@ -346,7 +346,7 @@ export function PolicyBrowser({
           </button>
           ) : null}
       </div>
-      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_380px]">
+      <div className={cn(viewMode === 'list' && 'xl:grid xl:grid-cols-[minmax(0,1fr)_380px]')}>
         <section id="policy-register" aria-labelledby="policy-register-heading" className="min-w-0 scroll-mt-20">
           <h2 id="policy-register-heading" className="sr-only">Policy register</h2>
           <PolicyTable
@@ -364,14 +364,14 @@ export function PolicyBrowser({
         </section>
         <aside
           aria-label="Register overview"
-          className="border-t border-border xl:border-l xl:border-t-0"
+          className={cn('border-t border-border', viewMode === 'list' && 'xl:border-l xl:border-t-0')}
         >
           {previewed ? (
             <div className="hidden h-full xl:block">
               <PolicyPreview policy={previewed} onClose={closePreview} />
             </div>
           ) : null}
-          <div className={cn('space-y-6 p-5 xl:sticky xl:top-14', previewed && 'xl:hidden')}>
+          <div className={cn('space-y-6 p-5', viewMode === 'list' && 'xl:sticky xl:top-14', previewed && 'xl:hidden')}>
             {latestAnalysis ? (
               <section>
                 <h2 className="section-title">Latest analysis</h2>
