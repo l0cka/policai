@@ -1,5 +1,458 @@
 [
   {
+    "id": "source-review-6334ef14-79d6-4f33-a379-95e5ba0df50b",
+    "sourceUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+    "title": "Online Safety Amendment (Digital Duty of Care) Bill 2026",
+    "entryKind": "policy",
+    "targetPolicyId": "federal-online-safety-amendment-digital-duty-of-care-bill-2026",
+    "targetPolicyBaseRevisionHash": "2c8d13365dc8f27ff8859496b741394b38a221f2e764460114c27894f79abb29",
+    "targetPolicyPreviousSourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+    "status": "pending_review",
+    "discoveredAt": "2026-12-03T20:33:32.267Z",
+    "createdBy": "local-mcp-admin",
+    "notes": "Enactment: the Federal Register records the Online Safety Amendment (Digital Duty of Care) Act 2026 as Act No. 117 of 2026 (C2026A00117), assented to 2 December 2026. This review moves the record's source from the APH bill home page to the as-made Act text (as for the Privacy and Deepfake Acts), adds the committee report (20 Nov 2026) and Senate passage (25 Nov 2026) stages read by the follow watch, Royal Assent, and partial commencement on 3 December 2026 (Schedules 1 and 4), and sets 2 December 2027 for Schedules 2 and 3 (s 2 table). Prepared by Claude (agent) for Daniel Alkurdi.",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 1,
+      "suggestedType": "legislation",
+      "suggestedJurisdiction": "federal",
+      "summary": "Proposed federal bill. The House of Representatives agreed to the third reading on 28 October 2026, with amendments: the bill home page records that 15 government amendments and 8 crossbench amendments were agreed that day. It would place a digital duty of care on online services, including services that generate material using AI. It is not law. The Senate Environment and Communications Legislation Committee is still due to report on 20 November 2026.",
+      "tags": [
+        "digital duty of care",
+        "online safety",
+        "generative AI",
+        "bill",
+        "Parliament"
+      ],
+      "agencies": [
+        "Parliament of Australia",
+        "Department of Infrastructure, Transport, Regional Development, Communications and the Arts"
+      ]
+    },
+    "sourceEvidence": {
+      "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+      "finalUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+      "title": "Online Safety Amendment (Digital Duty of Care) Act 2026 - Federal Register of Legislation",
+      "retrievedAt": "2026-12-03T20:31:32.545Z",
+      "contentType": "text/html",
+      "contentHash": "4c4feb5cfcb605019c6ad4e6045118941b60cfaa1081bd2f6bbb0f0aa1b2c8c4",
+      "linkedDocuments": [],
+      "browserCapture": {
+        "method": "browser",
+        "capturedAt": "2026-12-03T20:31:32.545Z",
+        "capturedBy": "Claude (agent)",
+        "requestedBy": "Daniel Alkurdi",
+        "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 117 of 2026 (C2026A00117), rendered with the Policai collector identity, including the document frame. Staged by Claude (agent) for Daniel Alkurdi to record enactment of the Digital Duty of Care bill.",
+        "pageContentHash": "edf5c26203d1b6a780436234475d75cb611269cd1256de85c18ca8628a2f80d7",
+        "characterCount": 133388
+      }
+    },
+    "proposedRecord": {
+      "id": "federal-online-safety-amendment-digital-duty-of-care-bill-2026",
+      "title": "Online Safety Amendment (Digital Duty of Care) Act 2026",
+      "description": "Federal Act No. 117 of 2026, which received Royal Assent on 2 December 2026. From 2 December 2027, Schedule 2 places a digital duty of care on online services, including services that generate material using artificial intelligence, and Schedule 3 repeals the online content scheme industry codes and standards. Schedule 1, including new take-down powers for apps and websites that generate fake nude material, commenced on 3 December 2026.",
+      "jurisdiction": "federal",
+      "type": "legislation",
+      "status": "active",
+      "effectiveDate": "2026-12-03",
+      "dates": [
+        {
+          "type": "published",
+          "date": "2026-12-02",
+          "precision": "day",
+          "source": {
+            "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+            "title": "Act as made (C2026A00117)"
+          }
+        },
+        {
+          "type": "commenced",
+          "date": "2026-12-03",
+          "precision": "day",
+          "primary": true,
+          "source": {
+            "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+            "title": "Act as made (C2026A00117)"
+          }
+        },
+        {
+          "type": "compliance_due",
+          "date": "2027-12-02",
+          "precision": "day",
+          "source": {
+            "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+            "title": "Act as made (C2026A00117)"
+          }
+        }
+      ],
+      "agencies": [
+        "Parliament of Australia",
+        "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+        "eSafety Commissioner"
+      ],
+      "sourceUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+      "content": "The Online Safety Amendment (Digital Duty of Care) Act 2026 is Act No. 117 of 2026 (Federal Register of Legislation C2026A00117). It received Royal Assent on 2 December 2026 and amends the Online Safety Act 2021. Under the commencement table in s 2, sections 1 to 3 commenced on assent; Schedule 1 (notices for certain material and disclosure of information) and Schedule 4 (technical corrections) commenced on 3 December 2026; and Schedules 2 and 3 commence on 2 December 2027, the day after the end of the 12 months beginning on the day of assent. Schedule 2 inserts the digital duty of care. New s 25B lists the online services it covers, including a service that generates material using artificial intelligence (s 25B(1)(h)). New s 26C makes a failure to comply with the duty a civil penalty provision: up to 60,000 penalty units for a person who is not a body corporate, and for a body corporate the greater of 300,000 penalty units and 5% of its global turnover in the 12 months ending at the end of the month of the contravention. New s 27B(1) sets the same maximum for failing to conduct, make available or retain risk assessments in accordance with s 27. Schedule 3 repeals the Online Safety Act 2021 provisions for online content scheme industry codes and standards from 2 December 2027. Until then the codes covering generative AI and AI companions stay in force (esafety-genai-industry-codes). Schedule 1 lets the eSafety Commissioner give removal notices and access blocking notices for an app or website predominantly designed, or used, for generating fake nude material. Parliamentary history: the bill was introduced in the House of Representatives on 15 October 2026 and referred that day to the Senate Environment and Communications Legislation Committee. The House agreed to the third reading with amendments on 28 October 2026, the committee reported on 20 November 2026, and the Senate passed the bill on 25 November 2026. An exposure draft was released for targeted consultation on 8 September 2026.",
+      "aiSummary": "Online Safety Amendment (Digital Duty of Care) Act 2026, assented 2 December 2026. The digital duty of care, which covers AI services, and the repeal of the industry codes start on 2 December 2027.",
+      "tags": [
+        "digital duty of care",
+        "online safety",
+        "generative AI",
+        "Act",
+        "fake nude material"
+      ],
+      "themes": [
+        "online-safety",
+        "generative-ai",
+        "risk-assurance",
+        "ai-governance"
+      ],
+      "createdAt": "2026-10-17T09:00:00.000Z",
+      "legislative": {
+        "kind": "bill",
+        "ref": {
+          "register": "aph",
+          "billId": "r7553"
+        },
+        "origin": "government",
+        "events": [
+          {
+            "date": "2026-10-15",
+            "precision": "day",
+            "event": {
+              "kind": "introduced",
+              "chamber": "lower"
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-10-15",
+            "precision": "day",
+            "event": {
+              "kind": "referred",
+              "committee": "Senate Environment and Communications Legislation Committee",
+              "inquiryUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/DigitalDutyofCare48P",
+              "reportDue": "2026-11-20"
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-10-28",
+            "precision": "day",
+            "event": {
+              "kind": "passed",
+              "chamber": "lower",
+              "withAmendments": true
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-11-20",
+            "precision": "day",
+            "event": {
+              "kind": "reported",
+              "committee": "Senate Environment and Communications Legislation Committee",
+              "reportUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/DigitalDutyofCare48P"
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-11-25",
+            "precision": "day",
+            "event": {
+              "kind": "passed",
+              "chamber": "upper",
+              "withAmendments": true
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-12-02",
+            "precision": "day",
+            "event": {
+              "kind": "assented",
+              "actCitation": "Act No. 117 of 2026",
+              "act": {
+                "register": "frl",
+                "titleId": "C2026A00117"
+              }
+            },
+            "source": {
+              "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+              "title": "Act as made (C2026A00117)"
+            }
+          },
+          {
+            "date": "2026-12-03",
+            "precision": "day",
+            "event": {
+              "kind": "commenced",
+              "extent": "partial",
+              "note": "Schedules 1 and 4 commenced the day after Royal Assent (s 2, table items 2 and 4). Schedules 2 and 3 commence on 2 December 2027 (table item 3)."
+            },
+            "source": {
+              "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+              "title": "Act as made (C2026A00117)"
+            }
+          }
+        ]
+      }
+    },
+    "updatedAt": "2026-12-03T20:34:05.684Z",
+    "proposal": {
+      "proposedBy": "Claude (agent), at the request of Daniel Alkurdi",
+      "proposedRecord": {
+        "id": "federal-online-safety-amendment-digital-duty-of-care-bill-2026",
+        "title": "Online Safety Amendment (Digital Duty of Care) Act 2026",
+        "description": "Federal Act No. 117 of 2026, which received Royal Assent on 2 December 2026. From 2 December 2027, Schedule 2 places a digital duty of care on online services, including services that generate material using artificial intelligence, and Schedule 3 repeals the online content scheme industry codes and standards. Schedule 1, including new take-down powers for apps and websites that generate fake nude material, commenced on 3 December 2026.",
+        "jurisdiction": "federal",
+        "type": "legislation",
+        "status": "active",
+        "effectiveDate": "2026-12-03",
+        "dates": [
+          {
+            "type": "published",
+            "date": "2026-12-02",
+            "precision": "day",
+            "source": {
+              "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+              "finalUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+              "title": "Online Safety Amendment (Digital Duty of Care) Act 2026 - Federal Register of Legislation",
+              "retrievedAt": "2026-12-03T20:31:32.545Z",
+              "contentType": "text/html",
+              "contentHash": "4c4feb5cfcb605019c6ad4e6045118941b60cfaa1081bd2f6bbb0f0aa1b2c8c4",
+              "linkedDocuments": [],
+              "browserCapture": {
+                "method": "browser",
+                "capturedAt": "2026-12-03T20:31:32.545Z",
+                "capturedBy": "Claude (agent)",
+                "requestedBy": "Daniel Alkurdi",
+                "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 117 of 2026 (C2026A00117), rendered with the Policai collector identity, including the document frame. Staged by Claude (agent) for Daniel Alkurdi to record enactment of the Digital Duty of Care bill.",
+                "pageContentHash": "edf5c26203d1b6a780436234475d75cb611269cd1256de85c18ca8628a2f80d7",
+                "characterCount": 133388
+              },
+              "reviewedDate": {
+                "date": "2026-12-02",
+                "precision": "day",
+                "reviewedAt": "2026-12-03T20:34:05.667Z",
+                "reviewedBy": "Claude (agent)",
+                "notes": "The captured as-made text records \"[Assented to 2 December 2026]\" for Act No. 117 of 2026."
+              }
+            }
+          },
+          {
+            "type": "commenced",
+            "date": "2026-12-03",
+            "precision": "day",
+            "primary": true,
+            "source": {
+              "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+              "finalUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+              "title": "Online Safety Amendment (Digital Duty of Care) Act 2026 - Federal Register of Legislation",
+              "retrievedAt": "2026-12-03T20:31:32.545Z",
+              "contentType": "text/html",
+              "contentHash": "4c4feb5cfcb605019c6ad4e6045118941b60cfaa1081bd2f6bbb0f0aa1b2c8c4",
+              "linkedDocuments": [],
+              "browserCapture": {
+                "method": "browser",
+                "capturedAt": "2026-12-03T20:31:32.545Z",
+                "capturedBy": "Claude (agent)",
+                "requestedBy": "Daniel Alkurdi",
+                "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 117 of 2026 (C2026A00117), rendered with the Policai collector identity, including the document frame. Staged by Claude (agent) for Daniel Alkurdi to record enactment of the Digital Duty of Care bill.",
+                "pageContentHash": "edf5c26203d1b6a780436234475d75cb611269cd1256de85c18ca8628a2f80d7",
+                "characterCount": 133388
+              },
+              "reviewedDate": {
+                "date": "2026-12-03",
+                "precision": "day",
+                "reviewedAt": "2026-12-03T20:34:05.667Z",
+                "reviewedBy": "Claude (agent)",
+                "notes": "The captured s 2 commencement table (items 2 and 4) starts Schedule 1 and Schedule 4 the day after Royal Assent, with Column 3 reading 3 December 2026."
+              }
+            }
+          },
+          {
+            "type": "compliance_due",
+            "date": "2027-12-02",
+            "precision": "day",
+            "source": {
+              "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+              "finalUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+              "title": "Online Safety Amendment (Digital Duty of Care) Act 2026 - Federal Register of Legislation",
+              "retrievedAt": "2026-12-03T20:31:32.545Z",
+              "contentType": "text/html",
+              "contentHash": "4c4feb5cfcb605019c6ad4e6045118941b60cfaa1081bd2f6bbb0f0aa1b2c8c4",
+              "linkedDocuments": [],
+              "browserCapture": {
+                "method": "browser",
+                "capturedAt": "2026-12-03T20:31:32.545Z",
+                "capturedBy": "Claude (agent)",
+                "requestedBy": "Daniel Alkurdi",
+                "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 117 of 2026 (C2026A00117), rendered with the Policai collector identity, including the document frame. Staged by Claude (agent) for Daniel Alkurdi to record enactment of the Digital Duty of Care bill.",
+                "pageContentHash": "edf5c26203d1b6a780436234475d75cb611269cd1256de85c18ca8628a2f80d7",
+                "characterCount": 133388
+              },
+              "reviewedDate": {
+                "date": "2027-12-02",
+                "precision": "day",
+                "reviewedAt": "2026-12-03T20:34:05.667Z",
+                "reviewedBy": "Claude (agent)",
+                "notes": "The captured s 2 commencement table (item 3) starts Schedules 2 and 3 the day after the end of the 12 months beginning on the day of Royal Assent, with Column 3 reading 2 December 2027."
+              }
+            }
+          }
+        ],
+        "agencies": [
+          "Parliament of Australia",
+          "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+          "eSafety Commissioner"
+        ],
+        "sourceUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+        "content": "The Online Safety Amendment (Digital Duty of Care) Act 2026 is Act No. 117 of 2026 (Federal Register of Legislation C2026A00117). It received Royal Assent on 2 December 2026 and amends the Online Safety Act 2021. Under the commencement table in s 2, sections 1 to 3 commenced on assent; Schedule 1 (notices for certain material and disclosure of information) and Schedule 4 (technical corrections) commenced on 3 December 2026; and Schedules 2 and 3 commence on 2 December 2027, the day after the end of the 12 months beginning on the day of assent. Schedule 2 inserts the digital duty of care. New s 25B lists the online services it covers, including a service that generates material using artificial intelligence (s 25B(1)(h)). New s 26C makes a failure to comply with the duty a civil penalty provision: up to 60,000 penalty units for a person who is not a body corporate, and for a body corporate the greater of 300,000 penalty units and 5% of its global turnover in the 12 months ending at the end of the month of the contravention. New s 27B(1) sets the same maximum for failing to conduct, make available or retain risk assessments in accordance with s 27. Schedule 3 repeals the Online Safety Act 2021 provisions for online content scheme industry codes and standards from 2 December 2027. Until then the codes covering generative AI and AI companions stay in force (esafety-genai-industry-codes). Schedule 1 lets the eSafety Commissioner give removal notices and access blocking notices for an app or website predominantly designed, or used, for generating fake nude material. Parliamentary history: the bill was introduced in the House of Representatives on 15 October 2026 and referred that day to the Senate Environment and Communications Legislation Committee. The House agreed to the third reading with amendments on 28 October 2026, the committee reported on 20 November 2026, and the Senate passed the bill on 25 November 2026. An exposure draft was released for targeted consultation on 8 September 2026.",
+        "aiSummary": "Online Safety Amendment (Digital Duty of Care) Act 2026, assented 2 December 2026. The digital duty of care, which covers AI services, and the repeal of the industry codes start on 2 December 2027.",
+        "tags": [
+          "digital duty of care",
+          "online safety",
+          "generative AI",
+          "Act",
+          "fake nude material"
+        ],
+        "themes": [
+          "online-safety",
+          "generative-ai",
+          "risk-assurance",
+          "ai-governance"
+        ],
+        "createdAt": "2026-10-17T09:00:00.000Z",
+        "legislative": {
+          "kind": "bill",
+          "ref": {
+            "register": "aph",
+            "billId": "r7553"
+          },
+          "origin": "government",
+          "events": [
+            {
+              "date": "2026-10-15",
+              "precision": "day",
+              "event": {
+                "kind": "introduced",
+                "chamber": "lower"
+              },
+              "source": {
+                "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+                "title": "Bill home page"
+              }
+            },
+            {
+              "date": "2026-10-15",
+              "precision": "day",
+              "event": {
+                "kind": "referred",
+                "committee": "Senate Environment and Communications Legislation Committee",
+                "inquiryUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/DigitalDutyofCare48P",
+                "reportDue": "2026-11-20"
+              },
+              "source": {
+                "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+                "title": "Bill home page"
+              }
+            },
+            {
+              "date": "2026-10-28",
+              "precision": "day",
+              "event": {
+                "kind": "passed",
+                "chamber": "lower",
+                "withAmendments": true
+              },
+              "source": {
+                "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+                "title": "Bill home page"
+              }
+            },
+            {
+              "date": "2026-11-20",
+              "precision": "day",
+              "event": {
+                "kind": "reported",
+                "committee": "Senate Environment and Communications Legislation Committee",
+                "reportUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/DigitalDutyofCare48P"
+              },
+              "source": {
+                "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+                "title": "Bill home page"
+              }
+            },
+            {
+              "date": "2026-11-25",
+              "precision": "day",
+              "event": {
+                "kind": "passed",
+                "chamber": "upper",
+                "withAmendments": true
+              },
+              "source": {
+                "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+                "title": "Bill home page"
+              }
+            },
+            {
+              "date": "2026-12-02",
+              "precision": "day",
+              "event": {
+                "kind": "assented",
+                "actCitation": "Act No. 117 of 2026",
+                "act": {
+                  "register": "frl",
+                  "titleId": "C2026A00117"
+                }
+              },
+              "source": {
+                "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+                "title": "Act as made (C2026A00117)"
+              }
+            },
+            {
+              "date": "2026-12-03",
+              "precision": "day",
+              "event": {
+                "kind": "commenced",
+                "extent": "partial",
+                "note": "Schedules 1 and 4 commenced the day after Royal Assent (s 2, table items 2 and 4). Schedules 2 and 3 commence on 2 December 2027 (table item 3)."
+              },
+              "source": {
+                "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+                "title": "Act as made (C2026A00117)"
+              }
+            }
+          ]
+        }
+      },
+      "reviewedDate": {
+        "date": "2026-12-03",
+        "precision": "day",
+        "notes": "The captured as-made text records that Act No. 117 of 2026 was assented to on 2 December 2026. Its s 2 commencement table starts Schedule 1 and Schedule 4 the day after Royal Assent (3 December 2026) and Schedules 2 and 3 on 2 December 2027."
+      },
+      "notes": "Royal Assent 2 December 2026 (Act No. 117 of 2026, C2026A00117), read from the as-made text on the Federal Register. Committee report (20 Nov 2026) and Senate passage (25 Nov 2026) are the stages the APH follow watch staged on 25 Nov 2026 (withdrawn review source-review-follow-...-41cf978360485eea); APH is not reachable from the cloud, so they are carried over, not re-read. Commencement from s 2: Schedules 1 and 4 on 3 December 2026, Schedules 2 and 3 on 2 December 2027. Penalties from ss 26C and 27B(1).",
+      "proposedAt": "2026-12-03T20:34:05.684Z"
+    }
+  },
+  {
     "id": "source-review-c278eb69-c2c9-4488-bce4-c3d926b08d53",
     "sourceUrl": "https://www.digital.gov.au/policy/ai/AI-POC-to-scale",
     "title": "Guidance for AI proof of concept to scale",
@@ -41974,7 +42427,7 @@
     "entryKind": "policy",
     "targetPolicyId": "federal-online-safety-amendment-digital-duty-of-care-bill-2026",
     "targetPolicyBaseRevisionHash": "2c8d13365dc8f27ff8859496b741394b38a221f2e764460114c27894f79abb29",
-    "status": "pending_review",
+    "status": "rejected",
     "discoveredAt": "2026-11-25T19:37:02.900Z",
     "createdBy": "collector",
     "notes": "Online Safety Amendment (Digital Duty of Care) Bill 2026: Senate Environment and Communications Legislation Committee reported on 20 November 2026; Passed the Senate on 25 November 2026. The page also shows \"Committee of the Whole debate\" on 24 November 2026, which has no lifecycle meaning yet; read the page. Detected by the follow watch track:federal-online-safety-amendment-digital-duty-of-care-bill-2026.",
@@ -42210,7 +42663,8 @@
         }
       ]
     },
-    "updatedAt": "2026-11-25T19:37:02.900Z"
+    "updatedAt": "2026-12-03T20:33:24.724Z",
+    "rejectionReason": "Withdrawn by Claude (agent): superseded by the enactment review staged from the Federal Register as-made text of Act No. 117 of 2026, which records the committee report, Senate passage, Royal Assent on 2 December 2026 and commencement."
   },
   {
     "id": "source-review-dev-australia-singapore-cooperation-on-artificial-in-s05ma2",

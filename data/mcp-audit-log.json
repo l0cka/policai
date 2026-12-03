@@ -1,5 +1,36 @@
 [
   {
+    "id": "mcp-audit-130352fc-45d8-404e-8e70-2b7663711693",
+    "createdAt": "2026-12-03T20:34:05.730Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-bcfde0df-6c7c-46cb-9486-a1546843a1be",
+    "createdAt": "2026-12-03T20:33:41.840Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-f4cf48fd-6ee6-4466-8584-923e4cfd54f2",
+    "createdAt": "2026-12-03T20:33:32.328Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-02375243-1ca0-4562-b0a7-47e69b20bbce",
+    "createdAt": "2026-12-03T20:33:24.798Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+    "status": "error",
+    "errorSummary": "Cannot read properties of undefined (reading 'length')"
+  },
+  {
     "id": "mcp-audit-28f65e79-ed1a-4888-9203-bab348c3f50f",
     "createdAt": "2026-11-26T07:17:59.328Z",
     "actor": "local-mcp-admin",
@@ -3653,35 +3684,6 @@
     "createdAt": "2026-07-20T10:08:01.185Z",
     "actor": "local-mcp-admin",
     "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-f18f8031-ea10-4bb5-921c-57c163ed7093",
-    "createdAt": "2026-07-20T10:08:01.173Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-85074cdd-b13c-4fb7-bdd0-743734f64daf",
-    "createdAt": "2026-07-20T10:08:01.158Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-b85ca4b0-2b72-4123-97fa-6ab00262f668",
-    "createdAt": "2026-07-20T10:05:52.011Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-7f05b573-13bf-420d-91a1-08382562322a",
-    "createdAt": "2026-07-20T10:05:52.002Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.anao.gov.au/work/performance-audit/artificial-intelligence-use-ip-australia",
     "status": "success"
   }
 ]
