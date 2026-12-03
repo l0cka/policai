@@ -34,6 +34,14 @@ The register home has no analysis carousel; one link to the latest piece replace
 
 `/policies/[id]` has a sticky breadcrumb bar, a reading column (title, summary, actions, tabs, related sections) and, from 1280px, a flush properties column ("At a glance") in place of the earlier card.
 
+## Other pages
+
+Every other page opens with `PageIntro` (`src/components/layout/PageIntro.tsx`): a slim bar with a 15px title, muted inline counts from `MetricStrip`, actions on the right, a one-paragraph description and a hairline. `FilterBar` is a strip of 32px controls with the result count on the right. Lists are one-line or two-line rows with a status or jurisdiction dot, title, muted secondary line, chip and right-aligned date; group headers are tinted 36px rows. Report pages (status, refusals, reuse, methodology) use `PageSection`. `CourtsAnalysis` is a server component so the file-backed article helpers stay off the client.
+
+## Policai Audit and Policai A2J
+
+Audit's marketing pages (`/`, `/demo`, `/pack`, `/login`) keep their structure in the shared type and palette under `apps/audit/src/app/(site)`. Its workspace pages under `(workspace)` use the same sidebar shell as the root site (`WorkspaceNav.tsx`), a page bar (`PageBar.tsx`) and dense tracker rows with the detail drawer as a properties column. A2J uses the same shell around the radar feed.
+
 ## Share image and icon
 
 `src/app/opengraph-image.tsx` and `src/app/icon.svg` cannot read CSS variables. They hard-code the dark `--chrome`, `--foreground` and `--primary` values; change them with the tokens.

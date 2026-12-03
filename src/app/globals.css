@@ -814,13 +814,6 @@
     letter-spacing: -0.022em;
   }
 
-  .register-title {
-    font-family: var(--font-display);
-    font-size: 1.375rem;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-  }
 
   .record-title {
     font-family: var(--font-display);
@@ -846,10 +839,6 @@
     display: none;
   }
 
-  .reveal {
-    animation: reveal-rise 0.6s var(--ease-out-quint) both;
-  }
-  .reveal-1 { animation-delay: 70ms; }
 
   .rule-hair {
     border-color: var(--rule-hair);
@@ -913,16 +902,6 @@
   }
 }
 
-@keyframes reveal-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.6rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 @keyframes signal-pulse {
   0% { opacity: 0.55; transform: scale(1); }
