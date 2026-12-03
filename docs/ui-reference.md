@@ -24,12 +24,10 @@ for A2J, `apps/audit` for Audit), so apps do not import across boundaries.
 `globals.css`. Never edit a copy. `src/lib/design-tokens-sync.test.ts` (in
 `npm run test`, so `npm run check`) fails when any of the three copies drifts.
 Keep app-only values (Policai's `--jd-*`, A2J's `--s-*` stream colours) in each
-app's `globals.css`. A2J and Audit don't redeclare a shared token there. Root
-Policai does, on purpose: the `:root` block in `src/app/globals.css` overrides
-the shared colour tokens, the font roles (`--font-sans`, `--font-display`) and
-the three heading sizes, and adds `--chrome` (sidebar and page ground) and
-`--font-reading` (article body). That block is the only place the override
-lives; [design-direction.md](./design-direction.md) says why the sites differ.
+app's `globals.css`, and don't redeclare a shared token there. The shared
+file also carries `--chrome` (sidebar and page ground) and `--font-reading`
+(long-form body). Each app sets `--font-inter` itself with `next/font/local`,
+because each build sees only its own directory.
 When an app-only token has the same value as a shared one, write it as an alias
 (`--destructive: var(--alarm)`), not a second copy of the hex pair.
 

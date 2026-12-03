@@ -1,8 +1,8 @@
 # Design direction
 
-Policai is an app shell around a register. Since the 2026-12 redesign the root site (`policai.org`) uses a neutral grey palette with one green accent, Inter for every interface role, a left sidebar for navigation, and a content panel that sits on the chrome. Dark and light are equal themes. This replaced the editorial-index identity (warm paper, Georgia titles, mono small-caps labels) that the 2026-10-16 review (`~/Reports/2026-10-16-policai-design-review/`) had confirmed; Daniel chose the app direction on 2026-12-03 from three prototypes.
+Policai is an app shell around a register. Since the 2026-12 redesign every site uses a neutral grey palette with one green accent, Inter for every interface role, a left sidebar for navigation, and a content panel that sits on the chrome. Dark and light are equal themes. This replaced the editorial-index identity (warm paper, Georgia titles, mono small-caps labels) that the 2026-10-16 review (`~/Reports/2026-10-16-policai-design-review/`) had confirmed; Daniel chose the app direction on 2026-12-03 from three prototypes.
 
-Policai A2J and Policai Audit keep the editorial identity. They read the shared values in `design/tokens.css`; root Policai overrides colour, font roles and heading sizes in the `:root` block of `src/app/globals.css` (see [ui-reference.md](./ui-reference.md#shared-design-tokens)).
+All three sites (root Policai, Policai A2J in `apps/probono/dashboard`, Policai Audit in `apps/audit`) read the palette, font roles and heading sizes from `design/tokens.css` (see [ui-reference.md](./ui-reference.md#shared-design-tokens)).
 
 ## Principles
 
