@@ -2,15 +2,19 @@
 
 import { describe, expect, it } from 'vitest';
 import type { Development, Policy } from '@/types';
+import type { DatedEntry } from '@/lib/legislation/overview';
 import {
+  buildWeeklyActivityStream,
+  isUrgentCountdown,
   precisionDateTime,
-  selectRecentVerifiedBefore,
+  selectRecentActivityFallback,
   selectUpcomingPolicyDates,
+  selectWeeklyArticles,
+  selectWeeklyDevelopments,
   splitUpcomingDeadlines,
   upcomingDateCountdown,
-  selectWeeklyDevelopments,
   weekWindowEndingAt,
-  weeklyEvidenceLabel,
+  type WeeklyArticle,
 } from './this-week';
 
 const ANCHOR = '2026-09-20T19:33:45.435Z';
@@ -36,6 +40,19 @@ function development(
     status: 'detected',
     ...overrides,
   } as Development;
+}
+
+function article(
+  overrides: Partial<WeeklyArticle> & { slug: string },
+): WeeklyArticle {
+  return {
+    type: 'instrument_note',
+    title: overrides.slug,
+    summary: 'Summary text',
+    publishedAt: '2026-09-18',
+    cites: [],
+    ...overrides,
+  };
 }
 
 function policy(overrides: Partial<Policy> & { id: string }): Policy {
@@ -151,27 +168,85 @@ describe('selectWeeklyDevelopments', () => {
   });
 });
 
-describe('weeklyEvidenceLabel', () => {
-  it('labels curated entries as editorial', () => {
-    expect(
-      weeklyEvidenceLabel(development({ id: 'x', classification: 'curated' })),
-    ).toBe('Editorial');
-  });
+describe('selectWeeklyArticles', () => {
+  const window = weekWindowEndingAt(ANCHOR)!;
 
-  it('labels score-1 detections as direct source changes', () => {
-    expect(
-      weeklyEvidenceLabel(
-        development({ id: 'x', classification: 'ai', relevanceScore: 1 }),
-      ),
-    ).toBe('Direct source change');
+  it('selects published articles inside the Sydney calendar-day window newest first', () => {
+    const items = [
+      article({ slug: 'older-before', publishedAt: '2026-09-13' }),
+      article({ slug: 'start-day', publishedAt: '2026-09-14' }),
+      article({ slug: 'mid-week', publishedAt: '2026-09-18' }),
+      article({ slug: 'end-day', publishedAt: '2026-09-21' }),
+      article({ slug: 'future', publishedAt: '2026-09-22' }),
+    ];
+    expect(selectWeeklyArticles(items, window).map((item) => item.slug)).toEqual([
+      'end-day',
+      'mid-week',
+      'start-day',
+    ]);
   });
+});
 
-  it('states the 0.65 machine-confidence cap otherwise', () => {
-    expect(
-      weeklyEvidenceLabel(
-        development({ id: 'x', classification: 'ai', relevanceScore: 0.65 }),
-      ),
-    ).toBe('Machine detected (confidence capped at 0.65)');
+describe('buildWeeklyActivityStream', () => {
+  const window = weekWindowEndingAt(ANCHOR)!;
+
+  it('merges articles, verified developments, and legislative stages newest first', () => {
+    const stage: DatedEntry = {
+      record: policy({ id: 'tracked-bill', type: 'legislation' }) as DatedEntry['record'],
+      date: '2026-09-19',
+      precision: 'day',
+      label: 'Passed the Senate',
+      sourceUrl: 'https://www.aph.gov.au/bill',
+    };
+    const stream = buildWeeklyActivityStream({
+      articles: [article({ slug: 'note-1', publishedAt: '2026-09-19' })],
+      developments: [
+        development({ id: 'dev-1', detectedAt: '2026-09-20T01:00:00.000Z' }),
+        development({
+          id: 'unconfirmed',
+          detectedAt: '2026-09-20T01:00:00.000Z',
+          verification: { status: 'needs_review', source: { url: 'https://www.example.gov.au/' } },
+        }),
+      ],
+      stages: [stage],
+      window,
+    });
+    expect(stream.map((item) => item.id)).toEqual([
+      'development:dev-1',
+      'legislation:tracked-bill:2026-09-19:Passed the Senate',
+      'article:note-1',
+    ]);
+  });
+});
+
+describe('selectRecentActivityFallback', () => {
+  const window = weekWindowEndingAt(ANCHOR)!;
+  const before = (days: number) => new Date(window.start - days * 86_400_000).toISOString();
+
+  it('returns the newest prior articles and verified developments before the window', () => {
+    const result = selectRecentActivityFallback({
+      articles: [
+        article({ slug: 'prior-note', publishedAt: '2026-09-12' }),
+        article({ slug: 'in-window-note', publishedAt: '2026-09-18' }),
+      ],
+      developments: [
+        development({ id: 'old-dev', detectedAt: before(10) }),
+        development({ id: 'newer-dev', detectedAt: before(1) }),
+        development({ id: 'dismissed', detectedAt: before(1), status: 'dismissed' }),
+        development({
+          id: 'unverified',
+          detectedAt: before(1),
+          verification: { status: 'needs_review', source: { url: 'https://www.example.gov.au/' } },
+        }),
+      ],
+      window,
+      limit: 3,
+    });
+    expect(result.map((item) => item.id)).toEqual([
+      'development:newer-dev',
+      'article:prior-note',
+      'development:old-dev',
+    ]);
   });
 });
 
@@ -181,14 +256,23 @@ describe('selectUpcomingPolicyDates', () => {
   it('includes today in Sydney and amended instruments without admitting unverified records', () => {
     const window = weekWindowEndingAt('2026-09-20T23:30:00Z')!;
     const dates: Policy['dates'] = [{ type: 'effective', date: '2026-09-21', precision: 'day' }];
-    expect(selectUpcomingPolicyDates([
-      policy({ id: 'today', dates }),
-      policy({ id: 'amended', status: 'amended', dates }),
-      policy({ id: 'unverified', dates, verification: { status: 'needs_review', source: { url: 'https://example.gov.au' } } }),
-    ], window).map(i => i.policyId)).toEqual(['amended', 'today']);
+    expect(
+      selectUpcomingPolicyDates(
+        [
+          policy({ id: 'today', dates }),
+          policy({ id: 'amended', status: 'amended', dates }),
+          policy({
+            id: 'unverified',
+            dates,
+            verification: { status: 'needs_review', source: { url: 'https://example.gov.au' } },
+          }),
+        ],
+        window,
+      ).map((i) => i.policyId),
+    ).toEqual(['amended', 'today']);
   });
 
-  it('labels a bill\'s committee report date as such, and other scheduled reviews as reviews', () => {
+  it("labels a bill's committee report date as such, and other scheduled reviews as reviews", () => {
     const referred = (reportDue: string): Policy['legislative'] => ({
       kind: 'bill',
       ref: { register: 'aph', billId: 'r0000' },
@@ -198,16 +282,24 @@ describe('selectUpcomingPolicyDates', () => {
           date: '2026-09-01',
           precision: 'day',
           source: { url: 'https://example.gov.au/bill' },
-          event: { kind: 'referred', committee: 'A committee', inquiryUrl: 'https://example.gov.au/inquiry', reportDue },
+          event: {
+            kind: 'referred',
+            committee: 'A committee',
+            inquiryUrl: 'https://example.gov.au/inquiry',
+            reportDue,
+          },
         },
       ],
     });
     const dates: Policy['dates'] = [{ type: 'scheduled_review', date: '2026-11-20', precision: 'day' }];
-    const items = selectUpcomingPolicyDates([
-      policy({ id: 'bill', dates, legislative: referred('2026-11-20') }),
-      policy({ id: 'plain', dates }),
-    ], upcomingWindow);
-    expect(items.map(i => [i.policyId, i.label])).toEqual([
+    const items = selectUpcomingPolicyDates(
+      [
+        policy({ id: 'bill', dates, legislative: referred('2026-11-20') }),
+        policy({ id: 'plain', dates }),
+      ],
+      upcomingWindow,
+    );
+    expect(items.map((i) => [i.policyId, i.label])).toEqual([
       ['bill', 'Committee report due'],
       ['plain', 'Scheduled review'],
     ]);
@@ -219,7 +311,10 @@ describe('selectUpcomingPolicyDates', () => {
       policy({ id: 'year', dates: [{ type: 'effective', date: '2026-01-01', precision: 'year' }] }),
       policy({ id: 'past-month', dates: [{ type: 'effective', date: '2026-08-01', precision: 'month' }] }),
     ];
-    expect(selectUpcomingPolicyDates(items, upcomingWindow).map(i => i.policyId)).toEqual(['year', 'month']);
+    expect(selectUpcomingPolicyDates(items, upcomingWindow).map((i) => i.policyId)).toEqual([
+      'year',
+      'month',
+    ]);
   });
 
   it('rejects impossible calendar dates and deduplicates repeated dates', () => {
@@ -228,7 +323,9 @@ describe('selectUpcomingPolicyDates', () => {
       { type: 'commenced', date: '2026-11-05', precision: 'day' },
       { type: 'commenced', date: '2026-11-05', precision: 'day' },
     ];
-    expect(selectUpcomingPolicyDates([policy({ id: 'x', dates })], upcomingWindow).map(i => i.date)).toEqual(['2026-11-05']);
+    expect(
+      selectUpcomingPolicyDates([policy({ id: 'x', dates })], upcomingWindow).map((i) => i.date),
+    ).toEqual(['2026-11-05']);
   });
 
   it('finds future commencement and consultation dates on proposed/active policies', () => {
@@ -409,25 +506,13 @@ describe('upcomingDateCountdown', () => {
     expect(upcomingDateCountdown({ date: '2026-01-01', precision: 'year' }, today)).toBe('this year');
     expect(upcomingDateCountdown({ date: '2027-01-01', precision: 'year' }, today)).toBeNull();
   });
-});
 
-describe('selectRecentVerifiedBefore', () => {
-  const window = weekWindowEndingAt(ANCHOR)!;
-  const before = (days: number) => new Date(window.start - days * 86_400_000).toISOString();
-
-  it('returns the newest verified, non-dismissed items from before the window', () => {
-    const items = [
-      development({ id: 'old', detectedAt: before(10) }),
-      development({ id: 'newer', detectedAt: before(1) }),
-      development({ id: 'in-window', detectedAt: ANCHOR }),
-      development({ id: 'dismissed', detectedAt: before(2), status: 'dismissed' }),
-      development({ id: 'unverified', detectedAt: before(3), verification: { status: 'needs_review', source: { url: 'https://www.example.gov.au/' } } }),
-    ];
-    expect(selectRecentVerifiedBefore(items, window).map((item) => item.id)).toEqual(['newer', 'old']);
-  });
-
-  it('honours the limit', () => {
-    const items = [1, 2, 3, 4, 5].map((day) => development({ id: `d${day}`, detectedAt: before(day) }));
-    expect(selectRecentVerifiedBefore(items, window, 2).map((item) => item.id)).toEqual(['d1', 'd2']);
+  it('marks countdowns within 14 days as urgent', () => {
+    expect(isUrgentCountdown('today')).toBe(true);
+    expect(isUrgentCountdown('tomorrow')).toBe(true);
+    expect(isUrgentCountdown('in 14 days')).toBe(true);
+    expect(isUrgentCountdown('in 15 days')).toBe(false);
+    expect(isUrgentCountdown('this month')).toBe(false);
+    expect(isUrgentCountdown(null)).toBe(false);
   });
 });

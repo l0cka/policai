@@ -28,8 +28,8 @@ try {
   await visit(root);
   await page.getByRole('link', { name: 'This week', exact: true }).filter({visible:true}).click();
   await page.waitForURL('**/this-week');
-  assert(await page.getByRole('heading', { name:'Verified developments', exact:true }).isVisible());
-  assert(await page.getByRole('heading', { name:'Coming up', exact:true }).isVisible());
+  assert(await page.getByRole('heading', { name:"This week's activity", exact:false }).isVisible());
+  assert(await page.getByRole('heading', { name:'Coming up', exact:false }).isVisible());
   assert.equal(await page.getByRole('link',{name:'This week',exact:true}).filter({visible:true}).getAttribute('aria-current'),'page');
   out.checks.push('Policai desktop navigation, active state and weekly sections');
   await visit(a2j+'/this-week');

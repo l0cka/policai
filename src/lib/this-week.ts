@@ -1,9 +1,3 @@
-// Pure selection helpers behind the /this-week page.
-//
-// The "week" is anchored to the data's own currency (the collection anchor:
-// collectionAnchor, which src/app/page.tsx also uses) rather than the wall clock, so the rendered page is deterministic for
-// a given collection state.
-
 import {
   DEADLINE_DATE_TYPES,
   getUpcomingDateTypeName,
@@ -11,40 +5,30 @@ import {
   type CollectionMeta,
   type DatePrecision,
   type Development,
+  type Jurisdiction,
   type Policy,
   type PolicyDateType,
   type PolicyStatus,
   type PolicyType,
-  type Jurisdiction,
-} from "@/types";
+  type PublishedArticle,
+} from '@/types';
 
-import { sydneyCalendarDate } from "@/lib/calendar-date";
-import { COMMITTEE_REPORT_DUE } from "@/lib/legislation/overview";
+import { sydneyCalendarDate } from '@/lib/calendar-date';
+import { COMMITTEE_REPORT_DUE, type DatedEntry } from '@/lib/legislation/overview';
 
 export const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
-/**
- * The latest run that did not fail, so one standing source failure does not
- * freeze the window (#314). Before any such run, the last collection, even
- * a failed one.
- */
 export function collectionAnchor(
-  meta: Pick<CollectionMeta, "lastUsableAt" | "lastCollectedAt">,
+  meta: Pick<CollectionMeta, 'lastUsableAt' | 'lastCollectedAt'>,
 ): string | null {
   return meta.lastUsableAt ?? meta.lastCollectedAt;
 }
 
 export interface WeekWindow {
-  /** Inclusive start of the 7-day window, in epoch milliseconds. */
   start: number;
-  /** The collection anchor the window is measured back from, in epoch ms. */
   end: number;
 }
 
-/**
- * The 7-day window ending at the data's collection anchor, or null when the
- * collection state has no usable anchor.
- */
 export function weekWindowEndingAt(
   anchor: string | Date | null | undefined,
 ): WeekWindow | null {
@@ -54,16 +38,12 @@ export function weekWindowEndingAt(
   return { start: end - WEEK_MS, end };
 }
 
-/**
- * A development belongs on the weekly page when it is verified and
- * non-dismissed and was detected inside the data-anchored window.
- */
-export function isWeeklyDevelopment(
+function isWeeklyDevelopment(
   development: Development,
   window: WeekWindow,
 ): boolean {
-  if (development.status === "dismissed") return false;
-  if (development.verification.status !== "verified") return false;
+  if (development.status === 'dismissed') return false;
+  if (development.verification.status !== 'verified') return false;
   const detectedAt = new Date(development.detectedAt).getTime();
   return (
     Number.isFinite(detectedAt) &&
@@ -72,11 +52,6 @@ export function isWeeklyDevelopment(
   );
 }
 
-/**
- * Weekly developments, most relevant first: direct-document change detections
- * (relevanceScore 1) lead, machine-scored items follow; ties break on the
- * most recently detected. Does not mutate the input.
- */
 export function selectWeeklyDevelopments(
   developments: readonly Development[],
   window: WeekWindow,
@@ -90,46 +65,131 @@ export function selectWeeklyDevelopments(
     );
 }
 
-/**
- * The most recent verified, non-dismissed developments detected before the
- * window opened. Shown only when the window itself is empty, so the page never
- * reads as blank; callers must label them as older than the window.
- */
-export function selectRecentVerifiedBefore(
-  developments: readonly Development[],
+export type WeeklyArticle = Pick<
+  PublishedArticle,
+  'slug' | 'type' | 'title' | 'summary' | 'publishedAt' | 'cites'
+>;
+
+export type WeeklyActivityItem =
+  | { kind: 'article'; id: string; sortDate: string; article: WeeklyArticle }
+  | { kind: 'development'; id: string; sortDate: string; development: Development }
+  | { kind: 'legislation'; id: string; sortDate: string; entry: DatedEntry };
+
+const KIND_ORDER: Record<WeeklyActivityItem['kind'], number> = {
+  legislation: 0,
+  article: 1,
+  development: 2,
+};
+
+function compareActivityItems(a: WeeklyActivityItem, b: WeeklyActivityItem): number {
+  const byDate = b.sortDate.localeCompare(a.sortDate);
+  if (byDate !== 0) return byDate;
+  const byKind = KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
+  if (byKind !== 0) return byKind;
+  if (a.kind === 'development' && b.kind === 'development') {
+    const byScore = b.development.relevanceScore - a.development.relevanceScore;
+    if (byScore !== 0) return byScore;
+  }
+  return a.id.localeCompare(b.id);
+}
+
+export function selectWeeklyArticles(
+  articles: readonly WeeklyArticle[],
   window: WeekWindow,
-  limit = 3,
-): Development[] {
-  return developments
+): WeeklyArticle[] {
+  const startDay = sydneyCalendarDate(new Date(window.start));
+  const endDay = sydneyCalendarDate(new Date(window.end));
+  return articles
+    .filter(
+      (article) =>
+        article.publishedAt >= startDay && article.publishedAt <= endDay,
+    )
+    .sort(
+      (a, b) =>
+        b.publishedAt.localeCompare(a.publishedAt) ||
+        a.slug.localeCompare(b.slug),
+    );
+}
+
+export function buildWeeklyActivityStream({
+  articles,
+  developments,
+  stages,
+  window,
+}: {
+  articles: readonly WeeklyArticle[];
+  developments: readonly Development[];
+  stages: readonly DatedEntry[];
+  window: WeekWindow;
+}): WeeklyActivityItem[] {
+  const items: WeeklyActivityItem[] = [
+    ...selectWeeklyArticles(articles, window).map((article) => ({
+      kind: 'article' as const,
+      id: `article:${article.slug}`,
+      sortDate: article.publishedAt,
+      article,
+    })),
+    ...selectWeeklyDevelopments(developments, window).map((development) => ({
+      kind: 'development' as const,
+      id: `development:${development.id}`,
+      sortDate: sydneyCalendarDate(new Date(development.detectedAt)),
+      development,
+    })),
+    ...stages.map((entry) => ({
+      kind: 'legislation' as const,
+      id: `legislation:${entry.record.id}:${entry.date}:${entry.label}`,
+      sortDate: entry.date,
+      entry,
+    })),
+  ];
+  return items.sort(compareActivityItems);
+}
+
+export function selectRecentActivityFallback({
+  articles,
+  developments,
+  window,
+  limit = 5,
+}: {
+  articles: readonly WeeklyArticle[];
+  developments: readonly Development[];
+  window: WeekWindow;
+  limit?: number;
+}): WeeklyActivityItem[] {
+  const startDay = sydneyCalendarDate(new Date(window.start));
+  const priorArticles: WeeklyActivityItem[] = articles
+    .filter((article) => article.publishedAt < startDay)
+    .map((article) => ({
+      kind: 'article' as const,
+      id: `article:${article.slug}`,
+      sortDate: article.publishedAt,
+      article,
+    }));
+  const priorDevelopments: WeeklyActivityItem[] = developments
     .filter((development) => {
-      if (development.status === "dismissed") return false;
-      if (development.verification.status !== "verified") return false;
+      if (development.status === 'dismissed') return false;
+      if (development.verification.status !== 'verified') return false;
       const detectedAt = new Date(development.detectedAt).getTime();
       return Number.isFinite(detectedAt) && detectedAt < window.start;
     })
-    .sort((a, b) => new Date(b.detectedAt).getTime() - new Date(a.detectedAt).getTime())
+    .map((development) => ({
+      kind: 'development' as const,
+      id: `development:${development.id}`,
+      sortDate: sydneyCalendarDate(new Date(development.detectedAt)),
+      development,
+    }));
+  return [...priorArticles, ...priorDevelopments]
+    .sort(compareActivityItems)
     .slice(0, limit);
 }
 
-/**
- * Human-readable evidence label for a weekly item, following the AGENTS.md
- * confidence rules: machine classifications cap at 0.65 and read as
- * "needs review"; relevanceScore 1 on a tracked record records
- * change-certainty, not classifier confidence; curated entries are editorial.
- */
-export function weeklyEvidenceLabel(development: Development): string {
-  if (development.classification === "curated") return "Editorial";
-  if (development.relevanceScore >= 1) return "Direct source change";
-  return "Machine detected (confidence capped at 0.65)";
-}
-
 const UPCOMING_DATE_TYPES: readonly PolicyDateType[] = [
-  "effective",
-  "commenced",
+  'effective',
+  'commenced',
   ...DEADLINE_DATE_TYPES,
 ];
 
-const UPCOMING_POLICY_STATUSES: readonly PolicyStatus[] = ["proposed", "active", "amended"];
+const UPCOMING_POLICY_STATUSES: readonly PolicyStatus[] = ['proposed', 'active', 'amended'];
 
 export interface UpcomingPolicyDate {
   policyId: string;
@@ -139,7 +199,6 @@ export interface UpcomingPolicyDate {
   status: PolicyStatus;
   sourceUrl: string;
   dateType: PolicyDateType;
-  /** What the date is called on screen; a committee report date is stored as scheduled_review. */
   label: string;
   date: string;
   precision: DatePrecision;
@@ -162,14 +221,6 @@ function upcomingDateLabel(policy: Policy, type: PolicyDateType, day: string): s
   return reportDue ? COMMITTEE_REPORT_DUE : getUpcomingDateTypeName(type);
 }
 
-/**
- * Upcoming commencement, consultation-closure and other deadline dates carried
- * in the register records themselves, on or after the reference day in Sydney.
- * The page passes today's window, independently of the historical collection
- * window. A current month/year stays visible with its original precision,
- * never an invented day.
- * Call with public getPolicies() output; this helper cannot resolve withholding.
- */
 export function selectUpcomingPolicyDates(
   policies: readonly Policy[],
   window: WeekWindow,
@@ -178,8 +229,6 @@ export function selectUpcomingPolicyDates(
   const today = sydneyCalendarDate(new Date(window.end));
   const seen = new Set<string>();
   for (const policy of policies) {
-    // Public reads return only once-verified records; 'stale' means a
-    // re-check is due, not that the date is unverified.
     if (policy.verification.status !== 'verified' && policy.verification.status !== 'stale') continue;
     if (!UPCOMING_POLICY_STATUSES.includes(policy.status)) continue;
     for (const policyDate of policy.dates) {
@@ -208,11 +257,6 @@ export function selectUpcomingPolicyDates(
   return upcoming.sort((a, b) => a.date.localeCompare(b.date) || a.policyId.localeCompare(b.policyId));
 }
 
-/**
- * Splits upcoming dates into deadlines (DEADLINE_DATE_TYPES) and the rest
- * (commencements), keeping the soonest-first order of each. The homepage shows
- * the two lists separately so one date never appears twice.
- */
 export function splitUpcomingDeadlines(items: readonly UpcomingPolicyDate[]): {
   deadlines: UpcomingPolicyDate[];
   other: UpcomingPolicyDate[];
@@ -225,11 +269,6 @@ export function splitUpcomingDeadlines(items: readonly UpcomingPolicyDate[]): {
   return { deadlines, other };
 }
 
-/**
- * The machine-readable value for a <time> element at the date's real
- * precision: YYYY, YYYY-MM or YYYY-MM-DD. A month or year date never carries
- * the anchor day it is stored with.
- */
 export function precisionDateTime(
   date: Date | string,
   precision: DatePrecision,
@@ -238,12 +277,6 @@ export function precisionDateTime(
   return day.slice(0, precision === 'year' ? 4 : precision === 'month' ? 7 : 10);
 }
 
-/**
- * A reader-facing countdown for an upcoming date, measured from `today`
- * (a Sydney calendar day, YYYY-MM-DD). Day counts appear only for
- * day-precision dates; a month or year date is described by its period and
- * otherwise gets no countdown, so no day-level precision is invented.
- */
 export function upcomingDateCountdown(
   item: Pick<UpcomingPolicyDate, 'date' | 'precision'>,
   today: string,
@@ -261,4 +294,11 @@ export function upcomingDateCountdown(
   if (days <= 0) return 'today';
   if (days === 1) return 'tomorrow';
   return `in ${days} days`;
+}
+
+export function isUrgentCountdown(countdown: string | null): boolean {
+  if (!countdown) return false;
+  if (countdown === 'today' || countdown === 'tomorrow') return true;
+  const match = countdown.match(/^in (\d+) days?$/);
+  return match !== null && Number(match[1]) <= 14;
 }

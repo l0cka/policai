@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { formatPolicyDate } from '@/lib/format-policy-date';
 import {
+  isUrgentCountdown,
   precisionDateTime,
   upcomingDateCountdown,
   type UpcomingPolicyDate,
@@ -9,13 +10,6 @@ import {
 import { getJurisdictionName } from '@/types';
 
 import { cn } from '@/lib/utils';
-
-function isUrgentCountdown(countdown: string | null): boolean {
-  if (!countdown) return false;
-  if (countdown === 'today' || countdown === 'tomorrow') return true;
-  const match = countdown.match(/^in (\d+) days?$/);
-  return match !== null && Number(match[1]) <= 14;
-}
 
 export function UpcomingDeadlinesRail({
   items,

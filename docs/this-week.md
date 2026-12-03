@@ -6,10 +6,10 @@ no collection, editorial approval, email delivery or schema change is performed.
 
 ## Policai
 
-`src/lib/this-week.ts` selects verified, non-dismissed developments in the seven
-elapsed days ending at `collectionAnchor(meta)`, which is
-`lastUsableAt ?? lastCollectedAt`: the latest run that was not `failed`. The page shows that
-exact historical window and warns when the anchor is more than 36 hours old
+`src/lib/this-week.ts` builds the weekly briefing across the seven elapsed days
+ending at `collectionAnchor(meta)`, which is `lastUsableAt ?? lastCollectedAt`
+(the latest run that was not `failed`). The page shows that exact historical
+window and warns when the anchor is more than 36 hours old
 (`COLLECTION_STALE_MS`, shared with the header status). The warning names
 the anchor: "The latest usable collection is from <date>" when `lastUsableAt`
 is set, so it stays true beside a newer "Last collected" stamp from a failed
@@ -17,27 +17,53 @@ run, and "The latest collection is from <date>" before any usable run. Without a
 usable anchor it reports coverage unavailable, not a quiet week. Detection date
 is not presented as the date of a substantive policy change.
 
-The server route reads `getPolicies()` and `getDevelopments()` with their default
-public access. That preserves withholding, stale-verification projection and
-related-record filtering. Selection helpers are not replacements for these gates.
+The server route reads `getPolicies()`, `getDevelopments()`, and `getArticles()`
+with their default public access. That preserves withholding, stale-verification
+projection and related-record filtering. Selection helpers are not replacements
+for these gates.
 
-Between the weekly developments feed and Coming up, `#legislation` ("In
-Parliament and on the register") lists dated, sourced legislative lifecycle
-stages (`stagesBetween` in `src/lib/legislation/overview.ts`) for tracked bills,
-Acts, and instruments in the register whose stage date falls inside the same
-seven-day window. Entries are dated by the legislative stage rather than when
-the collector found them.
+`#activity` ("This week's activity") merges three verified public streams into
+one newest-first briefing (`buildWeeklyActivityStream`):
 
-Coming up uses today's Sydney date, independently of collection freshness.
-The page is prerendered (`export const revalidate = 3600`), so "today" is the
-build's date; the `policai` Worker rebuilds `main` every night at 00:05 Sydney
-time (`scheduled` in `worker.mjs`, through a Workers Builds deploy hook) so it
-never lags by more than the day. It
-includes verified proposed, active and amended policies with effective or
-commenced dates, or a deadline date, today or later. Current month/year-only
-dates remain visible with their original precision and an exact-day warning.
-Impossible dates and duplicate entries are excluded. Calendar dates use the
-register's normalized YYYY-MM-DD storage with separate precision metadata.
+- Published analysis (`selectWeeklyArticles`), matched by `publishedAt` Sydney
+  calendar day inside the window.
+- Verified, non-dismissed developments (`selectWeeklyDevelopments`), matched by
+  `detectedAt` inside the window and badged with their derived stream label.
+- Dated, sourced legislative lifecycle stages (`stagesBetween` in
+  `src/lib/legislation/overview.ts`) for tracked bills, Acts and instruments in
+  the register whose stage date falls inside the same seven-day window.
+
+When nothing confirmed fell inside the window, `selectRecentActivityFallback`
+surfaces the most recent confirmed articles and developments from before the
+window, clearly labelled as older than the window. Unconfirmed leads remain off
+`/this-week` and are linked via `/developments?view=radar`.
+
+`#coming-up` ("Coming up") uses today's Sydney date, independently of collection
+freshness, and splits dates with `splitUpcomingDeadlines()` into **Deadlines**
+(with `upcomingDateCountdown()` day counts and urgency highlight within 14 days)
+and **Commencements**. The page is prerendered (`export const revalidate = 3600`),
+so "today" is the build's date; the `policai` Worker rebuilds `main` every night
+at 00:05 Sydney time (`scheduled` in `worker.mjs`, through a Workers Builds deploy
+hook) so it never lags by more than the day. It includes verified proposed,
+active and amended policies with effective or commenced dates, or a deadline
+date, today or later. Current month/year-only dates remain visible with their
+original precision and an exact-day warning. Impossible dates and duplicate
+entries are excluded. Calendar dates use the register's normalized YYYY-MM-DD
+storage with separate precision metadata.
+
+### Relationship with `/developments`
+
+`/this-week` and `/developments` share one row component
+(`src/components/update-feed-row.tsx`) but serve distinct roles:
+
+- `/this-week` is the curated weekly briefing (confirmed activity across
+  analysis, developments and parliamentary stages, plus upcoming dates).
+- `/developments` (`src/components/developments-browser.tsx`) is the searchable,
+  month-grouped developments log separating **Confirmed** updates from automated
+  **Collector radar** leads (`?view=radar`), with stream/jurisdiction filters
+  and `#id` hash reveal. A collector radar lead moves to Confirmed when an
+  editor promotes its staged `source-reviews.json` item into the policy register
+  or timeline (or is dismissed if out of scope).
 
 ### Deadlines
 

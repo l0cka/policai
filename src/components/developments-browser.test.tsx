@@ -20,15 +20,31 @@ function development(id: string, title: string): Development {
   } as Development;
 }
 
-it('filters the feed by stream', () => {
-  render(
-    <DevelopmentsBrowser
-      developments={[
-        development('inquiry', 'Senate opens inquiry into AI'),
-        development('note', 'Federal Court issues GPN-AI practice note'),
-      ]}
-      streamById={{ inquiry: 'consultation', note: 'court' }}
-    />,
+function verifiedDevelopment(id: string, title: string): Development {
+  return {
+    ...development(id, title),
+    verification: { status: 'verified', source: { url: `https://example.gov.au/${id}` } },
+  } as Development;
+}
+
+function renderBrowser(
+  items: Development[],
+  streamById: Record<string, 'consultation' | 'court' | 'regulator' | 'government'> = {},
+) {
+  return render(<DevelopmentsBrowser developments={items} streamById={streamById} />);
+}
+
+afterEach(() => {
+  window.history.replaceState(null, '', '/');
+});
+
+it('filters the feed by stream and shows the real stream label on each row', () => {
+  renderBrowser(
+    [
+      development('inquiry', 'Senate opens inquiry into AI'),
+      development('note', 'Federal Court issues GPN-AI practice note'),
+    ],
+    { inquiry: 'consultation', note: 'court' },
   );
 
   expect(screen.getByText('Senate opens inquiry into AI')).toBeInTheDocument();
@@ -44,11 +60,18 @@ it('filters the feed by stream', () => {
     screen.getByRole('option', { name: 'Consultations and inquiries' }),
   ).toBeInTheDocument();
   expect(screen.getByText('1 of 2 developments')).toBeInTheDocument();
+  expect(
+    screen.getByText('Federal Court issues GPN-AI practice note').closest('article'),
+  ).toHaveTextContent('Courts and tribunals');
 });
 
-it('surfaces the Atom feed and JSON API for machine readers', () => {
+it('surfaces the Atom feed, JSON API and weekly briefing link', () => {
   renderBrowser([development('inquiry', 'Senate opens inquiry into AI')]);
 
+  expect(screen.getByRole('link', { name: 'weekly briefing' })).toHaveAttribute(
+    'href',
+    '/this-week',
+  );
   expect(screen.getByRole('link', { name: 'developments feed' })).toHaveAttribute(
     'href',
     '/feed.xml',
@@ -57,6 +80,31 @@ it('surfaces the Atom feed and JSON API for machine readers', () => {
     'href',
     '/api/developments',
   );
+});
+
+it('separates Confirmed updates from Collector radar and supports ?view=radar deep-links', async () => {
+  window.history.replaceState(null, '', '/developments?view=radar');
+
+  renderBrowser(
+    [
+      verifiedDevelopment('dev-ver-1', 'Confirmed update'),
+      development('dev-radar-1', 'Collector radar lead'),
+    ],
+    { 'dev-ver-1': 'government', 'dev-radar-1': 'regulator' },
+  );
+
+  await waitFor(() =>
+    expect(screen.getByRole('tab', { name: /Collector radar/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    ),
+  );
+  expect(screen.getByText('Collector radar lead')).toBeInTheDocument();
+  expect(screen.queryByText('Confirmed update')).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('tab', { name: /Confirmed/ }));
+  expect(screen.getByText('Confirmed update')).toBeInTheDocument();
+  expect(window.location.search).toBe('');
 });
 
 it('ranks unconfirmed radar items by relevance before recency within the same month', () => {
@@ -81,8 +129,6 @@ it('ranks unconfirmed radar items by relevance before recency within the same mo
 });
 
 it('keeps a newer month above an older month even when the older month has higher relevance', () => {
-  // Global relevance-first sort + Map month grouping put AUGUST above OCTOBER on
-  // the previous head; months must stay newest-first, with relevance only inside a month.
   const olderHigh = {
     ...development('old-high', 'Older month high relevance'),
     relevanceScore: 0.65,
@@ -107,12 +153,9 @@ it('keeps a newer month above an older month even when the older month has highe
 });
 
 it('explains an empty filter result and offers a reset', () => {
-  render(
-    <DevelopmentsBrowser
-      developments={[development('inquiry', 'Senate opens inquiry into AI')]}
-      streamById={{ inquiry: 'consultation' }}
-    />,
-  );
+  renderBrowser([development('inquiry', 'Senate opens inquiry into AI')], {
+    inquiry: 'consultation',
+  });
 
   fireEvent.change(screen.getByLabelText('Filter by stream'), {
     target: { value: 'court' },
@@ -130,26 +173,6 @@ it('explains an empty filter result and offers a reset', () => {
   expect(
     screen.queryByRole('button', { name: 'Clear search and filters' }),
   ).not.toBeInTheDocument();
-});
-
-function verifiedDevelopment(id: string, title: string): Development {
-  return {
-    ...development(id, title),
-    verification: { status: 'verified', source: { url: `https://example.gov.au/${id}` } },
-  } as Development;
-}
-
-function renderBrowser(items: Development[], streamById: Record<string, 'consultation' | 'court'> = {}) {
-  return render(
-    <DevelopmentsBrowser
-      developments={items}
-      streamById={streamById}
-    />,
-  );
-}
-
-afterEach(() => {
-  window.location.hash = '';
 });
 
 it('gives each development an anchor id (#223)', () => {
@@ -231,10 +254,14 @@ it('dates and groups a detection by its Sydney calendar day', () => {
   };
   renderBrowser([lateSeptember, earlyOctober]);
 
-  const dateOf = (title: string) => screen.getByText(title).closest('article')!.querySelector('time')!.textContent;
+  const dateOf = (title: string) =>
+    screen.getByText(title).closest('article')!.querySelector('time')!.textContent;
   expect(dateOf('Late September lead')).toBe('30 Sep 2026');
   expect(dateOf('Early October lead')).toBe('1 Oct 2026');
 
   const months = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
-  expect(months.filter((month) => /2026$/.test(month ?? ''))).toEqual(['October 2026', 'September 2026']);
+  expect(months.filter((month) => /2026$/.test(month ?? ''))).toEqual([
+    'October 2026',
+    'September 2026',
+  ]);
 });

@@ -10,7 +10,7 @@ export const revalidate = 3600;
 
 const DEVELOPMENTS_TITLE = 'Australian AI policy developments';
 const DEVELOPMENTS_DESCRIPTION =
-  'New and emerging Australian AI policy activity detected on official government sources, for review against the curated Policai register.';
+  'Confirmed Australian AI policy developments and automated collector radar leads detected on official government sources.';
 
 export const metadata: Metadata = {
   title: DEVELOPMENTS_TITLE,
