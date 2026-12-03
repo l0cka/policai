@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
 import { addFollow, emptyFollows, readFollows, subscribeFollows } from '@/lib/follows';
-import { jurisdictionRailStyle } from '@/lib/jurisdiction-accent';
+import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { formatFoundRulesMarkdown } from '@/lib/rule-finder/export';
 import { AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
 import {
@@ -55,7 +55,13 @@ function replaceSearch(search: string) {
 }
 
 const optionClass =
-  'flex min-h-11 w-full items-center gap-3 rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-background px-4 py-2.5 text-left text-sm font-medium text-foreground transition-colors duration-[var(--dur-fast)] hover:border-primary/50 hover:bg-[var(--row-hover)] aria-pressed:border-primary aria-pressed:bg-secondary aria-pressed:text-foreground';
+  'flex min-h-11 w-full items-center gap-3 border-b border-[var(--rule-hair)] px-3.5 py-2 text-left text-[0.8125rem] font-medium text-foreground transition-colors duration-[var(--dur-fast)] last:border-b-0 hover:bg-[var(--row-hover)] aria-pressed:bg-secondary aria-pressed:text-foreground';
+
+const primaryButton =
+  'inline-flex h-8 items-center rounded-md bg-primary px-3 text-[0.8125rem] font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 pointer-coarse:h-11';
+
+const quietButton =
+  'inline-flex h-8 items-center rounded-md border border-border bg-card px-3 text-[0.8125rem] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11';
 
 export function RuleFinder({
   scopes,
@@ -92,16 +98,15 @@ export function RuleFinder({
   return (
     <section
       aria-labelledby="finder-question"
-      className="mt-6 max-w-2xl rounded-[var(--radius-surface)] border border-border border-t-2 border-t-primary bg-card p-5 shadow-[var(--shadow-raise)] sm:p-8"
+      className="max-w-2xl px-4 py-6 sm:px-5"
     >
-      <div className="flex items-center justify-between gap-4">
-        <p className="page-eyebrow" aria-live="polite">
+      <div className="flex items-center gap-3">
+        <p className="shrink-0 text-xs tabular-nums text-muted-foreground" aria-live="polite">
           Question {step + 1} of {QUESTIONS.length}
         </p>
-      </div>
       <div
         aria-hidden="true"
-        className="mt-3 grid gap-1.5"
+        className="grid flex-1 gap-1"
         style={{ gridTemplateColumns: `repeat(${QUESTIONS.length}, minmax(0, 1fr))` }}
       >
         {QUESTIONS.map((item, index) => (
@@ -114,14 +119,15 @@ export function RuleFinder({
           />
         ))}
       </div>
-      <h2 id="finder-question" className="mt-5 font-display text-2xl font-normal leading-snug text-foreground">
+      </div>
+      <h2 id="finder-question" className="mt-5 text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
         {question.prompt}
       </h2>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">{question.hint}</p>
+      <p className="mt-1 text-[0.8125rem] leading-5 text-muted-foreground">{question.hint}</p>
 
       {question.kind === 'jurisdictions' ? (
-        <div className="mt-5">
-          <div className="grid gap-2 sm:grid-cols-2">
+        <div className="mt-4">
+          <div className="grid overflow-hidden rounded-md border border-border bg-card sm:grid-cols-2 sm:[&>*:nth-last-child(2):nth-child(odd)]:border-b-0 sm:[&>*:nth-child(odd)]:border-r sm:[&>*:nth-child(odd)]:border-r-[var(--rule-hair)]">
             {STATE_JURISDICTIONS.map((code) => {
               const pressed = jurisdictions.has(code);
               return (
@@ -156,13 +162,13 @@ export function RuleFinder({
           <button
             type="button"
             onClick={() => next(picks)}
-            className="mt-5 inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className={cn(primaryButton, 'mt-4')}
           >
             {jurisdictions.size === 0 ? 'Commonwealth only' : 'Next'}
           </button>
         </div>
       ) : (
-        <div className="mt-5 grid gap-2">
+        <div className="mt-4 grid overflow-hidden rounded-md border border-border bg-card">
           {question.options.map((option, index) => (
             <button
               key={option.label}
@@ -185,7 +191,7 @@ export function RuleFinder({
         <button
           type="button"
           onClick={() => setStep(step - 1)}
-          className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4 hover:no-underline"
+          className={cn(quietButton, 'mt-4')}
         >
           Back
         </button>
@@ -214,17 +220,19 @@ function FinderResults({
   const where = [...answers.jurisdictions].map(getJurisdictionName);
 
   return (
-    <section aria-labelledby="finder-results" className="mt-6">
-      <div className="rounded-[var(--radius-surface)] border border-border border-t-2 border-t-primary bg-card p-5 shadow-[var(--shadow-raise)] sm:p-6">
-        <h2 id="finder-results" className="font-display text-2xl font-normal leading-snug text-foreground">
-          {found.length === 1 ? '1 rule names' : `${found.length} rules name`} organisations like yours
-        </h2>
-        <p className="mt-2 max-w-[70ch] text-sm leading-6 text-muted-foreground">
-          Commonwealth rules{where.length ? ` and rules in ${where.join(', ')}` : ''}, matched on your answers.
-          Each one quotes whom the instrument says it covers. Whether it applies to you depends on your
-          circumstances.
-        </p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+    <section aria-labelledby="finder-results">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-[var(--rule-hair)] px-4 py-4 sm:px-5">
+        <div className="min-w-0 max-w-[72ch]">
+          <h2 id="finder-results" className="text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
+            {found.length === 1 ? '1 rule names' : `${found.length} rules name`} organisations like yours
+          </h2>
+          <p className="mt-1 text-[0.8125rem] leading-5 text-muted-foreground">
+            Commonwealth rules{where.length ? ` and rules in ${where.join(', ')}` : ''}, matched on your answers.
+            Each one quotes whom the instrument says it covers. Whether it applies to you depends on your
+            circumstances.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
           {found.length > 0 ? (
             <>
               <button
@@ -233,7 +241,7 @@ function FinderResults({
                 onClick={() => {
                   for (const { policy } of found) addFollow({ kind: 'policy', id: policy.id });
                 }}
-                className="inline-flex min-h-11 items-center rounded-[var(--radius-control)] bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+                className={primaryButton}
               >
                 {allFollowed ? 'Following all of these' : `Follow all ${found.length}`}
               </button>
@@ -245,7 +253,7 @@ function FinderResults({
                 <a
                   href={`${AUDIT_URL}/pack${encodeAnswers(answers) ? `?${encodeAnswers(answers)}` : ''}`}
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-[var(--radius-control)] border border-border px-4 text-xs font-medium text-foreground transition-colors hover:border-foreground"
+                  className={quietButton}
                 >
                   Export Audit Pack →
                 </a>
@@ -255,7 +263,7 @@ function FinderResults({
           <button
             type="button"
             onClick={onRestart}
-            className="inline-flex min-h-11 items-center px-1 text-sm font-medium text-primary underline underline-offset-4 hover:no-underline"
+            className={quietButton}
           >
             Start again
           </button>
@@ -265,41 +273,51 @@ function FinderResults({
       {groups.map((group) => {
         const force = LEGAL_FORCES.find(({ key }) => key === group.force)!;
         return (
-          <section key={group.force} aria-labelledby={`force-${group.force}`} className="mt-8 border-t-2 border-[var(--rule-heavy)] pt-4">
-            <h3 id={`force-${group.force}`} className="page-eyebrow text-foreground">
-              {force.label} · {group.rules.length}
-            </h3>
-            <p className="mt-1.5 text-xs leading-5 text-muted-foreground">{force.description}</p>
-            <ul className="mt-3 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
+          <section key={group.force} aria-labelledby={`force-${group.force}`}>
+            <div className="flex min-h-9 flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-2 sm:px-5">
+              <h3 id={`force-${group.force}`} className="text-[0.8125rem] font-medium text-foreground">
+                {force.label} · {group.rules.length}
+              </h3>
+              <p className="text-xs leading-5 text-muted-foreground">{force.description}</p>
+            </div>
+            <ul>
               {group.rules.map(({ policy, rule }) => (
                 <li
                   key={policy.id}
-                  style={jurisdictionRailStyle(policy.jurisdiction)}
-                  className="ink-rail min-w-0 py-4 pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)]"
+                  className="grid min-w-0 grid-cols-[0.5rem_minmax(0,1fr)] gap-x-3 border-b border-[var(--rule-hair)] px-4 py-2.5 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5"
                 >
-                  <p className="label text-muted-foreground">
-                    {getJurisdictionName(policy.jurisdiction)} · {getPolicyStatusName(policy.status)}
-                  </p>
-                  <Link
-                    href={`/policies/${policy.id}`}
-                    className="mt-1 inline-block break-words font-display text-lg font-normal leading-snug text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
-                  >
-                    {policy.title}
-                  </Link>
-                  <blockquote className="mt-2.5 border-l-2 border-primary bg-muted/40 py-2.5 pl-4 pr-3 font-display text-sm leading-6 text-foreground">
-                    “{rule.scope.quote}”
-                  </blockquote>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    <a
-                      href={rule.scope.url}
-                      className="font-medium text-primary underline underline-offset-4 hover:no-underline"
-                      rel="noopener noreferrer"
-                    >
-                      {rule.scope.pinpoint}
-                    </a>
-                    {' · '}
-                    {rule.appliesTo.map(audienceLabel).join(' · ')}
-                  </p>
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 h-2 w-2 rounded-full"
+                    style={{ background: jurisdictionAccent(policy.jurisdiction) }}
+                  />
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                      <Link
+                        href={`/policies/${policy.id}`}
+                        className="break-words text-[0.8125rem] font-medium leading-5 text-foreground underline-offset-4 transition-colors hover:text-primary"
+                      >
+                        {policy.title}
+                      </Link>
+                      <p className="text-xs text-muted-foreground">
+                        {getJurisdictionName(policy.jurisdiction)} · {getPolicyStatusName(policy.status)}
+                      </p>
+                    </div>
+                    <blockquote className="mt-1.5 max-w-[80ch] border-l-2 border-primary/60 pl-3 text-[0.8125rem] leading-5 text-foreground/90">
+                      “{rule.scope.quote}”
+                    </blockquote>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      <a
+                        href={rule.scope.url}
+                        className="font-medium text-primary underline underline-offset-4 hover:no-underline"
+                        rel="noopener noreferrer"
+                      >
+                        {rule.scope.pinpoint}
+                      </a>
+                      {' · '}
+                      {rule.appliesTo.map(audienceLabel).join(' · ')}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -307,7 +325,7 @@ function FinderResults({
         );
       })}
 
-      <p className="mt-8 max-w-[70ch] text-xs leading-5 text-muted-foreground">
+      <p className="max-w-[80ch] px-4 py-4 text-xs leading-5 text-muted-foreground sm:px-5">
         This is general information, not legal advice. Policai tracks AI-related rules only, so other laws
         will also apply to you. Get advice on your own circumstances before you act.{' '}
         <Link href="/methodology" className="text-primary underline underline-offset-4 hover:no-underline">

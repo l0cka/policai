@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageIntro } from '@/components/layout';
 import { CoverageMap } from '@/components/coverage-map';
 import { getPolicies } from '@/lib/data-service';
 import { buildCoverageData, coverageStandfirst } from '@/lib/coverage-data';
@@ -28,14 +29,14 @@ export default async function CoveragePage() {
   const data = buildCoverageData(await getPolicies(), THEMES);
 
   return (
-    <div className="container mx-auto px-4 py-7 sm:px-6 lg:px-8">
-      <header className="coverage-header">
-        <h1 className="page-title">What Australian AI policy covers</h1>
-        <p className="coverage-standfirst">
-          {['Which themes each jurisdiction has a verified instrument for.', ...coverageStandfirst(data)].join(' ')}
-        </p>
-      </header>
-      <CoverageMap data={data} />
+    <div>
+      <PageIntro
+        title="What Australian AI policy covers"
+        description={['Which themes each jurisdiction has a verified instrument for.', ...coverageStandfirst(data)].join(' ')}
+      />
+      <div className="px-4 pb-8 sm:px-5">
+        <CoverageMap data={data} />
+      </div>
     </div>
   );
 }

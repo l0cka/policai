@@ -9,20 +9,6 @@
   --cov-ink-4: var(--background);
   --cov-row-head: 240px;
   --cov-total: 80px;
-  margin-top: var(--space-5);
-}
-
-.coverage-standfirst {
-  max-width: 34rem;
-  margin-top: var(--space-3);
-  color: var(--muted-foreground);
-  font-size: var(--type-body);
-  line-height: 1.6;
-}
-
-.coverage-header {
-  border-bottom: 1px solid var(--rule-heavy);
-  padding-bottom: var(--space-6);
 }
 
 .coverage-controls {
@@ -31,23 +17,25 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  border-bottom: 1px solid var(--rule-hair);
+  padding: var(--space-2) 0;
 }
 
 .coverage-axis {
   display: inline-flex;
   gap: 2px;
-  border: 1px solid var(--rule-hair);
+  border: 1px solid var(--border);
   border-radius: var(--radius-control);
   padding: 2px;
-  background: var(--card);
+  background: var(--muted);
 }
 
 .coverage-axis button {
-  min-height: 2.25rem;
+  min-height: 1.75rem;
   border: 0;
   border-radius: var(--radius-control);
   padding: 0 var(--space-3);
-  font-size: var(--type-ui);
+  font-size: var(--type-meta);
   font-weight: 500;
   color: var(--muted-foreground);
   background: transparent;
@@ -61,8 +49,15 @@
 }
 
 .coverage-axis button[aria-pressed='true'] {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+@media (pointer: coarse) {
+  .coverage-axis button {
+    min-height: 2.75rem;
+  }
 }
 
 .coverage-legend {
@@ -98,7 +93,7 @@
 }
 
 .coverage-table thead tr {
-  border-bottom: 2px solid var(--rule-heavy);
+  border-bottom: 1px solid var(--border);
 }
 
 .coverage-table th[scope='col'] {
@@ -152,10 +147,10 @@
 
 .coverage-row-head button {
   width: 100%;
-  min-height: 40px;
+  min-height: 32px;
   text-align: left;
-  font-family: var(--font-display);
-  font-size: var(--type-body);
+  font-size: var(--type-meta);
+  font-weight: 500;
   line-height: 1.25;
   overflow-wrap: anywhere;
   border-radius: var(--radius-control);
@@ -180,7 +175,7 @@
 .coverage-cell button {
   display: block;
   width: 100%;
-  height: 40px;
+  height: 32px;
   border-radius: var(--radius-control);
   font-weight: 600;
 }
@@ -237,11 +232,9 @@
 
 .coverage-drill {
   border: 1px solid var(--border);
-  border-top: 2px solid var(--primary);
   border-radius: var(--radius-surface);
   background: var(--card);
-  padding: var(--space-4) var(--space-5);
-  box-shadow: var(--shadow-raise);
+  padding: var(--space-3) var(--space-4);
 }
 
 .coverage-drill-head {
@@ -254,9 +247,8 @@
 }
 
 .coverage-drill h2 {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 400;
+  font-size: var(--type-lede);
+  font-weight: 600;
 }
 
 .coverage-drill-count {
@@ -290,7 +282,7 @@
   gap: var(--space-4);
   border-bottom: 1px solid var(--rule-hair);
   padding: var(--space-2) 0;
-  font-size: var(--type-lede);
+  font-size: var(--type-meta);
   text-align: left;
 }
 
@@ -321,8 +313,8 @@
 }
 
 .coverage-footnote {
-  max-width: 34rem;
-  margin-top: var(--space-5);
+  max-width: 48rem;
+  margin-top: var(--space-4);
   font-size: var(--type-meta);
   line-height: 1.6;
   color: var(--muted-foreground);
@@ -334,7 +326,7 @@
 
 .coverage-empty ul {
   margin-top: var(--space-3);
-  font-size: var(--type-lede);
+  font-size: var(--type-meta);
   color: var(--muted-foreground);
 }
 

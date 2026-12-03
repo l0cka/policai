@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { ChevronDown, Search, X } from 'lucide-react';
 
 const CONTROL =
-  'h-11 w-full rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-card text-sm text-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] focus:border-primary';
-const ICON = 'pointer-events-none absolute top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground';
+  'h-8 rounded-md border border-border bg-card text-[0.8125rem] text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] focus:border-primary pointer-coarse:h-11';
+const ICON = 'pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground';
 
 export function FilterBar({
   label,
@@ -23,17 +23,20 @@ export function FilterBar({
   children: ReactNode;
 }) {
   return (
-    <section aria-label={label} className="border-y border-[var(--rule)] bg-muted/35 px-3.5 py-3.5 sm:px-4">
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">{children}</div>
-      <div className="mt-2.5 flex min-h-8 items-center justify-between gap-3 text-xs text-muted-foreground">
-        <p className="text-[length:var(--type-label)] tracking-[var(--tracking-label)] tabular" aria-live="polite">
+    <section
+      aria-label={label}
+      className="flex flex-wrap items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5"
+    >
+      {children}
+      <div className="flex min-h-8 items-center gap-3 text-[0.8125rem] text-muted-foreground sm:ml-auto">
+        <p className="tabular-nums" aria-live="polite">
           {shown} of {total} {noun}
         </p>
         {active ? (
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex min-h-11 items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+            className="inline-flex h-8 items-center gap-1 rounded-md px-2 font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
           >
             <X aria-hidden="true" className="h-3.5 w-3.5" /> Clear filters
           </button>
@@ -55,15 +58,15 @@ export function FilterSearch({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="relative sm:min-w-64 sm:flex-1">
+    <label className="relative w-full sm:w-64">
       <span className="sr-only">{label}</span>
-      <Search aria-hidden="true" className={`${ICON} left-3`} />
+      <Search aria-hidden="true" className={`${ICON} left-2.5`} />
       <input
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className={`${CONTROL} pl-10 pr-3`}
+        className={`${CONTROL} w-full pl-8 pr-2.5`}
       />
     </label>
   );
@@ -81,16 +84,16 @@ export function FilterSelect({
   children: ReactNode;
 }) {
   return (
-    <label className="relative sm:w-52">
+    <label className="relative min-w-[8.5rem] flex-1 sm:flex-none">
       <span className="sr-only">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={`${CONTROL} appearance-none pl-3 pr-9`}
+        className={`${CONTROL} w-full appearance-none pl-2.5 pr-8 font-medium`}
       >
         {children}
       </select>
-      <ChevronDown aria-hidden="true" className={`${ICON} right-3`} />
+      <ChevronDown aria-hidden="true" className={`${ICON} right-2.5`} />
     </label>
   );
 }

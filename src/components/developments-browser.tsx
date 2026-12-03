@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   CircleAlert,
 } from 'lucide-react';
-import { jurisdictionRailStyle } from '@/lib/jurisdiction-accent';
 import { formatPolicyDate } from '@/lib/format-policy-date';
 import { JURISDICTION_NAMES, getJurisdictionName } from '@/types';
 import type { DevelopmentRow } from '@/lib/development-row';
@@ -91,14 +90,14 @@ function DevelopmentFeed({
 
   if (items.length === 0) {
     return (
-      <div role="status" className="border-y border-[var(--rule-hair)] py-14 text-center">
-        <p className="section-title">No matching developments</p>
-        <p className="mt-2 text-sm text-muted-foreground">Try a broader search or jurisdiction.</p>
+      <div role="status" className="border-b border-[var(--rule-hair)] px-4 py-12 text-center sm:px-5">
+        <p className="text-sm font-medium">No matching developments</p>
+        <p className="mt-1 text-[0.8125rem] text-muted-foreground">Try a broader search or jurisdiction.</p>
         {onReset ? (
           <button
             type="button"
             onClick={onReset}
-            className="mt-4 min-h-11 rounded-[var(--radius-control)] border border-[var(--rule)] bg-card px-4 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-secondary"
+            className="mt-4 h-8 rounded-md border border-border bg-card px-3 text-[0.8125rem] font-medium text-primary transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11"
           >
             Clear search and filters
           </button>
@@ -110,8 +109,8 @@ function DevelopmentFeed({
   return (
     <div>
       {Array.from(grouped.entries()).map(([month, developments]) => (
-        <section key={month} className="mt-6 first:mt-2">
-          <h2 className="border-t-2 border-[var(--rule-heavy)] border-b border-b-[var(--rule-hair)] py-2.5 label-caps font-medium text-foreground">
+        <section key={month}>
+          <h2 className="flex h-9 items-center border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-[0.8125rem] font-medium text-foreground sm:px-5">
             {month}
           </h2>
           <div>
@@ -122,68 +121,66 @@ function DevelopmentFeed({
                 <article
                   key={development.id}
                   id={development.id}
-                  style={jurisdictionRailStyle(development.jurisdiction)}
-                  className="ink-rail scroll-mt-20 grid gap-1.5 border-b border-[var(--rule-hair)] py-3.5 pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:py-4 lg:grid-cols-[minmax(0,1fr)_9rem_10rem] lg:gap-x-4"
+                  className="grid min-h-11 scroll-mt-20 grid-cols-[0.625rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-b border-[var(--rule-hair)] px-4 py-2 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5 lg:grid-cols-[0.625rem_minmax(0,1fr)_auto_7rem_6rem]"
                 >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'h-2.5 w-2.5 rounded-full border-2',
+                      verified ? 'border-[var(--trust)] bg-[var(--trust)]' : 'border-dashed border-[var(--caution)]',
+                    )}
+                  />
                   <div className="min-w-0">
                     <a
                       href={development.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-start gap-1.5 record-title text-foreground transition-colors hover:text-primary"
+                      className="group inline-flex max-w-full items-start gap-1 text-[0.8125rem] font-medium leading-5 text-foreground transition-colors hover:text-primary"
                     >
-                      {development.title}
-                      <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 opacity-50 transition-opacity group-hover:opacity-100" />
+                      <span className="lg:truncate">{development.title}</span>
+                      <ArrowUpRight aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-50 transition-opacity group-hover:opacity-100" />
                     </a>
-                    {development.summary ? (
-                      <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-muted-foreground">
-                        {development.summary}
-                      </p>
-                    ) : null}
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <time className="label font-medium text-muted-foreground tabular">
-                        {developmentDate(development)}
-                      </time>
-                      <span
-                        className={cn(
-                          'inline-flex rounded-[var(--radius-control)] border px-2 py-0.5 label',
-                          label === 'Consultation' || !verified
-                            ? 'border-[var(--caution)]/30 bg-[var(--status-proposed-bg)] text-[var(--status-proposed)]'
-                            : 'border-[var(--trust)]/30 bg-[var(--status-active-bg)] text-[var(--trust)]',
-                        )}
-                      >
-                        {label}
-                      </span>
-                      <span className={cn('inline-flex items-center gap-1 text-xs lg:hidden', verified ? 'text-[var(--trust)]' : 'text-[var(--caution)]')}>
-                        {verified ? <CheckCircle2 className="h-3 w-3" fill="currentColor" /> : <CircleAlert className="h-3 w-3" />}
+                    <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs leading-5 text-muted-foreground xl:flex-nowrap xl:whitespace-nowrap">
+                      <span className={cn('inline-flex shrink-0 items-center gap-1', verified ? 'text-[var(--trust)]' : 'text-[var(--caution)]')}>
+                        {verified ? <CheckCircle2 aria-hidden="true" className="h-3 w-3" /> : <CircleAlert aria-hidden="true" className="h-3 w-3" />}
                         {verified ? 'Verified' : 'Needs review'}
                       </span>
-                    </div>
-                    <p className="mt-1.5 text-xs text-muted-foreground lg:hidden">
-                      {getJurisdictionName(development.jurisdiction)} · {development.sourceName}
+                      <span aria-hidden="true">·</span>
+                      <span className="lg:hidden">{getJurisdictionName(development.jurisdiction)}</span>
+                      <span aria-hidden="true" className="lg:hidden">·</span>
+                      <span className="xl:shrink-0">{development.sourceName}</span>
                       {development.relatedPolicyId ? (
                         <>
-                          {' · '}
-                          <Link href={`/policies/${development.relatedPolicyId}`} className="text-primary underline underline-offset-4 hover:no-underline">
-                            In the register
+                          <span aria-hidden="true">·</span>
+                          <Link href={`/policies/${development.relatedPolicyId}`} className="inline-flex shrink-0 items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline">
+                            In the register <ArrowRight aria-hidden="true" className="h-3 w-3" />
                           </Link>
+                        </>
+                      ) : null}
+                      {development.summary ? (
+                        <>
+                          <span aria-hidden="true" className="hidden xl:inline">·</span>
+                          <span className="line-clamp-2 basis-full whitespace-normal lg:line-clamp-1 xl:block xl:min-w-0 xl:flex-1 xl:basis-auto xl:truncate">
+                            {development.summary}
+                          </span>
                         </>
                       ) : null}
                     </p>
                   </div>
-                  <div className="hidden text-xs leading-5 text-muted-foreground lg:block">{getJurisdictionName(development.jurisdiction)}</div>
-                  <div className="hidden lg:block">
-                    <p className="text-xs text-muted-foreground">{development.sourceName}</p>
-                    <p className={cn('mt-2 flex items-center gap-1.5 text-xs', verified ? 'text-[var(--trust)]' : 'text-[var(--caution)]')}>
-                      {verified ? <CheckCircle2 className="h-3.5 w-3.5" fill="currentColor" /> : <CircleAlert className="h-3.5 w-3.5" />}
-                      {verified ? 'Verified' : 'Needs review'}
-                    </p>
-                    {development.relatedPolicyId ? (
-                      <Link href={`/policies/${development.relatedPolicyId}`} className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-primary underline underline-offset-4 hover:no-underline">
-                        In the register <ArrowRight className="h-3 w-3" />
-                      </Link>
-                    ) : null}
-                  </div>
+                  <span
+                    className={cn(
+                      'col-start-2 row-start-2 inline-flex h-[22px] w-fit items-center rounded-full border px-2 text-xs lg:col-start-auto lg:row-start-auto',
+                      label === 'Consultation' || !verified
+                        ? 'border-[var(--caution)]/30 text-[var(--status-proposed)]'
+                        : 'border-border text-muted-foreground',
+                    )}
+                  >
+                    {label}
+                  </span>
+                  <span className="hidden truncate text-xs text-muted-foreground lg:block">{getJurisdictionName(development.jurisdiction)}</span>
+                  <time className="col-start-3 row-start-1 self-start pt-0.5 text-right text-xs tabular-nums text-muted-foreground lg:col-start-auto lg:row-start-auto lg:self-center lg:pt-0">
+                    {developmentDate(development)}
+                  </time>
                 </article>
               );
             })}
@@ -269,100 +266,85 @@ export function DevelopmentsBrowser({
     setStream('all');
   };
 
+  const tabClass = (selected: boolean) =>
+    cn(
+      'inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2.5 text-[0.8125rem] font-medium transition-colors pointer-coarse:h-11',
+      selected ? 'bg-background text-foreground shadow-[0_0_0_1px_var(--border)]' : 'text-muted-foreground hover:text-foreground',
+    );
+
   return (
-    <div className="container mx-auto px-4 py-7 sm:px-6 lg:px-8">
+    <div>
       <PageIntro
         title="Policy developments"
-        description="Updates found on official sources. Records an editor has checked are listed separately from leads that are still unconfirmed."
+        meta={`${developments.length} found on official sources`}
+        actions={
+          <div className="inline-flex rounded-md border border-border bg-muted/50 p-0.5" role="tablist" aria-label="Development verification state">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'verified'}
+              onClick={() => setActiveTab('verified')}
+              className={tabClass(activeTab === 'verified')}
+            >
+              Verified
+              <span className="text-xs tabular-nums text-muted-foreground">{verified.length}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'radar'}
+              onClick={() => setActiveTab('radar')}
+              className={tabClass(activeTab === 'radar')}
+            >
+              Unconfirmed
+              <span className="text-xs tabular-nums text-muted-foreground">{radar.length}</span>
+            </button>
+          </div>
+        }
+        description={
+          <p>
+            Records an editor has checked are listed separately from leads that are still unconfirmed. Subscribe with the{' '}
+            <a href="/feed.xml" className="text-primary underline underline-offset-4 hover:no-underline">
+              developments feed
+            </a>
+            {' '}
+            or the{' '}
+            <a href="/api/developments" className="text-primary underline underline-offset-4 hover:no-underline">
+              JSON API
+            </a>
+            .
+          </p>
+        }
       />
-      <div className="reveal">
-        <p className="text-xs text-muted-foreground">
-          Subscribe with the{' '}
-          <a href="/feed.xml" className="text-primary underline underline-offset-4 hover:no-underline">
-            developments feed
-          </a>
-          {' '}
-          or the{' '}
-          <a href="/api/developments" className="text-primary underline underline-offset-4 hover:no-underline">
-            JSON API
-          </a>
-          .
-        </p>
-      </div>
 
-      <div className="mt-5 flex gap-4 border-b border-[var(--rule)] sm:gap-8" role="tablist" aria-label="Development verification state">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'verified'}
-          onClick={() => setActiveTab('verified')}
-          className={cn(
-            '-mb-px inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-1 text-sm font-medium transition-colors sm:min-h-12 sm:px-2 sm:text-base',
-            activeTab === 'verified'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-muted-foreground hover:text-foreground',
-          )}
-        >
-          Verified
-          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 text-xs tabular-nums text-muted-foreground">
-            {verified.length}
-          </span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'radar'}
-          onClick={() => setActiveTab('radar')}
-          className={cn(
-            '-mb-px inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-1 text-sm font-medium transition-colors sm:min-h-12 sm:px-2 sm:text-base',
-            activeTab === 'radar'
-              ? 'border-primary text-primary'
-              : 'border-transparent text-muted-foreground hover:text-foreground',
-          )}
-        >
-          Unconfirmed
-          <span className="rounded-[var(--radius-control)] bg-muted px-1.5 py-0.5 text-xs tabular-nums text-muted-foreground">
-            {radar.length}
-          </span>
-        </button>
-      </div>
-
-      <p
-        className={cn(
-          'flex min-h-10 items-center gap-2 border-b border-[var(--rule-hair)] px-3.5 py-2 text-xs sm:min-h-11',
-          activeTab === 'verified' ? 'bg-[var(--status-active-bg)]/35' : 'bg-[var(--status-proposed-bg)]/45',
-        )}
+      <FilterBar
+        label="Find developments"
+        shown={filteredItems.length}
+        total={activeItems.length}
+        noun="developments"
+        active={filtersActive}
+        onClear={clearFilters}
       >
-        {activeTab === 'verified' ? <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--trust)]" fill="currentColor" /> : <CircleAlert className="h-4 w-4 shrink-0 text-[var(--caution)]" />}
+        <FilterSearch label="Search developments" placeholder="Search developments" value={search} onChange={setSearch} />
+        <FilterSelect label="Filter by jurisdiction" value={jurisdiction} onChange={setJurisdiction}>
+          <option value="all">All jurisdictions</option>
+          {Object.entries(JURISDICTION_NAMES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </FilterSelect>
+        <FilterSelect label="Filter by stream" value={stream} onChange={(value) => setStream(value as 'all' | DevelopmentStream)}>
+          <option value="all">All streams</option>
+          {DEVELOPMENT_STREAMS.map((value) => <option key={value} value={value}>{getDevelopmentStreamName(value)}</option>)}
+        </FilterSelect>
+      </FilterBar>
+
+      <p className="flex min-h-9 items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-1.5 text-xs text-muted-foreground sm:px-5">
+        {activeTab === 'verified' ? <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--trust)]" /> : <CircleAlert aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--caution)]" />}
         {activeTab === 'verified' ? 'Checked against the linked official source.' : 'Detected automatically and not yet editorially verified. Months newest first; within a month ranked by relevance, then recency.'}
       </p>
 
-      <div className="mt-4 min-w-0">
-          <FilterBar
-            label="Find developments"
-            shown={filteredItems.length}
-            total={activeItems.length}
-            noun="developments"
-            active={filtersActive}
-            onClear={clearFilters}
-          >
-            <FilterSearch label="Search developments" placeholder="Search developments" value={search} onChange={setSearch} />
-            <FilterSelect label="Filter by jurisdiction" value={jurisdiction} onChange={setJurisdiction}>
-              <option value="all">All jurisdictions</option>
-              {Object.entries(JURISDICTION_NAMES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </FilterSelect>
-            <FilterSelect label="Filter by stream" value={stream} onChange={(value) => setStream(value as 'all' | DevelopmentStream)}>
-              <option value="all">All streams</option>
-              {DEVELOPMENT_STREAMS.map((value) => <option key={value} value={value}>{getDevelopmentStreamName(value)}</option>)}
-            </FilterSelect>
-          </FilterBar>
-          <div className="mt-3">
-            <DevelopmentFeed
-              items={filteredItems}
-              onReset={filtersActive ? clearFilters : undefined}
-            />
-          </div>
-      </div>
+      <DevelopmentFeed
+        items={filteredItems}
+        onReset={filtersActive ? clearFilters : undefined}
+      />
     </div>
   );
 }

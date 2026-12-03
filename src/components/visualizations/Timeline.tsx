@@ -7,7 +7,6 @@ import {
   parseCalendarDateForDisplay,
 } from '@/lib/format-policy-date';
 import { JurisdictionMark, SourceState } from '@/components/policy-indicators';
-import { jurisdictionRailStyle } from '@/lib/jurisdiction-accent';
 import { type Jurisdiction, type TimelineEvent as FullTimelineEvent, type TimelineEventType } from '@/types';
 import type { StatusOnly } from '@/lib/client-records';
 
@@ -58,9 +57,9 @@ export function Timeline({ events, selectedJurisdiction, onEventClick }: Timelin
 
   if (years.length === 0) {
     return (
-      <div className="border-y border-border py-14 text-center">
-        <p className="section-title">No matching events</p>
-        <p className="mt-2 text-sm text-muted-foreground">Try a broader search or jurisdiction.</p>
+      <div className="border-b border-[var(--rule-hair)] px-4 py-12 text-center sm:px-5">
+        <p className="text-sm font-medium">No matching events</p>
+        <p className="mt-1 text-[0.8125rem] text-muted-foreground">Try a broader search or jurisdiction.</p>
       </div>
     );
   }
@@ -68,9 +67,10 @@ export function Timeline({ events, selectedJurisdiction, onEventClick }: Timelin
   return (
     <div>
       {years.map((year) => (
-        <section key={year} className="mb-4">
-          <h2 className="border-b border-[var(--rule-heavy)] py-2 label-caps font-medium">
+        <section key={year}>
+          <h2 className="flex h-9 items-center gap-2 border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-[0.8125rem] font-medium text-foreground sm:px-5">
             {year}
+            <span className="font-normal tabular-nums text-muted-foreground">{eventsByYear.get(year)!.length}</span>
           </h2>
           <div>
             {eventsByYear.get(year)!.map((event) => {
@@ -78,32 +78,34 @@ export function Timeline({ events, selectedJurisdiction, onEventClick }: Timelin
               return (
                 <article
                   key={event.id}
-                  style={jurisdictionRailStyle(event.jurisdiction)}
                   onClick={() => onEventClick?.(event)}
-                  className="ink-rail group grid cursor-pointer gap-2 border-b border-border py-4 pl-3 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:grid-cols-[6.5rem_7rem_minmax(0,1fr)] lg:grid-cols-[6.5rem_7rem_minmax(0,1fr)_9rem_9rem]"
+                  className="group grid min-h-11 cursor-pointer grid-cols-[0.625rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-b border-[var(--rule-hair)] px-4 py-2 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5 lg:grid-cols-[0.625rem_minmax(0,1fr)_auto_7rem_auto_6rem]"
                 >
-                  <time className="text-xs font-medium text-muted-foreground tabular">
-                    {formatPolicyDate(
-                      { type: 'published', date: event.date, precision: event.datePrecision ?? 'day' },
-                      { short: true },
-                    )}
-                  </time>
-                  <div>
-                    <span className={cn('inline-flex rounded-md px-2 py-1 label', config.tone)}>
-                      {config.label}
-                    </span>
-                  </div>
+                  <span aria-hidden="true" className={cn('h-2.5 w-2.5 rounded-full', config.dot)} />
                   <div className="min-w-0">
-                    <p className="record-title group-hover:text-primary">{event.title}</p>
-                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{event.description}</p>
-                    <p className="mt-2 text-xs text-muted-foreground lg:hidden">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onEventClick?.(event);
+                      }}
+                      className="block max-w-full text-left text-[0.8125rem] font-medium leading-5 text-foreground group-hover:text-primary lg:truncate"
+                    >
+                      {event.title}
+                    </button>
+                    <p className="line-clamp-2 text-xs leading-5 text-muted-foreground lg:line-clamp-1">{event.description}</p>
+                    <p className="flex flex-wrap items-center gap-x-2 text-xs leading-5 text-muted-foreground lg:hidden">
                       <JurisdictionMark jurisdiction={event.jurisdiction} />
+                      <SourceState verification={event.verification} />
                     </p>
                   </div>
-                  <div className="hidden text-xs leading-5 text-muted-foreground lg:block">
+                  <span className="col-start-2 row-start-2 inline-flex h-[22px] w-fit items-center rounded-full border border-border px-2 text-xs text-muted-foreground lg:col-start-auto lg:row-start-auto">
+                    {config.label}
+                  </span>
+                  <span className="hidden min-w-0 truncate text-xs text-muted-foreground lg:block">
                     <JurisdictionMark jurisdiction={event.jurisdiction} />
-                  </div>
-                  <div className="hidden lg:block">
+                  </span>
+                  <span className="hidden items-center gap-2 whitespace-nowrap lg:flex">
                     <SourceState verification={event.verification} />
                     {event.sourceUrl ? (
                       <a
@@ -111,12 +113,18 @@ export function Timeline({ events, selectedJurisdiction, onEventClick }: Timelin
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="mt-2 inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                        className="inline-flex items-center gap-0.5 text-xs text-primary hover:underline"
                       >
-                        Source <ArrowUpRight className="h-3 w-3" />
+                        Source <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
                       </a>
                     ) : null}
-                  </div>
+                  </span>
+                  <time className="col-start-3 row-start-1 self-start pt-0.5 text-right text-xs tabular-nums text-muted-foreground lg:col-start-auto lg:row-start-auto lg:self-center lg:pt-0">
+                    {formatPolicyDate(
+                      { type: 'published', date: event.date, precision: event.datePrecision ?? 'day' },
+                      { short: true },
+                    )}
+                  </time>
                 </article>
               );
             })}

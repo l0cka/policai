@@ -10,14 +10,16 @@ export const metadata: Metadata = {
 
 export default function ApprovePage() {
   return (
-    <div className="container mx-auto max-w-2xl px-4 py-7 sm:px-6 lg:px-8">
+    <div>
       <PageIntro
         title="Approve"
         description="Sign this decision with your passkey. Publishing checks the signature, so nothing publishes without it."
       />
-      <Suspense>
-        <ApproveWithPasskey />
-      </Suspense>
+      <div className="max-w-2xl px-4 py-6 sm:px-5">
+        <Suspense>
+          <ApproveWithPasskey />
+        </Suspense>
+      </div>
     </div>
   );
 }

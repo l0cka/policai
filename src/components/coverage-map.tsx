@@ -288,7 +288,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
 
       {rows.length === 0 ? (
         <div className="coverage-empty">
-          <p className="section-title">{coverageEmptySentence(table)}</p>
+          <p className="text-sm font-medium">{coverageEmptySentence(table)}</p>
           <ul>
             {table.uncharted.map((entry) => (
               <li key={entry.key}>

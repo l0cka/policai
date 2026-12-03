@@ -43,7 +43,7 @@ export function FollowControl({
         if (active) removeFollow(follow);
         else addFollow(follow);
       }}
-      className={`inline-flex min-h-11 items-center rounded border border-input px-3 ${short ? 'text-sm' : 'text-xs'} font-medium text-foreground hover:bg-muted aria-pressed:border-primary/40 aria-pressed:text-primary`}
+      className="inline-flex h-8 items-center rounded-md border border-input bg-card px-2.5 text-[0.8125rem] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] aria-pressed:border-primary/40 aria-pressed:text-primary pointer-coarse:h-11"
     >
       {short ? (active ? 'Following' : 'Follow') : action}
     </button>
@@ -79,31 +79,33 @@ export function FollowingFeeds() {
   if (!ready || feeds.length === 0) return null;
 
   return (
-    <section aria-labelledby="follow-feeds" className="mt-6 max-w-2xl">
-      <h2 id="follow-feeds" className="section-title">
-        Feeds for what you follow
-      </h2>
-      <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-        Subscribe in a feed reader to hear about changes without opening this page. A jurisdiction feed
-        lists new developments, including machine detections marked Needs review. A theme feed lists new
-        and updated register records.
-      </p>
-      <ul className="mt-3 divide-y divide-border border-y border-border">
+    <section aria-labelledby="follow-feeds">
+      <div className="flex min-h-9 flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-2 sm:px-5">
+        <h2 id="follow-feeds" className="text-[0.8125rem] font-medium text-foreground">
+          Feeds for what you follow
+        </h2>
+        <p className="max-w-[100ch] text-xs leading-5 text-muted-foreground">
+          Subscribe in a feed reader to hear about changes without opening this page. A jurisdiction feed
+          lists new developments, including machine detections marked Needs review. A theme feed lists new
+          and updated register records.
+        </p>
+      </div>
+      <ul>
         {feeds.map((feed) => (
-          <li key={feed.atom} className="flex flex-wrap items-center justify-between gap-x-4 py-1 text-sm">
-            <span className="min-w-0 break-words">{feed.label}</span>
-            <span className="flex gap-x-4">
+          <li key={feed.atom} className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 border-b border-[var(--rule-hair)] px-4 py-1.5 text-[0.8125rem] sm:px-5">
+            <span className="min-w-0 break-words font-medium">{feed.label}</span>
+            <span className="flex gap-1.5">
               <a
                 href={feed.atom}
                 aria-label={`${feed.label}, Atom feed`}
-                className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+                className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[0.8125rem] font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
               >
                 Atom
               </a>
               <a
                 href={feed.json}
                 aria-label={`${feed.label}, JSON feed`}
-                className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+                className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[0.8125rem] font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
               >
                 JSON
               </a>
@@ -121,7 +123,7 @@ export function FollowingList({ policies }: { policies: readonly FollowingPolicy
 
   if (!ready) {
     return (
-      <p role="status" className="mt-6 text-sm text-muted-foreground">
+      <p role="status" className="px-4 py-4 text-[0.8125rem] text-muted-foreground sm:px-5">
         Reading follows saved in this browser.
       </p>
     );
@@ -133,19 +135,19 @@ export function FollowingList({ policies }: { policies: readonly FollowingPolicy
 
   if (matches.length === 0) {
     return (
-      <div className="mt-6 max-w-2xl">
-        <p role="status" className="text-sm leading-6 text-muted-foreground">
+      <div className="flex flex-col items-start gap-3 px-4 py-10 sm:px-5">
+        <p role="status" className="max-w-[72ch] text-[0.8125rem] leading-6 text-muted-foreground">
           {follows.length === 0
             ? 'Nothing followed in this browser yet. '
             : 'No public records match the follows saved in this browser. '}
           Open a record in the register and choose Follow, or filter the register to one jurisdiction or theme
           and follow that.
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button asChild className="min-h-11">
+        <div className="flex flex-wrap gap-2">
+          <Button asChild size="sm" className="pointer-coarse:h-11">
             <Link href="/">Browse the register</Link>
           </Button>
-          <Button asChild variant="outline" className="min-h-11">
+          <Button asChild size="sm" variant="outline" className="pointer-coarse:h-11">
             <Link href="/?jurisdiction=federal">Follow a jurisdiction</Link>
           </Button>
         </div>
@@ -154,21 +156,37 @@ export function FollowingList({ policies }: { policies: readonly FollowingPolicy
   }
 
   return (
-    <ul className="mt-6 divide-y divide-border border-y border-border">
-      {matches.map((policy) => (
-        <li key={policy.id} className="min-w-0 py-4">
-          <Link
-            href={`/policies/${policy.id}`}
-            className="break-words text-base font-medium text-foreground underline-offset-4 hover:underline"
+    <section aria-labelledby="followed-records">
+      <h2
+        id="followed-records"
+        className="flex h-9 items-center gap-2 border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-[0.8125rem] font-medium text-foreground sm:px-5"
+      >
+        Followed records{' '}
+        <span className="font-normal tabular-nums text-muted-foreground">{matches.length}</span>
+      </h2>
+      <ul>
+        {matches.map((policy) => (
+          <li
+            key={policy.id}
+            className="grid min-h-11 min-w-0 gap-x-4 gap-y-0.5 border-b border-[var(--rule-hair)] px-4 py-2 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
           >
-            {policy.title}
-          </Link>
-          <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">
-            {getJurisdictionName(policy.jurisdiction as Jurisdiction)} · {getPolicyTypeName(policy.type)}
-            {` · ${matchNote(policy, follows)}`}
-          </p>
-        </li>
-      ))}
-    </ul>
+            <span className="min-w-0">
+              <Link
+                href={`/policies/${policy.id}`}
+                className="block break-words text-[0.8125rem] font-medium leading-5 text-foreground hover:text-primary"
+              >
+                {policy.title}
+              </Link>
+              <span className="block break-words text-xs leading-5 text-muted-foreground">
+                {getJurisdictionName(policy.jurisdiction as Jurisdiction)} · {getPolicyTypeName(policy.type)}
+              </span>
+            </span>
+            <span className="break-words text-xs leading-5 text-muted-foreground md:text-right">
+              {matchNote(policy, follows)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

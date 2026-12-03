@@ -37,7 +37,7 @@ export default async function RuleFinderPage() {
   }));
 
   return (
-    <div className="container mx-auto px-4 py-7 sm:px-6 lg:px-8">
+    <div>
       <PageIntro
         title={RULE_FINDER_TITLE}
         description="Answer up to ten questions. Your answers stay in this page's address and are not stored. The finder shows what each instrument says about whom it covers. It does not tell you whether you comply."

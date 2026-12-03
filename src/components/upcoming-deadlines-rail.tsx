@@ -33,7 +33,7 @@ export function UpcomingDeadlinesRail({
       aria-labelledby="upcoming-deadlines-heading"
       className="border-t border-[var(--rule-hair)] pt-5"
     >
-      <h2 id="upcoming-deadlines-heading" className="section-title">
+      <h2 id="upcoming-deadlines-heading" className="text-[0.8125rem] font-semibold text-foreground">
         Upcoming deadlines
       </h2>
       {shown.length > 0 ? (
@@ -48,7 +48,7 @@ export function UpcomingDeadlinesRail({
               >
                 <p
                   className={cn(
-                    'label tabular',
+                    'text-xs tabular-nums',
                     urgent ? 'font-medium text-[var(--caution)]' : 'text-muted-foreground',
                   )}
                 >
@@ -64,7 +64,7 @@ export function UpcomingDeadlinesRail({
                 </p>
                 <Link
                   href={`/policies/${item.policyId}`}
-                  className="mt-1 inline-block font-display text-sm leading-snug text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+                  className="mt-0.5 inline-block text-[0.8125rem] font-medium leading-5 text-foreground transition-colors hover:text-primary"
                 >
                   {item.policyTitle}
                 </Link>
@@ -77,7 +77,7 @@ export function UpcomingDeadlinesRail({
           })}
         </ul>
       ) : (
-        <div className="mt-3 rounded-[var(--radius-control)] border border-dashed border-[var(--rule)] bg-card/60 p-3.5">
+        <div className="mt-3 rounded-md border border-dashed border-border p-3">
           <p className="text-xs font-medium text-foreground">No upcoming deadlines recorded</p>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
             Consultation closing dates, compliance dates and scheduled reviews
@@ -88,7 +88,7 @@ export function UpcomingDeadlinesRail({
       )}
       <Link
         href="/this-week#coming-up"
-        className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline"
+        className="mt-2 inline-flex h-8 items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline pointer-coarse:h-11"
       >
         All deadlines on This week{' '}
         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
