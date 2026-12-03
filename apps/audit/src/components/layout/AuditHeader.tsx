@@ -9,6 +9,64 @@ import { PolicaiAuditLogo } from '@/components/layout/PolicaiAuditLogo';
 import { PUBLIC_REGISTER_URL } from '@/components/layout/site-copy';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 
+const REGISTER_LINKS = [
+  { href: PUBLIC_REGISTER_URL, label: 'Public Register' },
+  { href: `${PUBLIC_REGISTER_URL}/rule-finder`, label: 'Rule Finder' },
+  { href: `${PUBLIC_REGISTER_URL}/search`, label: 'Clause Search' },
+] as const;
+
+function SiteNavLinks({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+}) {
+  return (
+    <>
+      <Link
+        href="/"
+        aria-current={pathname === '/' ? 'page' : undefined}
+        className="nav-item"
+        onClick={onNavigate}
+      >
+        Overview
+      </Link>
+      {MARKETING_NAV.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          aria-current={isPathActive(pathname, item.matchPrefixes) ? 'page' : undefined}
+          className="nav-item"
+          onClick={onNavigate}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </>
+  );
+}
+
+function RegisterLinks({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <>
+      {REGISTER_LINKS.map((item) => (
+        <a
+          key={item.href}
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="nav-item"
+          onClick={onNavigate}
+        >
+          <span>{item.label}</span>
+          <IconArrowUpRight size={14} />
+        </a>
+      ))}
+    </>
+  );
+}
+
 export function AuditHeader() {
   const pathname = usePathname() ?? '/';
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -37,101 +95,71 @@ export function AuditHeader() {
   const loginActive = pathname === '/login';
 
   return (
-    <header className="site-header" data-site-header>
-      <div className="container masthead">
-        <Link href="/" aria-label="Policai Audit home" className="brand-link" onClick={closeMobile}>
+    <>
+      <aside className="app-sidebar" aria-label="Site" data-print-hidden>
+        <Link href="/" aria-label="Policai Audit home" className="app-brand">
           <PolicaiAuditLogo />
         </Link>
 
-        <nav aria-label="Primary" className="site-nav">
-          {MARKETING_NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isPathActive(pathname, item.matchPrefixes) ? 'page' : undefined}
-              className="site-nav-link"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Primary" className="app-nav">
+          <SiteNavLinks pathname={pathname} />
         </nav>
 
-        <div className="header-rail">
-          <div className="header-desktop-actions">
-            <a
-              href={PUBLIC_REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-nav-link"
-            >
-              <span>Public Register</span>
-              <IconArrowUpRight size={14} />
-            </a>
-            <Link
-              href="/login"
-              aria-current={loginActive ? 'page' : undefined}
-              className="site-nav-link"
-            >
-              Sign in
-            </Link>
-            <ThemeToggle label="Colour theme, header" size="compact" />
-          </div>
-
-          <button
-            type="button"
-            ref={mobileButtonRef}
-            className="menu-toggle"
-            aria-expanded={mobileOpen}
-            aria-controls={mobileOpen ? 'audit-mobile-navigation' : undefined}
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMobileOpen((open) => !open)}
+        <div className="app-sidebar-foot">
+          <Link
+            href="/login"
+            aria-current={loginActive ? 'page' : undefined}
+            className="nav-item"
           >
-            {mobileOpen ? <IconX size={20} /> : <IconMenu size={20} />}
-          </button>
+            Sign in
+          </Link>
+          <RegisterLinks />
+          <div className="app-sidebar-theme">
+            <ThemeToggle label="Colour theme, sidebar" size="compact" />
+          </div>
         </div>
-      </div>
+      </aside>
 
-      {mobileOpen ? (
-        <div id="audit-mobile-navigation" className="menu-panel" onBlur={handleFocusLeave}>
-          <nav aria-label="Mobile" className="menu-links">
-            {MARKETING_NAV.map((item) => (
+      <header className="app-topbar" data-site-header data-print-hidden>
+        <Link href="/" aria-label="Policai Audit home" className="app-brand" onClick={closeMobile}>
+          <PolicaiAuditLogo />
+        </Link>
+
+        <button
+          type="button"
+          ref={mobileButtonRef}
+          className="menu-toggle"
+          aria-expanded={mobileOpen}
+          aria-controls={mobileOpen ? 'audit-mobile-navigation' : undefined}
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setMobileOpen((open) => !open)}
+        >
+          {mobileOpen ? <IconX size={20} /> : <IconMenu size={20} />}
+        </button>
+
+        {mobileOpen ? (
+          <div id="audit-mobile-navigation" className="menu-panel" onBlur={handleFocusLeave}>
+            <nav aria-label="Mobile" className="menu-links">
+              <SiteNavLinks pathname={pathname} onNavigate={closeMobile} />
+              <hr className="menu-sep" />
               <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isPathActive(pathname, item.matchPrefixes) ? 'page' : undefined}
+                href="/login"
+                aria-current={loginActive ? 'page' : undefined}
                 className="nav-item"
                 onClick={closeMobile}
               >
-                <span>{item.label}</span>
+                <span>Sign in</span>
               </Link>
-            ))}
-            <hr className="menu-sep" />
-            <Link
-              href="/login"
-              aria-current={loginActive ? 'page' : undefined}
-              className="nav-item"
-              onClick={closeMobile}
-            >
-              <span>Sign in</span>
-            </Link>
-            <a
-              href={PUBLIC_REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-item"
-              onClick={closeMobile}
-            >
-              <span>Public Register</span>
-              <IconArrowUpRight size={15} />
-            </a>
-            <hr className="menu-sep" />
-            <div className="menu-footer">
-              <span className="menu-footer-label">Colour theme</span>
-              <ThemeToggle label="Colour theme, menu" />
-            </div>
-          </nav>
-        </div>
-      ) : null}
-    </header>
+              <RegisterLinks onNavigate={closeMobile} />
+              <hr className="menu-sep" />
+              <div className="menu-footer">
+                <span className="menu-footer-label">Colour theme</span>
+                <ThemeToggle label="Colour theme, menu" />
+              </div>
+            </nav>
+          </div>
+        ) : null}
+      </header>
+    </>
   );
 }

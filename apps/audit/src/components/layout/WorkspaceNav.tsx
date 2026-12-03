@@ -29,16 +29,28 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () 
 
 function RegisterLink({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <a
-      href={PUBLIC_REGISTER_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="nav-item"
-      onClick={onNavigate}
-    >
-      <span>Policai register</span>
-      <IconArrowUpRight size={14} />
-    </a>
+    <>
+      <a
+        href={PUBLIC_REGISTER_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="nav-item"
+        onClick={onNavigate}
+      >
+        <span>Policai register</span>
+        <IconArrowUpRight size={14} />
+      </a>
+      <a
+        href={`${PUBLIC_REGISTER_URL}/search`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="nav-item"
+        onClick={onNavigate}
+      >
+        <span>Clause search</span>
+        <IconArrowUpRight size={14} />
+      </a>
+    </>
   );
 }
 

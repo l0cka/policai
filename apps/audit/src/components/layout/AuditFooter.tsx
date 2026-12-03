@@ -24,7 +24,9 @@ const FOOTER_GROUPS: Array<{ label: string; links: FooterLinkItem[] }> = [
     links: [
       { href: 'https://policai.org', label: 'Policy Register', external: true },
       { href: 'https://policai.org/rule-finder', label: 'Rule Finder', external: true },
-      { href: 'https://policai.org/coverage', label: 'Coverage Matrix', external: true },
+      { href: 'https://policai.org/search', label: 'Clause Search', external: true },
+      { href: 'https://policai.org/this-week', label: 'This Week', external: true },
+      { href: 'https://policai.org/coverage', label: 'Coverage Map', external: true },
       { href: 'https://policai.org/courts', label: 'Courts Register', external: true },
       { href: 'https://a2j.policai.org', label: 'Policai A2J', external: true },
     ],
@@ -32,7 +34,7 @@ const FOOTER_GROUPS: Array<{ label: string; links: FooterLinkItem[] }> = [
   {
     label: 'Governance',
     links: [
-      { href: 'https://policai.org/about', label: 'Trust Model & Sources', external: true },
+      { href: 'https://policai.org/methodology', label: 'Methodology & Trust', external: true },
       { href: 'https://policai.org/status', label: 'Collection Status', external: true },
       {
         href: 'https://policai.org/data/audit-catalog.json',
