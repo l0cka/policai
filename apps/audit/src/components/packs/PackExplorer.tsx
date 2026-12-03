@@ -237,7 +237,7 @@ export function PackExplorer({
           <div className="pack-provenance-cell">
             <dt className="pack-kpi-label">Prepared for</dt>
             <dd className="pack-provenance-value">{purchaserEmail}</dd>
-            <span className="pack-kpi-sub">{product.displayPrice}</span>
+            <dd className="pack-kpi-sub">{product.displayPrice}</dd>
           </div>
 
           <div className="pack-provenance-cell">
@@ -245,9 +245,9 @@ export function PackExplorer({
             <dd className="pack-provenance-value">
               <time dateTime={createdAt}>{formatAuditDateTime(createdAt)}</time>
             </dd>
-            <span className="pack-kpi-sub">
+            <dd className="pack-kpi-sub">
               Catalog generated {formatAuditDate(document.catalogGeneratedAt)}
-            </span>
+            </dd>
           </div>
 
           <div className="pack-provenance-cell">
@@ -255,10 +255,10 @@ export function PackExplorer({
             <dd className="pack-provenance-value">
               <time dateTime={expiresAt}>{formatAuditDate(expiresAt)}</time>
             </dd>
-            <span className="pack-kpi-sub" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+            <dd className="pack-kpi-sub" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
               <IconClock size={12} />
               <span>{daysRemaining} days remaining</span>
-            </span>
+            </dd>
           </div>
 
           <div className="pack-provenance-cell">
@@ -266,7 +266,7 @@ export function PackExplorer({
             <dd style={{ margin: 0 }}>
               <code className="pack-hash-code">{document.catalogVersion}</code>
             </dd>
-            <div className="pack-hash-row">
+            <dd className="pack-hash-row">
               <button
                 type="button"
                 className="pack-copy-btn"
@@ -275,7 +275,7 @@ export function PackExplorer({
                 {copiedId === 'catalog-sha' ? <IconCheck size={12} /> : <IconCopy size={12} />}
                 <span>{copiedId === 'catalog-sha' ? 'Copied SHA-256' : 'Copy SHA-256'}</span>
               </button>
-            </div>
+            </dd>
           </div>
         </dl>
       </section>

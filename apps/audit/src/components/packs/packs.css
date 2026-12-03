@@ -187,7 +187,7 @@
 .pack-pill-count {
   font-size: var(--type-small);
   font-variant-numeric: tabular-nums;
-  opacity: 0.78;
+  color: inherit;
 }
 
 .pack-jd-dot {
