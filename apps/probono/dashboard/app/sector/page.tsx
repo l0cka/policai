@@ -22,9 +22,6 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function SectorPage() {
-  // The sector reference is file-backed and remains useful in a local checkout
-  // without Postgres. Production still fails loudly if a configured database
-  // cannot be queried; only an intentionally absent database falls back.
   const monitoringAvailable = databaseConfigured();
   const { rows } = monitoringAvailable
     ? await getPool().query<{ name: string; url: string }>(`SELECT name, url FROM sources WHERE active`)
@@ -37,44 +34,44 @@ export default async function SectorPage() {
   const monitored = orgs.filter((o) => o.monitored).length;
 
   return (
-    <div className="container page">
-      <header className="sector-head reveal">
-        <p className="page-eyebrow">Sector reference · compiled {sydneyShortDate(COMPILED)}</p>
-        <h1 className="page-title">The legal assistance sector</h1>
-        <p className="sector-lede">
-          Who funds, coordinates, delivers and studies legal help in Australia, and how money and
-          referrals move between them.
-        </p>
+    <>
+      <header className="page-bar">
+        <div className="page-bar-title">
+          <h1>The legal assistance sector</h1>
+          <dl className="bar-stats" aria-label="Sector snapshot">
+            <div className="stat">
+              <dt>organisations</dt>
+              <dd>{orgs.length}</dd>
+            </div>
+            <div className="stat">
+              <dt>offices mapped</dt>
+              <dd>{locations.locations.length}</dd>
+            </div>
+            <div className="stat">
+              <dt>jurisdictions</dt>
+              <dd>9</dd>
+            </div>
+            <div className="stat">
+              <dt>radar sources</dt>
+              <dd>{monitoringAvailable ? monitored : '—'}</dd>
+            </div>
+            <div className="stat">
+              <dt>NAJP 2025–30</dt>
+              <dd>$3.9b</dd>
+            </div>
+          </dl>
+        </div>
       </header>
+      <p className="page-intro">
+        Who funds, coordinates, delivers and studies legal help in Australia, and how money and
+        referrals move between them. Compiled {sydneyShortDate(COMPILED)}.
+      </p>
 
-      <dl className="stat-strip reveal reveal-1" aria-label="Sector snapshot">
-        <div className="stat">
-          <dt>organisations</dt>
-          <dd>{orgs.length}</dd>
-        </div>
-        <div className="stat">
-          <dt>offices mapped</dt>
-          <dd>{locations.locations.length}</dd>
-        </div>
-        <div className="stat">
-          <dt>jurisdictions</dt>
-          <dd>9</dd>
-        </div>
-        <div className="stat">
-          <dt>radar sources</dt>
-          <dd>{monitoringAvailable ? monitored : '—'}</dd>
-        </div>
-        <div className="stat">
-          <dt>NAJP 2025–30</dt>
-          <dd>$3.9b</dd>
-        </div>
-      </dl>
-
-      <section aria-label="Map and system" className="reveal reveal-2">
+      <section aria-label="Map and system" className="page-section">
         <SectorExplorer orgs={orgs} monitoringAvailable={monitoringAvailable} />
       </section>
 
-      <section aria-labelledby="sector-directory-title">
+      <section aria-labelledby="sector-directory-title" className="page-section">
         <h2 id="sector-directory-title" className="section-heading">
           Directory
         </h2>
@@ -89,7 +86,7 @@ export default async function SectorPage() {
         <SectorDirectory orgs={orgs} monitoringAvailable={monitoringAvailable} />
       </section>
 
-      <section aria-label="The National Access to Justice Partnership">
+      <section aria-label="The National Access to Justice Partnership" className="page-section">
         <h2 className="section-heading">The funding agreement</h2>
         <div
           className="table-wrap"
@@ -136,7 +133,7 @@ export default async function SectorPage() {
         </p>
       </section>
 
-      <section aria-label="Method" className="sector-method">
+      <section aria-label="Method" className="page-section sector-method">
         <h2 className="section-heading">Method</h2>
         <p className="section-intro">
           Compiled {sydneyShortDate(COMPILED)} from published member and service directories: National Legal Aid,
@@ -169,6 +166,6 @@ export default async function SectorPage() {
           );
         })}
       </section>
-    </div>
+    </>
   );
 }

@@ -54,12 +54,11 @@ function StatusCell({ state }: { state: SourceHealthState }) {
   );
 }
 
-/** Field label first, missing count last: a ledger of gaps, not a chart. */
 function CompletenessRow({ field, missing }: { field: string; missing: number }) {
   return (
     <div className="completeness-row">
       <dt>{field}</dt>
-      <dd className={missing === 0 ? 'cell-mono cell-quiet' : 'cell-mono cell-gap'}>
+      <dd className={missing === 0 ? 'cell-quiet' : 'cell-gap'}>
         {missing === 0 ? 'All present' : `${missing} missing`}
       </dd>
     </div>
@@ -76,47 +75,47 @@ export default async function Health() {
   const ok = rows.length - failed - never - overdue - retired;
 
   return (
-    <div className="container page">
-      <header className="page-head reveal">
-        <p className="page-eyebrow">Collection</p>
-        <h1 className="page-title">Source health</h1>
-        <p className="page-intro">
-          The most recent collection run for every active source. Failures are listed first, and a
-          source that fails keeps its last error so the cause is visible without opening the logs. A
-          source with no successful run for more than three days counts as overdue; the collector
-          runs daily, so one missed run stays within the limit. Retired sources are no longer
-          collected and are listed last.
-        </p>
+    <>
+      <header className="page-bar">
+        <div className="page-bar-title">
+          <h1>Source health</h1>
+          <dl className="bar-stats">
+            <div className="stat">
+              <dt>active</dt>
+              <dd>{rows.length - retired}</dd>
+            </div>
+            <div className="stat">
+              <dt>reporting</dt>
+              <dd>{ok}</dd>
+            </div>
+            <div className={overdue > 0 ? 'stat stat-warn' : 'stat'}>
+              <dt>overdue</dt>
+              <dd>{overdue}</dd>
+            </div>
+            <div className={failed > 0 ? 'stat stat-fail' : 'stat'}>
+              <dt>failed</dt>
+              <dd>{failed}</dd>
+            </div>
+            <div className="stat">
+              <dt>never run</dt>
+              <dd>{never}</dd>
+            </div>
+          </dl>
+        </div>
       </header>
-
-      <dl className="stat-strip reveal reveal-1">
-        <div className="stat">
-          <dt>active sources</dt>
-          <dd>{rows.length - retired}</dd>
-        </div>
-        <div className="stat">
-          <dt>reporting</dt>
-          <dd>{ok}</dd>
-        </div>
-        <div className={overdue > 0 ? 'stat stat-flag stat-warn' : 'stat'}>
-          <dt>overdue</dt>
-          <dd>{overdue}</dd>
-        </div>
-        <div className={failed > 0 ? 'stat stat-flag stat-fail' : 'stat'}>
-          <dt>failed</dt>
-          <dd>{failed}</dd>
-        </div>
-        <div className="stat">
-          <dt>never run</dt>
-          <dd>{never}</dd>
-        </div>
-      </dl>
+      <p className="page-intro">
+        The most recent collection run for every active source. Failures are listed first, and a
+        source that fails keeps its last error so the cause is visible without opening the logs. A
+        source with no successful run for more than three days counts as overdue; the collector
+        runs daily, so one missed run stays within the limit. Retired sources are no longer
+        collected and are listed last.
+      </p>
 
       <p className="table-scroll-hint" id="health-scroll-hint">
         Scroll horizontally to view all columns.
       </p>
       <div
-        className="table-wrap health-table reveal reveal-2"
+        className="table-wrap health-table"
         role="region"
         aria-label="Source health, scrollable"
         aria-describedby="health-scroll-hint"
@@ -142,7 +141,7 @@ export default async function Health() {
                 <tr key={r.name} role="row" data-state={state}>
                   <th scope="row" role="rowheader">{r.name}</th>
                   <td role="cell" data-label="Method" className="cell-method">{fetchMethodLabel(r.fetch_method)}</td>
-                  <td role="cell" data-label="Last run" className="cell-mono cell-run">
+                  <td role="cell" data-label="Last run" className="cell-run">
                     {r.next_run_at
                       ? auDate(new Date(r.next_run_at), {
                           timeZone: 'Australia/Sydney',
@@ -158,8 +157,8 @@ export default async function Health() {
                   <td role="cell" data-label="Status" className="cell-status">
                     <StatusCell state={state} />
                   </td>
-                  <td role="cell" data-label="Found" className="cell-mono cell-num">{r.items_found ?? '—'}</td>
-                  <td role="cell" data-label="New" className="cell-mono cell-num">{r.items_new ?? '—'}</td>
+                  <td role="cell" data-label="Found" className="cell-num">{r.items_found ?? '—'}</td>
+                  <td role="cell" data-label="New" className="cell-num">{r.items_new ?? '—'}</td>
                   <td role="cell" data-label="Error" className="cell-error">
                     {sourceErrorLabel(r.error) || '—'}
                   </td>
@@ -170,9 +169,9 @@ export default async function Health() {
         </table>
       </div>
 
-      <section className="completeness reveal reveal-3" aria-labelledby="completeness-heading">
-        <h2 id="completeness-heading" className="section-title">Record completeness</h2>
-        <p className="page-intro">
+      <section className="completeness" aria-labelledby="completeness-heading">
+        <h2 id="completeness-heading" className="list-heading">Record completeness</h2>
+        <p className="list-note">
           {completeness.total} relevant{' '}
           {completeness.total === 1 ? 'record' : 'records'} collected. Counts below are
           computed by the database, so each field is measured against the same set. This
@@ -188,6 +187,6 @@ export default async function Health() {
           ))}
         </dl>
       </section>
-    </div>
+    </>
   );
 }

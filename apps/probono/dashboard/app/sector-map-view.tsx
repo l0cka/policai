@@ -203,10 +203,10 @@ export default function SectorMapView({
 
     const addOverlays = () => {
       const theme = themeNow();
-      const halo = theme === 'dark' ? '#10141b' : '#faf8f2';
-      const ink = theme === 'dark' ? '#edf2f7' : '#10213a';
+      const halo = theme === 'dark' ? '#131517' : '#ffffff';
+      const ink = theme === 'dark' ? '#e6e8ea' : '#17191c';
       const trust = theme === 'dark' ? '#65d2b4' : '#146b5a';
-      const muted = theme === 'dark' ? '#a7b2c3' : '#526176';
+      const muted = theme === 'dark' ? '#9aa0a6' : '#4a5159';
       const categoryColor = categoryMatch();
 
       map.addSource('states', { type: 'geojson', data: '/data/australia-states.geojson' });

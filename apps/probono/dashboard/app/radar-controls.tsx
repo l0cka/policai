@@ -2,28 +2,39 @@ import Link from 'next/link';
 import { STREAMS, radarHref, type RadarState, type radarPage } from '../lib/radar-state';
 import { ArrowRight, Flag, Search } from './icons';
 
-/** The home hero already has a search box, so the feed's own appears only once results are filtered or paged. */
-export function RadarControls({ state, showSearch }: { state: RadarState; showSearch: boolean }) {
+const SEARCH_COPY = {
+  landing: { id: 'hero-search', form: 'Search the radar', label: 'Search the radar', button: 'Search the radar' },
+  research: { id: 'feed-search', form: 'Search radar results', label: 'Search signals, sources or topics', button: 'Search' },
+};
+
+export function RadarSearch({ state, research }: { state: RadarState; research: boolean }) {
+  const copy = SEARCH_COPY[research ? 'research' : 'landing'];
+  return (
+    <form action="/#radar-feed" method="get" className="radar-search" role="search" aria-label={copy.form}>
+      {state.stream ? <input type="hidden" name="stream" value={state.stream} /> : null}
+      {state.opp ? <input type="hidden" name="opp" value="1" /> : null}
+      {state.filtered ? <input type="hidden" name="filtered" value="1" /> : null}
+      <label htmlFor={copy.id} className="sr-only">{copy.label}</label>
+      <Search />
+      <input key={state.q ?? ''} id={copy.id} type="search" name="q" maxLength={300} placeholder="Search signals or sources" defaultValue={state.q ?? ''} />
+      <button type="submit" className="button">{copy.button}</button>
+    </form>
+  );
+}
+
+export function RadarFilters({ state }: { state: RadarState }) {
   const filtered = Boolean(state.q || state.stream || state.opp || state.filtered);
   return (
     <div className="radar-controls">
-      {showSearch ? (
-        <form action="/#radar-feed" method="get" className="radar-search" role="search" aria-label="Search radar results">
-          {state.stream ? <input type="hidden" name="stream" value={state.stream} /> : null}
-          {state.opp ? <input type="hidden" name="opp" value="1" /> : null}
-          {state.filtered ? <input type="hidden" name="filtered" value="1" /> : null}
-          <label htmlFor="feed-search">Search signals, sources or topics</label>
-          <div className="radar-search-row">
-            <input key={state.q ?? ''} id="feed-search" type="search" name="q" maxLength={300} placeholder="For example, legal assistance or a source name" defaultValue={state.q ?? ''} />
-            <button type="submit" className="button-quiet"><Search /> Search</button>
-          </div>
-        </form>
-      ) : null}
       <nav className="filters" aria-label="Radar filters">
         <Link href={radarHref(state, { stream: undefined })} className={!state.stream ? 'active' : ''} aria-current={!state.stream ? 'true' : undefined}>All</Link>
-        {Object.entries(STREAMS).map(([key, label]) => (
-          <Link key={key} href={radarHref(state, { stream: key })} className={state.stream === key ? 'active' : ''} aria-current={state.stream === key ? 'true' : undefined}>{label}</Link>
+        {Object.keys(STREAMS).map((key) => (
+          <Link key={key} href={radarHref(state, { stream: key })} className={state.stream === key ? 'active' : ''} aria-current={state.stream === key ? 'true' : undefined}>
+            <span className="filter-dot" style={{ background: `var(--s-${key})` }} aria-hidden="true" />
+            {STREAMS[key]}
+          </Link>
         ))}
+        <span className="filters-sep" aria-hidden="true" />
         <Link href={radarHref(state, { opp: state.opp ? undefined : '1' })} className={state.opp ? 'active' : ''} aria-current={state.opp ? 'true' : undefined}><Flag /> Opportunities</Link>
         <Link href={radarHref(state, { filtered: state.filtered ? undefined : '1' })} className={state.filtered ? 'active' : ''} aria-current={state.filtered ? 'true' : undefined} title="Items the enrichment agent screened out as not radar material">Screened out<span className="sr-only"> — items the enrichment agent screened out as not radar material</span></Link>
       </nav>

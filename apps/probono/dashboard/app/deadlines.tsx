@@ -164,7 +164,7 @@ export function DeadlineTimeline({ rows }: { rows: DeadlineCard[] }) {
   if (!rows.length) {
     return (
       <div className="empty-state">
-        <p className="section-title">Nothing closing</p>
+        <p className="empty-title">Nothing closing</p>
         <p>No open closing dates have been extracted from the sources yet.</p>
       </div>
     );

@@ -1,76 +1,112 @@
-# A2J Editorial index 02
+# A2J design rules
 
-The dashboard adopts the approved Policai paper/forest identity without sharing
-its runtime or data model. Arial handles interface/body text; Georgia handles
-editorial headings; monospace is reserved for metadata. The companion mark is
-an inline, decorative SVG with the A2J edition label and an accessible home link.
+Policai A2J follows the app direction in
+[`docs/design-direction.md`](../../../docs/design-direction.md): a sidebar shell,
+neutral surfaces, one green accent and Inter for every interface role. It shares
+tokens with Policai, not code or data. Inter is self-hosted: `next/font/local` in
+`app/layout.tsx` reads the Latin variable file from the
+`@fontsource-variable/inter` package at build time and sets `--font-inter`, which
+the shared `--font-sans` reads. Nothing is set in uppercase or tracked mono; weight
+and size carry the hierarchy (600 titles, 500 labels, 400 text).
 
 `app/globals.css` is the dashboard's only stylesheet. It imports the shared
-tokens from `app/design-tokens.css` and declares each rule once: there is no
-second layer that overrides it, so a selector's block in `globals.css` is what
-the browser applies. The rules behind the editorial shell are:
-
-- Results come before context. `.radar-register .rail` keeps `order: 0`, so the
-  visual order and the keyboard order match.
-- The signal network panel is dark green in both themes, so its text and SVG
-  labels use fixed light colours and not the page foreground.
-- Every control is at least 44px, as on Policai.
-- Each view has one filled primary button. The feed's Search button is the
-  outlined quiet style.
-- The hero search shows the shared focus ring on `:focus-visible` only, so a
-  mouse click stays quiet. Its `:focus` rule sets no outline.
-- Dates outside the dateline use interface text ("20 Oct 2026"), as on Policai.
-
-The signal network
-is still source-linked and uses the same data, now behind a native keyboard
-operable disclosure. Mobile results precede secondary collection/deadline context.
-Navigation, deadline queries, stream/search/opportunity/screened-out filters,
-source provenance, dates, sector research and theme storage are unchanged. Escape
-now returns focus from the mobile menu to its trigger.
+tokens from `app/design-tokens.css` and declares A2J-only values after them:
+`--sidebar-width`, `--topbar-height`, `--control-height`, the stream colours
+`--s-*` and the sector category colours `--cat-*`. Stream colours are data
+colours: they fill the dot on a row and on its filter, and the row also names
+its stream in a chip, so colour is never the only cue.
 
 ## Shell
 
-The header, navigation, footer and 404 page follow Policai's shell. The two
-apps share no code, so each value is repeated here; change both sites together.
-
+- **Sidebar.** From 1024px a fixed 15rem sidebar on `--chrome`
+  (`aside[aria-label="Site"]`, `app/nav.tsx`) holds the wordmark, the Radar
+  (Feed, This week, Deadlines) and Reference (Sector, Source health) groups,
+  the "Policai register" link, the status link and the theme toggle. The content
+  sits in `.panel` on `--background`, inset 0.5rem with a border and a 10px
+  radius, as on Policai.
+- **Top bar.** Below 1024px a 3.5rem sticky `.topbar` replaces the sidebar,
+  with the wordmark, the status link and the menu button. The menu sheet stays
+  mounted and carries `hidden` while closed, so the button's `aria-controls`
+  always names an element. Escape and tabbing out of the sheet close it; Escape
+  returns focus to the button.
+- **Page bar.** Every page opens with `.page-bar`: a 15px/600 `h1`, a muted
+  count or a `dl.bar-stats` of inline counts, and the page's controls on the
+  right. Each `.stat` keeps `dt` before `dd` in the markup and shows the number
+  first with `flex-direction: row-reverse`. Longer context sits under the bar in
+  `.page-intro`.
 - **Status link.** `headerStatus()` in `lib/health-data.ts` returns the words
-  beside the header dot: "Sources reached" when every active source returned
-  on its last run, "N of M sources not reached" when some failed, are overdue
-  or have never run, "No active sources", and "Status unavailable" when the
-  database cannot be read. When the last successful run is more than 36 hours
-  old, "Last collected <date>" (Sydney date) replaces the others. The layout
-  renders per request, so the server decides staleness. The dot is `--trust`
-  when healthy and `--caution` otherwise, in `--type-floor` mono. The link's
-  accessible name starts with the visible words. Below 640px a healthy label
-  is hidden and any other label wraps within 7.5rem; below 360px only the dot
-  shows.
-- **Breakpoints.** The primary nav and the bar height change together at
-  1024px. Below it the menu button opens a full-width sheet under the bar.
-  The sheet stays mounted and carries `hidden` while closed, so the button's
-  `aria-controls` always names an element.
-- **Theme toggle.** Three copies, each a 44px radiogroup with its own name:
-  "Colour theme" in the footer, "Colour theme, menu" in the mobile sheet and
-  "Colour theme, header" in the header from 1280px, the first width where it
-  fits beside the nav and the longest status label.
+  beside the dot: "Sources reached" when every active source returned on its
+  last run, "N of M sources not reached" when some failed, are overdue or have
+  never run, "No active sources", and "Status unavailable" when the database
+  cannot be read. When the last successful run is more than 36 hours old,
+  "Last collected <date>" (Sydney date) replaces the others. The layout renders
+  per request, so the server decides staleness. The dot is `--trust` when
+  healthy and `--caution` otherwise. The link's accessible name starts with the
+  visible words. In the top bar below 640px a healthy label is hidden and any
+  other label wraps within 7.5rem; below 360px only the dot shows.
+- **Theme toggle.** Three copies, each a radiogroup with its own name:
+  "Colour theme, header" in the sidebar, "Colour theme, menu" in the menu sheet
+  and "Colour theme" in the footer.
 - **Links to Policai.** `policai.org` links open in the same tab, as Policai's
-  link to A2J does; the header link carries the arrow. Only GitHub opens a
-  new tab.
-- **Footer.** `--rule-heavy` top rule, a one-to-two grid from 1024px, and 6rem
-  of bottom padding so the fixed "Scroll to top" button
-  (`app/back-to-top.tsx`, shown after 300px of scroll) never covers a link.
-- **Titles.** "Page · Policai A2J", the separator Policai uses.
-- **404.** One column, 42rem wide, with Policai's spacing.
+  link to A2J does. Only GitHub opens a new tab.
+- **Footer.** Inside the panel, a one-to-two grid from 1024px, with 6rem of
+  bottom padding so the fixed "Scroll to top" button (`app/back-to-top.tsx`,
+  shown after 300px of scroll) never covers a link.
+- **Titles and canonicals.** Titles read "Page · Policai A2J". The site answers
+  on a2j.policai.org and on probono.policai.org from before the rename, so each
+  page sets a canonical; `alternates.canonical: './'` resolves against
+  `metadataBase` and the current path, so every page names itself rather than
+  the home page. The favicon is `app/favicon.ico`, Policai's own mark.
+- **Share image and map labels.** `app/opengraph-image.tsx` (and
+  `twitter-image.tsx`, which re-exports it) and the label colours in
+  `addOverlays()` in `app/sector-map-view.tsx` cannot read CSS variables. They
+  hard-code the `--chrome`, `--foreground`, `--muted-foreground`, `--trust` and
+  `--primary` values from `design/tokens.css`; change them with the tokens.
+
+## Rows
+
+- **Signals.** `app/signal-row.tsx` renders one row on the feed and on
+  `/this-week`: stream dot, title (to the source, new tab) with the source name
+  beside it, a second line with the summary or the opportunity reason, the
+  stream chip and the date on the right. Rows are about 44px and one or two
+  lines; below 720px the title wraps and the chip moves under the date.
+- **Feed.** The radar is GET forms and links only: search, stream, opportunity
+  and screened-out filters, and pagination work without JavaScript. The page
+  bar carries the search; the filter strip sits under it. Results come before
+  the rail in the markup, so the visual order and the keyboard order match;
+  from 1280px the rail is a 20rem column on the right. The signal network is a
+  native disclosure under the list on the unfiltered feed only.
+- **Deadlines.** Closing dates group by week (Monday to Sunday) under the
+  eight-week strip; each strip bar jumps to its week, and week headings clear
+  the sticky top bar. The sector calendar and recently closed lists use the
+  same row grammar without urgency colour, and keep the precision the source
+  gave ("Sep 2026", never an invented day).
+- **Sector.** The reference is file-backed and renders without Postgres in a
+  local checkout; production still fails loudly if a configured database cannot
+  be queried. The directory is two-line rows that open in place.
+- **Diagram and map.** The diagram scrolls inside its own frame rather than
+  shrinking, so its labels stay readable and the page never scrolls sideways.
+  Its type sizes are viewBox units against a 1440-unit width, and the SVG keeps
+  a 1320px floor.
+  MapLibre's canvas takes keyboard focus for panning, so the frame shows the
+  focus ring. The attribution strip uses the theme surface so its links keep
+  their contrast in dark mode. Signal-network ribbon width is data (the signal
+  count on a shared scale), so it scales with the drawing; the residual source
+  node is dashed because it aggregates many sources.
 
 ## Controls
 
-- **Search inputs.** The hero, feed and sector directory inputs share one rule
-  for border, `--radius-control`, background and a `--touch-target` minimum
-  height. Each input's own rule sets only its size and padding. Focus changes
-  the border colour, and keyboard focus adds the shared outline. No input
-  draws a `box-shadow` ring.
+- **Size.** Controls are 32 to 36px (`--control-height`) and grow to
+  `--touch-target` (44px) on coarse pointers.
+- **Search inputs.** The feed and sector directory inputs share one rule for
+  border, `--radius-control`, background and minimum height. Each input's own
+  rule sets only its size and padding. Focus changes the border colour, and
+  keyboard focus adds the shared outline; the `:focus` rule sets no outline. No
+  input draws a `box-shadow` ring.
 - **Selected state.** The selected sector tab, the pressed relationship chip
   and the checked theme option use `--selected-bg`, `--selected-fg` and
-  `--selected-border`, the fill Policai uses. Status colours are for statuses.
+  `--selected-border`. A selected filter or navigation item uses a neutral
+  8% foreground fill. Status colours are for statuses.
   The provider category chips keep a tinted fill, because a solid fill would
   hide the Legal Aid dot.
 - **Theme toggle keys.** Arrow keys move to the next or previous option and
@@ -83,7 +119,8 @@ apps share no code, so each value is repeated here; change both sites together.
   `transition: none`: under `prefers-reduced-motion` every element has a
   0.01ms transition, and a reused probe would otherwise return the previous
   colour. Community Legal Centres use `--caution`, which meets AA on the
-  light page.
+  light page. On touch screens small map chips keep their look and an
+  invisible extension brings the hit area to 44px.
 - **Missing map images.** The OpenFreeMap styles name icons their sprite does
   not hold. `setMissingStyleImageResolver` gives each a transparent 1px image,
   so MapLibre logs no warning. A `styleimagemissing` listener cannot do this:
@@ -92,8 +129,11 @@ apps share no code, so each value is repeated here; change both sites together.
 ## Theme init
 
 `app/theme-init.ts` is a plain module that holds the theme storage key and the
-static init script. The root layout renders the script in `<head>`, so a stored
-light or dark choice applies before first paint. `app/theme-toggle.tsx` reads
+static init script, a developer-authored string with no interpolated input. The
+root layout renders it in `<head>`, so a stored light or dark choice applies
+before first paint and the page never flashes the system theme. Every colour is
+declared once with `light-dark()`; a stored choice sets `data-theme` on `<html>`,
+which pins `color-scheme`, and with no choice the system preference applies. `app/theme-toggle.tsx` reads
 the key from it. A server module imports only components from a `'use client'`
 module: any other value becomes a client reference, and one inside `<head>` can
 fail hydration with React #418. `test/client-boundary.test.mjs` (in
@@ -173,9 +213,10 @@ and are unit-tested by `test/deadline-model.test.mjs`.
 
 ## Evidence and integration boundary
 
-Executed evidence: `/home/l0cka/Reports/2026-09-22-a2j-editorial-index/`.
-See `RESULT.md` there for actual results and residual checks; this document does
-not imply a deployment or accessibility certification.
+Executed evidence: `/home/l0cka/Reports/2026-09-22-a2j-editorial-index/` for the
+editorial index, and `/home/l0cka/Reports/2026-12-03-policai-redesign/a2j/` for
+the 2026-12 app shell. This document does not imply a deployment or
+accessibility certification.
 
 Base: `c53d782724372ad7c7647fc24574170fb56af7b2`, fetched `origin/main`.
 Development worktree: `/home/l0cka/Work/Argus/src/policai-a2j-editorial-index`.
