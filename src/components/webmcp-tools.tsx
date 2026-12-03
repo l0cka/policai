@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
+import { CLAUSE_KINDS } from '@/lib/chunks/types';
 import { STATE_JURISDICTIONS } from '@/lib/rule-finder/questions';
-import { AUDIENCES } from '@/lib/rule-finder/scope';
+import { AUDIENCES, LEGAL_FORCES } from '@/lib/rule-finder/scope';
 import {
   COURT_REQUIREMENT_MODALITIES,
   JURISDICTIONS,
@@ -373,6 +374,71 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           options?.signal,
         );
         return { groups };
+      },
+    },
+    {
+      name: 'search_clauses',
+      title: 'Search Australian AI policy clauses and sections',
+      description:
+        'Search semantic and pinpointed clauses across verified Australian AI policies, legislation, practice notes, and frameworks. Returns excerpts or verbatim text (per source licence), locators, citations, and SHA-256 hashes.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          query: {
+            type: 'string',
+            minLength: 1,
+            maxLength: 300,
+            description: 'Natural-language legal question, topic, or pinpoint (e.g. "NSW court affidavit AI" or "APP 1.7 automated decisions").',
+          },
+          jurisdiction: { type: 'string', enum: [...JURISDICTIONS] },
+          type: { type: 'string', enum: [...POLICY_TYPES] },
+          legalForce: {
+            type: 'string',
+            enum: LEGAL_FORCES.map(({ key }) => key),
+          },
+          clauseKind: { type: 'string', enum: [...CLAUSE_KINDS] },
+          policyId: { type: 'string', maxLength: 200 },
+          limit: { type: 'integer', minimum: 1, maximum: 30, default: 10 },
+        },
+        required: ['query'],
+        additionalProperties: false,
+      },
+      annotations: { readOnlyHint: true, untrustedContentHint: true },
+      execute: async (input, options) => {
+        assertAllowedKeys(input, [
+          'query',
+          'jurisdiction',
+          'type',
+          'legalForce',
+          'clauseKind',
+          'policyId',
+          'limit',
+        ]);
+        const query = optionalString(input, 'query', 300);
+        if (!query) throw new TypeError('query must be a non-empty string');
+        const params = new URLSearchParams({ q: query });
+        const filters = {
+          jurisdiction: optionalEnum(input, 'jurisdiction', JURISDICTIONS),
+          type: optionalEnum(input, 'type', POLICY_TYPES),
+          legalForce: optionalEnum(
+            input,
+            'legalForce',
+            LEGAL_FORCES.map(({ key }) => key),
+          ),
+          clauseKind: optionalEnum(input, 'clauseKind', CLAUSE_KINDS),
+          policyId: optionalString(input, 'policyId', 200),
+        };
+        for (const [key, value] of Object.entries(filters)) {
+          if (value) params.set(key, value);
+        }
+        params.set('limit', String(optionalInteger(input, 'limit', 1, 30) ?? 10));
+
+        const clauses = await fetchApi<unknown[]>(
+          `/api/search/clauses?${params}`,
+          fetchImpl,
+          options?.signal,
+        );
+        return { total: clauses.length, clauses };
       },
     },
   ];

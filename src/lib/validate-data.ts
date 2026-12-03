@@ -74,6 +74,11 @@ export {
 export { validatePolicyFrameworkArtifact } from '@/lib/validate/dta-framework';
 export { validateBodies, validateRuleScopes, validateSiteReuse } from './validate/coverage';
 export { validateObligations } from './validate/obligations';
+export {
+  validateChunkDiffs,
+  validateChunkReuseOverrides,
+  validateChunksManifest,
+} from './validate/chunks';
 
 export interface SourceReviewTargets {
   policies: readonly Policy[];

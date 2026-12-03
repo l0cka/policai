@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   ArrowRight,
   Check,
@@ -9,6 +9,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  FileCode2,
   FileText,
   Link2,
 } from 'lucide-react';
@@ -21,6 +22,10 @@ import {
   type Policy,
   type ShownCourtRequirement,
 } from '@/types';
+import { CopyTextButton } from '@/components/copy-text-button';
+import { citeRecord } from '@/lib/cite';
+import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/labels';
+import type { PolicyChunkBundle } from '@/lib/chunks/types';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { parseSourceUrl } from '@/lib/source-url';
 import { reuseLabel, type SiteReuse } from '@/lib/watch-coverage/site-reuse';
@@ -37,11 +42,12 @@ import { splitSummaryBlocks } from '@/lib/summary-blocks';
 import { cn } from '@/lib/utils';
 import { sydneyShortDate } from '@/lib/au-date';
 
-type TabId = 'overview' | 'requirements' | 'content';
+type TabId = 'overview' | 'requirements' | 'clauses' | 'content';
 
 const tabs: Array<{ id: TabId; label: string }> = [
   { id: 'overview', label: 'Overview' },
   { id: 'requirements', label: 'Key requirements' },
+  { id: 'clauses', label: 'Clauses & sections' },
   { id: 'content', label: 'Full text' },
 ];
 
@@ -132,19 +138,23 @@ function CopyLinkButton() {
 
 export function PolicyDetailTabs({
   policy,
+  chunkBundle,
   progress,
   related,
   courtRequirements = [],
   sourceReuse,
 }: {
   policy: Policy;
+  chunkBundle?: PolicyChunkBundle;
   progress?: ReactNode;
   related?: ReactNode;
   courtRequirements?: ShownCourtRequirement[];
   sourceReuse?: Extract<SiteReuse, { status: 'stated' }>;
 }) {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const [highlightedAnchor, setHighlightedAnchor] = useState<string | null>(null);
   const requirements = useMemo(() => getRequirements(policy), [policy]);
+  const baseCitation = useMemo(() => citeRecord(policy).citation, [policy]);
   const primaryDate = getPrimaryPolicyDate(policy);
   const instrumentDates = policy.dates.filter((date) => !isDeadlineDateType(date.type));
   const deadlineDates = policy.dates.filter((date) => isDeadlineDateType(date.type));
@@ -152,6 +162,23 @@ export function PolicyDetailTabs({
     ? parseSourceUrl(policy.sourceUrl).hostname.replace(/^www\./, '')
     : null;
   const priorBody = retainedPriorBody(policyPriorBodies, policy.id);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const activateFromHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith('#chunk-')) return;
+      const slug = decodeURIComponent(hash.slice('#chunk-'.length));
+      setActiveTab('clauses');
+      setHighlightedAnchor(slug);
+      window.requestAnimationFrame(() => {
+        document.getElementById(`chunk-${slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    };
+    activateFromHash();
+    window.addEventListener('hashchange', activateFromHash);
+    return () => window.removeEventListener('hashchange', activateFromHash);
+  }, []);
 
   const downloadPolicy = () => {
     const blob = new Blob([JSON.stringify(policy, null, 2)], {
@@ -238,6 +265,20 @@ export function PolicyDetailTabs({
                   <FileText className="h-4 w-4" />
                   Markdown with sources
                 </a>
+                <a
+                  href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
+                >
+                  <FileCode2 className="h-4 w-4" />
+                  Clauses (JSON)
+                </a>
+                <a
+                  href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
+                >
+                  <FileCode2 className="h-4 w-4" />
+                  Clauses (JSONL)
+                </a>
               </div>
             </details>
           </div>
@@ -263,6 +304,11 @@ export function PolicyDetailTabs({
                   )}
                 >
                   {tab.label}
+                  {tab.id === 'clauses' && chunkBundle ? (
+                    <span className="ml-1.5 rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular">
+                      {chunkBundle.chunkCount}
+                    </span>
+                  ) : null}
                 </button>
               ))}
             </div>
@@ -313,6 +359,151 @@ export function PolicyDetailTabs({
                   </li>
                 ))}
               </ol>
+            </div>
+          ) : null}
+
+          {activeTab === 'clauses' ? (
+            <div className="py-6">
+              {chunkBundle && chunkBundle.chunks.length > 0 ? (
+                <div className="max-w-4xl space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)] px-4 py-3 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium text-foreground">
+                        {chunkBundle.chunkCount} {chunkBundle.chunkCount === 1 ? 'indexed clause' : 'indexed clauses'}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="rounded border border-border bg-background px-1.5 py-0.5 font-medium text-foreground">
+                        {getReproductionTierLabel(chunkBundle.reproductionTier)}
+                      </span>
+                      <span>{chunkBundle.licenceLabel}</span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
+                        className="font-medium text-primary hover:underline"
+                      >
+                        JSON
+                      </a>
+                      <span aria-hidden="true">·</span>
+                      <a
+                        href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
+                        className="font-medium text-primary hover:underline"
+                      >
+                        JSONL
+                      </a>
+                      <span aria-hidden="true">·</span>
+                      <a
+                        href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=md`}
+                        className="font-medium text-primary hover:underline"
+                      >
+                        Markdown
+                      </a>
+                    </div>
+                  </div>
+
+                  {chunkBundle.chunks.length > 1 ? (
+                    <nav aria-label="Instrument outline" className="rounded-lg border border-border p-4">
+                      <h2 className="label-caps text-muted-foreground">Section outline</h2>
+                      <ol className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                        {chunkBundle.chunks.map((chunk) => (
+                          <li key={chunk.id}>
+                            <a
+                              href={`#chunk-${encodeURIComponent(chunk.anchorSlug)}`}
+                              onClick={() => setHighlightedAnchor(chunk.anchorSlug)}
+                              className="inline-flex min-h-8 items-center gap-2 text-xs text-foreground hover:text-primary hover:underline"
+                            >
+                              <span className="font-mono text-[11px] text-muted-foreground tabular">
+                                {String(chunk.sequence).padStart(2, '0')}
+                              </span>
+                              <span className="truncate font-medium">{chunk.locator}</span>
+                              <span className="shrink-0 text-[11px] text-muted-foreground">
+                                ({getClauseKindLabel(chunk.clauseKind)})
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </nav>
+                  ) : null}
+
+                  <ol className="divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
+                    {chunkBundle.chunks.map((chunk) => {
+                      const pinpointCitation = `${baseCitation}, ${chunk.locator}`;
+                      const isTargeted = highlightedAnchor === chunk.anchorSlug;
+                      const bodyText =
+                        chunk.reproductionTier === 'verbatim_full' && chunk.text
+                          ? chunk.text
+                          : chunk.excerpt;
+                      return (
+                        <li
+                          key={chunk.id}
+                          id={`chunk-${chunk.anchorSlug}`}
+                          className={cn(
+                            'scroll-mt-20 py-5 transition-colors',
+                            isTargeted && 'rounded-md bg-[var(--row-hover)]/70 px-3',
+                          )}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2 text-xs">
+                              <span className="font-mono text-[11px] text-muted-foreground tabular">
+                                {String(chunk.sequence).padStart(2, '0')}
+                              </span>
+                              <h3 className="font-semibold text-foreground">{chunk.locator}</h3>
+                              <span className="rounded border border-border bg-muted/40 px-1.5 py-0.5 text-[11px] font-medium text-foreground">
+                                {getClauseKindLabel(chunk.clauseKind)}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span
+                                className="font-mono text-[11px] text-muted-foreground"
+                                title={`Chunk SHA-256: ${chunk.chunkHash}`}
+                              >
+                                sha256:{chunk.chunkHash.slice(0, 10)}
+                              </span>
+                              <CopyTextButton
+                                text={pinpointCitation}
+                                label={`Copy AGLC4 citation for ${chunk.locator}`}
+                              />
+                            </div>
+                          </div>
+
+                          {chunk.headingPath.length > 0 ? (
+                            <p className="mt-1 text-xs text-muted-foreground">
+                              {chunk.headingPath.join(' › ')}
+                            </p>
+                          ) : null}
+
+                          <div className="mt-3 max-w-[70ch] whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-foreground/90 [overflow-wrap:anywhere]">
+                            {bodyText}
+                          </div>
+
+                          {chunk.reproductionTier === 'pinpoint_excerpt' ? (
+                            <p className="mt-2.5 text-xs text-muted-foreground">
+                              Bounded pinpoint excerpt ({chunk.licenceLabel}).{' '}
+                              {chunk.sourceUrl ? (
+                                <a
+                                  href={chunk.sourceUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-medium text-primary underline underline-offset-4 hover:no-underline"
+                                >
+                                  Read the full clause at the official source
+                                </a>
+                              ) : null}
+                            </p>
+                          ) : null}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              ) : (
+                <EmptyState
+                  icon={FileText}
+                  title="No indexed clauses yet"
+                  description="Clause-level indexing is not yet available for this record."
+                />
+              )}
             </div>
           ) : null}
 

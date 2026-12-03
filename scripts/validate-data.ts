@@ -52,6 +52,9 @@ import {
   validateLegislativeTimelineOverlap,
   validateTimeline,
   validateBodies,
+  validateChunkDiffs,
+  validateChunkReuseOverrides,
+  validateChunksManifest,
   validateSiteReuse,
   validateRuleScopes,
   validateWatchSources,
@@ -156,6 +159,9 @@ async function main() {
     siteReuse,
     ruleScopes,
     obligations,
+    chunkReuseOverrides,
+    chunksManifest,
+    chunkDiffs,
     reconfirmations,
   ] = await Promise.all([
       readJsonFile<Policy[]>(
@@ -222,6 +228,9 @@ async function main() {
       readJsonFile<unknown>(path.join(STATE_DIR, 'site-reuse.json'), null),
       readJsonFile<unknown>(path.join(STATE_DIR, 'rule-scope.json'), null),
       readJsonFile<unknown>(path.join(STATE_DIR, 'obligations.json'), []),
+      readJsonFile<unknown>(path.join(STATE_DIR, 'chunk-reuse-overrides.json'), []),
+      readJsonFile<unknown>(path.join(STATE_DIR, 'chunks-manifest.json'), null),
+      readJsonFile<unknown>(path.join(STATE_DIR, 'chunk-diffs.json'), null),
       readJsonFile<ReconfirmLedger | null>(
         path.join(STATE_DIR, 'reconfirmations.json'),
         null,
@@ -283,6 +292,14 @@ async function main() {
     }),
     validateSiteReuse(siteReuse, bodies),
     validateRuleScopes(ruleScopes, policies),
+    validateChunkReuseOverrides(chunkReuseOverrides, policies),
+    validateChunksManifest(
+      chunksManifest,
+      policies,
+      Array.isArray(siteReuse) ? siteReuse : [],
+      Array.isArray(chunkReuseOverrides) ? chunkReuseOverrides : [],
+    ),
+    validateChunkDiffs(chunkDiffs, policies),
     validateReconfirmLedger(reconfirmations, {
       policy: policies,
       timeline,

@@ -1,0 +1,167 @@
+import { describe, expect, it } from 'vitest';
+import type { Host } from '@/lib/pipeline/host';
+import type { SiteReuse } from '@/lib/watch-coverage/site-reuse';
+import type { CourtRequirement, Policy } from '@/types';
+import { fuseReciprocalRank, searchPolicyClauses } from './search';
+
+const POLICIES: Policy[] = [
+  {
+    id: 'nsw-supreme-court-sc-gen-23',
+    title: 'Practice Note SC Gen 23 — Use of Generative Artificial Intelligence',
+    description: 'Supreme Court of NSW practice note governing GenAI in proceedings.',
+    content: 'Generative AI must not be used to draft affidavits.',
+    jurisdiction: 'nsw',
+    type: 'practice_note',
+    status: 'active',
+    dates: [{ type: 'effective', date: '2025-02-03', precision: 'day', primary: true }],
+    agencies: ['Supreme Court of New South Wales'],
+    themes: ['courts-and-tribunals', 'generative-ai'],
+    tags: ['courts'],
+    sourceUrl: 'https://supremecourt.nsw.gov.au/sc-gen-23',
+    verification: {
+      status: 'verified',
+      method: 'manual',
+      checkedAt: '2026-11-01T00:00:00.000Z',
+      source: {
+        url: 'https://supremecourt.nsw.gov.au/sc-gen-23',
+        contentHash: 'a'.repeat(64),
+      },
+    },
+  } as unknown as Policy,
+  {
+    id: 'federal-privacy-act-app-1-7',
+    title: 'Privacy and Other Legislation Amendment Act 2024',
+    description: 'Introduces APP 1.7 automated decision-making transparency.',
+    content: 'APP 1.7 requires APP entities to include automated decision-making information in their privacy policy.',
+    jurisdiction: 'federal',
+    type: 'legislation',
+    status: 'active',
+    dates: [{ type: 'commenced', date: '2024-12-10', precision: 'day', primary: true }],
+    agencies: ['Office of the Australian Information Commissioner'],
+    themes: ['privacy-and-data'],
+    tags: ['privacy'],
+    sourceUrl: 'https://www.oaic.gov.au/app-1-7',
+    verification: {
+      status: 'verified',
+      method: 'manual',
+      checkedAt: '2026-11-01T00:00:00.000Z',
+      source: {
+        url: 'https://www.oaic.gov.au/app-1-7',
+        contentHash: 'b'.repeat(64),
+      },
+    },
+  } as unknown as Policy,
+];
+
+const COURT_REQS: CourtRequirement[] = [
+  {
+    id: 'sc-gen-23-affidavit',
+    policyId: 'nsw-supreme-court-sc-gen-23',
+    actor: 'Practitioners and litigants',
+    modality: 'must_not',
+    action: 'Use generative AI to generate the content of affidavits or witness statements.',
+    conditions: [],
+    exceptions: [],
+    topics: ['affidavits'],
+    source: {
+      url: 'https://supremecourt.nsw.gov.au/sc-gen-23',
+      contentHash: 'a'.repeat(64),
+      locator: 'Paragraph 9',
+      quote: 'Generative AI must not be used to generate the content of an affidavit or witness statement.',
+    },
+    extraction: {
+      method: 'manual',
+      extractedAt: '2026-11-01T00:00:00.000Z',
+      extractedBy: 'editor',
+    },
+    verification: {
+      status: 'verified',
+      reviewedAt: '2026-11-01T00:00:00.000Z',
+      reviewedBy: 'l0cka',
+    },
+  },
+];
+
+const SITE_REUSE: SiteReuse[] = [
+  {
+    host: 'www.oaic.gov.au' as Host,
+    status: 'stated',
+    terms: { kind: 'creative_commons', licence: 'CC-BY-4.0' as never },
+    termsUrl: 'https://www.oaic.gov.au/copyright',
+    checkedAt: '2026-10-22',
+  },
+];
+
+describe('searchPolicyClauses', () => {
+  it('finds exact pinpointed NSW court affidavit clauses in lexical mode and respects licence tiers', async () => {
+    const res = await searchPolicyClauses(
+      { q: 'NSW affidavit generative AI', jurisdiction: 'nsw' },
+      {
+        policies: POLICIES,
+        courtRequirements: COURT_REQS,
+        ruleScopes: [],
+        siteReuse: SITE_REUSE,
+        overrides: [],
+        bindings: {},
+      },
+    );
+
+    expect(res.mode).toBe('lexical');
+    expect(res.results.length).toBeGreaterThan(0);
+    expect(res.results[0].policyId).toBe('nsw-supreme-court-sc-gen-23');
+    expect(res.results[0].locator).toBe('Paragraph 9');
+    expect(res.results[0].reproductionTier).toBe('pinpoint_excerpt');
+    expect(res.results[0].text).toBeUndefined();
+  });
+
+  it('fuses Vectorize + R2 candidates via RRF and filters out withheld policies', async () => {
+    const res = await searchPolicyClauses(
+      { q: 'APP 1.7 automated decision privacy' },
+      {
+        policies: [POLICIES[1]],
+        courtRequirements: [],
+        ruleScopes: [],
+        siteReuse: SITE_REUSE,
+        overrides: [],
+        bindings: {
+          ai: {
+            run: async () => ({ data: [[0.1, 0.2, 0.3]] }),
+          },
+          vectorize: {
+            query: async () => ({
+              matches: [
+                {
+                  id: 'withheld-policy::s1',
+                  score: 0.99,
+                  metadata: { policyId: 'withheld-policy' },
+                },
+                {
+                  id: 'federal-privacy-act-app-1-7::overview',
+                  score: 0.91,
+                  metadata: { policyId: 'federal-privacy-act-app-1-7' },
+                },
+              ],
+            }),
+          },
+          r2: {
+            get: async () => null,
+          },
+        },
+      },
+    );
+
+    expect(res.mode).toBe('hybrid');
+    expect(res.results.map((r) => r.policyId)).toEqual([
+      'federal-privacy-act-app-1-7',
+    ]);
+    expect(res.results[0].reproductionTier).toBe('verbatim_full');
+    expect(res.results[0].text).toContain('APP 1.7');
+  });
+
+  it('computes reciprocal rank fusion monotonically', () => {
+    expect(fuseReciprocalRank(1, 1)).toBeGreaterThan(fuseReciprocalRank(1, 10));
+    expect(fuseReciprocalRank(1, undefined)).toBeGreaterThan(
+      fuseReciprocalRank(5, undefined),
+    );
+  });
+});

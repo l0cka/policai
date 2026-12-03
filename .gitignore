@@ -58,4 +58,5 @@ next-env.d.ts
 .env*.local
 /.open-next/
 /.wrangler/
+/.cache/
 .dev.vars

@@ -388,4 +388,86 @@ describe('SHA-256 regulatory drift engine and alerts', () => {
     expect(queries.some((sql) => sql.includes('INSERT INTO attestation_events'))).toBe(true);
     expect(queries.some((sql) => sql.includes('UPDATE drift_events'))).toBe(true);
   });
+
+  it('attaches matching catalog chunkDiffs and falls back when diff_summary_json column is not yet migrated', async () => {
+    const catalogWithDiff: AuditCatalog = {
+      ...CATALOG_V2,
+      chunkDiffs: {
+        'nsw-sc-gen-23': {
+          policyId: 'nsw-sc-gen-23',
+          previousSourceHash: 'c'.repeat(64),
+          newSourceHash: 'd'.repeat(64),
+          generatedAt: '2026-12-02T00:30:00.000Z',
+          added: [
+            {
+              locator: 'para 14A',
+              headingPath: ['Affidavits'],
+              newExcerpt: 'Practitioners must certify no GenAI altered witness evidence.',
+            },
+          ],
+          modified: [],
+          removed: [],
+        },
+      },
+    };
+
+    const drifts = detectResponseDrifts(
+      [
+        {
+          id: RESP_CHANGED,
+          orgId: ORG_ID,
+          assessmentId: ASSESS_ID,
+          assessmentTitle: 'Court Readiness 2026',
+          policyId: 'nsw-sc-gen-23',
+          obligationId: 'nsw-sc-gen-23:1',
+          readinessStatus: 'evidence_recorded',
+          pinnedPolicyRevisionHash: 'a'.repeat(64),
+          pinnedSourceContentHash: 'c'.repeat(64),
+        },
+      ],
+      catalogWithDiff,
+    );
+
+    expect(drifts).toHaveLength(1);
+    expect(drifts[0].diffSummary?.added).toHaveLength(1);
+
+    let insertAttempts = 0;
+    const query: DbQuery = async (sql: string) => {
+      if (sql.includes('INSERT INTO catalog_snapshots')) {
+        return { rows: [{ catalog_version: catalogWithDiff.catalogVersion }], rowCount: 1 } as never;
+      }
+      if (sql.includes('FROM obligation_responses r')) {
+        return {
+          rows: [
+            {
+              id: RESP_CHANGED,
+              org_id: ORG_ID,
+              assessment_id: ASSESS_ID,
+              assessment_title: 'Court Readiness 2026',
+              policy_id: 'nsw-sc-gen-23',
+              obligation_id: 'nsw-sc-gen-23:1',
+              readiness_status: 'evidence_recorded',
+              pinned_policy_revision_hash: 'a'.repeat(64),
+              pinned_source_content_hash: 'c'.repeat(64),
+            },
+          ],
+          rowCount: 1,
+        } as never;
+      }
+      if (sql.includes('INSERT INTO drift_events')) {
+        insertAttempts += 1;
+        if (sql.includes('diff_summary_json')) {
+          const err = new Error('column "diff_summary_json" does not exist') as Error & { code?: string };
+          err.code = '42703';
+          throw err;
+        }
+        return { rows: [{ id: DRIFT_EVENT_ID }], rowCount: 1 } as never;
+      }
+      return { rows: [], rowCount: 1 } as never;
+    };
+
+    const summary = await recordDriftEvents({ query, catalog: catalogWithDiff });
+    expect(summary.driftedPolicies).toBe(1);
+    expect(insertAttempts).toBe(2);
+  });
 });

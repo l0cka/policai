@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const ROOTS = [
-	{ dir: "data", match: /\.(json|md)$/ },
+	{ dir: "data", match: /\.(json|md)$/, exclude: /^data\/chunks\// },
 	{ dir: "public/data", match: /\.json$/ },
 ];
 const OUT = ".open-next/bundled-files.txt";
@@ -19,9 +19,11 @@ async function walk(dir) {
 }
 
 const files = {};
-for (const { dir, match } of ROOTS) {
+for (const { dir, match, exclude } of ROOTS) {
 	for (const file of (await walk(dir)).filter((name) => match.test(name)).sort()) {
-		files[file.split(path.sep).join("/")] = await readFile(file, "utf8");
+		const normalized = file.split(path.sep).join("/");
+		if (exclude && exclude.test(normalized)) continue;
+		files[normalized] = await readFile(file, "utf8");
 	}
 }
 

@@ -1689,6 +1689,35 @@ export function buildDemoAssessmentDetail(options?: {
           ? daysAgoTimestamp(todayDate, seed.acknowledgedDaysAgo, idx + 3)
           : null,
       acknowledgedByEmail: seed.acknowledgedByEmail,
+      ...(seed.acknowledgedDaysAgo === null && idx === 0
+        ? {
+            diffSummary: {
+              policyId: seed.policyId,
+              previousSourceHash: seed.previousSourceHash,
+              newSourceHash: policy?.sourceContentHash ?? seed.previousSourceHash,
+              generatedAt: daysAgoTimestamp(todayDate, seed.detectedDaysAgo, idx + 2),
+              added: [
+                {
+                  locator: 'para 14A',
+                  headingPath: ['Affidavits and Witness Statements'],
+                  newExcerpt:
+                    'Practitioners must certify in writing that generative AI was not used to generate or alter witness evidence.',
+                },
+              ],
+              modified: [
+                {
+                  locator: 'para 10',
+                  headingPath: ['Written Submissions'],
+                  previousExcerpt:
+                    'Authors should verify all case authorities cited in written submissions.',
+                  newExcerpt:
+                    'Authors must personally verify every case authority, statutory reference, and pinpoint before filing.',
+                },
+              ],
+              removed: [],
+            },
+          }
+        : {}),
     };
   });
 

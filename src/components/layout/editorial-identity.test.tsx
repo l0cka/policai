@@ -42,6 +42,7 @@ describe('Editorial identity and navigation', () => {
       'Timeline',
       'Coverage map',
       'Rule finder',
+      'Clause search',
       'Following',
       'Updates',
       'Developments',
@@ -57,6 +58,7 @@ describe('Editorial identity and navigation', () => {
     ['/policies/some-record', 'Register'],
     ['/timeline', 'Timeline'],
     ['/coverage', 'Coverage map'],
+    ['/search', 'Clause search'],
     ['/following', 'Following'],
     ['/this-week', 'Updates'],
     ['/developments', 'Developments'],
@@ -101,11 +103,12 @@ describe('Editorial identity and navigation', () => {
     renderHeader('/timeline');
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const mobile = screen.getByRole('navigation', { name: 'Mobile' });
-    expect(within(mobile).getAllByRole('link').map((link) => link.getAttribute('href')).slice(0, 14)).toEqual([
+    expect(within(mobile).getAllByRole('link').map((link) => link.getAttribute('href')).slice(0, 15)).toEqual([
       '/',
       '/timeline',
       '/coverage',
       '/rule-finder',
+      '/search',
       '/following',
       '/this-week',
       '/developments',

@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import type { OrgRole } from './auth';
 import { AuthError, hasMinimumRole } from './auth';
-import type { AuditCatalog } from './catalog';
+import type { AuditCatalog, AuditPolicyChunkDiff } from './catalog';
 import type { DbQuery } from './db';
 import type { EmailTransport } from './email';
 import { assertAssessmentWritable, isUuid, type ReadinessStatus } from './workspace';
@@ -31,6 +31,7 @@ export interface PolicyDriftGroup {
   newSourceHash: string;
   responseIds: string[];
   previousStatusByResponseId: Record<string, ReadinessStatus>;
+  diffSummary: AuditPolicyChunkDiff | null;
 }
 
 export interface DriftRecordSummary {
@@ -53,6 +54,7 @@ export interface DriftAlertItem {
   affectedObligations: number;
   previousSourceHash: string;
   newSourceHash: string;
+  diffSummary?: AuditPolicyChunkDiff | null;
 }
 
 export type RunInTransaction = <T>(fn: (query: DbQuery) => Promise<T>) => Promise<T>;
@@ -129,6 +131,9 @@ export function detectResponseDrifts(
       existing.responseIds.push(response.id);
       existing.previousStatusByResponseId[response.id] = response.readinessStatus;
     } else {
+      const candidateDiff = catalog.chunkDiffs?.[response.policyId] ?? null;
+      const diffSummary =
+        candidateDiff && candidateDiff.newSourceHash === latestSourceHash ? candidateDiff : null;
       grouped.set(key, {
         orgId: response.orgId,
         assessmentId: response.assessmentId,
@@ -143,6 +148,7 @@ export function detectResponseDrifts(
         previousStatusByResponseId: {
           [response.id]: response.readinessStatus,
         },
+        diffSummary,
       });
     }
   }
@@ -173,6 +179,14 @@ export function formatDriftDigestText(input: {
     lines.push(
       `  Affected obligations: ${item.affectedObligations} · Source SHA-256: ${item.previousSourceHash.slice(0, 10)}… -> ${item.newSourceHash.slice(0, 10)}…`,
     );
+    if (item.diffSummary) {
+      const { added, modified, removed } = item.diffSummary;
+      if (added.length > 0 || modified.length > 0 || removed.length > 0) {
+        lines.push(
+          `  Changed sections: +${added.length} added, ~${modified.length} modified, -${removed.length} removed`,
+        );
+      }
+    }
     lines.push(`  Primary record: https://policai.org/policies/${item.policyId}`);
     lines.push(`  Review workspace: ${input.appOrigin}/workspaces/${item.assessmentId}`);
   }
@@ -245,25 +259,51 @@ export async function recordDriftEvents(input: {
   let driftedResponses = 0;
 
   for (const group of drifts) {
-    const insertedEvent = await input.query<{ id: string }>(
-      `INSERT INTO drift_events (
-         org_id, assessment_id, policy_id, previous_revision_hash, new_revision_hash,
-         previous_source_hash, new_source_hash, affected_obligation_count
-       )
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-       ON CONFLICT (assessment_id, policy_id, new_revision_hash, new_source_hash) DO NOTHING
-       RETURNING id`,
-      [
-        group.orgId,
-        group.assessmentId,
-        group.policyId,
-        group.previousRevisionHash,
-        group.newRevisionHash,
-        group.previousSourceHash,
-        group.newSourceHash,
-        group.responseIds.length,
-      ],
-    );
+    let insertedEvent: { rows: Array<{ id: string }> };
+    try {
+      insertedEvent = await input.query<{ id: string }>(
+        `INSERT INTO drift_events (
+           org_id, assessment_id, policy_id, previous_revision_hash, new_revision_hash,
+           previous_source_hash, new_source_hash, affected_obligation_count, diff_summary_json
+         )
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb)
+         ON CONFLICT (assessment_id, policy_id, new_revision_hash, new_source_hash) DO NOTHING
+         RETURNING id`,
+        [
+          group.orgId,
+          group.assessmentId,
+          group.policyId,
+          group.previousRevisionHash,
+          group.newRevisionHash,
+          group.previousSourceHash,
+          group.newSourceHash,
+          group.responseIds.length,
+          group.diffSummary ? JSON.stringify(group.diffSummary) : null,
+        ],
+      );
+    } catch (error) {
+      const code = (error as { code?: string })?.code;
+      if (code !== '42703') throw error;
+      insertedEvent = await input.query<{ id: string }>(
+        `INSERT INTO drift_events (
+           org_id, assessment_id, policy_id, previous_revision_hash, new_revision_hash,
+           previous_source_hash, new_source_hash, affected_obligation_count
+         )
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+         ON CONFLICT (assessment_id, policy_id, new_revision_hash, new_source_hash) DO NOTHING
+         RETURNING id`,
+        [
+          group.orgId,
+          group.assessmentId,
+          group.policyId,
+          group.previousRevisionHash,
+          group.newRevisionHash,
+          group.previousSourceHash,
+          group.newSourceHash,
+          group.responseIds.length,
+        ],
+      );
+    }
 
     if (!insertedEvent.rows[0]?.id) continue;
 
@@ -419,15 +459,21 @@ async function alertOrganisation(
   );
   if (claimed.rows.length === 0) return 'nothing_pending';
 
-  const items: DriftAlertItem[] = claimed.rows.map((row) => ({
-    assessmentId: row.assessment_id,
-    assessmentTitle: row.assessment_title,
-    policyId: row.policy_id,
-    policyTitle: context.policyTitleById.get(row.policy_id) ?? row.policy_id,
-    affectedObligations: row.affected_obligation_count,
-    previousSourceHash: row.previous_source_hash,
-    newSourceHash: row.new_source_hash,
-  }));
+  const items: DriftAlertItem[] = claimed.rows.map((row) => {
+    const catalogDiff = context.catalog.chunkDiffs?.[row.policy_id];
+    const diffSummary =
+      catalogDiff && catalogDiff.newSourceHash === row.new_source_hash ? catalogDiff : null;
+    return {
+      assessmentId: row.assessment_id,
+      assessmentTitle: row.assessment_title,
+      policyId: row.policy_id,
+      policyTitle: context.policyTitleById.get(row.policy_id) ?? row.policy_id,
+      affectedObligations: row.affected_obligation_count,
+      previousSourceHash: row.previous_source_hash,
+      newSourceHash: row.new_source_hash,
+      ...(diffSummary ? { diffSummary } : {}),
+    };
+  });
   const digestText = formatDriftDigestText({
     orgName: org.name,
     catalogVersion: context.catalog.catalogVersion,

@@ -406,6 +406,112 @@
   font-weight: 600;
 }
 
+.drift-clause-diff {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--background);
+}
+
+.drift-clause-diff-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.drift-clause-counts {
+  font-family: var(--font-mono);
+  font-size: var(--type-small);
+  color: var(--muted-foreground);
+}
+
+.drift-clause-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drift-clause-item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--border);
+  border-radius: 2px;
+  background: var(--card);
+}
+
+.drift-clause-item--added {
+  border-left-color: var(--trust);
+}
+
+.drift-clause-item--modified {
+  border-left-color: var(--caution);
+}
+
+.drift-clause-item--removed {
+  border-left-color: var(--alarm);
+}
+
+.drift-clause-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--type-small);
+}
+
+.drift-clause-badge {
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.drift-clause-badge--added {
+  background: var(--readiness-recorded-bg);
+  color: var(--trust);
+}
+
+.drift-clause-badge--modified {
+  background: var(--readiness-drift-bg);
+  color: var(--caution);
+}
+
+.drift-clause-badge--removed {
+  background: var(--readiness-gap-bg);
+  color: var(--alarm);
+}
+
+.drift-clause-locator {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.drift-clause-path {
+  color: var(--muted-foreground);
+}
+
+.drift-clause-excerpt {
+  margin: 0;
+  font-size: var(--type-small);
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.drift-clause-excerpt--old {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
 .drift-links {
   display: flex;
   flex-wrap: wrap;

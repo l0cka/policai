@@ -1,6 +1,6 @@
 import type { OrgRole } from './auth';
 import { AuthError, hasMinimumRole } from './auth';
-import type { AuditCatalog, PackScopeParams } from './catalog';
+import type { AuditCatalog, AuditPolicyChunkDiff, PackScopeParams } from './catalog';
 import { selectPackScope } from './catalog';
 import type { DbQuery } from './db';
 import type { SubscriptionPlan } from './pricing';
@@ -111,6 +111,7 @@ export interface DriftEventRecord {
   detectedAt: string;
   acknowledgedAt: string | null;
   acknowledgedByEmail: string | null;
+  diffSummary?: AuditPolicyChunkDiff | null;
 }
 
 export interface AssessmentDetail {
@@ -549,7 +550,7 @@ export async function getOrgAssessmentDetail(
     [input.assessmentId, input.orgId],
   );
 
-  const driftRes = await query<{
+  type DriftQueryRow = {
     id: string;
     policy_id: string;
     previous_revision_hash: string;
@@ -560,30 +561,60 @@ export async function getOrgAssessmentDetail(
     detected_at: string;
     acknowledged_at: string | null;
     acknowledged_by_email: string | null;
-  }>(
-    `SELECT d.id, d.policy_id, d.previous_revision_hash, d.new_revision_hash,
-            d.previous_source_hash, d.new_source_hash, d.affected_obligation_count,
-            d.detected_at, d.acknowledged_at, u.email AS acknowledged_by_email
-     FROM drift_events d
-     LEFT JOIN users u ON u.id = d.acknowledged_by
-     WHERE d.assessment_id = $1 AND d.org_id = $2
-     ORDER BY d.detected_at DESC
-     LIMIT 100`,
-    [input.assessmentId, input.orgId],
-  );
+    diff_summary_json?: AuditPolicyChunkDiff | null;
+  };
 
-  const driftEvents: DriftEventRecord[] = driftRes.rows.map((ev) => ({
-    id: ev.id,
-    policyId: ev.policy_id,
-    previousRevisionHash: ev.previous_revision_hash,
-    newRevisionHash: ev.new_revision_hash,
-    previousSourceHash: ev.previous_source_hash,
-    newSourceHash: ev.new_source_hash,
-    affectedObligationCount: ev.affected_obligation_count,
-    detectedAt: new Date(ev.detected_at).toISOString(),
-    acknowledgedAt: ev.acknowledged_at ? new Date(ev.acknowledged_at).toISOString() : null,
-    acknowledgedByEmail: ev.acknowledged_by_email ?? null,
-  }));
+  let driftRows: DriftQueryRow[];
+  try {
+    const driftRes = await query<DriftQueryRow>(
+      `SELECT d.id, d.policy_id, d.previous_revision_hash, d.new_revision_hash,
+              d.previous_source_hash, d.new_source_hash, d.affected_obligation_count,
+              d.detected_at, d.acknowledged_at, u.email AS acknowledged_by_email,
+              d.diff_summary_json
+       FROM drift_events d
+       LEFT JOIN users u ON u.id = d.acknowledged_by
+       WHERE d.assessment_id = $1 AND d.org_id = $2
+       ORDER BY d.detected_at DESC
+       LIMIT 100`,
+      [input.assessmentId, input.orgId],
+    );
+    driftRows = driftRes.rows;
+  } catch (error) {
+    const code = (error as { code?: string })?.code;
+    if (code !== '42703') throw error;
+    const legacyDriftRes = await query<DriftQueryRow>(
+      `SELECT d.id, d.policy_id, d.previous_revision_hash, d.new_revision_hash,
+              d.previous_source_hash, d.new_source_hash, d.affected_obligation_count,
+              d.detected_at, d.acknowledged_at, u.email AS acknowledged_by_email
+       FROM drift_events d
+       LEFT JOIN users u ON u.id = d.acknowledged_by
+       WHERE d.assessment_id = $1 AND d.org_id = $2
+       ORDER BY d.detected_at DESC
+       LIMIT 100`,
+      [input.assessmentId, input.orgId],
+    );
+    driftRows = legacyDriftRes.rows;
+  }
+
+  const driftEvents: DriftEventRecord[] = driftRows.map((ev) => {
+    const catalogDiff = row.payload.chunkDiffs?.[ev.policy_id];
+    const resolvedDiff =
+      ev.diff_summary_json ??
+      (catalogDiff && catalogDiff.newSourceHash === ev.new_source_hash ? catalogDiff : null);
+    return {
+      id: ev.id,
+      policyId: ev.policy_id,
+      previousRevisionHash: ev.previous_revision_hash,
+      newRevisionHash: ev.new_revision_hash,
+      previousSourceHash: ev.previous_source_hash,
+      newSourceHash: ev.new_source_hash,
+      affectedObligationCount: ev.affected_obligation_count,
+      detectedAt: new Date(ev.detected_at).toISOString(),
+      acknowledgedAt: ev.acknowledged_at ? new Date(ev.acknowledged_at).toISOString() : null,
+      acknowledgedByEmail: ev.acknowledged_by_email ?? null,
+      ...(resolvedDiff ? { diffSummary: resolvedDiff } : {}),
+    };
+  });
 
   const todayDate = input.todayDate ?? new Date().toISOString().slice(0, 10);
   const counts = {

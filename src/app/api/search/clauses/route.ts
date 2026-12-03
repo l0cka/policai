@@ -1,0 +1,79 @@
+import { searchPolicyClauses } from '@/lib/chunks/search';
+import { CLAUSE_KINDS, type ClauseKind } from '@/lib/chunks/types';
+import {
+  checkPublicApiRequest,
+  enumParam,
+  publicApiError,
+  publicApiJson,
+  publicApiOptions,
+} from '@/lib/public-api';
+import { LEGAL_FORCES } from '@/lib/rule-finder/scope';
+import { parseSourceUrl } from '@/lib/source-url';
+import { JURISDICTIONS, POLICY_TYPES } from '@/types';
+
+export async function GET(request: Request) {
+  const limited = await checkPublicApiRequest(request);
+  if (limited) return limited;
+
+  const { searchParams } = parseSourceUrl(request.url);
+  const q = (searchParams.get('q') ?? searchParams.get('query') ?? '').trim();
+  if (!q) {
+    return publicApiError('Query parameter "q" is required.');
+  }
+  if (q.length > 300) {
+    return publicApiError('Query must be 300 characters or fewer.');
+  }
+
+  const jurisdiction = enumParam(searchParams, 'jurisdiction', JURISDICTIONS);
+  if (jurisdiction.error) return jurisdiction.error;
+
+  const policyType = enumParam(searchParams, 'type', POLICY_TYPES);
+  if (policyType.error) return policyType.error;
+
+  const legalForceKeys = LEGAL_FORCES.map(({ key }) => key);
+  const legalForce = enumParam(searchParams, 'legalForce', legalForceKeys);
+  if (legalForce.error) return legalForce.error;
+
+  const clauseKind = enumParam(searchParams, 'clauseKind', CLAUSE_KINDS);
+  if (clauseKind.error) return clauseKind.error;
+
+  const policyId = searchParams.get('policyId')?.trim() || undefined;
+  if (policyId && policyId.length > 200) {
+    return publicApiError('policyId must be 200 characters or fewer.');
+  }
+
+  const rawLimit = searchParams.get('limit');
+  let limit = 12;
+  if (rawLimit !== null && rawLimit !== '') {
+    const parsed = Number(rawLimit);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 30) {
+      return publicApiError('limit must be an integer between 1 and 30.');
+    }
+    limit = parsed;
+  }
+
+  try {
+    const outcome = await searchPolicyClauses({
+      q,
+      jurisdiction: jurisdiction.value,
+      policyType: policyType.value,
+      legalForce: legalForce.value,
+      clauseKind: clauseKind.value as ClauseKind | undefined,
+      policyId,
+      limit,
+    });
+    return publicApiJson({
+      success: true,
+      mode: outcome.mode,
+      total: outcome.total,
+      data: outcome.results,
+    });
+  } catch (error) {
+    console.error('Error searching policy clauses:', error);
+    return publicApiError('Clause search failed', 500);
+  }
+}
+
+export function OPTIONS() {
+  return publicApiOptions();
+}

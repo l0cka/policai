@@ -10,6 +10,7 @@ it('lists every page under its section, with the utilities moved out of the head
     ['Timeline', '/timeline'],
     ['Coverage map', '/coverage'],
     ['Rule finder', '/rule-finder'],
+    ['Clause search', '/search'],
     ['Following', '/following'],
     ['This week', '/this-week'],
     ['Developments', '/developments'],

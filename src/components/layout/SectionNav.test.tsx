@@ -12,11 +12,12 @@ function renderAt(path: string) {
 
 describe('SectionNav', () => {
   it.each([
-    ['/', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Following'], 'Records'],
-    ['/timeline', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Following'], 'Timeline'],
-    ['/coverage', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Following'], 'Coverage map'],
-    ['/rule-finder', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Following'], 'Rule finder'],
-    ['/following', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Following'], 'Following'],
+    ['/', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Clause search', 'Following'], 'Records'],
+    ['/timeline', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Clause search', 'Following'], 'Timeline'],
+    ['/coverage', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Clause search', 'Following'], 'Coverage map'],
+    ['/rule-finder', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Clause search', 'Following'], 'Rule finder'],
+    ['/search', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Clause search', 'Following'], 'Clause search'],
+    ['/following', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Clause search', 'Following'], 'Following'],
     ['/this-week', 'Updates views', ['This week', 'Developments'], 'This week'],
     ['/developments', 'Updates views', ['This week', 'Developments'], 'Developments'],
     ['/methodology', 'About views', ['Methodology', 'Source status', 'Refusing sites', 'Reuse terms'], 'Methodology'],

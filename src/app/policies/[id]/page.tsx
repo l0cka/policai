@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getArticles, getPolicyById, getPolicies, getRuleScopes, getSiteReuse } from '@/lib/data-service';
+import { getChunkReuseOverrides, getPublicPolicyChunkBundle } from '@/lib/chunks/store';
 import { reuseForUrl } from '@/lib/watch-coverage/site-reuse';
 import { getPublicCourtRequirements, toShownRequirement } from '@/lib/court-requirements';
 import { CiteThisRecord } from '@/components/related/cite-this-record';
@@ -75,14 +76,23 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
   const policy = await getPolicyById(id);
   if (!policy) notFound();
 
-  const [publicPolicies, analyses, siteReuse, scopes] = await Promise.all([
+  const [publicPolicies, analyses, siteReuse, scopes, overrides] = await Promise.all([
     getPolicies(),
     getArticles({ citing: id }),
     getSiteReuse(),
     getRuleScopes(),
+    getChunkReuseOverrides(),
   ]);
   const sourceReuse = policy.sourceUrl ? reuseForUrl(siteReuse, policy.sourceUrl) : undefined;
   const courtRequirements = policy.type === "practice_note" ? await getPublicCourtRequirements({ policyId: id }) : [];
+  const policyScope = scopes.find((scope) => scope.policyId === policy.id);
+  const chunkBundle = await getPublicPolicyChunkBundle({
+    policy,
+    courtRequirements,
+    ruleScope: policyScope,
+    siteReuse,
+    overrides,
+  });
 
   return (
     <div>
@@ -100,12 +110,13 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
 
       <PolicyDetailTabs
         policy={policy}
+        chunkBundle={chunkBundle}
         courtRequirements={courtRequirements.map(toShownRequirement)}
         sourceReuse={sourceReuse?.status === 'stated' ? sourceReuse : undefined}
         progress={policy.legislative ? <LegislativeProgress policy={{ ...policy, legislative: policy.legislative }} /> : null}
         related={
           <>
-            <WhoThisAppliesTo scope={scopes.find((scope) => scope.policyId === policy.id)} />
+            <WhoThisAppliesTo scope={policyScope} />
             <CitedInAnalysis articles={analyses} />
             <RelatedInstruments items={relatedInstruments(policy, publicPolicies)} />
             <CiteThisRecord {...citeRecord(policy)} />

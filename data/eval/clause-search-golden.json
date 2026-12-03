@@ -1,0 +1,164 @@
+[
+  {
+    "id": "nsw-affidavits-genai",
+    "query": "NSW Supreme Court generative AI affidavits prohibition",
+    "jurisdiction": "nsw",
+    "expectedPolicyIds": ["nsw-supreme-court-sc-gen-23"]
+  },
+  {
+    "id": "federal-court-gpn-ai",
+    "query": "Federal Court use of generative artificial intelligence practice note",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["federal-court-gpn-ai"]
+  },
+  {
+    "id": "fcfcoa-family-court-ai",
+    "query": "Family Court practice direction use of artificial intelligence",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["family-court-ai-practice-direction"]
+  },
+  {
+    "id": "vic-sc-gen-25",
+    "query": "Victorian Supreme Court Practice Note SC GEN 25 court users AI",
+    "jurisdiction": "vic",
+    "expectedPolicyIds": ["vic-supreme-court-sc-gen-25"]
+  },
+  {
+    "id": "qld-accuracy-submissions",
+    "query": "Queensland Supreme Court accuracy of references in submissions",
+    "jurisdiction": "qld",
+    "expectedPolicyIds": ["qld-supreme-court-ai-practice-direction"]
+  },
+  {
+    "id": "art-tribunal-genai",
+    "query": "Administrative Review Tribunal generative AI practice direction",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["art-generative-ai-practice-direction"]
+  },
+  {
+    "id": "fwc-commission-cases",
+    "query": "Fair Work Commission generative AI guidance note",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["fwc-genai-guidance-note"]
+  },
+  {
+    "id": "oaic-app-1-7-adm",
+    "query": "APP 1.7 automated decision making privacy policy transparency",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": [
+      "oaic-app-1-7-adm-transparency-guidance",
+      "federal-privacy-and-other-legislation-amendment-act-2024"
+    ]
+  },
+  {
+    "id": "oaic-commercial-ai",
+    "query": "OAIC privacy guidance commercially available AI products",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["oaic-guidance-commercial-ai-products"]
+  },
+  {
+    "id": "oaic-training-genai",
+    "query": "OAIC developing and training generative AI models privacy",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["oaic-guidance-developing-training-genai"]
+  },
+  {
+    "id": "dta-responsible-use",
+    "query": "Policy for the Responsible Use of AI in Government transparency statement",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": [
+      "policy-responsible-use-ai-government-v2",
+      "implementation-plan-policy-responsible-use-ai-government-2025"
+    ]
+  },
+  {
+    "id": "voluntary-safety-standard",
+    "query": "Voluntary AI Safety Standard guardrails",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["voluntary-ai-safety-standard"]
+  },
+  {
+    "id": "high-risk-mandatory-guardrails",
+    "query": "mandatory guardrails for AI in high-risk settings proposals paper",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["safe-and-responsible-ai-australia-proposals-paper"]
+  },
+  {
+    "id": "deepfake-sexual-material",
+    "query": "Criminal Code Amendment deepfake sexual material non-consensual",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["federal-criminal-code-amendment-deepfake-sexual-material-act-2024"]
+  },
+  {
+    "id": "online-safety-bose",
+    "query": "Basic Online Safety Expectations Determination generative AI",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["federal-online-safety-basic-online-safety-expectations-determination-2022"]
+  },
+  {
+    "id": "asd-open-weight-secure",
+    "query": "open-weight AI models selecting deploying operating securely",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": [
+      "asd-open-weight-ai-secure-operation-2026",
+      "asd-open-weight-ai-opportunities-risks-2026"
+    ]
+  },
+  {
+    "id": "asd-agentic-harnesses",
+    "query": "agentic AI harnesses careful adoption cyber security",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": [
+      "asd-agentic-ai-harnesses-2026",
+      "asd-careful-adoption-agentic-ai-services-2026"
+    ]
+  },
+  {
+    "id": "apra-ai-industry-letter",
+    "query": "APRA letter to industry artificial intelligence prudential",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["apra-ai-industry-letter-2026"]
+  },
+  {
+    "id": "asic-ai-trading-rules",
+    "query": "ASIC Market Integrity Rules AI-enabled automated trading",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["asic-market-integrity-rules-ai-trading-2026"]
+  },
+  {
+    "id": "schools-genai-framework",
+    "query": "Australian Framework for Generative AI in Schools",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["australian-framework-generative-ai-in-schools"]
+  },
+  {
+    "id": "aps-ai-recruitment",
+    "query": "APS principles for the use of AI in recruitment",
+    "jurisdiction": "federal",
+    "expectedPolicyIds": ["ai-in-recruitment"]
+  },
+  {
+    "id": "nsw-ai-operational-policy",
+    "query": "NSW AI Operational Policy agencies",
+    "jurisdiction": "nsw",
+    "expectedPolicyIds": ["nsw-ai-operational-policy"]
+  },
+  {
+    "id": "vic-ovic-public-genai",
+    "query": "OVIC publicly available generative AI tools Victorian public sector",
+    "jurisdiction": "vic",
+    "expectedPolicyIds": ["vic-ovic-public-generative-ai-guidance"]
+  },
+  {
+    "id": "wa-ai-assurance-framework",
+    "query": "WA Government AI Assurance Framework self-assessment",
+    "jurisdiction": "wa",
+    "expectedPolicyIds": ["wa-ai-assurance-self-assessment", "wa-ai-governance-toolkit"]
+  },
+  {
+    "id": "sa-electoral-ai-ads",
+    "query": "South Australia electoral AI-generated advertisements",
+    "jurisdiction": "sa",
+    "expectedPolicyIds": ["sa-electoral-ai-generated-advertisements"]
+  }
+]

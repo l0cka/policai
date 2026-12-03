@@ -21,7 +21,8 @@ This directory holds the project-facing documentation that should stay in sync w
 - [Research interface](./research-interface.md) — register and A2J interface architecture and their shared boundaries.
 - [Design direction](./design-direction.md) and [editorial index](./ui-editorial-index.md) — current editorial visual identity, typography, and design constraints.
 - [Re-confirm sweep, 26 Nov 2026](./reports/2026-11-26-reconfirm-sweep/README.md) — why most January 2027 records could not be batched, and the review plan to sign them before 4 January.
-- [WebMCP reference note](./research/webmcp.md) — live browser WebMCP surface (5 Policai tools and A2J first-contact tool) and safety constraints.
+- [WebMCP reference note](./research/webmcp.md) — live browser WebMCP surface (6 Policai tools including `search_clauses`, and A2J first-contact tool) and safety constraints.
+- [Semantic chunking and clause retrieval reference](./chunks-reference.md) — licence-tiered chunking pipeline, `/search`, `/api/search/clauses`, `/api/policies/{id}/chunks`, `/llms.txt`, retrieval evals, and Audit clause drift diffs.
 
 ## Historical and Archived Design Docs
 

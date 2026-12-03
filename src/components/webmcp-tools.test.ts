@@ -13,6 +13,36 @@ describe('Policai WebMCP tools', () => {
       registered.push(tool);
     });
     const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      if (String(input).startsWith('/api/search/clauses')) {
+        return Response.json({
+          success: true,
+          mode: 'lexical',
+          total: 1,
+          data: [
+            {
+              chunkId: 'policy-a:0001:abcdef12',
+              policyId: 'policy-a',
+              policyTitle: 'Policy A',
+              jurisdiction: 'federal',
+              policyType: 'framework',
+              legalForce: 'guidance',
+              locator: 'Section 1',
+              anchorSlug: 'section-1',
+              headingPath: ['Section 1'],
+              clauseKind: 'obligation',
+              reproductionTier: 'verbatim_full',
+              licenceLabel: 'CC BY 4.0',
+              excerpt: 'Agencies must publish an AI transparency statement.',
+              text: 'Agencies must publish an AI transparency statement.',
+              citation: 'Agency, Policy A (2026) Section 1',
+              sourceUrl: 'https://example.gov.au/policy-a',
+              sourceContentHash: 'a'.repeat(64),
+              chunkHash: 'b'.repeat(64),
+              score: 12,
+            },
+          ],
+        });
+      }
       if (String(input).startsWith('/api/court-requirements')) {
         return Response.json({
           data: [
@@ -84,6 +114,7 @@ describe('Policai WebMCP tools', () => {
       'search_court_requirements',
       'list_developments',
       'find_rules',
+      'search_clauses',
     ]);
     expect(
       registered.every(
@@ -135,6 +166,19 @@ describe('Policai WebMCP tools', () => {
     expect(requirementResult).toMatchObject({
       total: 1,
       requirements: [{ id: 'requirement-a', modality: 'must_not' }],
+    });
+
+    const clauseResult = await registered[5].execute(
+      { query: 'transparency statement', jurisdiction: 'federal', clauseKind: 'obligation', limit: 5 },
+      { signal: controller.signal },
+    );
+    expect(fetchImpl).toHaveBeenLastCalledWith(
+      '/api/search/clauses?q=transparency+statement&jurisdiction=federal&clauseKind=obligation&limit=5',
+      { headers: { Accept: 'application/json' }, signal: controller.signal },
+    );
+    expect(clauseResult).toMatchObject({
+      total: 1,
+      clauses: [{ chunkId: 'policy-a:0001:abcdef12', locator: 'Section 1' }],
     });
 
     await expect(

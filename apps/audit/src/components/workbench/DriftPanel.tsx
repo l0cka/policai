@@ -143,6 +143,84 @@ export function DriftPanel({
                 </code>
               </div>
 
+              {ev.diffSummary &&
+              (ev.diffSummary.added.length > 0 ||
+                ev.diffSummary.modified.length > 0 ||
+                ev.diffSummary.removed.length > 0) ? (
+                <div className="drift-clause-diff" aria-label="Section-level clause diff">
+                  <div className="drift-clause-diff-head">
+                    <span className="label">Changed sections</span>
+                    <span className="drift-clause-counts tabular">
+                      {ev.diffSummary.added.length > 0 ? `+${ev.diffSummary.added.length} added` : null}
+                      {ev.diffSummary.added.length > 0 &&
+                      (ev.diffSummary.modified.length > 0 || ev.diffSummary.removed.length > 0)
+                        ? ' · '
+                        : null}
+                      {ev.diffSummary.modified.length > 0
+                        ? `~${ev.diffSummary.modified.length} modified`
+                        : null}
+                      {ev.diffSummary.modified.length > 0 && ev.diffSummary.removed.length > 0
+                        ? ' · '
+                        : null}
+                      {ev.diffSummary.removed.length > 0
+                        ? `-${ev.diffSummary.removed.length} removed`
+                        : null}
+                    </span>
+                  </div>
+                  <ul className="drift-clause-list">
+                    {ev.diffSummary.modified.slice(0, 5).map((change, idx) => (
+                      <li key={`mod-${change.locator}-${idx}`} className="drift-clause-item drift-clause-item--modified">
+                        <div className="drift-clause-item-head">
+                          <span className="drift-clause-badge drift-clause-badge--modified">Modified</span>
+                          <span className="drift-clause-locator">{change.locator}</span>
+                          {change.headingPath.length > 0 ? (
+                            <span className="drift-clause-path">{change.headingPath.join(' › ')}</span>
+                          ) : null}
+                        </div>
+                        {change.previousExcerpt ? (
+                          <p className="drift-clause-excerpt drift-clause-excerpt--old">
+                            Previous: {change.previousExcerpt}
+                          </p>
+                        ) : null}
+                        {change.newExcerpt ? (
+                          <p className="drift-clause-excerpt">Updated: {change.newExcerpt}</p>
+                        ) : null}
+                      </li>
+                    ))}
+                    {ev.diffSummary.added.slice(0, 5).map((change, idx) => (
+                      <li key={`add-${change.locator}-${idx}`} className="drift-clause-item drift-clause-item--added">
+                        <div className="drift-clause-item-head">
+                          <span className="drift-clause-badge drift-clause-badge--added">Added</span>
+                          <span className="drift-clause-locator">{change.locator}</span>
+                          {change.headingPath.length > 0 ? (
+                            <span className="drift-clause-path">{change.headingPath.join(' › ')}</span>
+                          ) : null}
+                        </div>
+                        {change.newExcerpt ? (
+                          <p className="drift-clause-excerpt">{change.newExcerpt}</p>
+                        ) : null}
+                      </li>
+                    ))}
+                    {ev.diffSummary.removed.slice(0, 5).map((change, idx) => (
+                      <li key={`rem-${change.locator}-${idx}`} className="drift-clause-item drift-clause-item--removed">
+                        <div className="drift-clause-item-head">
+                          <span className="drift-clause-badge drift-clause-badge--removed">Removed</span>
+                          <span className="drift-clause-locator">{change.locator}</span>
+                          {change.headingPath.length > 0 ? (
+                            <span className="drift-clause-path">{change.headingPath.join(' › ')}</span>
+                          ) : null}
+                        </div>
+                        {change.previousExcerpt ? (
+                          <p className="drift-clause-excerpt drift-clause-excerpt--old">
+                            {change.previousExcerpt}
+                          </p>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
               <div className="drift-links">
                 <a
                   href={`https://policai.org/policies/${encodeURIComponent(ev.policyId)}`}

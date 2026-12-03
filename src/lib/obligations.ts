@@ -1,3 +1,4 @@
+import type { PolicyChunkDiff } from '@/lib/chunks/types';
 import { policyRevisionHash, revisionHash } from '@/lib/policy-revision';
 import type { RuleScope } from '@/lib/rule-finder/scope';
 import { sourceUrlsEqual } from '@/lib/source-url';
@@ -103,6 +104,7 @@ export interface AuditCatalog {
   policies: AuditCatalogPolicy[];
   ruleScopes: RuleScope[];
   obligations: PublicObligation[];
+  chunkDiffs?: Record<string, PolicyChunkDiff>;
 }
 
 export function courtRequirementToObligation(
@@ -147,6 +149,7 @@ export function buildAuditCatalog(input: {
   ruleScopes: readonly RuleScope[];
   courtRequirements: readonly CourtRequirement[];
   obligations: readonly InstrumentObligation[];
+  chunkDiffs?: Readonly<Record<string, PolicyChunkDiff>>;
   generatedAt?: string;
 }): AuditCatalog {
   const publicPolicies: AuditCatalogPolicy[] = input.policies
@@ -198,10 +201,23 @@ export function buildAuditCatalog(input: {
         left.id.localeCompare(right.id),
     );
 
+  const publicChunkDiffs: Record<string, PolicyChunkDiff> = {};
+  if (input.chunkDiffs) {
+    for (const policyId of Object.keys(input.chunkDiffs).sort()) {
+      const policy = policyById.get(policyId);
+      const diff = input.chunkDiffs[policyId];
+      if (!policy || !diff) continue;
+      if (diff.newSourceHash !== policy.sourceContentHash) continue;
+      publicChunkDiffs[policyId] = diff;
+    }
+  }
+  const hasChunkDiffs = Object.keys(publicChunkDiffs).length > 0;
+
   const catalogVersion = revisionHash({
     policies: publicPolicies,
     ruleScopes: reviewedScopes,
     obligations: verifiedObligations,
+    ...(hasChunkDiffs ? { chunkDiffs: publicChunkDiffs } : {}),
   });
 
   return {
@@ -210,5 +226,6 @@ export function buildAuditCatalog(input: {
     policies: publicPolicies,
     ruleScopes: reviewedScopes,
     obligations: verifiedObligations,
+    ...(hasChunkDiffs ? { chunkDiffs: publicChunkDiffs } : {}),
   };
 }

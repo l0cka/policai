@@ -1,0 +1,116 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ClauseSearch } from './clause-search';
+
+describe('ClauseSearch', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('submits a clause query, renders pinpoint hits, and distinguishes licence tiers', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({
+        success: true,
+        mode: 'lexical',
+        total: 2,
+        data: [
+          {
+            chunkId: 'policy-open:0001:aaa11111',
+            policyId: 'policy-open',
+            policyTitle: 'Open Federal AI Framework',
+            jurisdiction: 'federal',
+            policyType: 'framework',
+            legalForce: 'guidance',
+            locator: 'Section 2',
+            anchorSlug: 'section-2',
+            headingPath: ['Part 1', 'Section 2'],
+            clauseKind: 'obligation',
+            reproductionTier: 'verbatim_full',
+            licenceLabel: 'CC BY 4.0',
+            excerpt: 'Agencies must publish an annual AI transparency statement.',
+            text: 'Agencies must publish an annual AI transparency statement detailing deployed systems.',
+            citation: 'DTA, Open Federal AI Framework (Framework, 2026), Section 2',
+            sourceUrl: 'https://www.digital.gov.au/example',
+            sourceContentHash: 'a'.repeat(64),
+            chunkHash: '1'.repeat(64),
+            score: 14,
+          },
+          {
+            chunkId: 'policy-court:0001:bbb22222',
+            policyId: 'policy-court',
+            policyTitle: 'Supreme Court Practice Note SC Gen 23',
+            jurisdiction: 'nsw',
+            policyType: 'practice_note',
+            legalForce: 'court_direction',
+            locator: 'para 10',
+            anchorSlug: 'para-10',
+            headingPath: ['Affidavits'],
+            clauseKind: 'prohibition',
+            reproductionTier: 'pinpoint_excerpt',
+            licenceLabel: 'All rights reserved',
+            excerpt: 'Generative AI must not be used to generate affidavit content.',
+            citation: 'Supreme Court of NSW, SC Gen 23 (Practice note, 2025), para 10',
+            sourceUrl: 'https://supremecourt.nsw.gov.au/example',
+            sourceContentHash: 'b'.repeat(64),
+            chunkHash: '2'.repeat(64),
+            score: 11,
+          },
+        ],
+      }),
+    );
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={12} />);
+
+    fireEvent.change(screen.getByLabelText('Search Australian AI clauses and requirements'), {
+      target: { value: 'affidavits' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Search clauses' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('2 matching clauses for "affidavits"')).toBeInTheDocument();
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/search/clauses?q=affidavits',
+      expect.objectContaining({ headers: { Accept: 'application/json' } }),
+    );
+    expect(screen.getByText('Open Federal AI Framework')).toHaveAttribute(
+      'href',
+      '/policies/policy-open#chunk-section-2',
+    );
+    expect(
+      screen.getByText(
+        'Agencies must publish an annual AI transparency statement detailing deployed systems.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Bounded pinpoint excerpt \(All rights reserved\)/),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Pinpoint lexical')).toBeInTheDocument();
+  });
+
+  it('triggers a search when clicking a starter query chip', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({
+        success: true,
+        mode: 'hybrid',
+        total: 0,
+        data: [],
+      }),
+    );
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'AI transparency statement' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('No matching clauses')).toBeInTheDocument();
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/search/clauses?q=AI+transparency+statement',
+      expect.any(Object),
+    );
+    expect(screen.getByText('Hybrid semantic + lexical')).toBeInTheDocument();
+  });
+});

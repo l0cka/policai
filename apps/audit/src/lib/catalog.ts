@@ -45,12 +45,32 @@ export interface AuditObligation {
   reviewedAt?: string;
 }
 
+export interface AuditChunkDiffChange {
+  locator: string;
+  headingPath: string[];
+  previousChunkHash?: string;
+  newChunkHash?: string;
+  previousExcerpt?: string;
+  newExcerpt?: string;
+}
+
+export interface AuditPolicyChunkDiff {
+  policyId: string;
+  previousSourceHash: string;
+  newSourceHash: string;
+  generatedAt: string;
+  added: AuditChunkDiffChange[];
+  removed: AuditChunkDiffChange[];
+  modified: AuditChunkDiffChange[];
+}
+
 export interface AuditCatalog {
   catalogVersion: string;
   generatedAt: string;
   policies: AuditCatalogPolicy[];
   ruleScopes: AuditRuleScope[];
   obligations: AuditObligation[];
+  chunkDiffs?: Record<string, AuditPolicyChunkDiff>;
 }
 
 export interface PackScopeParams {
