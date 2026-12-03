@@ -31,7 +31,7 @@ it('lists every page under its section, with the utilities moved out of the head
 
 it('says when the data was last collected, in Sydney time', () => {
   render(<Footer collectedAt="2026-10-16T19:35:00.990Z" />);
-  expect(screen.getByRole('contentinfo')).toHaveTextContent(/COLLECTED 17 OCT 2026,? 06:35 /);
+  expect(screen.getByRole('contentinfo')).toHaveTextContent(/Collected 17 Oct 2026,? 06:35 /);
 });
 
 it('falls back when nothing has been collected', () => {

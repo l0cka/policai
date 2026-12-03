@@ -24,7 +24,11 @@ From 1024px a fixed 15rem sidebar (`Header.tsx`, `aside[aria-label="Site"]`) lis
 
 ## Register home
 
-The shell, palette and type are sitewide. The register home keeps the analysis carousel and the card rows of `policy-browser.tsx`, restyled by the tokens.
+The register list is two-line rows: title, then jurisdiction, type, source state and the official-source link, with status and key date on the right. The summary is not in the row. From 1280px a row's Preview button opens the record in the right column (`policy-preview.tsx`): summary, every recorded date, jurisdiction, type, agency, themes and source state, with links to the record and the official source. The preview replaces the overview rail (jurisdictions, themes, deadlines, coming up) until it is closed. It is local state, not part of the URL, and below 1280px the button is not rendered visible, so the title link is the only way into a record there. The analysis carousel above the list is a compact strip with a thumbnail.
+
+## Share image and icon
+
+`src/app/opengraph-image.tsx` and `src/app/icon.svg` cannot read CSS variables. They hard-code the dark `--chrome`, `--foreground` and `--primary` values; change them with the tokens.
 
 ## Review method
 

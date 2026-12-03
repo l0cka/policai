@@ -5,12 +5,14 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type ReactNode,
 } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, List, Search, Table2 } from 'lucide-react';
 import { FollowControl } from '@/components/follow-control';
 import { FilterControls, type FilterGroup } from '@/components/filter-sidebar';
+import { PolicyPreview } from '@/components/policy-preview';
 import { PolicyTable } from '@/components/policy-table';
 import { LEGISLATIVE_STAGE_NAMES } from '@/lib/legislation/overview';
 import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
@@ -117,6 +119,8 @@ export function PolicyBrowser({
   }, []);
 
   const filteredPolicies = useMemo(() => selectRegisterPolicies(policies, deferredState), [policies, deferredState]);
+  const [previewId, setPreviewId] = useState<string | null>(null);
+  const previewed = filteredPolicies.find((policy) => policy.id === previewId) ?? null;
 
   const countFor = (
     key: keyof Pick<Policy, 'jurisdiction' | 'type' | 'status'>,
@@ -233,7 +237,7 @@ export function PolicyBrowser({
           straight to the source.
         </p>
       </div>
-      <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_240px] xl:gap-10">
+      <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-8">
         <section
           id="policy-register"
           aria-labelledby="policy-register-heading"
@@ -423,13 +427,21 @@ export function PolicyBrowser({
             sortField={sortField}
             sortDirection={sortDirection}
             onSort={handleSort}
+            previewId={previewed?.id ?? null}
+            onPreview={(id) => setPreviewId((current) => (current === id ? null : id))}
           />
         </section>
         <aside
           aria-label="Register overview"
-          className="space-y-6 border-t border-[var(--rule-hair)] pt-6 xl:border-l xl:border-t-0 xl:pl-7 xl:pt-0"
+          className="border-t border-[var(--rule-hair)] pt-6 xl:self-stretch xl:border-t-0 xl:pt-0"
         >
-          <section className="hidden border-t-2 border-[var(--rule-heavy)] pt-3 xl:block">
+          {previewed ? (
+            <div className="hidden h-full xl:block">
+              <PolicyPreview policy={previewed} onClose={() => setPreviewId(null)} />
+            </div>
+          ) : null}
+          <div className={cn('space-y-6', previewed && 'xl:hidden')}>
+          <section className="hidden xl:block">
             <h2 className="section-title">Browse by jurisdiction</h2>
             <div className="mt-2.5 grid grid-cols-2 gap-x-5 gap-y-0.5 xl:grid-cols-1">
               {jurisdictionShortcuts(
@@ -438,7 +450,7 @@ export function PolicyBrowser({
               )}
             </div>
           </section>
-          <section className="border-t-2 border-[var(--rule-heavy)] pt-3 xl:border-t xl:border-[var(--rule-hair)] xl:pt-5">
+          <section className="xl:border-t xl:border-[var(--rule-hair)] xl:pt-5">
             <h2 className="section-title">Browse by theme</h2>
             <ul className="mt-2.5 space-y-0.5">
               {DISCOVERY_THEMES.map((theme) => {
@@ -505,6 +517,7 @@ export function PolicyBrowser({
               </Link>
             </section>
           ) : null}
+          </div>
         </aside>
       </div>
     </div>

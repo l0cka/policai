@@ -106,18 +106,18 @@ describe('formatCollectedAt', () => {
       return formatCollectedAt(value);
     });
     expect(new Set(rendered).size).toBe(1);
-    expect(rendered[0]).toMatch(/^COLLECTED 16 OCT 2026,? 07:30 /);
+    expect(rendered[0]).toMatch(/^Collected 16 Oct 2026,? 07:30 /);
   });
 
   it('puts a UTC evening on the next Sydney calendar day', () => {
     expect(formatCollectedAt('2026-10-16T19:35:00.990Z')).toMatch(
-      /^COLLECTED 17 OCT 2026,? 06:35 /,
+      /^Collected 17 Oct 2026,? 06:35 /,
     );
     expect(formatCollectedAt('2026-10-16T12:59:00.000Z')).toMatch(
-      /^COLLECTED 16 OCT 2026,? 23:59 /,
+      /^Collected 16 Oct 2026,? 23:59 /,
     );
     expect(formatCollectedAt('2026-10-16T13:00:00.000Z')).toMatch(
-      /^COLLECTED 17 OCT 2026,? 00:00 /,
+      /^Collected 17 Oct 2026,? 00:00 /,
     );
   });
 

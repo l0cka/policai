@@ -52,8 +52,7 @@ function sydneyMonthRank(development: DevelopmentRow): number {
 }
 
 function monthKey(development: DevelopmentRow): string {
-  return auDate(new Date(development.publishedAt || development.detectedAt), { month: 'long', year: 'numeric', timeZone: 'Australia/Sydney' })
-    .toUpperCase();
+  return auDate(new Date(development.publishedAt || development.detectedAt), { month: 'long', year: 'numeric', timeZone: 'Australia/Sydney' });
 }
 
 /**

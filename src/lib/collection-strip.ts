@@ -37,7 +37,7 @@ export function formatCollectedAt(value: string | null): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return 'SOURCE STATUS IN METHODOLOGY';
 
-  return `COLLECTED ${auDate(date, {
+  return `Collected ${auDate(date, {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -46,5 +46,5 @@ export function formatCollectedAt(value: string | null): string {
     hour12: false,
     timeZone: 'Australia/Sydney',
     timeZoneName: 'short',
-  }).toUpperCase()}`;
+  })}`;
 }

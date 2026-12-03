@@ -5,12 +5,9 @@ export const alt = SITE_SHARE_IMAGE.alt;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-// ImageResponse cannot read CSS variables. Light values from design/tokens.css:
-// --background, --foreground, --primary, --trust.
-const PAPER = '#f8f7f3';
-const INK = '#202822';
-const PRIMARY = '#245847';
-const TRUST = '#146b5a';
+const GROUND = '#131517';
+const INK = '#e6e8ea';
+const ACCENT = '#7fd1a8';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -20,11 +17,11 @@ export default function OpenGraphImage() {
           width: size.width,
           height: size.height,
           display: 'flex',
-          background: PAPER,
+          background: GROUND,
           color: INK,
         }}
       >
-        <div style={{ width: 28, height: size.height, background: PRIMARY }} />
+        <div style={{ width: 28, height: size.height, background: ACCENT }} />
         <div
           style={{
             display: 'flex',
@@ -33,17 +30,17 @@ export default function OpenGraphImage() {
             padding: '72px 80px',
           }}
         >
-          <div style={{ fontSize: 92, lineHeight: 1 }}>{SITE_NAME}</div>
+          <div style={{ fontSize: 92, lineHeight: 1, letterSpacing: -3 }}>{SITE_NAME}</div>
           <div
             style={{
               width: 72,
               height: 6,
-              background: TRUST,
+              background: ACCENT,
               marginTop: 28,
               marginBottom: 28,
             }}
           />
-          <div style={{ fontSize: 40, color: PRIMARY }}>
+          <div style={{ fontSize: 40, color: ACCENT }}>
             Australian AI policy register
           </div>
         </div>

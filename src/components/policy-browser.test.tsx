@@ -218,6 +218,21 @@ describe('Editorial register', () => {
     expect(screen.queryByText('01 Jan 2026')).not.toBeInTheDocument();
   });
 
+  it('previews a record beside the list and returns to the overview when closed', () => {
+    render(<PolicyBrowser {...props} />);
+    expect(screen.queryByRole('region', { name: 'Record preview' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: 'Preview Federal framework' })[0]);
+    const preview = screen.getByRole('region', { name: 'Record preview' });
+    expect(within(preview).getByRole('heading', { level: 2, name: 'Federal framework' })).toBeInTheDocument();
+    expect(within(preview).getByRole('link', { name: 'Open record' })).toHaveAttribute('href', '/policies/record-0');
+    expect(within(preview).getByRole('link', { name: 'Official source' })).toHaveAttribute(
+      'href',
+      'https://example.gov.au/policy',
+    );
+    fireEvent.click(within(preview).getByRole('button', { name: 'Close preview' }));
+    expect(screen.queryByRole('region', { name: 'Record preview' })).not.toBeInTheDocument();
+  });
+
   it('lists upcoming recorded dates with an honest countdown', () => {
     const upcoming = (policyId: string, policyTitle: string, dateType: 'effective' | 'consultation_closed' | 'commenced', date: string, precision: 'day' | 'month') => ({
       policyId, policyTitle, dateType, date, precision,

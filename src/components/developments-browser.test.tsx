@@ -96,9 +96,9 @@ it('keeps a newer month above an older month even when the older month has highe
   renderBrowser([olderHigh, newerLow]);
 
   const months = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
-  expect(months.indexOf('OCTOBER 2026')).toBeGreaterThanOrEqual(0);
-  expect(months.indexOf('AUGUST 2026')).toBeGreaterThanOrEqual(0);
-  expect(months.indexOf('OCTOBER 2026')).toBeLessThan(months.indexOf('AUGUST 2026'));
+  expect(months.indexOf('October 2026')).toBeGreaterThanOrEqual(0);
+  expect(months.indexOf('August 2026')).toBeGreaterThanOrEqual(0);
+  expect(months.indexOf('October 2026')).toBeLessThan(months.indexOf('August 2026'));
 
   const titles = screen.getAllByRole('link').map((link) => link.textContent);
   const newerIndex = titles.findIndex((text) => text?.includes('Newer month low relevance'));
@@ -236,5 +236,5 @@ it('dates and groups a detection by its Sydney calendar day', () => {
   expect(dateOf('Early October lead')).toBe('1 Oct 2026');
 
   const months = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
-  expect(months.filter((month) => /2026$/.test(month ?? ''))).toEqual(['OCTOBER 2026', 'SEPTEMBER 2026']);
+  expect(months.filter((month) => /2026$/.test(month ?? ''))).toEqual(['October 2026', 'September 2026']);
 });
