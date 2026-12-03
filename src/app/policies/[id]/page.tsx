@@ -85,12 +85,12 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
   const courtRequirements = policy.type === "practice_note" ? await getPublicCourtRequirements({ policyId: id }) : [];
 
   return (
-    <div className="container mx-auto px-4 py-6 sm:px-6 lg:px-8">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: policyJsonLd(policy) }}
       />
-      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 label text-muted-foreground">
+      <nav aria-label="Breadcrumb" className="z-20 flex min-h-12 flex-wrap items-center gap-1.5 border-b border-border bg-background px-4 text-[13px] text-muted-foreground sm:px-5 lg:sticky lg:top-0 lg:rounded-t-[10px]">
         <Link href="/" className="hover:text-primary">Register</Link>
         <span aria-hidden="true">/</span>
         <span>{getJurisdictionName(policy.jurisdiction)}</span>

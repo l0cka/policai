@@ -51,7 +51,7 @@ The current offset approach is suitable for this small, daily-collected archive.
 
 ## Design decisions
 
-Root Policai follows [design-direction.md](./design-direction.md): native controls, flat surfaces, visible result ranges and clear recovery, in light and dark. A2J keeps the paper and forest identity. Register rows are two lines and omit the summary; the record preview beside the list (`policy-preview.tsx`, from 1280px) carries it. Preview selection is local state in `PolicyBrowser`, not a URL field: opening moves focus to the pane, closing returns it to the row's Preview button, and a filter that removes the record closes the pane. Controls are 32 to 36px with a 44px minimum on touch screens (`pointer-coarse:min-h-11`).
+Root Policai follows [design-direction.md](./design-direction.md): native controls, flat surfaces, visible result ranges and clear recovery, in light and dark. A2J keeps the paper and forest identity. Register rows are one line and omit the summary; the record preview beside the list (`policy-preview.tsx`, from 1280px) carries it. Preview selection is local state in `PolicyBrowser`, not a URL field: opening moves focus to the pane, closing returns it to the row's Preview button, and a filter that removes the record closes the pane. Controls are 32 to 36px with a 44px minimum on touch screens (`pointer-coarse:min-h-11`).
 
 ## Verification
 

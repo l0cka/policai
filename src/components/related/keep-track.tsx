@@ -12,7 +12,7 @@ export function KeepTrack({
 }) {
   const scopedFeeds = follows.flatMap(({ follow }) => feedForFollow(follow) ?? []);
   return (
-    <section aria-labelledby="keep-track" className="mt-10 max-w-[44rem] border-t-2 border-[var(--rule-heavy)] pt-4">
+    <section aria-labelledby="keep-track" className="mt-10 max-w-[44rem] border-t border-border pt-5">
       <h2 id="keep-track" className="section-title">
         Keep track
       </h2>

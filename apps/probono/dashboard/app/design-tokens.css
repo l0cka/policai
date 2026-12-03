@@ -93,5 +93,4 @@
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 130ms;
   --dur-base: 220ms;
-  --dur-slow: 420ms;
 }

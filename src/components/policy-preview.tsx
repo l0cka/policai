@@ -24,7 +24,7 @@ export function PolicyPreview({ policy, onClose }: { policy: RegisterPolicy; onC
       ref={pane}
       tabIndex={-1}
       aria-label="Record preview"
-      className="sticky top-4 flex max-h-[calc(100vh-3rem)] flex-col gap-4 overflow-y-auto rounded-lg border border-border bg-card p-5 shadow-[var(--shadow-raise)]"
+      className="sticky top-14 flex max-h-[calc(100vh-4.5rem)] flex-col gap-4 overflow-y-auto p-5 outline-none"
     >
       <div className="flex items-center justify-between gap-3">
         <StatusPill status={policy.status} dates={policy.dates} />

@@ -13,7 +13,7 @@ export type MoreAnalysisItem = {
 export function MoreAnalysis({ articles }: { articles: MoreAnalysisItem[] }) {
   if (articles.length === 0) return null;
   return (
-    <section aria-labelledby="more-analysis" className="mt-10 border-t-2 border-[var(--rule-heavy)] pt-3">
+    <section aria-labelledby="more-analysis" className="mt-10 border-t border-border pt-5">
       <h2 id="more-analysis" className="label-caps font-medium text-foreground">
         More analysis
       </h2>

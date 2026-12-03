@@ -4,14 +4,40 @@ import { sydneyCalendarDate } from '@/lib/calendar-date';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { cn } from '@/lib/utils';
 
-export function StatusPill({ status, dates = [] }: { status: Policy['status']; dates?: Policy['dates'] }) {
+function isNotYetEffective(status: Policy['status'], dates: Policy['dates']): boolean {
   const today = sydneyCalendarDate(new Date());
   const commencementDates = dates.filter(({ type }) => type === 'effective' || type === 'commenced');
-  const notYetEffective = (status === 'active' || status === 'amended') && commencementDates.length > 0 && commencementDates.every(({ date, precision }) => {
+  return (status === 'active' || status === 'amended') && commencementDates.length > 0 && commencementDates.every(({ date, precision }) => {
     const length = precision === 'year' ? 4 : precision === 'month' ? 7 : 10;
     const value = date instanceof Date ? date.toISOString() : date;
     return value.slice(0, length) > today.slice(0, length);
   });
+}
+
+export function StatusDot({ status, dates = [] }: { status: Policy['status']; dates?: Policy['dates'] }) {
+  const pending = status === 'proposed' || isNotYetEffective(status, dates);
+  const live = status === 'active' || status === 'amended';
+  return (
+    <span
+      role="img"
+      aria-label={`${getPolicyStatusName(status)}${isNotYetEffective(status, dates) ? ', not yet in effect' : ''}`}
+      title={getPolicyStatusName(status)}
+      className={cn(
+        'block h-2.5 w-2.5 shrink-0 rounded-full border-2',
+        pending
+          ? 'border-dashed border-[var(--status-proposed)]'
+          : live
+            ? status === 'amended'
+              ? 'border-[var(--status-amended)] bg-[var(--status-amended)]'
+              : 'border-[var(--status-active)] bg-[var(--status-active)]'
+            : 'border-[var(--status-repealed)]',
+      )}
+    />
+  );
+}
+
+export function StatusPill({ status, dates = [] }: { status: Policy['status']; dates?: Policy['dates'] }) {
+  const notYetEffective = isNotYetEffective(status, dates);
   const tone =
     notYetEffective
       ? 'border-[var(--caution)]/30 bg-[var(--status-proposed-bg)] text-[var(--status-proposed)]'

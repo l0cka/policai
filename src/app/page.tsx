@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { AnalysisHero } from '@/components/analysis-hero';
 import { PolicyBrowser } from '@/components/policy-browser';
 import { UpcomingDeadlinesRail } from '@/components/upcoming-deadlines-rail';
 import { sydneyCalendarDate } from '@/lib/calendar-date';
@@ -41,11 +40,13 @@ export default async function HomePage() {
     selectUpcomingPolicyDates(policies, weekWindowEndingAt(renderedAt)!),
   );
 
+  const latest = articles.find((article) => article.status === 'published');
+
   return (
     <PolicyBrowser
       policies={policies.map(toRegisterPolicy)}
       upcomingDates={upcomingDates}
-      analysisHero={<AnalysisHero articles={articles} />}
+      latestAnalysis={latest ? { slug: latest.slug, title: latest.title, publishedAt: latest.publishedAt } : null}
       deadlinesRail={<UpcomingDeadlinesRail items={deadlines} today={today} />}
       today={today}
     />

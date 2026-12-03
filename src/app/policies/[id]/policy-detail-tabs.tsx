@@ -65,7 +65,7 @@ function WhatChanged({ before, after }: { before: string; after: string }) {
   const unchanged = diff.added.length === 0 && diff.removed.length === 0;
 
   return (
-    <section className="mt-6 min-w-0 max-w-4xl border border-[var(--rule-hair)] border-t-2 border-t-[var(--rule-heavy)] bg-card p-4 sm:p-5" aria-labelledby="what-changed-heading">
+    <section className="mt-6 min-w-0 max-w-4xl rounded-lg border border-border p-4 sm:p-5" aria-labelledby="what-changed-heading">
       <h2 id="what-changed-heading" className="section-title">What changed</h2>
       {unchanged ? (
         <p className="mt-3 text-sm leading-6">The text is unchanged.</p>
@@ -97,7 +97,7 @@ function WhatChanged({ before, after }: { before: string; after: string }) {
 
 function SummaryText({ text }: { text: string }) {
   return (
-    <div className="min-w-0 flex-1 break-words font-display text-[1.03125rem] leading-[1.75] text-foreground [overflow-wrap:anywhere]">
+    <div className="min-w-0 flex-1 break-words text-[0.9375rem] leading-[1.7] text-foreground [overflow-wrap:anywhere]">
       {splitSummaryBlocks(text).map((block, blockIndex) => (
         <div key={blockIndex} className="max-w-[68ch] space-y-3 [&:not(:first-child)]:mt-4">
           {block.paragraphs.map((paragraph, index) => (
@@ -168,15 +168,15 @@ export function PolicyDetailTabs({
   return (
     <div>
       {(policy.status === 'superseded' || policy.status === 'closed') ? (
-        <div className="mb-5 border border-[var(--rule-hair)] border-l-[3px] border-l-[var(--caution)] bg-[var(--status-proposed-bg)] px-4 py-3 text-sm">
+        <div className="border-b border-border bg-[var(--status-proposed-bg)] px-4 py-2.5 text-[13px] text-[var(--status-proposed)] sm:px-5">
           {policy.status === 'superseded'
             ? 'This instrument has been superseded and is retained for the historical record.'
             : 'This consultation or proposal is closed and no longer active.'}
         </div>
       ) : null}
 
-      <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-[var(--space-10)]">
-        <div className="min-w-0">
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0 px-4 py-7 sm:px-5 lg:px-10 lg:py-9">
           <div className="flex flex-wrap items-center gap-3 label-caps">
             <span
               className="inline-flex items-center gap-1.5"
@@ -193,10 +193,10 @@ export function PolicyDetailTabs({
             </span>
           </div>
 
-          <h1 className="article-title mt-4 max-w-4xl">
+          <h1 className="article-title mt-3 max-w-[30ch]">
             {policy.title}
           </h1>
-          <p className="mt-3.5 max-w-4xl font-display text-base leading-7 text-muted-foreground sm:text-[1.0625rem]">
+          <p className="mt-3 max-w-[68ch] text-base leading-7 text-muted-foreground">
             {policy.description}
           </p>
 
@@ -206,7 +206,7 @@ export function PolicyDetailTabs({
                 href={policy.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90 pointer-coarse:min-h-11"
               >
                 <ExternalLink className="h-4 w-4" />
                 View official source
@@ -221,11 +221,11 @@ export function PolicyDetailTabs({
                 event.currentTarget.querySelector('summary')?.focus();
               }}
             >
-              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-[var(--radius-control)] border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:border-[var(--rule)] hover:text-primary [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-md border border-border bg-background px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden">
                 More
                 <ChevronDown className="h-4 w-4" aria-hidden="true" />
               </summary>
-              <div className="absolute left-0 top-full z-20 mt-1.5 flex min-w-56 flex-col rounded-[var(--radius-control)] border border-border border-t-2 border-t-primary bg-popover p-1 shadow-[var(--shadow-lift)] sm:left-auto sm:right-0">
+              <div className="absolute left-0 top-full z-20 mt-1.5 flex min-w-56 flex-col rounded-lg border border-border bg-popover p-1 shadow-[var(--shadow-lift)] sm:left-auto sm:right-0">
                 <CopyLinkButton />
                 <button type="button" onClick={downloadPolicy} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary">
                   <Download className="h-4 w-4" />
@@ -246,8 +246,8 @@ export function PolicyDetailTabs({
 
           {progress}
 
-          <div className="no-scrollbar mt-6 overflow-x-auto border-b border-[var(--rule)]">
-            <div className="flex min-w-max gap-8" role="tablist" aria-label="Policy sections">
+          <div className="no-scrollbar mt-6 overflow-x-auto border-b border-border">
+            <div className="flex min-w-max gap-6" role="tablist" aria-label="Policy sections">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
@@ -271,16 +271,16 @@ export function PolicyDetailTabs({
           {activeTab === 'overview' ? (
             <div className="py-6">
               {policy.aiSummary && !summaryRepeatsDescription(policy) ? (
-                <section className="max-w-4xl border border-[var(--rule-hair)] border-l-[3px] border-l-primary bg-card p-4 sm:p-5">
+                <section className="max-w-[68ch] rounded-lg border border-border bg-[var(--chrome)] p-4 sm:p-5">
                   <p className="label-caps text-muted-foreground">Machine-assisted editorial summary</p>
                   <h2 className="section-title mt-1.5">What this means</h2>
-                  <p className="mt-2 font-display text-[0.9875rem] leading-7 text-foreground/90">{policy.aiSummary}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-7 text-foreground/90">{policy.aiSummary}</p>
                 </section>
               ) : null}
 
               <div className={cn('min-w-0', policy.aiSummary && !summaryRepeatsDescription(policy) ? 'mt-8' : 'mt-1')}>
                 <h2 className="section-title">Editorial summary</h2>
-                <ol className="mt-3 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule)]">
+                <ol className="mt-3 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
                   {requirements.slice(0, 3).map((requirement, index) => (
                     <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
                       <span className="w-6 shrink-0 pt-1 text-xs font-medium text-primary tabular">
@@ -303,7 +303,7 @@ export function PolicyDetailTabs({
             <div className="py-6">
               <CourtRequirementsList title={policy.title} requirements={courtRequirements} />
               <h2 className="section-title">Editorial summary</h2>
-              <ol className="mt-4 max-w-4xl divide-y divide-[var(--rule-hair)] border-y border-[var(--rule)]">
+              <ol className="mt-4 max-w-4xl divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
                 {requirements.map((requirement, index) => (
                   <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
                     <span className="w-6 shrink-0 pt-1 text-xs font-medium text-primary tabular">
@@ -321,7 +321,7 @@ export function PolicyDetailTabs({
               {policy.content ? (
                 <div className="relative max-w-4xl">
                   <CopyContentButton text={policy.content} />
-                  <div className="whitespace-pre-wrap break-words font-display text-[1.0625rem] leading-8 text-foreground/90 [overflow-wrap:anywhere]">{policy.content}</div>
+                  <div className="whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-foreground/90 [overflow-wrap:anywhere]">{policy.content}</div>
                 </div>
               ) : (
                 <EmptyState icon={FileText} title="No full text available" description="Detailed policy content has not been added yet." />
@@ -332,8 +332,8 @@ export function PolicyDetailTabs({
           {related}
         </div>
 
-        <aside className="space-y-5 xl:pt-0">
-          <section className="border border-border border-t-2 border-t-primary bg-card p-5 shadow-[var(--shadow-raise)] xl:sticky xl:top-20">
+        <aside className="border-t border-border xl:border-l xl:border-t-0">
+          <section className="p-5 xl:sticky xl:top-12">
             <h2 className="section-title">At a glance</h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div className="grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3"><dt className="label text-muted-foreground">Jurisdiction</dt><dd className="min-w-0 break-words">{getJurisdictionName(policy.jurisdiction)}</dd></div>

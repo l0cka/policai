@@ -3,11 +3,13 @@
 import Link from 'next/link';
 import {
   ArrowRight,
+  ArrowUpRight,
   ChevronDown,
   ChevronUp,
   ChevronsUpDown,
 } from 'lucide-react';
 import {
+  getJurisdictionName,
   getPolicyDateTypeName,
   getPolicyTypeName,
   getPrimaryPolicyDate,
@@ -18,74 +20,88 @@ import { cn } from '@/lib/utils';
 
 import { REGISTER_PAGE_SIZE, type RegisterPolicy, type PolicySortField, type PolicySortDirection, type PolicyViewMode } from '@/lib/policy-register';
 
-import { JurisdictionMark, SourceState, StatusPill } from './policy-indicators';
+import { JurisdictionMark, SourceState, StatusDot, StatusPill } from './policy-indicators';
 
 
 function PolicyCard({
   policy,
-  compact = false,
   previewed = false,
   onPreview,
 }: {
   policy: RegisterPolicy;
-  compact?: boolean;
   previewed?: boolean;
   onPreview?: (id: string) => void;
 }) {
   const primaryDate = getPrimaryPolicyDate(policy);
+  const date = formatPolicyDate(primaryDate, { short: true });
 
   return (
     <article
+      onClick={(event) => {
+        if (!onPreview || (event.target as HTMLElement).closest('a, button')) return;
+        onPreview(policy.id);
+      }}
       className={cn(
-        'group/row -mx-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b border-[var(--rule-hair)] px-3 py-2.5 transition-colors duration-[var(--dur-fast)]',
+        'grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-[var(--rule-hair)] px-4 py-2 transition-colors duration-[var(--dur-fast)] sm:px-5 md:grid-cols-[auto_minmax(0,1fr)_auto_auto_5.5rem_auto]',
+        onPreview && 'xl:cursor-pointer',
         previewed ? 'bg-secondary shadow-[inset_2px_0_0_var(--primary)]' : 'hover:bg-[var(--row-hover)]',
       )}
     >
+      <StatusDot status={policy.status} dates={policy.dates} />
       <div className="min-w-0">
-        <h3 className="record-title">
+        <h3 className="record-title md:truncate md:whitespace-nowrap">
           <Link
             href={`/policies/${policy.id}`}
-            className="text-foreground underline-offset-4 transition-colors duration-[var(--dur-fast)] hover:text-primary hover:underline"
+            className="text-foreground underline-offset-4 hover:text-primary hover:underline"
           >
             {policy.title}
           </Link>
+          {policy.agencies[0] ? (
+            <span className="ml-2.5 hidden text-[13px] font-normal text-muted-foreground lg:inline">
+              {policy.agencies[0]}
+            </span>
+          ) : null}
         </h3>
-        <div className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
-          <JurisdictionMark jurisdiction={policy.jurisdiction} />
+        <p className="mt-0.5 flex flex-wrap gap-x-2 text-xs text-muted-foreground md:hidden">
+          <span>{getJurisdictionName(policy.jurisdiction)}</span>
           <span>{getPolicyTypeName(policy.type)}</span>
-          {!compact && <SourceState verification={policy.verification} />}
-          <a
-            href={policy.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Official source for ${policy.title}`}
-            className="inline-flex min-h-7 items-center font-medium text-primary underline-offset-4 hover:underline pointer-coarse:min-h-11"
-          >
-            Official source ↗
-          </a>
-        </div>
+          <span className="tabular">{date}</span>
+        </p>
       </div>
-      <div className="flex items-center gap-3">
+      <span className="row-chip hidden md:inline-flex">{getPolicyTypeName(policy.type)}</span>
+      <span className="row-chip hidden md:inline-flex">
+        <JurisdictionMark jurisdiction={policy.jurisdiction} />
+      </span>
+      <span
+        className="hidden whitespace-nowrap text-right text-xs text-muted-foreground tabular md:block"
+        title={getPolicyDateTypeName(primaryDate.type)}
+      >
+        {date}
+      </span>
+      <span className="flex items-center gap-1">
         {onPreview ? (
           <button
             type="button"
             aria-pressed={previewed}
-            data-preview-for={policy.id}
             aria-label={`Preview ${policy.title}`}
+            data-preview-for={policy.id}
             onClick={() => onPreview(policy.id)}
-            className="hidden h-8 items-center rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground opacity-0 transition-opacity duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] focus-visible:opacity-100 group-hover/row:opacity-100 aria-pressed:opacity-100 xl:inline-flex"
+            className="hidden h-8 items-center rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground xl:sr-only xl:inline-flex xl:focus-visible:not-sr-only"
           >
             Preview
           </button>
         ) : null}
-        <div className="flex flex-col items-end gap-1 text-right">
-          <StatusPill status={policy.status} dates={policy.dates} />
-          <span className="whitespace-nowrap text-xs text-muted-foreground tabular">
-            {formatPolicyDate(primaryDate, { short: true })}{' '}
-            <span>{getPolicyDateTypeName(primaryDate.type)}</span>
-          </span>
-        </div>
-      </div>
+        <a
+          href={policy.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Official source for ${policy.title}`}
+          title="Official source"
+          className="flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-primary pointer-coarse:h-11 pointer-coarse:w-11"
+        >
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </span>
     </article>
   );
 }
@@ -93,7 +109,6 @@ function PolicyCard({
 export function PolicyTable({
   policies,
   viewMode,
-  mobileViewMode,
   sortField,
   sortDirection,
   onSort,
@@ -105,7 +120,6 @@ export function PolicyTable({
 }: {
   policies: RegisterPolicy[];
   viewMode: PolicyViewMode;
-  mobileViewMode: PolicyViewMode;
   sortField: PolicySortField;
   sortDirection: PolicySortDirection;
   onSort: (field: PolicySortField) => void;
@@ -126,7 +140,7 @@ export function PolicyTable({
 
   if (paged.length === 0) {
     return (
-      <div className="border-y border-[var(--rule-hair)] py-14 text-center">
+      <div className="border-b border-[var(--rule-hair)] px-4 py-14 text-center">
         <p className="section-title">Nothing matches those filters</p>
         <p className="mt-2 text-sm text-muted-foreground">
           Remove a filter or search for a broader term.
@@ -144,17 +158,8 @@ export function PolicyTable({
 
   return (
     <div>
-      <div className="md:hidden">
-        {paged.map((policy) => (
-          <PolicyCard
-            key={policy.id}
-            policy={policy}
-            compact={mobileViewMode === 'table'}
-          />
-        ))}
-      </div>
       {viewMode === 'list' ? (
-        <div className="hidden md:block">
+        <div>
           {paged.map((policy) => (
             <PolicyCard
               key={policy.id}
@@ -165,7 +170,13 @@ export function PolicyTable({
           ))}
         </div>
       ) : (
-        <div className="hidden overflow-x-auto md:block">
+        <>
+        <div className="md:hidden">
+          {paged.map((policy) => (
+            <PolicyCard key={policy.id} policy={policy} />
+          ))}
+        </div>
+        <div className="hidden overflow-x-auto px-2 md:block">
           <table className="w-full table-fixed">
             <thead>
               <tr className="border-y border-[var(--rule-heavy)] bg-muted/35">
@@ -281,10 +292,11 @@ export function PolicyTable({
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {totalPages > 1 ? (
-        <div className="mt-5 flex items-center justify-between border-t border-[var(--rule-hair)] pt-4">
+        <div className="flex items-center justify-between px-4 py-3 sm:px-5">
           <span className="label text-muted-foreground tabular">
             Page {safePage} of {totalPages}
           </span>
@@ -293,7 +305,7 @@ export function PolicyTable({
               type="button"
               onClick={() => changePage(safePage - 1)}
               disabled={safePage === 1}
-              className="min-h-11 rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-card px-4 text-xs font-medium text-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] hover:bg-muted disabled:opacity-35 disabled:hover:border-[var(--rule-hair)] disabled:hover:bg-card"
+              className="min-h-8 rounded-md border border-border bg-background px-3 text-xs font-medium pointer-coarse:min-h-11 text-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] hover:bg-muted disabled:opacity-35 disabled:hover:border-[var(--rule-hair)] disabled:hover:bg-card"
             >
               Previous
             </button>
@@ -301,7 +313,7 @@ export function PolicyTable({
               type="button"
               onClick={() => changePage(safePage + 1)}
               disabled={safePage >= totalPages}
-              className="min-h-11 rounded-[var(--radius-control)] border border-[var(--rule-hair)] bg-card px-4 text-xs font-medium text-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] hover:bg-muted disabled:opacity-35 disabled:hover:border-[var(--rule-hair)] disabled:hover:bg-card"
+              className="min-h-8 rounded-md border border-border bg-background px-3 text-xs font-medium pointer-coarse:min-h-11 text-foreground transition-colors duration-[var(--dur-fast)] hover:border-[var(--rule)] hover:bg-muted disabled:opacity-35 disabled:hover:border-[var(--rule-hair)] disabled:hover:bg-card"
             >
               Next
             </button>

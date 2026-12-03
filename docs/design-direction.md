@@ -24,7 +24,15 @@ From 1024px a fixed 15rem sidebar (`Header.tsx`, `aside[aria-label="Site"]`) lis
 
 ## Register home
 
-The register list is two-line rows: title, then jurisdiction, type, source state and the official-source link, with status and key date on the right. The summary is not in the row. From 1280px a row's Preview button opens the record in the right column (`policy-preview.tsx`): summary, every recorded date, jurisdiction, type, agency, themes and source state, with links to the record and the official source. The preview replaces the overview rail (jurisdictions, themes, deadlines, coming up) until it is closed. It is local state, not part of the URL, and below 1280px the button is not rendered visible, so the title link is the only way into a record there. The analysis carousel above the list is a compact strip with a thumbnail.
+The page opens with a sticky bar: the title, the result count, search, sort and the list or table toggle. A second row holds the four filter disclosures and the active filter chips. Below it the list is single-line 44px rows: status dot, title with the first agency in muted text, type and jurisdiction chips, key date and an icon link to the official source. Under 768px a row is two lines and the chips move under the title. The status dot carries the status as its accessible name; proposed and not-yet-in-effect records use a dashed ring, so status does not rest on hue alone.
+
+From 1280px the right column is flush to the list with a hairline between them. With nothing selected it shows the latest analysis piece, upcoming deadlines, coming-up dates and the two theme links. Clicking a row, or its Preview button (visible on keyboard focus), swaps that column for the record preview (`policy-preview.tsx`): summary, every recorded date, jurisdiction, type, agency, themes and source state, with links to the record and the official source. Preview state is local, not part of the URL. Below 1280px there is no preview and the overview sits under the list.
+
+The register home has no analysis carousel; one link to the latest piece replaced it on 2026-12-03.
+
+## Record page
+
+`/policies/[id]` has a sticky breadcrumb bar, a reading column (title, summary, actions, tabs, related sections) and, from 1280px, a flush properties column ("At a glance") in place of the earlier card.
 
 ## Share image and icon
 

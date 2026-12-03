@@ -5,7 +5,7 @@ export function WhoThisAppliesTo({ scope }: { scope: RuleScope | undefined }) {
   if (!scope || scope.review.status !== 'reviewed') return null;
 
   return (
-    <section aria-labelledby="who-this-applies-to" className="mt-10 max-w-[44rem] border-t-2 border-[var(--rule-heavy)] pt-4">
+    <section aria-labelledby="who-this-applies-to" className="mt-10 max-w-[44rem] border-t border-border pt-5">
       <h2 id="who-this-applies-to" className="section-title mb-3">
         Who this applies to
       </h2>

@@ -122,20 +122,15 @@ describe('Editorial register', () => {
     expect(recordLinks()).toHaveLength(5);
   });
 
-  it('offers jurisdiction shortcuts above the results that filter the register', () => {
+  it('filters the register from the jurisdiction disclosure in the bar', () => {
     render(<PolicyBrowser {...props} />);
-    const register = screen.getByRole('region', { name: 'Policy register' });
-    const shortcuts = within(register).getByRole('group', { name: 'Browse by jurisdiction' });
-    expect(
-      shortcuts.compareDocumentPosition(within(register).getByRole('status')) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    const federal = within(shortcuts).getByRole('button', { name: /Federal/ });
-    expect(federal).toHaveAttribute('aria-pressed', 'false');
+    const filters = screen.getByRole('group', { name: 'Register filters' });
+    const federal = within(filters).getByRole('checkbox', { name: /Federal/ });
+    expect(federal).not.toBeChecked();
     fireEvent.click(federal);
-    expect(federal).toHaveAttribute('aria-pressed', 'true');
+    expect(federal).toBeChecked();
     expect(new URLSearchParams(window.location.search).get('jurisdiction')).toBe('federal');
-    expect(within(register).getByRole('status')).toHaveTextContent('1 policy in the register');
+    expect(screen.getByRole('status')).toHaveTextContent('1 policy in the register');
   });
 
   it('nests each record title under the register heading', () => {
@@ -154,9 +149,7 @@ describe('Editorial register', () => {
     expect(screen.getByRole('searchbox')).toHaveAccessibleName(
       'Search policies, agencies or topics',
     );
-    expect(screen.getAllByRole('group', { name: 'Policy view' })).toHaveLength(
-      2,
-    );
+    expect(screen.getAllByRole('group', { name: 'Policy view' })).toHaveLength(1);
     expect(screen.getAllByRole('button', { name: 'List' })[0]).toHaveAttribute(
       'aria-pressed',
       'true',
