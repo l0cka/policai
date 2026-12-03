@@ -107,6 +107,24 @@ it('separates Confirmed updates from Collector radar and supports ?view=radar de
   expect(window.location.search).toBe('');
 });
 
+it('keeps promoted items whose verification aged to stale inside Confirmed with a review-due label', () => {
+  const stalePromoted: Development = {
+    ...development('dev-stale-1', 'Older confirmed update'),
+    status: 'promoted',
+    verification: { status: 'stale', source: { url: 'https://example.gov.au/dev-stale-1' } },
+  };
+  renderBrowser(
+    [stalePromoted, development('dev-radar-2', 'Unreviewed radar lead')],
+    { 'dev-stale-1': 'government', 'dev-radar-2': 'regulator' },
+  );
+
+  expect(screen.getByRole('tab', { name: /Confirmed/ })).toHaveAttribute('aria-selected', 'true');
+  expect(screen.getByText('Older confirmed update').closest('article')).toHaveTextContent(
+    'Confirmed · Review due',
+  );
+  expect(screen.queryByText('Unreviewed radar lead')).not.toBeInTheDocument();
+});
+
 it('ranks unconfirmed radar items by relevance before recency within the same month', () => {
   const olderHigh = {
     ...development('high', 'High relevance older lead'),

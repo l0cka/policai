@@ -1,5 +1,253 @@
 [
   {
+    "id": "inaugural-ai-review-committee-sets-out-expert-advice-on-publ",
+    "title": "Inaugural AI Review Committee sets out expert advice on public sector AI use",
+    "description": "Digital Transformation Agency announcement of 7 October 2026 confirming that the Australian Government's AI Review Committee agreed its terms of reference to provide expert, non-binding pre-deployment advice on selected APS AI use cases, review agency responses to serious AI incidents, and deliver initial advice to the Attorney-General's Department and Services Australia.",
+    "jurisdiction": "federal",
+    "type": "policy",
+    "status": "active",
+    "agencies": [
+      "Digital Transformation Agency"
+    ],
+    "sourceUrl": "https://www.dta.gov.au/media-releases/inaugural-ai-review-committee-sets-out-expert-advice-public-sector-ai-use",
+    "content": "Published by the Digital Transformation Agency on 7 October 2026. The Australian Government's Artificial Intelligence Review Committee met (26 June 2026) and agreed its terms of reference to provide expert, non-binding advice on selected APS AI use cases prior to deployment and review agencies' responses to serious AI incidents. At its initial meeting, the Committee provided advice to the Attorney-General's Department and Services Australia on upcoming AI initiatives, evaluating appropriateness, risk identification, safeguards, and alignment with Australia's AI Ethics Principles and government AI frameworks.",
+    "aiSummary": "DTA release (7 October 2026) announcing the inaugural meeting and terms of reference of the Australian Government AI Review Committee, covering pre-deployment reviews of selected APS AI projects, alignment with Australia's AI Ethics Principles, and post-incident reviews of serious AI incidents.",
+    "tags": [
+      "aps",
+      "dta",
+      "ai-review-committee",
+      "public-sector",
+      "oversight"
+    ],
+    "createdAt": "2026-10-07T19:33:43.055Z",
+    "updatedAt": "2026-12-03T21:47:16.926Z",
+    "effectiveDate": "2026-10-07",
+    "dates": [
+      {
+        "type": "published",
+        "date": "2026-10-07",
+        "precision": "day",
+        "primary": true,
+        "source": {
+          "url": "https://www.dta.gov.au/media-releases/inaugural-ai-review-committee-sets-out-expert-advice-public-sector-ai-use",
+          "finalUrl": "https://www.dta.gov.au/media-releases/inaugural-ai-review-committee-sets-out-expert-advice-public-sector-ai-use",
+          "retrievedAt": "2026-12-03T21:47:16.923Z",
+          "contentType": "text/html",
+          "contentHash": "e8f1a9b960f1dd0d9f267c4a73841a6edbbaef9fd088e0b24b9ca0a59c920c55",
+          "etag": "\"1796113356\"",
+          "lastModified": "Tue, 01 Dec 2026 08:22:36 GMT",
+          "title": "Inaugural AI Review Committee sets out expert advice on public sector AI use",
+          "reviewedDate": {
+            "date": "2026-10-07",
+            "precision": "day",
+            "reviewedAt": "2026-12-03T21:47:16.926Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "DTA media release displays publication date 7 October 2026 at the top of the page."
+          }
+        }
+      }
+    ],
+    "themes": [
+      "public-sector",
+      "ai-governance",
+      "risk-assurance",
+      "transparency-disclosure"
+    ],
+    "lastReviewedAt": "2026-12-03T21:47:16.926Z",
+    "verification": {
+      "status": "verified",
+      "source": {
+        "url": "https://www.dta.gov.au/media-releases/inaugural-ai-review-committee-sets-out-expert-advice-public-sector-ai-use",
+        "finalUrl": "https://www.dta.gov.au/media-releases/inaugural-ai-review-committee-sets-out-expert-advice-public-sector-ai-use",
+        "retrievedAt": "2026-12-03T21:47:16.923Z",
+        "contentType": "text/html",
+        "contentHash": "e8f1a9b960f1dd0d9f267c4a73841a6edbbaef9fd088e0b24b9ca0a59c920c55",
+        "etag": "\"1796113356\"",
+        "lastModified": "Tue, 01 Dec 2026 08:22:36 GMT",
+        "title": "Inaugural AI Review Committee sets out expert advice on public sector AI use",
+        "reviewedDate": {
+          "date": "2026-10-07",
+          "precision": "day",
+          "reviewedAt": "2026-12-03T21:47:16.926Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "DTA media release displays publication date 7 October 2026 at the top of the page."
+        }
+      },
+      "checkedAt": "2026-12-03T21:47:16.926Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-12-03-3, proposal 9d80 9077 033f a9e7). Proposed by Antigravity (agent). Attached sourceEvidence with reviewedDate to primary date on DTA media release."
+    }
+  },
+  {
+    "id": "australia-singapore-cooperation-on-artificial-intelligence",
+    "title": "Australia-Singapore Cooperation on Artificial Intelligence",
+    "description": "Joint statement issued on 24 November 2026 at the 11th Singapore-Australia Annual Leaders' Meeting committing Australia and Singapore to deepen bilateral AI cooperation under Comprehensive Strategic Partnership 2.0, including exchanges on AI testing, evaluation and assurance, workforce capability, digital infrastructure interoperability, and international AI governance standards.",
+    "jurisdiction": "federal",
+    "type": "policy",
+    "status": "active",
+    "effectiveDate": "2026-11-24",
+    "dates": [
+      {
+        "type": "published",
+        "date": "2026-11-24",
+        "precision": "day",
+        "primary": true,
+        "source": {
+          "url": "https://www.pm.gov.au/media/australia-singapore-cooperation-artificial-intelligence",
+          "finalUrl": "https://www.pm.gov.au/media/australia-singapore-cooperation-artificial-intelligence",
+          "retrievedAt": "2026-12-03T21:47:16.504Z",
+          "contentType": "text/html",
+          "contentHash": "a177ce2a62d4eb33bcbb016f84b5131d029b7abb7b2a39a6571999a6d7bc4c40",
+          "etag": "\"1796313227\"",
+          "lastModified": "Thu, 03 Dec 2026 15:53:47 GMT",
+          "title": "Australia-Singapore Cooperation on Artificial Intelligence",
+          "reviewedDate": {
+            "date": "2026-11-24",
+            "precision": "day",
+            "reviewedAt": "2026-12-03T21:47:16.505Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "PM.gov.au joint statement displays publication date Tuesday 24 November 2026 in the page header."
+          }
+        }
+      }
+    ],
+    "agencies": [
+      "Prime Minister of Australia",
+      "Department of the Prime Minister and Cabinet"
+    ],
+    "sourceUrl": "https://www.pm.gov.au/media/australia-singapore-cooperation-artificial-intelligence",
+    "content": "Issued on 24 November 2026 by the Prime Ministers of Australia and Singapore at the 11th Singapore-Australia Annual Leaders' Meeting. Leaders reaffirmed cooperation under the 2024 Memorandum of Understanding on Artificial Intelligence Cooperation and the refreshed 2026 Cyber Security Cooperation MoU, emphasised keeping AI under human direction, oversight and control, and agreed to deepen exchanges on AI testing, evaluation and assurance, workforce capability, business-government links, digital infrastructure and cross-border data interoperability, and international AI governance standards.",
+    "aiSummary": "Bilateral Leaders' statement (24 November 2026) reaffirming the 2024 Australia-Singapore AI Cooperation MoU and committing to joint work on AI testing, evaluation and assurance, human oversight, workforce skills, cross-border data interoperability, and international AI governance standards.",
+    "tags": [
+      "international",
+      "singapore",
+      "bilateral",
+      "assurance",
+      "standards"
+    ],
+    "themes": [
+      "ai-governance",
+      "standards",
+      "risk-assurance",
+      "responsible-ai"
+    ],
+    "createdAt": "2026-11-24T19:30:32.539Z",
+    "updatedAt": "2026-12-03T21:47:16.505Z",
+    "lastReviewedAt": "2026-12-03T21:47:16.505Z",
+    "verification": {
+      "status": "verified",
+      "source": {
+        "url": "https://www.pm.gov.au/media/australia-singapore-cooperation-artificial-intelligence",
+        "finalUrl": "https://www.pm.gov.au/media/australia-singapore-cooperation-artificial-intelligence",
+        "retrievedAt": "2026-12-03T21:47:16.504Z",
+        "contentType": "text/html",
+        "contentHash": "a177ce2a62d4eb33bcbb016f84b5131d029b7abb7b2a39a6571999a6d7bc4c40",
+        "etag": "\"1796313227\"",
+        "lastModified": "Thu, 03 Dec 2026 15:53:47 GMT",
+        "title": "Australia-Singapore Cooperation on Artificial Intelligence",
+        "reviewedDate": {
+          "date": "2026-11-24",
+          "precision": "day",
+          "reviewedAt": "2026-12-03T21:47:16.505Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "PM.gov.au joint statement displays publication date Tuesday 24 November 2026 in the page header."
+        }
+      },
+      "checkedAt": "2026-12-03T21:47:16.505Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-12-03-3, proposal 6110 2b6b e856 eb93). Proposed by Antigravity (agent). Attached sourceEvidence to primary date on PM.gov.au joint statement."
+    }
+  },
+  {
+    "id": "data-centre-safeguards-bill-2026-54-of-2026",
+    "title": "Data Centre Safeguards Bill 2026 (54 of 2026)",
+    "description": "Private Member's Bill introduced by Peter George MP in the Tasmanian House of Assembly on 17 November 2026 to prevent approval of large-scale data centre developments under the Tasmanian Resource Management and Planning System until state-wide water and energy requirements and a discretionary use class in the State Planning Provisions are established.",
+    "jurisdiction": "tas",
+    "type": "legislation",
+    "status": "proposed",
+    "effectiveDate": "2026-11-17",
+    "dates": [
+      {
+        "type": "published",
+        "date": "2026-11-17",
+        "precision": "day",
+        "primary": true,
+        "source": {
+          "url": "https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026",
+          "finalUrl": "https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026",
+          "retrievedAt": "2026-12-03T21:47:15.767Z",
+          "contentType": "text/html",
+          "contentHash": "1baa44c02f654484f9abff8075dca2e54e7d9a645c639e3fcbfbdb2f780330e4",
+          "title": "Data Centre Safeguards Bill 2026 (54 of 2026)",
+          "publishedAt": "2026-11-17",
+          "publishedAtPrecision": "day"
+        }
+      }
+    ],
+    "agencies": [
+      "Parliament of Tasmania"
+    ],
+    "sourceUrl": "https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026",
+    "content": "Introduced by Peter George MP in the Tasmanian House of Assembly (52nd Parliament, 1st Session; first reading 17 November 2026). According to the Parliament of Tasmania Fact Sheet, the Bill prevents large-scale data centre developments from being approved under the Resource Management and Planning System until state-wide requirements for water and energy use are introduced and data centres are added as a specific discretionary use class in the State Planning Provisions. Small-scale edge or onsite enterprise server rooms are excluded. Any order moving a data centre into the project-of-State-significance process under the State Policies and Projects Act 1993 requires approval by resolution of each House of Parliament. The Bill also restricts extensions for permits where development has not substantially commenced and expires on 31 December 2037 unless earlier prescribed.",
+    "aiSummary": "Tasmanian Private Member's Bill (first reading 17 November 2026) pausing approval of large-scale data centre developments until state-wide water and electricity safeguards and a discretionary planning use class are introduced, requiring approval by both Houses for project-of-State-significance orders, and expiring on 31 December 2037.",
+    "tags": [
+      "data-centres",
+      "tasmania",
+      "planning",
+      "energy",
+      "water",
+      "legislation"
+    ],
+    "themes": [
+      "infrastructure",
+      "ai-governance"
+    ],
+    "createdAt": "2026-11-17T19:30:30.396Z",
+    "updatedAt": "2026-12-03T21:47:15.784Z",
+    "legislative": {
+      "kind": "bill",
+      "ref": {
+        "register": "state",
+        "jurisdiction": "tas",
+        "url": "https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026"
+      },
+      "origin": "private_member",
+      "events": [
+        {
+          "date": "2026-11-17",
+          "precision": "day",
+          "event": {
+            "kind": "introduced",
+            "chamber": "lower"
+          },
+          "source": {
+            "url": "https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026"
+          }
+        }
+      ]
+    },
+    "lastReviewedAt": "2026-12-03T21:47:15.784Z",
+    "verification": {
+      "status": "verified",
+      "source": {
+        "url": "https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026",
+        "finalUrl": "https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026",
+        "retrievedAt": "2026-12-03T21:47:15.767Z",
+        "contentType": "text/html",
+        "contentHash": "1baa44c02f654484f9abff8075dca2e54e7d9a645c639e3fcbfbdb2f780330e4",
+        "title": "Data Centre Safeguards Bill 2026 (54 of 2026)",
+        "publishedAt": "2026-11-17",
+        "publishedAtPrecision": "day"
+      },
+      "checkedAt": "2026-12-03T21:47:15.784Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-12-03-3, proposal 658f 4b56 86fc cd13). Proposed by Antigravity (agent). Added verified Tasmanian legislative bill metadata (House of Assembly first reading 17 Nov 2026, private member Peter George MP)."
+    }
+  },
+  {
     "id": "australian-framework-generative-ai-in-schools",
     "title": "Australian Framework for Generative Artificial Intelligence (AI) in Schools",
     "description": "National framework guiding responsible and ethical use of generative AI in Australian schools. Education Ministers approved it on 5 October 2023; the department published it on 1 December 2023. Ministers endorsed the 2024 review in June 2025.",

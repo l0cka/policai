@@ -1,5 +1,110 @@
 [
   {
+    "id": "mcp-audit-ae090ea3-b779-4a8d-a134-55b5a0b2d281",
+    "createdAt": "2026-12-03T21:47:17.084Z",
+    "actor": "local-mcp-admin",
+    "toolName": "reject_staged_source",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-12097ce0-bc52-4495-8356-6e82cc93c178",
+    "createdAt": "2026-12-03T21:47:17.067Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-d45fde7d-55c0-4226-a038-f257bc67edce",
+    "createdAt": "2026-12-03T21:47:16.662Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-99ea1aed-b821-4f98-ac96-13e7fb033cfd",
+    "createdAt": "2026-12-03T21:47:16.262Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-e9cd49e1-07aa-4b37-af4d-c800610b8615",
+    "createdAt": "2026-12-03T21:47:16.025Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-67a47352-7340-4c7d-aebd-5b329cbb2c02",
+    "createdAt": "2026-12-03T21:34:38.409Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_review_batch",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-be23a43f-9ddd-44f3-87fc-767d91da4dd1",
+    "createdAt": "2026-12-03T21:34:37.474Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-3a9152e7-dc98-4850-97d4-404d7bf91040",
+    "createdAt": "2026-12-03T21:34:37.448Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-0834b95e-474d-4cd5-9daa-7ec26fa36663",
+    "createdAt": "2026-12-03T21:31:56.904Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_review_batch",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-706f4c33-df8a-41b3-9abe-8ba67dd4c152",
+    "createdAt": "2026-12-03T21:31:55.741Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-a1cd633f-842a-4011-853c-2d6c578ad252",
+    "createdAt": "2026-12-03T21:30:55.118Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_review_batch",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-11c5e775-654e-4b31-a782-9ec2180482b8",
+    "createdAt": "2026-12-03T21:30:53.807Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-bde5f57b-6df3-4712-82df-cddf863f4634",
+    "createdAt": "2026-12-03T21:30:53.782Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-2a59c643-fc06-4328-874c-02d0284b2418",
+    "createdAt": "2026-12-03T21:30:53.764Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-47897357-2b5f-4d3c-b817-0c133d68ccf9",
+    "createdAt": "2026-12-03T21:30:53.739Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-130352fc-45d8-404e-8e70-2b7663711693",
     "createdAt": "2026-12-03T20:34:05.730Z",
     "actor": "local-mcp-admin",
@@ -3578,112 +3683,6 @@
     "createdAt": "2026-07-20T12:48:44.338Z",
     "actor": "local-mcp-admin",
     "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-a0324442-de80-4864-a40c-b518c00a5722",
-    "createdAt": "2026-07-20T12:48:41.544Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-d395f587-07d1-4dc9-be61-edbe99b84477",
-    "createdAt": "2026-07-20T12:48:38.185Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-465bb818-7cda-4e1f-bc2c-7dba46c09c44",
-    "createdAt": "2026-07-20T12:48:34.587Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-1f9651ff-de71-46d9-9cc8-7ed8c0445d05",
-    "createdAt": "2026-07-20T12:48:31.988Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-0ee29b29-87a7-4318-b106-10584299c58f",
-    "createdAt": "2026-07-20T12:48:28.488Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-5074d1fb-b2b4-420d-ba4e-7836658481f9",
-    "createdAt": "2026-07-20T12:48:25.010Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-982e0f17-109a-463e-8e9a-fa5bb4d0f7f6",
-    "createdAt": "2026-07-20T12:47:46.100Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "Timed out after 60000ms"
-  },
-  {
-    "id": "mcp-audit-c8bf0145-7ba7-4cd3-9bfd-375af2d7283d",
-    "createdAt": "2026-07-20T10:08:01.275Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-5f7fe86b-dca2-48dd-b76c-5cf9ef4c73db",
-    "createdAt": "2026-07-20T10:08:01.263Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-8a3a53c5-f21b-4b99-aaf8-fb9c546a5472",
-    "createdAt": "2026-07-20T10:08:01.251Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-143581cc-1f19-4735-92a8-258686c2de44",
-    "createdAt": "2026-07-20T10:08:01.238Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-b8ab0554-a379-434d-a41b-a3a1ee6f0757",
-    "createdAt": "2026-07-20T10:08:01.226Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-316d01c9-d0e4-441a-9d97-d077009498f3",
-    "createdAt": "2026-07-20T10:08:01.213Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-aa0d561c-27b6-4dd2-96e1-05e498434427",
-    "createdAt": "2026-07-20T10:08:01.201Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-1bec3984-1dae-40b4-be62-93db63794be6",
-    "createdAt": "2026-07-20T10:08:01.185Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
     "status": "success"
   }
 ]

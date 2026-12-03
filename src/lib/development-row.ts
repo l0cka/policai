@@ -1,6 +1,5 @@
 import type { Development } from '@/types';
 
-/** The fields the developments list reads; the rest of the record stays on the server. */
 export type DevelopmentRow = Pick<
   Development,
   | 'id'
@@ -15,6 +14,7 @@ export type DevelopmentRow = Pick<
   | 'relevanceScore'
   | 'classification'
   | 'relatedPolicyId'
+  | 'status'
 > & { verification: Pick<Development['verification'], 'status'> };
 
 export function toDevelopmentRow(development: Development): DevelopmentRow {
@@ -31,6 +31,7 @@ export function toDevelopmentRow(development: Development): DevelopmentRow {
     relevanceScore: development.relevanceScore,
     classification: development.classification,
     relatedPolicyId: development.relatedPolicyId,
+    status: development.status,
     verification: { status: development.verification.status },
   };
 }

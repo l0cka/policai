@@ -30,7 +30,8 @@
         "publishedAtPrecision": "day"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Consumer scam warning media release; out of scope for the AI policy register (dismissed by Daniel Alkurdi)."
   },
   {
     "id": "dev-artificial-intelligence-ai-7fg3es",
@@ -115,30 +116,40 @@
     "publishedAt": "2026-11-24",
     "publishedAtPrecision": "day",
     "detectedAt": "2026-11-24T19:30:32.539Z",
-    "summary": "Listen On the occasion of the 11th Singapore-Australia Annual Leaders’ Meeting, the Prime Ministers of Australia and Singapore underscored their shared commitment to deepen cooperation on Artificial Intelligence (AI) to further strengthen the Australia–Singapore Comprehensive Strategic Partnership 2.0.Leaders welcomed the inaugural Australia–Singapore Cyber and Digital Senior Officials’ Dialogue held in July 2026 and reaffirmed cooperation under the 2024 Memorandum of Understanding (MoU) on Artificial Intelligence Cooperation and the refreshed 2026 MoU on Cyber Security Cooperation.Leaders rec",
-    "relevanceScore": 0.65,
-    "classification": "ai",
+    "summary": "Joint statement issued on 24 November 2026 at the 11th Singapore-Australia Annual Leaders' Meeting committing Australia and Singapore to deepen bilateral AI cooperation under Comprehensive Strategic Partnership 2.0, including exchanges on AI testing, evaluation and assurance, workforce capability, digital infrastructure interoperability, and international AI governance standards.",
+    "relevanceScore": 1,
+    "classification": "curated",
     "assessment": {
-      "method": "ai",
-      "promptVersion": "clef-noul-v5",
-      "assessedAt": "2026-11-24T19:30:32.539Z"
+      "method": "editorial",
+      "assessedAt": "2026-12-03T21:47:16.505Z",
+      "promptVersion": "editorial-review-v1"
     },
     "verification": {
-      "status": "needs_review",
+      "status": "verified",
       "source": {
         "url": "https://www.pm.gov.au/media/australia-singapore-cooperation-artificial-intelligence",
         "finalUrl": "https://www.pm.gov.au/media/australia-singapore-cooperation-artificial-intelligence",
-        "retrievedAt": "2026-11-24T19:30:32.539Z",
+        "retrievedAt": "2026-12-03T21:47:16.504Z",
         "contentType": "text/html",
         "contentHash": "a177ce2a62d4eb33bcbb016f84b5131d029b7abb7b2a39a6571999a6d7bc4c40",
-        "etag": "\"1795534506\"",
-        "lastModified": "Tue, 24 Nov 2026 15:35:06 GMT",
+        "etag": "\"1796313227\"",
+        "lastModified": "Thu, 03 Dec 2026 15:53:47 GMT",
         "title": "Australia-Singapore Cooperation on Artificial Intelligence",
-        "publishedAt": "2026-11-24",
-        "publishedAtPrecision": "day"
-      }
+        "reviewedDate": {
+          "date": "2026-11-24",
+          "precision": "day",
+          "reviewedAt": "2026-12-03T21:47:16.505Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "PM.gov.au joint statement displays publication date Tuesday 24 November 2026 in the page header."
+        }
+      },
+      "checkedAt": "2026-12-03T21:47:16.505Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-12-03-3, proposal 6110 2b6b e856 eb93). Proposed by Antigravity (agent). Attached sourceEvidence to primary date on PM.gov.au joint statement."
     },
-    "status": "detected"
+    "status": "promoted",
+    "relatedPolicyId": "australia-singapore-cooperation-on-artificial-intelligence"
   },
   {
     "id": "dev-rapid-review-into-australian-government-arrangem-1hss5x2",
@@ -179,28 +190,33 @@
     "publishedAt": "2026-11-17",
     "publishedAtPrecision": "day",
     "detectedAt": "2026-11-17T19:30:30.396Z",
-    "summary": "Data Centre Safeguards Bill 2026 (54 of 2026) Last updated: 17 Nov 2026 Introduced by: Peter George MP Bill first introduced in the 52nd Parliament, 1st Session. House of Assembly - stage Date passed Legislative Council - stage Date passed First reading 17/11/2026 First reading Resumed Resumed 2nd Reading moved * 2nd Reading moved * 2nd Reading Agreed 2nd Reading committed Committee Committee Reported Reported Amended # Amended # Third reading Third reading Negatived Negatived LC amendments agreed to Act Royal Assent Related Documents Text of Bill as introduced Clause notes Fact sheet Note:Dat",
-    "relevanceScore": 0.65,
-    "classification": "ai",
+    "summary": "Private Member's Bill introduced by Peter George MP in the Tasmanian House of Assembly on 17 November 2026 to prevent approval of large-scale data centre developments under the Tasmanian Resource Management and Planning System until state-wide water and energy requirements and a discretionary use class in the State Planning Provisions are established.",
+    "relevanceScore": 1,
+    "classification": "curated",
     "assessment": {
-      "method": "ai",
-      "promptVersion": "clef-noul-v5",
-      "assessedAt": "2026-11-17T19:30:30.396Z"
+      "method": "editorial",
+      "assessedAt": "2026-12-03T21:47:15.784Z",
+      "promptVersion": "editorial-review-v1"
     },
     "verification": {
-      "status": "needs_review",
+      "status": "verified",
       "source": {
         "url": "https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026",
         "finalUrl": "https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026",
-        "retrievedAt": "2026-11-17T19:30:30.396Z",
+        "retrievedAt": "2026-12-03T21:47:15.767Z",
         "contentType": "text/html",
         "contentHash": "1baa44c02f654484f9abff8075dca2e54e7d9a645c639e3fcbfbdb2f780330e4",
         "title": "Data Centre Safeguards Bill 2026 (54 of 2026)",
         "publishedAt": "2026-11-17",
         "publishedAtPrecision": "day"
-      }
+      },
+      "checkedAt": "2026-12-03T21:47:15.784Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-12-03-3, proposal 658f 4b56 86fc cd13). Proposed by Antigravity (agent). Added verified Tasmanian legislative bill metadata (House of Assembly first reading 17 Nov 2026, private member Peter George MP)."
     },
-    "status": "detected"
+    "status": "promoted",
+    "relatedPolicyId": "data-centre-safeguards-bill-2026-54-of-2026"
   },
   {
     "id": "dev-rapid-review-into-australian-government-arrangem-ot2vmd",
@@ -264,7 +280,8 @@
         "publishedAtPrecision": "day"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Advocacy media release calling for reform rather than a policy instrument or official regulatory guidance; rejected by Daniel Alkurdi."
   },
   {
     "id": "dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj",
@@ -274,26 +291,40 @@
     "sourceName": "Senate inquiry — artificial intelligence and data centres",
     "jurisdiction": "federal",
     "detectedAt": "2026-11-05T19:30:18.660Z",
-    "summary": "The official source content for \"Senate opens inquiry into artificial intelligence and data centres\" changed. Editorial re-verification is required before the timeline event can be treated as current.",
+    "summary": "The Senate inquiry covers AI and data-centre regulation, government deals, and community, industry, energy, water and environmental impacts. Submissions closed on 1 September 2026. On 20 October 2026 the committee tabled a progress report moving its reporting date to 23 March 2027.",
     "relevanceScore": 1,
-    "classification": "heuristic",
+    "classification": "curated",
     "assessment": {
-      "method": "heuristic",
-      "promptVersion": "source-hash-change-v1",
-      "assessedAt": "2026-11-05T19:30:18.660Z"
+      "method": "editorial",
+      "assessedAt": "2026-12-03T21:47:16.133Z",
+      "promptVersion": "editorial-review-v1"
     },
     "verification": {
-      "status": "needs_review",
+      "status": "verified",
       "source": {
         "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
         "finalUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
         "retrievedAt": "2026-11-05T19:30:18.660Z",
         "contentType": "text/html",
         "contentHash": "e4248268fdde2910d888104ddd27ada46475a563a7b6422121bb70826168eb7b",
-        "title": "Senate opens inquiry into artificial intelligence and data centres"
-      }
+        "title": "Senate opens inquiry into artificial intelligence and data centres",
+        "reviewedDate": {
+          "date": "2026-05-13",
+          "precision": "day",
+          "reviewedAt": "2026-12-03T21:47:16.133Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "Senate referred the inquiry into artificial intelligence and data centres on 13 May 2026 as recorded on the Parliament of Australia inquiry page and existing verified timeline record."
+        }
+      },
+      "checkedAt": "2026-12-03T21:47:16.133Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-12-03-3, proposal 6256 9bdd 1369 ef23). Proposed by Antigravity (agent). Re-verifies existing Senate AI and data centres inquiry timeline event after APH page update.\nApproval used the collector-retained source snapshot because the live re-fetch was refused by the host (HTTP 403, 429, or equivalent identity/rate refusal)."
     },
-    "status": "detected"
+    "status": "promoted",
+    "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
+    "publishedAt": "2026-05-13",
+    "publishedAtPrecision": "day"
   },
   {
     "id": "dev-act-supreme-court-1s1hxec",
@@ -733,10 +764,11 @@
       "method": "manual",
       "notes": "Approved by Daniel Alkurdi on decision card https://claude.ai/code/project/chan_019nKBbCzGtpRmfKqX3Xisd7?thread=cmsg_019nKBbCzGtpRmfKqX3Xisd7QBtuy9Yo71xan9RzFcY5HC#cmsg_019nKBbCzGtpRmfKqX3Xisd7V4USaR1kfTrpRrVe9pkzQB (proposal 8c3ba701). Proposed by Claude (agent). Re-verification only; the timeline event is unchanged. The captured page also states \"Submissions close: 1 September 2026\", \"Reporting date: 23 March 2027\" and \"On 20 October 2026, the committee tabled a progress report to update the reporting date to 23 March 2027.\", which match the description."
     },
-    "status": "promoted",
+    "status": "dismissed",
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
-    "publishedAtPrecision": "day"
+    "publishedAtPrecision": "day",
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
   },
   {
     "id": "dev-asic-market-integrity-rules-futures-markets-amen-3keefd",
@@ -1001,28 +1033,42 @@
     "sourceName": "Digital Transformation Agency — media releases",
     "jurisdiction": "federal",
     "detectedAt": "2026-10-07T19:33:43.055Z",
-    "summary": "7 October 2026 Tags Artificial Intelligence The Australian Government’s Artificial Intelligence (AI) Review Committee has met, marking an important step in strengthening the safe and responsible use of AI across the Australian Public Service (APS). The AI Review Committee agreed to its terms of reference which set out how it will provide expert, non-binding advice on selected AI use cases and review agencies' responses to serious AI incidents. At its initial meeting, the Committee also provided advice to 2 agencies – the Attorney-General's Department and Services Australia – on their upcoming ",
-    "relevanceScore": 0.55,
-    "classification": "heuristic",
+    "summary": "Digital Transformation Agency announcement of 7 October 2026 confirming that the Australian Government's AI Review Committee agreed its terms of reference to provide expert, non-binding pre-deployment advice on selected APS AI use cases, review agency responses to serious AI incidents, and deliver initial advice to the Attorney-General's Department and Services Australia.",
+    "relevanceScore": 1,
+    "classification": "curated",
     "assessment": {
-      "method": "heuristic",
-      "promptVersion": "keyword-rules-v1",
-      "assessedAt": "2026-10-07T19:33:43.055Z"
+      "method": "editorial",
+      "assessedAt": "2026-12-03T21:47:16.926Z",
+      "promptVersion": "editorial-review-v1"
     },
     "verification": {
-      "status": "needs_review",
+      "status": "verified",
       "source": {
         "url": "https://www.dta.gov.au/media-releases/inaugural-ai-review-committee-sets-out-expert-advice-public-sector-ai-use",
         "finalUrl": "https://www.dta.gov.au/media-releases/inaugural-ai-review-committee-sets-out-expert-advice-public-sector-ai-use",
-        "retrievedAt": "2026-10-07T19:33:43.055Z",
+        "retrievedAt": "2026-12-03T21:47:16.923Z",
         "contentType": "text/html",
-        "contentHash": "41af4abd6eed2cffecb1acaf977d7c42b12b320c788630f9365021e1db1ab905",
-        "etag": "\"1791342795\"",
-        "lastModified": "Wed, 07 Oct 2026 03:13:15 GMT",
-        "title": "Inaugural AI Review Committee sets out expert advice on public sector AI use"
-      }
+        "contentHash": "e8f1a9b960f1dd0d9f267c4a73841a6edbbaef9fd088e0b24b9ca0a59c920c55",
+        "etag": "\"1796113356\"",
+        "lastModified": "Tue, 01 Dec 2026 08:22:36 GMT",
+        "title": "Inaugural AI Review Committee sets out expert advice on public sector AI use",
+        "reviewedDate": {
+          "date": "2026-10-07",
+          "precision": "day",
+          "reviewedAt": "2026-12-03T21:47:16.926Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "DTA media release displays publication date 7 October 2026 at the top of the page."
+        }
+      },
+      "checkedAt": "2026-12-03T21:47:16.926Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-12-03-3, proposal 9d80 9077 033f a9e7). Proposed by Antigravity (agent). Attached sourceEvidence with reviewedDate to primary date on DTA media release."
     },
-    "status": "detected"
+    "status": "promoted",
+    "publishedAt": "2026-10-07",
+    "publishedAtPrecision": "day",
+    "relatedPolicyId": "inaugural-ai-review-committee-sets-out-expert-advice-on-publ"
   },
   {
     "id": "dev-bills-online-safety-and-other-legislation-amendm-1rn0ixa",
@@ -1128,7 +1174,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-pjbk73"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
   },
   {
     "id": "dev-new-resources-on-transparency-for-use-of-ai-and--68u2j7",
@@ -1617,7 +1663,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-pjbk73"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
   },
   {
     "id": "dev-asic-and-apra-host-super-ceos-to-discuss-frontie-wh4ka1",
@@ -2349,7 +2395,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-pjbk73"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
   },
   {
     "id": "dev-report-explores-risks-and-controls-for-artificia-grmboo",
@@ -2683,7 +2729,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-pjbk73"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
   },
   {
     "id": "dev-from-homework-to-heartache-why-children-are-turn-e0tsfo",
@@ -2944,7 +2990,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-pjbk73"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
   },
   {
     "id": "dev-26-092mr-asic-calls-for-urgent-cyber-uplift-as-a-v2vvmh",

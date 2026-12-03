@@ -80,6 +80,10 @@ function parseViewParam(search: string): DevelopmentView | null {
   return null;
 }
 
+function isConfirmedDevelopment(development: DevelopmentRow): boolean {
+  return development.verification.status === 'verified' || development.status === 'promoted';
+}
+
 function DevelopmentFeed({
   items,
   streamById,
@@ -128,6 +132,7 @@ function DevelopmentFeed({
           <div>
             {developments.map((development) => {
               const verified = development.verification.status === 'verified';
+              const confirmed = isConfirmedDevelopment(development);
               const stream = streamById[development.id] ?? 'government';
               const streamLabel = getDevelopmentStreamName(stream);
               const jurisdictionLabel = getJurisdictionName(development.jurisdiction);
@@ -135,7 +140,7 @@ function DevelopmentFeed({
                 <UpdateFeedRow
                   key={development.id}
                   id={development.id}
-                  indicator={verified ? { kind: 'verified' } : { kind: 'radar' }}
+                  indicator={confirmed ? { kind: 'verified' } : { kind: 'radar' }}
                   title={development.title}
                   href={development.url}
                   external
@@ -147,12 +152,12 @@ function DevelopmentFeed({
                           verified ? 'text-[var(--trust)]' : 'text-[var(--caution)]',
                         )}
                       >
-                        {verified ? (
+                        {confirmed ? (
                           <CheckCircle2 aria-hidden="true" className="h-3 w-3" />
                         ) : (
                           <CircleAlert aria-hidden="true" className="h-3 w-3" />
                         )}
-                        {verified ? 'Confirmed' : 'Awaiting review'}
+                        {verified ? 'Confirmed' : confirmed ? 'Confirmed · Review due' : 'Awaiting review'}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span className="lg:hidden">{jurisdictionLabel}</span>
@@ -176,7 +181,7 @@ function DevelopmentFeed({
                   }
                   summary={development.summary}
                   badge={streamLabel}
-                  badgeTone={stream === 'consultation' || !verified ? 'caution' : 'default'}
+                  badgeTone={stream === 'consultation' || !confirmed ? 'caution' : 'default'}
                   secondaryColumn={jurisdictionLabel}
                   dateLabel={developmentDate(development)}
                   dateTime={developmentDateTime(development)}
@@ -195,9 +200,7 @@ export function DevelopmentsBrowser({
   streamById,
 }: DevelopmentsBrowserProps) {
   const [activeTab, setActiveTab] = useState<DevelopmentView>(() =>
-    developments.some((item) => item.verification.status === 'verified')
-      ? 'confirmed'
-      : 'radar',
+    developments.some(isConfirmedDevelopment) ? 'confirmed' : 'radar',
   );
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search.trim().toLowerCase());
@@ -217,7 +220,7 @@ export function DevelopmentsBrowser({
     if (!id) return false;
     const target = developments.find((item) => item.id === id);
     if (!target) return false;
-    setActiveTab(target.verification.status === 'verified' ? 'confirmed' : 'radar');
+    setActiveTab(isConfirmedDevelopment(target) ? 'confirmed' : 'radar');
     setSearch('');
     setJurisdiction('all');
     setStream('all');
@@ -256,11 +259,11 @@ export function DevelopmentsBrowser({
   };
 
   const confirmed = useMemo(
-    () => developments.filter((item) => item.verification.status === 'verified'),
+    () => developments.filter(isConfirmedDevelopment),
     [developments],
   );
   const radar = useMemo(
-    () => developments.filter((item) => item.verification.status !== 'verified'),
+    () => developments.filter((item) => !isConfirmedDevelopment(item)),
     [developments],
   );
   const activeItems = useMemo(() => {

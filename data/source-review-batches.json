@@ -303,6 +303,71 @@
           "proposalHash": "ffb4cc15f59b129b836b264f805438802d29d834ca50a48dcb3eda589acee205"
         }
       ]
+    },
+    {
+      "id": "2026-12-03-1",
+      "proposedAt": "2026-12-03T21:30:55.117Z",
+      "proposedBy": "Claude (agent)",
+      "entries": [
+        {
+          "id": "source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj",
+          "proposalHash": "62569bdd1369ef23cc05942dfc4dcf0302a351333a929bf77dc81453f77093e2"
+        },
+        {
+          "id": "source-review-dev-australia-singapore-cooperation-on-artificial-in-s05ma2",
+          "proposalHash": "7d0d4132a9b9cd76d13763e9a75e5ea4f6a419cac2ba1afc09d2c0b997cc7a09"
+        },
+        {
+          "id": "source-review-dev-inaugural-ai-review-committee-sets-out-expert-ad-15n6ewq",
+          "proposalHash": "e0a3d7f05fa04069cf33454e834942552032419fde24a8eb8d632f71e9fd43bd"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-2",
+      "proposedAt": "2026-12-03T21:31:56.903Z",
+      "proposedBy": "Claude (agent)",
+      "entries": [
+        {
+          "id": "source-review-dev-data-centre-safeguards-bill-2026-54-of-2026-1ev3lxd",
+          "proposalHash": "658f4b5686fccd13331da013b5ca9a7e6fb48d08627d7b0abceedb74c1378107"
+        },
+        {
+          "id": "source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj",
+          "proposalHash": "62569bdd1369ef23cc05942dfc4dcf0302a351333a929bf77dc81453f77093e2"
+        },
+        {
+          "id": "source-review-dev-australia-singapore-cooperation-on-artificial-in-s05ma2",
+          "proposalHash": "7d0d4132a9b9cd76d13763e9a75e5ea4f6a419cac2ba1afc09d2c0b997cc7a09"
+        },
+        {
+          "id": "source-review-dev-inaugural-ai-review-committee-sets-out-expert-ad-15n6ewq",
+          "proposalHash": "e0a3d7f05fa04069cf33454e834942552032419fde24a8eb8d632f71e9fd43bd"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-3",
+      "proposedAt": "2026-12-03T21:34:38.409Z",
+      "proposedBy": "Claude (agent)",
+      "entries": [
+        {
+          "id": "source-review-dev-data-centre-safeguards-bill-2026-54-of-2026-1ev3lxd",
+          "proposalHash": "658f4b5686fccd13331da013b5ca9a7e6fb48d08627d7b0abceedb74c1378107"
+        },
+        {
+          "id": "source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj",
+          "proposalHash": "62569bdd1369ef23cc05942dfc4dcf0302a351333a929bf77dc81453f77093e2"
+        },
+        {
+          "id": "source-review-dev-australia-singapore-cooperation-on-artificial-in-s05ma2",
+          "proposalHash": "61102b6be856eb93911700018d514b6b56d88398474d48d018120581bdf9e6c7"
+        },
+        {
+          "id": "source-review-dev-inaugural-ai-review-committee-sets-out-expert-ad-15n6ewq",
+          "proposalHash": "9d809077033fa9e7689cecee23cce2a0acffd427aedc374e8ec4ed0b286f0273"
+        }
+      ]
     }
   ]
 }

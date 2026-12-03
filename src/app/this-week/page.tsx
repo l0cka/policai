@@ -321,6 +321,7 @@ export default async function ThisWeekPage() {
   const radarCount = allDevelopments.filter(
     (development) =>
       development.status !== 'dismissed' &&
+      development.status !== 'promoted' &&
       development.verification.status !== 'verified',
   ).length;
   const upcoming = selectUpcomingPolicyDates(policies, weekWindowEndingAt(now)!);
