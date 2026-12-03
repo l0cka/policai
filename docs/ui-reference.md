@@ -10,8 +10,7 @@ research interface contracts see
 ## Shared design tokens
 
 `design/tokens.css` is the single source for values shared across all three
-sites (Policai, Policai A2J, and Policai Audit): type scale (`--type-*`), label
-tracking (`--tracking-label`, `--tracking-caps`, `--tracking-eyebrow`), font
+sites (Policai, Policai A2J, and Policai Audit): type scale (`--type-*`), font
 roles (`--font-sans`, `--font-display`, `--font-mono`), spacing (`--space-*`,
 `--touch-target`), radii (`--radius`, `--radius-control`, `--radius-surface`,
 `--radius-pill`), focus ring (`--focus-ring-*`), core, status, selected-control

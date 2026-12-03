@@ -9,9 +9,6 @@
   --type-ui: 0.875rem;
   --type-lede: 0.9375rem;
   --type-body: 1rem;
-  --tracking-label: 0.08em;
-  --tracking-caps: 0.12em;
-  --tracking-eyebrow: 0.16em;
 
   --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: var(--font-sans);
