@@ -37,7 +37,7 @@ Error responses use this form:
 | `GET` | `/api/policies/{id}` | Get one public policy record. |
 | `GET` | `/api/policies/{id}/markdown` | Get one public policy record as Markdown with provenance. |
 | `GET` | `/api/policies/{id}/chunks` | Get licence-sanitized semantic clauses for one public policy (`?format=json\|jsonl\|md`). |
-| `GET` | `/api/search/clauses` | Search verified clauses by query, jurisdiction, type, legal force, clause kind, or policy ID. |
+| `GET` | `/api/search/clauses` | Search verified clauses by query, jurisdiction, type, legal force, clause kind, single `policyId`, or comma-separated `policyIds`. |
 | `GET` | `/api/chunks/manifest` | Get the public semantic chunk outline manifest. |
 | `GET` | `/llms.txt` | Machine-readable agent discovery index for public APIs and chunk exports. |
 | `GET` | `/api/court-requirements` | Search reviewer-verified Australian court and tribunal AI requirements. |

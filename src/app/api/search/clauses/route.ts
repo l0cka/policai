@@ -42,6 +42,28 @@ export async function GET(request: Request) {
     return publicApiError('policyId must be 200 characters or fewer.');
   }
 
+  const rawPolicyIds = searchParams.get('policyIds');
+  let policyIds: string[] | undefined;
+  if (rawPolicyIds !== null && rawPolicyIds.trim() !== '') {
+    const parsedIds = Array.from(
+      new Set(
+        rawPolicyIds
+          .split(',')
+          .map((value) => value.trim())
+          .filter(Boolean),
+      ),
+    );
+    if (parsedIds.length > 120) {
+      return publicApiError('policyIds may list at most 120 policy IDs.');
+    }
+    if (parsedIds.some((id) => id.length > 200)) {
+      return publicApiError('Each policyId must be 200 characters or fewer.');
+    }
+    if (parsedIds.length > 0) {
+      policyIds = parsedIds;
+    }
+  }
+
   const rawLimit = searchParams.get('limit');
   let limit = 12;
   if (rawLimit !== null && rawLimit !== '') {
@@ -60,6 +82,7 @@ export async function GET(request: Request) {
       legalForce: legalForce.value,
       clauseKind: clauseKind.value as ClauseKind | undefined,
       policyId,
+      policyIds,
       limit,
     });
     return publicApiJson({

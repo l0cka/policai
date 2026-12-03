@@ -206,10 +206,10 @@ export function ruleScopeCoverage(
   };
 }
 
-/** What a reader told the finder: who they are and where they work. */
 export interface FinderAnswers {
   audiences: ReadonlySet<Audience>;
   jurisdictions: ReadonlySet<Jurisdiction>;
+  useCase?: string;
 }
 
 /** Superseded, closed, repealed and trashed records bind nobody, so the finder skips them. */

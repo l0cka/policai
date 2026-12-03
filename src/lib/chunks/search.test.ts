@@ -200,6 +200,72 @@ describe('searchPolicyClauses', () => {
     expect(res.results).toEqual([]);
   });
 
+  it('restricts lexical and hybrid results strictly to policyIds when provided', async () => {
+    const lexical = await searchPolicyClauses(
+      {
+        q: 'affidavit generative AI',
+        policyIds: ['federal-privacy-act-app-1-7'],
+      },
+      {
+        policies: POLICIES,
+        courtRequirements: COURT_REQS,
+        ruleScopes: [],
+        siteReuse: SITE_REUSE,
+        overrides: [],
+        bindings: {},
+      },
+    );
+    expect(lexical.results).toEqual([]);
+
+    const hybrid = await searchPolicyClauses(
+      {
+        q: 'generative AI',
+        policyIds: ['nsw-supreme-court-sc-gen-23'],
+      },
+      {
+        policies: POLICIES,
+        courtRequirements: COURT_REQS,
+        ruleScopes: [],
+        siteReuse: SITE_REUSE,
+        overrides: [],
+        bindings: {
+          ai: {
+            run: async () => ({ data: [[0.1, 0.2, 0.3]] }),
+          },
+          vectorize: {
+            query: async () => ({
+              matches: [
+                {
+                  id: 'b'.repeat(48),
+                  score: 0.98,
+                  metadata: {
+                    chunkId: 'federal-privacy-act-app-1-7::scope-app-1-7',
+                    policyId: 'federal-privacy-act-app-1-7',
+                  },
+                },
+                {
+                  id: 'a'.repeat(48),
+                  score: 0.85,
+                  metadata: {
+                    chunkId: 'nsw-supreme-court-sc-gen-23::req-sc-gen-23-affidavit',
+                    policyId: 'nsw-supreme-court-sc-gen-23',
+                  },
+                },
+              ],
+            }),
+          },
+          r2: {
+            get: async () => null,
+          },
+        },
+      },
+    );
+    expect(hybrid.mode).toBe('hybrid');
+    expect(hybrid.results.map((r) => r.policyId)).toEqual([
+      'nsw-supreme-court-sc-gen-23',
+    ]);
+  });
+
   it('computes reciprocal rank fusion monotonically', () => {
     expect(fuseReciprocalRank(1, 1)).toBeGreaterThan(fuseReciprocalRank(1, 10));
     expect(fuseReciprocalRank(1, undefined)).toBeGreaterThan(

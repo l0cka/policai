@@ -1,9 +1,12 @@
 'use client';
 
-import { useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { Check } from 'lucide-react';
+import { ArrowUpRight, Check, FileSearch, Search, X } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
+import { getClauseKindLabel } from '@/lib/chunks/labels';
+import type { ClauseSearchHit } from '@/lib/chunks/search';
+import type { ClauseKind } from '@/lib/chunks/types';
 import { addFollow, emptyFollows, readFollows, subscribeFollows } from '@/lib/follows';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { formatFoundRulesMarkdown } from '@/lib/rule-finder/export';
@@ -13,6 +16,7 @@ import {
   encodeAnswers,
   QUESTIONS,
   STATE_JURISDICTIONS,
+  suggestedUseCasesForAudiences,
 } from '@/lib/rule-finder/questions';
 import {
   audienceLabel,
@@ -28,12 +32,24 @@ import { getJurisdictionName, getPolicyStatusName, type Jurisdiction } from '@/t
 
 type Picks = Record<string, number>;
 
+interface ClauseMatchState {
+  query: string;
+  policyKey: string;
+  status: 'done' | 'error';
+  mode?: 'hybrid' | 'lexical';
+  total: number;
+  results: ClauseSearchHit[];
+  error?: string;
+}
+
 function answersFrom(picks: Picks, jurisdictions: ReadonlySet<Jurisdiction>): FinderAnswers {
   const audiences = new Set<Audience>();
   for (const question of QUESTIONS) {
     if (question.kind !== 'choice') continue;
     const pick = picks[question.id];
-    if (pick !== undefined) for (const audience of question.options[pick].audiences) audiences.add(audience);
+    if (pick !== undefined) {
+      for (const audience of question.options[pick].audiences) audiences.add(audience);
+    }
   }
   return { audiences, jurisdictions };
 }
@@ -58,10 +74,17 @@ const optionClass =
   'flex min-h-11 w-full items-center gap-3 border-b border-[var(--rule-hair)] px-3.5 py-2 text-left text-[0.8125rem] font-medium text-foreground transition-colors duration-[var(--dur-fast)] last:border-b-0 hover:bg-[var(--row-hover)] aria-pressed:bg-secondary aria-pressed:text-foreground';
 
 const primaryButton =
-  'inline-flex h-8 items-center rounded-md bg-primary px-3 text-[0.8125rem] font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 pointer-coarse:h-11';
+  'inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-[0.8125rem] font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 pointer-coarse:h-11';
 
 const quietButton =
-  'inline-flex h-8 items-center rounded-md border border-border bg-card px-3 text-[0.8125rem] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11';
+  'inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-3 text-[0.8125rem] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11';
+
+function clauseKindTone(kind: ClauseKind): string {
+  if (kind === 'prohibition') return 'border-[var(--caution)]/40 text-[var(--status-proposed)]';
+  if (kind === 'obligation') return 'border-primary/35 text-primary';
+  if (kind === 'scope' || kind === 'definition') return 'border-[var(--trust)]/35 text-[var(--trust)]';
+  return 'border-border text-muted-foreground';
+}
 
 export function RuleFinder({
   scopes,
@@ -88,7 +111,17 @@ export function RuleFinder({
   }
 
   if (result) {
-    return <FinderResults scopes={scopes} policies={policies} answers={result} onRestart={restart} />;
+    return (
+      <FinderResults
+        scopes={scopes}
+        policies={policies}
+        answers={result}
+        onUpdateUseCase={(useCase) =>
+          replaceSearch(encodeAnswers({ ...result, useCase: useCase || undefined }))
+        }
+        onRestart={restart}
+      />
+    );
   }
 
   const question = QUESTIONS[step];
@@ -104,21 +137,21 @@ export function RuleFinder({
         <p className="shrink-0 text-xs tabular-nums text-muted-foreground" aria-live="polite">
           Question {step + 1} of {QUESTIONS.length}
         </p>
-      <div
-        aria-hidden="true"
-        className="grid flex-1 gap-1"
-        style={{ gridTemplateColumns: `repeat(${QUESTIONS.length}, minmax(0, 1fr))` }}
-      >
-        {QUESTIONS.map((item, index) => (
-          <span
-            key={item.id}
-            className={cn(
-              'h-1 rounded-full transition-colors duration-[var(--dur-fast)]',
-              index <= step ? 'bg-primary' : 'bg-[var(--rule-hair)]',
-            )}
-          />
-        ))}
-      </div>
+        <div
+          aria-hidden="true"
+          className="grid flex-1 gap-1"
+          style={{ gridTemplateColumns: `repeat(${QUESTIONS.length}, minmax(0, 1fr))` }}
+        >
+          {QUESTIONS.map((item, index) => (
+            <span
+              key={item.id}
+              className={cn(
+                'h-1 rounded-full transition-colors duration-[var(--dur-fast)]',
+                index <= step ? 'bg-primary' : 'bg-[var(--rule-hair)]',
+              )}
+            />
+          ))}
+        </div>
       </div>
       <h2 id="finder-question" className="mt-5 text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
         {question.prompt}
@@ -204,20 +237,143 @@ function FinderResults({
   scopes,
   policies,
   answers,
+  onUpdateUseCase,
   onRestart,
 }: {
   scopes: readonly RuleScope[];
   policies: readonly FinderPolicy[];
   answers: FinderAnswers;
+  onUpdateUseCase: (useCase: string) => void;
   onRestart: () => void;
 }) {
-  const groups = findRules(scopes, policies, answers);
-  const found = groups.flatMap((group) => group.rules);
+  const groups = useMemo(() => findRules(scopes, policies, answers), [scopes, policies, answers]);
+  const found = useMemo(() => groups.flatMap((group) => group.rules), [groups]);
+  const matchedPolicyIds = useMemo(
+    () => found.map(({ policy }) => policy.id).sort(),
+    [found],
+  );
+  const policyKey = matchedPolicyIds.join(',');
+  const activeUseCase = answers.useCase?.trim() ?? '';
+
+  const [draftUseCase, setDraftUseCase] = useState(activeUseCase);
+  const [selectedKind, setSelectedKind] = useState<'all' | ClauseKind>('all');
+  const [showAllHits, setShowAllHits] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+  const [clauseState, setClauseState] = useState<ClauseMatchState | null>(null);
+
   const follows = useSyncExternalStore(subscribeFollows, readFollows, emptyFollows);
   const allFollowed = found.every(({ policy }) =>
     follows.some((follow) => follow.kind === 'policy' && follow.id === policy.id),
   );
   const where = [...answers.jurisdictions].map(getJurisdictionName);
+  const suggestions = useMemo(
+    () => suggestedUseCasesForAudiences(answers.audiences, 4),
+    [answers.audiences],
+  );
+
+  useEffect(() => {
+    if (!activeUseCase || matchedPolicyIds.length === 0) return;
+    const controller = new AbortController();
+    const params = new URLSearchParams({
+      q: activeUseCase,
+      policyIds: policyKey,
+      limit: '18',
+    });
+
+    fetch(`/api/search/clauses?${params.toString()}`, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Clause search returned HTTP ${response.status}`);
+        }
+        const payload = (await response.json()) as {
+          mode?: 'hybrid' | 'lexical';
+          total?: number;
+          data?: ClauseSearchHit[];
+        };
+        setClauseState({
+          query: activeUseCase,
+          policyKey,
+          status: 'done',
+          mode: payload.mode ?? 'lexical',
+          total: payload.total ?? payload.data?.length ?? 0,
+          results: payload.data ?? [],
+        });
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        setClauseState({
+          query: activeUseCase,
+          policyKey,
+          status: 'error',
+          total: 0,
+          results: [],
+          error: error instanceof Error ? error.message : 'Clause search unavailable',
+        });
+      });
+
+    return () => controller.abort();
+  }, [activeUseCase, policyKey, matchedPolicyIds.length, retryCount]);
+
+  const isCurrentClauseState =
+    clauseState !== null &&
+    clauseState.query === activeUseCase &&
+    clauseState.policyKey === policyKey;
+  const isSearchingClauses =
+    activeUseCase.length > 0 && matchedPolicyIds.length > 0 && !isCurrentClauseState;
+
+  const rawHits = useMemo(
+    () => (isCurrentClauseState && clauseState.status === 'done' ? clauseState.results : []),
+    [isCurrentClauseState, clauseState],
+  );
+
+  const availableKinds = useMemo(() => {
+    const seen = new Set<ClauseKind>();
+    for (const hit of rawHits) seen.add(hit.clauseKind);
+    return [...seen];
+  }, [rawHits]);
+
+  const effectiveKind =
+    selectedKind !== 'all' && availableKinds.includes(selectedKind) ? selectedKind : 'all';
+
+  const visibleHits = useMemo(
+    () =>
+      effectiveKind === 'all'
+        ? rawHits
+        : rawHits.filter((hit) => hit.clauseKind === effectiveKind),
+    [rawHits, effectiveKind],
+  );
+
+  const clausesByPolicy = useMemo(() => {
+    const map = new Map<string, ClauseSearchHit[]>();
+    for (const hit of visibleHits) {
+      const list = map.get(hit.policyId) ?? [];
+      list.push(hit);
+      map.set(hit.policyId, list);
+    }
+    return map;
+  }, [visibleHits]);
+
+  const auditParams = encodeAnswers({
+    audiences: answers.audiences,
+    jurisdictions: answers.jurisdictions,
+  });
+
+  function applyUseCase(nextText: string) {
+    const cleaned = nextText.trim().slice(0, 300);
+    setDraftUseCase(cleaned);
+    setSelectedKind('all');
+    setShowAllHits(false);
+    onUpdateUseCase(cleaned);
+  }
+
+  function clearUseCase() {
+    setDraftUseCase('');
+    setSelectedKind('all');
+    setShowAllHits(false);
+    onUpdateUseCase('');
+  }
+
+  const displayedTopHits = showAllHits ? visibleHits : visibleHits.slice(0, 6);
 
   return (
     <section aria-labelledby="finder-results">
@@ -246,12 +402,17 @@ function FinderResults({
                 {allFollowed ? 'Following all of these' : `Follow all ${found.length}`}
               </button>
               <CopyTextButton
-                text={formatFoundRulesMarkdown(groups, answers)}
+                text={formatFoundRulesMarkdown(
+                  groups,
+                  answers,
+                  'https://policai.org',
+                  clausesByPolicy.size > 0 ? clausesByPolicy : undefined,
+                )}
                 label="Copy matching rules as Markdown"
               />
               {AUDIT_CTA_ENABLED ? (
                 <a
-                  href={`${AUDIT_URL}/pack${encodeAnswers(answers) ? `?${encodeAnswers(answers)}` : ''}`}
+                  href={`${AUDIT_URL}/pack${auditParams ? `?${auditParams}` : ''}`}
                   rel="noopener noreferrer"
                   className={quietButton}
                 >
@@ -270,6 +431,248 @@ function FinderResults({
         </div>
       </div>
 
+      {found.length > 0 ? (
+        <section
+          aria-labelledby="clause-matcher-heading"
+          className="border-b border-[var(--rule-hair)] bg-muted/25 px-4 py-4 sm:px-5"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <div>
+              <h3
+                id="clause-matcher-heading"
+                className="flex items-center gap-1.5 text-[0.8125rem] font-semibold text-foreground"
+              >
+                <FileSearch aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
+                Match specific clauses inside your {found.length}{' '}
+                {found.length === 1 ? 'rule' : 'rules'}
+              </h3>
+              <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
+                Describe what you are doing with AI to retrieve verbatim primary-source clauses strictly from the instruments matched below.
+              </p>
+            </div>
+            {activeUseCase ? (
+              <Link
+                href={`/search?q=${encodeURIComponent(activeUseCase)}`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Search all register clauses
+                <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
+              </Link>
+            ) : null}
+          </div>
+
+          <form
+            className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center"
+            onSubmit={(event) => {
+              event.preventDefault();
+              applyUseCase(draftUseCase);
+            }}
+          >
+            <div className="relative min-w-0 flex-1">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+              />
+              <input
+                type="search"
+                aria-label="Describe your AI use case"
+                placeholder="e.g. customer chatbot, automated credit decisions, drafting affidavits…"
+                maxLength={300}
+                value={draftUseCase}
+                onChange={(event) => setDraftUseCase(event.target.value)}
+                className="h-9 w-full rounded-md border border-border bg-card pl-8 pr-3 text-[0.8125rem] text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none pointer-coarse:h-11"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="submit"
+                disabled={draftUseCase.trim().length === 0}
+                className={primaryButton}
+              >
+                Match clauses
+              </button>
+              {activeUseCase || draftUseCase ? (
+                <button
+                  type="button"
+                  onClick={clearUseCase}
+                  className={quietButton}
+                >
+                  <X aria-hidden="true" className="h-3.5 w-3.5" />
+                  Clear
+                </button>
+              ) : null}
+            </div>
+          </form>
+
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            <span className="text-xs text-muted-foreground">Try:</span>
+            {suggestions.map((suggestion) => {
+              const active = activeUseCase.toLowerCase() === suggestion.toLowerCase();
+              return (
+                <button
+                  key={suggestion}
+                  type="button"
+                  onClick={() => applyUseCase(suggestion)}
+                  className={cn(
+                    'inline-flex h-7 items-center rounded-full border px-2.5 text-xs transition-colors pointer-coarse:h-9',
+                    active
+                      ? 'border-primary bg-primary/10 font-medium text-primary'
+                      : 'border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
+                  )}
+                >
+                  {suggestion}
+                </button>
+              );
+            })}
+          </div>
+
+          {isSearchingClauses ? (
+            <p role="status" className="mt-3 text-xs text-muted-foreground">
+              Matching primary-source clauses across your {found.length}{' '}
+              {found.length === 1 ? 'rule' : 'rules'}…
+            </p>
+          ) : null}
+
+          {isCurrentClauseState && clauseState.status === 'error' ? (
+            <div role="status" className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[var(--caution)]">
+              <span>{clauseState.error ?? 'Clause search unavailable.'}</span>
+              <button
+                type="button"
+                onClick={() => setRetryCount((count) => count + 1)}
+                className="font-medium text-primary underline underline-offset-4 hover:no-underline"
+              >
+                Try again
+              </button>
+            </div>
+          ) : null}
+
+          {isCurrentClauseState && clauseState.status === 'done' ? (
+            <div className="mt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p role="status" className="text-xs text-muted-foreground">
+                  {visibleHits.length > 0 ? (
+                    <>
+                      <span className="font-medium text-foreground">
+                        {visibleHits.length} matching {visibleHits.length === 1 ? 'clause' : 'clauses'}
+                      </span>{' '}
+                      across {clausesByPolicy.size} of your {found.length}{' '}
+                      {found.length === 1 ? 'rule' : 'rules'}
+                    </>
+                  ) : (
+                    <>
+                      No indexed clauses matched “{activeUseCase}” inside your {found.length}{' '}
+                      {found.length === 1 ? 'rule' : 'rules'}. Try broader wording or search all register clauses.
+                    </>
+                  )}
+                </p>
+                <span className="inline-flex h-5 items-center rounded-full border border-border bg-card px-2 text-[0.6875rem] text-muted-foreground">
+                  {clauseState.mode === 'hybrid'
+                    ? 'Semantic + keyword'
+                    : 'Keyword search'}
+                </span>
+              </div>
+
+              {availableKinds.length > 1 ? (
+                <div className="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter matched clauses by kind">
+                  <button
+                    type="button"
+                    aria-pressed={effectiveKind === 'all'}
+                    onClick={() => setSelectedKind('all')}
+                    className={cn(
+                      'inline-flex h-6 items-center rounded-full border px-2 text-xs transition-colors',
+                      effectiveKind === 'all'
+                        ? 'border-primary bg-primary/10 font-medium text-primary'
+                        : 'border-border bg-card text-muted-foreground hover:text-foreground',
+                    )}
+                  >
+                    All ({rawHits.length})
+                  </button>
+                  {availableKinds.map((kind) => (
+                    <button
+                      key={kind}
+                      type="button"
+                      aria-pressed={effectiveKind === kind}
+                      onClick={() => setSelectedKind(kind)}
+                      className={cn(
+                        'inline-flex h-6 items-center rounded-full border px-2 text-xs transition-colors',
+                        effectiveKind === kind
+                          ? 'border-primary bg-primary/10 font-medium text-primary'
+                          : 'border-border bg-card text-muted-foreground hover:text-foreground',
+                      )}
+                    >
+                      {getClauseKindLabel(kind)}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+
+              {displayedTopHits.length > 0 ? (
+                <ul className="mt-3 divide-y divide-[var(--rule-hair)] overflow-hidden rounded-md border border-border bg-card">
+                  {displayedTopHits.map((hit) => (
+                    <li key={hit.chunkId} className="px-3.5 py-2.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                          <span
+                            className={cn(
+                              'inline-flex h-5 items-center rounded-full border px-2 text-[0.6875rem] font-medium',
+                              clauseKindTone(hit.clauseKind),
+                            )}
+                          >
+                            {getClauseKindLabel(hit.clauseKind)}
+                          </span>
+                          <Link
+                            href={`/policies/${hit.policyId}#clause-${hit.anchorSlug}`}
+                            className="text-[0.8125rem] font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
+                          >
+                            {hit.policyTitle}
+                          </Link>
+                        </div>
+                        <span className="text-xs text-muted-foreground">
+                          {hit.locator} · {getJurisdictionName(hit.jurisdiction)}
+                        </span>
+                      </div>
+                      <blockquote className="mt-1.5 border-l-2 border-primary/50 pl-3 text-xs leading-5 text-foreground/90">
+                        “{hit.excerpt}”
+                      </blockquote>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+                        <Link
+                          href={`/policies/${hit.policyId}#clause-${hit.anchorSlug}`}
+                          className="font-medium text-primary underline-offset-4 hover:underline"
+                        >
+                          Open clause
+                        </Link>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href={hit.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 text-muted-foreground hover:text-primary hover:underline"
+                        >
+                          Official source
+                          <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
+                        </a>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
+              {visibleHits.length > 6 ? (
+                <button
+                  type="button"
+                  onClick={() => setShowAllHits((current) => !current)}
+                  className={cn(quietButton, 'mt-2.5')}
+                >
+                  {showAllHits
+                    ? 'Show top 6 clauses'
+                    : `Show all ${visibleHits.length} matched clauses`}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
       {groups.map((group) => {
         const force = LEGAL_FORCES.find(({ key }) => key === group.force)!;
         return (
@@ -281,45 +684,75 @@ function FinderResults({
               <p className="text-xs leading-5 text-muted-foreground">{force.description}</p>
             </div>
             <ul>
-              {group.rules.map(({ policy, rule }) => (
-                <li
-                  key={policy.id}
-                  className="grid min-w-0 grid-cols-[0.5rem_minmax(0,1fr)] gap-x-3 border-b border-[var(--rule-hair)] px-4 py-2.5 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-1.5 h-2 w-2 rounded-full"
-                    style={{ background: jurisdictionAccent(policy.jurisdiction) }}
-                  />
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                      <Link
-                        href={`/policies/${policy.id}`}
-                        className="break-words text-[0.8125rem] font-medium leading-5 text-foreground underline-offset-4 transition-colors hover:text-primary"
-                      >
-                        {policy.title}
-                      </Link>
-                      <p className="text-xs text-muted-foreground">
-                        {getJurisdictionName(policy.jurisdiction)} · {getPolicyStatusName(policy.status)}
+              {group.rules.map(({ policy, rule }) => {
+                const policyClauses = clausesByPolicy.get(policy.id) ?? [];
+                return (
+                  <li
+                    key={policy.id}
+                    className="grid min-w-0 grid-cols-[0.5rem_minmax(0,1fr)] gap-x-3 border-b border-[var(--rule-hair)] px-4 py-2.5 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 h-2 w-2 rounded-full"
+                      style={{ background: jurisdictionAccent(policy.jurisdiction) }}
+                    />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <Link
+                          href={`/policies/${policy.id}`}
+                          className="break-words text-[0.8125rem] font-medium leading-5 text-foreground underline-offset-4 transition-colors hover:text-primary"
+                        >
+                          {policy.title}
+                        </Link>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                          {policyClauses.length > 0 ? (
+                            <span className="inline-flex h-5 items-center rounded-full border border-primary/35 bg-primary/5 px-2 text-[0.6875rem] font-medium text-primary">
+                              {policyClauses.length}{' '}
+                              {policyClauses.length === 1 ? 'matching clause' : 'matching clauses'}
+                            </span>
+                          ) : null}
+                          <span>
+                            {getJurisdictionName(policy.jurisdiction)} · {getPolicyStatusName(policy.status)}
+                          </span>
+                        </div>
+                      </div>
+                      <blockquote className="mt-1.5 max-w-[80ch] border-l-2 border-primary/60 pl-3 text-[0.8125rem] leading-5 text-foreground/90">
+                        “{rule.scope.quote}”
+                      </blockquote>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        <a
+                          href={rule.scope.url}
+                          className="font-medium text-primary underline underline-offset-4 hover:no-underline"
+                          rel="noopener noreferrer"
+                        >
+                          {rule.scope.pinpoint}
+                        </a>
+                        {' · '}
+                        {rule.appliesTo.map(audienceLabel).join(' · ')}
                       </p>
+                      {policyClauses.length > 0 ? (
+                        <ul className="mt-2 space-y-1.5 border-t border-[var(--rule-hair)] pt-2">
+                          {policyClauses.slice(0, 2).map((hit) => (
+                            <li key={hit.chunkId} className="text-xs leading-5 text-muted-foreground">
+                              <span className="font-medium text-foreground">
+                                {getClauseKindLabel(hit.clauseKind)}
+                              </span>{' '}
+                              <Link
+                                href={`/policies/${policy.id}#clause-${hit.anchorSlug}`}
+                                className="font-medium text-primary underline underline-offset-4 hover:no-underline"
+                              >
+                                {hit.locator}
+                              </Link>
+                              {': '}
+                              <span className="text-foreground/85">“{hit.excerpt}”</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </div>
-                    <blockquote className="mt-1.5 max-w-[80ch] border-l-2 border-primary/60 pl-3 text-[0.8125rem] leading-5 text-foreground/90">
-                      “{rule.scope.quote}”
-                    </blockquote>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      <a
-                        href={rule.scope.url}
-                        className="font-medium text-primary underline underline-offset-4 hover:no-underline"
-                        rel="noopener noreferrer"
-                      >
-                        {rule.scope.pinpoint}
-                      </a>
-                      {' · '}
-                      {rule.appliesTo.map(audienceLabel).join(' · ')}
-                    </p>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         );

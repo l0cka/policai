@@ -30,6 +30,7 @@ export interface ClauseSearchQuery {
   legalForce?: string;
   clauseKind?: ClauseKind;
   policyId?: string;
+  policyIds?: readonly string[];
   limit?: number;
 }
 
@@ -247,8 +248,14 @@ export async function searchPolicyClauses(
     reqsByPolicy.set(req.policyId, list);
   }
 
+  const policyIdSet =
+    input.policyIds && input.policyIds.length > 0
+      ? new Set(input.policyIds)
+      : null;
+
   const eligiblePolicies = policies.filter((policy) => {
     if (input.policyId && policy.id !== input.policyId) return false;
+    if (policyIdSet && !policyIdSet.has(policy.id)) return false;
     if (input.jurisdiction && policy.jurisdiction !== input.jurisdiction) {
       return false;
     }
@@ -272,14 +279,18 @@ export async function searchPolicyClauses(
       const vector = aiResult.data?.[0];
       if (Array.isArray(vector) && vector.length > 0) {
         const filter: Record<string, string> = {};
-        if (input.policyId) filter.policyId = input.policyId;
+        if (input.policyId) {
+          filter.policyId = input.policyId;
+        } else if (policyIdSet && policyIdSet.size === 1) {
+          filter.policyId = [...policyIdSet][0];
+        }
         if (input.jurisdiction) filter.jurisdiction = input.jurisdiction;
         if (input.policyType) filter.policyType = input.policyType;
         if (input.legalForce) filter.legalForce = input.legalForce;
         if (input.clauseKind) filter.clauseKind = input.clauseKind;
 
         const queried = await bindings.vectorize.query(vector, {
-          topK: 40,
+          topK: policyIdSet ? 50 : 40,
           ...(Object.keys(filter).length > 0 ? { filter } : {}),
           returnMetadata: 'all',
         });
@@ -299,6 +310,12 @@ export async function searchPolicyClauses(
           vectorRankByChunk.set(matchedChunkId, idx + 1);
           candidatePolicyIds.add(policyId);
         });
+
+        if (policyIdSet && eligiblePolicies.length <= 35) {
+          for (const policy of eligiblePolicies) {
+            candidatePolicyIds.add(policy.id);
+          }
+        }
 
         const bundles = await Promise.all(
           [...candidatePolicyIds].map((policyId) =>

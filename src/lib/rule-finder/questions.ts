@@ -101,21 +101,92 @@ export const QUESTIONS: readonly Question[] = [
 
 export const STATE_JURISDICTIONS = JURISDICTIONS.filter((jurisdiction) => jurisdiction !== 'federal');
 
-/** Answers live in the URL so a result can be shared and nothing is stored. */
+const AUDIENCE_USE_CASES: Partial<Record<Audience, readonly string[]>> = {
+  court_user: [
+    'generative AI in affidavits and witness statements',
+    'disclosing AI assistance to the court',
+  ],
+  judicial_officer: [
+    'judicial use of generative AI in reasons and research',
+    'confidentiality when using AI tools in chambers',
+  ],
+  privacy_act_entity: [
+    'automated decision-making privacy policy transparency',
+    'using personal information to train or prompt AI',
+  ],
+  commonwealth_entity: [
+    'AI transparency statement and accountable official',
+    'high-risk AI impact assessment and procurement',
+  ],
+  state_entity: [
+    'public sector AI assurance framework and risk assessment',
+    'AI recordkeeping and transparency obligations',
+  ],
+  financial_services: [
+    'AI-enabled and algorithmic trading market integrity',
+    'model risk governance and consumer disclosure',
+  ],
+  online_service: [
+    'digital duty of care for AI services and chatbots',
+    'deepfakes and synthetic content safety obligations',
+  ],
+  education: [
+    'generative AI use in schools by staff and students',
+  ],
+  election_participant: [
+    'AI-generated electoral advertisements and disclosure',
+  ],
+  data_centre: [
+    'data centre planning, energy and water safeguards',
+  ],
+};
+
+const DEFAULT_USE_CASES = [
+  'human oversight and accountability for AI systems',
+  'transparency and disclosure to affected people',
+  'automated decision-making privacy obligations',
+  'testing, evaluation and cyber security safeguards',
+] as const;
+
+export function suggestedUseCasesForAudiences(
+  audiences: ReadonlySet<Audience>,
+  limit = 4,
+): string[] {
+  const picked: string[] = [];
+  const seen = new Set<string>();
+  for (const audience of audiences) {
+    for (const suggestion of AUDIENCE_USE_CASES[audience] ?? []) {
+      if (seen.has(suggestion)) continue;
+      seen.add(suggestion);
+      picked.push(suggestion);
+      if (picked.length >= limit) return picked;
+    }
+  }
+  for (const fallback of DEFAULT_USE_CASES) {
+    if (seen.has(fallback)) continue;
+    seen.add(fallback);
+    picked.push(fallback);
+    if (picked.length >= limit) break;
+  }
+  return picked;
+}
+
 export function encodeAnswers(answers: FinderAnswers): string {
   const params = new URLSearchParams();
   params.set('who', [...answers.audiences].sort().join(','));
   params.set('where', STATE_JURISDICTIONS.filter((code) => answers.jurisdictions.has(code)).join(','));
+  const useCase = answers.useCase?.trim().slice(0, 300);
+  if (useCase) params.set('use', useCase);
   return params.toString();
 }
 
-/** Reads answers back from a query string, or null when it holds none. */
 export function decodeAnswers(search: string): FinderAnswers | null {
   const params = new URLSearchParams(search);
   const who = params.get('who');
   const where = params.get('where');
   if (who === null || where === null) return null;
   const list = (value: string) => value.split(',').map((item) => item.trim()).filter(Boolean);
+  const useCase = params.get('use')?.trim().slice(0, 300) || undefined;
   return {
     audiences: new Set(list(who).filter(isAudience)),
     jurisdictions: new Set(
@@ -123,5 +194,6 @@ export function decodeAnswers(search: string): FinderAnswers | null {
         (STATE_JURISDICTIONS as readonly string[]).includes(code),
       ),
     ),
+    ...(useCase ? { useCase } : {}),
   };
 }

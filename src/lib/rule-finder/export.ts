@@ -1,3 +1,5 @@
+import { getClauseKindLabel } from '@/lib/chunks/labels';
+import type { ClauseSearchHit } from '@/lib/chunks/search';
 import { getJurisdictionName, getPolicyStatusName } from '@/types';
 import {
   audienceLabel,
@@ -12,6 +14,7 @@ export function formatFoundRulesMarkdown<P extends FinderPolicy>(
   groups: readonly { force: LegalForce; rules: FoundRule<P>[] }[],
   answers: FinderAnswers,
   origin = 'https://policai.org',
+  matchedClauses?: ReadonlyMap<string, readonly ClauseSearchHit[]>,
 ): string {
   const total = groups.reduce((sum, group) => sum + group.rules.length, 0);
   const where = [...answers.jurisdictions].map(getJurisdictionName);
@@ -19,8 +22,11 @@ export function formatFoundRulesMarkdown<P extends FinderPolicy>(
     `# Policai AI Rule Finder (${total} ${total === 1 ? 'rule' : 'rules'})`,
     '',
     `Scope: Commonwealth rules${where.length ? ` and ${where.join(', ')}` : ''}.`,
-    '',
   ];
+  if (answers.useCase?.trim()) {
+    lines.push(`AI use case: ${answers.useCase.trim()}`);
+  }
+  lines.push('');
 
   for (const group of groups) {
     const force = LEGAL_FORCES.find(({ key }) => key === group.force);
@@ -34,6 +40,12 @@ export function formatFoundRulesMarkdown<P extends FinderPolicy>(
       lines.push(
         `  Source: [${rule.scope.pinpoint}](${rule.scope.url}) · Applies to: ${rule.appliesTo.map(audienceLabel).join(', ')}`,
       );
+      const clauses = matchedClauses?.get(policy.id) ?? [];
+      for (const clause of clauses) {
+        lines.push(
+          `  - Matched ${getClauseKindLabel(clause.clauseKind).toLowerCase()} ([${clause.locator}](${origin}/policies/${policy.id}#clause-${clause.anchorSlug})): "${clause.excerpt}"`,
+        );
+      }
     }
     lines.push('');
   }

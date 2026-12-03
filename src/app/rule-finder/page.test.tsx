@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { buildPolicy } from '@/test/factories';
 import { getPolicies, getRuleScopes } from '@/lib/data-service';
@@ -50,7 +50,10 @@ beforeEach(() => {
   );
 });
 
-afterEach(() => vi.clearAllMocks());
+afterEach(() => {
+  vi.clearAllMocks();
+  vi.unstubAllGlobals();
+});
 
 function answer(label: string) {
   fireEvent.click(screen.getByRole('button', { name: label }));
@@ -92,4 +95,107 @@ it('opens a shared link on its results', async () => {
 it('stays hidden until an editor has reviewed a scope entry', async () => {
   vi.mocked(getRuleScopes).mockResolvedValue([]);
   await expect(RuleFinderPage()).rejects.toThrow('NEXT_NOT_FOUND');
+});
+
+it('matches primary-source clauses scoped strictly to the matched rules and syncs ?use=', async () => {
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      mode: 'hybrid',
+      total: 1,
+      data: [
+        {
+          chunkId: 'sc-gen-23::para-9',
+          policyId: 'sc-gen-23',
+          policyTitle: 'SC Gen 23',
+          jurisdiction: 'nsw',
+          policyType: 'practice_note',
+          legalForce: 'binding',
+          locator: 'Paragraph 9',
+          anchorSlug: 'para-9',
+          headingPath: ['Affidavits'],
+          clauseKind: 'prohibition',
+          reproductionTier: 'pinpoint_excerpt',
+          licenceLabel: 'NSW Crown copyright',
+          excerpt: 'Generative AI must not be used to generate the content of an affidavit.',
+          citation: 'SC Gen 23, Paragraph 9',
+          sourceUrl: 'https://supremecourt.nsw.gov.au/sc-gen-23',
+          sourceContentHash: 'a'.repeat(64),
+          chunkHash: 'b'.repeat(64),
+          score: 0.94,
+        },
+      ],
+    }),
+  });
+  vi.stubGlobal('fetch', fetchMock);
+  window.history.replaceState(null, '', '/rule-finder?who=court_user&where=nsw');
+
+  render(await RuleFinderPage());
+
+  const input = screen.getByLabelText('Describe your AI use case');
+  fireEvent.change(input, { target: { value: 'drafting affidavits with ChatGPT' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Match clauses' }));
+
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  const [requestUrl] = fetchMock.mock.calls[0] as [string];
+  expect(requestUrl).toContain('/api/search/clauses?');
+  expect(requestUrl).toContain('q=drafting+affidavits+with+ChatGPT');
+  expect(requestUrl).toContain('policyIds=sc-gen-23');
+  expect(window.location.search).toContain('use=drafting+affidavits+with+ChatGPT');
+
+  expect(await screen.findByText('Semantic + keyword')).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('1 matching clause across 1 of your 1 rule');
+  const group = screen.getByRole('region', { name: 'Binding · 1' });
+  expect(within(group).getByText('1 matching clause')).toBeInTheDocument();
+  expect(within(group).getByRole('link', { name: 'Paragraph 9' })).toHaveAttribute(
+    'href',
+    '/policies/sc-gen-23#clause-para-9',
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+  expect(window.location.search).toBe('?who=court_user&where=nsw');
+});
+
+it('runs scoped clause matching automatically when opened with ?use= in the URL', async () => {
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      mode: 'lexical',
+      total: 1,
+      data: [
+        {
+          chunkId: 'sc-gen-23::para-9',
+          policyId: 'sc-gen-23',
+          policyTitle: 'SC Gen 23',
+          jurisdiction: 'nsw',
+          policyType: 'practice_note',
+          legalForce: 'binding',
+          locator: 'Paragraph 9',
+          anchorSlug: 'para-9',
+          headingPath: ['Affidavits'],
+          clauseKind: 'prohibition',
+          reproductionTier: 'pinpoint_excerpt',
+          licenceLabel: 'NSW Crown copyright',
+          excerpt: 'Generative AI must not be used to generate the content of an affidavit.',
+          citation: 'SC Gen 23, Paragraph 9',
+          sourceUrl: 'https://supremecourt.nsw.gov.au/sc-gen-23',
+          sourceContentHash: 'a'.repeat(64),
+          chunkHash: 'b'.repeat(64),
+          score: 0.82,
+        },
+      ],
+    }),
+  });
+  vi.stubGlobal('fetch', fetchMock);
+  window.history.replaceState(
+    null,
+    '',
+    '/rule-finder?who=court_user&where=nsw&use=affidavits',
+  );
+
+  render(await RuleFinderPage());
+
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  expect(await screen.findByText('Keyword search')).toBeInTheDocument();
+  expect(screen.getByLabelText('Describe your AI use case')).toHaveValue('affidavits');
 });

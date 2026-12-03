@@ -25,7 +25,7 @@ Owner document for Policai's licence-tiered semantic chunking pipeline (`src/lib
    - When bindings are absent (local dev or prior to provisioning R2/Vectorize), it falls back seamlessly to lexical scoring over cached/synthesized verified register bundles.
    - Public visibility is enforced unconditionally against `getPolicies()` (withheld/trashed records never appear), with a per-policy diversity cap of 3 chunks when `policyId` is omitted.
 2. **Public APIs and agent discovery:**
-   - `GET /api/search/clauses` — faceted clause search (`q`, `jurisdiction`, `type`, `legalForce`, `clauseKind`, `policyId`, `limit`).
+   - `GET /api/search/clauses` — faceted clause search (`q`, `jurisdiction`, `type`, `legalForce`, `clauseKind`, `policyId`, `policyIds` comma-separated up to 120 IDs for `/rule-finder` perimeter scoping, `limit`).
    - `GET /api/policies/{id}/chunks?format=json|jsonl|md` — licence-sanitized chunk bundle for one public instrument.
    - `GET /api/chunks/manifest` — public outline manifest filtered to visible register policies.
    - `GET /llms.txt` — static agent-discovery manifest documenting all public RAG endpoints.

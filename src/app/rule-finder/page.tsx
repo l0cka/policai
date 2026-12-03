@@ -40,7 +40,7 @@ export default async function RuleFinderPage() {
     <div>
       <PageIntro
         title={RULE_FINDER_TITLE}
-        description="Answer up to ten questions. Your answers stay in this page's address and are not stored. The finder shows what each instrument says about whom it covers. It does not tell you whether you comply."
+        description="Answer up to ten questions to see which Australian AI rules name organisations like yours, then optionally match verbatim primary-source clauses to your AI use case. Your answers stay in this page's address and are not stored."
       />
       <RuleFinder scopes={reviewed} policies={rows} />
     </div>
