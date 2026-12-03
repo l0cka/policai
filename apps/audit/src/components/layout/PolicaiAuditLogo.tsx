@@ -21,12 +21,7 @@ export function PolicaiAuditLogo({
         <path d="M46 24c13 0 19 10 17 22-2 12-11 17-22 17H30l10-8c4-3 6-7 6-12z" />
       </svg>
       <span className="brand-wordmark">policai</span>
-      {withEditionBadge ? (
-        <>
-          <span aria-hidden="true" className="brand-divider" />
-          <span className="brand-edition">AUDIT</span>
-        </>
-      ) : null}
+      {withEditionBadge ? <span className="brand-edition">Audit</span> : null}
     </span>
   );
 }

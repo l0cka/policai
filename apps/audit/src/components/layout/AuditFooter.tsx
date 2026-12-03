@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LEGAL_BOUNDARY_NOTE } from '@/components/layout/site-copy';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 
 interface FooterLinkItem {
@@ -53,14 +54,8 @@ export function AuditFooter() {
             workbenches, and cryptographic regulatory drift tracking built on Policai&apos;s
             verified public register.
           </p>
-          <p>
-            Audit-readiness and record-keeping infrastructure, not legal advice. Readiness statuses
-            record internal evidence and human attestations; verify primary official instruments for
-            scope, commencement, and current obligations.
-          </p>
-          <p className="footer-provenance">
-            SOURCE PROVENANCE · PINNED SHA-256 SNAPSHOTS FROM POLICAI.ORG
-          </p>
+          <p>{LEGAL_BOUNDARY_NOTE}</p>
+          <p>Source provenance · Pinned SHA-256 snapshots from policai.org</p>
           <div>
             <ThemeToggle label="Colour theme, footer" />
           </div>
@@ -77,16 +72,12 @@ export function AuditFooter() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="footer-link underline-grow"
+                    className="footer-link"
                   >
                     {item.label}
                   </a>
                 ) : (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="footer-link underline-grow"
-                  >
+                  <Link key={item.href} href={item.href} className="footer-link">
                     {item.label}
                   </Link>
                 ),

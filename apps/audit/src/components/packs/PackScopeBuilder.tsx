@@ -416,18 +416,18 @@ export function PackScopeBuilder({
                     <dt className="pack-kpi-label">Matched instruments</dt>
                     <dd className="pack-kpi-value">{displayedPreview.coverage.policyCount}</dd>
                     {packKind === 'court_pack' && jurisdictions.length > 0 ? (
-                      <span className="pack-kpi-sub">
+                      <dd className="pack-kpi-sub">
                         {checkoutPreview.coverage.policyCount} total in Court Pack
-                      </span>
+                      </dd>
                     ) : null}
                   </div>
                   <div className="pack-kpi-cell">
                     <dt className="pack-kpi-label">Structured obligations</dt>
                     <dd className="pack-kpi-value">{displayedPreview.coverage.obligationCount}</dd>
                     {displayedPreview.coverage.instrumentFallbackCount > 0 ? (
-                      <span className="pack-kpi-sub">
+                      <dd className="pack-kpi-sub">
                         +{displayedPreview.coverage.instrumentFallbackCount} instrument-level scopes
-                      </span>
+                      </dd>
                     ) : null}
                   </div>
                   <div className="pack-kpi-cell">
@@ -435,19 +435,19 @@ export function PackScopeBuilder({
                     <dd className="pack-kpi-value">
                       {displayedPreview.coverage.jurisdictionCount} / 9
                     </dd>
-                    <span className="pack-kpi-sub">
+                    <dd className="pack-kpi-sub">
                       {displayedPreview.coverage.courtCount} court practice note
                       {displayedPreview.coverage.courtCount === 1 ? '' : 's'}
-                    </span>
+                    </dd>
                   </div>
                   <div className="pack-kpi-cell">
                     <dt className="pack-kpi-label">Catalog SHA-256</dt>
                     <dd className="pack-kpi-value" style={{ fontSize: '1.1rem', paddingTop: '0.2rem' }}>
                       <code>{catalog.catalogVersion.slice(0, 12)}…</code>
                     </dd>
-                    <span className="pack-kpi-sub">
+                    <dd className="pack-kpi-sub">
                       {formatAuditDateTime(catalog.generatedAt)}
-                    </span>
+                    </dd>
                   </div>
                 </dl>
               </section>
@@ -510,7 +510,7 @@ export function PackScopeBuilder({
                       return (
                         <article
                           key={row.key}
-                          className="pack-sample-item ink-rail"
+                          className="pack-sample-item"
                           style={railStyle}
                         >
                           <div className="pack-sample-meta">

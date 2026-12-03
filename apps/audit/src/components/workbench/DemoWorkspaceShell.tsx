@@ -34,7 +34,7 @@ export function DemoWorkspaceShell({
       <aside className="sample-banner" role="region" aria-label="Sample workspace notice">
         <div className="sample-banner-copy">
           <span className="sample-banner-eyebrow">
-            SAMPLE WORKSPACE · Read-Only Enterprise Preview
+            Sample workspace · Read-only enterprise preview
           </span>
           <p className="sample-banner-text">
             Fictional Australian organisation mapped to real Policai primary-sourced instruments.

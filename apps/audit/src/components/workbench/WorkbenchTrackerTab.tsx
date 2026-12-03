@@ -570,7 +570,7 @@ export function WorkbenchTrackerTab({
               </button>
             ) : null}
           </div>
-          <p className="label tabular">
+          <p className="wb-filter-count tabular">
             Showing {filteredTrackerRows.length} of {trackerRows.length} obligations
           </p>
         </div>
@@ -580,7 +580,7 @@ export function WorkbenchTrackerTab({
         <section className="wb-bulk-bar" aria-label="Bulk assignment bar">
           <div className="wb-bulk-head">
             <div>
-              <span className="page-eyebrow" style={{ color: 'var(--primary)' }}>
+              <span className="wb-bulk-title">
                 Bulk assignment · {selectedIds.size} selected
               </span>
               <p className="wb-bulk-note">
@@ -669,7 +669,6 @@ export function WorkbenchTrackerTab({
               ? 'audit-banner audit-banner--alarm'
               : 'audit-banner'
           }
-          style={{ marginBlock: 0 }}
           role={bulkFeedback.kind === 'error' ? 'alert' : 'status'}
         >
           {bulkFeedback.text}
@@ -696,11 +695,13 @@ export function WorkbenchTrackerTab({
                     />
                   </th>
                 ) : null}
-                <th>Instrument &amp; Obligation</th>
-                <th>Readiness Status</th>
-                <th>Owner &amp; Control Ref</th>
-                <th>Due &amp; Priority</th>
-                <th>Source SHA-256</th>
+                <th className="wb-col-status">Readiness Status</th>
+                <th className="wb-col-obligation">Instrument &amp; Obligation</th>
+                <th className="wb-col-ref">Control Ref</th>
+                <th className="wb-col-owner">Owner</th>
+                <th className="wb-col-priority">Priority</th>
+                <th className="wb-col-due">Due</th>
+                <th className="wb-col-source">Source SHA-256</th>
               </tr>
             </thead>
             <tbody>
@@ -712,13 +713,12 @@ export function WorkbenchTrackerTab({
                   row.modality === 'must' ||
                   row.modality === 'must_not' ||
                   row.modality === 'prohibited';
+                const activeDrift = Boolean(
+                  row.activeDriftEvent && !row.activeDriftEvent.acknowledgedAt,
+                );
 
                 return (
-                  <tr
-                    key={row.key}
-                    className={isSelected ? 'wb-row--selected' : ''}
-                    style={{ '--rail-color': railColor } as React.CSSProperties}
-                  >
+                  <tr key={row.key} className={isSelected ? 'wb-row--selected' : ''}>
                     {canEdit ? (
                       <td className="wb-cell-check">
                         {responseId ? (
@@ -732,7 +732,12 @@ export function WorkbenchTrackerTab({
                       </td>
                     ) : null}
 
-                    <td className="wb-row-rail-cell">
+                    <td className="wb-col-status">
+                      <span className="wb-mobile-label">Readiness Status</span>
+                      <StatusPill status={row.readinessStatus} compact />
+                    </td>
+
+                    <td className="wb-col-obligation">
                       <button
                         type="button"
                         className="wb-row-trigger"
@@ -763,59 +768,46 @@ export function WorkbenchTrackerTab({
                       </button>
                     </td>
 
-                    <td>
-                      <span className="wb-mobile-label">Readiness Status</span>
-                      <div className="wb-cell-stack">
-                        <StatusPill status={row.readinessStatus} compact />
-                        {row.response?.attestedAt ? (
-                          <span className="wb-cell-sub tabular">
-                            Attested {row.response.attestedAt.slice(0, 10)}
-                          </span>
-                        ) : (
-                          <span className="wb-cell-sub">Not attested</span>
-                        )}
-                      </div>
+                    <td className="wb-col-ref">
+                      <span className="wb-mobile-label">Control Ref</span>
+                      {row.controlRef ? (
+                        <span className="control-ref-badge">{row.controlRef}</span>
+                      ) : (
+                        <span className="wb-cell-sub">No control ref</span>
+                      )}
                     </td>
 
-                    <td>
-                      <span className="wb-mobile-label">Owner &amp; Control Ref</span>
-                      <div className="wb-cell-stack">
-                        <span style={{ fontWeight: row.ownerName ? 600 : 400 }}>
-                          {row.ownerName || 'Unassigned'}
-                        </span>
-                        {row.controlRef ? (
-                          <span className="control-ref-badge">{row.controlRef}</span>
-                        ) : null}
-                        <span className="wb-cell-sub tabular">
-                          {row.response?.evidenceLinks.length ?? 0} evidence link
-                          {(row.response?.evidenceLinks.length ?? 0) === 1 ? '' : 's'}
-                        </span>
-                      </div>
+                    <td className="wb-col-owner">
+                      <span className="wb-mobile-label">Owner</span>
+                      <span className={row.ownerName ? 'wb-owner' : 'wb-owner wb-owner--none'}>
+                        {row.ownerName || 'Unassigned'}
+                      </span>
                     </td>
 
-                    <td>
-                      <span className="wb-mobile-label">Due &amp; Priority</span>
-                      <div className="wb-cell-stack">
-                        <span className={`priority-tag priority-tag--${row.priority}`}>
-                          {getPriorityLabel(row.priority)}
-                        </span>
-                        {row.dueDate ? (
-                          <span className="wb-cell-sub tabular">Due {row.dueDate}</span>
-                        ) : (
-                          <span className="wb-cell-sub">No due date</span>
-                        )}
-                        {row.isOverdue ? (
-                          <span className="overdue-flag">
-                            <IconClock size={12} />
-                            <span>Overdue</span>
-                          </span>
-                        ) : null}
-                      </div>
+                    <td className="wb-col-priority">
+                      <span className="wb-mobile-label">Priority</span>
+                      <span className={`priority-tag priority-tag--${row.priority}`}>
+                        {getPriorityLabel(row.priority)}
+                      </span>
                     </td>
 
-                    <td>
+                    <td className="wb-col-due">
+                      <span className="wb-mobile-label">Due</span>
+                      {row.isOverdue ? (
+                        <span className="overdue-flag tabular">
+                          <IconClock size={12} />
+                          <span>Overdue {row.dueDate}</span>
+                        </span>
+                      ) : row.dueDate ? (
+                        <span className="tabular">Due {row.dueDate}</span>
+                      ) : (
+                        <span className="wb-cell-sub">No due date</span>
+                      )}
+                    </td>
+
+                    <td className="wb-col-source">
                       <span className="wb-mobile-label">Source SHA-256</span>
-                      <div className="wb-cell-stack">
+                      <span className="wb-source-cell">
                         <code className="wb-hash-code" title={row.sourceContentHash}>
                           {row.sourceContentHash.slice(0, 8)}…
                         </code>
@@ -828,13 +820,13 @@ export function WorkbenchTrackerTab({
                           <span>Source</span>
                           <IconExternalLink size={12} />
                         </a>
-                        {row.activeDriftEvent && !row.activeDriftEvent.acknowledgedAt ? (
+                        {activeDrift ? (
                           <span className="overdue-flag">
                             <IconAlertOctagon size={12} />
                             <span>Drift</span>
                           </span>
                         ) : null}
-                      </div>
+                      </span>
                     </td>
                   </tr>
                 );

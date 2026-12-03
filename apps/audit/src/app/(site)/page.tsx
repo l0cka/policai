@@ -231,8 +231,8 @@ export default async function AuditHomePage() {
           </dl>
 
           {coverage.catalogHash ? (
-            <p className="footer-provenance">
-              LATEST SNAPSHOT SHA-256 · <code>{coverage.catalogHash.slice(0, 16)}…</code>
+            <p className="landing-snapshot">
+              Latest snapshot SHA-256 · <code>{coverage.catalogHash.slice(0, 16)}…</code>
             </p>
           ) : null}
 
@@ -241,7 +241,7 @@ export default async function AuditHomePage() {
               <>
                 <div className="landing-ledger-head">
                   <span className="page-eyebrow">Live register highlights</span>
-                  <Link href="/pack" className="landing-ledger-more underline-grow">
+                  <Link href="/pack" className="landing-ledger-more">
                     Explore full scope →
                   </Link>
                 </div>
@@ -279,7 +279,7 @@ export default async function AuditHomePage() {
               <>
                 <div className="landing-ledger-head">
                   <span className="page-eyebrow">How Policai Audit works</span>
-                  <Link href="/demo" className="landing-ledger-more underline-grow">
+                  <Link href="/demo" className="landing-ledger-more">
                     Inspect sample →
                   </Link>
                 </div>
@@ -322,7 +322,7 @@ export default async function AuditHomePage() {
           <article className="offering-card">
             <div>
               <p className="page-eyebrow">One-off deliverables</p>
-              <h3 className="record-title" style={{ marginTop: '0.4rem' }}>
+              <h3 className="record-title">
                 One-Off Audit Packs
               </h3>
               <p className="audit-price">$249 – $495</p>
@@ -358,7 +358,7 @@ export default async function AuditHomePage() {
           <article className="offering-card offering-card--featured">
             <div>
               <p className="page-eyebrow">Interactive preview · No account needed</p>
-              <h3 className="record-title" style={{ marginTop: '0.4rem' }}>
+              <h3 className="record-title">
                 Live Interactive Demo
               </h3>
               <p className="audit-price">Free to inspect</p>
@@ -390,7 +390,7 @@ export default async function AuditHomePage() {
           <article className="offering-card">
             <div>
               <p className="page-eyebrow">Recurring SaaS · Persistent registers</p>
-              <h3 className="record-title" style={{ marginTop: '0.4rem' }}>
+              <h3 className="record-title">
                 Enterprise Workspaces
               </h3>
               <p className="audit-price">From $149/mo</p>
@@ -425,9 +425,9 @@ export default async function AuditHomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="provenance-heading" style={{ paddingTop: '2.5rem' }}>
+      <section aria-labelledby="provenance-heading" className="landing-provenance">
         <p className="page-eyebrow">Editorial &amp; cryptographic provenance</p>
-        <h2 id="provenance-heading" className="page-title" style={{ marginTop: '0.4rem' }}>
+        <h2 id="provenance-heading" className="page-title">
           Built for defensible internal evidence, never automated legal verdicts
         </h2>
 

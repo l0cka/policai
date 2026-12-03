@@ -4,18 +4,10 @@ import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { IconArrowUpRight, IconMenu, IconX } from '@/components/icons';
+import { isPathActive, MARKETING_NAV } from '@/components/layout/nav';
 import { PolicaiAuditLogo } from '@/components/layout/PolicaiAuditLogo';
+import { PUBLIC_REGISTER_URL } from '@/components/layout/site-copy';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
-
-const PRIMARY_NAV = [
-  { href: '/pack', label: 'Audit Packs', matchPrefixes: ['/pack', '/packs'] },
-  { href: '/demo', label: 'Live Demo', matchPrefixes: ['/demo'] },
-  { href: '/workspaces', label: 'Workspaces', matchPrefixes: ['/workspaces'] },
-] as const;
-
-function isPathActive(pathname: string, prefixes: readonly string[]): boolean {
-  return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
-}
 
 export function AuditHeader() {
   const pathname = usePathname() ?? '/';
@@ -52,33 +44,29 @@ export function AuditHeader() {
         </Link>
 
         <nav aria-label="Primary" className="site-nav">
-          {PRIMARY_NAV.map((item) => {
-            const active = isPathActive(pathname, item.matchPrefixes);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                className="site-nav-link"
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          {MARKETING_NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isPathActive(pathname, item.matchPrefixes) ? 'page' : undefined}
+              className="site-nav-link"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="header-rail">
           <div className="header-desktop-actions">
             <a
-              href="https://policai.org"
+              href={PUBLIC_REGISTER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="header-external-link"
+              className="site-nav-link"
             >
               <span>Public Register</span>
               <IconArrowUpRight size={14} />
             </a>
-            <span aria-hidden="true" className="header-rail-sep" />
             <Link
               href="/login"
               aria-current={loginActive ? 'page' : undefined}
@@ -92,7 +80,7 @@ export function AuditHeader() {
           <button
             type="button"
             ref={mobileButtonRef}
-            className="mobile-menu-toggle"
+            className="menu-toggle"
             aria-expanded={mobileOpen}
             aria-controls={mobileOpen ? 'audit-mobile-navigation' : undefined}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -104,48 +92,41 @@ export function AuditHeader() {
       </div>
 
       {mobileOpen ? (
-        <div
-          id="audit-mobile-navigation"
-          className="mobile-nav-panel"
-          onBlur={handleFocusLeave}
-        >
-          <nav aria-label="Mobile" className="mobile-nav-links">
-            {PRIMARY_NAV.map((item) => {
-              const active = isPathActive(pathname, item.matchPrefixes);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  className="mobile-nav-link"
-                  onClick={closeMobile}
-                >
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-            <hr className="mobile-nav-sep" />
+        <div id="audit-mobile-navigation" className="menu-panel" onBlur={handleFocusLeave}>
+          <nav aria-label="Mobile" className="menu-links">
+            {MARKETING_NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isPathActive(pathname, item.matchPrefixes) ? 'page' : undefined}
+                className="nav-item"
+                onClick={closeMobile}
+              >
+                <span>{item.label}</span>
+              </Link>
+            ))}
+            <hr className="menu-sep" />
             <Link
               href="/login"
               aria-current={loginActive ? 'page' : undefined}
-              className="mobile-nav-link"
+              className="nav-item"
               onClick={closeMobile}
             >
               <span>Sign in</span>
             </Link>
             <a
-              href="https://policai.org"
+              href={PUBLIC_REGISTER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mobile-nav-link"
+              className="nav-item"
               onClick={closeMobile}
             >
               <span>Public Register</span>
               <IconArrowUpRight size={15} />
             </a>
-            <hr className="mobile-nav-sep" />
-            <div className="mobile-nav-footer">
-              <span className="label">Colour theme</span>
+            <hr className="menu-sep" />
+            <div className="menu-footer">
+              <span className="menu-footer-label">Colour theme</span>
               <ThemeToggle label="Colour theme, menu" />
             </div>
           </nav>

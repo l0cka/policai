@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
-import { AuditFooter } from '@/components/layout/AuditFooter';
-import { AuditHeader } from '@/components/layout/AuditHeader';
 import { themeInitScript } from '@/components/layout/theme-init';
 import './globals.css';
+
+const inter = localFont({
+  src: '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  variable: '--font-inter',
+  weight: '100 900',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -19,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-AU" suppressHydrationWarning>
+    <html lang="en-AU" className={inter.variable} suppressHydrationWarning>
       <head>
         <script>{themeInitScript}</script>
       </head>
@@ -27,11 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <AuditHeader />
-        <main id="main-content" className="site-main">
-          <div className="container">{children}</div>
-        </main>
-        <AuditFooter />
+        {children}
       </body>
     </html>
   );

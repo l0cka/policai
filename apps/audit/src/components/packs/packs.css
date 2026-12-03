@@ -23,8 +23,8 @@
   gap: var(--space-3);
   padding: var(--space-5);
   border: 1px solid var(--border);
-  border-top: 2px solid var(--rule-heavy);
-  border-radius: var(--radius-surface);
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-panel);
   background: var(--card);
   color: var(--foreground);
   text-align: left;
@@ -56,9 +56,8 @@
 }
 
 .pack-kind-price {
-  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 1.5rem;
-  font-weight: 400;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
@@ -77,8 +76,7 @@
   gap: var(--space-2);
   padding-top: var(--space-2);
   border-top: 1px solid var(--rule-hair);
-  font-family: var(--font-mono);
-  font-size: var(--type-label);
+  font-size: var(--type-small);
   color: var(--muted-foreground);
 }
 
@@ -117,7 +115,7 @@
 }
 
 .pack-section {
-  border-top: 2px solid var(--rule-heavy);
+  border-top: 1px solid var(--border);
   padding-top: var(--space-5);
   display: flex;
   flex-direction: column;
@@ -182,14 +180,12 @@
 
 .pack-pill-code {
   font-family: var(--font-mono);
-  font-size: var(--type-label);
+  font-size: var(--type-small);
   font-weight: 600;
-  letter-spacing: 0.05em;
 }
 
 .pack-pill-count {
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
+  font-size: var(--type-small);
   font-variant-numeric: tabular-nums;
   opacity: 0.78;
 }
@@ -205,7 +201,7 @@
 .pack-kpi-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 2px solid var(--rule-heavy);
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--rule);
   margin: 0;
 }
@@ -242,39 +238,33 @@
 
 .pack-kpi-value {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 400;
+  font-weight: 600;
+  font-size: 1.375rem;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
 }
 
 .pack-kpi-label {
-  font-family: var(--font-mono);
-  font-size: var(--type-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-size: var(--type-small);
   color: var(--muted-foreground);
 }
 
 .pack-kpi-sub {
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
+  font-size: var(--type-small);
   color: var(--muted-foreground);
   overflow-wrap: anywhere;
 }
 
 .pack-checkout-card {
   border: 1px solid var(--border);
-  border-top: 2px solid var(--primary);
-  border-radius: var(--radius-surface);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  border-radius: var(--radius-panel);
   background: var(--card);
   padding: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  box-shadow: var(--shadow-raise);
 }
 
 .pack-checkout-summary {
@@ -301,7 +291,6 @@
 
 .pack-checkout-summary-row dd {
   margin: 0;
-  font-family: var(--font-mono);
   font-size: var(--type-small);
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
@@ -316,8 +305,8 @@
 
 .pack-credit-card {
   border: 1px solid var(--border);
-  border-top: 2px solid var(--rule-heavy);
-  border-radius: var(--radius-surface);
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-panel);
   background: color-mix(in srgb, var(--muted) 35%, var(--card));
   padding: var(--space-5);
   display: flex;
@@ -353,10 +342,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: var(--type-small);
   color: var(--muted-foreground);
 }
 
@@ -372,8 +358,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
+  font-size: var(--type-small);
   color: var(--muted-foreground);
 }
 
@@ -383,11 +368,8 @@
   padding: 0.12rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
+  font-size: var(--type-small);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   background: var(--muted);
   color: var(--foreground);
   white-space: nowrap;
@@ -416,11 +398,8 @@
   align-items: center;
   padding: 0.12rem 0.5rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  border-radius: var(--radius-button);
+  font-size: var(--type-small);
   background: var(--card);
   color: var(--muted-foreground);
   white-space: nowrap;
@@ -435,7 +414,7 @@
 .pack-provenance-ledger {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top: 2px solid var(--rule-heavy);
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--rule);
   margin: 0;
 }
@@ -515,11 +494,11 @@
 
 .pack-hash-code {
   font-family: var(--font-mono);
-  font-size: var(--type-floor);
+  font-size: var(--type-small);
   color: var(--foreground);
   background: var(--muted);
   padding: 0.2rem 0.45rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   border: 1px solid var(--rule-hair);
   overflow-wrap: anywhere;
   word-break: break-all;
@@ -532,13 +511,10 @@
   min-height: 2rem;
   padding: 0 var(--space-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   background: var(--card);
   color: var(--foreground);
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: var(--type-small);
   cursor: pointer;
   white-space: nowrap;
   transition: background-color var(--dur-fast), border-color var(--dur-fast);
@@ -557,7 +533,7 @@
   gap: var(--space-3) var(--space-4);
   padding: var(--space-4);
   border: 1px solid var(--border);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-panel);
   background: var(--card);
 }
 
@@ -574,8 +550,8 @@
   gap: var(--space-4);
   padding: var(--space-4);
   border: 1px solid var(--border);
-  border-top: 2px solid var(--rule-heavy);
-  border-radius: var(--radius-surface);
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-panel);
   background: var(--card);
 }
 
@@ -595,7 +571,7 @@
   gap: 2px;
   padding: 3px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   background: var(--muted);
 }
 
@@ -623,7 +599,6 @@
 .pack-segmented-btn[aria-pressed='true'] {
   background: var(--card);
   color: var(--foreground);
-  box-shadow: var(--shadow-raise);
 }
 
 .pack-filter-grid {
@@ -672,7 +647,7 @@
   width: 2rem;
   height: 2rem;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   background: transparent;
   color: var(--muted-foreground);
   cursor: pointer;
@@ -709,13 +684,12 @@
   border-radius: var(--radius-pill);
   background: var(--selected-bg);
   color: var(--selected-fg);
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
+  font-size: var(--type-small);
   cursor: pointer;
 }
 
 .pack-accordion-list {
-  border-top: 2px solid var(--rule-heavy);
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
@@ -762,17 +736,13 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: var(--type-small);
   color: var(--muted-foreground);
 }
 
 .pack-accordion-title {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 400;
+  font-weight: 600;
+  font-size: var(--type-ui);
   line-height: 1.3;
   color: var(--foreground);
   overflow-wrap: break-word;
@@ -786,8 +756,7 @@
 }
 
 .pack-accordion-locator {
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
+  font-size: var(--type-small);
   color: var(--muted-foreground);
   overflow-wrap: anywhere;
 }
@@ -855,8 +824,7 @@
   border-radius: var(--radius-pill);
   background: var(--card);
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: var(--type-floor);
+  font-size: var(--type-small);
 }
 
 .pack-links-bar {
@@ -884,7 +852,7 @@
 
 .pack-empty-state {
   padding: var(--space-8) var(--space-4);
-  border-top: 2px solid var(--rule-heavy);
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--rule);
   text-align: center;
   display: flex;
@@ -895,14 +863,13 @@
 
 .pack-credit-cta {
   border: 1px solid var(--border);
-  border-top: 2px solid var(--primary);
-  border-radius: var(--radius-surface);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  border-radius: var(--radius-panel);
   background: var(--card);
   padding: var(--space-6);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-  box-shadow: var(--shadow-raise);
 }
 
 @media (min-width: 860px) {
@@ -918,7 +885,7 @@
   gap: var(--space-3);
   padding: var(--space-4);
   border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   background: color-mix(in srgb, var(--primary) 6%, var(--card));
 }
 
@@ -934,7 +901,6 @@
   font-family: var(--font-mono);
   font-size: 1.1rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
   color: var(--foreground);
   overflow-wrap: anywhere;
 }
@@ -954,14 +920,13 @@
 
 .pack-confirm-hero {
   border: 1px solid var(--border);
-  border-top: 2px solid var(--primary);
-  border-radius: var(--radius-surface);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  border-radius: var(--radius-panel);
   background: var(--card);
   padding: var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  box-shadow: var(--shadow-raise);
 }
 
 .pack-confirm-downloads {
@@ -973,14 +938,13 @@
 .pack-expired-card {
   max-width: 44rem;
   border: 1px solid var(--border);
-  border-top: 2px solid var(--alarm);
-  border-radius: var(--radius-surface);
+  border-color: color-mix(in srgb, var(--alarm) 40%, var(--border));
+  border-radius: var(--radius-panel);
   background: var(--card);
   padding: var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  box-shadow: var(--shadow-raise);
 }
 
 @media (max-width: 479px) {

@@ -325,7 +325,7 @@ export function ObligationDrawer({
               <span>·</span>
               <span>{row.isInstrumentLevel ? 'Instrument-level' : getModalityLabel(row.modality)}</span>
             </div>
-            <h2 id="obligation-drawer-title" className="record-title" style={{ marginTop: '0.25rem' }}>
+            <h2 id="obligation-drawer-title" className="record-title">
               {row.policy.title}
             </h2>
           </div>
@@ -362,16 +362,26 @@ export function ObligationDrawer({
               <p className="wb-cell-sub">Pinpoint: {row.locator}</p>
             )}
 
-            <div className="wb-drawer-meta-grid">
-              <div className="wb-drawer-meta-item">
-                <span className="label">Obligation ID</span>
-                <code style={{ wordBreak: 'break-all' }}>{row.obligationId}</code>
+            <dl className="wb-props">
+              <div className="wb-prop">
+                <dt>Obligation ID</dt>
+                <dd>
+                  <code>{row.obligationId}</code>
+                </dd>
               </div>
-              <div className="wb-drawer-meta-item">
-                <span className="label">Pinpoint / Locator</span>
-                <span>{row.locator}</span>
+              <div className="wb-prop">
+                <dt>Pinpoint / Locator</dt>
+                <dd>{row.locator}</dd>
               </div>
-            </div>
+              <div className="wb-prop">
+                <dt>Jurisdiction</dt>
+                <dd>{getJurisdictionLabel(row.jurisdiction)}</dd>
+              </div>
+              <div className="wb-prop">
+                <dt>Legal force</dt>
+                <dd>{getLegalForceLabel(row.legalForce)}</dd>
+              </div>
+            </dl>
 
             {row.conditions.length > 0 ? (
               <div>
@@ -482,8 +492,8 @@ export function ObligationDrawer({
             </div>
 
             {!editable ? (
-              <div className="audit-banner" style={{ marginBlock: 0 }}>
-                <IconLock size={14} style={{ verticalAlign: 'middle', marginRight: '0.4rem' }} />
+              <div className="audit-banner wb-lock-note">
+                <IconLock size={14} aria-hidden="true" />
                 {archived
                   ? 'This assessment is archived and read-only. An auditor or workspace owner can reactivate it to edit internal controls.'
                   : 'Viewer role is read-only. Ask a workspace owner to assign contributor or auditor permissions to edit internal controls.'}
@@ -694,7 +704,6 @@ export function ObligationDrawer({
                       ? 'audit-banner audit-banner--alarm'
                       : 'audit-banner'
                   }
-                  style={{ marginBlock: 0 }}
                   role={saveFeedback.kind === 'error' ? 'alert' : 'status'}
                 >
                   {saveFeedback.text}
