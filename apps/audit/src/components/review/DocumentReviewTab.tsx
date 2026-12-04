@@ -1017,8 +1017,9 @@ export function DocumentReviewTab({
       )}
 
       <p className="review-boundary-note">
-        Document review surfaces primary-source references and internal rule matches for human
-        review only. It does not provide legal advice or automated compliance determinations.
+        Findings are automated triage prompts. A person must review each one. They are not legal
+        compliance determinations. Document review surfaces primary-source references and internal
+        rule matches and does not provide legal advice.
       </p>
     </div>
   );
