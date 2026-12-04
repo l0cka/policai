@@ -1,0 +1,12 @@
+Copyright (c) 2026 Tideflow Pty Ltd. All rights reserved.
+
+Policai Audit (everything under apps/audit/ in this repository) is proprietary
+commercial software owned by Tideflow Pty Ltd.
+
+It is not licensed under the GNU Affero General Public License v3.0 that covers
+the rest of this repository (../../LICENSE). No licence to use, copy, modify,
+distribute or host this software is granted by its publication here.
+
+Access to and use of Policai Audit is governed exclusively by Tideflow Pty
+Ltd's Commercial Terms and Website Terms, published at
+https://audit.policai.org/terms.

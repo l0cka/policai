@@ -155,4 +155,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Data corrections are especially welcome:
 
 ## License
 
-[AGPL-3.0](LICENSE)
+[AGPL-3.0](LICENSE) covers the root Policai application (`policai.org`) and everything outside `apps/audit/`.
+`apps/audit/` (Policai Audit) is proprietary software of Tideflow Pty Ltd under [apps/audit/LICENSE](apps/audit/LICENSE), not AGPL-3.0.
