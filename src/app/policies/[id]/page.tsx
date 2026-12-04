@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getArticles, getPolicyById, getPolicies, getRuleScopes, getSiteReuse } from '@/lib/data-service';
-import { getChunkReuseOverrides, getPublicPolicyChunkBundle } from '@/lib/chunks/store';
+import { getChunkReuseOverrides, getChunksManifest, getPublicPolicyChunkBundle } from '@/lib/chunks/store';
 import { reuseForUrl } from '@/lib/watch-coverage/site-reuse';
 import { getPublicCourtRequirements, toShownRequirement } from '@/lib/court-requirements';
 import { CiteThisRecord } from '@/components/related/cite-this-record';
@@ -76,13 +76,15 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
   const policy = await getPolicyById(id);
   if (!policy) notFound();
 
-  const [publicPolicies, analyses, siteReuse, scopes, overrides] = await Promise.all([
+  const [publicPolicies, analyses, siteReuse, scopes, overrides, chunksManifest] = await Promise.all([
     getPolicies(),
     getArticles({ citing: id }),
     getSiteReuse(),
     getRuleScopes(),
     getChunkReuseOverrides(),
+    getChunksManifest(),
   ]);
+  const hasIndexedChunks = chunksManifest.entries.some((entry) => entry.policyId === policy.id);
   const sourceReuse = policy.sourceUrl ? reuseForUrl(siteReuse, policy.sourceUrl) : undefined;
   const courtRequirements = policy.type === "practice_note" ? await getPublicCourtRequirements({ policyId: id }) : [];
   const policyScope = scopes.find((scope) => scope.policyId === policy.id);
@@ -111,6 +113,7 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
       <PolicyDetailTabs
         policy={policy}
         chunkBundle={chunkBundle}
+        hasIndexedChunks={hasIndexedChunks}
         courtRequirements={courtRequirements.map(toShownRequirement)}
         sourceReuse={sourceReuse?.status === 'stated' ? sourceReuse : undefined}
         progress={policy.legislative ? <LegislativeProgress policy={{ ...policy, legislative: policy.legislative }} /> : null}

@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Policy } from '@/types';
 import { parseSiteReuse } from '@/lib/watch-coverage/site-reuse';
 import { PolicyDetailTabs } from './policy-detail-tabs';
@@ -179,6 +179,66 @@ describe('PolicyDetailTabs verbatim official text and Audit link', () => {
     expect(within(more).getByRole('link', { name: 'Include in Audit Pack', hidden: true })).toHaveAttribute(
       'href',
       'https://audit.policai.org/pack?policies=record-1',
+    );
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('hydrates R2 chunks on mount when static build lacked a source_document bundle', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          success: true,
+          data: {
+            schemaVersion: 1,
+            policyId: policy.id,
+            policyTitle: policy.title,
+            jurisdiction: policy.jurisdiction,
+            policyType: policy.type,
+            legalForce: null,
+            sourceUrl: policy.sourceUrl,
+            sourceContentHash: 'abc123',
+            reproductionTier: 'verbatim_full',
+            origin: 'source_document',
+            licenceLabel: 'CC BY 4.0',
+            generatedAt: '2026-12-04T00:00:00Z',
+            chunkCount: 1,
+            chunks: [
+              {
+                id: 'hydrated-1',
+                policyId: policy.id,
+                sequence: 1,
+                anchorSlug: 'section-1',
+                locator: 'Section 1',
+                headingPath: [],
+                clauseKind: 'obligation',
+                themes: ['generative-ai'],
+                reproductionTier: 'verbatim_full',
+                licenceLabel: 'CC BY 4.0',
+                text: 'Hydrated verbatim paragraph from live R2.',
+                excerpt: 'Hydrated verbatim paragraph from live R2.',
+                tokenEstimate: 8,
+                chunkHash: 'deadbeef02',
+                sourceContentHash: 'abc123',
+                sourceUrl: policy.sourceUrl,
+              },
+            ],
+          },
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+
+    render(<PolicyDetailTabs policy={policy} hasIndexedChunks />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Hydrated verbatim paragraph from live R2.')).toBeInTheDocument();
+    });
+    expect(fetchSpy).toHaveBeenCalledWith(
+      '/api/policies/record-1/chunks?format=json',
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
   });
 });

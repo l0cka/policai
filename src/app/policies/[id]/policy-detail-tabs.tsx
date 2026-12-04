@@ -257,6 +257,7 @@ function CopyLinkButton() {
 export function PolicyDetailTabs({
   policy,
   chunkBundle,
+  hasIndexedChunks = false,
   progress,
   related,
   courtRequirements = [],
@@ -264,6 +265,7 @@ export function PolicyDetailTabs({
 }: {
   policy: Policy;
   chunkBundle?: PolicyChunkBundle;
+  hasIndexedChunks?: boolean;
   progress?: ReactNode;
   related?: ReactNode;
   courtRequirements?: ShownCourtRequirement[];
@@ -271,8 +273,11 @@ export function PolicyDetailTabs({
 }) {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [highlightedAnchor, setHighlightedAnchor] = useState<string | null>(null);
+  const [hydratedBundle, setHydratedBundle] = useState<PolicyChunkBundle | null>(null);
+  const resolvedChunkBundle =
+    hydratedBundle?.policyId === policy.id ? hydratedBundle : chunkBundle;
   const requirements = useMemo(() => getRequirements(policy), [policy]);
-  const verbatimSource = useMemo(() => assembleVerbatimSource(chunkBundle), [chunkBundle]);
+  const verbatimSource = useMemo(() => assembleVerbatimSource(resolvedChunkBundle), [resolvedChunkBundle]);
   const showInlineVerbatim =
     verbatimSource !== null && verbatimSource.charCount <= INLINE_VERBATIM_CHAR_LIMIT;
   const baseCitation = useMemo(() => citeRecord(policy).citation, [policy]);
@@ -283,6 +288,23 @@ export function PolicyDetailTabs({
     ? parseSourceUrl(policy.sourceUrl).hostname.replace(/^www\./, '')
     : null;
   const priorBody = retainedPriorBody(policyPriorBodies, policy.id);
+
+  useEffect(() => {
+    if (!hasIndexedChunks || chunkBundle?.origin === 'source_document') return;
+    if (typeof fetch !== 'function') return;
+    const controller = new AbortController();
+    fetch(`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`, {
+      signal: controller.signal,
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload: { success?: boolean; data?: PolicyChunkBundle } | null) => {
+        if (!controller.signal.aborted && payload?.success && payload.data && payload.data.chunkCount > 0) {
+          setHydratedBundle(payload.data);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [chunkBundle?.origin, hasIndexedChunks, policy.id]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -436,9 +458,9 @@ export function PolicyDetailTabs({
                   )}
                 >
                   {tab.label}
-                  {tab.id === 'clauses' && chunkBundle && chunkBundle.chunkCount > 0 ? (
+                  {tab.id === 'clauses' && resolvedChunkBundle && resolvedChunkBundle.chunkCount > 0 ? (
                     <span className="ml-1.5 rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular">
-                      {chunkBundle.chunkCount}
+                      {resolvedChunkBundle.chunkCount}
                     </span>
                   ) : null}
                 </button>
@@ -536,23 +558,23 @@ export function PolicyDetailTabs({
 
           {activeTab === 'clauses' ? (
             <div className="py-6">
-              {chunkBundle && chunkBundle.chunks.length > 0 ? (
+              {resolvedChunkBundle && resolvedChunkBundle.chunks.length > 0 ? (
                 <div className="space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)] px-4 py-3 text-xs text-muted-foreground">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium text-foreground">
-                        {chunkBundle.chunkCount} {chunkBundle.chunkCount === 1 ? 'indexed clause' : 'indexed clauses'}
+                        {resolvedChunkBundle.chunkCount} {resolvedChunkBundle.chunkCount === 1 ? 'indexed clause' : 'indexed clauses'}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span className="rounded border border-border bg-background px-1.5 py-0.5 font-medium text-foreground">
-                        {chunkBundle.origin === 'verified_clauses'
+                        {resolvedChunkBundle.origin === 'verified_clauses'
                           ? 'Verified source clauses'
                           : 'Official source sections'}
                       </span>
                       <span className="rounded border border-border bg-background px-1.5 py-0.5 font-medium text-foreground">
-                        {getReproductionTierLabel(chunkBundle.reproductionTier)}
+                        {getReproductionTierLabel(resolvedChunkBundle.reproductionTier)}
                       </span>
-                      <span>{chunkBundle.licenceLabel}</span>
+                      <span>{resolvedChunkBundle.licenceLabel}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
                       <a
@@ -578,11 +600,11 @@ export function PolicyDetailTabs({
                     </div>
                   </div>
 
-                  {chunkBundle.chunks.length > 1 ? (
+                  {resolvedChunkBundle.chunks.length > 1 ? (
                     <nav aria-label="Instrument outline" className="rounded-lg border border-border p-4">
                       <h2 className="label-caps text-muted-foreground">Section outline</h2>
                       <ol className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                        {chunkBundle.chunks.map((chunk) => (
+                        {resolvedChunkBundle.chunks.map((chunk) => (
                           <li key={chunk.id}>
                             <a
                               href={`#chunk-${encodeURIComponent(chunk.anchorSlug)}`}
@@ -604,7 +626,7 @@ export function PolicyDetailTabs({
                   ) : null}
 
                   <ol className="divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
-                    {chunkBundle.chunks.map((chunk) => {
+                    {resolvedChunkBundle.chunks.map((chunk) => {
                       const pinpointCitation = `${baseCitation}, ${chunk.locator}`;
                       const isTargeted = highlightedAnchor === chunk.anchorSlug;
                       const bodyText =
@@ -679,7 +701,7 @@ export function PolicyDetailTabs({
                   icon={FileText}
                   title="Clause-level indexing unavailable"
                   description={
-                    chunkBundle?.licenceLabel.toLowerCase().includes('refuses')
+                    resolvedChunkBundle?.licenceLabel.toLowerCase().includes('refuses')
                       ? `${sourceHost ?? 'The publisher'} refuses automated retrieval by Policai/1.0, so official source sections are not indexed here. Read Policai's editorial summary under Overview or open the official source directly.`
                       : 'Official source sections have not been indexed for this instrument yet. Read Policai\'s editorial summary under Overview or open the official source directly.'
                   }
