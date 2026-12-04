@@ -20,6 +20,10 @@ import type {
   ChunksManifest,
   PolicyChunkBundle,
 } from '../src/lib/chunks/types';
+import {
+  createBrowserFetch,
+  type BrowserFetch,
+} from '../src/lib/pipeline/browser-fetch';
 import { retrieveSource } from '../src/lib/pipeline/fetch';
 import { createRegisterAuditGate } from '../src/lib/register-audit';
 import type { RuleScope } from '../src/lib/rule-finder/scope';
@@ -164,6 +168,9 @@ async function main() {
     reqsByPolicy.set(req.policyId, list);
   }
 
+  const existingManifestByPolicy = new Map(
+    manifest.entries.map((entry) => [entry.policyId, entry]),
+  );
   const manifestByPolicy = new Map(
     runAll ? [] : manifest.entries.map((entry) => [entry.policyId, entry]),
   );
@@ -193,12 +200,25 @@ async function main() {
   }
 
   const gate = fromRegister ? null : createRegisterAuditGate();
+  let browserFetch: BrowserFetch | null | undefined;
+  const getBrowserFetch = async (): Promise<BrowserFetch | null> => {
+    if (browserFetch !== undefined) return browserFetch;
+    try {
+      await import('playwright-core');
+      browserFetch = createBrowserFetch();
+    } catch {
+      browserFetch = null;
+    }
+    return browserFetch;
+  };
   const now = new Date().toISOString();
   let sourceProcessed = 0;
   let verifiedFallbackProcessed = 0;
+  let preservedCached = 0;
   let skipped = 0;
   let totalChunks = 0;
 
+  try {
   for (const policy of targets) {
     const sourceUrl = policy.verification.source.url || policy.sourceUrl;
     const expectedHash = policy.verification.source.contentHash!;
@@ -219,21 +239,34 @@ async function main() {
     let publicBundle: PolicyChunkBundle | null = null;
     let embeddingInputs: Array<{ chunkId: string; contextualText: string }> = [];
     let manifestEntry: ChunkManifestEntry | null = null;
+    let liveFetchMissed = false;
 
     if (!fromRegister && reuse?.status !== 'refused') {
-      try {
+      const attemptRetrieve = async (fetchImpl?: typeof fetch) => {
         const retrieved = await retrieveSource(sourceUrl, {
           gate: gate!,
+          ...(fetchImpl ? { fetchImpl } : {}),
           hashLinkedDocuments: true,
           destinationPolicy: 'public-https',
-          timeoutMs: 30_000,
+          timeoutMs: fetchImpl ? 45_000 : 30_000,
           attempts: 1,
         });
-        const document = await extractStructuredRetrievedSource(
-          retrieved,
-          sourceUrl,
-          policy.title,
-        );
+        return extractStructuredRetrievedSource(retrieved, sourceUrl, policy.title);
+      };
+
+      try {
+        let document;
+        try {
+          document = await attemptRetrieve();
+        } catch (plainError) {
+          const plainMsg = plainError instanceof Error ? plainError.message : String(plainError);
+          if (/disallowed by robots\.txt|destination_mismatch|refuses/i.test(plainMsg)) {
+            throw plainError;
+          }
+          const browser = await getBrowserFetch();
+          if (!browser) throw plainError;
+          document = await attemptRetrieve(browser.fetchImpl);
+        }
         if (document.blocks.length > 0) {
           const chunked = chunkStructuredDocument({
             policyId: policy.id,
@@ -257,9 +290,23 @@ async function main() {
           }
         }
       } catch (error) {
+        liveFetchMissed = true;
         const msg = error instanceof Error ? error.message : String(error);
         console.warn(`LIVE_MISS ${policy.id}: ${msg.slice(0, 120)}`);
       }
+    }
+
+    const previousPublic = await readExistingPublicBundle(policy.id);
+    const existingManifestEntry = existingManifestByPolicy.get(policy.id);
+
+    if (!publicBundle && liveFetchMissed && previousPublic && existingManifestEntry && previousPublic.origin === 'source_document' && previousPublic.sourceContentHash === expectedHash) {
+      manifestByPolicy.set(policy.id, existingManifestEntry);
+      totalChunks += previousPublic.chunkCount;
+      preservedCached += 1;
+      console.log(
+        `KEEP ${policy.id} (${previousPublic.chunkCount} cached source_document chunks preserved after LIVE_MISS)`,
+      );
+      continue;
     }
 
     if (!publicBundle) {
@@ -291,7 +338,6 @@ async function main() {
       continue;
     }
 
-    const previousPublic = await readExistingPublicBundle(policy.id);
     if (
       previousPublic &&
       previousPublic.sourceContentHash !== expectedHash
@@ -349,6 +395,11 @@ async function main() {
       `OK   ${policy.id} (${publicBundle.chunkCount} chunks, ${publicBundle.origin}, ${reproduction.tier}, ${reproduction.licenceLabel})`,
     );
   }
+  } finally {
+    if (browserFetch) {
+      await browserFetch.close();
+    }
+  }
 
   if (!dryRun) {
     const nextManifest: ChunksManifest = {
@@ -366,7 +417,7 @@ async function main() {
   }
 
   console.log(
-    `build-chunks: source=${sourceProcessed}, verified_clauses=${verifiedFallbackProcessed}, skipped=${skipped}, chunks=${totalChunks}, dryRun=${dryRun}`,
+    `build-chunks: source=${sourceProcessed}, verified_clauses=${verifiedFallbackProcessed}, preserved=${preservedCached}, skipped=${skipped}, chunks=${totalChunks}, dryRun=${dryRun}`,
   );
 }
 

@@ -1,6 +1,9 @@
+import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import { cliRun, parseCli } from '../src/lib/cli-args';
 import {
   EMBEDDING_DIMENSIONS,
@@ -142,6 +145,94 @@ async function deleteVectorizeIds(input: {
   }
 }
 
+const execFileAsync = promisify(execFile);
+
+async function runWrangler(args: readonly string[]): Promise<void> {
+  const bin = path.join(ROOT, 'node_modules', '.bin', 'wrangler');
+  await execFileAsync(bin, [...args], {
+    cwd: ROOT,
+    maxBuffer: 16 * 1024 * 1024,
+  });
+}
+
+async function publishViaWrangler(input: {
+  bucket: string;
+  indexName: string;
+  bundles: readonly PolicyChunkBundle[];
+  stalePolicyIds: readonly string[];
+  corpusLines: readonly string[];
+  vectorRows: readonly string[];
+  staleVectorIds: readonly string[];
+  skipVectorize: boolean;
+}): Promise<void> {
+  const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'policai-chunks-'));
+  try {
+    await mapConcurrent(input.bundles, 4, async (bundle) => {
+      const filePath = path.join(tmpDir, `${bundle.policyId}.json`);
+      await writeFile(filePath, JSON.stringify(bundle), 'utf8');
+      await runWrangler([
+        'r2',
+        'object',
+        'put',
+        `${input.bucket}/chunks/v1/${bundle.policyId}.json`,
+        '--remote',
+        '--file',
+        filePath,
+        '--content-type',
+        'application/json; charset=utf-8',
+      ]);
+    });
+
+    await mapConcurrent(input.stalePolicyIds, 4, async (policyId) => {
+      await runWrangler([
+        'r2',
+        'object',
+        'delete',
+        `${input.bucket}/chunks/v1/${policyId}.json`,
+        '--remote',
+      ]);
+    });
+
+    const corpusPath = path.join(tmpDir, 'corpus.jsonl');
+    await writeFile(corpusPath, `${input.corpusLines.join('\n')}\n`, 'utf8');
+    await runWrangler([
+      'r2',
+      'object',
+      'put',
+      `${input.bucket}/chunks/v1/corpus.jsonl`,
+      '--remote',
+      '--file',
+      corpusPath,
+      '--content-type',
+      'application/x-ndjson; charset=utf-8',
+    ]);
+
+    if (!input.skipVectorize) {
+      const DELETE_BATCH = 100;
+      for (let i = 0; i < input.staleVectorIds.length; i += DELETE_BATCH) {
+        const ids = input.staleVectorIds.slice(i, i + DELETE_BATCH);
+        await runWrangler(['vectorize', 'delete-vectors', input.indexName, '--ids', ...ids]);
+      }
+
+      if (input.vectorRows.length > 0) {
+        const ndjsonPath = path.join(tmpDir, 'vectors.ndjson');
+        await writeFile(ndjsonPath, `${input.vectorRows.join('\n')}\n`, 'utf8');
+        await runWrangler([
+          'vectorize',
+          'upsert',
+          input.indexName,
+          '--file',
+          ndjsonPath,
+          '--batch-size',
+          '200',
+        ]);
+      }
+    }
+  } finally {
+    await rm(tmpDir, { recursive: true, force: true });
+  }
+}
+
 async function mapConcurrent<T>(
   items: readonly T[],
   concurrency: number,
@@ -278,55 +369,64 @@ async function main() {
   }
 
   if (!accountId || !apiToken) {
-    throw new Error('CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are required to publish');
-  }
+    await publishViaWrangler({
+      bucket,
+      indexName,
+      bundles,
+      stalePolicyIds,
+      corpusLines,
+      vectorRows,
+      staleVectorIds,
+      skipVectorize,
+    });
+  } else {
+    await mapConcurrent(bundles, 8, async (bundle) => {
+      await putR2Object({
+        accountId,
+        apiToken,
+        bucket,
+        key: `chunks/v1/${bundle.policyId}.json`,
+        body: JSON.stringify(bundle),
+        contentType: 'application/json; charset=utf-8',
+      });
+    });
 
-  await mapConcurrent(bundles, 8, async (bundle) => {
+    await mapConcurrent(stalePolicyIds, 8, async (policyId) => {
+      await deleteR2Object({
+        accountId,
+        apiToken,
+        bucket,
+        key: `chunks/v1/${policyId}.json`,
+      });
+    });
+
     await putR2Object({
       accountId,
       apiToken,
       bucket,
-      key: `chunks/v1/${bundle.policyId}.json`,
-      body: JSON.stringify(bundle),
-      contentType: 'application/json; charset=utf-8',
+      key: 'chunks/v1/corpus.jsonl',
+      body: `${corpusLines.join('\n')}\n`,
+      contentType: 'application/x-ndjson; charset=utf-8',
     });
-  });
 
-  await mapConcurrent(stalePolicyIds, 8, async (policyId) => {
-    await deleteR2Object({
-      accountId,
-      apiToken,
-      bucket,
-      key: `chunks/v1/${policyId}.json`,
-    });
-  });
+    if (staleVectorIds.length > 0 && !skipVectorize) {
+      await deleteVectorizeIds({
+        accountId,
+        apiToken,
+        indexName,
+        ids: staleVectorIds,
+      });
+    }
 
-  await putR2Object({
-    accountId,
-    apiToken,
-    bucket,
-    key: 'chunks/v1/corpus.jsonl',
-    body: `${corpusLines.join('\n')}\n`,
-    contentType: 'application/x-ndjson; charset=utf-8',
-  });
-
-  if (staleVectorIds.length > 0 && !skipVectorize) {
-    await deleteVectorizeIds({
-      accountId,
-      apiToken,
-      indexName,
-      ids: staleVectorIds,
-    });
-  }
-
-  const BATCH_SIZE = 200;
-  for (let i = 0; i < vectorRows.length; i += BATCH_SIZE) {
-    await upsertVectorizeBatch({
-      accountId,
-      apiToken,
-      indexName,
-      ndjson: `${vectorRows.slice(i, i + BATCH_SIZE).join('\n')}\n`,
-    });
+    const BATCH_SIZE = 200;
+    for (let i = 0; i < vectorRows.length; i += BATCH_SIZE) {
+      await upsertVectorizeBatch({
+        accountId,
+        apiToken,
+        indexName,
+        ndjson: `${vectorRows.slice(i, i + BATCH_SIZE).join('\n')}\n`,
+      });
+    }
   }
 
   await writeFile(
