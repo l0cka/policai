@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type RefObject,
 } from 'react';
 import Link from 'next/link';
 import { StatusPill } from '@/components/policy-indicators';
@@ -105,6 +106,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
   const buttons = useRef(new Map<string, HTMLButtonElement>());
   const mapRef = useRef<HTMLDivElement>(null);
   const drillRef = useRef<HTMLTableRowElement>(null);
+  const drillRegionRef = useRef<HTMLDivElement>(null);
 
   const table = coverageTable(data, state.axis);
   const { rows } = table;
@@ -130,6 +132,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
   useEffect(() => {
     if (!scrollToDrill.current) return;
     scrollToDrill.current = false;
+    drillRegionRef.current?.focus({ preventScroll: true });
     drillRef.current?.scrollIntoView({ block: 'nearest' });
   }, [state]);
 
@@ -252,7 +255,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
     selection.kind === 'none' ? null : (
       <tr ref={drillRef} role="row" className="coverage-drill-row">
         <td role="cell" colSpan={COVERAGE_JURISDICTIONS.length + 2}>
-          <Drilldown data={data} rows={rows} selection={selection} axis={state.axis} onClear={clear} />
+          <Drilldown data={data} rows={rows} selection={selection} axis={state.axis} onClear={clear} regionRef={drillRegionRef} />
         </td>
       </tr>
     );
@@ -453,16 +456,18 @@ function Drilldown({
   selection,
   axis,
   onClear,
+  regionRef,
 }: {
   data: CoverageData;
   rows: CoverageRow[];
   selection: CoverageSelection;
   axis: CoverageAxis;
   onClear: () => void;
+  regionRef: RefObject<HTMLDivElement | null>;
 }) {
   const { heading, count, groups } = summarise(rows, selection, axis);
   return (
-    <div id={DRILL_ID} role="region" aria-labelledby={DRILL_HEADING_ID} className="coverage-drill">
+    <div id={DRILL_ID} ref={regionRef} tabIndex={-1} role="region" aria-labelledby={DRILL_HEADING_ID} className="coverage-drill">
       <div className="coverage-drill-head">
         <h2 id={DRILL_HEADING_ID}>
           {heading} <span className="coverage-drill-count">{recordsLabel(count)}</span>

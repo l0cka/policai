@@ -192,7 +192,11 @@ and still serves `buildNetworkData` nodes and edges.
   explicit ARIA role (`table`, `rowgroup`, `row`, `columnheader`,
   `rowheader`, `cell`). A selection loaded from the URL scrolls the
   drill-down row (the `<tr class="coverage-drill-row">`, not the inner
-  `.coverage-drill` panel) into view. A `scroll-margin-top` only on the
+  `.coverage-drill` panel) into view, and the same load moves focus to the
+  `.coverage-drill` panel (`tabindex="-1"`, focused with
+  `preventScroll: true` before the scroll) so keyboard and screen-reader
+  users land on the record list instead of the top of the page. A
+  `scroll-margin-top` only on the
   panel leaves shared phone links under the sticky header and column strip.
   The browser adds the row's `scroll-margin-top` to the document's
   `scroll-padding-top` (`--scroll-clear-top` in `globals.css`: `6.5rem`, and

@@ -109,6 +109,18 @@ describe('CoverageMap', () => {
     expect(screen.queryByRole('region')).not.toBeInTheDocument();
   });
 
+  it('focuses the revealed drill-down region when a shared link loads', () => {
+    renderMap('theme=courts-tribunals&j=nsw');
+    const region = screen.getByRole('region', { name: /Courts and tribunals · New South Wales/ });
+    expect(region).toHaveAttribute('tabindex', '-1');
+    expect(region).toHaveFocus();
+  });
+
+  it('leaves focus alone when the URL carries no selection', () => {
+    renderMap('by=type');
+    expect(document.activeElement).toBe(document.body);
+  });
+
   it('scrolls a shared link to the drill-down row clear of the site header and the column strip (#329)', () => {
     const header = document.createElement('header');
     header.setAttribute('data-site-header', '');
