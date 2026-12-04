@@ -59,7 +59,7 @@ export default async function ThisWeek() {
       <section id="week-opportunities" className="week-section" aria-labelledby="week-opportunities-heading">
         <h2 id="week-opportunities-heading" className="list-heading">Potential opportunities<span className="sr-only"> – </span><span className="list-count">{opportunities.rows.length} of {opportunities.pagination.total} shown</span></h2>
         <p className="list-note">Not recorded as closed. Includes older opportunities and items without a known closing date; availability and eligibility still need checking.</p>
-        {opportunities.rows.length ? <div className="rows">{opportunities.rows.map((item) => <SignalRow key={item.id} item={item} opportunity />)}</div> : <div className="empty-state"><p className="empty-title">No potential opportunities recorded</p><p>This reflects the current radar data, not the absence of opportunities.</p></div>}
+        {opportunities.rows.length ? <div className="rows">{opportunities.rows.map((item) => <SignalRow key={item.id} item={item} opportunity markOpportunity={false} />)}</div> : <div className="empty-state"><p className="empty-title">No potential opportunities recorded</p><p>This reflects the current radar data, not the absence of opportunities.</p></div>}
         <Link href="/?opp=1#radar-feed" className="list-more">All opportunities <ArrowRight /></Link>
       </section>
       <section id="week-deadlines" aria-labelledby="week-deadlines-heading" className="week-section">

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight } from './icons';
 import CompanionMark from './companion-mark';
 import ThemeToggle from './theme-toggle';
 
@@ -11,6 +10,24 @@ const GROUPS: Array<{ label: string; links: Array<[href: string, label: string]>
   { label: 'Radar', links: [['/', 'Feed'], ['/this-week', 'This week'], ['/deadlines', 'Deadlines']] },
   { label: 'Reference', links: [['/sector', 'Sector'], ['/health', 'Source health']] },
 ];
+
+const SITES: Array<[href: string, label: string, current?: 'current']> = [
+  ['https://policai.org', 'Register'],
+  ['https://a2j.policai.org', 'A2J', 'current'],
+  ['https://audit.policai.org', 'Audit'],
+];
+
+function SiteSwitcher() {
+  return (
+    <nav className="site-switcher" aria-label="Policai sites">
+      {SITES.map(([href, label, current]) => (
+        <a key={href} href={href} aria-current={current ? 'true' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+  );
+}
 
 function NavLinks({ path, onNavigate }: { path: string; onNavigate?: () => void }) {
   return GROUPS.map((group) => (
@@ -44,14 +61,6 @@ function Brand() {
   );
 }
 
-function RegisterLink({ onNavigate }: { onNavigate?: () => void }) {
-  return (
-    <a href="https://policai.org" className="nav-link register-link" onClick={onNavigate}>
-      Policai register <ArrowUpRight />
-    </a>
-  );
-}
-
 export default function Nav({ status }: { status: ReactNode }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -79,11 +88,11 @@ export default function Nav({ status }: { status: ReactNode }) {
     <>
       <aside className="sidebar" aria-label="Site">
         <Brand />
+        <SiteSwitcher />
         <nav className="side-nav" aria-label="Primary">
           <NavLinks path={path} />
         </nav>
         <div className="sidebar-foot">
-          <RegisterLink />
           <div className="sidebar-status">
             {status}
             <ThemeToggle label="Colour theme, header" />
@@ -110,11 +119,9 @@ export default function Nav({ status }: { status: ReactNode }) {
           </button>
         </div>
         <div id="mobile-navigation" className="mobile-nav-panel" hidden={!open} onBlur={closeOnFocusLeave}>
+          <SiteSwitcher />
           <nav className="side-nav" aria-label="Mobile">
             <NavLinks path={path} onNavigate={() => setOpen(false)} />
-            <div className="nav-group">
-              <RegisterLink onNavigate={() => setOpen(false)} />
-            </div>
           </nav>
           <div className="mobile-nav-theme">
             <ThemeToggle label="Colour theme, menu" />

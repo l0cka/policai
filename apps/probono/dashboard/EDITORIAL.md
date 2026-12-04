@@ -14,16 +14,26 @@ tokens from `app/design-tokens.css` and declares A2J-only values after them:
 `--sidebar-width`, `--topbar-height`, `--control-height`, the stream colours
 `--s-*` and the sector category colours `--cat-*`. Stream colours are data
 colours: they fill the dot on a row and on its filter, and the row also names
-its stream in a chip, so colour is never the only cue.
+its stream in words, so colour is never the only cue.
 
 ## Shell
 
 - **Sidebar.** From 1024px a fixed 15rem sidebar on `--chrome`
-  (`aside[aria-label="Site"]`, `app/nav.tsx`) holds the wordmark, the Radar
-  (Feed, This week, Deadlines) and Reference (Sector, Source health) groups,
-  the "Policai register" link, the status link and the theme toggle. The content
+  (`aside[aria-label="Site"]`, `app/nav.tsx`) holds the wordmark, the site
+  switcher, the Radar (Feed, This week, Deadlines) and Reference (Sector,
+  Source health) groups, the status link and the theme toggle. Group names are
+  plain labels; each page is a named item indented under its group. The content
   sits in `.panel` on `--background`, inset 0.5rem with a border and a 10px
   radius, as on Policai.
+- **Site switcher.** Directly under the wordmark, and at the top of the phone
+  menu, `nav[aria-label="Policai sites"]` holds three equal segments: Register
+  (`https://policai.org`), A2J (`https://a2j.policai.org`) and Audit
+  (`https://audit.policai.org`). The same switcher sits on all three sites. The
+  track is `--border` (the nearest chrome-contrast token; `--muted` is almost
+  the `--chrome` colour in light), 8px radius and 2px padding. Segments are
+  30px tall with a 6px radius and weight 500, 44px on coarse pointers and in
+  the phone menu. The current site carries `aria-current="true"` and the
+  `--background` fill. It replaces the earlier "Policai register" link.
 - **Top bar.** Below 1024px a 3.5rem sticky `.topbar` replaces the sidebar,
   with the wordmark, the status link and the menu button. The menu sheet stays
   mounted and carries `hidden` while closed, so the button's `aria-controls`
@@ -49,11 +59,14 @@ its stream in a chip, so colour is never the only cue.
 - **Theme toggle.** Three copies, each a radiogroup with its own name:
   "Colour theme, header" in the sidebar, "Colour theme, menu" in the menu sheet
   and "Colour theme" in the footer.
-- **Links to Policai.** `policai.org` links open in the same tab, as Policai's
-  link to A2J does. Only GitHub opens a new tab.
+- **Links to Policai.** `policai.org` links, the switcher included, open in
+  the same tab. Only GitHub opens a new tab.
 - **Footer.** Inside the panel, a one-to-two grid from 1024px, with 6rem of
   bottom padding so the fixed "Scroll to top" button (`app/back-to-top.tsx`,
-  shown after 300px of scroll) never covers a link.
+  shown after 300px of scroll) never covers a link. Below 1024px it lists every
+  page. From 1024px it keeps the about text, the data date and only the links
+  the sidebar lacks (Methodology and GitHub): groups marked `inSidebar` in
+  `app/layout.tsx` and the footer theme toggle are hidden.
 - **Titles and canonicals.** Titles read "Page · Policai A2J". The site answers
   on a2j.policai.org and on probono.policai.org from before the rename, so each
   page sets a canonical; `alternates.canonical: './'` resolves against
@@ -68,16 +81,34 @@ its stream in a chip, so colour is never the only cue.
 ## Rows
 
 - **Signals.** `app/signal-row.tsx` renders one row on the feed and on
-  `/this-week`: stream dot, title (to the source, new tab) with the source name
-  beside it, a second line with the summary or the opportunity reason, the
-  stream chip and the date on the right. Rows are about 44px and one or two
-  lines; below 720px the title wraps and the chip moves under the date.
+  `/this-week`, in Policai's shared row order: stream dot, title (to the
+  source, new tab), summary, stream, source and date. The summary is the blurb,
+  or the opportunity reason on an opportunity. `.rows` is a size container.
+  When it is at least 52rem wide the row is one 44px line with fixed columns
+  (`0.5rem minmax(0, 5fr) minmax(0, 4fr) 6.5rem 9rem 6rem`); the summary,
+  stream and source are muted text and truncate. Narrower (phones, tablets and
+  the feed beside the 1280px rail) it is two lines: the full title with the
+  date on the right, then the source and one truncated line of summary with
+  the stream on the right. The stream is always written out, since the dot is
+  colour only; an unknown stream reads "Unclassified".
+- **Exception labels.** A row carries a label only when it differs from the
+  list it sits in. "Opportunity" (caution, 500) follows the title of an open
+  opportunity on the unfiltered feed; with the opportunities filter on, and in
+  the opportunities section of `/this-week`, every row is one, so none is
+  labelled (`markOpportunity`).
 - **Feed.** The radar is GET forms and links only: search, stream, opportunity
   and screened-out filters, and pagination work without JavaScript. The page
   bar carries the search; the filter strip sits under it. Results come before
   the rail in the markup, so the visual order and the keyboard order match;
   from 1280px the rail is a 20rem column on the right. The signal network is a
   native disclosure under the list on the unfiltered feed only.
+- **Phone deadline strip.** Below 1024px the rail sits under the list, so the
+  unfiltered feed opens with one tinted line above the page bar when a closing
+  date falls within 14 days (`dueSoon()` in `lib/due-soon.ts`, day-precision
+  dates from today to today plus 14): the count, then the soonest date, its
+  countdown and title, linking to `/deadlines`. With no such date, and on
+  filtered or paginated views, there is no strip. The feed fetches every
+  closing card once and gives the rail the first five.
 - **Deadlines.** Closing dates group by week (Monday to Sunday) under the
   eight-week strip; each strip bar jumps to its week, and week headings clear
   the sticky top bar. The sector calendar and recently closed lists use the
