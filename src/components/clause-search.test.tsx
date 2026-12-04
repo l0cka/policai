@@ -97,6 +97,27 @@ describe('ClauseSearch', () => {
     );
   });
 
+  it('preserves Next.js history state when writing the search URL', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ success: true, mode: 'lexical', total: 0, data: [] }),
+    );
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={12} />);
+    window.history.replaceState({ nextId__: 'k', scroll: true }, '', '/search');
+
+    fireEvent.change(screen.getByLabelText('Search Australian AI clauses and requirements'), {
+      target: { value: 'affidavits' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Search clauses' }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(window.location.search).toContain('q=affidavits');
+    expect(window.history.state).toEqual({ nextId__: 'k', scroll: true });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(window.location.search).toBe('');
+    expect(window.history.state).toEqual({ nextId__: 'k', scroll: true });
+  });
+
   it('stages filters from a filter-only URL, prompts for a query, and focuses the search input', async () => {
     window.history.replaceState(null, '', '/search?jurisdiction=nsw&clauseKind=prohibition');
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(

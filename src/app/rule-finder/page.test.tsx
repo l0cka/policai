@@ -247,6 +247,20 @@ it('does not move focus when a shared results link loads', async () => {
   expect(document.activeElement).toBe(document.body);
 });
 
+it('preserves Next.js history state when writing the finder query', async () => {
+  render(await RuleFinderPage());
+
+  window.history.replaceState({ nextId__: 'k', scroll: true }, '', '/rule-finder');
+  fireEvent.click(screen.getByRole('button', { name: /Law firm \/ litigation/ }));
+
+  expect(window.location.search).toContain('who=');
+  expect(window.history.state).toEqual({ nextId__: 'k', scroll: true });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Start again' }));
+  expect(window.history.state).toEqual({ nextId__: 'k', scroll: true });
+  expect(window.location.search).toBe('');
+});
+
 it('jumps directly to results from practitioner presets and Skip to results', async () => {
   render(await RuleFinderPage());
 

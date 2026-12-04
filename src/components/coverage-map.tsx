@@ -121,7 +121,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
     setState(next);
     const query = serializeCoverageViewState(next).toString();
     window.history[mode === 'push' ? 'pushState' : 'replaceState'](
-      {},
+      window.history.state,
       '',
       `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
     );

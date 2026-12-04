@@ -129,8 +129,8 @@ variable names, so a real theme name there adds CSS to the build.
   `preventScroll` and scrolls it into view with `block: 'nearest'`, so
   keyboard and screen-reader users keep their place across every transition.
   The first render never moves focus, so a shared `?who=…&where=…` link
-  loads without stealing it; `page.test.tsx` pins the three focus moves and
-  the no-steal on load.
+  loads without stealing it; `page.test.tsx` pins the three focus moves, the
+  no-steal on load and Next.js history-state retention across query writes.
 
 ## Tab lists
 
@@ -190,9 +190,10 @@ and still serves `buildNetworkData` nodes and edges.
 - **URL:** `?theme=<key>&j=<jurisdiction>` selects a cell, `theme` alone a row,
   `j` alone a column, and `by=type` (with `type=<key>`) switches the axis.
   Unknown values are ignored. Opening and closing use `replaceState`; moving
-  from one selection to another uses `pushState`, so Back restores it
-  (`coverage-map.test.tsx`). `/coverage` is in `sitemap.ts`
-  (`sitemap.test.ts`).
+  from one selection to another uses `pushState`, so Back restores it. Both
+  retain Next.js history state, like the register, timeline, courts and
+  developments browsers (`coverage-map.test.tsx`). `/coverage` is in
+  `sitemap.ts` (`sitemap.test.ts`).
 - **Markup:** one server-rendered `<table>` from the client component
   `CoverageMap` (`src/components/coverage-map.tsx`). Count cells are buttons
   in a roving-tabindex grid: one tab stop, arrows, Home and End, Enter or

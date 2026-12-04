@@ -89,7 +89,7 @@ export function ClauseSearch({
         setError(null);
         setLoading(false);
         if (syncUrl && typeof window !== 'undefined') {
-          window.history.replaceState(null, '', '/search');
+          window.history.replaceState(window.history.state, '', '/search');
         }
         return;
       }
@@ -105,7 +105,7 @@ export function ClauseSearch({
       const params = buildSearchParams(trimmed, nextFilters);
       if (syncUrl && typeof window !== 'undefined') {
         const nextUrl = `/search?${params.toString()}`;
-        window.history.replaceState(null, '', nextUrl);
+        window.history.replaceState(window.history.state, '', nextUrl);
       }
 
       try {

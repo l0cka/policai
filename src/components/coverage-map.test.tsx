@@ -224,6 +224,16 @@ describe('CoverageMap', () => {
     expect(push).toHaveBeenCalledTimes(1);
   });
 
+  it('preserves Next.js history state when opening a selection', () => {
+    renderMap();
+    window.history.replaceState({ nextId__: 'k', scroll: true }, '', '/coverage');
+
+    act(() => cell(/^Courts and tribunals, New South Wales/).click());
+
+    expect(window.location.search).toBe('?theme=courts-tribunals&j=nsw');
+    expect(window.history.state).toEqual({ nextId__: 'k', scroll: true });
+  });
+
   it('restores the selection from the URL on Back', () => {
     renderMap();
     act(() => cell(/^Courts and tribunals, New South Wales/).click());

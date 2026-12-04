@@ -97,7 +97,7 @@ function subscribeLocation(listener: () => void): () => void {
 }
 
 function replaceSearch(search: string) {
-  window.history.replaceState(null, '', search ? `?${search}` : window.location.pathname);
+  window.history.replaceState(window.history.state, '', search ? `?${search}` : window.location.pathname);
   for (const listener of locationListeners) listener();
 }
 
