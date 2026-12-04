@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Check, FileSearch, Search, X } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
@@ -129,6 +129,19 @@ export function RuleFinder({
   const [jurisdictions, setJurisdictions] = useState<ReadonlySet<Jurisdiction>>(new Set());
   const search = useSyncExternalStore(subscribeLocation, () => window.location.search, () => '');
   const result = useMemo(() => decodeAnswers(search), [search]);
+  const mode = result ? 'results' : 'questions';
+  const previousMode = useRef<'questions' | 'results' | null>(null);
+
+  useEffect(() => {
+    const previous = previousMode.current;
+    previousMode.current = mode;
+    if (previous === null || previous === mode) return;
+    const heading = document.getElementById(
+      mode === 'results' ? 'finder-results' : 'finder-question',
+    );
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'nearest' });
+  }, [mode]);
 
   function finish(finalPicks: Picks) {
     replaceSearch(encodeAnswers(answersFrom(finalPicks, jurisdictions)));
@@ -219,7 +232,7 @@ export function RuleFinder({
           ))}
         </div>
       </div>
-      <h2 id="finder-question" className="mt-5 text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
+      <h2 id="finder-question" tabIndex={-1} className="mt-5 text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
         {question.prompt}
       </h2>
       <p className="mt-1 text-[0.8125rem] leading-5 text-muted-foreground">{question.hint}</p>
@@ -460,7 +473,7 @@ function FinderResults({
     <section aria-labelledby="finder-results">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-[var(--rule-hair)] px-4 py-4 sm:px-5">
         <div className="min-w-0 max-w-[72ch]">
-          <h2 id="finder-results" className="text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
+          <h2 id="finder-results" tabIndex={-1} className="text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
             {found.length === 1 ? '1 rule names' : `${found.length} rules name`} organisations like yours
           </h2>
           <p className="mt-1 text-[0.8125rem] leading-5 text-muted-foreground">

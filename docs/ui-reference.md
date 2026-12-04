@@ -120,6 +120,17 @@ variable names, so a real theme name there adds CSS to the build.
   clause deep links all read it, so no scroll path animates for a user who
   asked for reduced motion; `scroll.test.ts` pins both branches and each
   consumer suite pins its wiring.
+- **Rule-finder view focus:** `/rule-finder` swaps the whole question wizard
+  for the results view in place (last answer, "Skip to results" or a
+  practitioner preset) and back ("Start again"), so the control that
+  triggered the swap unmounts. Both view headings (`#finder-question`,
+  `#finder-results`) carry `tabindex="-1"`, and a mode-change effect in
+  `src/components/rule-finder.tsx` focuses the incoming view's heading with
+  `preventScroll` and scrolls it into view with `block: 'nearest'`, so
+  keyboard and screen-reader users keep their place across every transition.
+  The first render never moves focus, so a shared `?who=…&where=…` link
+  loads without stealing it; `page.test.tsx` pins the three focus moves and
+  the no-steal on load.
 
 ## Tab lists
 

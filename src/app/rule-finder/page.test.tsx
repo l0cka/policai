@@ -24,6 +24,7 @@ const reviewed = {
 beforeEach(() => {
   localStorage.clear();
   window.history.replaceState(null, '', '/rule-finder');
+  Element.prototype.scrollIntoView = vi.fn();
   vi.mocked(getPolicies).mockResolvedValue([
     buildPolicy({ id: 'dta-policy', title: 'Policy for the Responsible Use of AI in Government' }),
     buildPolicy({ id: 'sc-gen-23', title: 'SC Gen 23', jurisdiction: 'nsw' }),
@@ -206,6 +207,44 @@ it('runs scoped clause matching automatically when opened with ?use= in the URL'
   await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
   expect(await screen.findByText('Keyword search')).toBeInTheDocument();
   expect(screen.getByLabelText('Describe your AI use case')).toHaveValue('affidavits');
+});
+
+it('moves focus to the results heading when the last answer completes the wizard', async () => {
+  render(await RuleFinderPage());
+
+  answer('Commonwealth only');
+  answer('Yes');
+  for (let index = 0; index < 4; index += 1) answer('No');
+  answer('No');
+  for (let index = 0; index < 3; index += 1) answer('No');
+
+  expect(screen.getByRole('heading', { name: '1 rule names organisations like yours' })).toHaveFocus();
+});
+
+it('moves focus to the results heading when a practitioner preset jumps to results', async () => {
+  render(await RuleFinderPage());
+
+  fireEvent.click(screen.getByRole('button', { name: /Law firm \/ litigation/ }));
+
+  expect(screen.getByRole('heading', { name: '1 rule names organisations like yours' })).toHaveFocus();
+});
+
+it('moves focus to the question heading when Start again returns to the wizard', async () => {
+  window.history.replaceState(null, '', '/rule-finder?who=court_user&where=nsw');
+  render(await RuleFinderPage());
+  expect(await screen.findByRole('region', { name: 'Binding · 1' })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Start again' }));
+
+  expect(screen.getByRole('heading', { name: 'Where do you work?' })).toHaveFocus();
+});
+
+it('does not move focus when a shared results link loads', async () => {
+  window.history.replaceState(null, '', '/rule-finder?who=court_user&where=nsw');
+  render(await RuleFinderPage());
+
+  expect(await screen.findByRole('region', { name: 'Binding · 1' })).toBeInTheDocument();
+  expect(document.activeElement).toBe(document.body);
 });
 
 it('jumps directly to results from practitioner presets and Skip to results', async () => {
