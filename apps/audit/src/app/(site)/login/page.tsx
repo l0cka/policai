@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { IconArrowRight, IconLock, IconMail } from '@/components/icons';
+import { CollectionNotice, TermsConsentField } from '@/components/legal/LegalConsent';
 import { PageIntro } from '@/components/layout/PageIntro';
 import { sanitizeRedirectPath } from '@/lib/auth';
 
@@ -76,6 +77,7 @@ export default async function LoginPage({
               placeholder="name@organisation.com.au"
             />
           </label>
+          <CollectionNotice purpose="send your sign-in link and authenticate you" />
 
           <label className="field">
             <span>Organisation name (optional, for first-time sign-in)</span>
@@ -90,6 +92,8 @@ export default async function LoginPage({
               Leave blank if you are signing in to an existing workspace or accepting a team invite.
             </span>
           </label>
+
+          <TermsConsentField />
 
           <button type="submit" className="btn">
             <span>Email me a sign-in link</span>

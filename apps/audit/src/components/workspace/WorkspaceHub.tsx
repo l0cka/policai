@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { IconAlertOctagon, IconClock, IconDownload, IconPrinter } from '@/components/icons';
 import { PageBar } from '@/components/layout/PageBar';
+import { CollectionNotice, TermsConsentField } from '@/components/legal/LegalConsent';
 import { CustomRulesPanel } from '@/components/review/CustomRulesPanel';
 import { ReadinessDistributionBar } from '@/components/viz/ReadinessBar';
 import '@/components/workbench/workbench.css';
@@ -392,25 +393,28 @@ export function WorkspaceHub({
             <p className="page-bar-count">Subscription and billing, AUD incl. GST</p>
           </div>
           <p className="field-hint">
-            Practitioner ($149/mo · 1 seat · 3 active assessments) and Team ($449/mo · 10 seats ·
-            unlimited assessments) include nightly SHA-256 regulatory drift alerts. Have a 30-day
+            Practitioner ($149/mo · 1 seat · 5 active assessments) and Team ($449/mo · 10 seats ·
+            25 active assessments) include nightly SHA-256 regulatory drift alerts. Have a 30-day
             Audit Pack credit code? Apply it directly inside Stripe Checkout.
           </p>
           {isOwner ? (
             <div className="ws-setting-actions">
-              <form action="/api/billing/checkout" method="POST">
-                <input type="hidden" name="plan" value="practitioner" />
+              <form action="/api/billing/checkout" method="POST" className="ws-upgrade-form">
                 <input type="hidden" name="interval" value="month" />
-                <button type="submit" className="btn btn-sm">
-                  Practitioner $149/mo
-                </button>
-              </form>
-              <form action="/api/billing/checkout" method="POST">
-                <input type="hidden" name="plan" value="team" />
-                <input type="hidden" name="interval" value="month" />
-                <button type="submit" className="btn btn-secondary btn-sm">
-                  Team $449/mo
-                </button>
+                <TermsConsentField />
+                <div className="ws-setting-actions">
+                  <button type="submit" name="plan" value="practitioner" className="btn btn-sm">
+                    Practitioner $149/mo
+                  </button>
+                  <button
+                    type="submit"
+                    name="plan"
+                    value="team"
+                    className="btn btn-secondary btn-sm"
+                  >
+                    Team $449/mo
+                  </button>
+                </div>
               </form>
               {org.stripeCustomerId ? (
                 <form action="/api/billing/portal" method="POST">
@@ -462,6 +466,7 @@ export function WorkspaceHub({
                     required
                     placeholder="colleague@organisation.com.au"
                   />
+                  <CollectionNotice purpose="send your colleague a workspace invitation" />
                 </label>
                 <label className="field">
                   <span className="label">Role</span>

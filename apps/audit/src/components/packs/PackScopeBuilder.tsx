@@ -11,6 +11,7 @@ import {
   IconShield,
   IconX,
 } from '@/components/icons';
+import { CollectionNotice, TermsConsentField } from '@/components/legal/LegalConsent';
 import { AustraliaReadinessMap } from '@/components/viz/AustraliaReadinessMap';
 import { FacetBreakdownChart } from '@/components/viz/BreakdownCharts';
 import type { AuditCatalog, PackScopeParams } from '@/lib/catalog';
@@ -645,6 +646,8 @@ export function PackScopeBuilder({
                   GST tax invoice and ABN capture handled via Stripe Checkout.
                 </span>
               </label>
+              <CollectionNotice purpose="deliver your Audit Pack and receipt" />
+              <TermsConsentField />
 
               <button type="submit" className="btn">
                 <span>Continue to Stripe checkout</span>

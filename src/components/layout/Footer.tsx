@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { formatCollectedAt } from '@/lib/collection-strip';
 import { cn } from '@/lib/utils';
-import { A2J_URL, ABOUT_GROUP, METHODOLOGY_LINK, NAV_GROUPS, SOURCE_STATUS_HREF, type NavLink } from '@/lib/site-nav';
+import { A2J_URL, ABOUT_GROUP, AUDIT_URL, METHODOLOGY_LINK, NAV_GROUPS, SOURCE_STATUS_HREF, type NavLink } from '@/lib/site-nav';
 
 type FooterLink = NavLink & { external?: boolean; file?: boolean; inSidebar?: boolean };
 
@@ -20,6 +20,9 @@ const extras: Record<string, FooterLink[]> = {
     { href: 'https://github.com/l0cka/policai', label: 'GitHub', external: true },
     { href: 'https://github.com/l0cka/policai/issues', label: 'Feedback', external: true },
     { href: A2J_URL, label: 'Policai A2J' },
+    { href: `${AUDIT_URL}/terms`, label: 'Terms' },
+    { href: `${AUDIT_URL}/privacy`, label: 'Privacy policy' },
+    { href: `${AUDIT_URL}/disclaimer`, label: 'Disclaimer' },
   ],
 };
 
