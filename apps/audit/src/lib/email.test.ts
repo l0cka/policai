@@ -48,7 +48,7 @@ describe('createPostmarkTransport', () => {
       fetchImpl,
     }).send({ to: 'gc@firm.com.au', subject: 'Sign in', textBody: 'Your link.' });
     expect(bodies[0].TextBody).toBe(
-      'Your link.\n\nPolicai Audit is operated by Tideflow Pty Ltd. Contact: audit@policai.org',
+      'Your link.\n\nPolicai Audit is operated by Tideflow Pty Ltd (ACN 695 473 093, ABN 84 695 473 093), Sydney, NSW. Contact: audit@policai.org',
     );
 
     await createPostmarkTransport({

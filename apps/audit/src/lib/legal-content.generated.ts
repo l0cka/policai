@@ -2,19 +2,19 @@
 export const LEGAL_CONTENT = {
   websiteTerms: {
     html: "",
-    unresolvedReviewItems: 40,
+    unresolvedReviewItems: 18,
   },
   commercialTerms: {
     html: "",
-    unresolvedReviewItems: 71,
+    unresolvedReviewItems: 50,
   },
   privacy: {
     html: "",
-    unresolvedReviewItems: 47,
+    unresolvedReviewItems: 29,
   },
   disclaimer: {
     html: "",
-    unresolvedReviewItems: 18,
+    unresolvedReviewItems: 8,
   },
   refunds: {
     html: "",
