@@ -3,6 +3,7 @@ import { fetchAuditCatalog } from '@/lib/catalog';
 import { withDbTransaction } from '@/lib/db';
 import { deliverDriftAlerts, recordDriftEvents, verifyDriftSyncSecret } from '@/lib/drift-sync';
 import { createPostmarkTransportFromEnv } from '@/lib/email';
+import { purgeExpiredRecords } from '@/lib/retention';
 
 export async function POST(request: Request) {
   const expectedSecret = process.env.AUDIT_DRIFT_SYNC_SECRET?.trim();
@@ -29,5 +30,7 @@ export async function POST(request: Request) {
     appOrigin,
   });
 
-  return NextResponse.json({ ...recorded, ...alerts });
+  const purged = await withDbTransaction(purgeExpiredRecords);
+
+  return NextResponse.json({ ...recorded, ...alerts, purged });
 }

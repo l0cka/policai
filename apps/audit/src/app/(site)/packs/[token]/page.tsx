@@ -63,10 +63,6 @@ export default async function PaidPackExplorerPage({
 
           <dl className="pack-checkout-summary">
             <div className="pack-checkout-summary-row">
-              <dt>Prepared for</dt>
-              <dd>{result.purchaserEmail}</dd>
-            </div>
-            <div className="pack-checkout-summary-row">
               <dt>Originally generated</dt>
               <dd>{formatAuditDateTime(result.createdAt)}</dd>
             </div>
