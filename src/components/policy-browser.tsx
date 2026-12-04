@@ -287,6 +287,24 @@ export function PolicyBrowser({
           <ViewToggle value={viewMode} onChange={setViewMode} />
         </div>
       </header>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/45 px-4 py-2 text-xs text-muted-foreground sm:px-5">
+        <p className="min-w-0">
+          Verified Australian federal, state, territory and court AI instruments.
+        </p>
+        <nav aria-label="Quick start" className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Link href="/rule-finder" className="font-medium text-primary underline-offset-4 hover:underline">
+            Find your rules
+          </Link>
+          <span aria-hidden="true" className="text-[var(--rule)]">·</span>
+          <Link href="/guides" className="font-medium text-primary underline-offset-4 hover:underline">
+            Sector guides
+          </Link>
+          <span aria-hidden="true" className="text-[var(--rule)]">·</span>
+          <Link href="/search" className="font-medium text-primary underline-offset-4 hover:underline">
+            Search clauses
+          </Link>
+        </nav>
+      </div>
       <div className="flex flex-wrap items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5">
         <div role="group" aria-label="Register filters" className="relative flex flex-wrap items-center gap-2">
           {filterGroups.map((group) => {
@@ -371,6 +389,29 @@ export function PolicyBrowser({
       <div className={cn(viewMode === 'list' && 'xl:grid xl:grid-cols-[minmax(0,1fr)_380px]')}>
         <section id="policy-register" aria-labelledby="policy-register-heading" className="min-w-0 scroll-mt-20">
           <h2 id="policy-register-heading" className="sr-only">Policy register</h2>
+          {viewMode === 'list' && filteredPolicies.length > 0 ? (
+            <div
+              aria-label="Status key"
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/30 px-4 py-1.5 text-[11px] text-muted-foreground sm:px-5"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full border-2 border-[var(--status-active)] bg-[var(--status-active)]" />
+                Active
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full border-2 border-[var(--status-amended)] bg-[var(--status-amended)]" />
+                Amended
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full border-2 border-dashed border-[var(--status-proposed)]" />
+                Proposed or upcoming
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full border-2 border-[var(--status-repealed)]" />
+                Superseded or closed
+              </span>
+            </div>
+          ) : null}
           <PolicyTable
             policies={filteredPolicies}
             viewMode={viewMode}
@@ -382,6 +423,7 @@ export function PolicyBrowser({
             onSort={handleSort}
             previewId={previewed?.id ?? null}
             onPreview={(id) => setPreviewId((current) => (current === id ? null : id))}
+            searchQuery={search.trim()}
           />
         </section>
         <aside

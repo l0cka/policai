@@ -293,4 +293,19 @@ describe('Editorial register', () => {
     expect(within(overview).getByRole('heading', { name: 'Upcoming deadlines' })).toBeInTheDocument();
     expect(overview).toHaveTextContent('No upcoming deadlines recorded');
   });
+
+  it('shows quick-start orientation links, status key, and a zero-result clause search handoff', () => {
+    render(<PolicyBrowser {...props} />);
+    const quickStart = screen.getByRole('navigation', { name: 'Quick start' });
+    expect(within(quickStart).getByRole('link', { name: 'Find your rules' })).toHaveAttribute('href', '/rule-finder');
+    expect(within(quickStart).getByRole('link', { name: 'Sector guides' })).toHaveAttribute('href', '/guides');
+    expect(within(quickStart).getByRole('link', { name: 'Search clauses' })).toHaveAttribute('href', '/search');
+    expect(screen.getByLabelText('Status key')).toHaveTextContent('Proposed or upcoming');
+
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'affidavit verification' } });
+    expect(screen.getByRole('link', { name: 'Search inside clause text' })).toHaveAttribute(
+      'href',
+      '/search?q=affidavit%20verification',
+    );
+  });
 });

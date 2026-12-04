@@ -47,11 +47,21 @@ describe('SectionNav', () => {
     for (const link of screen.getAllByRole('link')) expect(link).toHaveClass('min-h-11');
   });
 
-  it.each(['/policies/some-record', '/analysis/some-piece', '/approve'])(
-    'renders nothing on %s',
-    (path) => {
-      const { container } = renderAt(path);
-      expect(container).toBeEmptyDOMElement();
-    },
-  );
+  it.each([
+    ['/policies/some-record', 'Register views', 'Records'],
+    ['/guides/court-ai-rules', 'Collections views', 'Guides'],
+    ['/analysis/some-piece', 'Collections views', 'Analysis'],
+  ])('keeps section navigation on child route %s and marks %s as active section', (path, label, current) => {
+    renderAt(path);
+    const nav = screen.getByRole('navigation', { name: label });
+    const links = within(nav).getAllByRole('link');
+    expect(links.filter((link) => link.getAttribute('aria-current') === 'true').map((l) => l.textContent)).toEqual([
+      current,
+    ]);
+  });
+
+  it('renders nothing on /approve', () => {
+    const { container } = renderAt('/approve');
+    expect(container).toBeEmptyDOMElement();
+  });
 });

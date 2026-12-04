@@ -173,12 +173,29 @@ describe('PolicyDetailTabs verbatim official text and Audit link', () => {
     expect(screen.getByText('Verbatim official first paragraph.')).toBeInTheDocument();
   });
 
-  it('links to Policai Audit pack builder inside More menu', () => {
-    render(<PolicyDetailTabs policy={policy} />);
+  it('promotes Track in Policai Audit out of More and folds developer/RAG links into a disclosure', () => {
+    const { rerender } = render(<PolicyDetailTabs policy={policy} />);
+    const auditLink = screen.getByRole('link', { name: 'Track in Policai Audit' });
+    expect(auditLink).toHaveAttribute('href', 'https://audit.policai.org/pack?policies=record-1');
     const more = screen.getByText('More').closest('details')!;
-    expect(within(more).getByRole('link', { name: 'Include in Audit Pack', hidden: true })).toHaveAttribute(
+    expect(more.contains(auditLink)).toBe(false);
+    expect(within(more).getByRole('link', { name: 'JSONL', hidden: true })).toHaveAttribute(
       'href',
-      'https://audit.policai.org/pack?policies=record-1',
+      '/api/policies/record-1/chunks?format=jsonl',
+    );
+    expect(within(more).getByRole('link', { name: 'Chunk manifest', hidden: true })).toHaveAttribute(
+      'href',
+      '/api/chunks/manifest',
+    );
+    expect(within(more).getByRole('link', { name: '/llms.txt', hidden: true })).toHaveAttribute(
+      'href',
+      '/llms.txt',
+    );
+
+    rerender(<PolicyDetailTabs policy={{ ...policy, id: 'sc-gen-23', type: 'practice_note' }} />);
+    expect(screen.getByRole('link', { name: 'Track in Policai Audit' })).toHaveAttribute(
+      'href',
+      'https://audit.policai.org/pack?pack=court&policies=sc-gen-23',
     );
   });
 

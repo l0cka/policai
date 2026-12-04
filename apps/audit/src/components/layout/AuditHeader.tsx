@@ -33,7 +33,7 @@ function SiteNavLinks({
   );
 }
 
-export function AuditHeader() {
+export function AuditHeader({ isSignedIn = false }: { isSignedIn?: boolean }) {
   const pathname = usePathname() ?? '/';
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
@@ -58,7 +58,11 @@ export function AuditHeader() {
     closeMobile();
   };
 
-  const loginActive = pathname === '/login';
+  const accountHref = isSignedIn ? '/workspaces' : '/login';
+  const accountLabel = isSignedIn ? 'Your workspaces' : 'Sign in';
+  const accountActive = isSignedIn
+    ? isPathActive(pathname, ['/workspaces'])
+    : pathname === '/login';
 
   return (
     <>
@@ -75,11 +79,11 @@ export function AuditHeader() {
 
         <div className="app-sidebar-foot">
           <Link
-            href="/login"
-            aria-current={loginActive ? 'page' : undefined}
+            href={accountHref}
+            aria-current={accountActive ? 'page' : undefined}
             className="nav-item"
           >
-            Sign in
+            {accountLabel}
           </Link>
           <div className="app-sidebar-theme">
             <ThemeToggle label="Colour theme, sidebar" size="compact" />
@@ -111,12 +115,12 @@ export function AuditHeader() {
               <SiteNavLinks pathname={pathname} onNavigate={closeMobile} />
               <hr className="menu-sep" />
               <Link
-                href="/login"
-                aria-current={loginActive ? 'page' : undefined}
+                href={accountHref}
+                aria-current={accountActive ? 'page' : undefined}
                 className="nav-item"
                 onClick={closeMobile}
               >
-                <span>Sign in</span>
+                <span>{accountLabel}</span>
               </Link>
               <hr className="menu-sep" />
               <div className="menu-footer">

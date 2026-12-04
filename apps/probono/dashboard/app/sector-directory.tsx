@@ -1,6 +1,7 @@
 'use client';
 
 import { useDeferredValue, useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   JURISDICTIONS,
   TIERS,
@@ -11,8 +12,6 @@ import {
 } from '../lib/sector-data';
 import { Search } from './icons';
 
-/* Rows each kind shows before its "Show all" button; a kind only a couple of
-   rows longer than this is shown whole rather than hiding one or two. */
 const PREVIEW_ROWS = 6;
 
 function countBy<K>(orgs: ScoredOrg[], key: (org: ScoredOrg) => K) {
@@ -35,8 +34,6 @@ export default function SectorDirectory({
   const [expanded, setExpanded] = useState<Set<TierKey>>(new Set());
   const deferredQ = useDeferredValue(q.trim().toLowerCase());
 
-  // Built once: the searchable haystack per row, so typing does not re-lowercase
-  // 382 records on every keystroke.
   const indexed = useMemo(
     () =>
       orgs.map((o) => ({
@@ -81,7 +78,6 @@ export default function SectorDirectory({
     return m;
   }, [visible]);
 
-  // A search or filter narrows the list enough to show every match.
   const narrowed = Boolean(deferredQ || jurisdiction || tier || onlyMonitored);
 
   const clearAll = () => {
@@ -172,6 +168,14 @@ export default function SectorDirectory({
             <p className="sector-tier-blurb">
               {t.blurb}
               {monitoringAvailable ? ` ${mon} of ${rows.length} on the radar.` : ''}
+              {t.key === 'court' || t.key === 'tech_justice' ? (
+                <>
+                  {' '}
+                  <a href="https://policai.org/courts" className="sector-tier-crosslink">
+                    Australian court AI practice notes on Policai ↗
+                  </a>
+                </>
+              ) : null}
             </p>
             <ul className="sector-orgs">
               {shown.map((o) => (
@@ -182,7 +186,7 @@ export default function SectorDirectory({
                         {o.name}
                         {o.abbrev ? <span className="sector-abbr">{o.abbrev}</span> : null}
                         {monitoringAvailable && o.monitored ? (
-                          <span className="radar-dot" title="Already a Policai A2J source">
+                          <span className="radar-dot" title="Monitored on Policai A2J — open row for radar signals">
                             ●<span className="sr-only">Already a Policai A2J source</span>
                           </span>
                         ) : null}
@@ -196,11 +200,18 @@ export default function SectorDirectory({
                           <span>Funded by</span> {o.funded_by}
                         </p>
                       ) : null}
-                      {o.url ? (
-                        <a href={o.url} target="_blank" rel="noopener noreferrer">
-                          Organisation site ↗
-                        </a>
-                      ) : null}
+                      <div className="sector-org-links">
+                        {monitoringAvailable && o.monitored ? (
+                          <Link href={`/?q=${encodeURIComponent(o.name)}#radar-feed`}>
+                            View radar signals →
+                          </Link>
+                        ) : null}
+                        {o.url ? (
+                          <a href={o.url} target="_blank" rel="noopener noreferrer">
+                            Organisation site ↗
+                          </a>
+                        ) : null}
+                      </div>
                     </div>
                   </details>
                 </li>

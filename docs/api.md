@@ -140,6 +140,23 @@ Policai record URL. A record with no editorial review since publication says
 so explicitly. Records that are not public return the same JSON 404 as
 `GET /api/policies/{id}`.
 
+### Clause search and chunk export filters
+
+`GET /api/search/clauses` searches indexed primary-source clauses and returns verbatim text or bounded excerpts according to the publisher's licence tier, along with locators, AGLC4 citations, and SHA-256 hashes. It accepts:
+
+| Parameter | Values |
+| --- | --- |
+| `q` | Required search query (up to 300 characters; `query` is accepted as an alias). |
+| `jurisdiction` | A supported jurisdiction code. |
+| `type` | A Policai policy type. |
+| `legalForce` | A legal force key (`binding`, `government_mandatory`, `expectation`, `voluntary`, `proposed`). |
+| `clauseKind` | A clause kind key from `CLAUSE_KINDS` in `src/lib/chunks/types.ts`. |
+| `policyId` | Single register policy id (up to 200 characters). |
+| `policyIds` | Comma-separated register policy ids (up to 120 ids). |
+| `limit` | An integer from 1 through 30. The default is 12. |
+
+`GET /api/policies/{id}/chunks` accepts `format=json` (default), `format=jsonl` (or `Accept: application/x-ndjson`), and `format=md` (or `Accept: text/markdown`).
+
 ### Court requirements filters
 
 `GET /api/court-requirements` returns reviewer-verified requirements extracted from Australian court and tribunal AI instruments, each carrying its actor, modality, source quote, pinpoint, and source hash. It accepts:
@@ -306,15 +323,21 @@ All tools are read-only and idempotent. Search and list tools return compact rec
 
 ## Browser WebMCP surface
 
-When a browser exposes `document.modelContext`, `src/components/webmcp-tools.tsx` registers five read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`):
+When a browser exposes `document.modelContext`, `src/components/webmcp-tools.tsx` registers six read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`):
 
 - `search_policies` (`GET /api/policies`)
 - `get_policy` (`GET /api/policies/{id}`)
 - `search_court_requirements` (`GET /api/court-requirements`)
 - `list_developments` (`GET /api/developments`)
 - `find_rules` (`GET /api/rule-finder`)
+- `search_clauses` (`GET /api/search/clauses`)
 
 See [docs/research/webmcp.md](./research/webmcp.md) for scope and safety boundaries (including A2J's separate `FirstContactWebMcp` tool).
+
+## Policai suite surfaces
+
+- **Policai A2J (`https://a2j.policai.org`):** Public access-to-justice radar and weekly digest (`https://a2j.policai.org/this-week`), plus a public remote MCP endpoint at `https://a2j.policai.org/mcp`.
+- **Policai Audit (`https://audit.policai.org`):** Consumes `/data/audit-catalog.json` to build frozen, SHA-256-provenanced audit packs and private workspaces. Pre-scoped pack handoff URLs at `https://audit.policai.org/pack` accept canonical parameters: `pack=court`, `who=<comma-separated audience keys>`, `j=<comma-separated state/territory codes>`, `sector=<slug>` (such as `health-cyber`), and `policies=<comma-separated policy ids>`.
 
 ## Editorial boundary
 

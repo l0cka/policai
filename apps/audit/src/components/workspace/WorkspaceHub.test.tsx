@@ -121,4 +121,53 @@ describe('WorkspaceHub', () => {
       'Statuses record internal audit readiness and primary-source verification only; they are not legal advice or automated compliance determinations.',
     );
   });
+
+  it('renders the monthly/annual billing toggle and supports pre-filled assessment scope and annual plan selection', () => {
+    const html = renderToStaticMarkup(
+      <WorkspaceHub
+        session={{
+          user: { id: 'u1', email: 'owner@example.com.au', displayName: null },
+          role: 'owner',
+          activeOrg: {
+            id: 'o1',
+            name: 'Harbour Legal',
+            slug: 'harbour',
+            abn: null,
+            stripeCustomerId: null,
+            stripeSubscriptionId: null,
+            plan: 'free',
+            planStatus: 'active',
+            billingInterval: null,
+            seatLimit: 1,
+            role: 'owner',
+          },
+        }}
+        assessments={[]}
+        team={{
+          members: [
+            { userId: 'u1', email: 'owner@example.com.au', displayName: null, role: 'owner', createdAt: '' },
+          ],
+          invites: [],
+        }}
+        statusFilter="active"
+        notices={{ subscribed: false, invited: false, alertsSaved: false, upgradePrompt: true }}
+        initialAssessmentDraft={{
+          title: 'Court AI Pack Upgrade',
+          packKind: 'court_pack',
+          jurisdictions: ['nsw', 'vic'],
+          audiences: ['court_user'],
+          policyIds: ['nsw-supreme-court-sc-gen-23'],
+        }}
+        initialBilling={{ plan: 'team', interval: 'year' }}
+      />,
+    );
+
+    expect(html).toContain('Annual (2 months free)');
+    expect(html).toContain('name="interval" value="year"');
+    expect(html).toContain('Team $4,490/yr');
+    expect(html).toContain('Practitioner $1,490/yr');
+    expect(html).toContain('value="Court AI Pack Upgrade"');
+    expect(html).toContain('name="policyIds" value="nsw-supreme-court-sc-gen-23"');
+    expect(html).toContain('Scope pre-filled from link');
+  });
 });

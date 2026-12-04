@@ -17,7 +17,7 @@ import {
 } from "@/types";
 import { auDate } from "@/lib/au-date";
 import { formatPolicyDate } from "@/lib/format-policy-date";
-import { AUDIT_CTA_ENABLED, AUDIT_URL } from "@/lib/site-nav";
+import { A2J_URL, AUDIT_CTA_ENABLED, AUDIT_URL } from "@/lib/site-nav";
 import { jurisdictionAccent } from "@/lib/jurisdiction-accent";
 import type { CourtAnalysisLink } from "@/lib/court-cross-links";
 import type { RelatedInstrument } from "@/lib/related-policies";
@@ -28,7 +28,6 @@ import { MetricStrip, PageIntro } from "@/components/layout";
 import { NoResultsState } from "@/components/ui/empty-state";
 import { FilterBar, FilterSearch, FilterSelect } from "@/components/filter-bar";
 
-/** Group practice notes by jurisdiction, ordered with federal first. */
 const JURISDICTION_ORDER: Jurisdiction[] = [
 	"federal",
 	"nsw",
@@ -41,7 +40,6 @@ const JURISDICTION_ORDER: Jurisdiction[] = [
 	"nt",
 ];
 
-/** A practice note as the courts page sends it: full text, no source evidence. */
 export type CourtPolicy = Omit<Policy, "verification"> & {
 	verification: Pick<Policy["verification"], "status" | "checkedAt">;
 };
@@ -72,8 +70,6 @@ function matchesAudience(note: CourtNote, audience: AudienceFilter, requirements
 	if (audience === "all") return true;
 	const tags = note.tags.map((tag) => tag.toLowerCase());
 	if (AUDIENCE_TAGS[audience].some((tag) => tags.includes(tag))) return true;
-	// Use the published actor field, not incidental mentions in quotations.
-	// Mixed audiences remain eligible for each applicable audience.
 	const actorPatterns = {
 		profession: /\b(?:legal practitioners?|practitioners?|lawyers?|legal representatives?|professional representatives?)\b/i,
 		judicial: /\b(?:judicial officers?|judges?|judiciary)\b/i,
@@ -114,7 +110,6 @@ function subscribeToCourtUrl(onChange: () => void) {
 const courtUrlSnapshot = () => window.location.search;
 const serverCourtUrlSnapshot = () => "";
 
-/** Prerendered by `app/courts/requirements.json/route.ts`; fetched once, on first need. */
 export const COURT_REQUIREMENT_DETAILS_URL = "/courts/requirements.json";
 type DetailsStatus = "idle" | "loading" | "ready" | "error";
 
@@ -125,8 +120,6 @@ function updateCourtUrl(values: Record<string, string | null>) {
 		if (value && !isDefault) url.searchParams.set(key, value);
 		else url.searchParams.delete(key);
 	}
-	// Replace this research state without a history entry per keystroke.
-	// Preserve Next's history metadata so Back retains its scroll restoration.
 	window.history.replaceState(window.history.state, "", url);
 	window.dispatchEvent(new Event("courts-state"));
 }
@@ -139,7 +132,6 @@ export function CourtsBrowser({
 	analysis = null,
 }: {
 	policies: CourtPolicy[];
-	/** Who each verified requirement binds; the text loads when a note opens or a search starts. */
 	requirements?: CourtRequirementActor[];
 	analysesByPolicy?: Record<string, CourtAnalysisLink[]>;
 	relatedByPolicy?: Record<string, RelatedInstrument[]>;
@@ -157,8 +149,6 @@ export function CourtsBrowser({
 		}
 		const container = containerRef.current;
 		if (!container) return;
-		// App Router can mount this tree while its Activity is still hidden.
-		// Wait for a real layout, rather than scrolling a viewport-height page.
 		const restore = () => {
 			if (!container.getClientRects().length || restoredScroll.current || document.documentElement.scrollHeight < window.innerHeight + top) return;
 			window.scrollTo({ top, behavior: "instant" });
@@ -277,6 +267,11 @@ export function CourtsBrowser({
 				notes: grouped.get(item)!,
 			}));
 
+	const courtPackHref =
+		jurisdiction !== "all"
+			? `${AUDIT_URL}/pack?pack=court&j=${encodeURIComponent(jurisdiction)}`
+			: `${AUDIT_URL}/pack?pack=court`;
+
 	function clearFilters() {
 		updateCourtUrl({ q: null, jurisdiction: null, audience: null, expanded: null });
 	}
@@ -298,7 +293,7 @@ export function CourtsBrowser({
 							<p className="mt-1">
 								Need a timestamped, SHA-256-provenanced court compliance pack for a matter or firm audit?{" "}
 								<a
-									href={`${AUDIT_URL}/pack?pack=court`}
+									href={courtPackHref}
 									rel="noopener noreferrer"
 									className="text-primary underline underline-offset-4 hover:text-foreground"
 								>
@@ -341,6 +336,37 @@ export function CourtsBrowser({
 					<option value="newest">Newest first</option>
 				</FilterSelect>
 			</FilterBar>
+
+			{audience === "self-represented" ? (
+				<aside
+					aria-label="Access to justice resources"
+					className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/50 px-4 py-3 text-xs text-muted-foreground sm:px-5"
+				>
+					<p className="min-w-0 max-w-[72ch] leading-5">
+						Looking for legal aid, community legal centres, or technology access-to-justice updates for self-represented people?
+					</p>
+					<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+						<a
+							href={`${A2J_URL}/?stream=tech_justice#radar-feed`}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+						>
+							Tech &amp; justice radar on Policai A2J
+							<ExternalLink aria-hidden="true" className="h-3 w-3" />
+						</a>
+						<a
+							href={`${A2J_URL}/sector`}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+						>
+							A2J sector directory
+							<ExternalLink aria-hidden="true" className="h-3 w-3" />
+						</a>
+					</div>
+				</aside>
+			) : null}
 
 			{filteredNotes.length === 0 && !coverageGap ? (
 				<NoResultsState query={search.trim() || undefined} className="border-t-0" />
@@ -420,6 +446,17 @@ export function CourtsBrowser({
 													>
 														View full record
 													</Link>
+													{AUDIT_CTA_ENABLED ? (
+														<a
+															href={`${AUDIT_URL}/pack?pack=court&policies=${encodeURIComponent(note.id)}`}
+															target="_blank"
+															rel="noopener noreferrer"
+															className="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
+														>
+															Include in Court Audit Pack
+															<ExternalLink aria-hidden="true" className="h-3 w-3" />
+														</a>
+													) : null}
 												</div>
 
 												{note.verification.checkedAt && (

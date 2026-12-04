@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { IconAlertOctagon, IconClock, IconDownload, IconPrinter } from '@/components/icons';
 import { PageBar } from '@/components/layout/PageBar';
-import { CollectionNotice, TermsConsentField } from '@/components/legal/LegalConsent';
+import { CollectionNotice } from '@/components/legal/LegalConsent';
 import { CustomRulesPanel } from '@/components/review/CustomRulesPanel';
 import { ReadinessDistributionBar } from '@/components/viz/ReadinessBar';
+import { WorkspaceBillingForm } from '@/components/workspace/WorkspaceBillingForm';
 import '@/components/workbench/workbench.css';
 import type { SessionContext } from '@/lib/auth';
-import { SUBSCRIPTION_PLANS } from '@/lib/pricing';
+import { SUBSCRIPTION_PLANS, type PackKind } from '@/lib/pricing';
 import type { OrgCustomRule } from '@/lib/review-types';
 import { hasMinimumRole } from '@/lib/roles';
 import {
@@ -27,6 +28,20 @@ export interface WorkspaceHubNotices {
   upgradePrompt: boolean;
 }
 
+export interface WorkspaceAssessmentDraft {
+  title?: string;
+  matterOrSystemRef?: string;
+  packKind?: PackKind;
+  jurisdictions?: readonly string[];
+  audiences?: readonly string[];
+  policyIds?: readonly string[];
+}
+
+export interface WorkspaceBillingSelection {
+  plan?: 'practitioner' | 'team' | null;
+  interval?: 'month' | 'year';
+}
+
 export interface WorkspaceHubProps {
   session: Pick<SessionContext, 'user' | 'activeOrg' | 'role'>;
   assessments: readonly AssessmentSummary[];
@@ -34,6 +49,8 @@ export interface WorkspaceHubProps {
   customRules?: readonly OrgCustomRule[];
   statusFilter: StatusFilter;
   notices: WorkspaceHubNotices;
+  initialAssessmentDraft?: WorkspaceAssessmentDraft | null;
+  initialBilling?: WorkspaceBillingSelection | null;
 }
 
 const FILTERS: ReadonlyArray<{ key: StatusFilter; label: string }> = [
@@ -49,7 +66,20 @@ export function WorkspaceHub({
   customRules = [],
   statusFilter,
   notices,
+  initialAssessmentDraft = null,
+  initialBilling = null,
 }: WorkspaceHubProps) {
+  const draftJurisdictions = new Set(initialAssessmentDraft?.jurisdictions ?? []);
+  const draftAudiences = new Set(initialAssessmentDraft?.audiences ?? []);
+  const draftPolicyIds = initialAssessmentDraft?.policyIds ?? [];
+  const hasPrefilledScope = Boolean(
+    initialAssessmentDraft?.title ||
+      initialAssessmentDraft?.matterOrSystemRef ||
+      initialAssessmentDraft?.packKind === 'court_pack' ||
+      draftJurisdictions.size > 0 ||
+      draftAudiences.size > 0 ||
+      draftPolicyIds.length > 0,
+  );
   const org = session.activeOrg;
   const planDef = SUBSCRIPTION_PLANS[org.plan];
   const assessmentLimit = PLAN_ASSESSMENT_LIMITS[org.plan];
@@ -315,7 +345,19 @@ export function WorkspaceHub({
               Seed from verified catalog
             </h2>
             <p className="page-bar-count">New assessment</p>
+            {hasPrefilledScope ? (
+              <div className="audit-banner" role="status" style={{ marginBlock: 'var(--space-2) 0' }}>
+                Scope pre-filled from link
+                {draftPolicyIds.length > 0
+                  ? ` (${draftPolicyIds.length} pinned instrument${draftPolicyIds.length === 1 ? '' : 's'})`
+                  : ''}
+                . Review or adjust before creating your register.
+              </div>
+            ) : null}
             <form action="/api/workspaces/assessments" method="POST" className="wb-form-grid">
+              {draftPolicyIds.length > 0 ? (
+                <input type="hidden" name="policyIds" value={draftPolicyIds.join(',')} />
+              ) : null}
               <label className="field">
                 <span className="label">Assessment title</span>
                 <input
@@ -325,6 +367,7 @@ export function WorkspaceHub({
                   required
                   minLength={3}
                   maxLength={160}
+                  defaultValue={initialAssessmentDraft?.title ?? ''}
                   placeholder="e.g. FY2026 Enterprise AI Governance Readiness"
                 />
               </label>
@@ -336,13 +379,18 @@ export function WorkspaceHub({
                   type="text"
                   name="matterOrSystemRef"
                   maxLength={120}
+                  defaultValue={initialAssessmentDraft?.matterOrSystemRef ?? ''}
                   placeholder="e.g. AI-GOV-2026-Q4"
                 />
               </label>
 
               <label className="field">
                 <span className="label">Scope template</span>
-                <select className="select" name="packKind" defaultValue="organisation_pack">
+                <select
+                  className="select"
+                  name="packKind"
+                  defaultValue={initialAssessmentDraft?.packKind ?? 'organisation_pack'}
+                >
                   <option value="organisation_pack">
                     Organisation Pack (Privacy Act, Regulators, States &amp; Courts)
                   </option>
@@ -357,7 +405,12 @@ export function WorkspaceHub({
                 <div className="ws-check-grid">
                   {JURISDICTIONS.map((jur) => (
                     <label key={jur.key} className="ws-check-item">
-                      <input type="checkbox" name="jurisdictions" value={jur.key} />
+                      <input
+                        type="checkbox"
+                        name="jurisdictions"
+                        value={jur.key}
+                        defaultChecked={draftJurisdictions.has(jur.key)}
+                      />
                       <span>{jur.shortLabel}</span>
                     </label>
                   ))}
@@ -369,7 +422,12 @@ export function WorkspaceHub({
                 <div className="ws-check-grid ws-check-grid--wide">
                   {NON_UNIVERSAL_AUDIENCES.map((aud) => (
                     <label key={aud.key} className="ws-check-item">
-                      <input type="checkbox" name="audiences" value={aud.key} />
+                      <input
+                        type="checkbox"
+                        name="audiences"
+                        value={aud.key}
+                        defaultChecked={draftAudiences.has(aud.key)}
+                      />
                       <span>{aud.label}</span>
                     </label>
                   ))}
@@ -393,29 +451,17 @@ export function WorkspaceHub({
             <p className="page-bar-count">Subscription and billing, AUD, no GST charged</p>
           </div>
           <p className="field-hint">
-            Practitioner ($149/mo · 1 seat · 5 active assessments) and Team ($449/mo · 10 seats ·
-            25 active assessments) include nightly SHA-256 regulatory drift alerts. Have a 30-day
-            Audit Pack credit code? Apply it directly inside Stripe Checkout.
+            Practitioner ($149/mo or $1,490/yr · 1 seat · 5 active assessments) and Team ($449/mo or
+            $4,490/yr · 10 seats · 25 active assessments) include nightly SHA-256 regulatory drift
+            alerts. Annual plans include 2 months free. Have a 30-day Audit Pack credit code? Apply
+            it directly inside Stripe Checkout.
           </p>
           {isOwner ? (
             <div className="ws-setting-actions">
-              <form action="/api/billing/checkout" method="POST" className="ws-upgrade-form">
-                <input type="hidden" name="interval" value="month" />
-                <TermsConsentField />
-                <div className="ws-setting-actions">
-                  <button type="submit" name="plan" value="practitioner" className="btn btn-sm">
-                    Practitioner $149/mo
-                  </button>
-                  <button
-                    type="submit"
-                    name="plan"
-                    value="team"
-                    className="btn btn-secondary btn-sm"
-                  >
-                    Team $449/mo
-                  </button>
-                </div>
-              </form>
+              <WorkspaceBillingForm
+                initialPlan={initialBilling?.plan ?? null}
+                initialInterval={initialBilling?.interval ?? 'month'}
+              />
               {org.stripeCustomerId ? (
                 <form action="/api/billing/portal" method="POST">
                   <button type="submit" className="btn btn-secondary btn-sm">
@@ -526,7 +572,7 @@ export function WorkspaceHub({
           </section>
         ) : null}
 
-        <div className="ws-setting ws-setting--wide">
+        <div id="custom-rules" className="ws-setting ws-setting--wide">
           <CustomRulesPanel
             mode="workspace"
             canEdit={canCreate}

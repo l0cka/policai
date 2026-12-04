@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { pageMetadata } from '../../lib/site-meta';
 import { getPool } from '../../lib/db';
 import { fetchMethodLabel, getItemCompleteness, sourceErrorLabel, getSourceHealth, sourceHealthState, ITEM_EXPECTED_FIELDS, ITEM_EXPECTED_FIELD_LABELS, type SourceHealthState } from '../../lib/health-data';
@@ -186,6 +187,11 @@ export default async function Health() {
             />
           ))}
         </dl>
+        <p className="list-note">
+          Items the enrichment agent screened out as not radar material are omitted from the main
+          feed and completeness counts.{' '}
+          <Link href="/?filtered=1#radar-feed">Inspect screened-out items</Link>.
+        </p>
       </section>
     </>
   );

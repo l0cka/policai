@@ -88,6 +88,13 @@ describe('ClauseSearch', () => {
       screen.getByText(/Bounded pinpoint excerpt \(All rights reserved\)/),
     ).toBeInTheDocument();
     expect(screen.getByText('Pinpoint lexical')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /Freeze these 2 instruments in an Audit Pack/ }),
+    ).toHaveAttribute('href', 'https://audit.policai.org/pack?policies=policy-open,policy-court');
+    expect(screen.getByRole('link', { name: /Search Policai A2J/ })).toHaveAttribute(
+      'href',
+      'https://a2j.policai.org/?q=affidavits#radar-feed',
+    );
   });
 
   it('triggers a search when clicking a starter query chip', async () => {
@@ -112,5 +119,9 @@ describe('ClauseSearch', () => {
       expect.any(Object),
     );
     expect(screen.getByText('Hybrid semantic + lexical')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Search Policai A2J/ })).toHaveAttribute(
+      'href',
+      'https://a2j.policai.org/?q=AI%20transparency%20statement#radar-feed',
+    );
   });
 });

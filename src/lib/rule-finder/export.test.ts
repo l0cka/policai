@@ -122,7 +122,7 @@ describe('formatFoundRulesMarkdown', () => {
     const markdown = formatFoundRulesMarkdown(groups, answers, 'https://policai.org', matched);
     expect(markdown).toContain('AI use case: automated decision-making privacy notice');
     expect(markdown).toContain(
-      'Matched obligation ([APP 1.7](https://policai.org/policies/sample-act#clause-app-1-7))',
+      'Matched obligation ([APP 1.7](https://policai.org/policies/sample-act#chunk-app-1-7))',
     );
     expect(markdown).toContain('automated decision-making.');
   });

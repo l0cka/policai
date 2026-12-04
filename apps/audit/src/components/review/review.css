@@ -676,6 +676,24 @@
   font-size: var(--type-small);
 }
 
+.review-rules-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--muted);
+}
+
+.review-rules-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .review-boundary-note {
   padding-top: var(--space-3);
   border-top: 1px solid var(--rule-hair);

@@ -149,7 +149,15 @@ it('matches primary-source clauses scoped strictly to the matched rules and sync
   expect(within(group).getByText('1 matching clause')).toBeInTheDocument();
   expect(within(group).getByRole('link', { name: 'Paragraph 9' })).toHaveAttribute(
     'href',
-    '/policies/sc-gen-23#clause-para-9',
+    '/policies/sc-gen-23#chunk-para-9',
+  );
+  expect(screen.getByRole('link', { name: 'Open clause' })).toHaveAttribute(
+    'href',
+    '/policies/sc-gen-23#chunk-para-9',
+  );
+  expect(screen.getByRole('link', { name: 'Export Audit Pack →' })).toHaveAttribute(
+    'href',
+    'https://audit.policai.org/pack?who=court_user&j=nsw',
   );
 
   fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
@@ -198,4 +206,22 @@ it('runs scoped clause matching automatically when opened with ?use= in the URL'
   await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
   expect(await screen.findByText('Keyword search')).toBeInTheDocument();
   expect(screen.getByLabelText('Describe your AI use case')).toHaveValue('affidavits');
+});
+
+it('jumps directly to results from practitioner presets and Skip to results', async () => {
+  render(await RuleFinderPage());
+
+  fireEvent.click(screen.getByRole('button', { name: /Law firm \/ litigation/ }));
+  expect(await screen.findByRole('region', { name: 'Binding · 1' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'SC Gen 23' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Export Audit Pack →' })).toHaveAttribute(
+    'href',
+    expect.stringContaining('j=nsw'),
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Start again' }));
+  fireEvent.click(screen.getByRole('button', { name: 'New South Wales' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Skip to results' }));
+  expect(screen.getByRole('heading', { name: '0 rules name organisations like yours' })).toBeInTheDocument();
+  expect(window.location.search).toBe('?who=&where=nsw');
 });

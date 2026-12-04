@@ -36,6 +36,7 @@ export async function POST(request: Request) {
     let audiences: string[] = [];
     let jurisdictions: string[] = [];
     let policyIds: string[] = [];
+    let themes: string[] = [];
     let acceptTerms: unknown;
 
     if (json) {
@@ -45,6 +46,7 @@ export async function POST(request: Request) {
       audiences = stringArray(body.audiences);
       jurisdictions = stringArray(body.jurisdictions);
       policyIds = stringArray(body.policyIds);
+      themes = stringArray(body.themes);
       acceptTerms = body.acceptTerms;
     } else {
       const form = await readFormBody(request);
@@ -53,6 +55,7 @@ export async function POST(request: Request) {
       audiences = splitList(form.get('who') ? String(form.get('who')) : null);
       jurisdictions = splitList(form.get('j') ? String(form.get('j')) : null);
       policyIds = splitList(form.get('policies') ? String(form.get('policies')) : null);
+      themes = splitList(form.get('themes') ? String(form.get('themes')) : null);
       acceptTerms = form.get('acceptTerms');
     }
     assertTermsAccepted(acceptTerms);
@@ -73,6 +76,7 @@ export async function POST(request: Request) {
         audiences,
         jurisdictions,
         policyIds,
+        ...(themes.length > 0 ? { themes } : {}),
       },
       successUrl: `${origin}/pack?purchased=1&session_id={CHECKOUT_SESSION_ID}`,
       cancelUrl: `${origin}/pack${packKindRaw === 'court_pack' ? '?pack=court' : ''}`,

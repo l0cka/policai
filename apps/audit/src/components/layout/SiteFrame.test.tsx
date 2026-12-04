@@ -47,4 +47,30 @@ describe('site shell', () => {
     expect(sidebar).not.toContain('Clause Search');
     expect(sidebar).not.toContain('target="_blank"');
   });
+
+  it('includes canonical suite descriptors on the site switcher and links to sector guides in the footer', () => {
+    expect(html).toContain('title="Public AI rules register"');
+    expect(html).toContain('title="Access to justice radar"');
+    expect(html).toContain('title="Private audit packs &amp; workspaces"');
+    expect(html).toContain('href="https://policai.org/guides"');
+  });
+
+  it('shows Your workspaces instead of Sign in in the sidebar footer when signed in', () => {
+    const signedOutFoot = html.slice(html.indexOf('class="app-sidebar-foot"'), html.indexOf('</aside>'));
+    expect(signedOutFoot).toContain('href="/login"');
+    expect(signedOutFoot).toContain('Sign in');
+
+    const signedInHtml = renderToStaticMarkup(
+      <SiteFrame isSignedIn={true}>
+        <p>content</p>
+      </SiteFrame>,
+    );
+    const signedInFoot = signedInHtml.slice(
+      signedInHtml.indexOf('class="app-sidebar-foot"'),
+      signedInHtml.indexOf('</aside>'),
+    );
+    expect(signedInFoot).toContain('href="/workspaces"');
+    expect(signedInFoot).toContain('Your workspaces');
+    expect(signedInFoot).not.toContain('Sign in');
+  });
 });

@@ -24,6 +24,7 @@ const FOOTER_GROUPS: Array<{ label: string; links: FooterLinkItem[] }> = [
     label: 'Policai',
     links: [
       { href: 'https://policai.org', label: 'Policy register', external: true, inSidebar: true },
+      { href: 'https://policai.org/guides', label: 'Sector guides', external: true },
       { href: 'https://policai.org/rule-finder', label: 'Rule finder', external: true },
       { href: 'https://policai.org/search', label: 'Clause search', external: true },
       { href: 'https://policai.org/this-week', label: 'This week', external: true },

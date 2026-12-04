@@ -6,6 +6,7 @@ import {
   IconDownload,
   IconLock,
   IconPrinter,
+  IconX,
 } from '@/components/icons';
 import { PageBar } from '@/components/layout/PageBar';
 import {
@@ -63,10 +64,13 @@ export interface AssessmentWorkbenchProps {
   actorEmail: string;
   detail: AssessmentDetail;
   initialTab?: WorkbenchTab;
+  initialTrackerFilters?: Partial<TrackerFilterState>;
   initialReviews?: readonly DocumentReviewRecord[];
   initialCustomRules?: readonly OrgCustomRule[];
   initialAiSystems?: readonly AiSystemRecord[];
 }
+
+const WORKFLOW_BAR_STORAGE_KEY = 'policai_audit_workflow_bar_dismissed_v1';
 
 const DEFAULT_TRACKER_FILTERS: TrackerFilterState = {
   search: '',
@@ -111,6 +115,7 @@ export function AssessmentWorkbench({
   actorEmail,
   detail,
   initialTab = 'overview',
+  initialTrackerFilters,
   initialReviews = [],
   initialCustomRules = [],
   initialAiSystems = [],
@@ -119,9 +124,15 @@ export function AssessmentWorkbench({
   const [responses, setResponses] = useState<ObligationResponseRecord[]>(detail.responses);
   const [attestations, setAttestations] = useState<AttestationEventRecord[]>(detail.attestations);
   const [driftEvents, setDriftEvents] = useState<DriftEventRecord[]>(detail.driftEvents);
+  const [reviews, setReviews] = useState<DocumentReviewRecord[]>(() => [...initialReviews]);
   const [customRules, setCustomRules] = useState<OrgCustomRule[]>(() => [...initialCustomRules]);
   const [aiSystems, setAiSystems] = useState<AiSystemRecord[]>(() => [...initialAiSystems]);
-  const [filters, setFilters] = useState<TrackerFilterState>(DEFAULT_TRACKER_FILTERS);
+  const [filters, setFilters] = useState<TrackerFilterState>(() => ({
+    ...DEFAULT_TRACKER_FILTERS,
+    ...initialTrackerFilters,
+  }));
+  const [workflowBarDismissed, setWorkflowBarDismissed] = useState(false);
+  const [customRulesDrawerOpen, setCustomRulesDrawerOpen] = useState(mode === 'demo');
 
   const [drawerRowKey, setDrawerRowKey] = useState<string | null>(null);
   const drawerTriggerRef = useRef<HTMLElement | null>(null);
@@ -214,6 +225,25 @@ export function AssessmentWorkbench({
     setDrawerRowKey(null);
   }, [detail]);
 
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(WORKFLOW_BAR_STORAGE_KEY) === '1') {
+        setWorkflowBarDismissed(true);
+      }
+    } catch {
+      setWorkflowBarDismissed(false);
+    }
+  }, []);
+
+  const dismissWorkflowBar = useCallback(() => {
+    setWorkflowBarDismissed(true);
+    try {
+      window.localStorage.setItem(WORKFLOW_BAR_STORAGE_KEY, '1');
+    } catch {
+      return;
+    }
+  }, []);
+
   const switchTab = useCallback((tab: WorkbenchTab) => {
     setActiveTab(tab);
     if (typeof window !== 'undefined') {
@@ -275,11 +305,11 @@ export function AssessmentWorkbench({
 
   const availableSystemReviews = useMemo(
     () =>
-      initialReviews.map((review) => ({
+      reviews.map((review) => ({
         id: review.id,
         documentName: review.documentName,
       })),
-    [initialReviews],
+    [reviews],
   );
 
   const trackerRows = useMemo(
@@ -377,6 +407,8 @@ export function AssessmentWorkbench({
       packTitle: detail.assessment.title,
       responsesByObligationId: overlayByObligationId,
       driftEvents,
+      aiSystems,
+      documentReviews: reviews,
     });
   }
 
@@ -722,6 +754,105 @@ export function AssessmentWorkbench({
         }
         actions={exportActions}
       >
+        {!workflowBarDismissed ? (
+          <div className="wb-workflow-bar" role="region" aria-label="Assessment workflow guide" data-print-hidden>
+            <ol className="wb-workflow-steps">
+              <li>
+                <button
+                  type="button"
+                  className={
+                    activeTab === 'tracker'
+                      ? 'wb-workflow-step wb-workflow-step--active'
+                      : 'wb-workflow-step'
+                  }
+                  onClick={() => switchTab('tracker')}
+                >
+                  1. Track obligations
+                </button>
+              </li>
+              <li className="wb-workflow-arrow" aria-hidden="true">
+                →
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className={
+                    activeTab === 'systems'
+                      ? 'wb-workflow-step wb-workflow-step--active'
+                      : 'wb-workflow-step'
+                  }
+                  onClick={() => switchTab('systems')}
+                >
+                  2. Map AI systems
+                </button>
+              </li>
+              <li className="wb-workflow-arrow" aria-hidden="true">
+                →
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className={
+                    activeTab === 'review'
+                      ? 'wb-workflow-step wb-workflow-step--active'
+                      : 'wb-workflow-step'
+                  }
+                  onClick={() => switchTab('review')}
+                >
+                  3. Triage draft docs
+                </button>
+              </li>
+              <li className="wb-workflow-arrow" aria-hidden="true">
+                →
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className={
+                    activeTab === 'gaps'
+                      ? 'wb-workflow-step wb-workflow-step--active'
+                      : 'wb-workflow-step'
+                  }
+                  onClick={() => switchTab('gaps')}
+                >
+                  4. Close gaps &amp; drift
+                </button>
+              </li>
+              <li className="wb-workflow-arrow" aria-hidden="true">
+                →
+              </li>
+              <li>
+                {mode === 'workspace' ? (
+                  <a
+                    href={`/api/workspaces/assessments/${encodeURIComponent(assessmentId)}/export?format=html&view=executive`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="wb-workflow-step"
+                  >
+                    5. Export brief
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="wb-workflow-step"
+                    onClick={() => handleDemoExport('html', 'executive')}
+                  >
+                    5. Export brief
+                  </button>
+                )}
+              </li>
+            </ol>
+            <button
+              type="button"
+              className="wb-workflow-dismiss"
+              aria-label="Dismiss workflow guide"
+              onClick={dismissWorkflowBar}
+            >
+              <IconX size={14} />
+            </button>
+          </div>
+        ) : null}
+
         <nav className="wb-tabs-bar" role="tablist" aria-label="Assessment views" data-print-hidden>
           <button
             type="button"
@@ -765,8 +896,8 @@ export function AssessmentWorkbench({
             onClick={() => switchTab('review')}
           >
             <span>Document review</span>
-            {initialReviews.length > 0 ? (
-              <span className="wb-tab-chip">{initialReviews.length}</span>
+            {reviews.length > 0 ? (
+              <span className="wb-tab-chip">{reviews.length}</span>
             ) : null}
           </button>
           <button
@@ -899,18 +1030,46 @@ export function AssessmentWorkbench({
               archived={archived}
               catalog={detail.catalog}
               scopedPolicyIds={detail.assessment.selectedPolicyIds}
-              initialReviews={initialReviews}
+              initialReviews={reviews}
               customRules={customRules}
+              onReviewsChange={setReviews}
               onRouteToGap={handleRouteFindingToGap}
+              customRulesOpen={customRulesDrawerOpen}
+              onToggleCustomRules={() => setCustomRulesDrawerOpen((open) => !open)}
             />
-            {mode === 'demo' ? (
-              <CustomRulesPanel
-                mode="demo"
-                canEdit={canEdit}
-                canDelete={canDeleteRules}
-                initialRules={customRules}
-                onRulesChange={setCustomRules}
-              />
+            {customRulesDrawerOpen ? (
+              <section
+                className="review-rules-drawer"
+                aria-label="Organisation custom rules"
+              >
+                {mode === 'workspace' ? (
+                  <div className="review-rules-drawer-head">
+                    <span className="review-meta-note">
+                      Rules saved here apply immediately to document reviews across your workspace.
+                    </span>
+                    <div className="review-composer-actions">
+                      <Link href="/workspaces#custom-rules" className="btn btn-ghost btn-sm">
+                        Open in workspace settings
+                      </Link>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => setCustomRulesDrawerOpen(false)}
+                      >
+                        <IconX size={14} />
+                        <span>Hide</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+                <CustomRulesPanel
+                  mode={mode}
+                  canEdit={canEdit}
+                  canDelete={canDeleteRules}
+                  initialRules={customRules}
+                  onRulesChange={setCustomRules}
+                />
+              </section>
             ) : null}
           </div>
         ) : null}

@@ -128,6 +128,7 @@ export function PolicyTable({
   onReset,
   previewId,
   onPreview,
+  searchQuery = '',
 }: {
   policies: RegisterPolicy[];
   viewMode: PolicyViewMode;
@@ -139,6 +140,7 @@ export function PolicyTable({
   onReset: () => void;
   previewId: string | null;
   onPreview: (id: string) => void;
+  searchQuery?: string;
 }) {
   const totalPages = Math.ceil(policies.length / REGISTER_PAGE_SIZE);
   const safePage = Math.max(1, Math.min(page, totalPages));
@@ -154,15 +156,28 @@ export function PolicyTable({
       <div className="border-b border-[var(--rule-hair)] px-4 py-14 text-center">
         <p className="section-title">Nothing matches those filters</p>
         <p className="mt-2 text-sm text-muted-foreground">
-          Remove a filter or search for a broader term.
+          {searchQuery
+            ? `Register search checks titles, descriptions, tags and agencies. Try searching inside indexed clause text for “${searchQuery}”, or reset the register.`
+            : 'Remove a filter or search for a broader term.'}
         </p>
-        <button
-          type="button"
-          onClick={onReset}
-          className="mt-4 min-h-11 rounded-[var(--radius-control)] border border-[var(--rule)] bg-card px-4 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-secondary"
-        >
-          Reset the register
-        </button>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          {searchQuery ? (
+            <Link
+              href={`/search?q=${encodeURIComponent(searchQuery)}`}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Search inside clause text
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          ) : null}
+          <button
+            type="button"
+            onClick={onReset}
+            className="min-h-11 rounded-[var(--radius-control)] border border-[var(--rule)] bg-card px-4 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-secondary"
+          >
+            Reset the register
+          </button>
+        </div>
       </div>
     );
   }

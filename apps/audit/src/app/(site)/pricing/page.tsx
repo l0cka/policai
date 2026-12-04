@@ -7,6 +7,7 @@ import {
   IconShield,
 } from '@/components/icons';
 import { PageIntro } from '@/components/layout/PageIntro';
+import { PackVsWorkspaceMatrix } from '@/components/pricing/PackVsWorkspaceMatrix';
 import { fetchAuditCatalog } from '@/lib/catalog';
 import { PACK_PRODUCTS, SUBSCRIPTION_PLANS } from '@/lib/pricing';
 
@@ -65,12 +66,12 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Can we start with a one-off pack or free workspace before upgrading?',
-    a: 'Yes. You can inspect the interactive Live Demo without signing in, download a Sample Board Brief for free, sign in to the Free workspace tier (1 active assessment), or order a one-off Audit Pack with zero ongoing commitment.',
+    a: 'Yes. You can inspect the Sample workspace without signing in, download a Sample Board Brief for free, sign in to the Free workspace tier (1 active assessment), or order a one-off Audit Pack with zero ongoing commitment.',
   },
 ] as const;
 
 const ENTERPRISE_MAILTO =
-  'mailto:audit@policai.org?subject=Policai%20Audit%20Enterprise%20%2F%20Tax%20Invoice%20Enquiry&body=Organisation%20name%3A%0AABN%3A%0AEstimated%20seats%20%2F%20tier%20(Team%20%2F%20Enterprise)%3A%0APreferred%20billing%20(Annual%20PO%20%2F%20Tax%20Invoice%20%2F%20Card)%3A%0AKey%20jurisdictions%20or%20AI%20systems%20in%20scope%3A';
+  'mailto:audit@policai.org?subject=Policai%20Audit%20Enterprise%20%2F%20AUD%20Invoice%20PO%20Enquiry&body=Organisation%20name%3A%0AABN%3A%0AEstimated%20seats%20%2F%20tier%20(Team%20%2F%20Enterprise)%3A%0APreferred%20billing%20(Annual%20PO%20%2F%20AUD%20invoice%20no%20GST%20charged%20%2F%20Card)%3A%0AKey%20jurisdictions%20or%20AI%20systems%20in%20scope%3A';
 
 export default async function PricingPage() {
   let catalog = null;
@@ -97,7 +98,7 @@ export default async function PricingPage() {
               Inspect Sample Board Brief
             </Link>
             <Link href="/demo" className="btn">
-              <span>Launch Live Demo</span>
+              <span>Open sample workspace</span>
               <IconArrowRight size={16} />
             </Link>
           </div>
@@ -226,15 +227,26 @@ export default async function PricingPage() {
               </p>
               <ul className="offering-features">
                 <li><IconCheck size={15} /><span>1 seat · up to 5 active assessments</span></li>
-                <li><IconCheck size={15} /><span>Nightly SHA-256 source drift &amp; section diff alerts</span></li>
-                <li><IconCheck size={15} /><span>Email + Slack/Teams Change-Impact Digests</span></li>
-                <li><IconCheck size={15} /><span>Full audit history &amp; remediation priority queue</span></li>
+                <li><IconCheck size={15} /><span>Private Semantic PDF/DOCX Document Review &amp; Org Custom Rules</span></li>
+                <li><IconCheck size={15} /><span>AI System &amp; Vendor Inventory with APP 1.7 ADM tracking</span></li>
+                <li><IconCheck size={15} /><span>Nightly SHA-256 Clause Drift Diffs + Email &amp; Slack/Teams digests</span></li>
               </ul>
             </div>
-            <Link href="/login?redirectTo=%2Fworkspaces" className="btn btn-secondary">
-              <span>Subscribe in Workspace</span>
-              <IconArrowRight size={15} />
-            </Link>
+            <div className="pricing-card-actions">
+              <Link
+                href="/login?redirectTo=%2Fworkspaces%3Fplan%3Dpractitioner%26interval%3Dmonth"
+                className="btn btn-secondary"
+              >
+                <span>Practitioner Monthly ($149/mo)</span>
+                <IconArrowRight size={15} />
+              </Link>
+              <Link
+                href="/login?redirectTo=%2Fworkspaces%3Fplan%3Dpractitioner%26interval%3Dyear"
+                className="btn btn-ghost btn-sm"
+              >
+                <span>Or Annual $1,490/yr (2 months free)</span>
+              </Link>
+            </div>
           </article>
 
           <article className="offering-card offering-card--featured">
@@ -248,16 +260,27 @@ export default async function PricingPage() {
                 Collaborative AI governance across multiple matters, business units, and AI systems.
               </p>
               <ul className="offering-features">
-                <li><IconCheck size={15} /><span>10 seats · up to 25 active assessments</span></li>
-                <li><IconCheck size={15} /><span>Role-based access (Viewer, Contributor, Auditor, Owner)</span></li>
-                <li><IconCheck size={15} /><span>Auditor-gated attestation trails &amp; bulk gap triage</span></li>
-                <li><IconCheck size={15} /><span>Nightly SHA-256 drift alerts + Slack/Teams digests</span></li>
+                <li><IconCheck size={15} /><span>10 seats · up to 25 active assessments · Team RBAC</span></li>
+                <li><IconCheck size={15} /><span>Private Semantic PDF/DOCX Document Review &amp; Org Custom Rules</span></li>
+                <li><IconCheck size={15} /><span>AI System &amp; Vendor Inventory + auditor-gated attestation trails</span></li>
+                <li><IconCheck size={15} /><span>Nightly SHA-256 Clause Drift Diffs + Slack/Teams digests</span></li>
               </ul>
             </div>
-            <Link href="/login?redirectTo=%2Fworkspaces" className="btn">
-              <span>Start Team Workspace</span>
-              <IconArrowRight size={15} />
-            </Link>
+            <div className="pricing-card-actions">
+              <Link
+                href="/login?redirectTo=%2Fworkspaces%3Fplan%3Dteam%26interval%3Dmonth"
+                className="btn"
+              >
+                <span>Team Monthly ($449/mo)</span>
+                <IconArrowRight size={15} />
+              </Link>
+              <Link
+                href="/login?redirectTo=%2Fworkspaces%3Fplan%3Dteam%26interval%3Dyear"
+                className="btn btn-ghost btn-sm"
+              >
+                <span>Or Annual $4,490/yr (2 months free)</span>
+              </Link>
+            </div>
           </article>
 
           <article className="offering-card">
@@ -268,7 +291,7 @@ export default async function PricingPage() {
                 $15,000 <span className="pricing-unit">/ yr ($1,250/mo equivalent, annual PO and invoice)</span>
               </p>
               <p className="field-hint">
-                Whole-of-organisation AI compliance readiness with PO / tax-invoice billing and onboarding.
+                Whole-of-organisation AI compliance readiness with AUD invoice / PO (no GST charged) and onboarding.
               </p>
               <ul className="offering-features">
                 <li><IconCheck size={15} /><span>100 seats · unlimited active assessments</span></li>
@@ -284,6 +307,8 @@ export default async function PricingPage() {
           </article>
         </div>
       </section>
+
+      <PackVsWorkspaceMatrix headingId="pricing-pack-vs-workspace-heading" showActions={false} />
 
       <section className="pricing-enterprise-card" aria-labelledby="enterprise-po-heading">
         <div>

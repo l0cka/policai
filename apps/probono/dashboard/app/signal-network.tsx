@@ -27,8 +27,6 @@ const GRAPH = {
   bottom: 404,
 };
 
-/* Sources beyond this rank are folded into a single residual node so the left
- * column still totals the real population. */
 const TOP_SOURCES = 5;
 const DOT_GAP = 7;
 const MIN_DOT_GAP = 3;
@@ -66,22 +64,10 @@ function pathBetween(x1: number, y1: number, x2: number, y2: number): string {
   return `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`;
 }
 
-/*
- * How tall the dot band actually turns out to be. The grid takes as many rows
- * as fit and then as many columns as it needs, so the last row is rarely full
- * and the band almost never reaches GRAPH.bottom. Ribbons must aim at where the
- * dots really end, not at the space that was available for them — at 247
- * signals those two agreed to within 3px and the difference was invisible; at
- * 252 the column count ticked up, the band lost eight rows, and the bottom
- * ribbons started in mid-air below it.
- */
 function bandGeometry(total: number) {
   const span = GRAPH.bottom - GRAPH.top;
   const n = Math.max(total, 1);
 
-  // One dot per signal is the promise, so as volume grows the spacing gives way
-  // before the lane does. At present volumes this exits on the first iteration
-  // and the band keeps its full DOT_GAP.
   let gap = DOT_GAP;
   while (gap > MIN_DOT_GAP) {
     const rows = Math.floor(span / gap) + 1;
@@ -96,11 +82,6 @@ function bandGeometry(total: number) {
   return { gap, columns, usedRows, bottom: GRAPH.top + (usedRows - 1) * gap };
 }
 
-/*
- * Lay a column out top-to-bottom in descending order and give each node the
- * vertical centre of its own share of the band. Because both orders match, the
- * ribbons fan out without crossing.
- */
 function layout(
   entries: Array<{ key: string; label: string; count: number; href: string; aggregate?: boolean }>,
   x: number,
@@ -121,7 +102,6 @@ function layout(
       ...entry,
       x,
       y: entries.length === 1 ? GRAPH.top + span / 2 : GRAPH.top + index * step,
-      // Area, not radius, carries the count: r scales with the square root.
       r: entry.aggregate ? 13 : Math.max(4, maxRadius * Math.sqrt(entry.count / largest)),
       bandY: GRAPH.top + share * bandSpan,
     };
@@ -199,8 +179,6 @@ export function SignalNetwork({ pairs, signals }: { pairs: NetworkPair[]; signal
     );
   }
 
-  /* One ribbon pixel per signal, shared by both columns so the two sides of the
-   * junction are drawn to the same scale. */
   const largest = Math.max(...sources.map((s) => s.count), ...collections.map((c) => c.count), 1);
   const ribbon = (count: number) => Math.max(1.2, (MAX_RIBBON * count) / largest);
 
@@ -208,15 +186,19 @@ export function SignalNetwork({ pairs, signals }: { pairs: NetworkPair[]; signal
   const bandLeft = GRAPH.bandX - ((columns - 1) * gap) / 2;
   const bandRight = bandLeft + (columns - 1) * gap;
 
-  /* The band is a quantity display: one mark per signal in the window. Marks
-   * are decorative, but the opportunities among them stay individually
-   * reachable because those are the ones worth acting on. */
+  const opportunityByPosition = new Map<number, NetworkSignal>();
+  signals.forEach((signal, index) => {
+    if (signal.opportunity) {
+      opportunityByPosition.set(signal.position ?? index, signal);
+    }
+  });
+
   const dots = Array.from({ length: total }, (_, index) => {
-    const signal = signals[index];
+    const signal = opportunityByPosition.get(index);
     return {
       index,
       signal,
-      opportunity: Boolean(signal?.opportunity),
+      opportunity: Boolean(signal),
       x: bandLeft + (index % columns) * gap,
       y: GRAPH.top + Math.floor(index / columns) * gap,
     };
@@ -276,9 +258,6 @@ export function SignalNetwork({ pairs, signals }: { pairs: NetworkPair[]; signal
             ))}
           </g>
 
-          {/* The band runs newest-first, so a cluster of amber near the top is
-              a real statement about when opportunities landed, not an artifact.
-              Say which way it reads or it looks like one. */}
           <text className="network-band-label" x={GRAPH.bandX} y="42" textAnchor="middle">
             every signal &middot; newest first
           </text>
@@ -366,8 +345,6 @@ export function SignalNetwork({ pairs, signals }: { pairs: NetworkPair[]; signal
             ))}
           </g>
 
-          {/* Both sides of the junction total the same population. Saying so on
-              the drawing is the point of the whole layout. */}
           <g className="network-balance" aria-hidden="true">
             <line x1="60" y1="428" x2="840" y2="428" />
             <text className="network-balance-num" x={GRAPH.sourceX} y="452" textAnchor="middle">
@@ -394,8 +371,6 @@ export function SignalNetwork({ pairs, signals }: { pairs: NetworkPair[]; signal
         </svg>
       </div>
 
-      {/* dt before dd for valid description-list markup; CSS column-reverse
-          keeps the count visually above the label. */}
       <dl className="signal-network-summary">
         <div>
           <dt>sources</dt>
@@ -415,8 +390,6 @@ export function SignalNetwork({ pairs, signals }: { pairs: NetworkPair[]; signal
         </div>
       </dl>
 
-      {/* The structure, for anyone who cannot see the drawing. Counts rather
-          than 247 headlines: the feed below already lists the items. */}
       <div className="sr-only">
         <p>Signals by collection:</p>
         <ul>

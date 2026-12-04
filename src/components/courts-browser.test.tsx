@@ -105,7 +105,6 @@ beforeAll(() => {
   });
 });
 
-/** Serve the requirement text the page loads on demand. */
 function serveDetails(list: unknown[]) {
   const fetchMock = vi.fn(async () => Response.json({ requirements: list }));
   vi.stubGlobal('fetch', fetchMock);
@@ -164,7 +163,7 @@ describe('CourtsBrowser', () => {
     render(<CourtsBrowser policies={policies} />);
     fireEvent.click(screen.getByRole('button', { name: /Guidelines for judicial officers/ }));
     const link = screen.getByRole('link', { name: 'View full record' });
-    link.addEventListener('click', event => event.preventDefault()); // jsdom cannot navigate; browser suite covers the real link.
+    link.addEventListener('click', event => event.preventDefault());
     fireEvent.click(link);
     expect(window.history.state.courtsScroll).toBe(650);
   });
@@ -342,5 +341,36 @@ describe('CourtsBrowser', () => {
       '/policies/judicial-guidance',
     );
     expect(screen.getByText('Analysis citing this record')).toBeInTheDocument();
+  });
+
+  it('passes active jurisdiction to Audit CTA, links per-court pack, and offers A2J resources for self-represented audience', () => {
+    render(<CourtsBrowser policies={policies} requirements={requirements} />);
+    expect(
+      screen.getByRole('link', { name: /Open Court AI Readiness Pack on Policai Audit/ }),
+    ).toHaveAttribute('href', 'https://audit.policai.org/pack?pack=court');
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Filter by jurisdiction' }), {
+      target: { value: 'vic' },
+    });
+    expect(
+      screen.getByRole('link', { name: /Open Court AI Readiness Pack on Policai Audit/ }),
+    ).toHaveAttribute('href', 'https://audit.policai.org/pack?pack=court&j=vic');
+
+    fireEvent.click(screen.getByRole('button', { name: /Guidelines for judicial officers/ }));
+    expect(screen.getByRole('link', { name: /Include in Court Audit Pack/ })).toHaveAttribute(
+      'href',
+      'https://audit.policai.org/pack?pack=court&policies=judicial-guidance',
+    );
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Filter by audience' }), {
+      target: { value: 'self-represented' },
+    });
+    expect(
+      screen.getByRole('link', { name: /Tech & justice radar on Policai A2J/ }),
+    ).toHaveAttribute('href', 'https://a2j.policai.org/?stream=tech_justice#radar-feed');
+    expect(screen.getByRole('link', { name: /A2J sector directory/ })).toHaveAttribute(
+      'href',
+      'https://a2j.policai.org/sector',
+    );
   });
 });

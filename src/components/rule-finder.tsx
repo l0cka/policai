@@ -32,6 +32,37 @@ import { getJurisdictionName, getPolicyStatusName, type Jurisdiction } from '@/t
 
 type Picks = Record<string, number>;
 
+interface FinderPreset {
+  label: string;
+  detail: string;
+  audiences: readonly Audience[];
+  useAllStates?: boolean;
+}
+
+const PRACTITIONER_PRESETS: readonly FinderPreset[] = [
+  {
+    label: 'Law firm / litigation',
+    detail: 'Court rules + Privacy Act across Australia',
+    audiences: ['court_user', 'privacy_act_entity'],
+    useAllStates: true,
+  },
+  {
+    label: 'Private business >$3M',
+    detail: 'Privacy Act + online & AI services',
+    audiences: ['privacy_act_entity', 'online_service'],
+  },
+  {
+    label: 'Commonwealth agency',
+    detail: 'DTA policy, standards + Privacy Act',
+    audiences: ['commonwealth_entity', 'privacy_act_entity'],
+  },
+  {
+    label: 'Financial services',
+    detail: 'APRA, ASIC + Privacy Act',
+    audiences: ['financial_services', 'privacy_act_entity'],
+  },
+];
+
 interface ClauseMatchState {
   query: string;
   policyKey: string;
@@ -103,6 +134,21 @@ export function RuleFinder({
     replaceSearch(encodeAnswers(answersFrom(finalPicks, jurisdictions)));
   }
 
+  function applyPreset(preset: FinderPreset) {
+    const presetJurisdictions =
+      jurisdictions.size > 0
+        ? jurisdictions
+        : preset.useAllStates
+          ? new Set<Jurisdiction>(STATE_JURISDICTIONS)
+          : new Set<Jurisdiction>();
+    replaceSearch(
+      encodeAnswers({
+        audiences: new Set<Audience>(preset.audiences),
+        jurisdictions: presetJurisdictions,
+      }),
+    );
+  }
+
   function restart() {
     replaceSearch('');
     setPicks({});
@@ -133,6 +179,26 @@ export function RuleFinder({
       aria-labelledby="finder-question"
       className="max-w-2xl px-4 py-6 sm:px-5"
     >
+      <div className="mb-5 rounded-md border border-border bg-[var(--chrome)]/50 p-3.5">
+        <p className="text-xs font-medium text-foreground">Quick start by profile</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          Jump straight to matching rules for a common organisation type, or answer the questions below.
+        </p>
+        <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+          {PRACTITIONER_PRESETS.map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              onClick={() => applyPreset(preset)}
+              className="flex min-h-11 flex-col items-start justify-center rounded-md border border-border bg-card px-3 py-2 text-left transition-colors duration-[var(--dur-fast)] hover:border-primary/50 hover:bg-[var(--row-hover)]"
+            >
+              <span className="text-[0.8125rem] font-medium text-foreground">{preset.label}</span>
+              <span className="text-xs text-muted-foreground">{preset.detail}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="flex items-center gap-3">
         <p className="shrink-0 text-xs tabular-nums text-muted-foreground" aria-live="polite">
           Question {step + 1} of {QUESTIONS.length}
@@ -220,15 +286,24 @@ export function RuleFinder({
         </div>
       )}
 
-      {step > 0 ? (
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        {step > 0 ? (
+          <button
+            type="button"
+            onClick={() => setStep(step - 1)}
+            className={quietButton}
+          >
+            Back
+          </button>
+        ) : null}
         <button
           type="button"
-          onClick={() => setStep(step - 1)}
-          className={cn(quietButton, 'mt-4')}
+          onClick={() => finish(picks)}
+          className={quietButton}
         >
-          Back
+          Skip to results
         </button>
-      ) : null}
+      </div>
     </section>
   );
 }
@@ -353,10 +428,16 @@ function FinderResults({
     return map;
   }, [visibleHits]);
 
-  const auditParams = encodeAnswers({
-    audiences: answers.audiences,
-    jurisdictions: answers.jurisdictions,
-  });
+  const auditParts: string[] = [];
+  const sortedAudiences = [...answers.audiences].sort();
+  if (sortedAudiences.length > 0) {
+    auditParts.push(`who=${sortedAudiences.map(encodeURIComponent).join(',')}`);
+  }
+  const selectedStates = STATE_JURISDICTIONS.filter((code) => answers.jurisdictions.has(code));
+  if (selectedStates.length > 0) {
+    auditParts.push(`j=${selectedStates.map(encodeURIComponent).join(',')}`);
+  }
+  const auditParams = auditParts.join('&');
 
   function applyUseCase(nextText: string) {
     const cleaned = nextText.trim().slice(0, 300);
@@ -621,7 +702,7 @@ function FinderResults({
                             {getClauseKindLabel(hit.clauseKind)}
                           </span>
                           <Link
-                            href={`/policies/${hit.policyId}#clause-${hit.anchorSlug}`}
+                            href={`/policies/${hit.policyId}#chunk-${encodeURIComponent(hit.anchorSlug)}`}
                             className="text-[0.8125rem] font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
                           >
                             {hit.policyTitle}
@@ -636,7 +717,7 @@ function FinderResults({
                       </blockquote>
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                         <Link
-                          href={`/policies/${hit.policyId}#clause-${hit.anchorSlug}`}
+                          href={`/policies/${hit.policyId}#chunk-${encodeURIComponent(hit.anchorSlug)}`}
                           className="font-medium text-primary underline-offset-4 hover:underline"
                         >
                           Open clause
@@ -738,7 +819,7 @@ function FinderResults({
                                 {getClauseKindLabel(hit.clauseKind)}
                               </span>{' '}
                               <Link
-                                href={`/policies/${policy.id}#clause-${hit.anchorSlug}`}
+                                href={`/policies/${policy.id}#chunk-${encodeURIComponent(hit.anchorSlug)}`}
                                 className="font-medium text-primary underline underline-offset-4 hover:no-underline"
                               >
                                 {hit.locator}

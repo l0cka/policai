@@ -2,12 +2,6 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-/*
- * Static accessibility-structure tests: the dashboard has no component-test
- * runtime (plain node --test, no Testing Library), so the description-list
- * and tablist invariants are asserted directly on the source markup.
- */
-
 const appDir = new URL('../app/', import.meta.url).pathname;
 
 const readApp = (file) => readFile(appDir + file, 'utf8');
@@ -30,7 +24,7 @@ describe('stat-strip description lists', () => {
         for (const group of groups) {
           const dt = group.indexOf('<dt');
           const dd = group.indexOf('<dd');
-          if (dt === -1 && dd === -1) continue; // non-dl div nested inside
+          if (dt === -1 && dd === -1) continue;
           assert.ok(dt !== -1 && dd !== -1, `group is missing dt or dd in ${page}`);
           assert.ok(dt < dd, `dd precedes dt in ${page}: ${group.slice(0, 80)}`);
         }
@@ -61,7 +55,9 @@ describe('sector view tablist', () => {
     }
     assert.match(source, /role="tablist"/);
     assert.match(source, /ArrowRight/);
-    assert.match(source, /selection follows focus|selection-follows-focus|arrows move both/);
+    assert.match(source, /event\.key === 'Home'\) go\('map'\)/);
+    assert.match(source, /event\.key === 'End'\) go\('system'\)/);
+    assert.match(source, /setView\(target\);\s*document\.getElementById\(`sector-view-tab-\$\{target\}`\)\?\.focus\(\);/);
   });
 });
 
@@ -155,7 +151,7 @@ describe('selected controls', () => {
 });
 
 describe('sector category colours', () => {
-  const categories = ['legal_aid', 'clc', 'wls', 'atsils', 'fvpls'];
+  const categories = ['legal_aid', 'clc', 'wls', 'atsils', 'fvpls', 'clearinghouse'];
 
   it('the legend and the map markers read the same --cat-* tokens', async () => {
     const css = await readApp('globals.css');

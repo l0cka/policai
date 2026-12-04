@@ -343,4 +343,11 @@ describe('demo-review-fixture & DocumentReviewTab', () => {
     expect(html).toContain('Load sample draft');
     expect(html).not.toContain('aria-label="Document review findings"');
   });
+
+  it('renders verified policai.org policy back-links on findings and custom rules access in workspace mode', () => {
+    const html = renderTab({ mode: 'workspace' });
+    expect(html).toContain('https://policai.org/policies/');
+    expect(html).toContain('Verified record on policai.org');
+    expect(html).toContain('href="/workspaces#custom-rules"');
+  });
 });

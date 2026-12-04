@@ -14,23 +14,23 @@ const EXPECTED_AUDIT_URLS: Record<
 > = {
   'court-ai-rules': {
     packUrl: `${AUDIT_URL}/pack?pack=court`,
-    demoUrl: `${AUDIT_URL}/demo`,
+    demoUrl: `${AUDIT_URL}/demo?preset=court-ai-rules`,
   },
   'privacy-adm-app-1-7': {
-    packUrl: `${AUDIT_URL}/pack?who=private`,
-    demoUrl: `${AUDIT_URL}/demo?tab=review`,
+    packUrl: `${AUDIT_URL}/pack?who=privacy_act_entity`,
+    demoUrl: `${AUDIT_URL}/demo?preset=privacy-adm-app-1-7&tab=review`,
   },
   'financial-services-ai': {
-    packUrl: `${AUDIT_URL}/pack?who=financial`,
-    demoUrl: `${AUDIT_URL}/demo`,
+    packUrl: `${AUDIT_URL}/pack?who=financial_services`,
+    demoUrl: `${AUDIT_URL}/demo?preset=financial-services-ai`,
   },
   'government-ai-frameworks': {
-    packUrl: `${AUDIT_URL}/pack?who=government`,
-    demoUrl: `${AUDIT_URL}/demo`,
+    packUrl: `${AUDIT_URL}/pack?who=commonwealth_entity,state_entity`,
+    demoUrl: `${AUDIT_URL}/demo?preset=government-ai-frameworks`,
   },
   'health-and-cyber-ai': {
-    packUrl: `${AUDIT_URL}/pack?who=health`,
-    demoUrl: `${AUDIT_URL}/demo?tab=review`,
+    packUrl: `${AUDIT_URL}/pack?sector=health-cyber`,
+    demoUrl: `${AUDIT_URL}/demo?preset=health-and-cyber-ai&tab=review`,
   },
 };
 

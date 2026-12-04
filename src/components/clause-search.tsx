@@ -10,6 +10,7 @@ import type { ClauseSearchHit, ClauseSearchResponse } from '@/lib/chunks/search'
 import { CLAUSE_KINDS, type ClauseKind } from '@/lib/chunks/types';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { LEGAL_FORCES } from '@/lib/rule-finder/scope';
+import { A2J_URL, AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
 import {
   getJurisdictionName,
   getPolicyTypeName,
@@ -171,6 +172,16 @@ export function ClauseSearch({
   const hasActiveFilters = Boolean(
     filters.jurisdiction || filters.policyType || filters.legalForce || filters.clauseKind,
   );
+  const uniquePolicyIds = response
+    ? [...new Set(response.results.map((hit) => hit.policyId))]
+    : [];
+  const auditPackHref =
+    uniquePolicyIds.length > 0
+      ? `${AUDIT_URL}/pack?policies=${uniquePolicyIds.map(encodeURIComponent).join(',')}`
+      : null;
+  const a2jSearchHref = submittedQuery
+    ? `${A2J_URL}/?q=${encodeURIComponent(submittedQuery)}#radar-feed`
+    : null;
 
   const handleFilterChange = (key: keyof SearchFilters, value: string) => {
     const nextFilters = { ...filters, [key]: value };
@@ -332,6 +343,19 @@ export function ClauseSearch({
               : `${indexedPolicyCount} public register instruments searchable at clause level${manifestPolicyCount > 0 ? ` (${manifestPolicyCount} with deep full-document chunks)` : ''}.`}
         </p>
         <div className="flex flex-wrap items-center gap-3">
+          {AUDIT_CTA_ENABLED && auditPackHref ? (
+            <a
+              href={auditPackHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-7 items-center gap-1 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-primary transition-colors hover:bg-[var(--row-hover)] pointer-coarse:min-h-11"
+            >
+              {uniquePolicyIds.length === 1
+                ? 'Freeze this 1 instrument in an Audit Pack'
+                : `Freeze these ${uniquePolicyIds.length} instruments in an Audit Pack`}
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          ) : null}
           {response ? (
             <span className="inline-flex items-center rounded border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-foreground">
               {response.mode === 'hybrid' ? 'Hybrid semantic + lexical' : 'Pinpoint lexical'}
@@ -384,12 +408,28 @@ export function ClauseSearch({
       ) : null}
 
       {submittedQuery && !loading && response && response.results.length === 0 ? (
-        <div className="px-4 py-8 sm:px-5">
+        <div className="space-y-4 px-4 py-8 sm:px-5">
           <EmptyState
             icon={FileSearch}
             title="No matching clauses"
             description="Try broader wording or clear one of the jurisdiction, legal force, or clause kind filters."
           />
+          {a2jSearchHref ? (
+            <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)]/50 px-4 py-3 text-xs text-muted-foreground">
+              <p className="min-w-0 leading-5">
+                Looking for legal aid, pro bono, or access-to-justice developments for “{submittedQuery}”?
+              </p>
+              <a
+                href={a2jSearchHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Search Policai A2J
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -491,6 +531,23 @@ export function ClauseSearch({
             );
           })}
         </ol>
+      ) : null}
+
+      {submittedQuery && !loading && response && response.results.length > 0 && response.results.length <= 2 && a2jSearchHref ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/45 px-4 py-3 text-xs text-muted-foreground sm:px-5">
+          <p className="min-w-0 leading-5">
+            Few policy clauses matched “{submittedQuery}”. Looking for pro bono, legal aid, or access-to-justice coverage?
+          </p>
+          <a
+            href={a2jSearchHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Search Policai A2J
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+        </div>
       ) : null}
     </div>
   );

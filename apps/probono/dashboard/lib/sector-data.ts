@@ -36,16 +36,10 @@ export type Jurisdiction =
   | 'ACT'
   | 'NT';
 
-/*
- * Verified 2026-08-12 against current first-party directories and program
- * pages. Keeping the corrections here makes them reviewable without rewriting
- * the generated, minified source file. The next full sector-data regeneration
- * should fold these changes into sector.json and retire this block.
- */
+export type SectorCategoryKey = 'legal_aid' | 'clc' | 'wls' | 'atsils' | 'fvpls' | 'clearinghouse';
+
 const VERIFIED_REMOVALS = new Set([
-  // Historical name of Law Firms Australia, not a second constituent body.
   'Large Law Firm Group',
-  // Same legal entity and website as the FVPLS record retained below.
   "Marninwarntikura Women's Resource Centre",
 ]);
 
@@ -108,7 +102,6 @@ const VERIFIED_ADDITIONS: Org[] = [
   },
 ];
 
-// Ordered by function: coordination, delivery, supply, funding, research.
 export const TIERS: Array<{ key: TierKey; label: string; blurb: string }> = [
   {
     key: 'peak',
@@ -203,16 +196,6 @@ export const RESEARCH_NOTES = [
   ),
 ];
 
-/*
- * A source is an organisation's own website, so the website is what identifies
- * it. Match on host.
- *
- * Name matching was tried first and is not viable: the distinguishing words in
- * this sector are exactly the common ones. Stripping them to compare loosely
- * turns "Australian Pro Bono Centre" into "pro bono", which then matches every
- * pro bono scheme in the country; keeping them means "Legal Aid Queensland" and
- * "Legal Aid QLD" never meet. Hosts have neither problem.
- */
 function host(u: string): string {
   if (!u || !/^https?:\/\//i.test(u)) return '';
   try {
@@ -222,13 +205,6 @@ function host(u: string): string {
   }
 }
 
-/**
- * Same site, allowing a source to sit on a subdomain of the organisation's
- * domain (consultations.ag.gov.au belongs to ag.gov.au). The suffix rule needs
- * three or more labels on the shorter host, and a state government's shared
- * host (wa.gov.au) is never a parent, so neither a public suffix like gov.au
- * nor a state portal can claim every source beneath it.
- */
 const SHARED_STATE_HOST = /^(act|nsw|nt|qld|sa|tas|vic|wa)\.gov\.au$/;
 
 function sameSite(a: string, b: string): boolean {
@@ -240,8 +216,6 @@ function sameSite(a: string, b: string): boolean {
   );
 }
 
-// Fallback for the handful of sources whose feed lives on a different domain
-// than the one the sector map recorded. Exact match only — no loosening.
 function exactName(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
@@ -274,7 +248,45 @@ const WLSA_MEMBER_NAMES = new Set([
   "Women's Legal Service WA",
 ]);
 
-/* The map's WLS filter follows WLSA's current 13-service directory exactly. */
 export function isWomenLegalService(org: Org): boolean {
   return WLSA_MEMBER_NAMES.has(org.name);
+}
+
+const CLEARINGHOUSE_NAMES = new Set([
+  'Justice Connect',
+  'Australian Pro Bono Centre',
+  'Law Access (Western Australia)',
+  'LawRight',
+  'JusticeNet SA',
+  'Law Society of NSW Pro Bono Scheme',
+  'NSW Bar Association Legal Assistance Referral Scheme',
+  'Victorian Bar Pro Bono Scheme',
+  'QLS Pro Bono Scheme',
+  'Bar Association of Queensland Pro Bono Scheme',
+  'Western Australian Bar Association Pro Bono Service',
+  'Law Society of Tasmania Pro Bono Clearing House',
+  'ACT Pro Bono Clearing House',
+  'Law Society Northern Territory First Interview Scheme',
+  'Cancer Council Pro Bono Program (Legal, Financial and Workplace Referral Service)',
+]);
+
+export function isClearinghouse(org: Org): boolean {
+  return CLEARINGHOUSE_NAMES.has(org.name);
+}
+
+export function matchesSectorCategory(org: Org, category: SectorCategoryKey): boolean {
+  switch (category) {
+    case 'legal_aid':
+      return org.tier === 'legal_aid';
+    case 'clc':
+      return org.tier === 'clc' && !isWomenLegalService(org);
+    case 'wls':
+      return isWomenLegalService(org);
+    case 'atsils':
+      return org.tier === 'atsils';
+    case 'fvpls':
+      return org.tier === 'fvpls';
+    case 'clearinghouse':
+      return isClearinghouse(org);
+  }
 }

@@ -62,8 +62,22 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rad
           <RadarSearch state={state} research={isResearch} />
         </div>
       </header>
+      <p className="page-intro">
+        Daily watch on Australian pro bono, legal assistance and law reform signals for pro bono coordinators, community legal centres and legal assistance teams.
+      </p>
 
       <RadarFilters state={state} />
+
+      {stream === 'tech_justice' ? (
+        <aside className="suite-callout" aria-label="Related AI rules on Policai">
+          <p>
+            Looking for binding AI rules and court guidance? Browse{' '}
+            <a href="https://policai.org/courts">Australian court AI practice notes</a> and the{' '}
+            <a href="https://policai.org/guides/privacy-adm-app-1-7">Privacy &amp; automated decision-making guide (APP 1.7)</a>{' '}
+            on the Policai Register.
+          </p>
+        </aside>
+      ) : null}
 
       <div className="workspace">
         <div className="workspace-main">
@@ -78,7 +92,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rad
 
           <RadarPagination state={state} pagination={pagination} />
           <div className="rows">
-            {rows.map((row) => <SignalRow key={row.id} item={row} opportunity={row.opportunity_open} markOpportunity={!opp} />)}
+            {rows.map((row) => <SignalRow key={row.id} item={row} opportunity={row.opportunity_open} markOpportunity={!opp} today={today} />)}
           </div>
           <RadarPagination state={state} pagination={pagination} position="bottom" />
 

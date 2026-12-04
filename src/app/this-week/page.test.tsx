@@ -124,6 +124,10 @@ it('exposes jump links, counts, radar link and the developments Atom feed', asyn
   expect(nav.querySelector('a[href="#coming-up"]')).toHaveTextContent(/1 coming up/);
   expect(nav.querySelector('a[href="/developments?view=radar"]')).toHaveTextContent(/1 radar lead/);
   expect(screen.getByRole('link', { name: 'Atom feed' })).toHaveAttribute('href', '/feed.xml');
+  expect(screen.getByRole('link', { name: 'Open A2J This week →' })).toHaveAttribute(
+    'href',
+    'https://a2j.policai.org/this-week',
+  );
 });
 
 it('reads each section heading with its count as separate words', async () => {

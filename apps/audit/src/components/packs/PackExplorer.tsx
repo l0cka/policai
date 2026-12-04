@@ -205,6 +205,31 @@ export function PackExplorer({
     });
   };
 
+  const upgradeRedirectParams = new URLSearchParams();
+  upgradeRedirectParams.set('upgrade', '1');
+  upgradeRedirectParams.set('pack', packKind === 'court_pack' ? 'court' : 'organisation');
+  if (document.scope.audiences.length > 0) {
+    upgradeRedirectParams.set('who', document.scope.audiences.join(','));
+  }
+  if (document.scope.jurisdictions.length > 0) {
+    upgradeRedirectParams.set('j', document.scope.jurisdictions.join(','));
+  }
+  if (document.scope.policyIds.length > 0) {
+    upgradeRedirectParams.set('policies', document.scope.policyIds.join(','));
+  }
+  if (document.scope.themes && document.scope.themes.length > 0) {
+    upgradeRedirectParams.set('theme', document.scope.themes.join(','));
+  }
+  if (document.packTitle) {
+    upgradeRedirectParams.set('title', document.packTitle);
+  }
+  const upgradeLoginParams = new URLSearchParams();
+  upgradeLoginParams.set('redirectTo', `/workspaces?${upgradeRedirectParams.toString()}`);
+  if (purchaserEmail) {
+    upgradeLoginParams.set('email', purchaserEmail);
+  }
+  const upgradeWorkspaceHref = `/login?${upgradeLoginParams.toString()}`;
+
   return (
     <div className="pack-explorer">
       <PageIntro
@@ -1042,7 +1067,7 @@ export function PackExplorer({
             </>
           )}
 
-          <Link href="/login?redirectTo=%2Fworkspaces%3Fupgrade%3D1" className="btn">
+          <Link href={upgradeWorkspaceHref} className="btn">
             <span>Upgrade to a workspace</span>
             <IconArrowRight size={16} />
           </Link>

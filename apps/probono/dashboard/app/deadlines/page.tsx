@@ -21,6 +21,9 @@ export default async function DeadlinesPage() {
           <h1>Deadlines</h1>
           <span className="page-count">{upcoming.length} closing · {milestones.length} in the calendar</span>
         </div>
+        <div className="page-bar-actions">
+          <a href="/deadlines.ics" className="button">Subscribe (.ics)</a>
+        </div>
       </header>
       <p className="page-intro">
         Consultation, submission and grant closing dates read from the sources on the radar, soonest first. Each links to its source.

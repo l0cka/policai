@@ -56,6 +56,10 @@ describe('FollowingFeeds', () => {
     renderWithFollows([{ kind: 'policy', id: 'vic-record' }]);
 
     expect(screen.getByRole('link', { name: 'Victorian guidance' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Export followed records to Audit Pack' })).toHaveAttribute(
+      'href',
+      'https://audit.policai.org/pack?policies=vic-record',
+    );
     expect(screen.queryByRole('region', { name: 'Feeds for what you follow' })).toBeNull();
   });
 

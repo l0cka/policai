@@ -68,5 +68,34 @@ it('indexes machine feeds and API surfaces under a dedicated heading', async () 
     'href',
     '/api/status',
   );
+  expect(scoped.getByRole('link', { name: '/api/search/clauses' })).toHaveAttribute(
+    'href',
+    '/api/search/clauses',
+  );
+  expect(scoped.getByRole('link', { name: '/api/rule-finder' })).toHaveAttribute(
+    'href',
+    '/api/rule-finder',
+  );
+  expect(scoped.getByRole('link', { name: '/api/legislation' })).toHaveAttribute(
+    'href',
+    '/api/legislation',
+  );
+  expect(scoped.getByRole('link', { name: '/api/analysis' })).toHaveAttribute(
+    'href',
+    '/api/analysis',
+  );
+  expect(scoped.getByRole('link', { name: '/llms.txt' })).toHaveAttribute(
+    'href',
+    '/llms.txt',
+  );
+  expect(scoped.getByRole('link', { name: 'a2j.policai.org/mcp' })).toHaveAttribute(
+    'href',
+    'https://a2j.policai.org/mcp',
+  );
+  expect(scoped.getByRole('link', { name: 'audit.policai.org' })).toHaveAttribute(
+    'href',
+    'https://audit.policai.org',
+  );
   expect(section).toHaveTextContent('/api/policies/{id}/markdown');
+  expect(section).toHaveTextContent('6 read-only tools');
 });

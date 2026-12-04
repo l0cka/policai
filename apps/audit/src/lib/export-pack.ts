@@ -1,4 +1,14 @@
 import {
+  computeSystemDriftImpacts,
+  getAiSystemDataClassificationLabel,
+  getAiSystemDeploymentStatusLabel,
+  getAiSystemRiskTierLabel,
+  summarizeAiSystems,
+  type AiSystemDriftImpact,
+  type AiSystemRecord,
+  type AiSystemsSummary,
+} from './ai-systems-types';
+import {
   buildTrackerRows,
   computeDashboardMetrics,
   isOpenGapRow,
@@ -14,6 +24,13 @@ import type {
 } from './catalog';
 import { selectPackScope } from './catalog';
 import { PACK_PRODUCTS } from './pricing';
+import {
+  getFindingDispositionLabel,
+  getReviewDocumentTypeLabel,
+  getReviewSeverityLabel,
+  type DocumentReviewFindingRecord,
+  type DocumentReviewRecord,
+} from './review-types';
 import {
   getJurisdictionLabel,
   getLegalForceLabel,
@@ -52,6 +69,17 @@ export interface ExportResponseOverlay {
   remediationPlan?: string;
 }
 
+export interface DocumentReviewsExportSummary {
+  reviewCount: number;
+  totalFindings: number;
+  attentionRequired: number;
+  reviewRecommended: number;
+  addressedInDraft: number;
+  openFindings: number;
+  routedToGap: number;
+  dismissedWithNote: number;
+}
+
 export interface AuditPackDocument {
   packTitle: string;
   packKind: PackScopeParams['packKind'];
@@ -65,6 +93,8 @@ export interface AuditPackDocument {
   obligations: AuditObligation[];
   responsesByObligationId?: Record<string, ExportResponseOverlay>;
   driftEvents?: DriftEventRecord[];
+  aiSystems?: AiSystemRecord[];
+  documentReviews?: DocumentReviewRecord[];
   notice: string;
 }
 
@@ -76,6 +106,8 @@ export function buildAuditPackDocument(input: {
   generatedAt?: string;
   responsesByObligationId?: Record<string, ExportResponseOverlay>;
   driftEvents?: DriftEventRecord[];
+  aiSystems?: readonly AiSystemRecord[];
+  documentReviews?: readonly DocumentReviewRecord[];
 }): AuditPackDocument {
   const selected = selectPackScope(input.catalog, input.scope);
   return {
@@ -91,8 +123,82 @@ export function buildAuditPackDocument(input: {
     obligations: selected.obligations,
     responsesByObligationId: input.responsesByObligationId,
     driftEvents: input.driftEvents,
+    ...(input.aiSystems && input.aiSystems.length > 0 ? { aiSystems: [...input.aiSystems] } : {}),
+    ...(input.documentReviews && input.documentReviews.length > 0
+      ? { documentReviews: [...input.documentReviews] }
+      : {}),
     notice: NON_LEGAL_ADVICE_NOTICE,
   };
+}
+
+function summarizeDocumentReviews(
+  reviews: readonly DocumentReviewRecord[],
+): DocumentReviewsExportSummary {
+  let totalFindings = 0;
+  let attentionRequired = 0;
+  let reviewRecommended = 0;
+  let addressedInDraft = 0;
+  let openFindings = 0;
+  let routedToGap = 0;
+  let dismissedWithNote = 0;
+
+  for (const review of reviews) {
+    totalFindings += review.summaryCounts.total;
+    attentionRequired += review.summaryCounts.attentionRequired;
+    reviewRecommended += review.summaryCounts.reviewRecommended;
+    addressedInDraft += review.summaryCounts.addressedInDraft;
+    openFindings += review.summaryCounts.open;
+    routedToGap += review.summaryCounts.routedToGap;
+    dismissedWithNote += review.summaryCounts.dismissedWithNote;
+  }
+
+  return {
+    reviewCount: reviews.length,
+    totalFindings,
+    attentionRequired,
+    reviewRecommended,
+    addressedInDraft,
+    openFindings,
+    routedToGap,
+    dismissedWithNote,
+  };
+}
+
+function computeExportSystemContext(doc: AuditPackDocument): {
+  systems: readonly AiSystemRecord[];
+  impacts: Record<string, AiSystemDriftImpact>;
+  summary: AiSystemsSummary;
+} {
+  const systems = doc.aiSystems ?? [];
+  const syntheticResponses = toSyntheticResponses(doc) ?? [];
+  const impacts = computeSystemDriftImpacts(
+    systems,
+    syntheticResponses,
+    doc.driftEvents ?? [],
+    doc.policies,
+  );
+  const summary = summarizeAiSystems(systems, impacts);
+  return { systems, impacts, summary };
+}
+
+function collectExportReviewFindings(
+  reviews: readonly DocumentReviewRecord[],
+  onlyActionable: boolean,
+): Array<{ review: DocumentReviewRecord; finding: DocumentReviewFindingRecord }> {
+  const collected: Array<{ review: DocumentReviewRecord; finding: DocumentReviewFindingRecord }> = [];
+  for (const review of reviews) {
+    for (const finding of review.findings) {
+      if (
+        onlyActionable &&
+        finding.severity === 'addressed_in_draft' &&
+        finding.disposition !== 'routed_to_gap'
+      ) {
+        continue;
+      }
+      collected.push({ review, finding });
+    }
+  }
+  return collected;
 }
 
 function toSyntheticResponses(doc: AuditPackDocument): ObligationResponseRecord[] | undefined {
@@ -194,6 +300,10 @@ export function renderAuditPackCsv(
   const selectedRows =
     view === 'gaps' ? sortGapRows(allRows.filter(isOpenGapRow)) : allRows;
 
+  const aiSystems = doc.aiSystems ?? [];
+  const documentReviews = doc.documentReviews ?? [];
+  const includeWorkspaceExtensions = aiSystems.length > 0 || documentReviews.length > 0;
+
   const headers = [
     'policy_id',
     'instrument_title',
@@ -220,6 +330,7 @@ export function renderAuditPackCsv(
     'attested_by',
     'attested_at',
     'evidence_notes',
+    ...(includeWorkspaceExtensions ? ['linked_ai_systems', 'document_review_findings'] : []),
   ];
 
   const rows: string[][] = selectedRows.map((row) => {
@@ -232,7 +343,7 @@ export function renderAuditPackCsv(
       .filter(Boolean)
       .join(' | ');
 
-    return [
+    const baseRow = [
       row.policyId,
       row.policy.title,
       row.policy.jurisdiction,
@@ -259,7 +370,121 @@ export function renderAuditPackCsv(
       response?.attestedAt ?? '',
       evidenceSummary,
     ];
+
+    if (!includeWorkspaceExtensions) {
+      return baseRow;
+    }
+
+    const linkedSystemsSummary = aiSystems
+      .filter((system) => system.linkedObligationIds.includes(row.obligationId))
+      .map(
+        (system) =>
+          `${system.name} (${getAiSystemDeploymentStatusLabel(system.deploymentStatus)}, ${getAiSystemRiskTierLabel(system.riskTier)} risk)`,
+      )
+      .join(' | ');
+
+    const matchedReviewFindings = documentReviews
+      .flatMap((review) =>
+        review.findings
+          .filter(
+            (finding) =>
+              finding.obligationId === row.obligationId ||
+              (!finding.obligationId && finding.policyId === row.policyId),
+          )
+          .map(
+            (finding) =>
+              `[${getReviewSeverityLabel(finding.severity)}] ${review.documentName}: ${finding.title} (${getFindingDispositionLabel(finding.disposition)})`,
+          ),
+      )
+      .join(' | ');
+
+    return [...baseRow, linkedSystemsSummary, matchedReviewFindings];
   });
+
+  if (includeWorkspaceExtensions && view !== 'gaps') {
+    const { impacts } = computeExportSystemContext(doc);
+    for (const system of aiSystems) {
+      const impact = impacts[system.id];
+      const summaryParts = [
+        `${getAiSystemDeploymentStatusLabel(system.deploymentStatus)}`,
+        `${getAiSystemRiskTierLabel(system.riskTier)} risk`,
+        `Data: ${getAiSystemDataClassificationLabel(system.dataClassification)}`,
+        system.usesAdmApp17 ? 'APP 1.7 ADM' : '',
+        impact && impact.openDriftCount > 0 ? `${impact.openDriftCount} open drift alert(s)` : '',
+        system.purposeSummary ? system.purposeSummary : '',
+      ]
+        .filter(Boolean)
+        .join(' | ');
+      rows.push([
+        'AI_SYSTEM',
+        system.name,
+        '',
+        '',
+        system.id,
+        'ai_system',
+        system.vendor,
+        system.deploymentStatus,
+        summaryParts,
+        system.modelOrPlatform,
+        '',
+        '',
+        '',
+        '',
+        '',
+        system.lastReviewedAt ?? '',
+        system.deploymentStatus,
+        system.ownerName || system.ownerEmail,
+        '',
+        system.riskTier,
+        '',
+        '',
+        '',
+        '',
+        `${system.linkedObligationIds.length} linked obligation(s) | ${system.linkedReviewIds.length} linked review(s)`,
+        system.name,
+        '',
+      ]);
+    }
+
+    for (const review of documentReviews) {
+      const findingHighlights = review.findings
+        .slice(0, 6)
+        .map(
+          (finding) =>
+            `[${getReviewSeverityLabel(finding.severity)}] ${finding.title} (${getFindingDispositionLabel(finding.disposition)})`,
+        )
+        .join(' | ');
+      rows.push([
+        'DOCUMENT_REVIEW',
+        review.documentName,
+        '',
+        '',
+        review.id,
+        review.documentType,
+        review.createdByEmail ?? '',
+        review.sourceFormat,
+        `${review.summaryCounts.total} triage findings: ${review.summaryCounts.attentionRequired} attention required, ${review.summaryCounts.reviewRecommended} review recommended, ${review.summaryCounts.addressedInDraft} addressed in draft (${review.summaryCounts.routedToGap} routed to gap, ${review.summaryCounts.dismissedWithNote} dismissed)`,
+        `${review.wordCount} words`,
+        `${review.paragraphCount} paragraphs`,
+        review.searchMode,
+        '',
+        '',
+        review.documentHash,
+        review.createdAt,
+        'triage_prompt_for_human_review',
+        review.createdByEmail ?? '',
+        '',
+        review.summaryCounts.attentionRequired > 0 ? 'high' : 'medium',
+        '',
+        '',
+        '',
+        '',
+        findingHighlights,
+        '',
+        findingHighlights,
+      ]);
+    }
+  }
 
   return [headers, ...rows]
     .map((line) => line.map(escapeCsvCell).join(','))
@@ -307,37 +532,108 @@ export function renderAuditPackMarkdown(
     );
   }
 
+  const systemCtx = computeExportSystemContext(doc);
+  const documentReviews = doc.documentReviews ?? [];
+  const reviewSummary = summarizeDocumentReviews(documentReviews);
+
+  if (systemCtx.systems.length > 0) {
+    lines.push(
+      `- **AI systems inventoried:** ${systemCtx.summary.total} (${systemCtx.summary.inProduction} in production · ${systemCtx.summary.admApp17Count} APP 1.7 ADM · ${systemCtx.summary.highOrCriticalCount} high/critical risk · ${systemCtx.summary.driftImpactedCount} drift-impacted)`,
+    );
+  }
+
+  if (documentReviews.length > 0) {
+    lines.push(
+      `- **Document reviews completed:** ${reviewSummary.reviewCount} (${reviewSummary.totalFindings} triage findings · ${reviewSummary.attentionRequired} attention required · ${reviewSummary.reviewRecommended} review recommended · ${reviewSummary.routedToGap} routed to gap)`,
+    );
+  }
+
   lines.push('', `> ${doc.notice}`, '');
+
+  const appendSystemsAndReviewsMarkdown = (onlyActionableFindings: boolean) => {
+    if (systemCtx.systems.length > 0) {
+      lines.push('', '## AI Systems & Vendor Inventory', '');
+      for (const system of systemCtx.systems) {
+        const impact = systemCtx.impacts[system.id];
+        const parts = [
+          `Vendor: ${system.vendor}`,
+          system.modelOrPlatform ? `Model/platform: ${system.modelOrPlatform}` : '',
+          `Status: \`${getAiSystemDeploymentStatusLabel(system.deploymentStatus)}\``,
+          `Risk tier: \`${getAiSystemRiskTierLabel(system.riskTier)}\``,
+          `Data: ${getAiSystemDataClassificationLabel(system.dataClassification)}`,
+          system.usesAdmApp17 ? 'APP 1.7 ADM: Yes' : '',
+          system.ownerName ? `Owner: ${system.ownerName}` : '',
+          `Linked: ${system.linkedObligationIds.length} obligation(s), ${system.linkedReviewIds.length} review(s)`,
+          impact && impact.openDriftCount > 0 ? `Open drift alerts: ${impact.openDriftCount}` : '',
+        ].filter(Boolean);
+        lines.push(`- **${system.name}** — ${parts.join(' · ')}`);
+      }
+    }
+
+    if (documentReviews.length > 0) {
+      lines.push('', '## Document Review Findings', '');
+      lines.push(
+        '_Document review findings are automated triage prompts for human review, never automated legal verdicts._',
+        '',
+      );
+      for (const review of documentReviews) {
+        lines.push(
+          `- **${review.documentName}** (${getReviewDocumentTypeLabel(review.documentType)} · ${review.sourceFormat.toUpperCase()} · SHA-256 \`${review.documentHash.slice(0, 12)}…\`) — ${review.summaryCounts.attentionRequired} attention required, ${review.summaryCounts.reviewRecommended} review recommended, ${review.summaryCounts.addressedInDraft} addressed in draft (${review.summaryCounts.routedToGap} routed to gap, ${review.summaryCounts.dismissedWithNote} dismissed)`,
+        );
+      }
+      const findingsToShow = collectExportReviewFindings(documentReviews, onlyActionableFindings);
+      if (findingsToShow.length > 0) {
+        lines.push('');
+        for (const { review, finding } of findingsToShow.slice(0, onlyActionableFindings ? 20 : 50)) {
+          const metaParts = [
+            `Document: ${review.documentName}`,
+            `Disposition: \`${getFindingDispositionLabel(finding.disposition)}\``,
+            finding.sourceLocator ? `Locator: ${finding.sourceLocator}` : '',
+            finding.sourceContentHash ? `SHA-256: \`${finding.sourceContentHash.slice(0, 12)}…\`` : '',
+          ].filter(Boolean);
+          lines.push(
+            `- **[${getReviewSeverityLabel(finding.severity)}] ${finding.title}** — ${metaParts.join(' · ')}`,
+          );
+          if (finding.suggestedAction) {
+            lines.push(`  - Suggested human action: ${finding.suggestedAction}`);
+          }
+        }
+      }
+    }
+  };
 
   if (view === 'gaps') {
     const gapRows = sortGapRows(allRows.filter(isOpenGapRow));
     lines.push('## Open Gaps & Drift Reviews', '');
     if (gapRows.length === 0) {
       lines.push('No open gaps or pending drift reviews recorded.');
-      return lines.join('\n');
-    }
-    for (const row of gapRows) {
-      const response = getOverlayForRow(doc, row);
-      const badge = row.isInstrumentLevel
-        ? 'INSTRUMENT'
-        : row.modality.toUpperCase();
-      lines.push(
-        `- **[${badge}] ${row.policy.title}** — ${row.action} _(${row.locator})_ — Status: \`${row.readinessStatus}\``,
-      );
-      if (row.quote) {
-        lines.push(`  > "${row.quote}"`);
+    } else {
+      for (const row of gapRows) {
+        const response = getOverlayForRow(doc, row);
+        const badge = row.isInstrumentLevel
+          ? 'INSTRUMENT'
+          : row.modality.toUpperCase();
+        lines.push(
+          `- **[${badge}] ${row.policy.title}** — ${row.action} _(${row.locator})_ — Status: \`${row.readinessStatus}\``,
+        );
+        if (row.quote) {
+          lines.push(`  > "${row.quote}"`);
+        }
+        const metaParts = [
+          response?.controlRef ? `Control ref: \`${response.controlRef}\`` : '',
+          `Priority: \`${row.priority}\``,
+          response?.ownerName ? `Owner: ${response.ownerName}` : 'Owner: Unassigned',
+          response?.dueDate ? `Due: ${response.dueDate}` : '',
+          response?.attestedByEmail ? `Attested by: ${response.attestedByEmail}` : '',
+          response?.attestedAt ? `Attested at: ${response.attestedAt}` : '',
+          response?.remediationPlan ? `Remediation plan: ${response.remediationPlan}` : '',
+          response?.controlNotes ? `Notes: ${response.controlNotes}` : '',
+        ].filter(Boolean);
+        lines.push(`  - ${metaParts.join(' · ')}`);
       }
-      const metaParts = [
-        response?.controlRef ? `Control ref: \`${response.controlRef}\`` : '',
-        `Priority: \`${row.priority}\``,
-        response?.ownerName ? `Owner: ${response.ownerName}` : 'Owner: Unassigned',
-        response?.dueDate ? `Due: ${response.dueDate}` : '',
-        response?.attestedByEmail ? `Attested by: ${response.attestedByEmail}` : '',
-        response?.attestedAt ? `Attested at: ${response.attestedAt}` : '',
-        response?.remediationPlan ? `Remediation plan: ${response.remediationPlan}` : '',
-        response?.controlNotes ? `Notes: ${response.controlNotes}` : '',
-      ].filter(Boolean);
-      lines.push(`  - ${metaParts.join(' · ')}`);
+    }
+    if (documentReviews.length > 0) {
+      appendSystemsAndReviewsMarkdown(true);
     }
     return lines.join('\n');
   }
@@ -349,6 +645,7 @@ export function renderAuditPackMarkdown(
         `- **${item.label}:** ${item.total} tracked item(s)${doc.responsesByObligationId ? ` (Evidence: ${item.evidenceRecorded}, Gaps: ${item.gapIdentified}, Drift: ${item.driftReviewRequired}, N/A: ${item.notApplicable}, Unassessed: ${item.notAssessed})` : ''}`,
       );
     }
+    appendSystemsAndReviewsMarkdown(true);
     lines.push('', '## Instruments in Scope', '');
     for (const policy of doc.policies) {
       const scope = doc.scopesByPolicyId[policy.id];
@@ -421,6 +718,8 @@ export function renderAuditPackMarkdown(
     lines.push('');
   }
 
+  appendSystemsAndReviewsMarkdown(false);
+
   return lines.join('\n');
 }
 
@@ -490,6 +789,9 @@ export function renderAuditPackHtml(
   });
   const openGapRows = sortGapRows(allRows.filter(isOpenGapRow));
   const unackDrifts = (doc.driftEvents ?? []).filter((ev) => !ev.acknowledgedAt);
+  const systemCtx = computeExportSystemContext(doc);
+  const documentReviews = doc.documentReviews ?? [];
+  const reviewSummary = summarizeDocumentReviews(documentReviews);
 
   const statusSegments = hasWorkspace
     ? [
@@ -743,6 +1045,78 @@ export function renderAuditPackHtml(
       .join('\n');
   }
 
+  const aiSystemsHtml =
+    systemCtx.systems.length > 0 && view !== 'gaps'
+      ? `<section class="instrument">
+          <h2>AI Systems &amp; Vendor Inventory (${systemCtx.systems.length})</h2>
+          <p class="meta">Production: <strong class="num">${systemCtx.summary.inProduction}</strong> &middot; Pilot: <strong class="num">${systemCtx.summary.pilot}</strong> &middot; APP 1.7 ADM flagged: <strong class="num">${systemCtx.summary.admApp17Count}</strong> &middot; High/Critical risk: <strong class="num">${systemCtx.summary.highOrCriticalCount}</strong> &middot; Drift-impacted: <strong class="num">${systemCtx.summary.driftImpactedCount}</strong></p>
+          <table>
+            <thead><tr><th>AI System &amp; Vendor</th><th>Status</th><th>Risk Tier</th><th>Data &amp; APP 1.7</th><th>Linked Scope</th><th>Owner</th></tr></thead>
+            <tbody>${systemCtx.systems
+              .map((system) => {
+                const impact = systemCtx.impacts[system.id];
+                return `<tr>
+                  <td><strong>${escapeHtml(system.name)}</strong><div class="meta">${escapeHtml(system.vendor)}${system.modelOrPlatform ? ` &middot; ${escapeHtml(system.modelOrPlatform)}` : ''}</div>${system.purposeSummary ? `<div class="quote">${escapeHtml(system.purposeSummary)}</div>` : ''}</td>
+                  <td><code class="mono">${escapeHtml(getAiSystemDeploymentStatusLabel(system.deploymentStatus))}</code></td>
+                  <td><span class="pill pill-${escapeHtml(system.riskTier)}">${escapeHtml(getAiSystemRiskTierLabel(system.riskTier))}</span></td>
+                  <td>${escapeHtml(getAiSystemDataClassificationLabel(system.dataClassification))}${system.usesAdmApp17 ? '<div class="meta"><strong>APP 1.7 ADM</strong></div>' : ''}</td>
+                  <td class="num">${system.linkedObligationIds.length} obligation(s)<br />${system.linkedReviewIds.length} review(s)${impact && impact.openDriftCount > 0 ? `<div class="overdue-tag">${impact.openDriftCount} DRIFT ALERT(S)</div>` : ''}</td>
+                  <td>${escapeHtml(system.ownerName || system.ownerEmail || 'Unassigned')}</td>
+                </tr>`;
+              })
+              .join('\n')}</tbody>
+          </table>
+        </section>`
+      : '';
+
+  const reviewFindingsList = collectExportReviewFindings(
+    documentReviews,
+    view === 'executive' || view === 'summary' || view === 'gaps',
+  );
+  const documentReviewsHtml =
+    documentReviews.length > 0
+      ? `<section class="instrument">
+          <h2>Document Review Findings (${reviewSummary.reviewCount} review${reviewSummary.reviewCount === 1 ? '' : 's'})</h2>
+          <p class="meta">Total triage prompts: <strong class="num">${reviewSummary.totalFindings}</strong> &middot; Attention required: <strong class="num">${reviewSummary.attentionRequired}</strong> &middot; Review recommended: <strong class="num">${reviewSummary.reviewRecommended}</strong> &middot; Addressed in draft: <strong class="num">${reviewSummary.addressedInDraft}</strong> &middot; Routed to gap: <strong class="num">${reviewSummary.routedToGap}</strong> &middot; Dismissed: <strong class="num">${reviewSummary.dismissedWithNote}</strong>. Automated triage prompts for human review only.</p>
+          <table>
+            <thead><tr><th>Reviewed Document</th><th>Type &amp; Format</th><th>Document SHA-256</th><th>Attention</th><th>Review</th><th>Addressed</th><th>Routed</th></tr></thead>
+            <tbody>${documentReviews
+              .map(
+                (review) => `<tr>
+                  <td><strong>${escapeHtml(review.documentName)}</strong><div class="meta">${escapeHtml(review.searchMode === 'hybrid' ? 'Private semantic + lexical' : 'Lexical scoped')} &middot; <span class="num">${review.wordCount}</span> words</div></td>
+                  <td>${escapeHtml(getReviewDocumentTypeLabel(review.documentType))} (<code class="mono">${escapeHtml(review.sourceFormat.toUpperCase())}</code>)</td>
+                  <td><code class="mono">${escapeHtml(review.documentHash.slice(0, 12))}…</code></td>
+                  <td class="num">${review.summaryCounts.attentionRequired}</td>
+                  <td class="num">${review.summaryCounts.reviewRecommended}</td>
+                  <td class="num">${review.summaryCounts.addressedInDraft}</td>
+                  <td class="num">${review.summaryCounts.routedToGap}</td>
+                </tr>`,
+              )
+              .join('\n')}</tbody>
+          </table>
+          ${
+            reviewFindingsList.length > 0
+              ? `<table>
+                  <thead><tr><th>Severity</th><th>Document &amp; Finding</th><th>Disposition</th><th>Source Locator &amp; SHA-256</th></tr></thead>
+                  <tbody>${reviewFindingsList
+                    .slice(0, view === 'full' ? 60 : 20)
+                    .map(
+                      ({ review, finding }) => `<tr>
+                        <td><span class="pill pill-${finding.severity === 'attention_required' ? 'critical' : finding.severity === 'review_recommended' ? 'high' : 'low'}">${escapeHtml(getReviewSeverityLabel(finding.severity))}</span></td>
+                        <td><strong>${escapeHtml(finding.title)}</strong><div class="meta">${escapeHtml(review.documentName)}${finding.policyTitle ? ` &middot; ${escapeHtml(finding.policyTitle)}` : ''}</div>${finding.suggestedAction ? `<div class="quote">${escapeHtml(finding.suggestedAction)}</div>` : ''}</td>
+                        <td><code class="mono">${escapeHtml(getFindingDispositionLabel(finding.disposition))}</code></td>
+                        <td>${escapeHtml(finding.sourceLocator || '—')}${finding.sourceContentHash ? `<div class="meta"><code class="mono">${escapeHtml(finding.sourceContentHash.slice(0, 12))}…</code></div>` : ''}</td>
+                      </tr>`,
+                    )
+                    .join('\n')}</tbody>
+                </table>`
+              : ''
+          }
+        </section>`
+      : '';
+
+  bodyContent = `${bodyContent}\n${aiSystemsHtml}\n${documentReviewsHtml}`;
+
   return `<!doctype html>
 <html lang="en-AU">
 <head>
@@ -915,6 +1289,18 @@ export function renderAuditPackJson(
     todayDate,
   });
 
+  const systemCtx = computeExportSystemContext(doc);
+  const documentReviews = doc.documentReviews ?? [];
+  const reviewSummary = summarizeDocumentReviews(documentReviews);
+  const extraSummaries = {
+    ...(systemCtx.systems.length > 0
+      ? { aiSystemsSummary: systemCtx.summary, aiSystems: systemCtx.systems }
+      : {}),
+    ...(documentReviews.length > 0
+      ? { documentReviewsSummary: reviewSummary, documentReviews }
+      : {}),
+  };
+
   if (view === 'gaps') {
     const gapRows = sortGapRows(allRows.filter(isOpenGapRow));
     const gapItems = gapRows.map((row) => {
@@ -959,6 +1345,7 @@ export function renderAuditPackJson(
           criticalHighGapsCount: metrics.criticalHighGapsCount,
           unassignedGapsCount: metrics.unassignedGapsCount,
         },
+        ...extraSummaries,
         items: gapItems,
       },
       null,
@@ -977,6 +1364,7 @@ export function renderAuditPackJson(
       catalogGeneratedAt: doc.catalogGeneratedAt,
       notice: doc.notice,
       metrics,
+      ...extraSummaries,
       policies: doc.policies,
     },
     null,

@@ -112,6 +112,9 @@ export async function createPackCheckoutSession(
   form.set('metadata[audiences]', input.scope.audiences.join(','));
   form.set('metadata[jurisdictions]', input.scope.jurisdictions.join(','));
   form.set('metadata[policy_ids]', input.scope.policyIds.join(','));
+  if (input.scope.themes && input.scope.themes.length > 0) {
+    form.set('metadata[themes]', input.scope.themes.join(','));
+  }
 
   const response = await fetchImpl('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',

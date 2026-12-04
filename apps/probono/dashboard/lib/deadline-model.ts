@@ -1,20 +1,8 @@
-/*
- * Display rules for extracted deadlines. Pure: no database, no React, so the
- * rules are unit-tested directly (test/deadline-model.test.mjs).
- *
- * The worker applies the same label and legacy rules when it saves an
- * enrichment and when it builds the digest
- * (apps/probono/worker/src/lib/deadline-rules.ts). The packages are
- * independent, so keep both copies in step.
- */
-
 import { sydneyCalendarDate } from './au-date';
 
 export type DeadlineKind = 'action' | 'milestone';
 export type Precision = 'day' | 'month' | 'year';
 
-/* A deadline as stored in items.entities.deadlines. Legacy rows carry only
- * date, label and (usually) kind. */
 export type StoredDeadline = {
   date: string;
   label: string;
@@ -23,7 +11,6 @@ export type StoredDeadline = {
   primary?: boolean;
   quote?: string;
   target_url?: string | null;
-  /* Set by the worker's deadline verifier (entities.deadlines_verified_at). */
   status?: 'open' | 'closed' | 'extended' | 'not_found';
 };
 
@@ -33,14 +20,12 @@ export type DeadlineItem = {
   url: string;
   published_at?: string | Date | null;
   deadlines: unknown;
-  /* ISO timestamp of the last deadline verification, when there was one. */
   verified_at?: string | null;
 };
 
 export type SecondaryDate = { date: string; label: string; kind: DeadlineKind; precision: Precision };
 export type ReportLink = { itemId: number; title: string; url: string };
 
-/* One card on the page: a deadline, merged across every item reporting it. */
 export type DeadlineCard = {
   key: string;
   itemId: number;
@@ -52,7 +37,6 @@ export type DeadlineCard = {
   precision: Precision;
   alsoReportedBy: ReportLink[];
   secondary: SecondaryDate[];
-  /* Sydney date (YYYY-MM-DD) the source was last re-checked, or null. */
   checkedOn: string | null;
 };
 
@@ -72,16 +56,12 @@ export function looksLikeNonDeadline(...texts: (string | undefined)[]): boolean 
   return NON_DEADLINE_RE.test(text) && !CLOSE_VERB_RE.test(text);
 }
 
-/* Openings, launches, meetings and events are never actions, whatever the
- * stored kind says. Rows with no kind fall back to the label. */
 export function effectiveKind(d: Pick<StoredDeadline, 'kind' | 'label' | 'quote'>): DeadlineKind {
   if (looksLikeNonDeadline(d.label, d.quote)) return 'milestone';
   if (d.kind === 'action' || d.kind === 'milestone') return d.kind;
   return ACTION_LABEL_RE.test(d.label) ? 'action' : 'milestone';
 }
 
-/* Legacy rows have no precision; a bare 1 January there was the model's way
- * of writing "in <year>". */
 export function effectivePrecision(d: Pick<StoredDeadline, 'date' | 'precision'>): Precision {
   if (d.precision === 'day' || d.precision === 'month' || d.precision === 'year') return d.precision;
   return d.date.slice(5) === '01-01' ? 'year' : 'day';
@@ -109,12 +89,6 @@ export function storedDeadlines(value: unknown): StoredDeadline[] {
   );
 }
 
-/*
- * The item's headline action date. New rows name it with `primary`; it counts
- * only as a day-precision action. Legacy rows take their latest day-precision
- * action: an earlier action date on the same item is usually an early-bird or
- * alternative-format date ahead of the real close.
- */
 export function primaryIndex(deadlines: StoredDeadline[]): number {
   const isDayAction = (d: StoredDeadline) => effectiveKind(d) === 'action' && effectivePrecision(d) === 'day';
   if (!isLegacy(deadlines)) return deadlines.findIndex((d) => d.primary === true && isDayAction(d));
@@ -125,10 +99,6 @@ export function primaryIndex(deadlines: StoredDeadline[]): number {
   return best;
 }
 
-/*
- * The verifier found the date gone from the source, or the page says it
- * closed before its date. Neither belongs in Closing soon or the calendar.
- */
 export function isWithdrawn(d: StoredDeadline): boolean {
   return d.status === 'not_found' || d.status === 'closed';
 }
@@ -139,8 +109,6 @@ export function checkedOn(verifiedAt: string | null | undefined): string | null 
   if (Number.isNaN(t.getTime())) return null;
   return sydneyCalendarDate(t);
 }
-
-/* ---------- merging duplicates across items ---------- */
 
 const TRACKING = /^(utm_|fbclid|gclid|mc_cid|mc_eid)/;
 
@@ -173,7 +141,6 @@ export function isOfficial(url: string): boolean {
 const STOPWORDS = new Set(
   'a an and are as at be by for from in into is it its of on or our the their this to with your you we'.split(' '),
 );
-/* Words every deadline label shares; they say nothing about which one it is. */
 const GENERIC = new Set(
   ('submission close closing closed deadline due application apply consultation feedback ' +
     'date estimated final open lodge lodgement register registration have say view act law bill').split(' '),
@@ -217,7 +184,6 @@ export type DeadlineEntry = {
 
 function entryFor(item: DeadlineItem, d: StoredDeadline, secondary: SecondaryDate[] = []): DeadlineEntry {
   let tokens = labelTokens(d.label);
-  // "Submissions close" names nothing; fall back to the headline as well.
   if (!tokens.size) tokens = labelTokens(`${d.label} ${item.title}`);
   const published = item.published_at ? new Date(item.published_at).getTime() : Number.NaN;
   return {
@@ -246,16 +212,6 @@ function contained(a: Set<string>, b: Set<string>): boolean {
   return true;
 }
 
-/*
- * Two entries are the same deadline when they fall on the same date and
- * - point at the same consultation page (one's target URL is the other's item
- *   or target URL), or
- * - their labels match closely: token-set Jaccard >= 0.6, generic deadline
- *   words ignored, or
- * - the same publisher repeats it in a shorter label ("Estimated deadline for
- *   scheme applications" beside "Application deadline for National Redress
- *   Scheme"): same site, and one label's tokens are all in the other's.
- */
 export function sameDeadline(a: DeadlineEntry, b: DeadlineEntry): boolean {
   if (a.date !== b.date || a.precision !== b.precision) return false;
   if (a.itemId === b.itemId) return false;
@@ -265,8 +221,6 @@ export function sameDeadline(a: DeadlineEntry, b: DeadlineEntry): boolean {
   return hostOf(a.own) !== null && hostOf(a.own) === hostOf(b.own) && contained(a.tokens, b.tokens);
 }
 
-/* Card link preference: an official (.gov.au / consultation) page, then the
- * page other reports point at, then the earliest report. */
 function survivorRank(e: DeadlineEntry, cluster: DeadlineEntry[]): number[] {
   const targeted = e.own !== null && cluster.some((o) => o !== e && o.target === e.own);
   return [isOfficial(e.url) ? 0 : 1, targeted ? 0 : 1, e.publishedAt, e.itemId];
@@ -327,14 +281,6 @@ function addDays(date: string, days: number): string {
 const byDate = (a: DeadlineCard, b: DeadlineCard) =>
   a.date.localeCompare(b.date) || a.precision.localeCompare(b.precision) || a.title.localeCompare(b.title);
 
-/*
- * Split every item's dates into the three sections of /deadlines:
- * - closing: the item's primary day-precision action, today or later, one card
- *   per deadline with other future dates of the item as secondary lines;
- * - calendar: every other future date (milestones, month/year precision,
- *   non-primary dates of items with no closing card);
- * - closed: primary actions that passed in the last `closedDays` days.
- */
 export function buildDeadlineView(items: DeadlineItem[], today: string, closedDays = 30): DeadlineView {
   const closing: DeadlineEntry[] = [];
   const calendar: DeadlineEntry[] = [];
@@ -350,8 +296,6 @@ export function buildDeadlineView(items: DeadlineItem[], today: string, closedDa
       .filter(({ d, i }) => i !== p && !isWithdrawn(d) && effectiveEnd(d.date, effectivePrecision(d)) >= today);
 
     if (primary && primary.date >= today && !isWithdrawn(primary)) {
-      // Day-precision dates ride under the closing card; vaguer dates belong
-      // to the calendar only.
       const secondary = future
         .filter(({ d }) => effectivePrecision(d) === 'day')
         .map(({ d }) => ({ date: d.date, label: d.label, kind: effectiveKind(d), precision: 'day' as const }));
@@ -372,17 +316,23 @@ export function buildDeadlineView(items: DeadlineItem[], today: string, closedDa
 
 const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/* "16 Oct 2026", "Sep 2026" or "2027", per the precision the source gave. */
 export function formatDeadlineDate(date: string, precision: Precision, withYear = true): string {
   const d = new Date(`${date}T00:00:00Z`);
   if (precision === 'year') return date.slice(0, 4);
-  // Fixed three-letter months: en-AU renders September as "Sept".
   const month = MONTH_ABBR[d.getUTCMonth()];
   if (precision === 'month') return `${month} ${date.slice(0, 4)}`;
   return `${d.getUTCDate()} ${month}${withYear ? ` ${date.slice(0, 4)}` : ''}`;
 }
 
-/* Machine-readable value for <time dateTime>. */
+export function primaryClosingDate(deadlinesRaw: unknown, today: string): string | null {
+  const deadlines = storedDeadlines(deadlinesRaw);
+  const idx = primaryIndex(deadlines);
+  if (idx < 0) return null;
+  const primary = deadlines[idx];
+  if (!primary || isWithdrawn(primary) || primary.date < today) return null;
+  return primary.date;
+}
+
 export function deadlineDateTime(date: string, precision: Precision): string {
   if (precision === 'year') return date.slice(0, 4);
   if (precision === 'month') return date.slice(0, 7);

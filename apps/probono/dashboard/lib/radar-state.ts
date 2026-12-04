@@ -24,7 +24,6 @@ export function parseRadarState(params: RadarSearchParams): RadarState {
   };
 }
 
-/** Filter/search changes return to page one; pagination retains the research context. */
 export function radarHref(state: RadarState, patch: Partial<RadarState> = {}): string {
   const changed = ['stream', 'q', 'opp', 'filtered'].some(key => key in patch);
   const next = { ...state, ...patch, page: changed ? 1 : patch.page ?? state.page };
@@ -34,6 +33,13 @@ export function radarHref(state: RadarState, patch: Partial<RadarState> = {}): s
   }
   if (next.page > 1) params.set('page', String(next.page));
   return `/${params.size ? `?${params}` : ''}#radar-feed`;
+}
+
+const REGISTER_CROSSLINK_RE =
+  /\b(ai|artificial intelligence|automated decision|adm|algorithm\w*|genai|generative|llm|chatgpt|court\w*|tribunal\w*|practice note\w*|privacy|app\s*1\.7|deepfake\w*|machine learning)\b/i;
+
+export function isRegisterCrosslinkQuery(query: string | undefined): boolean {
+  return Boolean(query && REGISTER_CROSSLINK_RE.test(query));
 }
 
 export function radarPage(total: number, requestedPage: number) {

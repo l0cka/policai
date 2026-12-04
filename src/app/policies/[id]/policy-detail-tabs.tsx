@@ -288,6 +288,10 @@ export function PolicyDetailTabs({
     ? parseSourceUrl(policy.sourceUrl).hostname.replace(/^www\./, '')
     : null;
   const priorBody = retainedPriorBody(policyPriorBodies, policy.id);
+  const auditPackHref =
+    policy.type === 'practice_note'
+      ? `${AUDIT_URL}/pack?pack=court&policies=${encodeURIComponent(policy.id)}`
+      : `${AUDIT_URL}/pack?policies=${encodeURIComponent(policy.id)}`;
 
   useEffect(() => {
     if (!hasIndexedChunks || chunkBundle?.origin === 'source_document') return;
@@ -383,6 +387,17 @@ export function PolicyDetailTabs({
               </a>
             ) : null}
             <FollowControl follow={{ kind: 'policy', id: policy.id }} label={policy.title} short />
+            {AUDIT_CTA_ENABLED ? (
+              <a
+                href={auditPackHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] hover:text-primary pointer-coarse:min-h-11"
+              >
+                Track in Policai Audit
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
             <details
               className="relative"
               onKeyDown={(event) => {
@@ -408,31 +423,41 @@ export function PolicyDetailTabs({
                   <FileText className="h-4 w-4" />
                   Markdown with sources
                 </a>
-                <a
-                  href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
-                >
-                  <FileCode2 className="h-4 w-4" />
-                  Clauses (JSON)
-                </a>
-                <a
-                  href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
-                >
-                  <FileCode2 className="h-4 w-4" />
-                  Clauses (JSONL)
-                </a>
-                {AUDIT_CTA_ENABLED ? (
-                  <a
-                    href={`${AUDIT_URL}/pack?policies=${encodeURIComponent(policy.id)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    Include in Audit Pack
-                  </a>
-                ) : null}
+                <details className="mt-1 border-t border-[var(--rule-hair)] pt-1">
+                  <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground [&::-webkit-details-marker]:hidden">
+                    <span className="inline-flex items-center gap-2">
+                      <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      Developer &amp; RAG exports
+                    </span>
+                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  </summary>
+                  <div className="flex flex-col pb-1 pl-2">
+                    <a
+                      href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
+                      className="inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-primary"
+                    >
+                      Clauses (JSON)
+                    </a>
+                    <a
+                      href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
+                      className="inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-primary"
+                    >
+                      JSONL
+                    </a>
+                    <a
+                      href="/api/chunks/manifest"
+                      className="inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-primary"
+                    >
+                      Chunk manifest
+                    </a>
+                    <a
+                      href="/llms.txt"
+                      className="inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-primary"
+                    >
+                      /llms.txt
+                    </a>
+                  </div>
+                </details>
               </div>
             </details>
           </div>
@@ -576,28 +601,49 @@ export function PolicyDetailTabs({
                       </span>
                       <span>{resolvedChunkBundle.licenceLabel}</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <a
-                        href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
-                        className="font-medium text-primary hover:underline"
-                      >
-                        JSON
-                      </a>
-                      <span aria-hidden="true">·</span>
-                      <a
-                        href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
-                        className="font-medium text-primary hover:underline"
-                      >
-                        JSONL
-                      </a>
-                      <span aria-hidden="true">·</span>
-                      <a
-                        href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=md`}
-                        className="font-medium text-primary hover:underline"
-                      >
-                        Markdown
-                      </a>
-                    </div>
+                    <details className="relative">
+                      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded border border-border bg-background px-2 py-1 font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+                        <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        Developer / RAG
+                        <ChevronDown className="h-3 w-3" aria-hidden="true" />
+                      </summary>
+                      <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <a
+                          href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          JSON
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          JSONL
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=md`}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          Markdown
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href="/api/chunks/manifest"
+                          className="font-medium text-primary hover:underline"
+                        >
+                          Chunk manifest
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href="/llms.txt"
+                          className="font-medium text-primary hover:underline"
+                        >
+                          /llms.txt
+                        </a>
+                      </div>
+                    </details>
                   </div>
 
                   {resolvedChunkBundle.chunks.length > 1 ? (

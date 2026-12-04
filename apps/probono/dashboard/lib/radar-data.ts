@@ -1,14 +1,11 @@
+import { cache } from 'react';
 import { getPool } from './db';
-import { OPEN_OPPORTUNITY_SQL } from './deadline-data';
+import { OPEN_OPPORTUNITY_SQL, sydneyToday } from './deadline-data';
+import { primaryClosingDate } from './deadline-model';
 import { getRadarSourceStats as readSourceHealthStats } from './health-data';
 import { RADAR_PAGE_SIZE, radarPage, type RadarState } from './radar-state';
 import { withCleanTitles } from './display-title';
-/*
- * One row per source x collection across the window. Every figure the diagram
- * states is derived from this aggregate rather than from the rows we happen to
- * draw, so the counts cannot drift away from the population the way they did
- * when they were window functions over a LIMITed row set.
- */
+
 export type NetworkPair = {
   source_name: string;
   source_url: string;
@@ -17,7 +14,6 @@ export type NetworkPair = {
   opportunities: number;
 };
 
-/* The individual signals, used for the density band and the featured item. */
 export type NetworkSignal = {
   id: string | number;
   title: string;
@@ -27,6 +23,7 @@ export type NetworkSignal = {
   published_at: string | Date | null;
   created_at: string | Date;
   source_name: string;
+  position?: number;
 };
 
 export type RadarRow = {
@@ -42,10 +39,23 @@ export type RadarRow = {
   published_at: string | Date | null;
   created_at: string | Date;
   source_name: string;
+  allow_excerpt?: boolean;
+  closing_date?: string | null;
 };
 
-/** One parameterized predicate for count and rows: search never changes publication semantics. */
-function radarWhere(state: RadarState) {
+type RawRadarRow = RadarRow & { deadlines?: unknown };
+
+export type SignalQueryOptions = {
+  q?: string;
+  stream?: string;
+  opportunity?: boolean;
+  filtered?: boolean;
+  days?: number;
+  limit?: number;
+  page?: number;
+};
+
+function radarWhere(state: RadarState, days?: number) {
   const conditions = [state.filtered === '1' ? 'NOT i.relevant' : 'i.relevant'];
   const args: unknown[] = [];
   if (state.stream) {
@@ -53,33 +63,95 @@ function radarWhere(state: RadarState) {
     conditions.push(`i.stream = $${args.length}`);
   }
   if (state.opp === '1') conditions.push(OPEN_OPPORTUNITY_SQL);
+  if (days !== undefined) {
+    args.push(days);
+    conditions.push(`coalesce(i.published_at, i.created_at) >= now() - ($${args.length}::int * interval '1 day')`);
+  }
   if (state.q) {
     args.push(state.q);
-    // The indexed item text and the displayed source name are both searchable.
     conditions.push(`(i.search @@ websearch_to_tsquery('english', $${args.length}) OR
       to_tsvector('english', s.name) @@ websearch_to_tsquery('english', $${args.length}))`);
   }
   return { where: `WHERE ${conditions.join(' AND ')}`, args };
 }
 
+function hydrateRadarRows(rows: RawRadarRow[], today: string): RadarRow[] {
+  return withCleanTitles(rows).map(({ deadlines, ...row }) => ({
+    ...row,
+    excerpt: row.allow_excerpt === false ? null : row.excerpt,
+    closing_date: primaryClosingDate(deadlines, today),
+  }));
+}
+
 export async function getRadarPage(state: RadarState) {
   const { where, args } = radarWhere(state);
   const pool = getPool();
-  // SQL fragments above are code-owned; every visitor value is a query parameter.
   const { rows: counts } = await pool.query<{ total: number }>(
-    `SELECT count(*)::int AS total FROM items i JOIN sources s ON s.id = i.source_id ${where}`, args,
+    `SELECT count(*)::int AS total FROM items i JOIN sources s ON s.id = i.source_id ${where}`,
+    args,
   );
   const pagination = radarPage(counts[0].total, state.page);
-  const { rows } = await pool.query<RadarRow>(
-    `SELECT i.id, i.title, i.url, i.blurb, i.excerpt, i.stream, i.opportunity, i.opportunity_reason,
+  const { rows } = await pool.query<RawRadarRow>(
+    `SELECT i.id, i.title, i.url, i.blurb,
+            CASE WHEN s.allow_excerpt THEN i.excerpt ELSE NULL END AS excerpt,
+            s.allow_excerpt,
+            i.stream, i.opportunity, i.opportunity_reason,
             ${OPEN_OPPORTUNITY_SQL} AS opportunity_open,
+            i.entities->'deadlines' AS deadlines,
             i.published_at, i.created_at, s.name AS source_name
      FROM items i JOIN sources s ON s.id = i.source_id
      ${where} ORDER BY coalesce(i.published_at, i.created_at) DESC, i.id DESC
      LIMIT $${args.length + 1} OFFSET $${args.length + 2}`,
     [...args, RADAR_PAGE_SIZE, pagination.offset],
   );
-  return { rows: withCleanTitles(rows), pagination };
+  return { rows: hydrateRadarRows(rows, sydneyToday()), pagination };
+}
+
+export async function querySignals(
+  options: SignalQueryOptions,
+  pool = getPool(),
+  today = sydneyToday(),
+) {
+  const limit = Math.min(Math.max(1, options.limit ?? RADAR_PAGE_SIZE), 50);
+  const requestedPage = Math.max(1, options.page ?? 1);
+  const state: RadarState = {
+    stream: options.stream,
+    q: options.q,
+    opp: options.opportunity ? '1' : undefined,
+    filtered: options.filtered ? '1' : undefined,
+    page: requestedPage,
+  };
+  const { where, args } = radarWhere(state, options.days);
+  const { rows: counts } = await pool.query<{ total: number }>(
+    `SELECT count(*)::int AS total FROM items i JOIN sources s ON s.id = i.source_id ${where}`,
+    args,
+  );
+  const total = counts[0]?.total ?? 0;
+  const pages = Math.max(1, Math.ceil(total / limit));
+  const page = Math.min(requestedPage, pages);
+  const offset = (page - 1) * limit;
+  const { rows } = await pool.query<RawRadarRow>(
+    `SELECT i.id, i.title, i.url, i.blurb,
+            CASE WHEN s.allow_excerpt THEN i.excerpt ELSE NULL END AS excerpt,
+            s.allow_excerpt,
+            i.stream, i.opportunity, i.opportunity_reason,
+            ${OPEN_OPPORTUNITY_SQL} AS opportunity_open,
+            i.entities->'deadlines' AS deadlines,
+            i.published_at, i.created_at, s.name AS source_name
+     FROM items i JOIN sources s ON s.id = i.source_id
+     ${where} ORDER BY coalesce(i.published_at, i.created_at) DESC, i.id DESC
+     LIMIT $${args.length + 1} OFFSET $${args.length + 2}`,
+    [...args, limit, offset],
+  );
+  return {
+    rows: hydrateRadarRows(rows, today),
+    pagination: {
+      page,
+      pages,
+      limit,
+      total,
+    },
+  };
 }
 
 export async function getRadarStats() {
@@ -91,13 +163,10 @@ export async function getRadarStats() {
   return rows[0];
 }
 
-export async function getRadarSourceStats() {
-  return readSourceHealthStats(getPool());
-}
+export const getRadarSourceStats = cache(async () => readSourceHealthStats(getPool()));
 
-/** Landing-page context is separate from the filtered archive and not loaded during research. */
 export async function getRadarOverview() {
-  const [{ rows: networkPairs }, { rows: networkSignals }, { rows: latestItems }] = await Promise.all([
+  const [{ rows: networkPairs }, { rows: networkSignals }] = await Promise.all([
     getPool().query<NetworkPair>(
       `SELECT s.name AS source_name, s.url AS source_url,
               coalesce(i.stream, 'unclassified') AS collection, count(*)::int AS n,
@@ -107,24 +176,22 @@ export async function getRadarOverview() {
        GROUP BY s.name, s.url, coalesce(i.stream, 'unclassified')`,
     ),
     getPool().query<NetworkSignal>(
-      `SELECT i.id, i.title, i.url, i.stream, i.opportunity,
-              i.published_at, i.created_at, s.name AS source_name
-       FROM items i JOIN sources s ON s.id = i.source_id
-       WHERE i.relevant AND coalesce(i.published_at, i.created_at) >= now() - interval '30 days'
-       ORDER BY coalesce(i.published_at, i.created_at) DESC, i.id DESC LIMIT 2000`,
-    ),
-    getPool().query<RadarRow>(
-      `SELECT i.id, i.title, i.url, i.blurb, i.excerpt, i.stream, i.opportunity, i.opportunity_reason,
-              ${OPEN_OPPORTUNITY_SQL} AS opportunity_open,
-              i.published_at, i.created_at, s.name AS source_name
-       FROM items i JOIN sources s ON s.id = i.source_id
-       WHERE i.relevant AND coalesce(i.published_at, i.created_at) >= now() - interval '30 days'
-       ORDER BY coalesce(i.published_at, i.created_at) DESC, i.id DESC LIMIT 3`,
+      `WITH ranked AS (
+         SELECT i.id, i.title, i.url, i.stream, i.opportunity,
+                i.published_at, i.created_at, s.name AS source_name,
+                (row_number() OVER (ORDER BY coalesce(i.published_at, i.created_at) DESC, i.id DESC) - 1)::int AS position
+         FROM items i JOIN sources s ON s.id = i.source_id
+         WHERE i.relevant AND coalesce(i.published_at, i.created_at) >= now() - interval '30 days'
+       )
+       SELECT id, title, url, stream, opportunity, published_at, created_at, source_name, position
+       FROM ranked
+       WHERE opportunity
+       ORDER BY position
+       LIMIT 200`,
     ),
   ]);
   return {
     networkPairs,
     networkSignals: withCleanTitles(networkSignals),
-    latestItems: withCleanTitles(latestItems),
   };
 }

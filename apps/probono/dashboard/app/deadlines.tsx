@@ -8,16 +8,6 @@ import {
 } from '../lib/deadline-data';
 import { deadlineDateTime, formatDeadlineDate, type SecondaryDate } from '../lib/deadline-model';
 
-/*
- * Every dated list on the site uses one row grammar: the date sits in its own
- * left-hand column so the dates line up down the page, the subject leads the
- * body, and the kind of date is a tag beneath it.
- *
- * The subject is the item's title rather than the deadline's label because the
- * labels repeat — three consecutive rows all read "Submissions close", and it
- * is the headline that tells you which consultation you are looking at.
- */
-
 function Subject({ row }: { row: DeadlineCard }) {
   const href = safeHref(row.url);
   return href ? (
@@ -29,11 +19,6 @@ function Subject({ row }: { row: DeadlineCard }) {
   );
 }
 
-/*
- * The same deadline reported by other items (a law-firm write-up of an
- * official consultation, say). The card links to the preferred source; the
- * others stay reachable here.
- */
 function AlsoReported({ row }: { row: DeadlineCard }) {
   const others = row.alsoReportedBy;
   if (!others.length) return null;
@@ -59,8 +44,6 @@ function AlsoReported({ row }: { row: DeadlineCard }) {
   );
 }
 
-/* When the verifier last re-read the source. It rides on the label line,
- * "Submissions close · checked 21 Oct", rather than taking a line of its own. */
 function Checked({ row }: { row: DeadlineCard }) {
   if (!row.checkedOn) return null;
   return (
@@ -71,7 +54,6 @@ function Checked({ row }: { row: DeadlineCard }) {
   );
 }
 
-/* Other dates from the same item, beneath its headline deadline. */
 function SecondaryDates({ dates }: { dates: SecondaryDate[] }) {
   if (!dates.length) return null;
   return (
@@ -86,11 +68,6 @@ function SecondaryDates({ dates }: { dates: SecondaryDate[] }) {
   );
 }
 
-/*
- * Closing dates group by the week they fall in, Monday to Sunday, so the
- * strip above the list can show where the deadlines bunch up. Weeks beyond the
- * strip collapse into one "Later" group.
- */
 const STRIP_WEEKS = 8;
 
 type WeekGroup = { id: string; heading: string; rows: DeadlineCard[] };
@@ -123,7 +100,6 @@ function byWeek(rows: DeadlineCard[], today: string): { weeks: Week[]; later: We
   return { weeks, later };
 }
 
-/* One bar per week; a bar's colour is its soonest deadline's, as on the rows. */
 export function DeadlineWeekStrip({ rows }: { rows: DeadlineCard[] }) {
   if (!rows.length) return null;
   const today = sydneyToday();
@@ -214,43 +190,53 @@ export function DeadlineTimeline({ rows }: { rows: DeadlineCard[] }) {
   );
 }
 
-/*
- * The quieter list used for the sector calendar and for dates that have just
- * passed. Same grammar, no urgency colour: nothing here is chaseable, so
- * nothing should look like it is. Dates keep the precision the source gave:
- * "Sep 2026" or "2027", never an invented day.
- */
-export function DeadlineList({ rows, showYear = true }: { rows: DeadlineCard[]; showYear?: boolean }) {
+export function DeadlineList({
+  rows,
+  showYear = true,
+  showCountdown = false,
+  today,
+}: {
+  rows: DeadlineCard[];
+  showYear?: boolean;
+  showCountdown?: boolean;
+  today?: string;
+}) {
   if (!rows.length) return null;
+  const referenceDay = showCountdown ? (today ?? sydneyToday()) : null;
 
   return (
     <div className="dated-list">
-      {rows.map((r, n) => (
-        <article className="dated-row" key={`${r.key}-${n}`}>
-          <time className="dated-when" dateTime={deadlineDateTime(r.date, r.precision)}>
-            {formatDeadlineDate(r.date, r.precision, showYear)}
-          </time>
-          <div className="dated-body">
-            <p className="dated-subject">
-              <Subject row={r} />
-            </p>
-            <p className="dated-kind">
-              {r.label}
-              <Checked row={r} />
-            </p>
-            <AlsoReported row={r} />
-          </div>
-        </article>
-      ))}
+      {rows.map((r, n) => {
+        const days = referenceDay ? daysUntil(r.date, referenceDay) : null;
+        return (
+          <article className="dated-row" key={`${r.key}-${n}`}>
+            <time className="dated-when" dateTime={deadlineDateTime(r.date, r.precision)}>
+              {formatDeadlineDate(r.date, r.precision, showYear)}
+            </time>
+            <div className="dated-body">
+              <p className="dated-subject">
+                <Subject row={r} />
+              </p>
+              <p className="dated-kind">
+                {r.label}
+                <Checked row={r} />
+              </p>
+              <SecondaryDates dates={r.secondary} />
+              <AlsoReported row={r} />
+            </div>
+            {days !== null ? (
+              <span className={`chip ${urgency(days)}`}>
+                <span className="sr-only">Closes </span>
+                {countdown(days)}
+              </span>
+            ) : null}
+          </article>
+        );
+      })}
     </div>
   );
 }
 
-/*
- * The compact list in the feed's right rail. It takes rows the feed already
- * fetched rather than querying again, so the page issues one round trip for
- * deadlines whichever component renders them.
- */
 export function RailDeadlines({ rows, today }: { rows: DeadlineCard[]; today: string }) {
   if (!rows.length) {
     return <p className="rail-note">None extracted yet.</p>;

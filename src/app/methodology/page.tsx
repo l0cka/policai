@@ -9,6 +9,7 @@ import { WATCH_SOURCES } from '@/lib/pipeline/sources';
 import { summarizeManualSourceCoverage } from '@/lib/source-monitoring';
 import { MetricStrip, PageIntro } from '@/components/layout';
 import { ProvenancePipelineSvg } from '@/components/methodology/ProvenancePipelineSvg';
+import { A2J_URL, AUDIT_URL } from '@/lib/site-nav';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
 
 export const revalidate = 3600;
@@ -200,8 +201,14 @@ export default async function MethodologyPage() {
               </a>
               : Atom feed of published analysis pieces.
             </li>
+            <li>
+              Scoped feeds: <span className="text-xs">/feeds/jurisdiction/&#123;id&#125;/feed.xml</span> (and{' '}
+              <span className="text-xs">feed.json</span>) for developments by jurisdiction, and{' '}
+              <span className="text-xs">/feeds/theme/&#123;theme&#125;/feed.xml</span> (and{' '}
+              <span className="text-xs">feed.json</span>) for register records by theme.
+            </li>
           </ul>
-          <h3 className="mt-5 font-medium">JSON and markdown</h3>
+          <h3 className="mt-5 font-medium">JSON, clause exports and markdown</h3>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-muted-foreground">
             <li>
               <a
@@ -222,6 +229,71 @@ export default async function MethodologyPage() {
               <span className="text-xs">text/markdown</span> with
               source URL, verification and review stamps. Linked from each
               policy page.
+            </li>
+            <li>
+              <a
+                href="/api/search/clauses"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
+              >
+                /api/search/clauses
+              </a>
+              : hybrid semantic and pinpoint lexical clause search across verified
+              instruments (filter by jurisdiction, type, legal force, clause kind,
+              or policy IDs).
+            </li>
+            <li>
+              <span className="text-xs">
+                /api/policies/&#123;id&#125;/chunks
+              </span>
+              : licence-tiered semantic clauses for one record (
+              <span className="text-xs">?format=json|jsonl|md</span>);{' '}
+              <a
+                href="/api/chunks/manifest"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
+              >
+                /api/chunks/manifest
+              </a>{' '}
+              indexes the public chunk outlines.
+            </li>
+            <li>
+              <a
+                href="/api/rule-finder"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
+              >
+                /api/rule-finder
+              </a>
+              : reviewed register rules grouped by legal force for audience and
+              jurisdiction profiles.
+            </li>
+            <li>
+              <a
+                href="/api/court-requirements"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
+              >
+                /api/court-requirements
+              </a>
+              : reviewer-verified Australian court and tribunal AI requirements
+              with verbatim quotes and source hashes.
+            </li>
+            <li>
+              <a
+                href="/api/legislation"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
+              >
+                /api/legislation
+              </a>
+              : tracked bills, Acts and legislative instruments with lifecycle
+              stages and sourced parliamentary events.
+            </li>
+            <li>
+              <a
+                href="/api/analysis"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
+              >
+                /api/analysis
+              </a>
+              : metadata for published analysis pieces (filter by type, cited
+              policy, or search text).
             </li>
             <li>
               <a
@@ -271,14 +343,71 @@ export default async function MethodologyPage() {
               >
                 /api/network
               </a>
-              , and{' '}
+              , and static projections including{' '}
               <a
-                href="/api/court-requirements"
+                href="/data/audit-catalog.json"
                 className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
-                /api/court-requirements
+                /data/audit-catalog.json
               </a>
               .
+            </li>
+          </ul>
+          <h3 className="mt-5 font-medium">Agent discovery, WebMCP and suite surfaces</h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-muted-foreground">
+            <li>
+              <a
+                href="/llms.txt"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
+              >
+                /llms.txt
+              </a>
+              : machine-readable index of public Policai APIs, chunk exports, and
+              companion suite endpoints.
+            </li>
+            <li>
+              Browser WebMCP: 6 read-only tools registered when{' '}
+              <span className="text-xs">document.modelContext</span> is present (
+              <span className="text-xs">search_policies</span>,{' '}
+              <span className="text-xs">get_policy</span>,{' '}
+              <span className="text-xs">search_court_requirements</span>,{' '}
+              <span className="text-xs">list_developments</span>,{' '}
+              <span className="text-xs">find_rules</span>, and{' '}
+              <span className="text-xs">search_clauses</span>).
+            </li>
+            <li>
+              Policai A2J:{' '}
+              <a
+                href={`${A2J_URL}/mcp`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
+              >
+                a2j.policai.org/mcp
+              </a>{' '}
+              exposes the public access-to-justice MCP server alongside{' '}
+              <a
+                href={A2J_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-4 hover:no-underline"
+              >
+                Policai A2J
+              </a>
+              .
+            </li>
+            <li>
+              Policai Audit:{' '}
+              <a
+                href={AUDIT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-4 hover:no-underline"
+              >
+                audit.policai.org
+              </a>{' '}
+              consumes the public register snapshot to generate frozen,
+              SHA-256-provenanced audit packs and private compliance workspaces.
             </li>
           </ul>
           <p className="mt-4 text-muted-foreground">

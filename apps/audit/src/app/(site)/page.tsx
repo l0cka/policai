@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PageBar } from '@/components/layout/PageBar';
+import { PackVsWorkspaceMatrix } from '@/components/pricing/PackVsWorkspaceMatrix';
 import { AuditEditorialShowcase, ProvenanceDriftDiagram } from '@/components/visuals/AuditVisuals';
 import { fetchAuditCatalog, type AuditCatalog } from '@/lib/catalog';
 import { PACK_PRODUCTS, SUBSCRIPTION_PLANS } from '@/lib/pricing';
@@ -188,6 +189,10 @@ export default async function AuditHomePage() {
         </ul>
         <p className="home-plans-note">Prices in Australian dollars. No GST is charged: Tideflow Pty Ltd is not registered for GST.</p>
       </section>
+
+      <div className="home-matrix-wrap">
+        <PackVsWorkspaceMatrix headingId="home-pack-vs-workspace-heading" showActions={false} />
+      </div>
     </div>
   );
 }
