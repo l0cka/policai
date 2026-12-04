@@ -19,6 +19,7 @@ import { LEGISLATIVE_STAGE_NAMES } from '@/lib/legislation/overview';
 import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
 import { getThemeLabel, type ThemeId } from '@/lib/themes';
 import { useRegisterState } from '@/hooks/use-register-state';
+import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 import { formatPolicyDate } from '@/lib/format-policy-date';
 import { smoothScrollBehavior } from '@/lib/scroll';
 import { upcomingDateCountdown, type DeadlinesDueSoon, type UpcomingPolicyDate } from '@/lib/this-week';
@@ -118,6 +119,7 @@ export function PolicyBrowser({
   const setViewMode = (viewMode: PolicyViewMode) => updateState({ viewMode });
   const deferredState = useDeferredValue(state);
   const searchRef = useRef<HTMLInputElement>(null);
+  useSearchShortcut(searchRef);
 
   useEffect(() => {
     const handleSearchShortcut = (event: KeyboardEvent) => {

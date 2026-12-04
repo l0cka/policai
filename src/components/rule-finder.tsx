@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import Link from 'next/link';
 import { ArrowUpRight, Check, FileSearch, Search, X } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
+import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 import { getClauseKindLabel } from '@/lib/chunks/labels';
 import type { ClauseSearchHit } from '@/lib/chunks/search';
 import type { ClauseKind } from '@/lib/chunks/types';
@@ -344,6 +345,8 @@ function FinderResults({
   const activeUseCase = answers.useCase?.trim() ?? '';
 
   const [draftUseCase, setDraftUseCase] = useState(activeUseCase);
+  const useCaseRef = useRef<HTMLInputElement>(null);
+  useSearchShortcut(useCaseRef);
   const [selectedKind, setSelectedKind] = useState<'all' | ClauseKind>('all');
   const [showAllHits, setShowAllHits] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
@@ -568,6 +571,7 @@ function FinderResults({
                 className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
               />
               <input
+                ref={useCaseRef}
                 type="search"
                 aria-label="Describe your AI use case"
                 placeholder="e.g. customer chatbot, automated credit decisions, drafting affidavits…"

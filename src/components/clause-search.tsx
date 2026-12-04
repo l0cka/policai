@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ExternalLink, FileSearch, RotateCcw, Search } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/labels';
 import type { ClauseSearchHit, ClauseSearchResponse } from '@/lib/chunks/search';
 import { CLAUSE_KINDS, type ClauseKind } from '@/lib/chunks/types';
@@ -78,6 +79,7 @@ export function ClauseSearch({
   const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  useSearchShortcut(inputRef);
 
   const runSearch = useCallback(
     async (nextQuery: string, nextFilters: SearchFilters, syncUrl = true) => {

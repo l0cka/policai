@@ -1,5 +1,8 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useRef, type ReactNode } from 'react';
 import { ChevronDown, Search, X } from 'lucide-react';
+import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 
 const CONTROL =
   'h-8 rounded-md border border-border bg-card text-[0.8125rem] text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] focus:border-primary pointer-coarse:h-11';
@@ -57,18 +60,29 @@ export function FilterSearch({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  useSearchShortcut(inputRef);
   return (
-    <label className="relative w-full sm:w-64">
-      <span className="sr-only">{label}</span>
-      <Search aria-hidden="true" className={`${ICON} left-2.5`} />
-      <input
-        type="search"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        className={`${CONTROL} w-full pl-8 pr-2.5`}
-      />
-    </label>
+    <div className="relative w-full sm:w-64">
+      <label>
+        <span className="sr-only">{label}</span>
+        <Search aria-hidden="true" className={`${ICON} left-2.5`} />
+        <input
+          ref={inputRef}
+          type="search"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          className={`${CONTROL} w-full pl-8 pr-2.5 sm:pr-8`}
+        />
+      </label>
+      <kbd
+        aria-hidden="true"
+        className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-border px-1 font-sans text-[11px] leading-4 text-muted-foreground sm:block"
+      >
+        /
+      </kbd>
+    </div>
   );
 }
 

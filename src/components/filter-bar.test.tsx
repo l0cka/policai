@@ -48,3 +48,22 @@ it('clears every filter from one control', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
   expect(onClear).toHaveBeenCalledTimes(1);
 });
+
+it('focuses the search box when / is pressed outside a field', () => {
+  renderBar();
+  fireEvent.keyDown(document.body, { key: '/' });
+  expect(screen.getByRole('searchbox')).toHaveFocus();
+});
+
+it('shows a / key hint beside the search box', () => {
+  renderBar();
+  const region = screen.getByRole('region', { name: 'Find things' });
+  expect(within(region).getByText('/')).toBeInTheDocument();
+});
+
+it('lets / type normally inside the search box', () => {
+  renderBar();
+  const searchbox = screen.getByRole('searchbox');
+  expect(fireEvent.keyDown(searchbox, { key: '/' })).toBe(true);
+  expect(searchbox).not.toHaveFocus();
+});
