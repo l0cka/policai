@@ -182,10 +182,6 @@ time {
   margin-bottom: var(--space-3);
 }
 
-.mobile-nav-panel .site-switcher a {
-  height: var(--touch-target);
-}
-
 .sidebar {
   display: none;
 }

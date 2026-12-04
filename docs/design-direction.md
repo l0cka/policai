@@ -46,7 +46,7 @@ Rows mark the exception, not the rule. `ListRow` takes a required `review` value
 
 ## Policai Audit and Policai A2J
 
-Audit's marketing pages (`/`, `/demo`, `/pack`, `/login`) keep their structure in the shared type and palette under `apps/audit/src/app/(site)`. Its workspace pages under `(workspace)` use the same sidebar shell as the root site (`WorkspaceNav.tsx`), a page bar (`PageBar.tsx`) and dense tracker rows with the detail drawer as a properties column. A2J uses the same shell around the radar feed.
+Audit's sidebar lists Overview, Sample workspace, Audit packs and Your workspaces under the site switcher, with Sign in at the bottom. Its home page is a bar of catalogue counts, the headline with two actions beside a preview of the sample workspace computed from the demo fixture, and the three plans as rows. The demo page has one header bar (title, reference, exports) under a one-line sample notice. `/pack` and `/login` keep their structure in the shared type and palette under `apps/audit/src/app/(site)`. Its workspace pages under `(workspace)` use the same sidebar shell (`WorkspaceNav.tsx`), a page bar (`PageBar.tsx`) and dense tracker rows with the detail drawer as a properties column. A2J uses the same shell around the radar feed: named items under the Radar and Reference labels, one-line signal rows from 52rem of list width and two-line rows below it, and a deadline strip above the phone feed when a closing date falls within 14 days.
 
 ## Share image and icon
 
