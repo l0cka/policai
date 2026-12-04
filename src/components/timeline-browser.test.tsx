@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { beforeAll, expect, it } from 'vitest';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeAll, expect, it } from 'vitest';
 import { TimelineBrowser } from '@/components/timeline-browser';
 
 beforeAll(() => {
@@ -7,6 +7,10 @@ beforeAll(() => {
     writable: true,
     value: () => ({ matches: true }),
   });
+});
+
+afterEach(() => {
+  window.history.replaceState(null, '', '/');
 });
 
 type Events = Parameters<typeof TimelineBrowser>[0]['timelineData'];
@@ -91,4 +95,60 @@ it('narrows by year and combines it with the other filters', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
   expect(screen.getByText('3 of 3 events')).toBeInTheDocument();
   expect(screen.getByRole('combobox', { name: 'Filter by year' })).toHaveValue('all');
+});
+
+it('hydrates the filters from the URL on load', () => {
+  window.history.replaceState(null, '', '/timeline?jurisdiction=nsw&type=policy_amended');
+  renderTimeline();
+  expect(screen.getByRole('combobox', { name: 'Filter by jurisdiction' })).toHaveValue('nsw');
+  expect(screen.getByRole('combobox', { name: 'Filter by event type' })).toHaveValue('policy_amended');
+  expect(screen.getByText('1 of 3 events')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Clear filters' })).toBeInTheDocument();
+});
+
+it('falls back to unfiltered when URL values are malformed or unknown', () => {
+  window.history.replaceState(null, '', '/timeline?year=abc&jurisdiction=zzz&type=bogus');
+  renderTimeline();
+  expect(screen.getByRole('combobox', { name: 'Filter by year' })).toHaveValue('all');
+  expect(screen.getByRole('combobox', { name: 'Filter by jurisdiction' })).toHaveValue('all');
+  expect(screen.getByRole('combobox', { name: 'Filter by event type' })).toHaveValue('all');
+  expect(screen.getByText('3 of 3 events')).toBeInTheDocument();
+});
+
+it('ignores a well-formed year that no event carries', () => {
+  window.history.replaceState(null, '', '/timeline?year=1990');
+  renderTimeline();
+  expect(screen.getByRole('combobox', { name: 'Filter by year' })).toHaveValue('all');
+  expect(screen.getByText('3 of 3 events')).toBeInTheDocument();
+});
+
+it('writes chosen filters to the URL and removes them on clear', () => {
+  renderTimeline();
+  fireEvent.change(screen.getByRole('combobox', { name: 'Filter by jurisdiction' }), { target: { value: 'nsw' } });
+  expect(new URLSearchParams(window.location.search).get('jurisdiction')).toBe('nsw');
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Filter by year' }), { target: { value: '2025' } });
+  const params = new URLSearchParams(window.location.search);
+  expect(params.get('jurisdiction')).toBe('nsw');
+  expect(params.get('year')).toBe('2025');
+  expect(screen.getByText('1 of 3 events')).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+  expect(window.location.search).toBe('');
+  expect(screen.getByRole('combobox', { name: 'Filter by jurisdiction' })).toHaveValue('all');
+  expect(screen.getByRole('combobox', { name: 'Filter by year' })).toHaveValue('all');
+  expect(screen.getByText('3 of 3 events')).toBeInTheDocument();
+});
+
+it('re-syncs the filters when the browser navigates back or forward', () => {
+  window.history.replaceState(null, '', '/timeline?jurisdiction=nsw');
+  renderTimeline();
+  expect(screen.getByRole('combobox', { name: 'Filter by jurisdiction' })).toHaveValue('nsw');
+
+  act(() => {
+    window.history.pushState(null, '', '/timeline?jurisdiction=federal');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+  expect(screen.getByRole('combobox', { name: 'Filter by jurisdiction' })).toHaveValue('federal');
+  expect(screen.getByText('1 of 3 events')).toBeInTheDocument();
 });

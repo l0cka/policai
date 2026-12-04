@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Calendar } from 'lucide-react';
 import {
@@ -28,6 +28,50 @@ import { MetricStrip, PageIntro } from '@/components/layout';
 import { cn } from '@/lib/utils';
 import { FilterBar, FilterSelect } from '@/components/filter-bar';
 
+const TIMELINE_STATE_EVENT = 'timeline-state';
+const TIMELINE_FILTER_KEYS = ['year', 'jurisdiction', 'type'] as const;
+
+type TimelineFilters = Record<(typeof TIMELINE_FILTER_KEYS)[number], string>;
+
+const ALL_TIMELINE_FILTERS: TimelineFilters = { year: 'all', jurisdiction: 'all', type: 'all' };
+
+function parseTimelineFilters(
+  params: URLSearchParams,
+  years: ReadonlySet<number>,
+): TimelineFilters {
+  const year = params.get('year') ?? '';
+  const jurisdiction = params.get('jurisdiction') ?? '';
+  const type = params.get('type') ?? '';
+  return {
+    year: /^\d{4}$/.test(year) && years.has(Number(year)) ? year : 'all',
+    jurisdiction: Object.hasOwn(JURISDICTION_NAMES, jurisdiction) ? jurisdiction : 'all',
+    type: POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES.some((value) => value === type) ? type : 'all',
+  };
+}
+
+function writeTimelineFilters(filters: TimelineFilters) {
+  const url = new URL(window.location.href);
+  for (const key of TIMELINE_FILTER_KEYS) {
+    const value = filters[key];
+    if (value === 'all') url.searchParams.delete(key);
+    else url.searchParams.set(key, value);
+  }
+  window.history.replaceState(window.history.state, '', url);
+  window.dispatchEvent(new Event(TIMELINE_STATE_EVENT));
+}
+
+function subscribeTimelineState(onChange: () => void) {
+  window.addEventListener('popstate', onChange);
+  window.addEventListener(TIMELINE_STATE_EVENT, onChange);
+  return () => {
+    window.removeEventListener('popstate', onChange);
+    window.removeEventListener(TIMELINE_STATE_EVENT, onChange);
+  };
+}
+
+const timelineStateSnapshot = () => window.location.search;
+const serverTimelineStateSnapshot = () => '';
+
 export function TimelineBrowser({
   timelineData,
   policiesData,
@@ -35,19 +79,30 @@ export function TimelineBrowser({
   timelineData: ClientTimelineEvent[];
   policiesData: RegisterPolicy[];
 }) {
-  const [jurisdictionFilter, setJurisdictionFilter] = useState<string>('all');
-  const [typeFilter, setTypeFilter] = useState<string>('all');
-  const [yearFilter, setYearFilter] = useState<string>('all');
   const [selectedEvent, setSelectedEvent] = useState<ClientTimelineEvent | null>(null);
+  const query = useSyncExternalStore(
+    subscribeTimelineState,
+    timelineStateSnapshot,
+    serverTimelineStateSnapshot,
+  );
 
-  const yearOptions = useMemo(() => {
-    const years = new Set(
-      timelineData.map((event) =>
-        parseCalendarDateForDisplay(event.date).getFullYear(),
+  const years = useMemo(
+    () =>
+      new Set(
+        timelineData.map((event) =>
+          parseCalendarDateForDisplay(event.date).getFullYear(),
+        ),
       ),
-    );
-    return [...years].sort((a, b) => b - a);
-  }, [timelineData]);
+    [timelineData],
+  );
+  const yearOptions = useMemo(() => [...years].sort((a, b) => b - a), [years]);
+  const filters = useMemo(
+    () => parseTimelineFilters(new URLSearchParams(query), years),
+    [query, years],
+  );
+  const updateFilters = (patch: Partial<TimelineFilters>) =>
+    writeTimelineFilters({ ...filters, ...patch });
+  const clearFilters = () => writeTimelineFilters(ALL_TIMELINE_FILTERS);
 
   const legendTypes = useMemo(
     () =>
@@ -59,14 +114,14 @@ export function TimelineBrowser({
   const filteredEvents = useMemo(() => {
     return timelineData.filter((event) => {
       const matchesJurisdiction =
-        jurisdictionFilter === 'all' || event.jurisdiction === jurisdictionFilter;
-      const matchesType = typeFilter === 'all' || event.type === typeFilter;
+        filters.jurisdiction === 'all' || event.jurisdiction === filters.jurisdiction;
+      const matchesType = filters.type === 'all' || event.type === filters.type;
       const matchesYear =
-        yearFilter === 'all' ||
-        parseCalendarDateForDisplay(event.date).getFullYear() === Number(yearFilter);
+        filters.year === 'all' ||
+        parseCalendarDateForDisplay(event.date).getFullYear() === Number(filters.year);
       return matchesJurisdiction && matchesType && matchesYear;
     });
-  }, [jurisdictionFilter, typeFilter, yearFilter, timelineData]);
+  }, [filters, timelineData]);
 
   // Get related policy details
   const relatedPolicy = selectedEvent?.relatedPolicyId
@@ -75,11 +130,6 @@ export function TimelineBrowser({
 
   // Calculate stats
   const stats = useMemo(() => {
-    const years = new Set(
-      timelineData.map((event) =>
-        parseCalendarDateForDisplay(event.date).getFullYear(),
-      ),
-    );
     const jurisdictions = new Set(timelineData.map((e) => e.jurisdiction));
     return {
       totalEvents: timelineData.length,
@@ -89,15 +139,10 @@ export function TimelineBrowser({
         (event) => event.verification.status === 'verified',
       ).length,
     };
-  }, [timelineData]);
+  }, [years, timelineData]);
 
   const hasActiveFilters =
-    jurisdictionFilter !== 'all' || typeFilter !== 'all' || yearFilter !== 'all';
-  const clearFilters = () => {
-    setJurisdictionFilter('all');
-    setTypeFilter('all');
-    setYearFilter('all');
-  };
+    filters.year !== 'all' || filters.jurisdiction !== 'all' || filters.type !== 'all';
 
   return (
     <div>
@@ -120,19 +165,19 @@ export function TimelineBrowser({
         active={hasActiveFilters}
         onClear={clearFilters}
       >
-        <FilterSelect label="Filter by year" value={yearFilter} onChange={setYearFilter}>
+        <FilterSelect label="Filter by year" value={filters.year} onChange={(year) => updateFilters({ year })}>
           <option value="all">All years</option>
           {yearOptions.map((year) => (
             <option key={year} value={year}>{year}</option>
           ))}
         </FilterSelect>
-        <FilterSelect label="Filter by jurisdiction" value={jurisdictionFilter} onChange={setJurisdictionFilter}>
+        <FilterSelect label="Filter by jurisdiction" value={filters.jurisdiction} onChange={(jurisdiction) => updateFilters({ jurisdiction })}>
           <option value="all">All jurisdictions</option>
           {Object.entries(JURISDICTION_NAMES).map(([value, label]) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </FilterSelect>
-        <FilterSelect label="Filter by event type" value={typeFilter} onChange={setTypeFilter}>
+        <FilterSelect label="Filter by event type" value={filters.type} onChange={(type) => updateFilters({ type })}>
           <option value="all">All event types</option>
           {POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES.map((type) => (
             <option key={type} value={type}>{EVENT_TYPE_CONFIG[type].label}</option>

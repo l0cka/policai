@@ -271,5 +271,17 @@ control only ever offers years that exist in the data. Year filtering and the
 not match the `YYYY-MM-DD` prefix pattern falls back to `new Date(value)`
 consistently. All three filters combine with AND, the live-region count in
 `FilterBar` updates as they change, and "Clear filters" resets all three.
-`timeline-browser.test.tsx` pins the option list, the combined narrowing and
-the single clear control.
+
+The three filters live in the URL (`?year=`, `?jurisdiction=`, `?type=`) so a
+filtered timeline can be shared, bookmarked and restored by Back/Forward, the
+same pattern the register and courts browsers use: `useSyncExternalStore` over
+`window.location.search`, a stable empty snapshot for server rendering, and
+filter changes that replace the current history entry while retaining Next.js
+history state. Incoming values are validated against the data and the known
+vocabularies — a year must be a four-digit year present among the loaded
+events, a jurisdiction must be a `JURISDICTION_NAMES` key, a type must be one
+of `POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES` — and anything else falls back to
+`all`, so the selects never hold a value without a matching option. "Clear
+filters" removes all three parameters. `timeline-browser.test.tsx` pins the
+option list, the combined narrowing, the single clear control, URL hydration,
+invalid-value fallback, URL writes and popstate re-sync.
