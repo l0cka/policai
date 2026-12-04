@@ -10,12 +10,19 @@ describe('navigation model', () => {
     expect(isPathActive('/', ['/demo'])).toBe(false);
   });
 
-  it('keeps the marketing labels and routes the header has always linked', () => {
+  it('names every marketing page in sentence case, overview first', () => {
     expect(MARKETING_NAV.map((item) => [item.href, item.label])).toEqual([
-      ['/pack', 'Audit Packs'],
-      ['/demo', 'Live Demo'],
-      ['/workspaces', 'Workspaces'],
+      ['/', 'Overview'],
+      ['/demo', 'Sample workspace'],
+      ['/pack', 'Audit packs'],
+      ['/workspaces', 'Your workspaces'],
     ]);
+  });
+
+  it('marks overview current only on the home page', () => {
+    const overview = MARKETING_NAV[0];
+    expect(isPathActive('/', overview.matchPrefixes)).toBe(true);
+    expect(isPathActive('/demo', overview.matchPrefixes)).toBe(false);
   });
 
   it('marks exactly one workspace item current on an assessment page', () => {

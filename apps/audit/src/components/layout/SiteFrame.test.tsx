@@ -17,7 +17,34 @@ describe('site shell', () => {
     expect(html).toContain('href="/pack"');
     expect(html).toContain('href="/demo"');
     expect(html).toContain('href="/workspaces"');
-    expect(html).toContain('href="https://policai.org/search"');
     expect(html).toContain('href="https://policai.org/methodology"');
+  });
+
+  it('puts the Policai site switcher under the wordmark with Audit current', () => {
+    const sidebar = html.slice(html.indexOf('class="app-sidebar"'), html.indexOf('</aside>'));
+    const switcher = sidebar.match(/<nav aria-label="Policai sites"[^>]*>(.*?)<\/nav>/)?.[1] ?? '';
+    const segments = [...switcher.matchAll(/<a ([^>]*)>([^<]*)<\/a>/g)].map((match) => ({
+      attrs: match[1],
+      label: match[2],
+    }));
+    expect(segments.map((segment) => segment.label)).toEqual(['Register', 'A2J', 'Audit']);
+    expect(segments.map((segment) => segment.attrs.match(/href="([^"]+)"/)?.[1])).toEqual([
+      'https://policai.org',
+      'https://a2j.policai.org',
+      'https://audit.policai.org',
+    ]);
+    expect(segments.filter((segment) => segment.attrs.includes('aria-current="true"'))).toHaveLength(1);
+    expect(segments[2].attrs).toContain('aria-current="true"');
+    expect(sidebar.indexOf('aria-label="Policai sites"')).toBeLessThan(
+      sidebar.indexOf('aria-label="Primary"'),
+    );
+  });
+
+  it('drops the outbound register links from the sidebar', () => {
+    const sidebar = html.slice(html.indexOf('class="app-sidebar"'), html.indexOf('</aside>'));
+    expect(sidebar).not.toContain('Public Register');
+    expect(sidebar).not.toContain('Rule Finder');
+    expect(sidebar).not.toContain('Clause Search');
+    expect(sidebar).not.toContain('target="_blank"');
   });
 });

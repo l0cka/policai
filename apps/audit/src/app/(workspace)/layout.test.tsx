@@ -10,12 +10,14 @@ describe('workspace shell', () => {
     </WorkspaceLayout>,
   );
 
-  it('renders the sidebar with workspace navigation, the register link and sign-out', () => {
+  it('renders the sidebar with the site switcher, workspace navigation and sign-out', () => {
     expect(html).toContain('aria-label="Workspace"');
     const assessmentsLink = [...html.matchAll(/<a [^>]*>Assessments<\/a>/g)].map((match) => match[0]);
     expect(assessmentsLink.length).toBeGreaterThan(0);
     for (const tag of assessmentsLink) expect(tag).toContain('aria-current="page"');
-    expect(html).toContain('href="https://policai.org"');
+    expect(html).toMatch(/<nav aria-label="Policai sites"[^>]*>.*aria-current="true"[^>]*>Audit<\/a>/);
+    expect(html).not.toContain('Policai register');
+    expect(html).not.toContain('Clause search');
     expect(html).toMatch(/<form action="\/api\/auth\/logout" method="POST"><button type="submit"[^>]*>Sign out<\/button>/);
   });
 
