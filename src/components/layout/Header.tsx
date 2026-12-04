@@ -1,11 +1,12 @@
 'use client';
 
-import { Fragment, useState, useRef, useEffect, useSyncExternalStore, type FocusEvent } from 'react';
+import { useState, useRef, useEffect, useId, useSyncExternalStore, type FocusEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PolicaiLogo } from '@/components/layout/PolicaiLogo';
+import { SiteSwitcher } from '@/components/layout/SiteSwitcher';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import {
   collectionStatusLabel,
@@ -14,15 +15,17 @@ import {
   isCollectionStale,
   type CollectionStrip,
 } from '@/lib/collection-strip';
-import { A2J_URL, ABOUT_SECTION, PRIMARY_SECTIONS, isSectionActive, type NavSection } from '@/lib/site-nav';
+import { METHODOLOGY_LINK, NAV_GROUPS, SOURCE_STATUS_HREF, linkCurrent, type NavGroup } from '@/lib/site-nav';
 
-const navItemClass = (active: boolean, sub = false) =>
+type HeaderProps = CollectionStrip & { recordCount?: number };
+
+const navItemClass = (current: boolean, sub = false) =>
   cn(
-    'flex min-h-9 items-center gap-1.5 rounded-md px-2.5 text-[13px] transition-colors duration-[var(--dur-fast)] pointer-coarse:min-h-11',
-    sub ? 'pl-6 font-normal' : 'font-medium',
-    active
+    'flex min-h-[34px] items-center justify-between gap-2 rounded-md px-2.5 text-[13px] transition-colors duration-[var(--dur-fast)] pointer-coarse:min-h-11',
+    sub ? 'pl-[22px] font-normal' : 'font-medium',
+    current
       ? 'bg-foreground/[0.07] text-foreground'
-      : 'text-foreground/70 hover:bg-foreground/[0.04] hover:text-foreground',
+      : 'text-foreground/75 hover:bg-foreground/[0.04] hover:text-foreground',
   );
 
 function subscribeToReturn(onChange: () => void) {
@@ -30,57 +33,128 @@ function subscribeToReturn(onChange: () => void) {
   return () => document.removeEventListener('visibilitychange', onChange);
 }
 
-function SourceStatusLink({
-  status,
-  stale,
-  onNavigate,
-  labelled = false,
-  className,
-}: {
-  status: CollectionStrip;
-  stale: boolean;
-  onNavigate?: () => void;
-  labelled?: boolean;
-  className?: string;
-}) {
+function statusDescription(status: CollectionStrip, stale: boolean) {
   const { collectedAt, collectionHealth, successfulSourceCount, dueSourceCount } = status;
-  const healthy = collectionHealth === 'healthy';
-  const tone = collectionTone(status, stale);
-  const reach = healthy
-    ? `All ${dueSourceCount} due sources reached`
-    : `${successfulSourceCount}/${dueSourceCount} due sources reached`;
+  const reach =
+    collectionHealth === 'healthy'
+      ? `All ${dueSourceCount} due sources reached`
+      : `${successfulSourceCount}/${dueSourceCount} due sources reached`;
   const collected = formatCollectedAt(collectedAt);
   const label = collectionStatusLabel(status, stale);
   const spoken = stale ? [label, reach] : [label, reach, collected];
+  return {
+    label,
+    tone: collectionTone(status, stale),
+    title: `${collected}. ${reach}.`,
+    ariaLabel: `Source status: ${spoken.join('. ').toLowerCase()}.`,
+  };
+}
+
+const toneText = {
+  calm: 'text-[var(--trust)]',
+  quiet: 'text-muted-foreground',
+  caution: 'text-[var(--caution)]',
+} as const;
+
+function SourceStatusBarLink({ status, stale }: { status: CollectionStrip; stale: boolean }) {
+  const { label, tone, title, ariaLabel } = statusDescription(status, stale);
   return (
     <Link
-      href="/status"
-      onClick={onNavigate}
-      title={`${collected}. ${reach}.`}
-      aria-label={`Source status: ${spoken.join('. ').toLowerCase()}.`}
+      href={SOURCE_STATUS_HREF}
+      title={title}
+      aria-label={ariaLabel}
       className={cn(
-        'inline-flex items-center gap-2 text-xs font-medium transition-opacity hover:opacity-75',
-        tone === 'calm' && 'text-[var(--trust)]',
-        tone === 'quiet' && 'text-muted-foreground',
-        tone === 'caution' && 'text-[var(--caution)]',
-        className,
+        'inline-flex min-h-11 items-center gap-2 text-xs font-medium transition-opacity hover:opacity-75 max-sm:min-w-11 max-sm:justify-center',
+        toneText[tone],
       )}
     >
       <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-current" />
-      <span
-        className={cn(
-          !labelled && (tone === 'caution' ? 'max-sm:max-w-[7.5rem] max-sm:leading-tight' : 'max-sm:sr-only'),
-        )}
-      >
+      <span className={tone === 'caution' ? 'max-sm:max-w-[7.5rem] max-sm:leading-tight' : 'max-sm:sr-only'}>
         {label}
       </span>
     </Link>
   );
 }
 
-export function Header(status: CollectionStrip) {
+function SourceStatusItem({
+  status,
+  stale,
+  pathname,
+  onNavigate,
+}: {
+  status: CollectionStrip;
+  stale: boolean;
+  pathname: string;
+  onNavigate?: () => void;
+}) {
+  const { label, tone, title, ariaLabel } = statusDescription(status, stale);
+  const current = linkCurrent(SOURCE_STATUS_HREF, pathname);
+  return (
+    <Link
+      href={SOURCE_STATUS_HREF}
+      onClick={onNavigate}
+      title={title}
+      aria-label={ariaLabel}
+      aria-current={current}
+      className={cn(navItemClass(Boolean(current)), 'justify-start py-1.5')}
+    >
+      <span aria-hidden="true" className={cn('h-2 w-2 shrink-0 rounded-full bg-current', toneText[tone])} />
+      <span className="flex flex-col">
+        Source status
+        {tone === 'caution' ? (
+          <span className={cn('text-xs font-normal leading-4', toneText.caution)}>{label}</span>
+        ) : null}
+      </span>
+    </Link>
+  );
+}
+
+function NavGroups({
+  groups,
+  pathname,
+  recordCount,
+  idPrefix,
+  onNavigate,
+}: {
+  groups: readonly NavGroup[];
+  pathname: string;
+  recordCount?: number;
+  idPrefix: string;
+  onNavigate?: () => void;
+}) {
+  return groups.map((group, index) => {
+    const labelId = `${idPrefix}-${index}`;
+    return (
+      <div key={group.label} role="group" aria-labelledby={labelId} className={cn('flex flex-col gap-px', index > 0 && 'mt-1.5')}>
+        <p id={labelId} className="flex h-[26px] items-center px-2.5 text-xs text-muted-foreground">
+          {group.label}
+        </p>
+        {group.links.map((link) => {
+          const current = linkCurrent(link.href, pathname);
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={onNavigate}
+              aria-current={current}
+              className={navItemClass(Boolean(current), true)}
+            >
+              {link.label}
+              {link.href === '/' && recordCount !== undefined ? (
+                <span className="text-xs tabular-nums text-muted-foreground">{recordCount}</span>
+              ) : null}
+            </Link>
+          );
+        })}
+      </div>
+    );
+  });
+}
+
+export function Header({ recordCount, ...status }: HeaderProps) {
   const { collectedAt, renderedAt } = status;
   const pathname = usePathname();
+  const groupId = useId();
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const stale = useSyncExternalStore(
@@ -100,7 +174,6 @@ export function Header(status: CollectionStrip) {
     return () => document.removeEventListener('keydown', handleEscape);
   }, [mobileOpen]);
 
-  const aboutActive = isSectionActive(ABOUT_SECTION, pathname);
   const closeMobile = () => setMobileOpen(false);
 
   const closeOnFocusLeave = (event: FocusEvent<HTMLElement>) => {
@@ -110,66 +183,36 @@ export function Header(status: CollectionStrip) {
     closeMobile();
   };
 
-  const sectionLinks = (section: NavSection, onNavigate?: () => void) => {
-    const views = section.views.filter((view) => view.href !== section.href);
-    const onView = views.some((view) => view.href === pathname);
-    const current = isSectionActive(section, pathname) && !onView;
-    return (
-      <Fragment key={section.href}>
-        <Link
-          href={section.href}
-          onClick={onNavigate}
-          aria-current={current ? 'page' : undefined}
-          className={navItemClass(current)}
-        >
-          {section.label}
-        </Link>
-        {views.length > 0 && (
-          <div className="flex flex-col gap-px">
-            {views.map((view) => (
-              <Link
-                key={view.href}
-                href={view.href}
-                onClick={onNavigate}
-                aria-current={view.href === pathname ? 'page' : undefined}
-                className={navItemClass(view.href === pathname, true)}
-              >
-                {view.label}
-              </Link>
-            ))}
-          </div>
-        )}
-      </Fragment>
-    );
-  };
-
-  const a2jLink = (onNavigate?: () => void) => (
-    <a href={A2J_URL} onClick={onNavigate} className={navItemClass(false)}>
-      A2J
-      <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 opacity-55" />
-    </a>
+  const methodologyCurrent = linkCurrent(METHODOLOGY_LINK.href, pathname);
+  const aboutLinks = (onNavigate?: () => void) => (
+    <>
+      <SourceStatusItem status={status} stale={stale} pathname={pathname} onNavigate={onNavigate} />
+      <Link
+        href={METHODOLOGY_LINK.href}
+        onClick={onNavigate}
+        aria-current={methodologyCurrent}
+        className={navItemClass(Boolean(methodologyCurrent))}
+      >
+        {METHODOLOGY_LINK.label}
+      </Link>
+    </>
   );
 
   return (
     <>
-      <aside aria-label="Site" data-print-hidden className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col gap-4 overflow-y-auto bg-chrome p-3 lg:flex">
+      <aside aria-label="Site" data-print-hidden className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col gap-3.5 overflow-y-auto bg-chrome p-3 lg:flex">
         <Link href="/" aria-label="Policai home" className="flex min-h-9 items-center px-2.5">
           <PolicaiLogo iconClassName="h-5 w-5" textClassName="text-[1.0625rem] font-semibold tracking-[-0.02em]" />
         </Link>
-        <nav aria-label="Primary" className="flex flex-col gap-px">
-          {PRIMARY_SECTIONS.map((section) => sectionLinks(section))}
+        <SiteSwitcher />
+        <nav aria-label="Primary" className="flex flex-col">
+          <NavGroups groups={NAV_GROUPS} pathname={pathname} recordCount={recordCount} idPrefix={`${groupId}-side`} />
         </nav>
         <div className="mt-auto flex flex-col gap-px">
-          <Link
-            href={ABOUT_SECTION.href}
-            aria-current={aboutActive ? 'page' : undefined}
-            className={navItemClass(aboutActive)}
-          >
-            {ABOUT_SECTION.label}
-          </Link>
-          {a2jLink()}
-          <div className="mt-2 flex flex-col gap-2 border-t border-border px-2.5 pt-2">
-            <SourceStatusLink status={status} stale={stale} labelled className="min-h-9 pointer-coarse:min-h-11" />
+          <nav aria-label="About Policai" className="flex flex-col gap-px">
+            {aboutLinks()}
+          </nav>
+          <div className="mt-2 border-t border-border px-2.5 pt-2">
             <ThemeToggle label="Colour theme, header" size="compact" className="self-start" />
           </div>
         </div>
@@ -184,11 +227,7 @@ export function Header(status: CollectionStrip) {
             <PolicaiLogo iconClassName="h-5 w-5" textClassName="text-[1.0625rem] font-semibold tracking-[-0.02em]" />
           </Link>
           <div className="ml-auto flex h-full items-center gap-2">
-            <SourceStatusLink
-              status={status}
-              stale={stale}
-              className="min-h-11 max-sm:min-w-11 max-sm:justify-center"
-            />
+            <SourceStatusBarLink status={status} stale={stale} />
             <button
               type="button"
               className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-foreground transition-colors hover:bg-foreground/[0.06]"
@@ -207,16 +246,21 @@ export function Header(status: CollectionStrip) {
           <div
             id="mobile-navigation"
             onBlur={closeOnFocusLeave}
-            className="dropdown-in absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-border bg-popover shadow-[var(--shadow-lift)]"
+            className="dropdown-in absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-border bg-popover p-2 shadow-[var(--shadow-lift)]"
           >
-            <nav aria-label="Mobile" className="flex flex-col gap-px p-2">
-              {PRIMARY_SECTIONS.map((section) => sectionLinks(section, closeMobile))}
+            <SiteSwitcher className="mx-0.5 mb-2 mt-1" />
+            <nav aria-label="Mobile" className="flex flex-col gap-px">
+              <NavGroups
+                groups={NAV_GROUPS}
+                pathname={pathname}
+                recordCount={recordCount}
+                idPrefix={`${groupId}-menu`}
+                onNavigate={closeMobile}
+              />
               <div className="my-2 border-t border-border" />
-              {sectionLinks(ABOUT_SECTION, closeMobile)}
-              {a2jLink(closeMobile)}
+              {aboutLinks(closeMobile)}
               <div className="my-2 border-t border-border" />
               <div className="flex flex-col gap-1 px-2.5 pb-2">
-                <SourceStatusLink status={status} stale={stale} onNavigate={closeMobile} labelled className="min-h-11" />
                 <span className="text-xs text-muted-foreground">{formatCollectedAt(collectedAt)}</span>
                 <ThemeToggle label="Colour theme, menu" className="mt-2 self-start" />
               </div>

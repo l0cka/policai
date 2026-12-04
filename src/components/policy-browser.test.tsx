@@ -234,7 +234,7 @@ describe('Editorial register', () => {
       policyId, policyTitle, dateType, date, precision,
       label: { effective: 'Takes effect', consultation_closed: 'Consultation closes', commenced: 'Commences' }[dateType],
       jurisdiction: 'federal' as const, type: 'guideline' as const, status: 'active' as const,
-      sourceUrl: 'https://example.gov.au/policy',
+      reviewDue: false, sourceUrl: 'https://example.gov.au/policy',
     });
     render(
       <PolicyBrowser
@@ -259,6 +259,26 @@ describe('Editorial register', () => {
   it('omits the upcoming panel when nothing is scheduled', () => {
     render(<PolicyBrowser {...props} today="2026-09-23" upcomingDates={[]} />);
     expect(screen.queryByRole('heading', { name: 'Coming up' })).not.toBeInTheDocument();
+  });
+
+  it('puts one deadline line above the list on phones when a deadline falls within 14 days', () => {
+    const deadline = {
+      policyId: 'record-1', policyTitle: 'NSW guidance', dateType: 'consultation_closed' as const,
+      date: '2026-09-29', precision: 'day' as const, label: 'Consultation closes',
+      jurisdiction: 'nsw' as const, type: 'guideline' as const, status: 'proposed' as const,
+      reviewDue: false, sourceUrl: 'https://example.gov.au/policy',
+    };
+    const { container } = render(<PolicyBrowser {...props} today="2026-09-23" dueSoon={{ count: 2, first: deadline }} />);
+    const strip = screen.getByRole('link', { name: /2 deadlines within 14 days/ });
+    expect(strip).toHaveTextContent('2 deadlines within 14 days first 29 Sep 2026View');
+    expect(strip).toHaveAttribute('href', '/this-week#coming-up');
+    expect(strip).toHaveClass('lg:hidden');
+    expect(container.querySelector('.editorial-register')?.firstElementChild).toBe(strip);
+  });
+
+  it('shows no deadline line when no deadline falls within 14 days', () => {
+    render(<PolicyBrowser {...props} today="2026-09-23" dueSoon={null} />);
+    expect(screen.queryByRole('link', { name: /within 14 days/ })).not.toBeInTheDocument();
   });
 
   it('places the server-rendered deadlines rail in the register overview', () => {

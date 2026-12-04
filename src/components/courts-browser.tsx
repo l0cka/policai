@@ -3,11 +3,7 @@
 import { useSyncExternalStore, useMemo, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { CourtRequirementsList } from "./court-requirements-list";
-import {
-	ExternalLink,
-	ChevronDown,
-	ChevronRight,
-} from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import {
 	JURISDICTION_NAMES,
 	getJurisdictionName,
@@ -23,10 +19,11 @@ import { auDate } from "@/lib/au-date";
 import { formatPolicyDate } from "@/lib/format-policy-date";
 import { AUDIT_CTA_ENABLED, AUDIT_URL } from "@/lib/site-nav";
 import { jurisdictionAccent } from "@/lib/jurisdiction-accent";
-import { cn } from "@/lib/utils";
 import type { CourtAnalysisLink } from "@/lib/court-cross-links";
 import type { RelatedInstrument } from "@/lib/related-policies";
-import { isInEffectActive, StatusPill, SourceState } from "@/components/policy-indicators";
+import { isInEffectActive, StatusDot, StatusPill, SourceState } from "@/components/policy-indicators";
+import { ListRow, reviewLabel } from "@/components/list-row";
+import { precisionDateTime } from "@/lib/this-week";
 import { MetricStrip, PageIntro } from "@/components/layout";
 import { NoResultsState } from "@/components/ui/empty-state";
 import { FilterBar, FilterSearch, FilterSelect } from "@/components/filter-bar";
@@ -371,52 +368,31 @@ export function CourtsBrowser({
 								const noteRelated = relatedByPolicy[note.id] ?? [];
 								const noteAnalyses = analysesByPolicy[note.id] ?? [];
 								return (
-									<div
+									<ListRow
 										key={note.id}
-										className={cn(
-											"group/court content-auto border-b border-[var(--rule-hair)] transition-colors duration-[var(--dur-fast)]",
-											isExpanded ? "bg-[var(--row-hover)]" : "hover:bg-[var(--row-hover)]",
-										)}
+										marker={<StatusDot status={note.status} dates={note.dates} />}
+										title={note.title}
+										action={{
+											kind: "disclosure",
+											id: `court-toggle-${note.id}`,
+											controls: `court-panel-${note.id}`,
+											expanded: isExpanded,
+											onToggle: () => updateCourtUrl({ expanded: isExpanded ? null : note.id }),
+										}}
+										review={reviewLabel(note.verification.status)}
+										flags={isInEffectActive(note.status, note.dates) ? null : <StatusPill status={note.status} dates={note.dates} />}
+										summary={note.courtName}
+										kind={instrumentLabel(note)}
+										place={JURISDICTION_NAMES[note.jurisdiction]}
+										date={{
+											label: formatPolicyDate(primaryDate, { short: true }),
+											dateTime: precisionDateTime(primaryDate.date, primaryDate.precision ?? "day"),
+											title: getPolicyDateTypeName(primaryDate.type),
+										}}
 									>
-										<button
-											type="button"
-											id={`court-toggle-${note.id}`}
-											aria-expanded={isExpanded}
-											aria-controls={`court-panel-${note.id}`}
-											onClick={() => updateCourtUrl({ expanded: isExpanded ? null : note.id })}
-											className="grid min-h-11 w-full grid-cols-[1rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 px-4 py-2 text-left sm:px-5 md:grid-cols-[1rem_minmax(0,1fr)_auto_9.5rem]"
-										>
-											{isExpanded ? (
-												<ChevronDown aria-hidden="true" className="h-4 w-4 text-primary" />
-											) : (
-												<ChevronRight aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
-											)}
-											<span className="min-w-0">
-												<span className="block text-[0.8125rem] font-medium leading-5 text-foreground md:truncate">
-													{note.title}
-												</span>
-												<span className="block truncate text-xs leading-5 text-muted-foreground">
-													{note.courtName} · {instrumentLabel(note)}
-												</span>
-											</span>
-											<span className="col-start-2 flex flex-wrap items-center gap-2 md:col-start-auto">
-												{isInEffectActive(note.status, note.dates) ? null : (
-													<StatusPill status={note.status} dates={note.dates} />
-												)}
-												<span className="text-xs tabular-nums text-muted-foreground md:hidden">
-													{getPolicyDateTypeName(primaryDate.type)}{" "}
-													{formatPolicyDate(primaryDate, { short: true })}
-												</span>
-											</span>
-											<span className="hidden text-right text-xs leading-4 tabular-nums text-muted-foreground md:block">
-												{getPolicyDateTypeName(primaryDate.type)}
-												<span className="block text-[0.8125rem] text-foreground/80">{formatPolicyDate(primaryDate, { short: true })}</span>
-											</span>
-										</button>
-
 										<div id={`court-panel-${note.id}`} role="region" aria-labelledby={`court-toggle-${note.id}`} hidden={!isExpanded}>
 										{isExpanded && (
-											<div className="space-y-4 pb-5 pl-11 pr-4 pt-1 sm:pl-12 sm:pr-5">
+											<div className="space-y-4 pb-5 pl-9 pr-4 pt-1 sm:pl-10 sm:pr-5 md:pl-11">
 												{(note.aiSummary || note.description) && (
 													<p className="max-w-[72ch] text-sm leading-6 text-foreground/90">
 														<span className="sr-only">Overview: </span>
@@ -543,7 +519,7 @@ export function CourtsBrowser({
 											</div>
 										)}
 										</div>
-									</div>
+									</ListRow>
 								);
 							})}
 						</div>

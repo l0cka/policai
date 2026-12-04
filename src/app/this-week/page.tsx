@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CalendarClock } from 'lucide-react';
 import { PageIntro } from '@/components/layout';
-import { UpdateFeedRow } from '@/components/update-feed-row';
+import { DOT_TONES, ListRow, RegisterLink, RowDot, SourceLink, reviewLabel } from '@/components/list-row';
+import { StatusDot } from '@/components/policy-indicators';
 import {
   getArticles,
   getCollectionMeta,
@@ -25,19 +25,8 @@ import {
   type UpcomingPolicyDate,
   type WeeklyActivityItem,
 } from '@/lib/this-week';
-import {
-  getDevelopmentStream,
-  getDevelopmentStreamName,
-} from '@/lib/development-streams';
-import { WATCH_SOURCES } from '@/lib/pipeline/sources';
 import { COLLECTION_STALE_MS } from '@/lib/collection-strip';
-import {
-  ARTICLE_TYPE_NAMES,
-  getJurisdictionName,
-  getPolicyStatusName,
-  getPolicyTypeName,
-  isDeadlineDateType,
-} from '@/types';
+import { getJurisdictionName, getPolicyTypeName } from '@/types';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
 import { auDate, sydneyShortDate } from '@/lib/au-date';
 import { sydneyCalendarDate } from '@/lib/calendar-date';
@@ -76,176 +65,86 @@ function formatTimestamp(value: string | null): string | null {
 function ActivityRow({ item }: { item: WeeklyActivityItem }) {
   if (item.kind === 'article') {
     const { article } = item;
-    const citedCount = article.cites.length;
     return (
-      <UpdateFeedRow
-        indicator={{ kind: 'editorial' }}
+      <ListRow
+        marker={<RowDot label="Published analysis" className={DOT_TONES.settled} />}
         title={article.title}
-        href={`/analysis/${article.slug}`}
-        meta={
-          <>
-            <span className="shrink-0 font-medium text-primary lg:hidden">Analysis</span>
-            {citedCount > 0 ? (
-              <>
-                <span aria-hidden="true" className="lg:hidden">
-                  ·
-                </span>
-                <span className="shrink-0">
-                  Cites {citedCount} {citedCount === 1 ? 'instrument' : 'instruments'}
-                </span>
-              </>
-            ) : null}
-          </>
-        }
+        action={{ kind: 'link', href: `/analysis/${article.slug}` }}
+        review={null}
         summary={article.summary}
-        badge={ARTICLE_TYPE_NAMES[article.type]}
-        badgeTone="editorial"
-        secondaryColumn="Analysis"
-        dateLabel={formatPolicyDate(
-          { type: 'published', date: article.publishedAt, precision: 'day' },
-          { short: true },
-        )}
-        dateTime={article.publishedAt}
+        kind="Analysis"
+        date={{
+          label: formatPolicyDate({ type: 'published', date: article.publishedAt, precision: 'day' }, { short: true }),
+          dateTime: article.publishedAt,
+        }}
       />
     );
   }
 
   if (item.kind === 'legislation') {
     const { entry } = item;
-    const jurisdictionLabel = getJurisdictionName(entry.record.jurisdiction);
     return (
-      <UpdateFeedRow
-        indicator={{ kind: 'jurisdiction', jurisdiction: entry.record.jurisdiction }}
+      <ListRow
+        marker={<StatusDot status={entry.record.status} dates={entry.record.dates} />}
         title={entry.record.title}
-        href={`/policies/${entry.record.id}`}
-        meta={
-          <>
-            <span className="shrink-0 text-foreground">{entry.label}</span>
-            {entry.detail ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{entry.detail}</span>
-              </>
-            ) : null}
-            <span aria-hidden="true" className="lg:hidden">
-              ·
-            </span>
-            <span className="lg:hidden">{jurisdictionLabel}</span>
-            <span aria-hidden="true">·</span>
-            <a
-              href={entry.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
-            >
-              Source
-              <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-            </a>
-          </>
-        }
-        badge={getPolicyTypeName(entry.record.type)}
-        badgeTone="default"
-        secondaryColumn={jurisdictionLabel}
-        dateLabel={formatPolicyDate(
-          { type: 'published', date: entry.date, precision: entry.precision },
-          { short: true },
-        )}
-        dateTime={precisionDateTime(entry.date, entry.precision)}
+        action={{ kind: 'link', href: `/policies/${entry.record.id}` }}
+        review={reviewLabel(entry.record.verification.status)}
+        summary={entry.detail ? `${entry.label}: ${entry.detail}` : entry.label}
+        links={<SourceLink href={entry.sourceUrl} />}
+        kind={getPolicyTypeName(entry.record.type)}
+        place={getJurisdictionName(entry.record.jurisdiction)}
+        date={{
+          label: formatPolicyDate({ type: 'published', date: entry.date, precision: entry.precision }, { short: true }),
+          dateTime: precisionDateTime(entry.date, entry.precision),
+        }}
       />
     );
   }
 
   const { development } = item;
-  const jurisdictionLabel = getJurisdictionName(development.jurisdiction);
-  const stream = getDevelopmentStream(development, WATCH_SOURCES);
   return (
-    <UpdateFeedRow
-      indicator={{ kind: 'jurisdiction', jurisdiction: development.jurisdiction }}
+    <ListRow
+      marker={<RowDot label="Confirmed development" className={DOT_TONES.settled} />}
       title={development.title}
-      href={development.url}
-      external
-      meta={
-        <>
-          <span className="lg:hidden">{jurisdictionLabel}</span>
-          <span aria-hidden="true" className="lg:hidden">
-            ·
-          </span>
-          <span className="xl:shrink-0">{development.sourceName}</span>
-          {development.relatedPolicyId ? (
-            <>
-              <span aria-hidden="true">·</span>
-              <Link
-                href={`/policies/${development.relatedPolicyId}`}
-                className="inline-flex shrink-0 items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
-              >
-                In register
-                <ArrowRight aria-hidden="true" className="h-3 w-3" />
-              </Link>
-            </>
-          ) : null}
-        </>
+      action={{ kind: 'external', href: development.url }}
+      review={reviewLabel(development.verification.status)}
+      summary={development.summary ?? development.sourceName}
+      links={
+        development.relatedPolicyId ? <RegisterLink policyId={development.relatedPolicyId} /> : null
       }
-      summary={development.summary}
-      badge={getDevelopmentStreamName(stream)}
-      badgeTone="trust"
-      secondaryColumn={jurisdictionLabel}
-      dateLabel={sydneyShortDate(development.detectedAt)}
-      dateTime={new Date(development.detectedAt).toISOString()}
+      kind="Development"
+      place={getJurisdictionName(development.jurisdiction)}
+      date={{
+        label: sydneyShortDate(development.detectedAt),
+        dateTime: new Date(development.detectedAt).toISOString(),
+      }}
     />
   );
 }
 
 function UpcomingRow({ item, today }: { item: UpcomingPolicyDate; today: string }) {
-  const jurisdictionLabel = getJurisdictionName(item.jurisdiction);
   const countdown = upcomingDateCountdown(item, today);
-  const urgent = isUrgentCountdown(countdown);
-  const deadline = isDeadlineDateType(item.dateType);
-  const subtextParts = [
-    countdown,
-    item.precision !== 'day' ? 'Exact day not recorded' : null,
-  ].filter(Boolean);
-
   return (
-    <UpdateFeedRow
-      indicator={{ kind: 'jurisdiction', jurisdiction: item.jurisdiction }}
+    <ListRow
+      marker={<StatusDot status={item.status} />}
       title={item.policyTitle}
-      href={`/policies/${item.policyId}`}
-      meta={
-        <>
-          <span>{getPolicyTypeName(item.type)}</span>
-          <span aria-hidden="true">·</span>
-          <span>{getPolicyStatusName(item.status)}</span>
-          <span aria-hidden="true" className="lg:hidden">
-            ·
-          </span>
-          <span className="lg:hidden">{jurisdictionLabel}</span>
-          <span aria-hidden="true">·</span>
-          <a
-            href={item.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Source
-            <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-          </a>
-        </>
+      action={{ kind: 'link', href: `/policies/${item.policyId}` }}
+      review={item.reviewDue ? 'Review due' : null}
+      flags={
+        item.precision !== 'day' ? (
+          <span className="whitespace-nowrap text-xs text-muted-foreground">Exact day not recorded</span>
+        ) : isUrgentCountdown(countdown) ? (
+          <span className="whitespace-nowrap text-xs font-medium text-[var(--caution)]">{countdown}</span>
+        ) : null
       }
-      badge={item.label}
-      badgeTone={deadline && urgent ? 'caution' : 'default'}
-      badgeIcon={<CalendarClock aria-hidden="true" className="h-3 w-3 text-primary" />}
-      secondaryColumn={jurisdictionLabel}
-      dateLabel={formatPolicyDate(
-        {
-          type: item.dateType,
-          date: item.date,
-          precision: item.precision,
-        },
-        { short: true },
-      )}
-      dateTime={precisionDateTime(item.date, item.precision)}
-      dateSubtext={subtextParts.length > 0 ? subtextParts.join(' · ') : undefined}
-      dateSubtextTone={urgent ? 'caution' : 'muted'}
+      summary={getPolicyTypeName(item.type)}
+      links={<SourceLink href={item.sourceUrl} />}
+      kind={item.label}
+      place={getJurisdictionName(item.jurisdiction)}
+      date={{
+        label: formatPolicyDate({ type: item.dateType, date: item.date, precision: item.precision }, { short: true }),
+        dateTime: precisionDateTime(item.date, item.precision),
+      }}
     />
   );
 }
@@ -429,35 +328,31 @@ export default async function ThisWeekPage() {
             ) : null}
           </div>
         )}
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[var(--rule-hair)] px-4 py-3 text-xs text-muted-foreground sm:px-5">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--rule-hair)] px-4 py-3 text-xs text-muted-foreground sm:px-5">
           <Link
             href="/developments"
             className="text-primary underline underline-offset-4 hover:no-underline"
           >
             All developments
           </Link>
-          <span aria-hidden="true">·</span>
           <Link
             href="/developments?view=radar"
             className="text-primary underline underline-offset-4 hover:no-underline"
           >
             Collector radar{radarCount > 0 ? ` (${radarCount})` : ''}
           </Link>
-          <span aria-hidden="true">·</span>
           <Link
             href="/legislation"
             className="text-primary underline underline-offset-4 hover:no-underline"
           >
             Legislation tracker
           </Link>
-          <span aria-hidden="true">·</span>
           <Link
             href="/analysis"
             className="text-primary underline underline-offset-4 hover:no-underline"
           >
             Analysis
           </Link>
-          <span aria-hidden="true">·</span>
           <a
             href="/feed.xml"
             className="text-primary underline underline-offset-4 hover:no-underline"

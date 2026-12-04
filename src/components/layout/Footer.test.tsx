@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { Footer } from './Footer';
 
-it('lists every page under its section, with the utilities moved out of the header', () => {
+it('lists every page under its group below 1024px, with the utilities the sidebar lacks', () => {
   render(<Footer collectedAt="2026-10-16T19:35:00.990Z" />);
   const footer = screen.getByRole('navigation', { name: 'Footer' });
   for (const [name, href] of [
@@ -28,6 +28,18 @@ it('lists every page under its section, with the utilities moved out of the head
     expect(within(footer).getByRole('link', { name })).toHaveAttribute('href', href);
   }
   expect(screen.getByRole('radiogroup', { name: 'Colour theme' })).toBeInTheDocument();
+});
+
+it('keeps only the links the sidebar lacks from 1024px', () => {
+  render(<Footer collectedAt="2026-10-16T19:35:00.990Z" />);
+  const footer = screen.getByRole('navigation', { name: 'Footer' });
+  const shownOnDesktop = within(footer)
+    .getAllByRole('link')
+    .filter((link) => !link.className.includes('lg:hidden') && !link.parentElement?.className.includes('lg:hidden'))
+    .map((link) => link.textContent);
+  expect(shownOnDesktop).toEqual(['RSS', 'Refusing sites', 'Reuse terms', 'API', 'GitHub', 'Feedback']);
+  expect(within(footer).getByText('Register').parentElement).toHaveClass('lg:hidden');
+  expect(within(footer).getByText('Collections').parentElement).toHaveClass('lg:hidden');
 });
 
 it('says when the data was last collected, in Sydney time', () => {

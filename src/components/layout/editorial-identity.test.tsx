@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PolicaiLogo } from './PolicaiLogo';
 import { Header } from './Header';
 const pathname = vi.hoisted(() => ({ current: '/' }));
@@ -14,11 +14,18 @@ function renderHeader(path = '/') {
       successfulSourceCount={10}
       dueSourceCount={10}
       renderedAt="2026-09-21T03:00:00Z"
+      recordCount={104}
     />,
   );
 }
 
 describe('Editorial identity and navigation', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-09-21T05:00:00Z'));
+  });
+  afterEach(() => vi.useRealTimers());
+
   it('links collection freshness to Source status, separately from record verification', () => {
     renderHeader();
     const sidebar = screen.getByRole('complementary', { name: 'Site' });
@@ -34,76 +41,110 @@ describe('Editorial identity and navigation', () => {
     expect(screen.getByText('policai')).toBeInTheDocument();
   });
 
-  it('lists the five sections in the sidebar, each with its other views under it, and no dropdown', () => {
+  it('names every page in the sidebar under plain group labels, with no dropdown', () => {
     renderHeader();
     const primary = screen.getByRole('navigation', { name: 'Primary' });
-    expect(within(primary).getAllByRole('link').map((link) => link.textContent)).toEqual([
-      'Register',
-      'Timeline',
-      'Coverage map',
-      'Rule finder',
-      'Clause search',
-      'Following',
-      'Updates',
-      'Developments',
-      'Legislation',
-      'Courts',
-      'Analysis',
+    const groups = within(primary).getAllByRole('group');
+    expect(groups.map((group) => within(group).getAllByRole('link').map((link) => link.textContent))).toEqual([
+      ['Records104', 'Timeline', 'Coverage map', 'Rule finder', 'Clause search', 'Following'],
+      ['This week', 'Developments'],
+      ['Legislation', 'Courts', 'Analysis'],
     ]);
+    expect(groups.map((group) => group.getAttribute('aria-labelledby')).map((id) => document.getElementById(id!)?.textContent)).toEqual([
+      'Register',
+      'Updates',
+      'Collections',
+    ]);
+    expect(within(primary).queryByRole('link', { name: 'Register' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Explore' })).not.toBeInTheDocument();
+    const about = screen.getByRole('navigation', { name: 'About Policai' });
+    expect(within(about).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/status', '/methodology']);
+  });
+
+  it('puts the site switcher under the wordmark, marking this site and linking the other two', () => {
+    renderHeader();
+    const sidebar = screen.getByRole('complementary', { name: 'Site' });
+    const sites = within(sidebar).getByRole('navigation', { name: 'Policai sites' });
+    const links = within(sites).getAllByRole('link');
+    expect(links.map((link) => [link.textContent, link.getAttribute('href'), link.getAttribute('aria-current')])).toEqual([
+      ['Register', 'https://policai.org', 'true'],
+      ['A2J', 'https://a2j.policai.org', null],
+      ['Audit', 'https://audit.policai.org', null],
+    ]);
+    const wordmark = within(sidebar).getByRole('link', { name: 'Policai home' });
+    expect(wordmark.nextElementSibling).toBe(sites);
+    for (const link of links) expect(link).toHaveClass('h-[30px]', 'pointer-coarse:h-11', 'rounded-md', 'font-medium');
+    expect(sites).toHaveClass('grid-cols-3', 'rounded-lg', 'p-0.5', 'bg-border');
+    expect(within(sidebar).getAllByRole('link', { name: /A2J|Policai register/ })).toEqual([links[1]]);
   });
 
   it.each([
-    ['/', 'Register'],
-    ['/policies/some-record', 'Register'],
-    ['/timeline', 'Timeline'],
-    ['/coverage', 'Coverage map'],
-    ['/search', 'Clause search'],
-    ['/following', 'Following'],
-    ['/this-week', 'Updates'],
-    ['/developments', 'Developments'],
-    ['/legislation', 'Legislation'],
-    ['/courts', 'Courts'],
-    ['/analysis/some-piece', 'Analysis'],
-    ['/methodology', 'About'],
-    ['/status', 'About'],
-    ['/status/refusals', 'About'],
-    ['/status/reuse', 'About'],
-  ])('marks %s as %s in the sidebar', (path, section) => {
+    ['/', 'Records', 'page'],
+    ['/policies/some-record', 'Records', 'true'],
+    ['/timeline', 'Timeline', 'page'],
+    ['/coverage', 'Coverage map', 'page'],
+    ['/search', 'Clause search', 'page'],
+    ['/following', 'Following', 'page'],
+    ['/this-week', 'This week', 'page'],
+    ['/developments', 'Developments', 'page'],
+    ['/legislation', 'Legislation', 'page'],
+    ['/courts', 'Courts', 'page'],
+    ['/analysis/some-piece', 'Analysis', 'true'],
+    ['/methodology', 'Methodology', 'page'],
+    ['/status', 'Source status', 'page'],
+    ['/status/refusals', 'Source status', 'true'],
+    ['/status/reuse', 'Source status', 'true'],
+  ])('marks %s as %s in the sidebar', (path, name, current) => {
     renderHeader(path);
-    const current = screen
+    const sidebar = screen.getByRole('complementary', { name: 'Site' });
+    const marked = within(sidebar)
       .getAllByRole('link')
-      .filter((link) => link.getAttribute('aria-current') === 'page')
-      .map((link) => link.textContent);
-    expect(current).toEqual([section]);
+      .filter((link) => link.hasAttribute('aria-current') && !link.closest('nav[aria-label="Policai sites"]'));
+    expect(marked.map((link) => [link.textContent?.replace(/\d+$/, ''), link.getAttribute('aria-current')])).toEqual([[name, current]]);
   });
 
-  it('lists every section in the mobile menu and returns focus on Escape', () => {
+  it('shows the source status label in the sidebar only when it needs attention', () => {
+    renderHeader();
+    const sidebar = () => screen.getByRole('complementary', { name: 'Site' });
+    expect(within(sidebar()).getByRole('link', { name: /^Source status:/ })).toHaveTextContent(/^Source status$/);
+    cleanup();
+    vi.setSystemTime(new Date('2026-09-25T05:00:00Z'));
+    renderHeader();
+    expect(within(sidebar()).getByRole('link', { name: /^Source status:/ })).toHaveTextContent(
+      /^Source statusLast collected 21 Sept? 2026$/,
+    );
+  });
+
+  it('opens the menu on the site switcher and the same named pages, and returns focus on Escape', () => {
     renderHeader();
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const menu = document.getElementById('mobile-navigation')!;
+    const sites = within(menu).getByRole('navigation', { name: 'Policai sites' });
+    expect(menu.firstElementChild).toBe(sites);
     const mobile = screen.getByRole('navigation', { name: 'Mobile' });
     for (const [name, href] of [
-      ['Register', '/'],
-      ['Updates', '/this-week'],
+      ['Records', '/'],
+      ['This week', '/this-week'],
+      ['Developments', '/developments'],
       ['Legislation', '/legislation'],
       ['Courts', '/courts'],
       ['Analysis', '/analysis'],
-      ['About', '/methodology'],
-      ['A2J', 'https://a2j.policai.org'],
+      ['Methodology', '/methodology'],
     ]) {
-      expect(within(mobile).getByRole('link', { name })).toHaveAttribute('href', href);
+      expect(within(mobile).getByRole('link', { name: new RegExp(`^${name}`) })).toHaveAttribute('href', href);
     }
     expect(within(mobile).getByRole('link', { name: /^Source status:/ })).toHaveAttribute('href', '/status');
+    expect(within(mobile).queryByRole('link', { name: 'A2J' })).not.toBeInTheDocument();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('navigation', { name: 'Mobile' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus();
   });
 
-  it('lists each section\'s other views under it in the mobile menu', () => {
+  it('lists the sidebar pages in the same order in the mobile menu and marks the current one', () => {
     renderHeader('/timeline');
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const mobile = screen.getByRole('navigation', { name: 'Mobile' });
-    expect(within(mobile).getAllByRole('link').map((link) => link.getAttribute('href')).slice(0, 15)).toEqual([
+    expect(within(mobile).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
       '/',
       '/timeline',
       '/coverage',
@@ -115,10 +156,8 @@ describe('Editorial identity and navigation', () => {
       '/legislation',
       '/courts',
       '/analysis',
-      '/methodology',
       '/status',
-      '/status/refusals',
-      '/status/reuse',
+      '/methodology',
     ]);
     expect(
       within(mobile)
@@ -126,18 +165,6 @@ describe('Editorial identity and navigation', () => {
         .filter((link) => link.getAttribute('aria-current') === 'page')
         .map((link) => link.textContent),
     ).toEqual(['Timeline']);
-  });
-
-  it('marks the section itself in the mobile menu on a page that is not one of its views', () => {
-    renderHeader('/policies/some-record');
-    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
-    const mobile = screen.getByRole('navigation', { name: 'Mobile' });
-    expect(
-      within(mobile)
-        .getAllByRole('link')
-        .filter((link) => link.getAttribute('aria-current') === 'page')
-        .map((link) => link.textContent),
-    ).toEqual(['Register']);
   });
 
   it('offers the colour theme in the header and in the open mobile menu, each under its own name', () => {
@@ -170,8 +197,9 @@ describe('Editorial identity and navigation', () => {
     const bar = screen.getByRole('banner');
     expect(within(bar).getByRole('link', { name: /^Source status:/ })).toHaveClass('min-h-11');
     const sidebar = screen.getByRole('complementary', { name: 'Site' });
+    const sites = within(sidebar).getByRole('navigation', { name: 'Policai sites' });
     for (const link of within(sidebar).getAllByRole('link').filter((item) => item.textContent !== 'policai')) {
-      expect(link).toHaveClass('pointer-coarse:min-h-11');
+      expect(link).toHaveClass(sites.contains(link) ? 'pointer-coarse:h-11' : 'pointer-coarse:min-h-11');
     }
   });
 
@@ -180,7 +208,7 @@ describe('Editorial identity and navigation', () => {
     const toggle = screen.getByRole('button', { name: 'Open menu' });
     fireEvent.click(toggle);
     const mobile = screen.getByRole('navigation', { name: 'Mobile' });
-    const register = within(mobile).getByRole('link', { name: 'Register' });
+    const register = within(mobile).getByRole('link', { name: /^Records/ });
     fireEvent.blur(register, { relatedTarget: toggle });
     expect(screen.getByRole('navigation', { name: 'Mobile' })).toBeInTheDocument();
     fireEvent.blur(register, { relatedTarget: document.body });
