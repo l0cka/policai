@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, useId, type ReactNode } from 'react';
 import {
   ArrowRight,
   Check,
@@ -23,6 +23,7 @@ import {
   type ShownCourtRequirement,
 } from '@/types';
 import { CopyTextButton } from '@/components/copy-text-button';
+import { TabList, tabPanelId, type TabItem } from '@/components/tab-list';
 import { citeRecord } from '@/lib/cite';
 import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/labels';
 import type { PolicyChunkBundle } from '@/lib/chunks/types';
@@ -45,7 +46,7 @@ import { sydneyShortDate } from '@/lib/au-date';
 
 type TabId = 'overview' | 'requirements' | 'clauses' | 'content';
 
-const tabs: Array<{ id: TabId; label: string }> = [
+const tabs: Array<TabItem<TabId>> = [
   { id: 'overview', label: 'Overview' },
   { id: 'requirements', label: 'Key requirements' },
   { id: 'clauses', label: 'Clauses & sections' },
@@ -272,6 +273,7 @@ export function PolicyDetailTabs({
   sourceReuse?: Extract<SiteReuse, { status: 'stated' }>;
 }) {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const baseId = useId();
   const [highlightedAnchor, setHighlightedAnchor] = useState<string | null>(null);
   const [hydratedBundle, setHydratedBundle] = useState<PolicyChunkBundle | null>(null);
   const resolvedChunkBundle =
@@ -467,34 +469,38 @@ export function PolicyDetailTabs({
           {progress}
 
           <div className="no-scrollbar mt-6 overflow-x-auto border-b border-border">
-            <div className="flex min-w-max gap-6" role="tablist" aria-label="Policy sections">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={cn(
-                    '-mb-px min-h-12 border-b-2 px-1 text-sm font-medium transition-colors',
-                    activeTab === tab.id
-                      ? 'border-primary text-foreground'
-                      : 'border-transparent text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  {tab.label}
-                  {tab.id === 'clauses' && resolvedChunkBundle && resolvedChunkBundle.chunkCount > 0 ? (
-                    <span className="ml-1.5 rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular">
-                      {resolvedChunkBundle.chunkCount}
-                    </span>
-                  ) : null}
-                </button>
-              ))}
-            </div>
+            <TabList
+              baseId={baseId}
+              ariaLabel="Policy sections"
+              items={tabs}
+              activeId={activeTab}
+              onSelect={setActiveTab}
+              className="flex min-w-max gap-6"
+              itemClassName={(selected) =>
+                cn(
+                  '-mb-px min-h-12 border-b-2 px-1 text-sm font-medium transition-colors',
+                  selected
+                    ? 'border-primary text-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground',
+                )
+              }
+              renderCount={(item) =>
+                item.id === 'clauses' && resolvedChunkBundle && resolvedChunkBundle.chunkCount > 0 ? (
+                  <span className="ml-1.5 rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular">
+                    {resolvedChunkBundle.chunkCount}
+                  </span>
+                ) : null
+              }
+            />
           </div>
 
           {activeTab === 'overview' ? (
-            <div className="py-6">
+            <div
+              className="py-6"
+              id={tabPanelId(baseId, activeTab)}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${activeTab}`}
+            >
               {showInlineVerbatim ? (
                 <section aria-labelledby="official-source-text-heading" className="min-w-0">
                   <h2 id="official-source-text-heading" className="section-title mb-3">
@@ -565,7 +571,12 @@ export function PolicyDetailTabs({
           ) : null}
 
           {activeTab === 'requirements' ? (
-            <div className="py-6">
+            <div
+              className="py-6"
+              id={tabPanelId(baseId, activeTab)}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${activeTab}`}
+            >
               <CourtRequirementsList title={policy.title} requirements={courtRequirements} />
               <h2 className="section-title">Editorial summary</h2>
               <ol className="mt-4 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
@@ -582,7 +593,12 @@ export function PolicyDetailTabs({
           ) : null}
 
           {activeTab === 'clauses' ? (
-            <div className="py-6">
+            <div
+              className="py-6"
+              id={tabPanelId(baseId, activeTab)}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${activeTab}`}
+            >
               {resolvedChunkBundle && resolvedChunkBundle.chunks.length > 0 ? (
                 <div className="space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)] px-4 py-3 text-xs text-muted-foreground">
@@ -757,7 +773,12 @@ export function PolicyDetailTabs({
           ) : null}
 
           {activeTab === 'content' ? (
-            <div className="py-6">
+            <div
+              className="py-6"
+              id={tabPanelId(baseId, activeTab)}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${activeTab}`}
+            >
               {verbatimSource ? (
                 <VerbatimOfficialText
                   document={verbatimSource}

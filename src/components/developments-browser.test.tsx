@@ -259,6 +259,50 @@ it('puts the title before the date and type in each row', () => {
   expect(title.compareDocumentPosition(date) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
+it('moves between view tabs with arrows, Home and End and keeps one tab stop', () => {
+  renderBrowser(
+    [verifiedDevelopment('dev-ver-1', 'Confirmed update'), development('dev-radar-1', 'Radar lead')],
+  );
+
+  const confirmedTab = screen.getByRole('tab', { name: /Confirmed/ });
+  const radarTab = screen.getByRole('tab', { name: /Collector radar/ });
+  expect(confirmedTab).toHaveAttribute('tabindex', '0');
+  expect(radarTab).toHaveAttribute('tabindex', '-1');
+
+  fireEvent.keyDown(confirmedTab, { key: 'ArrowRight' });
+  expect(radarTab).toHaveAttribute('aria-selected', 'true');
+  expect(confirmedTab).toHaveAttribute('aria-selected', 'false');
+  expect(confirmedTab).toHaveAttribute('tabindex', '-1');
+  expect(radarTab).toHaveFocus();
+
+  fireEvent.keyDown(radarTab, { key: 'ArrowRight' });
+  expect(confirmedTab).toHaveAttribute('aria-selected', 'true');
+  expect(confirmedTab).toHaveFocus();
+
+  fireEvent.keyDown(confirmedTab, { key: 'End' });
+  expect(radarTab).toHaveAttribute('aria-selected', 'true');
+
+  fireEvent.keyDown(radarTab, { key: 'Home' });
+  expect(confirmedTab).toHaveAttribute('aria-selected', 'true');
+});
+
+it('labels the active panel from the selected tab', () => {
+  renderBrowser(
+    [verifiedDevelopment('dev-ver-1', 'Confirmed update'), development('dev-radar-1', 'Radar lead')],
+  );
+
+  const confirmedTab = screen.getByRole('tab', { name: /Confirmed/ });
+  const panel = screen.getByRole('tabpanel');
+  expect(confirmedTab).toHaveAttribute('aria-controls', panel.id);
+  expect(panel).toHaveAttribute('aria-labelledby', confirmedTab.id);
+
+  fireEvent.click(screen.getByRole('tab', { name: /Collector radar/ }));
+  const radarTab = screen.getByRole('tab', { name: /Collector radar/ });
+  const radarPanel = screen.getByRole('tabpanel');
+  expect(radarTab).toHaveAttribute('aria-controls', radarPanel.id);
+  expect(radarPanel).toHaveAttribute('aria-labelledby', radarTab.id);
+});
+
 it('dates and groups a detection by its Sydney calendar day', () => {
   const lateSeptember = {
     ...development('late-september', 'Late September lead'),

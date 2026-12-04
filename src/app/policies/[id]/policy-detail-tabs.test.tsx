@@ -117,6 +117,45 @@ describe('PolicyDetailTabs site reuse terms', () => {
   });
 });
 
+describe('PolicyDetailTabs tab keyboard pattern', () => {
+  it('moves across the four section tabs with arrows, Home and End and keeps one tab stop', () => {
+    render(<PolicyDetailTabs policy={policy} />);
+    const [overview, requirements, clauses, content] = screen.getAllByRole('tab');
+    expect(
+      [overview, requirements, clauses, content].map((tab) => tab.getAttribute('tabindex')),
+    ).toEqual(['0', '-1', '-1', '-1']);
+
+    fireEvent.keyDown(overview, { key: 'ArrowRight' });
+    expect(requirements).toHaveAttribute('aria-selected', 'true');
+    expect(requirements).toHaveFocus();
+
+    fireEvent.keyDown(requirements, { key: 'End' });
+    expect(content).toHaveAttribute('aria-selected', 'true');
+    expect(content).toHaveFocus();
+
+    fireEvent.keyDown(content, { key: 'Home' });
+    expect(overview).toHaveAttribute('aria-selected', 'true');
+    expect(overview).toHaveFocus();
+
+    fireEvent.keyDown(overview, { key: 'ArrowLeft' });
+    expect(content).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('labels the visible panel from the selected tab', () => {
+    render(<PolicyDetailTabs policy={policy} />);
+    const overview = screen.getByRole('tab', { name: 'Overview' });
+    const panel = screen.getByRole('tabpanel');
+    expect(overview).toHaveAttribute('aria-controls', panel.id);
+    expect(panel).toHaveAttribute('aria-labelledby', overview.id);
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Key requirements' }));
+    const requirements = screen.getByRole('tab', { name: 'Key requirements' });
+    const requirementsPanel = screen.getByRole('tabpanel');
+    expect(requirements).toHaveAttribute('aria-controls', requirementsPanel.id);
+    expect(requirementsPanel).toHaveAttribute('aria-labelledby', requirements.id);
+  });
+});
+
 describe('PolicyDetailTabs related slot', () => {
   it('renders the related node in the summary column', () => {
     render(<PolicyDetailTabs policy={policy} related={<p>related slot</p>} />);

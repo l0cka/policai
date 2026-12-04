@@ -1,11 +1,12 @@
 'use client';
 
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useId } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, CircleAlert } from 'lucide-react';
 import { PageIntro } from '@/components/layout';
 import { FilterBar, FilterSearch, FilterSelect } from '@/components/filter-bar';
 import { DOT_TONES, ListRow, RegisterLink, RowDot, reviewLabel } from '@/components/list-row';
+import { TabList, tabPanelId, type TabItem } from '@/components/tab-list';
 import { formatPolicyDate } from '@/lib/format-policy-date';
 import { precisionDateTime } from '@/lib/this-week';
 import { JURISDICTION_NAMES, getJurisdictionName } from '@/types';
@@ -279,6 +280,11 @@ export function DevelopmentsBrowser({
     setStream('all');
   };
 
+  const baseId = useId();
+  const tabItems: Array<TabItem<DevelopmentView>> = [
+    { id: 'confirmed', label: 'Confirmed' },
+    { id: 'radar', label: 'Collector radar' },
+  ];
   const tabClass = (selected: boolean) =>
     cn(
       'inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2.5 text-[0.8125rem] font-medium transition-colors pointer-coarse:h-11',
@@ -293,36 +299,20 @@ export function DevelopmentsBrowser({
         title="Policy developments"
         meta={`${developments.length} tracked from official sources`}
         actions={
-          <div
+          <TabList
+            baseId={baseId}
+            ariaLabel="Development review status"
+            items={tabItems}
+            activeId={activeTab}
+            onSelect={selectTab}
             className="inline-flex rounded-md border border-border bg-muted/50 p-0.5"
-            role="tablist"
-            aria-label="Development review status"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'confirmed'}
-              onClick={() => selectTab('confirmed')}
-              className={tabClass(activeTab === 'confirmed')}
-            >
-              Confirmed
+            itemClassName={tabClass}
+            renderCount={(item) => (
               <span className="text-xs tabular-nums text-muted-foreground">
-                {confirmed.length}
+                {item.id === 'confirmed' ? confirmed.length : radar.length}
               </span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'radar'}
-              onClick={() => selectTab('radar')}
-              className={tabClass(activeTab === 'radar')}
-            >
-              Collector radar
-              <span className="text-xs tabular-nums text-muted-foreground">
-                {radar.length}
-              </span>
-            </button>
-          </div>
+            )}
+          />
         }
         description={
           <p>
@@ -393,22 +383,24 @@ export function DevelopmentsBrowser({
         </FilterSelect>
       </FilterBar>
 
-      <p className="flex min-h-9 items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-1.5 text-xs leading-5 text-muted-foreground sm:px-5">
-        {activeTab === 'confirmed' ? (
-          <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--trust)]" />
-        ) : (
-          <CircleAlert aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--caution)]" />
-        )}
-        {activeTab === 'confirmed'
-          ? 'Editorially verified against the linked official source. Collector radar leads move here once an editor approves them into the register or timeline.'
-          : 'Detected automatically on official sources and awaiting editorial review. Approved leads move to Confirmed and the register; out-of-scope leads are dismissed. Months newest first; within a month ranked by relevance, then recency.'}
-      </p>
+      <div id={tabPanelId(baseId, activeTab)} role="tabpanel" aria-labelledby={`${baseId}-tab-${activeTab}`}>
+        <p className="flex min-h-9 items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-1.5 text-xs leading-5 text-muted-foreground sm:px-5">
+          {activeTab === 'confirmed' ? (
+            <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--trust)]" />
+          ) : (
+            <CircleAlert aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--caution)]" />
+          )}
+          {activeTab === 'confirmed'
+            ? 'Editorially verified against the linked official source. Collector radar leads move here once an editor approves them into the register or timeline.'
+            : 'Detected automatically on official sources and awaiting editorial review. Approved leads move to Confirmed and the register; out-of-scope leads are dismissed. Months newest first; within a month ranked by relevance, then recency.'}
+        </p>
 
-      <DevelopmentFeed
-        items={filteredItems}
-        streamById={streamById}
-        onReset={filtersActive ? clearFilters : undefined}
-      />
+        <DevelopmentFeed
+          items={filteredItems}
+          streamById={streamById}
+          onReset={filtersActive ? clearFilters : undefined}
+        />
+      </div>
     </div>
   );
 }

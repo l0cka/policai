@@ -1,8 +1,8 @@
 # UI, Design Tokens, and Interactive Views Reference
 
 This reference covers shared design tokens, Policai stylesheet rules, header
-and theme conventions, the `/coverage` map, and `/policies/[id]` related
-instruments. For visual identity see [design-direction.md](./design-direction.md)
+and theme conventions, tab lists, the `/coverage` map, and `/policies/[id]`
+related instruments. For visual identity see [design-direction.md](./design-direction.md)
 and [ui-editorial-index.md](./ui-editorial-index.md); for register and A2J
 research interface contracts see
 [research-interface.md](./research-interface.md).
@@ -103,6 +103,23 @@ variable names, so a real theme name there adds CSS to the build.
   renders the system option because it cannot know the stored choice. Storage
   can be unavailable (private mode, blocked cookies); the choice then applies
   to the current page view only.
+
+## Tab lists
+
+`src/components/tab-list.tsx` (`TabList`, `tabPanelId`, `TabItem`) is the one
+implementation of the ARIA tabs pattern in root Policai. The policy detail
+sections (`src/app/policies/[id]/policy-detail-tabs.tsx`) and the developments
+browser (`src/components/developments-browser.tsx`) render it; both own their
+selection state and their panels, and `TabList` owns the widget:
+`role="tablist"`/`role="tab"` with `aria-selected`, a roving `tabindex` with
+one tab stop, ArrowLeft/ArrowRight that wrap, Home and End, and
+`aria-controls` wiring to a `role="tabpanel"` whose `id` is
+`tabPanelId(baseId, id)` and whose `aria-labelledby` points back at the tab.
+The caller passes a `baseId` from `useId()` so several tab lists can share a
+page. Keyboard selection moves focus to the newly selected tab; the global
+`:focus-visible` ring in `src/app/globals.css` supplies the focus style, so
+the component adds none. Do not hand-roll tablist markup or keyboard
+handling in a page component; extend `TabList` instead.
 
 ## Coverage map
 
