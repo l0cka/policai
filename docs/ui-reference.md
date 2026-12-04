@@ -306,3 +306,24 @@ of `POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES` — and anything else falls back to
 filters" removes all three parameters. `timeline-browser.test.tsx` pins the
 option list, the combined narrowing, the single clear control, URL hydration,
 invalid-value fallback, URL writes and popstate re-sync.
+
+## Developments browser filters
+
+`/developments` (`src/components/developments-browser.tsx`) keeps its whole
+view state in the URL: `?q=` (free-text search over title, summary and source),
+`?jurisdiction=`, `?stream=` and `?view=` (the Confirmed / Collector radar tab),
+so a filtered or tabbed developments log is shareable and survives Back/Forward
+— the same `useSyncExternalStore` pattern as the timeline browser, with the
+snapshot covering both `location.search` and `location.hash` because the page
+also serves `#<id>` deep links from the feeds and articles. A parameter at its
+default is omitted (no `view` on the data-derived default tab, no `q` when the
+search is empty), unrelated query parameters are preserved, and writes retain
+Next.js history state. Incoming `jurisdiction` and `stream` values are validated
+against `JURISDICTION_NAMES` and `DEVELOPMENT_STREAMS`, an unknown `view` falls
+back to the data-derived default, and anything invalid simply renders unfiltered
+rather than sticking a value without a matching option. A `#<id>` hash that
+matches a development overrides the query filters, switches to that item's tab
+and focuses the revealed row (the #937/#938 focus-before-scroll behaviour).
+`developments-browser.test.tsx` pins URL hydration, invalid-value fallback,
+combined filter narrowing, unrelated-parameter preservation, history-state
+retention, Back/Forward re-sync and the default-omitted `view` parameter.

@@ -38,6 +38,129 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
+it('hydrates search, jurisdiction and stream filters from the URL on load', () => {
+  window.history.replaceState(
+    null,
+    '',
+    '/developments?q=senate&jurisdiction=federal&stream=consultation',
+  );
+
+  renderBrowser(
+    [
+      development('dev-a', 'Senate opens inquiry into AI'),
+      development('dev-b', 'Court practice note issued'),
+    ],
+    { 'dev-a': 'consultation', 'dev-b': 'court' },
+  );
+
+  expect(screen.getByLabelText('Search developments')).toHaveValue('senate');
+  expect(screen.getByLabelText('Filter by jurisdiction')).toHaveValue('federal');
+  expect(screen.getByLabelText('Filter by stream')).toHaveValue('consultation');
+  expect(screen.getByText('Senate opens inquiry into AI')).toBeInTheDocument();
+  expect(screen.queryByText('Court practice note issued')).not.toBeInTheDocument();
+  expect(screen.getByText('1 of 2 developments')).toBeInTheDocument();
+});
+
+it('falls back to unfiltered state when URL filter values are unknown', () => {
+  window.history.replaceState(
+    null,
+    '',
+    '/developments?jurisdiction=zzz&stream=bogus&view=sideways',
+  );
+
+  renderBrowser([verifiedDevelopment('dev-a', 'Senate opens inquiry into AI')], {
+    'dev-a': 'consultation',
+  });
+
+  expect(screen.getByLabelText('Filter by jurisdiction')).toHaveValue('all');
+  expect(screen.getByLabelText('Filter by stream')).toHaveValue('all');
+  expect(screen.getByRole('tab', { name: /Confirmed/ })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  expect(screen.getByText('1 of 1 developments')).toBeInTheDocument();
+});
+
+it('writes chosen filters to the URL, keeps unrelated fields, and removes them on clear', () => {
+  window.history.replaceState(null, '', '/developments?utm_source=share');
+
+  renderBrowser(
+    [
+      development('dev-a', 'Senate opens inquiry into AI'),
+      development('dev-b', 'Court practice note issued'),
+    ],
+    { 'dev-a': 'consultation', 'dev-b': 'court' },
+  );
+
+  fireEvent.change(screen.getByLabelText('Filter by stream'), {
+    target: { value: 'court' },
+  });
+  expect(new URLSearchParams(window.location.search).get('stream')).toBe('court');
+  expect(new URLSearchParams(window.location.search).get('utm_source')).toBe(
+    'share',
+  );
+
+  fireEvent.change(screen.getByLabelText('Search developments'), {
+    target: { value: 'practice' },
+  });
+  const params = new URLSearchParams(window.location.search);
+  expect(params.get('stream')).toBe('court');
+  expect(params.get('q')).toBe('practice');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+  expect(window.location.search).toBe('?utm_source=share');
+  expect(screen.getByLabelText('Search developments')).toHaveValue('');
+  expect(screen.getByLabelText('Filter by stream')).toHaveValue('all');
+  expect(screen.getByText('2 of 2 developments')).toBeInTheDocument();
+});
+
+it('re-syncs the filters when the browser navigates back or forward', () => {
+  window.history.replaceState(null, '', '/developments?jurisdiction=federal');
+
+  renderBrowser(
+    [
+      { ...development('dev-nsw', 'NSW inquiry'), jurisdiction: 'nsw' } as Development,
+      development('dev-fed', 'Federal guidance'),
+    ],
+  );
+
+  expect(screen.getByLabelText('Filter by jurisdiction')).toHaveValue('federal');
+  expect(screen.getByText('1 of 2 developments')).toBeInTheDocument();
+
+  act(() => {
+    window.history.pushState(null, '', '/developments?jurisdiction=nsw');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+  expect(screen.getByLabelText('Filter by jurisdiction')).toHaveValue('nsw');
+  expect(screen.getByText('NSW inquiry')).toBeInTheDocument();
+  expect(screen.queryByText('Federal guidance')).not.toBeInTheDocument();
+});
+
+it('keeps the view parameter off the URL on the default tab and writes it otherwise', () => {
+  renderBrowser([
+    verifiedDevelopment('dev-ver-1', 'Confirmed update'),
+    development('dev-radar-1', 'Radar lead'),
+  ]);
+
+  expect(window.location.search).toBe('');
+
+  fireEvent.click(screen.getByRole('tab', { name: /Collector radar/ }));
+  expect(new URLSearchParams(window.location.search).get('view')).toBe('radar');
+
+  fireEvent.click(screen.getByRole('tab', { name: /Confirmed/ }));
+  expect(window.location.search).toBe('');
+});
+
+it('preserves Next.js history state when writing filters', () => {
+  renderBrowser([development('dev-a', 'Senate opens inquiry into AI')]);
+
+  window.history.replaceState({ nextId__: 'k', scroll: true }, '', '/developments');
+  fireEvent.change(screen.getByLabelText('Filter by stream'), {
+    target: { value: 'consultation' },
+  });
+  expect(window.history.state).toEqual({ nextId__: 'k', scroll: true });
+});
+
 it('filters the feed by stream and shows the real stream label on each row', () => {
   renderBrowser(
     [

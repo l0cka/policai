@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useId } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useId, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, CircleAlert } from 'lucide-react';
 import { PageIntro } from '@/components/layout';
@@ -21,6 +21,84 @@ import { auDate, sydneyShortDate } from '@/lib/au-date';
 import { sydneyCalendarDate } from '@/lib/calendar-date';
 
 type DevelopmentView = 'confirmed' | 'radar';
+
+const DEVELOPMENTS_STATE_EVENT = 'developments-state';
+
+interface DevelopmentsFilters {
+  view: DevelopmentView;
+  search: string;
+  jurisdiction: string;
+  stream: 'all' | DevelopmentStream;
+}
+
+const DEFAULT_DEVELOPMENTS_FILTERS: DevelopmentsFilters = {
+  view: 'confirmed',
+  search: '',
+  jurisdiction: 'all',
+  stream: 'all',
+};
+
+function parseDevelopmentsFilters(
+  params: URLSearchParams,
+  defaultView: DevelopmentView,
+): DevelopmentsFilters {
+  const viewParam = params.get('view');
+  const view: DevelopmentView =
+    viewParam === 'radar'
+      ? 'radar'
+      : viewParam === 'confirmed' || viewParam === 'verified'
+        ? 'confirmed'
+        : defaultView;
+  const jurisdiction = params.get('jurisdiction') ?? '';
+  const stream = params.get('stream') ?? '';
+  return {
+    view,
+    search: params.get('q') ?? '',
+    jurisdiction: Object.hasOwn(JURISDICTION_NAMES, jurisdiction) ? jurisdiction : 'all',
+    stream: DEVELOPMENT_STREAMS.some((value) => value === stream)
+      ? (stream as DevelopmentStream)
+      : 'all',
+  };
+}
+
+function writeDevelopmentsFilters(filters: DevelopmentsFilters, defaultView: DevelopmentView) {
+  const url = new URL(window.location.href);
+  if (filters.view === defaultView) url.searchParams.delete('view');
+  else url.searchParams.set('view', filters.view);
+  if (filters.search) url.searchParams.set('q', filters.search);
+  else url.searchParams.delete('q');
+  if (filters.jurisdiction === 'all') url.searchParams.delete('jurisdiction');
+  else url.searchParams.set('jurisdiction', filters.jurisdiction);
+  if (filters.stream === 'all') url.searchParams.delete('stream');
+  else url.searchParams.set('stream', filters.stream);
+  url.hash = '';
+  window.history.replaceState(window.history.state, '', url);
+  window.dispatchEvent(new Event(DEVELOPMENTS_STATE_EVENT));
+}
+
+function subscribeDevelopmentsState(onChange: () => void) {
+  window.addEventListener('popstate', onChange);
+  window.addEventListener('hashchange', onChange);
+  window.addEventListener(DEVELOPMENTS_STATE_EVENT, onChange);
+  return () => {
+    window.removeEventListener('popstate', onChange);
+    window.removeEventListener('hashchange', onChange);
+    window.removeEventListener(DEVELOPMENTS_STATE_EVENT, onChange);
+  };
+}
+
+const developmentsStateSnapshot = () => window.location.search + window.location.hash;
+const serverDevelopmentsStateSnapshot = () => '';
+
+function decodeHashId(state: string): string | null {
+  const hashIndex = state.indexOf('#');
+  if (hashIndex < 0) return null;
+  try {
+    return decodeURIComponent(state.slice(hashIndex + 1)) || null;
+  } catch {
+    return null;
+  }
+}
 
 interface DevelopmentsBrowserProps {
   developments: DevelopmentRow[];
@@ -72,13 +150,6 @@ function compareRadarDevelopments(a: DevelopmentRow, b: DevelopmentRow): number 
     b.relevanceScore - a.relevanceScore ||
     developmentStamp(b) - developmentStamp(a)
   );
-}
-
-function parseViewParam(search: string): DevelopmentView | null {
-  const view = new URLSearchParams(search).get('view');
-  if (view === 'radar') return 'radar';
-  if (view === 'confirmed' || view === 'verified') return 'confirmed';
-  return null;
 }
 
 function isConfirmedDevelopment(development: DevelopmentRow): boolean {
@@ -178,64 +249,52 @@ export function DevelopmentsBrowser({
   developments,
   streamById,
 }: DevelopmentsBrowserProps) {
-  const [activeTab, setActiveTab] = useState<DevelopmentView>(() =>
-    developments.some(isConfirmedDevelopment) ? 'confirmed' : 'radar',
+  const defaultView: DevelopmentView = developments.some(isConfirmedDevelopment)
+    ? 'confirmed'
+    : 'radar';
+  const urlState = useSyncExternalStore(
+    subscribeDevelopmentsState,
+    developmentsStateSnapshot,
+    serverDevelopmentsStateSnapshot,
   );
-  const [search, setSearch] = useState('');
+  const filters = useMemo(() => {
+    const parsed = parseDevelopmentsFilters(
+      new URLSearchParams(urlState),
+      defaultView,
+    );
+    const hashId = decodeHashId(urlState);
+    if (hashId && developments.some((item) => item.id === hashId)) {
+      const target = developments.find((item) => item.id === hashId)!;
+      const revealed: DevelopmentsFilters = {
+        ...DEFAULT_DEVELOPMENTS_FILTERS,
+        view: isConfirmedDevelopment(target) ? 'confirmed' : 'radar',
+      };
+      return revealed;
+    }
+    return parsed;
+  }, [urlState, defaultView, developments]);
+  const search = filters.search;
+  const jurisdiction = filters.jurisdiction;
+  const stream = filters.stream;
+  const activeTab = filters.view;
   const deferredSearch = useDeferredValue(search.trim().toLowerCase());
-  const [jurisdiction, setJurisdiction] = useState('all');
-  const [stream, setStream] = useState<'all' | DevelopmentStream>('all');
 
   const pendingAnchor = useRef<string | null>(null);
   const [revealCount, setRevealCount] = useState(0);
 
-  const revealHash = useCallback(() => {
-    let id: string;
-    try {
-      id = decodeURIComponent(window.location.hash.slice(1));
-    } catch {
-      return false;
-    }
-    if (!id) return false;
-    const target = developments.find((item) => item.id === id);
-    if (!target) return false;
-    setActiveTab(isConfirmedDevelopment(target) ? 'confirmed' : 'radar');
-    setSearch('');
-    setJurisdiction('all');
-    setStream('all');
-    pendingAnchor.current = id;
-    setRevealCount((count) => count + 1);
-    return true;
-  }, [developments]);
-
-  const syncFromLocation = useCallback(() => {
-    if (revealHash()) return;
-    const requested = parseViewParam(window.location.search);
-    if (requested) setActiveTab(requested);
-  }, [revealHash]);
+  const applyFilters = useCallback(
+    (patch: Partial<DevelopmentsFilters>) =>
+      writeDevelopmentsFilters({ ...filters, ...patch }, defaultView),
+    [filters, defaultView],
+  );
 
   useEffect(() => {
-    const frame = requestAnimationFrame(syncFromLocation);
-    window.addEventListener('hashchange', revealHash);
-    window.addEventListener('popstate', syncFromLocation);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('hashchange', revealHash);
-      window.removeEventListener('popstate', syncFromLocation);
-    };
-  }, [revealHash, syncFromLocation]);
-
-  const selectTab = (tab: DevelopmentView) => {
-    setActiveTab(tab);
-    const url = new URL(window.location.href);
-    if (tab === 'radar') {
-      url.searchParams.set('view', 'radar');
-    } else {
-      url.searchParams.delete('view');
-    }
-    url.hash = '';
-    window.history.replaceState(null, '', `${url.pathname}${url.search}`);
-  };
+    const hashId = decodeHashId(urlState);
+    if (!hashId || !developments.some((item) => item.id === hashId)) return;
+    if (pendingAnchor.current === hashId) return;
+    pendingAnchor.current = hashId;
+    setRevealCount((count) => count + 1);
+  }, [urlState, developments]);
 
   const confirmed = useMemo(
     () => developments.filter(isConfirmedDevelopment),
@@ -276,11 +335,8 @@ export function DevelopmentsBrowser({
     target?.scrollIntoView({ block: 'start' });
   }, [revealCount, filteredItems]);
 
-  const clearFilters = () => {
-    setSearch('');
-    setJurisdiction('all');
-    setStream('all');
-  };
+  const clearFilters = () =>
+    applyFilters({ search: '', jurisdiction: 'all', stream: 'all' });
 
   const baseId = useId();
   const tabItems: Array<TabItem<DevelopmentView>> = [
@@ -306,7 +362,7 @@ export function DevelopmentsBrowser({
             ariaLabel="Development review status"
             items={tabItems}
             activeId={activeTab}
-            onSelect={selectTab}
+            onSelect={(tab) => applyFilters({ view: tab })}
             className="inline-flex rounded-md border border-border bg-muted/50 p-0.5"
             itemClassName={tabClass}
             renderCount={(item) => (
@@ -357,12 +413,12 @@ export function DevelopmentsBrowser({
           label="Search developments"
           placeholder="Search developments"
           value={search}
-          onChange={setSearch}
+          onChange={(value) => applyFilters({ search: value })}
         />
         <FilterSelect
           label="Filter by jurisdiction"
           value={jurisdiction}
-          onChange={setJurisdiction}
+          onChange={(value) => applyFilters({ jurisdiction: value })}
         >
           <option value="all">All jurisdictions</option>
           {Object.entries(JURISDICTION_NAMES).map(([value, label]) => (
@@ -374,7 +430,7 @@ export function DevelopmentsBrowser({
         <FilterSelect
           label="Filter by stream"
           value={stream}
-          onChange={(value) => setStream(value as 'all' | DevelopmentStream)}
+          onChange={(value) => applyFilters({ stream: value as 'all' | DevelopmentStream })}
         >
           <option value="all">All streams</option>
           {DEVELOPMENT_STREAMS.map((value) => (
