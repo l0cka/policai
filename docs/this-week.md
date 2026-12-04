@@ -87,7 +87,12 @@ The homepage `src/app/page.tsx` splits the same selection with
 deadlines" rail (`src/components/upcoming-deadlines-rail.tsx`); commencements
 stay in "Coming up", so no date appears twice. The rail stays visible with an
 empty state when no deadline is recorded. It links each item to its policy page
-and shows month/year dates as a month or year, with no day count. Policy pages
+and shows month/year dates as a month or year, with no day count. Below 1024px
+the rail sits under the list, so the page also passes `deadlinesDueSoon()` to
+`PolicyBrowser`, which shows one line above the list: the number of deadlines
+within 14 days and the soonest date, linking to `/this-week#coming-up`. Only
+day-precise deadlines count, since a month or year date has no day count, and
+the line is absent when none falls within 14 days. Policy pages
 list deadline dates under "Deadlines" in the "At a glance" panel, not under
 "Policy changes".
 

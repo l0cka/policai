@@ -197,6 +197,7 @@ export interface UpcomingPolicyDate {
   jurisdiction: Jurisdiction;
   type: PolicyType;
   status: PolicyStatus;
+  reviewDue: boolean;
   sourceUrl: string;
   dateType: PolicyDateType;
   label: string;
@@ -246,6 +247,7 @@ export function selectUpcomingPolicyDates(
         jurisdiction: policy.jurisdiction,
         type: policy.type,
         status: policy.status,
+        reviewDue: policy.verification.status === 'stale',
         sourceUrl: policy.sourceUrl,
         dateType: policyDate.type,
         label: upcomingDateLabel(policy, policyDate.type, day),
@@ -301,4 +303,19 @@ export function isUrgentCountdown(countdown: string | null): boolean {
   if (countdown === 'today' || countdown === 'tomorrow') return true;
   const match = countdown.match(/^in (\d+) days?$/);
   return match !== null && Number(match[1]) <= 14;
+}
+
+export interface DeadlinesDueSoon {
+  count: number;
+  first: UpcomingPolicyDate;
+}
+
+export function deadlinesDueSoon(
+  deadlines: readonly UpcomingPolicyDate[],
+  today: string,
+): DeadlinesDueSoon | null {
+  const soon = deadlines
+    .filter((item) => item.precision === 'day' && isUrgentCountdown(upcomingDateCountdown(item, today)))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  return soon.length > 0 ? { count: soon.length, first: soon[0] } : null;
 }

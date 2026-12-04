@@ -5,6 +5,7 @@ import type { Development, Policy } from '@/types';
 import type { DatedEntry } from '@/lib/legislation/overview';
 import {
   buildWeeklyActivityStream,
+  deadlinesDueSoon,
   isUrgentCountdown,
   precisionDateTime,
   selectRecentActivityFallback,
@@ -514,5 +515,53 @@ describe('upcomingDateCountdown', () => {
     expect(isUrgentCountdown('in 15 days')).toBe(false);
     expect(isUrgentCountdown('this month')).toBe(false);
     expect(isUrgentCountdown(null)).toBe(false);
+  });
+});
+
+describe('deadlinesDueSoon', () => {
+  const today = '2026-09-23';
+  const deadline = (policyId: string, date: string, precision: 'day' | 'month' = 'day') => ({
+    policyId,
+    policyTitle: policyId,
+    jurisdiction: 'federal' as const,
+    type: 'guideline' as const,
+    status: 'active' as const,
+    reviewDue: false,
+    sourceUrl: 'https://www.example.gov.au/',
+    dateType: 'consultation_closed' as const,
+    label: 'Consultation closes',
+    date,
+    precision,
+  });
+
+  it('counts the day-precise deadlines within 14 days and names the soonest', () => {
+    const result = deadlinesDueSoon(
+      [deadline('later', '2026-10-07'), deadline('sooner', '2026-09-29'), deadline('outside', '2026-10-08')],
+      today,
+    );
+    expect(result?.count).toBe(2);
+    expect(result?.first.policyId).toBe('sooner');
+  });
+
+  it('is empty when no deadline falls within 14 days', () => {
+    expect(deadlinesDueSoon([deadline('outside', '2026-10-08')], today)).toBeNull();
+    expect(deadlinesDueSoon([deadline('this-month', '2026-09-01', 'month')], today)).toBeNull();
+    expect(deadlinesDueSoon([], today)).toBeNull();
+  });
+});
+
+describe('selectUpcomingPolicyDates review flag', () => {
+  it('flags a date from a record whose review is due', () => {
+    const [item] = selectUpcomingPolicyDates(
+      [
+        policy({
+          id: 'stale-record',
+          dates: [{ type: 'compliance_due', date: '2027-01-01', precision: 'day' }],
+          verification: { status: 'stale', source: { url: 'https://www.example.gov.au/' } },
+        }),
+      ],
+      weekWindowEndingAt(ANCHOR)!,
+    );
+    expect(item.reviewDue).toBe(true);
   });
 });

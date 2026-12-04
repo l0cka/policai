@@ -5,6 +5,7 @@ import { sydneyCalendarDate } from '@/lib/calendar-date';
 import { getArticles, getPolicies } from '@/lib/data-service';
 import { toRegisterPolicy } from '@/lib/policy-register';
 import {
+  deadlinesDueSoon,
   selectUpcomingPolicyDates,
   splitUpcomingDeadlines,
   weekWindowEndingAt,
@@ -48,6 +49,7 @@ export default async function HomePage() {
       upcomingDates={upcomingDates}
       latestAnalysis={latest ? { slug: latest.slug, title: latest.title, publishedAt: latest.publishedAt } : null}
       deadlinesRail={<UpcomingDeadlinesRail items={deadlines} today={today} />}
+      dueSoon={deadlinesDueSoon(deadlines, today)}
       today={today}
     />
   );

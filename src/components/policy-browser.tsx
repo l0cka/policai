@@ -20,7 +20,7 @@ import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolic
 import { getThemeLabel, type ThemeId } from '@/lib/themes';
 import { useRegisterState } from '@/hooks/use-register-state';
 import { formatPolicyDate } from '@/lib/format-policy-date';
-import { upcomingDateCountdown, type UpcomingPolicyDate } from '@/lib/this-week';
+import { upcomingDateCountdown, type DeadlinesDueSoon, type UpcomingPolicyDate } from '@/lib/this-week';
 import {
   JURISDICTION_NAMES,
   POLICY_STATUS_NAMES,
@@ -35,6 +35,7 @@ interface PolicyBrowserProps {
   policies: RegisterPolicy[];
   upcomingDates?: UpcomingPolicyDate[];
   deadlinesRail?: ReactNode;
+  dueSoon?: DeadlinesDueSoon | null;
   latestAnalysis?: { slug: string; title: string; publishedAt: string } | null;
   today?: string;
 }
@@ -43,6 +44,26 @@ const DISCOVERY_THEME_COUNT = 6;
 
 function toggleFilter(value: string, current: string[], setter: (values: string[]) => void) {
   setter(current.includes(value) ? current.filter(item => item !== value) : [...current, value]);
+}
+
+function DeadlineStrip({ dueSoon }: { dueSoon: DeadlinesDueSoon }) {
+  const { count, first } = dueSoon;
+  return (
+    <Link
+      href="/this-week#coming-up"
+      className="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--rule-hair)] bg-[var(--status-proposed-bg)] px-4 py-2 text-[13px] text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5 lg:hidden"
+    >
+      <span className="min-w-0 truncate">
+        <span className="font-medium">
+          {count} {count === 1 ? 'deadline' : 'deadlines'} within 14 days
+        </span>{' '}
+        <span className="text-muted-foreground">
+          {count === 1 ? 'on' : 'first'} {formatPolicyDate({ type: first.dateType, date: first.date, precision: first.precision }, { short: true })}
+        </span>
+      </span>
+      <span className="shrink-0 text-xs font-medium text-primary">View</span>
+    </Link>
+  );
 }
 
 function ViewToggle({
@@ -82,6 +103,7 @@ export function PolicyBrowser({
   policies,
   upcomingDates = [],
   deadlinesRail,
+  dueSoon,
   latestAnalysis,
   today,
 }: PolicyBrowserProps) {
@@ -215,6 +237,7 @@ export function PolicyBrowser({
 
   return (
     <div className="editorial-register">
+      {dueSoon ? <DeadlineStrip dueSoon={dueSoon} /> : null}
       <header className="z-20 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-background px-4 py-2.5 sm:px-5 lg:sticky lg:top-0 lg:rounded-t-[10px]">
         <div className="flex min-w-0 items-baseline gap-2.5">
           <h1 className="text-[15px] font-semibold tracking-[-0.01em]">Australian AI policy.</h1>
