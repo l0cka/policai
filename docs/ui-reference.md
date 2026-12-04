@@ -219,6 +219,13 @@ no heading.
   then the newest primary date, then the title in `en-AU` order. A superseded
   record appears once. `related-policies.test.ts` pins every tie-breaker.
 - **Shares line:** the shared themes in the viewed record's theme order.
+- **Expander:** `expandable-list.tsx` renders the toggle only when the total
+  exceeds `RELATED_VISIBLE_LIMIT` (8). The button carries `type="button"`,
+  `aria-expanded`, and `aria-controls` pointing at the list's `useId`, its
+  accessible name alternates between `Show all N related` and `Show fewer`,
+  and collapsing removes the remaining items from the DOM rather than hiding
+  them. `expandable-list.test.tsx` pins these contracts, including the
+  server-rendered collapsed state.
 - **Counts:** the page computes the list and the "Show all N related" total
   from the data, so they move with the theme vocabulary.
 - **Rendering:** the server renders every item and the first eight are in
