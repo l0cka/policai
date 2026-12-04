@@ -23,6 +23,7 @@ import {
   type ShownCourtRequirement,
 } from '@/types';
 import { CopyTextButton } from '@/components/copy-text-button';
+import { useCopyStatus } from '@/hooks/use-copy-status';
 import { citeRecord } from '@/lib/cite';
 import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/labels';
 import type { PolicyChunkBundle } from '@/lib/chunks/types';
@@ -237,19 +238,15 @@ function SummaryText({ text }: { text: string }) {
 }
 
 function CopyLinkButton() {
-  const [copied, setCopied] = useState(false);
+  const { status, copy } = useCopyStatus();
   return (
     <button
       type="button"
-      onClick={async () => {
-        await navigator.clipboard.writeText(window.location.href);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      }}
+      onClick={() => copy(window.location.href)}
       className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
     >
-      {copied ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Link2 className="h-4 w-4" />}
-      {copied ? 'Copied' : 'Copy link'}
+      {status === 'copied' ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Link2 className="h-4 w-4" />}
+      {status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy link'}
     </button>
   );
 }
@@ -869,22 +866,18 @@ export function PolicyDetailTabs({
 }
 
 function CopyContentButton({ text, inline = false }: { text: string; inline?: boolean }) {
-  const [copied, setCopied] = useState(false);
+  const { status, copy } = useCopyStatus();
   return (
     <button
       type="button"
-      onClick={async () => {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      }}
+      onClick={() => copy(text)}
       className={cn(
         'inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-[var(--rule)] hover:text-foreground',
         inline ? 'min-h-8 shrink-0' : 'float-right ml-4 min-h-10',
       )}
     >
-      {copied ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Copy className="h-4 w-4" />}
-      {copied ? 'Copied' : 'Copy text'}
+      {status === 'copied' ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Copy className="h-4 w-4" />}
+      {status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy text'}
     </button>
   );
 }

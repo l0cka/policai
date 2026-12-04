@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { startRegistration } from '@simplewebauthn/browser';
 import { Button } from '@/components/ui/button';
+import { useCopyStatus } from '@/hooks/use-copy-status';
 import { APPROVAL_RP_ID, PASSKEY_SETUP_CHALLENGE } from '@/lib/approval-subject';
 
 function randomId(): string {
@@ -13,7 +14,7 @@ function randomId(): string {
 export function RegisterPasskey() {
   const [result, setResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { status, copy } = useCopyStatus();
 
   async function register() {
     setError(null);
@@ -38,10 +39,9 @@ export function RegisterPasskey() {
     }
   }
 
-  async function copy() {
+  async function handleCopy() {
     if (!result) return;
-    await navigator.clipboard.writeText(result);
-    setCopied(true);
+    await copy(result);
   }
 
   return (
@@ -55,7 +55,9 @@ export function RegisterPasskey() {
             aria-label="Passkey setup result"
             className="h-40 w-full rounded-md border border-border bg-muted/40 p-3 text-xs"
           />
-          <Button onClick={copy}>{copied ? 'Copied' : 'Copy'}</Button>
+          <Button onClick={handleCopy}>
+            {status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy'}
+          </Button>
         </>
       ) : (
         <Button onClick={register}>Create passkey</Button>
