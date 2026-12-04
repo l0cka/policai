@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { errorResponse, optionalText, readJsonBody } from '@/lib/api';
+import { assertSameOrigin, errorResponse, optionalText, readJsonBody } from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
 import { getCurrentSession } from '@/lib/session';
@@ -11,6 +11,8 @@ export async function POST(
   context: { params: Promise<{ assessmentId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'contributor');
 

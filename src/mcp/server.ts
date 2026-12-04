@@ -293,11 +293,11 @@ writeTool(server.registerTool(
   {
     title: 'Review a court requirement candidate',
     description:
-      'Verifies or rejects one pending court requirement after human comparison with its exact quote and pinpoint. Verification re-checks the candidate against the current policy source fingerprint. Requires a human reviewer identity.',
+      'Verifies or rejects one pending court requirement after human comparison with its exact quote and pinpoint. Verification re-checks the candidate against the current policy source fingerprint. Once an editor passkey is registered in data/editor-passkeys.json, requires a passkey-signed approval and derives the reviewer from the signing key; otherwise requires an allowlisted Signal reviewer.',
     inputSchema: {
       id: z.string().min(1).max(200),
       decision: z.enum(['verified', 'rejected']),
-      reviewer: z.string().min(1).max(200),
+      reviewer: z.string().min(1).max(200).optional(),
       notes: z.string().min(20).max(2_000),
       revision: z.object({
         actor: z.string().min(1).max(500).optional(),
@@ -322,11 +322,11 @@ writeTool(server.registerTool(
   {
     title: 'Record a manual source review',
     description:
-      'Records an explicit browser-based check for a catalogue source that cannot be collected reliably. Requires the human reviewer identity.',
+      'Records an explicit browser-based check for a catalogue source that cannot be collected reliably. Once an editor passkey is registered in data/editor-passkeys.json, requires a passkey-signed approval and derives the reviewer from the signing key; otherwise requires an allowlisted Signal reviewer.',
     inputSchema: {
       sourceId: z.string(),
       status: z.enum(['checked', 'source_unavailable']),
-      reviewer: z.string().min(1),
+      reviewer: z.string().min(1).optional(),
       notes: z.string().min(20),
       evidence: z.object({
         finalUrl: z.string().url().optional(),
@@ -374,10 +374,10 @@ writeTool(server.registerTool(
   {
     title: 'Verify register record',
     description:
-      'Stamps a public register policy as editorially verified after a named human decision (Policai Signal). Sets lastReviewedAt and verification.status=verified. Refuses withheld, unverified, and trashed records. Requires an allowlisted Signal reviewer (POLICAI_SIGNAL_REVIEWERS, default Daniel). Agents must not call this unless that human named the policy id verified.',
+      'Stamps a public register policy as editorially verified after a named human decision. Sets lastReviewedAt and verification.status=verified. Refuses withheld, unverified, and trashed records. Once an editor passkey is registered in data/editor-passkeys.json, requires a passkey-signed approval and derives the reviewer from the signing key; otherwise requires an allowlisted Signal reviewer (POLICAI_SIGNAL_REVIEWERS, default Daniel).',
     inputSchema: {
       policyId: z.string().min(1),
-      reviewer: z.string().min(1),
+      reviewer: z.string().min(1).optional(),
       notes: z.string().optional(),
     },
     annotations: {

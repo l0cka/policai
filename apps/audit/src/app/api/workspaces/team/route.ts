@@ -1,6 +1,13 @@
 import { NextResponse } from 'next/server';
-import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
+import {
+  assertSameOrigin,
+  errorResponse,
+  isJsonRequest,
+  readFormBody,
+  readJsonBody,
+} from '@/lib/api';
 import { assertOrgRole, isOrgRole } from '@/lib/auth';
+import { effectiveSeatLimit } from '@/lib/billing';
 import { withDb, withDbTransaction } from '@/lib/db';
 import { createPostmarkTransportFromEnv } from '@/lib/email';
 import { getCurrentSession } from '@/lib/session';
@@ -15,7 +22,7 @@ export async function GET() {
       listOrgMembersAndInvites(query, session.activeOrg.id),
     );
     return NextResponse.json({
-      seatLimit: session.activeOrg.seatLimit,
+      seatLimit: effectiveSeatLimit(session.activeOrg),
       ...team,
     });
   } catch (error) {
@@ -25,6 +32,8 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'owner');
 
@@ -53,6 +62,8 @@ export async function POST(request: Request) {
         email,
         role,
         seatLimit: session.activeOrg.seatLimit,
+        plan: session.activeOrg.plan,
+        planStatus: session.activeOrg.planStatus,
       }),
     );
 

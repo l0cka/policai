@@ -1,6 +1,8 @@
 import type { OrgRole } from './auth';
 import { isOrgRole, normalizeEmail } from './auth';
+import { effectiveSeatLimit } from './billing';
 import type { DbQuery } from './db';
+import type { SubscriptionPlan } from './pricing';
 import { generateDownloadToken, hashToken } from './stripe';
 import { ConflictError, ValidationError } from './errors';
 
@@ -82,6 +84,8 @@ export async function createOrgInvitation(
     email: string;
     role: OrgRole;
     seatLimit: number;
+    plan?: SubscriptionPlan;
+    planStatus?: string | null;
     nowMs?: number;
   },
 ): Promise<{ inviteId: string; token: string; email: string; role: OrgRole; expiresAt: string }> {
@@ -89,6 +93,15 @@ export async function createOrgInvitation(
   if (!isOrgRole(input.role)) {
     throw new ValidationError('Invalid member role.');
   }
+
+  const effectiveLimit =
+    input.plan !== undefined || input.planStatus !== undefined
+      ? effectiveSeatLimit({
+          plan: input.plan ?? (input.seatLimit > 1 ? 'team' : 'free'),
+          planStatus: input.planStatus ?? 'active',
+          seatLimit: input.seatLimit,
+        })
+      : input.seatLimit;
 
   const nowMs = input.nowMs ?? Date.now();
   const nowIso = new Date(nowMs).toISOString();
@@ -111,9 +124,9 @@ export async function createOrgInvitation(
      ) AS count`,
     [input.orgId, nowIso],
   );
-  if (Number(seatCounts.rows[0]?.count ?? 0) >= input.seatLimit) {
+  if (Number(seatCounts.rows[0]?.count ?? 0) >= effectiveLimit) {
     throw new ConflictError(
-      `Seat limit (${input.seatLimit}) reached. Upgrade to Team (10 seats) or Enterprise to add more members.`,
+      `Seat limit (${effectiveLimit}) reached. Upgrade to Team (10 seats) or Enterprise to add more members.`,
     );
   }
 

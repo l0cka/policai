@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { errorResponse, readJsonBody } from '@/lib/api';
+import { assertSameOrigin, errorResponse, readJsonBody } from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { cancelSubscriptionNow } from '@/lib/billing';
 import { withDbTransaction } from '@/lib/db';
@@ -9,6 +9,8 @@ import { deleteWorkspace } from '@/lib/workspace-deletion';
 
 export async function DELETE(request: Request) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'owner');
 

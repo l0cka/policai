@@ -5,7 +5,7 @@ import {
   parseUpdateAiSystemInput,
   updateAiSystem,
 } from '@/lib/ai-systems-store';
-import { errorResponse, readJsonBody } from '@/lib/api';
+import { assertSameOrigin, errorResponse, readJsonBody } from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
 import type { RateLimitBinding } from '@/lib/rate-limit';
@@ -58,6 +58,8 @@ export async function PATCH(
   context: { params: Promise<{ assessmentId: string; systemId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'contributor');
 
@@ -98,6 +100,8 @@ export async function DELETE(
   context: { params: Promise<{ assessmentId: string; systemId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'auditor');
 

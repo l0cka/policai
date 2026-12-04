@@ -51,7 +51,10 @@ const { DELETE } = await import('./route');
 function request(body: unknown) {
   return new Request('https://audit.policai.org/api/workspaces', {
     method: 'DELETE',
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      origin: 'https://audit.policai.org',
+    },
     body: JSON.stringify(body),
   });
 }
@@ -118,6 +121,22 @@ describe('DELETE /api/workspaces', () => {
   it('deletes a workspace with no subscription without calling Stripe', async () => {
     const response = await DELETE(request({ confirmName: 'Harbour Legal' }));
     expect(await response.json()).toEqual({ deleted: true });
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('rejects cross-origin DELETE requests with 403', async () => {
+    const response = await DELETE(
+      new Request('https://audit.policai.org/api/workspaces', {
+        method: 'DELETE',
+        headers: {
+          'content-type': 'application/json',
+          origin: 'https://policai.org',
+        },
+        body: JSON.stringify({ confirmName: 'Harbour Legal' }),
+      }),
+    );
+    expect(response.status).toBe(403);
+    expect(state.statements).toHaveLength(0);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

@@ -590,11 +590,11 @@ export function buildClauseSearchQueries(
   const queries: string[] = [];
   const seen = new Set<string>();
   for (const item of ranked) {
-    const cleaned = item.paragraph.text.replace(/\s+/g, ' ').trim().slice(0, 260);
-    const key = cleaned.toLowerCase();
-    if (!cleaned || seen.has(key)) continue;
+    const keywordQuery = item.terms.slice(0, 14).join(' ').slice(0, 260).trim();
+    const key = keywordQuery.toLowerCase();
+    if (!keywordQuery || seen.has(key)) continue;
     seen.add(key);
-    queries.push(cleaned);
+    queries.push(keywordQuery);
     if (queries.length >= cap) break;
   }
 

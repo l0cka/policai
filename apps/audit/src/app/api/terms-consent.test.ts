@@ -47,7 +47,10 @@ const billingCheckout = await import('./billing/checkout/route');
 function json(path: string, body: unknown) {
   return new Request(`https://audit.policai.org${path}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      origin: 'https://audit.policai.org',
+    },
     body: JSON.stringify(body),
   });
 }
@@ -55,7 +58,11 @@ function json(path: string, body: unknown) {
 function form(path: string, fields: Record<string, string>) {
   const body = new FormData();
   for (const [key, value] of Object.entries(fields)) body.set(key, value);
-  return new Request(`https://audit.policai.org${path}`, { method: 'POST', body });
+  return new Request(`https://audit.policai.org${path}`, {
+    method: 'POST',
+    headers: { origin: 'https://audit.policai.org' },
+    body,
+  });
 }
 
 describe('click-wrap terms acceptance', () => {

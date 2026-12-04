@@ -97,8 +97,18 @@ function makeSession(role: OrgRole): SessionContext {
 function jsonRequest(path: string, body: string, method = 'POST'): Request {
   return new Request(`https://audit.policai.org${path}`, {
     method,
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      origin: 'https://audit.policai.org',
+    },
     body,
+  });
+}
+
+function deleteRequest(path: string): Request {
+  return new Request(`https://audit.policai.org${path}`, {
+    method: 'DELETE',
+    headers: { origin: 'https://audit.policai.org' },
   });
 }
 
@@ -147,10 +157,7 @@ describe('assessment AI systems API routes', () => {
         params({ assessmentId: ASSESSMENT_ID, systemId: SYSTEM_ID }),
       ),
       deleteSystem(
-        new Request(
-          `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`,
-          { method: 'DELETE' },
-        ),
+        deleteRequest(`/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`),
         params({ assessmentId: ASSESSMENT_ID, systemId: SYSTEM_ID }),
       ),
     ]);
@@ -188,20 +195,14 @@ describe('assessment AI systems API routes', () => {
     expect(viewerPatch.status).toBe(403);
 
     const viewerDelete = await deleteSystem(
-      new Request(
-        `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`,
-        { method: 'DELETE' },
-      ),
+      deleteRequest(`/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`),
       params({ assessmentId: ASSESSMENT_ID, systemId: SYSTEM_ID }),
     );
     expect(viewerDelete.status).toBe(403);
 
     state.session = makeSession('contributor');
     const contributorDelete = await deleteSystem(
-      new Request(
-        `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`,
-        { method: 'DELETE' },
-      ),
+      deleteRequest(`/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`),
       params({ assessmentId: ASSESSMENT_ID, systemId: SYSTEM_ID }),
     );
     expect(contributorDelete.status).toBe(403);
@@ -371,10 +372,7 @@ describe('assessment AI systems API routes', () => {
     expect(patchRes.status).toBe(409);
 
     const deleteRes = await deleteSystem(
-      new Request(
-        `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`,
-        { method: 'DELETE' },
-      ),
+      deleteRequest(`/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`),
       params({ assessmentId: ASSESSMENT_ID, systemId: SYSTEM_ID }),
     );
     expect(deleteRes.status).toBe(409);
@@ -626,10 +624,7 @@ describe('assessment AI systems API routes', () => {
 
     state.session = makeSession('auditor');
     const deleteRes = await deleteSystem(
-      new Request(
-        `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`,
-        { method: 'DELETE' },
-      ),
+      deleteRequest(`/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`),
       params({ assessmentId: ASSESSMENT_ID, systemId: SYSTEM_ID }),
     );
     expect(deleteRes.status).toBe(200);
@@ -658,12 +653,55 @@ describe('assessment AI systems API routes', () => {
     expect(badPatch.status).toBe(404);
 
     const badDelete = await deleteSystem(
-      new Request(
-        `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/systems/not-a-uuid`,
-        { method: 'DELETE' },
-      ),
+      deleteRequest(`/api/workspaces/assessments/${ASSESSMENT_ID}/systems/not-a-uuid`),
       params({ assessmentId: ASSESSMENT_ID, systemId: 'not-a-uuid' }),
     );
     expect(badDelete.status).toBe(404);
+  });
+
+  it('rejects cross-origin POST, PATCH, and DELETE requests with 403', async () => {
+    state.session = makeSession('owner');
+    const crossHeaders = {
+      'content-type': 'application/json',
+      origin: 'https://policai.org',
+    };
+    const responses = await Promise.all([
+      postSystem(
+        new Request(
+          `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/systems`,
+          {
+            method: 'POST',
+            headers: crossHeaders,
+            body: JSON.stringify({
+              name: 'Cross Site System',
+              vendor: 'Vendor',
+              modelOrPlatform: 'Model',
+            }),
+          },
+        ),
+        params({ assessmentId: ASSESSMENT_ID }),
+      ),
+      patchSystem(
+        new Request(
+          `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`,
+          {
+            method: 'PATCH',
+            headers: crossHeaders,
+            body: JSON.stringify({ deploymentStatus: 'retired' }),
+          },
+        ),
+        params({ assessmentId: ASSESSMENT_ID, systemId: SYSTEM_ID }),
+      ),
+      deleteSystem(
+        new Request(
+          `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/systems/${SYSTEM_ID}`,
+          { method: 'DELETE', headers: { origin: 'https://policai.org' } },
+        ),
+        params({ assessmentId: ASSESSMENT_ID, systemId: SYSTEM_ID }),
+      ),
+    ]);
+    for (const res of responses) {
+      expect(res.status).toBe(403);
+    }
   });
 });

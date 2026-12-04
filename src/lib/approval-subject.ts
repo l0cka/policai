@@ -51,17 +51,28 @@ export interface EditorApproval {
 export type ApprovalSubject =
   | { kind: 'source-review'; id: string; proposalHash: string }
   | { kind: 'reconfirm'; batchId: string; entriesHash: string }
-  | { kind: 'source-review-batch'; batchId: string; entriesHash: string };
+  | { kind: 'source-review-batch'; batchId: string; entriesHash: string }
+  | { kind: 'verify-register'; id: string; actionHash: string }
+  | { kind: 'court-requirement'; id: string; actionHash: string }
+  | { kind: 'manual-source-review'; id: string; actionHash: string };
 
 const SUBJECT_ID = '[A-Za-z0-9._-]{1,200}';
 const SUBJECT_PATTERN = new RegExp(
-  `^(source-review|reconfirm|source-review-batch):(${SUBJECT_ID}):([a-f0-9]{64})$`,
+  `^(source-review|reconfirm|source-review-batch|verify-register|court-requirement|manual-source-review):(${SUBJECT_ID}):([a-f0-9]{64})$`,
 );
 
 export function approvalSubject(subject: ApprovalSubject): string {
-  return subject.kind === 'source-review'
-    ? `source-review:${subject.id}:${subject.proposalHash}`
-    : `${subject.kind}:${subject.batchId}:${subject.entriesHash}`;
+  if (subject.kind === 'source-review') {
+    return `source-review:${subject.id}:${subject.proposalHash}`;
+  }
+  if (
+    subject.kind === 'verify-register' ||
+    subject.kind === 'court-requirement' ||
+    subject.kind === 'manual-source-review'
+  ) {
+    return `${subject.kind}:${subject.id}:${subject.actionHash}`;
+  }
+  return `${subject.kind}:${subject.batchId}:${subject.entriesHash}`;
 }
 
 export function parseApprovalSubject(text: string): ApprovalSubject | null {
@@ -69,6 +80,13 @@ export function parseApprovalSubject(text: string): ApprovalSubject | null {
   if (!match) return null;
   const [, kind, id, hash] = match;
   if (kind === 'source-review') return { kind, id, proposalHash: hash };
+  if (
+    kind === 'verify-register' ||
+    kind === 'court-requirement' ||
+    kind === 'manual-source-review'
+  ) {
+    return { kind, id, actionHash: hash };
+  }
   return {
     kind: kind as 'reconfirm' | 'source-review-batch',
     batchId: id,

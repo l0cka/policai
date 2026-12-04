@@ -122,7 +122,12 @@ export function readSessionTokenFromCookieHeader(cookieHeader: string | null): s
     const key = trimmed.slice(0, eqIndex).trim();
     if (key === SESSION_COOKIE_NAME) {
       const value = trimmed.slice(eqIndex + 1).trim();
-      return value ? decodeURIComponent(value) : null;
+      if (!value) return null;
+      try {
+        return decodeURIComponent(value);
+      } catch {
+        return null;
+      }
     }
   }
   return null;
@@ -168,6 +173,40 @@ export async function createMagicLink(
   );
 
   return { token, email, expiresAt };
+}
+
+export async function peekMagicLink(
+  query: DbQuery,
+  input: { token: string; nowMs?: number },
+): Promise<{
+  email: string;
+  orgName: string | null;
+  redirectTo: string;
+} | null> {
+  if (!input.token || input.token.length < 20) return null;
+  const nowIso = new Date(input.nowMs ?? Date.now()).toISOString();
+  const tokenHash = hashToken(input.token);
+
+  const found = await query<{
+    email: string;
+    org_name: string | null;
+    redirect_to: string;
+  }>(
+    `SELECT email, org_name, redirect_to
+     FROM magic_link_tokens
+     WHERE token_hash = $1
+       AND consumed_at IS NULL
+       AND expires_at > $2`,
+    [tokenHash, nowIso],
+  );
+
+  const row = found.rows[0];
+  if (!row) return null;
+  return {
+    email: row.email,
+    orgName: row.org_name,
+    redirectTo: sanitizeRedirectPath(row.redirect_to),
+  };
 }
 
 export async function consumeMagicLink(

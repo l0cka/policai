@@ -1,5 +1,6 @@
 import type { OrgRole } from './auth';
 import { AuthError, hasMinimumRole } from './auth';
+import { effectiveSubscriptionPlan } from './billing';
 import type { AuditCatalog, AuditPolicyChunkDiff, PackScopeParams } from './catalog';
 import { selectPackScope } from './catalog';
 import type { DbQuery } from './db';
@@ -137,10 +138,22 @@ export const PLAN_ASSESSMENT_LIMITS: Readonly<Record<SubscriptionPlan, number | 
   enterprise: null,
 };
 
-const AUDITOR_ONLY_STATUSES = new Set<ReadinessStatus>([
+export const AUDITOR_ONLY_STATUSES = new Set<ReadinessStatus>([
   'evidence_recorded',
   'not_applicable_documented',
 ]);
+
+export function requiresAuditorForStatusTransition(
+  currentStatus: ReadinessStatus,
+  nextStatus: ReadinessStatus,
+): boolean {
+  if (nextStatus === currentStatus) return false;
+  return (
+    AUDITOR_ONLY_STATUSES.has(nextStatus) ||
+    AUDITOR_ONLY_STATUSES.has(currentStatus) ||
+    currentStatus === 'drift_review_required'
+  );
+}
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -367,6 +380,7 @@ export async function createAssessment(
     orgId: string;
     userId: string;
     plan: SubscriptionPlan;
+    planStatus?: string | null;
     title: string;
     matterOrSystemRef?: string | null;
     scope: PackScopeParams;
@@ -378,7 +392,11 @@ export async function createAssessment(
     throw new ValidationError('Assessment title must be between 3 and 160 characters.');
   }
 
-  const limit = PLAN_ASSESSMENT_LIMITS[input.plan];
+  const effectivePlan = effectiveSubscriptionPlan({
+    plan: input.plan,
+    planStatus: input.planStatus ?? 'active',
+  });
+  const limit = PLAN_ASSESSMENT_LIMITS[effectivePlan];
   if (limit !== null) {
     const activeCount = await query<{ count: string }>(
       `SELECT COUNT(*) AS count FROM assessments WHERE org_id = $1 AND status = 'active'`,
@@ -386,7 +404,7 @@ export async function createAssessment(
     );
     if (Number(activeCount.rows[0]?.count ?? 0) >= limit) {
       throw new ConflictError(
-        `Your ${input.plan} plan allows up to ${limit} active ${limit === 1 ? 'assessment' : 'assessments'}. Archive one or upgrade your plan for more.`,
+        `Your ${effectivePlan} plan allows up to ${limit} active ${limit === 1 ? 'assessment' : 'assessments'}. Archive one or upgrade your plan for more.`,
       );
     }
   }
@@ -885,15 +903,15 @@ export async function updateObligationResponse(
     throw new ValidationError('Invalid readiness status.');
   }
 
-  const requiresAuditor =
-    (nextStatus !== existing.readiness_status && AUDITOR_ONLY_STATUSES.has(nextStatus)) ||
-    (existing.readiness_status === 'drift_review_required' &&
-      nextStatus !== 'drift_review_required');
+  const requiresAuditor = requiresAuditorForStatusTransition(
+    existing.readiness_status,
+    nextStatus,
+  );
 
   if (requiresAuditor && !hasMinimumRole(input.actorRole, 'auditor')) {
     throw new AuthError(
       403,
-      'Auditor or owner role is required to record sign-off or clear drift review.',
+      'Auditor or owner role is required to record sign-off, alter attested statuses, or clear drift review.',
     );
   }
 

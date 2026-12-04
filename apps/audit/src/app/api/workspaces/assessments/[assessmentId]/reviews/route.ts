@@ -1,6 +1,12 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { NextResponse } from 'next/server';
-import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
+import {
+  assertSameOrigin,
+  errorResponse,
+  isJsonRequest,
+  readFormBody,
+  readJsonBody,
+} from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { selectPackScope } from '@/lib/catalog';
 import { withDb, withDbTransaction } from '@/lib/db';
@@ -234,6 +240,8 @@ export async function POST(
   context: { params: Promise<{ assessmentId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'contributor');
 

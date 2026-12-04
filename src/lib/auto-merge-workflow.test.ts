@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from "vitest";
 type Step = { with?: { script?: string } };
 type Workflow = {
 	on: { pull_request_target: { types: string[] } };
-	jobs: { arm: { steps: Step[] } };
+	jobs: { arm: { "runs-on": string; steps: Step[] } };
 };
 
 const workflow = yaml.load(
@@ -69,6 +69,10 @@ async function arm(
 }
 
 describe("auto-merge workflow", () => {
+	it("runs on ubuntu-latest instead of the shared self-hosted runner pool", () => {
+		expect(workflow.jobs.arm["runs-on"]).toBe("ubuntu-latest");
+	});
+
 	it("arms a PR that changes only collector output", async () => {
 		const { graphql } = await arm([
 			"data/watch-state.json",

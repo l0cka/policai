@@ -8,6 +8,7 @@ import {
   MAGIC_LINKS_PER_EMAIL_PER_HOUR,
   hasMinimumRole,
   normalizeEmail,
+  peekMagicLink,
   readSessionTokenFromCookieHeader,
   sanitizeRedirectPath,
   SESSION_COOKIE_NAME,
@@ -78,6 +79,31 @@ describe('auth, sessions, and RBAC', () => {
       readSessionTokenFromCookieHeader(`other=1; ${SESSION_COOKIE_NAME}=tok_xyz; foo=bar`),
     ).toBe('tok_xyz');
     expect(readSessionTokenFromCookieHeader('other=1')).toBeNull();
+    expect(readSessionTokenFromCookieHeader(`${SESSION_COOKIE_NAME}=%E0%A4%A`)).toBeNull();
+  });
+
+  it('peeks magic-link metadata without consuming the token', async () => {
+    const queries: string[] = [];
+    const query: DbQuery = vi.fn(async (sql: string) => {
+      queries.push(sql);
+      return {
+        rows: [{ email: 'partner@firm.com.au', org_name: 'Firm LLP', redirect_to: '//evil.example' }],
+        rowCount: 1,
+      } as never;
+    });
+
+    const pending = await peekMagicLink(query, {
+      token: 'tok_valid_magic_link_token_123456',
+      nowMs: Date.UTC(2026, 11, 2, 0, 5, 0),
+    });
+
+    expect(pending).toEqual({
+      email: 'partner@firm.com.au',
+      orgName: 'Firm LLP',
+      redirectTo: '/workspaces',
+    });
+    expect(queries).toHaveLength(1);
+    expect(queries[0]).not.toMatch(/UPDATE|DELETE|INSERT/i);
   });
 
   it('refuses a new magic link once an address had its hourly quota', async () => {

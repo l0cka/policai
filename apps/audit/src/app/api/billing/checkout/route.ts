@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server';
-import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
+import {
+  assertSameOrigin,
+  errorResponse,
+  isJsonRequest,
+  readFormBody,
+  readJsonBody,
+} from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import {
   createSubscriptionCheckoutSession,
@@ -7,12 +13,22 @@ import {
   isPaidSubscriptionPlan,
 } from '@/lib/billing';
 import { assertTermsAccepted } from '@/lib/legal';
+import { allowCheckoutRequest } from '@/lib/rate-limit';
 import { getCurrentSession } from '@/lib/session';
 
 export async function POST(request: Request) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'owner');
+
+    if (!(await allowCheckoutRequest(request, 'billing-checkout', [`org:${session.activeOrg.id}`]))) {
+      return NextResponse.json(
+        { error: 'Too many checkout requests. Wait a moment, then try again.' },
+        { status: 429, headers: { 'Retry-After': '60' } },
+      );
+    }
 
     const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
     if (!secretKey) {

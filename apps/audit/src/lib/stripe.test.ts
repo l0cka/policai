@@ -1,9 +1,12 @@
 import { createHmac } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
+import { ValidationError } from './errors';
 import {
   createPackCheckoutSession,
   generateDownloadToken,
   hashToken,
+  isValidCheckoutSessionId,
+  retrieveCheckoutSession,
   verifyStripeWebhookSignature,
 } from './stripe';
 
@@ -70,5 +73,34 @@ describe('Stripe Checkout and webhook verification', () => {
     expect(token.length).toBeGreaterThan(30);
     expect(hashToken(token)).toMatch(/^[a-f0-9]{64}$/);
     expect(hashToken(token)).toBe(hashToken(token));
+  });
+
+  it('validates Stripe checkout session IDs and hides raw Stripe error payloads', async () => {
+    expect(isValidCheckoutSessionId('cs_test_a1B2c3')).toBe(true);
+    expect(isValidCheckoutSessionId('cs_live_a1B2c3')).toBe(true);
+    expect(isValidCheckoutSessionId('cs_bad_123')).toBe(false);
+    expect(isValidCheckoutSessionId('../customers/cus_1')).toBe(false);
+    expect(isValidCheckoutSessionId('cs_test_123?expand[]=payment_intent')).toBe(false);
+
+    const fetchSpy = vi.fn() as unknown as typeof fetch;
+    await expect(
+      retrieveCheckoutSession('../customers/cus_1', 'sk_test_123', fetchSpy),
+    ).rejects.toBeInstanceOf(ValidationError);
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const failingFetch = vi.fn(async () =>
+      new Response('{"error":{"message":"No such checkout.session: cs_test_missing","type":"invalid_request_error"}}', {
+        status: 404,
+      }),
+    ) as unknown as typeof fetch;
+    try {
+      await expect(
+        retrieveCheckoutSession('cs_test_missing', 'sk_test_123', failingFetch),
+      ).rejects.toThrow('Unable to verify your checkout session with Stripe right now.');
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining('No such checkout.session'));
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 });
