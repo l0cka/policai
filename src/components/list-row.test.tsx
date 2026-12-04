@@ -38,6 +38,13 @@ describe('ListRow', () => {
     expect(row).not.toHaveTextContent('·');
   });
 
+  it('only gives rows with an anchor id a programmatic tabindex', () => {
+    const { rerender } = render(<ListRow {...base} />);
+    expect(screen.getByRole('article')).not.toHaveAttribute('tabindex');
+    rerender(<ListRow {...base} id="dev-anchor-1" />);
+    expect(screen.getByRole('article')).toHaveAttribute('tabindex', '-1');
+  });
+
   it.each(['Review due', 'Needs review', 'Awaiting review'] as const)('always shows the %s label beside the title', (label) => {
     render(<ListRow {...base} review={label} />);
     const title = screen.getByRole('link', { name: base.title });

@@ -270,8 +270,10 @@ export function DevelopmentsBrowser({
   useEffect(() => {
     const id = pendingAnchor.current;
     if (!id || !filteredItems.some((item) => item.id === id)) return;
-    document.getElementById(id)?.scrollIntoView({ block: 'start' });
     pendingAnchor.current = null;
+    const target = document.getElementById(id);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
   }, [revealCount, filteredItems]);
 
   const clearFilters = () => {

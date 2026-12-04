@@ -146,8 +146,8 @@ docs/                             # collector.md + docs index
    records change-certainty for a known instrument, not classifier confidence,
    and these detections are equally editor-gated. `/data/developments.json`
    filters dismissed entries. Public feed entries render `id={development.id}`,
-   so `/developments#<id>` reveals the entry past the other tab and filters;
-   dismissed rows never reach the browser.
+   so `/developments#<id>` reveals the entry past the other tab and filters and
+   moves focus to the revealed row; dismissed rows never reach the browser.
    [editorial-policy.md](./editorial-policy.md) allows those fragment links.
 3. **Editorial directories** (`data/timeline.json`, `data/agencies.json`,
    `data/commonwealth-agencies.json`): may contain records awaiting review and

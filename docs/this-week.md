@@ -63,8 +63,9 @@ and Legislation, but serve distinct roles:
 - `/developments` (`src/components/developments-browser.tsx`) is the searchable,
   month-grouped developments log separating **Confirmed** updates from automated
   **Collector radar** leads (`?view=radar`), with stream/jurisdiction filters
-  and `#id` hash reveal. A collector radar lead moves to Confirmed when an
-  editor promotes its staged `source-reviews.json` item into the policy register
+  and `#id` hash reveal that focuses the revealed row. A collector radar lead
+  moves to Confirmed when an editor promotes its staged `source-reviews.json`
+  item into the policy register
   or timeline (or is dismissed if out of scope).
 
 ### Deadlines

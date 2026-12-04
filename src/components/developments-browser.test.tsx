@@ -193,10 +193,12 @@ it('explains an empty filter result and offers a reset', () => {
   ).not.toBeInTheDocument();
 });
 
-it('gives each development an anchor id (#223)', () => {
+it('gives each development an anchor id and a programmatically focusable row (#223)', () => {
   renderBrowser([development('dev-a-1x', 'Alpha item')]);
 
-  expect(screen.getByText('Alpha item').closest('article')).toHaveAttribute('id', 'dev-a-1x');
+  const row = screen.getByText('Alpha item').closest('article');
+  expect(row).toHaveAttribute('id', 'dev-a-1x');
+  expect(row).toHaveAttribute('tabindex', '-1');
 });
 
 it('reveals an entry on load from the other tab and past active filters (#223)', async () => {
@@ -213,6 +215,7 @@ it('reveals an entry on load from the other tab and past active filters (#223)',
   expect(screen.getByText('Radar item').closest('article')).toHaveAttribute('id', 'dev-radar-1');
   expect(screen.queryByText('Verified item')).not.toBeInTheDocument();
   expect(scroll.mock.contexts[0]).toBe(document.getElementById('dev-radar-1'));
+  expect(document.activeElement).toBe(document.getElementById('dev-radar-1'));
 });
 
 it('reveals a hidden entry on hashchange by clearing filters (#223)', () => {
@@ -236,6 +239,7 @@ it('reveals a hidden entry on hashchange by clearing filters (#223)', () => {
   expect(screen.getByLabelText('Search developments')).toHaveValue('');
   expect(screen.getByLabelText('Filter by stream')).toHaveValue('all');
   expect(scroll.mock.contexts.at(-1)).toBe(document.getElementById('dev-one'));
+  expect(document.activeElement).toBe(document.getElementById('dev-one'));
 });
 
 it('leaves the feed alone for an unknown hash', async () => {
@@ -248,6 +252,7 @@ it('leaves the feed alone for an unknown hash', async () => {
   await new Promise((resolve) => requestAnimationFrame(resolve));
   expect(scroll).not.toHaveBeenCalled();
   expect(document.getElementById('dev-missing')).toBeNull();
+  expect(document.activeElement).toBe(document.body);
 });
 
 it('puts the title before the date and type in each row', () => {
