@@ -5,12 +5,11 @@ import {
   formatPolicyDate,
   parseCalendarDateForDisplay,
 } from '@/lib/format-policy-date';
-import { ListRow, RowDot, reviewLabel } from '@/components/list-row';
+import { ListRow, RowDot, SourceLink, reviewLabel } from '@/components/list-row';
 import { precisionDateTime } from '@/lib/this-week';
 import { getJurisdictionName, type Jurisdiction, type TimelineEvent as FullTimelineEvent, type TimelineEventType } from '@/types';
 import type { StatusOnly } from '@/lib/client-records';
 
-import { ArrowUpRight } from 'lucide-react';
 
 type TimelineEvent = StatusOnly<FullTimelineEvent>;
 
@@ -80,17 +79,7 @@ export function Timeline({ events, selectedJurisdiction, onEventClick }: Timelin
                   review={reviewLabel(event.verification.status)}
                   summary={event.description}
                   links={
-                    event.sourceUrl ? (
-                      <a
-                        href={event.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
-                      >
-                        Source
-                        <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-                      </a>
-                    ) : null
+                    event.sourceUrl ? <SourceLink href={event.sourceUrl} /> : null
                   }
                   kind={config.label}
                   place={getJurisdictionName(event.jurisdiction)}

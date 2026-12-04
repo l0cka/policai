@@ -2,10 +2,10 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, CircleAlert } from 'lucide-react';
+import { CheckCircle2, CircleAlert } from 'lucide-react';
 import { PageIntro } from '@/components/layout';
 import { FilterBar, FilterSearch, FilterSelect } from '@/components/filter-bar';
-import { DOT_TONES, ListRow, RowDot, reviewLabel } from '@/components/list-row';
+import { DOT_TONES, ListRow, RegisterLink, RowDot, reviewLabel } from '@/components/list-row';
 import { formatPolicyDate } from '@/lib/format-policy-date';
 import { precisionDateTime } from '@/lib/this-week';
 import { JURISDICTION_NAMES, getJurisdictionName } from '@/types';
@@ -155,15 +155,7 @@ function DevelopmentFeed({
                     </>
                   }
                   links={
-                    development.relatedPolicyId ? (
-                      <Link
-                        href={`/policies/${development.relatedPolicyId}`}
-                        className="inline-flex items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
-                      >
-                        In register
-                        <ArrowRight aria-hidden="true" className="h-3 w-3" />
-                      </Link>
-                    ) : null
+                    development.relatedPolicyId ? <RegisterLink policyId={development.relatedPolicyId} /> : null
                   }
                   kind={getDevelopmentStreamName(stream)}
                   place={getJurisdictionName(development.jurisdiction)}

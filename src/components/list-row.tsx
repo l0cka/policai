@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export type ListRowAction =
@@ -14,6 +14,26 @@ export type ReviewLabel = 'Review due' | 'Needs review' | 'Awaiting review';
 export function reviewLabel(status: string): ReviewLabel | null {
   if (status === 'verified') return null;
   return status === 'stale' ? 'Review due' : 'Needs review';
+}
+
+const rowLinkClass = 'inline-flex items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline';
+
+export function SourceLink({ href }: { href: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={rowLinkClass}>
+      Source
+      <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
+    </a>
+  );
+}
+
+export function RegisterLink({ policyId }: { policyId: string }) {
+  return (
+    <Link href={`/policies/${policyId}`} className={rowLinkClass}>
+      In register
+      <ArrowRight aria-hidden="true" className="h-3 w-3" />
+    </Link>
+  );
 }
 
 export const DOT_TONES = {
@@ -149,11 +169,11 @@ export function ListRow({
           ) : null}
         </div>
         <div className="@container col-start-3 row-start-2 flex min-w-0 items-center gap-2 text-xs leading-5 text-muted-foreground md:col-start-2 xl:col-start-3 xl:row-start-1 xl:text-[13px]">
-          {summary ? <span className="min-w-0 truncate @max-[9rem]:hidden">{summary}</span> : null}
+          {summary ? <span className="min-w-0 truncate @max-[4rem]:hidden">{summary}</span> : null}
           {links ? <span className="relative z-[1] flex shrink-0 items-center gap-2">{links}</span> : null}
         </div>
         <div className="col-start-2 row-start-2 flex min-w-0 gap-x-2 text-xs leading-5 text-muted-foreground md:col-start-3 md:row-span-2 md:row-start-1 md:flex-col xl:col-span-2 xl:col-start-4 xl:row-span-1 xl:grid xl:grid-cols-subgrid xl:items-center xl:text-[13px]">
-          {kind ? <span className="min-w-0 truncate">{kind}</span> : null}
+          {kind ? <span className="min-w-0 truncate max-md:hidden">{kind}</span> : null}
           {place ? <span className="min-w-0 truncate xl:col-start-2">{place}</span> : null}
         </div>
         <span className="col-start-4 row-start-1 whitespace-nowrap text-right text-xs leading-5 tabular-nums text-muted-foreground md:row-span-2 xl:col-start-6 xl:row-span-1 xl:text-[13px]">

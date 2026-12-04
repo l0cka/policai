@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PageIntro } from '@/components/layout';
-import { DOT_TONES, ListRow, RowDot, reviewLabel } from '@/components/list-row';
+import { DOT_TONES, ListRow, RegisterLink, RowDot, SourceLink, reviewLabel } from '@/components/list-row';
 import { StatusDot } from '@/components/policy-indicators';
 import {
   getArticles,
@@ -63,20 +62,6 @@ function formatTimestamp(value: string | null): string | null {
   });
 }
 
-function SourceLink({ href }: { href: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
-    >
-      Source
-      <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-    </a>
-  );
-}
-
 function ActivityRow({ item }: { item: WeeklyActivityItem }) {
   if (item.kind === 'article') {
     const { article } = item;
@@ -125,15 +110,7 @@ function ActivityRow({ item }: { item: WeeklyActivityItem }) {
       review={reviewLabel(development.verification.status)}
       summary={development.summary ?? development.sourceName}
       links={
-        development.relatedPolicyId ? (
-          <Link
-            href={`/policies/${development.relatedPolicyId}`}
-            className="inline-flex items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
-          >
-            In register
-            <ArrowRight aria-hidden="true" className="h-3 w-3" />
-          </Link>
-        ) : null
+        development.relatedPolicyId ? <RegisterLink policyId={development.relatedPolicyId} /> : null
       }
       kind="Development"
       place={getJurisdictionName(development.jurisdiction)}

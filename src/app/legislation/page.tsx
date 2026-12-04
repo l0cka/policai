@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { PageIntro } from '@/components/layout';
-import { ArrowUpRight } from 'lucide-react';
-import { ListRow, reviewLabel } from '@/components/list-row';
+import { ListRow, SourceLink, reviewLabel } from '@/components/list-row';
 import { StatusDot } from '@/components/policy-indicators';
 import { formatPolicyDate } from '@/lib/format-policy-date';
 import { precisionDateTime } from '@/lib/this-week';
@@ -59,20 +58,6 @@ function ChamberBar({ bill }: { bill: BillInParliament }) {
         {bill.chambersPassed} of {bill.chambers} {bill.chambers === 1 ? 'chamber' : 'chambers'}
       </span>
     </span>
-  );
-}
-
-function SourceLink({ href }: { href: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
-    >
-      Source
-      <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-    </a>
   );
 }
 
