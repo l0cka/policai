@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Policy } from '@/types';
+import type { PolicyChunkBundle } from '@/lib/chunks/types';
 import { parseSiteReuse } from '@/lib/watch-coverage/site-reuse';
 import { PolicyDetailTabs } from './policy-detail-tabs';
 
@@ -23,6 +24,41 @@ const policy: Policy = {
   createdAt: '2026-01-01',
   updatedAt: '2026-01-01',
   verification: { status: 'verified', source: { url: 'https://example.gov.au/policy' }, checkedAt: '2026-01-01' },
+};
+
+const clauseDeepLinkBundle: PolicyChunkBundle = {
+  schemaVersion: 1,
+  policyId: policy.id,
+  policyTitle: policy.title,
+  jurisdiction: policy.jurisdiction,
+  policyType: policy.type,
+  legalForce: null,
+  sourceUrl: policy.sourceUrl,
+  sourceContentHash: 'abc123',
+  reproductionTier: 'pinpoint_excerpt',
+  origin: 'source_document',
+  licenceLabel: 'CC BY 4.0',
+  generatedAt: '2026-12-04T00:00:00Z',
+  chunkCount: 1,
+  chunks: [
+    {
+      id: 'chunk-1',
+      policyId: policy.id,
+      sequence: 1,
+      sourceUrl: policy.sourceUrl,
+      sourceContentHash: 'abc123',
+      chunkHash: 'deadbeef01',
+      reproductionTier: 'pinpoint_excerpt',
+      licenceLabel: 'CC BY 4.0',
+      headingPath: [],
+      locator: 'Section 1',
+      anchorSlug: 'section-1',
+      clauseKind: 'obligation',
+      themes: [],
+      excerpt: 'Bounded excerpt of Section 1.',
+      tokenEstimate: 8,
+    },
+  ],
 };
 
 describe('PolicyDetailTabs', () => {
@@ -296,5 +332,60 @@ describe('PolicyDetailTabs verbatim official text and Audit link', () => {
       '/api/policies/record-1/chunks?format=json',
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
+  });
+});
+
+describe('PolicyDetailTabs clause deep links', () => {
+  function stubMatchMedia(matches: boolean) {
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      writable: true,
+      value: () => ({ matches }),
+    });
+  }
+
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/');
+    stubMatchMedia(false);
+    Element.prototype.scrollIntoView = vi.fn();
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('switches to the Clauses tab and focuses the targeted clause for a #chunk- deep link', async () => {
+    window.history.replaceState({}, '', '/policies/record-1#chunk-section-1');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={clauseDeepLinkBundle} />);
+    const chunk = document.getElementById('chunk-section-1');
+    expect(chunk).toHaveAttribute('tabindex', '-1');
+    expect(screen.getByRole('tab', { name: /Clauses/ })).toHaveAttribute('aria-selected', 'true');
+    await waitFor(() => {
+      expect(document.activeElement).toBe(chunk);
+    });
+  });
+
+  it('scrolls the targeted clause into view smoothly by default', async () => {
+    window.history.replaceState({}, '', '/policies/record-1#chunk-section-1');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={clauseDeepLinkBundle} />);
+    await waitFor(() => {
+      expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  });
+
+  it('scrolls the targeted clause instantly when reduced motion is requested', async () => {
+    window.history.replaceState({}, '', '/policies/record-1#chunk-section-1');
+    stubMatchMedia(true);
+    render(<PolicyDetailTabs policy={policy} chunkBundle={clauseDeepLinkBundle} />);
+    await waitFor(() => {
+      expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({
+        behavior: 'auto',
+        block: 'start',
+      });
+    });
   });
 });

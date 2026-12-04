@@ -318,7 +318,13 @@ export function PolicyDetailTabs({
       setActiveTab('clauses');
       setHighlightedAnchor(slug);
       window.requestAnimationFrame(() => {
-        document.getElementById(`chunk-${slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const target = document.getElementById(`chunk-${slug}`);
+        if (!target) return;
+        target.focus({ preventScroll: true });
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth';
+        target.scrollIntoView({ behavior, block: 'start' });
       });
     };
     activateFromHash();
@@ -696,6 +702,7 @@ export function PolicyDetailTabs({
                         <li
                           key={chunk.id}
                           id={`chunk-${chunk.anchorSlug}`}
+                          tabIndex={-1}
                           className={cn(
                             'scroll-mt-20 py-5 transition-colors',
                             isTargeted && 'rounded-md bg-[var(--row-hover)]/70 px-3',
