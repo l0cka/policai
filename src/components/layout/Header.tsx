@@ -9,6 +9,7 @@ import { PolicaiLogo } from '@/components/layout/PolicaiLogo';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import {
   collectionStatusLabel,
+  collectionTone,
   formatCollectedAt,
   isCollectionStale,
   type CollectionStrip,
@@ -44,7 +45,7 @@ function SourceStatusLink({
 }) {
   const { collectedAt, collectionHealth, successfulSourceCount, dueSourceCount } = status;
   const healthy = collectionHealth === 'healthy';
-  const calm = healthy && !stale;
+  const tone = collectionTone(status, stale);
   const reach = healthy
     ? `All ${dueSourceCount} due sources reached`
     : `${successfulSourceCount}/${dueSourceCount} due sources reached`;
@@ -59,14 +60,16 @@ function SourceStatusLink({
       aria-label={`Source status: ${spoken.join('. ').toLowerCase()}.`}
       className={cn(
         'inline-flex items-center gap-2 text-xs font-medium transition-opacity hover:opacity-75',
-        calm ? 'text-[var(--trust)]' : 'text-[var(--caution)]',
+        tone === 'calm' && 'text-[var(--trust)]',
+        tone === 'quiet' && 'text-muted-foreground',
+        tone === 'caution' && 'text-[var(--caution)]',
         className,
       )}
     >
       <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-current" />
       <span
         className={cn(
-          !labelled && (calm ? 'max-sm:sr-only' : 'max-sm:max-w-[7.5rem] max-sm:leading-tight'),
+          !labelled && (tone === 'caution' ? 'max-sm:max-w-[7.5rem] max-sm:leading-tight' : 'max-sm:sr-only'),
         )}
       >
         {label}

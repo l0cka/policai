@@ -41,7 +41,7 @@ export function Footer({ collectedAt }: { collectedAt: string | null }) {
             scope, commencement and current obligations.
           </p>
           <p className="text-xs ">{formatCollectedAt(collectedAt)}</p>
-          <ThemeToggle className="mt-2 self-start" />
+          <ThemeToggle className="mt-2 self-start lg:hidden" />
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-6 text-xs sm:grid-cols-4">
           {groups.map((group) => (

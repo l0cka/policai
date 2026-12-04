@@ -76,8 +76,13 @@ variable names, so a real theme name there adds CSS to the build.
   `renderedAt`, the time the layout was built, and `Header` re-reads it
   against the reader's clock after hydration and when the tab becomes
   visible, so a prerendered page cannot keep a fresh label through a stalled
-  collector. Below `sm` only "Sources reached" is hidden; every other label
-  stays visible and may wrap to two lines.
+  collector. `collectionTone` sets the colour: green when every due source
+  was reached, muted grey when a degraded run missed under a tenth of its due
+  sources (`SOURCE_WARNING_SHARE`), and amber for a wider outage, a failed
+  run or a stale stamp. A handful of unreachable feeds is normal operation,
+  so it does not put a warning on every page; the count stays in the label
+  and the link still goes to `/status`. Below `sm` the green and grey labels
+  are hidden; an amber label stays visible and may wrap to two lines.
   `formatCollectedAt` falls back when the stamp is missing or unparseable,
   and such a stamp is never stale.
 - **Client-boundary rule:** A server module (one without `'use client'`)

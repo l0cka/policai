@@ -14,7 +14,7 @@ export const revalidate = 3600;
 
 const METHODOLOGY_TITLE = 'Methodology and verification';
 const METHODOLOGY_DESCRIPTION =
-  'How Policai discovers, verifies, reviews and publishes Australian AI policy records — and which machine feeds and APIs are available.';
+  'How Policai discovers, verifies, reviews and publishes Australian AI policy records, and which machine feeds and APIs are available.';
 
 export const metadata: Metadata = {
   title: METHODOLOGY_TITLE,
@@ -176,8 +176,7 @@ export default async function MethodologyPage() {
               >
                 /feed.xml
               </a>
-              {' '}
-              — Atom feed of recent public developments (the same list as{' '}
+              : Atom feed of recent public developments (the same list as{' '}
               <Link
                 href="/developments"
                 className="text-primary underline underline-offset-4 hover:no-underline"
@@ -194,8 +193,7 @@ export default async function MethodologyPage() {
               >
                 /analysis/feed.xml
               </a>
-              {' '}
-              — Atom feed of published analysis pieces.
+              : Atom feed of published analysis pieces.
             </li>
           </ul>
           <h3 className="mt-5 font-medium">JSON and markdown</h3>
@@ -207,8 +205,7 @@ export default async function MethodologyPage() {
               >
                 /api/policies
               </a>
-              {' '}
-              — search the public register;{' '}
+              : search the public register;{' '}
               <span className="text-xs">/api/policies/&#123;id&#125;</span>{' '}
               returns one record.
             </li>
@@ -216,8 +213,7 @@ export default async function MethodologyPage() {
               <span className="text-xs">
                 /api/policies/&#123;id&#125;/markdown
               </span>
-              {' '}
-              — one public record as{' '}
+              : one public record as{' '}
               <span className="text-xs">text/markdown</span> with
               source URL, verification and review stamps. Linked from each
               policy page.
@@ -229,8 +225,7 @@ export default async function MethodologyPage() {
               >
                 /api/developments
               </a>
-              {' '}
-              — search public developments (JSON; filters for jurisdiction,
+              : search public developments (JSON; filters for jurisdiction,
               status, since, and limit).
             </li>
             <li>
@@ -240,8 +235,7 @@ export default async function MethodologyPage() {
               >
                 /api/status
               </a>
-              {' '}
-              — collection health and freshness; the human page is{' '}
+              : collection health and freshness; the human page is{' '}
               <Link
                 href="/status"
                 className="text-primary underline underline-offset-4 hover:no-underline"

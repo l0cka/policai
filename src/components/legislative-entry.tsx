@@ -43,6 +43,14 @@ export function SourceLink({ href }: { href: string }) {
   );
 }
 
+export function EntryDetail({ detail }: { detail: string }) {
+  return (
+    <span title={detail} className="max-lg:line-clamp-2 lg:min-w-0 lg:truncate">
+      {detail}
+    </span>
+  );
+}
+
 export function Chip({ children }: { children: ReactNode }) {
   return (
     <span className="inline-flex h-[22px] w-fit items-center whitespace-nowrap rounded-full border border-border px-2 text-xs text-muted-foreground">
@@ -69,7 +77,7 @@ export function LegislativeRow({
       />
       <div className="min-w-0">
         <RecordLink entry={entry} />
-        <div className="flex flex-wrap items-center gap-x-1.5 text-xs leading-5 text-muted-foreground">{children}</div>
+        <div className="flex flex-wrap items-center gap-x-1.5 text-xs leading-5 text-muted-foreground lg:flex-nowrap lg:whitespace-nowrap">{children}</div>
       </div>
       <span className="col-start-2 row-start-2 flex flex-wrap items-center gap-2 lg:col-start-auto lg:row-start-auto">
         {chip}
@@ -92,7 +100,7 @@ export function EntryRow({ entry }: { entry: DatedEntry }) {
       {entry.detail ? (
         <>
           <span aria-hidden="true">·</span>
-          <span>{entry.detail}</span>
+          <EntryDetail detail={entry.detail} />
         </>
       ) : null}
       <span aria-hidden="true">·</span>

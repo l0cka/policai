@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { PageIntro } from '@/components/layout';
-import { Chip, EntryRow, LegislativeRow, SourceLink } from '@/components/legislative-entry';
+import { Chip, EntryDetail, EntryRow, LegislativeRow, SourceLink } from '@/components/legislative-entry';
 import { sydneyCalendarDate } from '@/lib/calendar-date';
 import { getPolicies } from '@/lib/data-service';
 import {
@@ -63,7 +63,7 @@ function BillRow({ bill }: { bill: BillInParliament }) {
       {bill.last.detail ? (
         <>
           <span aria-hidden="true">·</span>
-          <span>{bill.last.detail}</span>
+          <EntryDetail detail={bill.last.detail} />
         </>
       ) : null}
       <span aria-hidden="true">·</span>
@@ -84,7 +84,7 @@ function LawRow({ law }: { law: MadeLaw }) {
       {law.last.detail ? (
         <>
           <span aria-hidden="true">·</span>
-          <span>{law.last.detail}</span>
+          <EntryDetail detail={law.last.detail} />
         </>
       ) : null}
       <span aria-hidden="true">·</span>

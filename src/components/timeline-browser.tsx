@@ -39,6 +39,13 @@ export function TimelineBrowser({
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [selectedEvent, setSelectedEvent] = useState<ClientTimelineEvent | null>(null);
 
+  const legendTypes = useMemo(
+    () =>
+      (Object.keys(EVENT_TYPE_CONFIG) as TimelineEvent['type'][]).filter((type) =>
+        timelineData.some((event) => event.type === type),
+      ),
+    [timelineData],
+  );
   const filteredEvents = useMemo(() => {
     return timelineData.filter((event) => {
       const matchesJurisdiction =
@@ -111,7 +118,7 @@ export function TimelineBrowser({
           ))}
         </FilterSelect>
         <ul aria-label="Event types" className="flex w-full flex-wrap gap-x-4 gap-y-1 lg:w-auto">
-          {POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES.map((type) => (
+          {legendTypes.map((type) => (
             <li key={type} className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <span aria-hidden="true" className={cn('inline-flex h-2 w-2 shrink-0 rounded-full', EVENT_TYPE_CONFIG[type].dot)} />
               {EVENT_TYPE_CONFIG[type].label}

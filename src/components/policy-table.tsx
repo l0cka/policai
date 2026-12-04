@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils';
 
 import { REGISTER_PAGE_SIZE, type RegisterPolicy, type PolicySortField, type PolicySortDirection, type PolicyViewMode } from '@/lib/policy-register';
 
-import { JurisdictionMark, SourceState, StatusDot, StatusPill } from './policy-indicators';
+import { SourceState, StatusDot, StatusPill } from './policy-indicators';
 
 
 const PREVIEW_MEDIA = '(min-width: 80rem)';
@@ -52,20 +52,25 @@ function PolicyCard({
     >
       <StatusDot status={policy.status} dates={policy.dates} />
       <div className="min-w-0">
-        <h3 className="record-title md:truncate md:whitespace-nowrap">
-          <Link
-            href={`/policies/${policy.id}`}
-            className="text-foreground underline-offset-4 hover:text-primary hover:underline"
-          >
-            {policy.title}
-          </Link>
-          {policy.verification.status === 'verified' ? null : (
-            <span className="ml-2.5 text-xs font-medium text-[var(--caution)]">
-              {policy.verification.status === 'stale' ? 'Review due' : 'Needs review'}
-            </span>
-          )}
+        <h3 className="record-title md:-my-1 md:flex md:h-[calc(1lh+0.5rem)] md:flex-wrap md:items-baseline md:gap-y-4 md:overflow-hidden md:whitespace-nowrap md:py-1">
+          <span className="min-w-0 md:flex md:items-baseline">
+            <Link
+              href={`/policies/${policy.id}`}
+              className="text-foreground underline-offset-4 hover:text-primary hover:underline md:min-w-0 md:truncate"
+            >
+              {policy.title}
+            </Link>
+            {policy.verification.status === 'verified' ? null : (
+              <span className="ml-2.5 shrink-0 text-xs font-medium text-[var(--caution)]">
+                {policy.verification.status === 'stale' ? 'Review due' : 'Needs review'}
+              </span>
+            )}
+          </span>
           {policy.agencies[0] ? (
-            <span className="ml-2.5 hidden text-[13px] font-normal text-muted-foreground lg:inline">
+            <span
+              data-row-agency
+              className="ml-2.5 hidden min-w-0 flex-[1_0_14ch] truncate text-[13px] font-normal text-muted-foreground lg:block"
+            >
               {policy.agencies[0]}
             </span>
           ) : null}
@@ -77,9 +82,7 @@ function PolicyCard({
         </p>
       </div>
       <span className="row-chip hidden md:inline-flex">{getPolicyTypeName(policy.type)}</span>
-      <span className="row-chip hidden md:inline-flex">
-        <JurisdictionMark jurisdiction={policy.jurisdiction} />
-      </span>
+      <span className="row-chip hidden md:inline-flex">{getJurisdictionName(policy.jurisdiction)}</span>
       <span
         className="hidden whitespace-nowrap text-right text-xs text-muted-foreground tabular md:block"
         title={getPolicyDateTypeName(primaryDate.type)}
@@ -268,7 +271,7 @@ export function PolicyTable({
                       </p>
                     </td>
                     <td className="py-2.5 pr-3 align-top text-xs leading-5 text-muted-foreground">
-                      <JurisdictionMark jurisdiction={policy.jurisdiction} />
+                      {getJurisdictionName(policy.jurisdiction)}
                     </td>
                     <td className="py-2.5 pr-3 align-top text-xs leading-5 text-muted-foreground">
                       {getPolicyTypeName(policy.type)}

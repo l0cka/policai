@@ -337,7 +337,7 @@ export function ClauseSearch({
               {response.mode === 'hybrid' ? 'Hybrid semantic + lexical' : 'Pinpoint lexical'}
             </span>
           ) : null}
-          <span>Primary-source references only — not legal advice.</span>
+          <span>Primary-source references only, not legal advice.</span>
         </div>
       </div>
 
@@ -446,7 +446,7 @@ export function ClauseSearch({
                   <span className="font-medium text-foreground">{hit.locator}</span>
                   {hit.headingPath.length > 0 ? (
                     <>
-                      <span aria-hidden="true">—</span>
+                      <span aria-hidden="true">/</span>
                       <span>{hit.headingPath.join(' › ')}</span>
                     </>
                   ) : null}

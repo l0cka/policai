@@ -39,30 +39,31 @@ const props = {
 };
 
 describe('Homepage discovery', () => {
-  it('renders the register heading and the two theme links in the overview', () => {
+  it('renders the register heading and the largest themes with their record counts in the overview', () => {
     render(<PolicyBrowser {...props} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Australian AI policy.' })).toBeInTheDocument();
     const overview = screen.getByRole('complementary', { name: 'Register overview' });
-    expect(within(overview).getByRole('link', { name: 'Evidence and legal practice' })).toHaveAttribute('href', '/?theme=legal-practice');
-    expect(within(overview).getByRole('link', { name: 'Public sector use' })).toHaveAttribute('href', '/?theme=public-sector');
+    expect(within(overview).getByRole('link', { name: 'Evidence and legal practice, 1 record' })).toHaveAttribute('href', '/?theme=legal-practice');
+    expect(within(overview).getByRole('link', { name: 'Public sector use, 1 record' })).toHaveAttribute('href', '/?theme=public-sector');
+    expect(within(overview).getByRole('link', { name: 'All themes on the coverage map' })).toHaveAttribute('href', '/coverage');
     expect(screen.getByRole('searchbox')).toBeInTheDocument();
   });
 
   it('filters the register from a theme link and keeps the links on a shared jurisdiction URL', () => {
     window.history.replaceState({}, '', '/?jurisdiction=federal');
     render(<PolicyBrowser {...props} />);
-    expect(screen.getByRole('link', { name: 'Evidence and legal practice' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Evidence and legal practice, 1 record' })).toHaveAttribute(
       'href',
       '/?jurisdiction=federal&theme=legal-practice',
     );
 
-    fireEvent.click(screen.getByRole('link', { name: 'Evidence and legal practice' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Evidence and legal practice, 1 record' }));
     expect(new URLSearchParams(window.location.search).get('theme')).toBe('legal-practice');
     expect(screen.getByRole('status')).toHaveTextContent('1 policy');
     expect(screen.getAllByRole('link', { name: 'Court AI note' }).length).toBeGreaterThan(0);
     expect(screen.queryByRole('link', { name: 'Agency framework' })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('link', { name: 'Public sector use' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Public sector use, 1 record' }));
     expect(new URLSearchParams(window.location.search).get('theme')).toBe('public-sector');
     expect(screen.getByRole('status')).toHaveTextContent('1 policy');
     expect(screen.getAllByRole('link', { name: 'Agency framework' }).length).toBeGreaterThan(0);

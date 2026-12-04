@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 function formatTimestamp(value: string | null): string | null {
   if (!value) return null;
   return auDate(new Date(value), {
-    day: '2-digit',
+    day: 'numeric',
     month: 'short',
     year: 'numeric',
     hour: '2-digit',
@@ -84,10 +84,12 @@ function ActivityRow({ item }: { item: WeeklyActivityItem }) {
         href={`/analysis/${article.slug}`}
         meta={
           <>
-            <span className="shrink-0 font-medium text-primary">Analysis</span>
+            <span className="shrink-0 font-medium text-primary lg:hidden">Analysis</span>
             {citedCount > 0 ? (
               <>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true" className="lg:hidden">
+                  ·
+                </span>
                 <span className="shrink-0">
                   Cites {citedCount} {citedCount === 1 ? 'instrument' : 'instruments'}
                 </span>
@@ -164,12 +166,10 @@ function ActivityRow({ item }: { item: WeeklyActivityItem }) {
       external
       meta={
         <>
-          <span className="shrink-0 text-[var(--trust)]">Confirmed</span>
+          <span className="lg:hidden">{jurisdictionLabel}</span>
           <span aria-hidden="true" className="lg:hidden">
             ·
           </span>
-          <span className="lg:hidden">{jurisdictionLabel}</span>
-          <span aria-hidden="true">·</span>
           <span className="xl:shrink-0">{development.sourceName}</span>
           {development.relatedPolicyId ? (
             <>

@@ -120,7 +120,7 @@ it('keeps promoted items whose verification aged to stale inside Confirmed with 
 
   expect(screen.getByRole('tab', { name: /Confirmed/ })).toHaveAttribute('aria-selected', 'true');
   expect(screen.getByText('Older confirmed update').closest('article')).toHaveTextContent(
-    'Confirmed · Review due',
+    'Review due',
   );
   expect(screen.queryByText('Unreviewed radar lead')).not.toBeInTheDocument();
 });

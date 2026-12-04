@@ -26,7 +26,7 @@ import { jurisdictionAccent } from "@/lib/jurisdiction-accent";
 import { cn } from "@/lib/utils";
 import type { CourtAnalysisLink } from "@/lib/court-cross-links";
 import type { RelatedInstrument } from "@/lib/related-policies";
-import { StatusPill, SourceState } from "@/components/policy-indicators";
+import { isInEffectActive, StatusPill, SourceState } from "@/components/policy-indicators";
 import { MetricStrip, PageIntro } from "@/components/layout";
 import { NoResultsState } from "@/components/ui/empty-state";
 import { FilterBar, FilterSearch, FilterSelect } from "@/components/filter-bar";
@@ -400,15 +400,17 @@ export function CourtsBrowser({
 												</span>
 											</span>
 											<span className="col-start-2 flex flex-wrap items-center gap-2 md:col-start-auto">
-												<StatusPill status={note.status} dates={note.dates} />
+												{isInEffectActive(note.status, note.dates) ? null : (
+													<StatusPill status={note.status} dates={note.dates} />
+												)}
 												<span className="text-xs tabular-nums text-muted-foreground md:hidden">
 													{getPolicyDateTypeName(primaryDate.type)}{" "}
-													{formatPolicyDate(primaryDate)}
+													{formatPolicyDate(primaryDate, { short: true })}
 												</span>
 											</span>
 											<span className="hidden text-right text-xs leading-4 tabular-nums text-muted-foreground md:block">
 												{getPolicyDateTypeName(primaryDate.type)}
-												<span className="block text-[0.8125rem] text-foreground/80">{formatPolicyDate(primaryDate)}</span>
+												<span className="block text-[0.8125rem] text-foreground/80">{formatPolicyDate(primaryDate, { short: true })}</span>
 											</span>
 										</button>
 

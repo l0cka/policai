@@ -5,6 +5,7 @@ import type { CollectionMeta } from '@/types';
 import {
   collectionStatusLabel,
   collectionStripProps,
+  collectionTone,
   formatCollectedAt,
   isCollectionStale,
 } from '@/lib/collection-strip';
@@ -50,6 +51,12 @@ function healthyMeta(): CollectionMeta {
       failedSourceCount: 0,
       successRate: 1,
     },
+  });
+}
+
+function widelyDegradedMeta(): CollectionMeta {
+  return metaFixture({
+    collector: { ...metaFixture().collector, successfulSourceCount: 50, failedSourceCount: 9 },
   });
 }
 
@@ -131,6 +138,24 @@ describe('formatCollectedAt', () => {
   });
 });
 
+describe('collectionTone', () => {
+  const tone = (health: CollectionMeta['collector']['health'], successful: number, due: number, stale = false) =>
+    collectionTone({ collectionHealth: health, successfulSourceCount: successful, dueSourceCount: due }, stale);
+
+  it.each([
+    ['a healthy run', tone('healthy', 44, 44), 'calm'],
+    ['one of 44 sources down', tone('degraded', 43, 44), 'quiet'],
+    ['just under a tenth down', tone('degraded', 55, 60), 'quiet'],
+    ['exactly a tenth down', tone('degraded', 54, 60), 'caution'],
+    ['a failed run', tone('failed', 0, 44), 'caution'],
+    ['a degraded run with no source down', tone('degraded', 44, 44), 'caution'],
+    ['a stale healthy run', tone('healthy', 44, 44, true), 'caution'],
+    ['a stale run with one source down', tone('degraded', 43, 44, true), 'caution'],
+  ])('reads %s as %s', (_case, actual, expected) => {
+    expect(actual).toBe(expected);
+  });
+});
+
 describe('source status link', () => {
   const statusLink = (container: HTMLElement) =>
     container.querySelector<HTMLAnchorElement>('[data-site-header] a[href="/status"]');
@@ -150,9 +175,19 @@ describe('source status link', () => {
     expect(link?.outerHTML).not.toMatch(/degraded/i);
   });
 
-  it('keeps a degraded label visible on phones', () => {
-    const link = statusLink(renderStrip(metaFixture()));
+  it('keeps a widely degraded label visible on phones', () => {
+    const link = statusLink(renderStrip(widelyDegradedMeta()));
+    expect(link?.textContent).toBe('9 of 59 sources unreachable');
+    expect(link?.className).toContain('text-[var(--caution)]');
     expect(link?.querySelector('.max-sm\\:sr-only')).toBeNull();
+  });
+
+  it('keeps a run that missed under a tenth of its sources quiet', () => {
+    const link = statusLink(renderStrip(metaFixture()));
+    expect(link?.textContent).toBe('2 of 59 sources unreachable');
+    expect(link?.className).toContain('text-muted-foreground');
+    expect(link?.className).not.toContain('caution');
+    expect(link?.querySelector('.max-sm\\:sr-only')).not.toBeNull();
   });
 
   it('hides the healthy label on phones and keeps it for screen readers', () => {
@@ -186,7 +221,7 @@ describe('source status link', () => {
     const link = statusLink(renderStrip(healthyMeta()));
     expect(link?.textContent).toBe('Last collected 17 Oct 2026');
     expect(link?.className).not.toBe(fresh);
-    expect(link?.className).toBe(statusLink(renderStrip(metaFixture()))?.className);
+    expect(link?.className).toBe(statusLink(renderStrip(widelyDegradedMeta()))?.className);
     expect(link?.querySelector('.max-sm\\:sr-only')).toBeNull();
   });
 

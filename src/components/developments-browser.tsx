@@ -146,20 +146,15 @@ function DevelopmentFeed({
                   external
                   meta={
                     <>
-                      <span
-                        className={cn(
-                          'inline-flex shrink-0 items-center gap-1',
-                          verified ? 'text-[var(--trust)]' : 'text-[var(--caution)]',
-                        )}
-                      >
-                        {confirmed ? (
-                          <CheckCircle2 aria-hidden="true" className="h-3 w-3" />
-                        ) : (
-                          <CircleAlert aria-hidden="true" className="h-3 w-3" />
-                        )}
-                        {verified ? 'Confirmed' : confirmed ? 'Confirmed · Review due' : 'Awaiting review'}
-                      </span>
-                      <span aria-hidden="true">·</span>
+                      {verified ? null : (
+                        <>
+                          <span className="inline-flex shrink-0 items-center gap-1 text-[var(--caution)]">
+                            <CircleAlert aria-hidden="true" className="h-3 w-3" />
+                            {confirmed ? 'Review due' : 'Awaiting review'}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                        </>
+                      )}
                       <span className="lg:hidden">{jurisdictionLabel}</span>
                       <span aria-hidden="true" className="lg:hidden">
                         ·

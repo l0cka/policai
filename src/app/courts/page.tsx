@@ -15,7 +15,7 @@ export const revalidate = 3600;
 
 const COURTS_TITLE = 'Court and tribunal AI guidance';
 const COURTS_DESCRIPTION =
-  'Verified Australian court and tribunal practice notes, directions and guidance on using AI in proceedings — for lawyers, litigants and court officers.';
+  'Verified Australian court and tribunal practice notes, directions and guidance on using AI in proceedings, for lawyers, litigants and court officers.';
 
 export const metadata: Metadata = {
   title: COURTS_TITLE,

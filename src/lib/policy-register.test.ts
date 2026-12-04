@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseRegisterState, registerParams, selectRegisterPolicies, toRegisterPolicy, updateRegisterState } from './policy-register';
+import { parseRegisterState, registerParams, selectRegisterPolicies, topThemes, toRegisterPolicy, updateRegisterState } from './policy-register';
 import { buildPolicy } from '@/test/factories';
 
 describe('register state', () => {
@@ -59,5 +59,25 @@ describe('toRegisterPolicy', () => {
     expect(register.verification).toEqual({ status: policy.verification.status });
     expect(register.dates).toEqual([{ type: 'published', date: '2026-10-30', precision: 'day', primary: true }]);
     expect(register).toMatchObject({ id: policy.id, title: policy.title, description: policy.description, tags: policy.tags });
+  });
+});
+
+describe('topThemes', () => {
+  it('ranks themes by record count, breaks ties by id and keeps the limit', () => {
+    const policies = [
+      { themes: ['privacy', 'cyber-security'] },
+      { themes: ['privacy', 'ai-governance'] },
+      { themes: ['privacy', 'ai-governance', 'generative-ai'] },
+    ] as Parameters<typeof topThemes>[0];
+    expect(topThemes(policies, 2)).toEqual([
+      { theme: 'privacy', count: 3 },
+      { theme: 'ai-governance', count: 2 },
+    ]);
+    expect(topThemes(policies, 6).map(({ theme }) => theme)).toEqual([
+      'privacy',
+      'ai-governance',
+      'cyber-security',
+      'generative-ai',
+    ]);
   });
 });

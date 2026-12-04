@@ -11,11 +11,12 @@ import {
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, List, Search, Table2 } from 'lucide-react';
 import { FollowControl } from '@/components/follow-control';
+import { FilterSelect } from '@/components/filter-bar';
 import { FilterControls, type FilterGroup } from '@/components/filter-sidebar';
 import { PolicyPreview } from '@/components/policy-preview';
 import { PolicyTable } from '@/components/policy-table';
 import { LEGISLATIVE_STAGE_NAMES } from '@/lib/legislation/overview';
-import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
+import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
 import { getThemeLabel, type ThemeId } from '@/lib/themes';
 import { useRegisterState } from '@/hooks/use-register-state';
 import { formatPolicyDate } from '@/lib/format-policy-date';
@@ -38,7 +39,7 @@ interface PolicyBrowserProps {
   today?: string;
 }
 
-const DISCOVERY_THEMES = ['legal-practice', 'public-sector'] as const satisfies readonly ThemeId[];
+const DISCOVERY_THEME_COUNT = 6;
 
 function toggleFilter(value: string, current: string[], setter: (values: string[]) => void) {
   setter(current.includes(value) ? current.filter(item => item !== value) : [...current, value]);
@@ -185,6 +186,7 @@ export function PolicyBrowser({
     updateState({ search: '', jurisdictions: [], types: [], statuses: [], stages: [], themes: [] });
     searchRef.current?.focus();
   };
+  const discoveryThemes = useMemo(() => topThemes(policies, DISCOVERY_THEME_COUNT), [policies]);
   const themeHref = (theme: ThemeId) => {
     const params = registerParams(updateRegisterState(state, { themes: [theme] }));
     const query = params.toString();
@@ -243,13 +245,11 @@ export function PolicyBrowser({
               </kbd>
             </div>
           </form>
-          <label>
-            <span className="sr-only">Sort policies</span>
-            <select
-              value={`${sortField}:${sortDirection}`}
-              onChange={(event) => handleMobileSort(event.target.value)}
-              className={cn(control, 'max-w-full px-2 font-medium text-foreground')}
-            >
+          <FilterSelect
+            label="Sort policies"
+            value={`${sortField}:${sortDirection}`}
+            onChange={handleMobileSort}
+          >
               <option value="effectiveDate:desc">Key date · newest</option>
               <option value="effectiveDate:asc">Key date · oldest</option>
               <option value="title:asc">Title · A–Z</option>
@@ -260,8 +260,7 @@ export function PolicyBrowser({
               <option value="type:desc">Policy type · Z–A</option>
               <option value="status:asc">Status · A–Z</option>
               <option value="status:desc">Status · Z–A</option>
-            </select>
-          </label>
+          </FilterSelect>
           <ViewToggle value={viewMode} onChange={setViewMode} />
         </div>
       </header>
@@ -426,13 +425,14 @@ export function PolicyBrowser({
             <section className="border-t border-[var(--rule-hair)] pt-5">
               <h2 className="section-title">Browse by theme</h2>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {DISCOVERY_THEMES.map((theme) => {
+                {discoveryThemes.map(({ theme, count }) => {
                   const selected = themes.length === 1 && themes[0] === theme;
                   return (
                     <li key={theme}>
                       <a
                         href={themeHref(theme)}
                         aria-current={selected ? 'true' : undefined}
+                        aria-label={`${getThemeLabel(theme)}, ${count} ${count === 1 ? 'record' : 'records'}`}
                         onClick={(event) => {
                           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                           event.preventDefault();
@@ -441,11 +441,18 @@ export function PolicyBrowser({
                         className="row-chip inline-flex h-7 hover:text-foreground aria-[current]:border-primary/40 aria-[current]:bg-secondary aria-[current]:text-primary pointer-coarse:h-11"
                       >
                         {getThemeLabel(theme)}
+                        <span aria-hidden="true" className="ml-1.5 text-muted-foreground tabular">{count}</span>
                       </a>
                     </li>
                   );
                 })}
               </ul>
+              <Link
+                href="/coverage"
+                className="mt-2 inline-flex min-h-8 items-center gap-1.5 text-xs font-medium text-primary underline-offset-4 hover:underline pointer-coarse:min-h-11"
+              >
+                All themes on the coverage map <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </section>
           </div>
         </aside>

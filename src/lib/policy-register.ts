@@ -82,6 +82,20 @@ export function updateRegisterState(state: RegisterState, patch: Partial<Registe
 }
 
 /** A legislative record's stage, for the register's stage filter. */
+export function topThemes(
+  policies: readonly Pick<RegisterPolicy, 'themes'>[],
+  limit: number,
+): { theme: ThemeId; count: number }[] {
+  const counts = new Map<ThemeId, number>();
+  for (const policy of policies) {
+    for (const theme of policy.themes) counts.set(theme, (counts.get(theme) ?? 0) + 1);
+  }
+  return [...counts]
+    .map(([theme, count]) => ({ theme, count }))
+    .sort((a, b) => b.count - a.count || a.theme.localeCompare(b.theme))
+    .slice(0, limit);
+}
+
 export function registerStage(policy: RegisterPolicy): string | null {
   return policy.legislative ? legislativeStage({ ...policy, legislative: policy.legislative }) : null;
 }

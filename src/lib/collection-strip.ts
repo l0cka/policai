@@ -2,6 +2,7 @@ import type { CollectionMeta } from '@/types';
 import { auDate, sydneyShortDate } from '@/lib/au-date';
 
 export const COLLECTION_STALE_MS = 36 * 60 * 60 * 1000;
+export const SOURCE_WARNING_SHARE = 0.1;
 
 export function collectionStripProps(meta: CollectionMeta, now: Date = new Date()) {
   return {
@@ -31,6 +32,20 @@ export function collectionStatusLabel(
   return `${unreachable} of ${dueSourceCount} ${dueSourceCount === 1 ? 'source' : 'sources'} unreachable`;
 }
 
+export type CollectionTone = 'calm' | 'quiet' | 'caution';
+
+export function collectionTone(
+  { collectionHealth, successfulSourceCount, dueSourceCount }: Omit<CollectionStrip, 'renderedAt' | 'collectedAt'>,
+  stale: boolean,
+): CollectionTone {
+  if (stale) return 'caution';
+  if (collectionHealth === 'healthy') return 'calm';
+  if (collectionHealth === 'failed') return 'caution';
+  const unreachable = dueSourceCount - successfulSourceCount;
+  if (unreachable <= 0 || dueSourceCount <= 0) return 'caution';
+  return unreachable / dueSourceCount < SOURCE_WARNING_SHARE ? 'quiet' : 'caution';
+}
+
 export function formatCollectedAt(value: string | null): string {
   if (!value) return 'SOURCE STATUS IN METHODOLOGY';
 
@@ -38,7 +53,7 @@ export function formatCollectedAt(value: string | null): string {
   if (Number.isNaN(date.getTime())) return 'SOURCE STATUS IN METHODOLOGY';
 
   return `Collected ${auDate(date, {
-    day: '2-digit',
+    day: 'numeric',
     month: 'short',
     year: 'numeric',
     hour: '2-digit',

@@ -6,8 +6,8 @@ import {
   formatPolicyDate,
   parseCalendarDateForDisplay,
 } from '@/lib/format-policy-date';
-import { JurisdictionMark, SourceState } from '@/components/policy-indicators';
-import { type Jurisdiction, type TimelineEvent as FullTimelineEvent, type TimelineEventType } from '@/types';
+import { SourceState } from '@/components/policy-indicators';
+import { getJurisdictionName, type Jurisdiction, type TimelineEvent as FullTimelineEvent, type TimelineEventType } from '@/types';
 import type { StatusOnly } from '@/lib/client-records';
 
 type TimelineEvent = StatusOnly<FullTimelineEvent>;
@@ -19,18 +19,13 @@ interface TimelineProps {
   onEventClick?: (event: TimelineEvent) => void;
 }
 
-/**
- * Event-type labels and tones, reusing the same status token pairs as the
- * register: `tone` is the subdued badge fill, `dot` is the same colour at
- * full strength for the legend swatch.
- */
 export const EVENT_TYPE_CONFIG: Record<TimelineEventType, { label: string; tone: string; dot: string }> = {
   policy_introduced: { label: 'Introduced', tone: 'bg-[var(--status-active-bg)] text-[var(--status-active)]', dot: 'bg-[var(--status-active)]' },
   policy_amended: { label: 'Amended', tone: 'bg-[var(--status-amended-bg)] text-[var(--status-amended)]', dot: 'bg-[var(--status-amended)]' },
   policy_repealed: { label: 'Repealed', tone: 'bg-[var(--status-repealed-bg)] text-[var(--status-repealed)]', dot: 'bg-[var(--status-repealed)]' },
   policy_superseded: { label: 'Superseded', tone: 'bg-[var(--status-repealed-bg)] text-[var(--status-repealed)]', dot: 'bg-[var(--status-repealed)]' },
   announcement: { label: 'Announcement', tone: 'bg-[var(--status-proposed-bg)] text-[var(--status-proposed)]', dot: 'bg-[var(--status-proposed)]' },
-  milestone: { label: 'Milestone', tone: 'bg-accent text-primary', dot: 'bg-primary' },
+  milestone: { label: 'Milestone', tone: 'bg-accent text-primary', dot: 'border-2 border-primary' },
 };
 
 export function Timeline({ events, selectedJurisdiction, onEventClick }: TimelineProps) {
@@ -95,18 +90,22 @@ export function Timeline({ events, selectedJurisdiction, onEventClick }: Timelin
                     </button>
                     <p className="line-clamp-2 text-xs leading-5 text-muted-foreground lg:line-clamp-1">{event.description}</p>
                     <p className="flex flex-wrap items-center gap-x-2 text-xs leading-5 text-muted-foreground lg:hidden">
-                      <JurisdictionMark jurisdiction={event.jurisdiction} />
-                      <SourceState verification={event.verification} />
+                      <span>{getJurisdictionName(event.jurisdiction)}</span>
+                      {event.verification.status === 'verified' ? null : (
+                        <SourceState verification={event.verification} />
+                      )}
                     </p>
                   </div>
                   <span className="col-start-2 row-start-2 inline-flex h-[22px] w-fit items-center rounded-full border border-border px-2 text-xs text-muted-foreground lg:col-start-auto lg:row-start-auto">
                     {config.label}
                   </span>
                   <span className="hidden min-w-0 truncate text-xs text-muted-foreground lg:block">
-                    <JurisdictionMark jurisdiction={event.jurisdiction} />
+                    {getJurisdictionName(event.jurisdiction)}
                   </span>
                   <span className="hidden items-center gap-2 whitespace-nowrap lg:flex">
-                    <SourceState verification={event.verification} />
+                    {event.verification.status === 'verified' ? null : (
+                      <SourceState verification={event.verification} />
+                    )}
                     {event.sourceUrl ? (
                       <a
                         href={event.sourceUrl}

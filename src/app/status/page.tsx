@@ -195,7 +195,7 @@ export default async function StatusPage() {
                         </Link>
                       </td>
                       <td className={`py-2 pr-3 align-top text-xs text-muted-foreground tabular ${WIDE_ONLY}`}>
-                        {row.reviewedAt?.slice(0, 10) ?? '—'}
+                        {row.reviewedAt ? sydneyShortDate(row.reviewedAt) : '—'}
                       </td>
                       <td
                         className={
@@ -522,8 +522,7 @@ export default async function StatusPage() {
               >
                 /feed.xml
               </a>
-              {' '}
-              — Atom of recent public developments
+              : Atom of recent public developments
             </li>
             <li>
               <a
@@ -532,8 +531,7 @@ export default async function StatusPage() {
               >
                 /analysis/feed.xml
               </a>
-              {' '}
-              — Atom of published analysis
+              : Atom of published analysis
             </li>
             <li>
               <a
@@ -542,8 +540,7 @@ export default async function StatusPage() {
               >
                 /api/policies
               </a>
-              {' '}
-              — public register JSON;{' '}
+              : public register JSON;{' '}
               <span className="text-xs">
                 /api/policies/&#123;id&#125;/markdown
               </span>{' '}
@@ -556,8 +553,7 @@ export default async function StatusPage() {
               >
                 /api/developments
               </a>
-              {' '}
-              — public developments JSON
+              : public developments JSON
             </li>
             <li>
               <a
@@ -566,8 +562,7 @@ export default async function StatusPage() {
               >
                 /api/status
               </a>
-              {' '}
-              — this page as JSON
+              : this page as JSON
             </li>
           </ul>
         </PageSection>

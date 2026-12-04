@@ -1,8 +1,11 @@
 import { CheckCircle2 } from 'lucide-react';
-import { getJurisdictionName, getPolicyStatusName, type Policy } from '@/types';
+import { getPolicyStatusName, type Policy } from '@/types';
 import { sydneyCalendarDate } from '@/lib/calendar-date';
-import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { cn } from '@/lib/utils';
+
+export function isInEffectActive(status: Policy['status'], dates: Policy['dates'] = []): boolean {
+  return status === 'active' && !isNotYetEffective(status, dates);
+}
 
 function isNotYetEffective(status: Policy['status'], dates: Policy['dates']): boolean {
   const today = sydneyCalendarDate(new Date());
@@ -52,7 +55,7 @@ export function StatusPill({ status, dates = [] }: { status: Policy['status']; d
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border px-2 py-0.5 text-xs font-medium ',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium',
         tone,
       )}
     >
@@ -64,25 +67,6 @@ export function StatusPill({ status, dates = [] }: { status: Policy['status']; d
           <span className="font-normal">Not yet in effect</span>
         </>
       ) : null}
-    </span>
-  );
-}
-
-export function JurisdictionMark({
-  jurisdiction,
-  className,
-}: {
-  jurisdiction: string;
-  className?: string;
-}) {
-  return (
-    <span className={cn('inline-flex items-center gap-2', className)}>
-      <span
-        aria-hidden="true"
-        className="h-1.5 w-1.5 shrink-0 rounded-full"
-        style={{ background: jurisdictionAccent(jurisdiction) }}
-      />
-      {getJurisdictionName(jurisdiction)}
     </span>
   );
 }
