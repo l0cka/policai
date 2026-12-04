@@ -1,76 +1,47 @@
 #!/usr/bin/env tsx
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { z } from "zod";
 import {
+  handleFindRules,
   handleGetPolicy,
+  handleGetPolicyChunks,
   handleGetStatus,
   handleListAgencies,
+  handleListAnalysis,
+  handleListObligations,
   handleListTimeline,
-  handleSearchDevelopments,
+  handleSearchClauses,
   handleSearchCourtRequirements,
+  handleSearchDevelopments,
   handleSearchPolicies,
   toPublicToolText,
 } from "./public-tool-handlers";
+import {
+  PUBLIC_MCP_TOOL_MAP,
+  PUBLIC_READ_ONLY_ANNOTATIONS,
+  PUBLIC_TOOL_SCHEMAS,
+  type PublicMcpToolName,
+} from "./public-tools";
 
 const server = new McpServer({
-  name: "policai-public",
-  version: "0.1.0",
+  name: "policai",
+  version: "1.0.0",
 });
 
-const jurisdiction = z.enum([
-  "federal",
-  "nsw",
-  "vic",
-  "qld",
-  "wa",
-  "sa",
-  "tas",
-  "act",
-  "nt",
-]);
-const limit = z.number().int().min(1).max(100).optional();
-const readOnlyAnnotations = {
-  readOnlyHint: true,
-  idempotentHint: true,
-  destructiveHint: false,
-};
+function toolMeta(name: PublicMcpToolName) {
+  const definition = PUBLIC_MCP_TOOL_MAP.get(name)!;
+  return {
+    title: definition.title,
+    description: definition.description,
+    annotations: PUBLIC_READ_ONLY_ANNOTATIONS,
+  };
+}
 
 server.registerTool(
   "search_policies",
   {
-    title: "Search Australian AI policies",
-    description:
-      "Search the verified public Policai register. Results contain compact summaries and official source URLs.",
-    inputSchema: {
-      query: z.string().max(200).optional(),
-      jurisdiction: jurisdiction.optional(),
-      type: z
-        .enum([
-          "legislation",
-          "regulation",
-          "guideline",
-          "framework",
-          "standard",
-          "practice_note",
-          "policy",
-          "tool",
-          "funding_program",
-        ])
-        .optional(),
-      status: z
-        .enum([
-          "proposed",
-          "active",
-          "amended",
-          "superseded",
-          "closed",
-          "repealed",
-        ])
-        .optional(),
-      limit,
-    },
-    annotations: readOnlyAnnotations,
+    ...toolMeta("search_policies"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.search_policies,
   },
   async (input) => toPublicToolText(await handleSearchPolicies(input)),
 );
@@ -78,10 +49,8 @@ server.registerTool(
 server.registerTool(
   "get_policy",
   {
-    title: "Get an Australian AI policy",
-    description: "Get one verified public policy record by its Policai ID.",
-    inputSchema: { id: z.string().min(1).max(200) },
-    annotations: readOnlyAnnotations,
+    ...toolMeta("get_policy"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.get_policy,
   },
   async (input) => toPublicToolText(await handleGetPolicy(input)),
 );
@@ -89,21 +58,8 @@ server.registerTool(
 server.registerTool(
   "search_court_requirements",
   {
-    title: "Search verified Australian court AI requirements",
-    description:
-      "Search reviewer-verified requirements extracted from court and tribunal AI instruments, with actor, modality, pinpoint quote and source hash.",
-    inputSchema: {
-      query: z.string().max(200).optional(),
-      jurisdiction: jurisdiction.optional(),
-      policyId: z.string().max(200).optional(),
-      actor: z.string().max(200).optional(),
-      modality: z
-        .enum(["must", "must_not", "should", "should_not", "may", "will"])
-        .optional(),
-      topic: z.string().max(200).optional(),
-      limit,
-    },
-    annotations: readOnlyAnnotations,
+    ...toolMeta("search_court_requirements"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.search_court_requirements,
   },
   async (input) =>
     toPublicToolText(await handleSearchCourtRequirements(input)),
@@ -112,17 +68,8 @@ server.registerTool(
 server.registerTool(
   "search_developments",
   {
-    title: "Search Australian AI policy developments",
-    description:
-      "Search the public developments feed. Machine-classified items remain marked as needing review.",
-    inputSchema: {
-      query: z.string().max(200).optional(),
-      jurisdiction: jurisdiction.optional(),
-      status: z.enum(["detected", "promoted"]).optional(),
-      since: z.string().max(40).optional(),
-      limit,
-    },
-    annotations: readOnlyAnnotations,
+    ...toolMeta("search_developments"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.search_developments,
   },
   async (input) => toPublicToolText(await handleSearchDevelopments(input)),
 );
@@ -130,13 +77,8 @@ server.registerTool(
 server.registerTool(
   "list_timeline",
   {
-    title: "List Australian AI policy timeline events",
-    description: "List verified public timeline events, newest first.",
-    inputSchema: {
-      jurisdiction: jurisdiction.optional(),
-      limit,
-    },
-    annotations: readOnlyAnnotations,
+    ...toolMeta("list_timeline"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.list_timeline,
   },
   async (input) => toPublicToolText(await handleListTimeline(input)),
 );
@@ -144,15 +86,8 @@ server.registerTool(
 server.registerTool(
   "list_agencies",
   {
-    title: "List Australian agencies with AI policy information",
-    description: "List public agency records and AI transparency information.",
-    inputSchema: {
-      level: z.enum(["federal", "state"]).optional(),
-      jurisdiction: jurisdiction.optional(),
-      commonwealth: z.boolean().optional(),
-      limit,
-    },
-    annotations: readOnlyAnnotations,
+    ...toolMeta("list_agencies"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.list_agencies,
   },
   async (input) => toPublicToolText(await handleListAgencies(input)),
 );
@@ -160,12 +95,55 @@ server.registerTool(
 server.registerTool(
   "get_status",
   {
-    title: "Get Policai collection status",
-    description: "Get public collection health and freshness timestamps.",
-    inputSchema: {},
-    annotations: readOnlyAnnotations,
+    ...toolMeta("get_status"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.get_status,
   },
   async () => toPublicToolText(await handleGetStatus()),
+);
+
+server.registerTool(
+  "list_obligations",
+  {
+    ...toolMeta("list_obligations"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.list_obligations,
+  },
+  async (input) => toPublicToolText(await handleListObligations(input)),
+);
+
+server.registerTool(
+  "find_rules",
+  {
+    ...toolMeta("find_rules"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.find_rules,
+  },
+  async (input) => toPublicToolText(await handleFindRules(input)),
+);
+
+server.registerTool(
+  "search_clauses",
+  {
+    ...toolMeta("search_clauses"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.search_clauses,
+  },
+  async (input) => toPublicToolText(await handleSearchClauses(input)),
+);
+
+server.registerTool(
+  "get_policy_chunks",
+  {
+    ...toolMeta("get_policy_chunks"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.get_policy_chunks,
+  },
+  async (input) => toPublicToolText(await handleGetPolicyChunks(input)),
+);
+
+server.registerTool(
+  "list_analysis",
+  {
+    ...toolMeta("list_analysis"),
+    inputSchema: PUBLIC_TOOL_SCHEMAS.list_analysis,
+  },
+  async (input) => toPublicToolText(await handleListAnalysis(input)),
 );
 
 async function main() {

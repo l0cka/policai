@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { AuthError } from './auth';
-import { ConflictError, ValidationError } from './errors';
+import { ConflictError, QuotaExceededError, ValidationError } from './errors';
 
 export const INVALID_JSON_MESSAGE = 'Invalid JSON request body.';
 export const INVALID_FORM_MESSAGE = 'Invalid form request body.';
@@ -37,6 +37,18 @@ export async function readFormBody(request: Request): Promise<FormData> {
 }
 
 export function errorResponse(error: unknown): NextResponse {
+  if (error instanceof QuotaExceededError) {
+    return NextResponse.json(
+      {
+        error: error.message,
+        ...(error.metric ? { metric: error.metric } : {}),
+        ...(error.limit !== undefined ? { limit: error.limit } : {}),
+        ...(error.used !== undefined ? { used: error.used } : {}),
+        ...(error.plan ? { plan: error.plan } : {}),
+      },
+      { status: error.status },
+    );
+  }
   if (
     error instanceof AuthError ||
     error instanceof ValidationError ||

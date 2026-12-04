@@ -79,6 +79,7 @@ async function jsonRoutes(): Promise<Record<string, Call>> {
   );
   const systems = await import('./workspaces/assessments/[assessmentId]/systems/route');
   const system = await import('./workspaces/assessments/[assessmentId]/systems/[systemId]/route');
+  const apiKeys = await import('./workspaces/api-keys/route');
   return {
     'auth/request-link': (b) => requestLink.POST(jsonRequest('/api/auth/request-link', b)),
     'checkout/pack': (b) => packCheckout.POST(jsonRequest('/api/checkout/pack', b)),
@@ -128,6 +129,7 @@ async function jsonRoutes(): Promise<Record<string, Call>> {
         jsonRequest(`/api/workspaces/assessments/${ASSESSMENT}/systems/${SYSTEM}`, b, 'PATCH'),
         params({ assessmentId: ASSESSMENT, systemId: SYSTEM }),
       ),
+    'workspaces/api-keys POST': (b) => apiKeys.POST(jsonRequest('/api/workspaces/api-keys', b)),
   };
 }
 
@@ -148,7 +150,7 @@ describe('API error handling', () => {
 
   it('answers malformed JSON with 400 on every JSON route without touching the database', async () => {
     const routes = await jsonRoutes();
-    expect(Object.keys(routes)).toHaveLength(17);
+    expect(Object.keys(routes)).toHaveLength(18);
     for (const [name, call] of Object.entries(routes)) {
       for (const malformed of ['{"email": ', '[1,2]', 'null']) {
         const res = await call(malformed);

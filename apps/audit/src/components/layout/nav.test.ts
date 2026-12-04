@@ -28,8 +28,21 @@ describe('navigation model', () => {
 
   it('marks exactly one workspace item current on an assessment page', () => {
     const current = WORKSPACE_NAV.filter((item) =>
-      isPathActive('/workspaces/00000000-0000-4000-8000-000000000101', item.matchPrefixes),
+      isPathActive(
+        '/workspaces/00000000-0000-4000-8000-000000000101',
+        item.matchPrefixes,
+        item.excludePrefixes,
+      ),
     );
     expect(current.map((item) => item.href)).toEqual(['/workspaces']);
+  });
+
+  it('marks only API & MCP active on /workspaces/api-keys', () => {
+    const current = WORKSPACE_NAV.filter((item) =>
+      isPathActive('/workspaces/api-keys', item.matchPrefixes, item.excludePrefixes),
+    );
+    expect(current.map((item) => [item.href, item.label])).toEqual([
+      ['/workspaces/api-keys', 'API & MCP'],
+    ]);
   });
 });

@@ -1,11 +1,31 @@
+import type { ClauseSearchHit } from "@/lib/chunks/search";
+import type { ClauseKind, PolicyChunkBundle } from "@/lib/chunks/types";
+import type { ObligationDomain, ObligationModality } from "@/lib/obligations";
+import type {
+  Audience,
+  FoundRule,
+  LegalForce,
+} from "@/lib/rule-finder/scope";
 import type {
   Agency,
+  ApiCourtRequirement,
+  ArticleType,
   CourtRequirementModality,
   Development,
+  Jurisdiction,
   Policy,
-  ApiCourtRequirement,
+  PolicyType,
   TimelineEvent,
 } from "@/types";
+import type {
+  ApiPublicObligation,
+  PublicObligationStatus,
+} from "./public-obligations";
+import {
+  PUBLIC_REGISTER_NOTICE,
+  policaiAnalysisUrl,
+  policaiPolicyUrl,
+} from "./public-tools";
 
 interface ApiListResponse<T> {
   data: T[];
@@ -18,6 +38,31 @@ interface ApiItemResponse<T> {
   data: T;
   success: boolean;
   error?: string;
+}
+
+interface ClauseSearchApiResponse {
+  mode: "hybrid" | "lexical";
+  total: number;
+  data: ClauseSearchHit[];
+  success: boolean;
+  error?: string;
+}
+
+interface RuleFinderApiGroup {
+  force: LegalForce;
+  rules: FoundRule[];
+}
+
+interface AnalysisApiItem {
+  slug: string;
+  type: ArticleType;
+  title: string;
+  summary: string;
+  publishedAt: string;
+  updatedAt?: string;
+  cites: string[];
+  sources: string[];
+  sourceUnderReview: boolean;
 }
 
 interface PublicStatusResponse {
@@ -131,6 +176,7 @@ export async function handleSearchPolicies(
       effectiveDate: policy.effectiveDate,
       agencies: policy.agencies,
       sourceUrl: policy.sourceUrl,
+      policaiUrl: policaiPolicyUrl(policy.id),
       aiSummary: policy.aiSummary,
       tags: policy.tags,
       themes: policy.themes,
@@ -150,7 +196,10 @@ export async function handleGetPolicy(
     {},
     options,
   );
-  return response.data;
+  return {
+    ...response.data,
+    policaiUrl: policaiPolicyUrl(response.data.id),
+  };
 }
 
 export async function handleSearchCourtRequirements(
@@ -221,6 +270,9 @@ export async function handleSearchDevelopments(
       url: development.url,
       verificationStatus: development.verification.status,
       relatedPolicyId: development.relatedPolicyId,
+      ...(development.relatedPolicyId
+        ? { policaiUrl: policaiPolicyUrl(development.relatedPolicyId) }
+        : {}),
       relatedTimelineEventId: development.relatedTimelineEventId,
     })),
   };
@@ -253,6 +305,9 @@ export async function handleListTimeline(
       type: event.type,
       jurisdiction: event.jurisdiction,
       relatedPolicyId: event.relatedPolicyId,
+      ...(event.relatedPolicyId
+        ? { policaiUrl: policaiPolicyUrl(event.relatedPolicyId) }
+        : {}),
       sourceUrl: event.sourceUrl,
       verificationStatus: event.verification.status,
     })),
@@ -298,6 +353,211 @@ export async function handleListAgencies(
 
 export function handleGetStatus(options: PublicClientOptions = {}) {
   return requestApi<PublicStatusResponse>("/api/status", {}, options);
+}
+
+export async function handleListObligations(
+  input: {
+    domain?: ObligationDomain;
+    jurisdiction?: Jurisdiction;
+    policyId?: string;
+    modality?: ObligationModality;
+    status?: PublicObligationStatus;
+    q?: string;
+    limit?: number;
+  },
+  options: PublicClientOptions = {},
+) {
+  const response = await requestApi<ApiListResponse<ApiPublicObligation>>(
+    "/api/obligations",
+    {
+      domain: input.domain,
+      jurisdiction: input.jurisdiction,
+      policyId: input.policyId,
+      modality: input.modality,
+      status: input.status,
+      q: input.q,
+      limit: input.limit ?? 50,
+    },
+    options,
+  );
+  return {
+    notice: PUBLIC_REGISTER_NOTICE,
+    total: response.total,
+    count: response.data.length,
+    obligations: response.data,
+  };
+}
+
+export async function handleFindRules(
+  input: {
+    audiences?: Audience[];
+    jurisdictions?: Jurisdiction[];
+  },
+  options: PublicClientOptions = {},
+) {
+  const response = await requestApi<ApiListResponse<RuleFinderApiGroup>>(
+    "/api/rule-finder",
+    {
+      who: input.audiences?.length ? input.audiences.join(",") : undefined,
+      j: input.jurisdictions?.length
+        ? input.jurisdictions.join(",")
+        : undefined,
+    },
+    options,
+  );
+  return {
+    notice: PUBLIC_REGISTER_NOTICE,
+    total: response.total,
+    groups: response.data.map((group) => ({
+      force: group.force,
+      rules: group.rules.map(({ policy, rule }) => ({
+        policyId: policy.id,
+        title: policy.title,
+        jurisdiction: policy.jurisdiction,
+        status: policy.status,
+        legalForce: rule.legalForce,
+        appliesTo: rule.appliesTo,
+        sourceUrl: rule.scope.url,
+        policaiUrl: policaiPolicyUrl(policy.id),
+        scope: {
+          quote: rule.scope.quote,
+          pinpoint: rule.scope.pinpoint,
+          url: rule.scope.url,
+        },
+      })),
+    })),
+  };
+}
+
+export async function handleSearchClauses(
+  input: {
+    q: string;
+    jurisdiction?: Jurisdiction;
+    type?: PolicyType;
+    legalForce?: LegalForce;
+    clauseKind?: ClauseKind;
+    policyId?: string;
+    policyIds?: string[];
+    limit?: number;
+  },
+  options: PublicClientOptions = {},
+) {
+  const response = await requestApi<ClauseSearchApiResponse>(
+    "/api/search/clauses",
+    {
+      q: input.q,
+      jurisdiction: input.jurisdiction,
+      type: input.type,
+      legalForce: input.legalForce,
+      clauseKind: input.clauseKind,
+      policyId: input.policyId,
+      policyIds: input.policyIds?.length
+        ? input.policyIds.join(",")
+        : undefined,
+      limit: input.limit ?? 12,
+    },
+    options,
+  );
+  const results = response.data.map((hit) => ({
+    ...hit,
+    policaiUrl: policaiPolicyUrl(hit.policyId),
+  }));
+  return {
+    notice: PUBLIC_REGISTER_NOTICE,
+    mode: response.mode,
+    total: response.total,
+    count: results.length,
+    results,
+  };
+}
+
+export async function handleGetPolicyChunks(
+  input: {
+    policyId: string;
+    clauseKind?: ClauseKind;
+    limit?: number;
+    offset?: number;
+  },
+  options: PublicClientOptions = {},
+) {
+  const response = await requestApi<ApiItemResponse<PolicyChunkBundle>>(
+    `/api/policies/${encodeURIComponent(input.policyId)}/chunks`,
+    { format: "json" },
+    options,
+  );
+  const bundle = response.data;
+  const filtered = input.clauseKind
+    ? bundle.chunks.filter((chunk) => chunk.clauseKind === input.clauseKind)
+    : bundle.chunks;
+  const offset = input.offset ?? 0;
+  const limit = input.limit ?? 50;
+  const chunks = filtered.slice(offset, offset + limit);
+  return {
+    notice: PUBLIC_REGISTER_NOTICE,
+    policyId: bundle.policyId,
+    policyTitle: bundle.policyTitle,
+    jurisdiction: bundle.jurisdiction,
+    policyType: bundle.policyType,
+    legalForce: bundle.legalForce,
+    sourceUrl: bundle.sourceUrl,
+    policaiUrl: policaiPolicyUrl(bundle.policyId),
+    sourceContentHash: bundle.sourceContentHash,
+    reproductionTier: bundle.reproductionTier,
+    ...(bundle.origin ? { origin: bundle.origin } : {}),
+    licenceLabel: bundle.licenceLabel,
+    ...(bundle.licenceUrl ? { licenceUrl: bundle.licenceUrl } : {}),
+    generatedAt: bundle.generatedAt,
+    totalChunks: filtered.length,
+    offset,
+    count: chunks.length,
+    chunks,
+  };
+}
+
+export async function handleListAnalysis(
+  input: {
+    type?: ArticleType;
+    citing?: string;
+    query?: string;
+    limit?: number;
+  },
+  options: PublicClientOptions = {},
+) {
+  const response = await requestApi<ApiListResponse<AnalysisApiItem>>(
+    "/api/analysis",
+    {
+      type: input.type,
+      citing: input.citing,
+      search: input.query,
+    },
+    options,
+  );
+  const limit = input.limit ?? 20;
+  const sliced = response.data.slice(0, limit);
+  return {
+    notice: PUBLIC_REGISTER_NOTICE,
+    total: response.total,
+    count: sliced.length,
+    articles: sliced.map((article) => {
+      const policaiUrl = policaiAnalysisUrl(article.slug);
+      return {
+        slug: article.slug,
+        type: article.type,
+        title: article.title,
+        summary: article.summary,
+        publishedAt: article.publishedAt,
+        ...(article.updatedAt ? { updatedAt: article.updatedAt } : {}),
+        policaiUrl,
+        sourceUrl: article.sources[0] ?? policaiUrl,
+        sources: article.sources,
+        cites: article.cites.map((policyId) => ({
+          policyId,
+          policaiUrl: policaiPolicyUrl(policyId),
+        })),
+        sourceUnderReview: article.sourceUnderReview,
+      };
+    }),
+  };
 }
 
 export function toPublicToolText<T>(data: T) {
