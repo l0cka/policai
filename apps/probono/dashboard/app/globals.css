@@ -234,6 +234,7 @@ time {
   color: var(--trust);
 }
 
+.header-status[data-state='minor'],
 .header-status[data-state='unknown'] {
   color: var(--muted-foreground);
 }
@@ -341,7 +342,8 @@ main {
 }
 
 @media (max-width: 639px) {
-  .topbar .header-status[data-state='ok'] span {
+  .topbar .header-status[data-state='ok'] span,
+  .topbar .header-status[data-state='minor'] span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1716,6 +1718,10 @@ tbody th[scope='row'] {
   .site-footer {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   }
+
+  .footer-about .theme-toggle {
+    display: none;
+  }
 }
 
 .back-to-top {
@@ -2344,18 +2350,28 @@ tbody th[scope='row'] {
   gap: var(--space-2);
 }
 
-.sector-map-card select {
-  width: 100%;
-  min-width: 0;
-  min-height: var(--control-height);
-  padding-inline: var(--space-3) var(--space-2);
+.sector-map-card select,
+.sector-directory-filters select {
+  appearance: none;
+  padding-inline: var(--space-3) 2rem;
   text-overflow: ellipsis;
   border: 1px solid var(--input);
   border-radius: var(--radius-control);
-  background: var(--background);
+  background-color: var(--card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d949b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 0.875rem;
   color: var(--foreground);
   font: inherit;
   font-size: var(--type-ui);
+  font-weight: 500;
+  min-height: var(--control-height);
+}
+
+.sector-map-card select {
+  width: 100%;
+  min-width: 0;
 }
 
 .sector-card-state-row button {
@@ -2693,6 +2709,7 @@ tbody th[scope='row'] {
 
 .sector-org-step button {
   min-width: 44px;
+  min-height: 2rem;
   padding: 0 0.4rem;
   border: 0;
   background: transparent;
@@ -2904,14 +2921,6 @@ tbody th[scope='row'] {
 
 .sector-directory-filters select {
   min-width: 14rem;
-  min-height: var(--control-height);
-  padding-inline: var(--space-3);
-  border: 1px solid var(--input);
-  border-radius: var(--radius-control);
-  background: var(--card);
-  color: var(--foreground);
-  font: inherit;
-  font-size: var(--type-ui);
 }
 
 .sector-radar-toggle {

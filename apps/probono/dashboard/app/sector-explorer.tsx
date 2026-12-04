@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import dynamic from 'next/dynamic';
+import { sydneyShortDate } from '../lib/au-date';
 import {
   RELATIONSHIP_EVIDENCE,
   RELATIONSHIP_LABELS,
@@ -470,7 +471,7 @@ export default function SectorExplorer({
                         <small>
                           {item.status === 'documented-example' ? 'Documented example' : 'Current description'}
                           {' · '}
-                          {item.evidenceDate} · checked {item.checkedAt}
+                          {item.evidenceDate} · checked {sydneyShortDate(item.checkedAt)}
                         </small>
                       </div>
                     ))

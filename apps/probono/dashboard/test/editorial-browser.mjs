@@ -16,7 +16,7 @@ try {
  async function visit(route) {assert.equal((await page.goto(base+route,{waitUntil:'networkidle'})).status(),200);}
  async function audit(name) {await page.addScriptTag({content:axe});const r=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));out.axe.push({name,violations:r.violations,incomplete:r.incomplete});await page.screenshot({path:dir+'/'+name+'.png',animations:'disabled'});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' horizontal overflow');}
  for(const theme of ['light','dark']) {
-  await visit('/');await page.locator('footer').getByRole('radio',{name:theme==='light'?'Light':'Dark',exact:true}).click();
+  await visit('/');await page.getByRole('radiogroup',{name:'Colour theme, header'}).getByRole('radio',{name:theme==='light'?'Light':'Dark',exact:true}).click();
   for(const [route,name] of [['/','feed'],['/deadlines','deadlines'],['/health','sources'],['/sector','sector']]) {await visit(route);await audit(name+'-'+theme+'-desktop');}
  }
  out.checks.push('Four routes: desktop light/dark screenshots, overflow and axe');

@@ -142,7 +142,7 @@ export default function SectorMapView({
   const propsRef = useRef({ orgs, stateCounts, selectedName, jurisdiction, onSelectOrgAction, onSelectJurisdictionAction });
   propsRef.current = { orgs, stateCounts, selectedName, jurisdiction, onSelectOrgAction, onSelectJurisdictionAction };
 
-  const fitPadding = () => ({ top: 40, left: 40, bottom: 60, right: 40 });
+  const fitPadding = () => ({ top: 40, left: 40, bottom: 96, right: 40 });
 
   // Deferred init: a map created while the tab is hidden or the container is
   // off-screen can wedge before its first frame (animation frames are paused
@@ -196,7 +196,7 @@ export default function SectorMapView({
       new maplibregl.AttributionControl({
         compact: true,
         customAttribution:
-          'OpenFreeMap © OpenMapTiles · Boundaries: ABS ASGS 2021',
+          'Boundaries: ABS ASGS 2021',
       }),
       'bottom-right',
     );

@@ -41,8 +41,10 @@ its stream in a chip, so colour is never the only cue.
   cannot be read. When the last successful run is more than 36 hours old,
   "Last collected <date>" (Sydney date) replaces the others. The layout renders
   per request, so the server decides staleness. The dot is `--trust` when
-  healthy and `--caution` otherwise. The link's accessible name starts with the
-  visible words. In the top bar below 640px a healthy label is hidden and any
+  healthy, muted grey (`data-state="minor"`) when under a tenth of active
+  sources were not reached (`SOURCE_WARNING_SHARE`), and `--caution`
+  otherwise. The link's accessible name starts with the
+  visible words. In the top bar below 640px a healthy or minor label is hidden and any
   other label wraps within 7.5rem; below 360px only the dot shows.
 - **Theme toggle.** Three copies, each a radiogroup with its own name:
   "Colour theme, header" in the sidebar, "Colour theme, menu" in the menu sheet

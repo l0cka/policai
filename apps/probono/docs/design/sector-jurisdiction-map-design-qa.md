@@ -173,7 +173,7 @@
   site's monospace face, hidden past ~6.5×; ABS state boundaries ship as
   public/data/australia-states.geojson (scripts/build-sector-geo.mjs) with
   per-state bboxes for the Australia/state fit buttons.
-- Attribution: OpenFreeMap © OpenMapTiles, © OpenStreetMap contributors,
+- Attribution: OpenFreeMap © OpenMapTiles and OpenStreetMap from the map style, plus
   ABS ASGS 2021, in the map's attribution control.
 - Verified at runtime: style + tiles + sprites load, overlays and cluster
   sources attach, markers place, console clean. Final visual pass pended in

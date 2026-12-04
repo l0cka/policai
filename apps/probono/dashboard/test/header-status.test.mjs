@@ -23,9 +23,19 @@ describe('header status', () => {
   });
 
   it('failed, overdue and never-run sources all count as not reached', () => {
-    const s = headerStatus(counts({ total: 34, ok: 31, failed: 1, overdue: 1, never: 1 }), RECENT, NOW);
+    const s = headerStatus(counts({ total: 34, ok: 28, failed: 2, overdue: 2, never: 2 }), RECENT, NOW);
     assert.equal(s.state, 'warn');
-    assert.equal(s.label, '3 of 34 sources not reached');
+    assert.equal(s.label, '6 of 34 sources not reached');
+  });
+
+  it('under a tenth of sources not reached keeps the count without a warning', () => {
+    const s = headerStatus(counts({ total: 131, ok: 127, failed: 4 }), RECENT, NOW);
+    assert.equal(s.state, 'minor');
+    assert.equal(s.label, '4 of 131 sources not reached');
+  });
+
+  it('exactly a tenth of sources not reached is a warning', () => {
+    assert.equal(headerStatus(counts({ total: 40, ok: 36, failed: 4 }), RECENT, NOW).state, 'warn');
   });
 
   it('a single active source is counted in the singular', () => {

@@ -186,12 +186,13 @@ export function sourceHealthHeadline(counts: SourceHealthCounts): SourceHealthHe
 }
 
 export type HeaderStatus = {
-  state: 'ok' | 'warn' | 'unknown';
+  state: 'ok' | 'minor' | 'warn' | 'unknown';
   label: string;
   detail: string;
 };
 
 const COLLECTION_STALE_MS = 36 * 60 * 60 * 1000;
+export const SOURCE_WARNING_SHARE = 0.1;
 
 export function headerStatus(
   counts: SourceHealthCounts | null,
@@ -209,7 +210,7 @@ export function headerStatus(
   const { total, ok } = counts;
   if (total === 0) return { state: 'warn', label: headline.label, detail: headline.note };
   return {
-    state: 'warn',
+    state: (total - ok) / total < SOURCE_WARNING_SHARE ? 'minor' : 'warn',
     label: `${total - ok} of ${total} ${total === 1 ? 'source' : 'sources'} not reached`,
     detail: headline.label,
   };

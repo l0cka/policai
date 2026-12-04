@@ -145,7 +145,7 @@ export default async function Health() {
                     {r.next_run_at
                       ? auDate(new Date(r.next_run_at), {
                           timeZone: 'Australia/Sydney',
-                          day: '2-digit',
+                          day: 'numeric',
                           month: 'short',
                           year: 'numeric',
                           hour: '2-digit',
