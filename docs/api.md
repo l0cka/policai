@@ -218,7 +218,7 @@ All API endpoints have these controls:
 - A limit of 60 requests per minute for each IP address and route.
 - A `Retry-After` header on `429` responses.
 - Shared-cache freshness of five minutes, with stale responses permitted during refresh.
-- A `400` response for invalid filters.
+- A `400` response for invalid filters, with `Cache-Control: no-store` so a rejected request is never cached.
 
 Set `POLICAI_CORS_ORIGIN` on the server to restrict cross-origin access to one origin. The default permits all origins.
 
