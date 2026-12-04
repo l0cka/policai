@@ -71,6 +71,70 @@ describe('ruleScopeCoverage', () => {
     ], now);
     expect(report).toEqual({ errors: [], warnings: ['ruleScope: 2 of 3 register records have no scope entry'] });
   });
+
+  it('refuses a review dated after today', () => {
+    const report = ruleScopeCoverage(
+      parseRuleScopes([rule('a', { review: { status: 'draft', draftedBy: 'Claude (agent)', draftedAt: '2026-10-24' } })]),
+      [{ id: 'a', status: 'active' }],
+      now,
+    );
+    expect(report.errors).toEqual(['ruleScope:a: review date is in the future (Australia/Sydney)']);
+  });
+
+  it('refuses a reviewed entry approved after today', () => {
+    const report = ruleScopeCoverage(
+      parseRuleScopes([rule('a', { review: { ...reviewed, reviewedAt: '2026-10-24' } })]),
+      [{ id: 'a', status: 'active' }],
+      now,
+    );
+    expect(report.errors).toEqual(['ruleScope:a: review date is in the future (Australia/Sydney)']);
+  });
+
+  it('accepts a review dated today', () => {
+    const report = ruleScopeCoverage(parseRuleScopes([rule('a')]), [{ id: 'a', status: 'active' }], now);
+    expect(report).toEqual({ errors: [], warnings: [] });
+  });
+
+  it('reads the future boundary in Australia/Sydney rather than UTC', () => {
+    const sydneyNow = new Date('2026-10-22T13:30:00Z');
+    const today = ruleScopeCoverage(
+      parseRuleScopes([rule('a', { review: { status: 'draft', draftedBy: 'Claude (agent)', draftedAt: '2026-10-23' } })]),
+      [{ id: 'a', status: 'active' }],
+      sydneyNow,
+    );
+    expect(today.errors).toEqual([]);
+    const tomorrow = ruleScopeCoverage(
+      parseRuleScopes([rule('a', { review: { status: 'draft', draftedBy: 'Claude (agent)', draftedAt: '2026-10-24' } })]),
+      [{ id: 'a', status: 'active' }],
+      sydneyNow,
+    );
+    expect(tomorrow.errors).toEqual(['ruleScope:a: review date is in the future (Australia/Sydney)']);
+  });
+
+  it('reports the future date and the legal-force refusal together', () => {
+    const report = ruleScopeCoverage(
+      parseRuleScopes([rule('bill', { review: { status: 'draft', draftedBy: 'Claude (agent)', draftedAt: '2026-10-24' } })]),
+      [{ id: 'bill', status: 'proposed' }],
+      now,
+    );
+    expect(report.errors).toEqual([
+      'ruleScope:bill: review date is in the future (Australia/Sydney)',
+      'ruleScope:bill: the record is proposed, so its legalForce must be proposed',
+    ]);
+  });
+
+  it('holds not_a_rule entries to the date check only', () => {
+    const notARule = (draftedAt: string) => ({
+      policyId: 'bill',
+      kind: 'not_a_rule',
+      note: 'A strategy; it sets no obligations.',
+      review: { status: 'draft', draftedBy: 'Claude (agent)', draftedAt },
+    });
+    const scoped = ruleScopeCoverage(parseRuleScopes([notARule('2026-10-23')]), [{ id: 'bill', status: 'proposed' }], now);
+    expect(scoped).toEqual({ errors: [], warnings: [] });
+    const future = ruleScopeCoverage(parseRuleScopes([notARule('2026-10-24')]), [{ id: 'bill', status: 'proposed' }], now);
+    expect(future.errors).toEqual(['ruleScope:bill: review date is in the future (Australia/Sydney)']);
+  });
 });
 
 describe('findRules', () => {

@@ -196,8 +196,9 @@ docs/                             # collector.md + docs index
    report, funding program) carries a note. `review` is `draft` until an editor
    approves it on a decision card, then `reviewed` with `reviewedBy`. Only
    reviewed rules reach `/rule-finder`, which returns 404 while there are none.
-   `validate:data` errors on an unknown record or a proposed record not marked
-   proposed, and warns with a count of unscoped records. The finder reports
+   `validate:data` errors on an unknown record, a review date in the future
+   (Australia/Sydney), or a proposed record not marked proposed, and warns with
+   a count of unscoped records. The finder reports
    what an instrument says about whom it covers; it never says whether a reader
    complies.
 7. **Freshness**: register source fingerprints are checked with
