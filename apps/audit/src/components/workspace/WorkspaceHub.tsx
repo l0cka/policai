@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { IconAlertOctagon, IconClock, IconDownload, IconPrinter } from '@/components/icons';
 import { PageBar } from '@/components/layout/PageBar';
+import { CustomRulesPanel } from '@/components/review/CustomRulesPanel';
 import { ReadinessDistributionBar } from '@/components/viz/ReadinessBar';
 import '@/components/workbench/workbench.css';
 import type { SessionContext } from '@/lib/auth';
 import { SUBSCRIPTION_PLANS } from '@/lib/pricing';
+import type { OrgCustomRule } from '@/lib/review-types';
 import { hasMinimumRole } from '@/lib/roles';
 import {
   getJurisdictionColorVar,
@@ -28,6 +30,7 @@ export interface WorkspaceHubProps {
   session: Pick<SessionContext, 'user' | 'activeOrg' | 'role'>;
   assessments: readonly AssessmentSummary[];
   team: { members: readonly OrgMemberSummary[]; invites: readonly OrgInviteSummary[] };
+  customRules?: readonly OrgCustomRule[];
   statusFilter: StatusFilter;
   notices: WorkspaceHubNotices;
 }
@@ -42,6 +45,7 @@ export function WorkspaceHub({
   session,
   assessments,
   team,
+  customRules = [],
   statusFilter,
   notices,
 }: WorkspaceHubProps) {
@@ -50,6 +54,7 @@ export function WorkspaceHub({
   const assessmentLimit = PLAN_ASSESSMENT_LIMITS[org.plan];
   const isOwner = hasMinimumRole(session.role, 'owner');
   const canCreate = hasMinimumRole(session.role, 'contributor');
+  const canDeleteRules = hasMinimumRole(session.role, 'auditor');
 
   const activeAssessments = assessments.filter((item) => item.status === 'active');
   const archivedAssessments = assessments.filter((item) => item.status === 'archived');
@@ -515,6 +520,15 @@ export function WorkspaceHub({
             </form>
           </section>
         ) : null}
+
+        <div className="ws-setting ws-setting--wide">
+          <CustomRulesPanel
+            mode="workspace"
+            canEdit={canCreate}
+            canDelete={canDeleteRules}
+            initialRules={customRules}
+          />
+        </div>
       </div>
 
       <p className="audit-notice ws-notice">

@@ -22,14 +22,14 @@ These rules apply to `apps/audit/**`. Root engineering and documentation convent
 - **Archived assessments are read-only:** Mutating responses or drift acknowledgements on an archived assessment throws `ConflictError` (HTTP 409) until an auditor or owner reactivates it (`src/lib/archived-assessments.test.ts`).
 - **Typed API error handling:** Route handlers funnel errors through `errorResponse()` in `src/lib/api.ts`, which maps `AuthError` (401/403), `ValidationError` (400), and `ConflictError` (409) from `src/lib/errors.ts` and `src/lib/auth.ts` to client-safe JSON messages while logging unexpected failures and returning a generic 500.
 - **Rate limits (`wrangler.jsonc`):** `RATE_LIMIT_AUDIT_API` (60/min), `RATE_LIMIT_CHECKOUT` (15/min), and `RATE_LIMIT_AUTH` (10/min).
-- **Migrations (`db/migrations/`):** `0001_init.sql` (core tables), `0002_auth_and_invites.sql` (magic-link tokens & team invites), `0003_drift_alerts.sql` (alert channels & drift deduplication index), `0004_enterprise_tracker.sql` (`control_ref`, `priority`, `remediation_plan`, and 4 tracker/audit-trail indexes), and `0005_clause_drift_diffs.sql` (`drift_events.diff_summary_json JSONB` for section-level Added/Modified/Removed clause diffs; queries handle Postgres `42703` until applied).
+- **Migrations (`db/migrations/`):** `0001_init.sql` (core tables), `0002_auth_and_invites.sql` (magic-link tokens & team invites), `0003_drift_alerts.sql` (alert channels & drift deduplication index), `0004_enterprise_tracker.sql` (`control_ref`, `priority`, `remediation_plan`, and 4 tracker/audit-trail indexes), `0005_clause_drift_diffs.sql` (`drift_events.diff_summary_json JSONB` for section-level Added/Modified/Removed clause diffs; queries handle Postgres `42703` until applied), and `0006_document_reviews.sql` (`org_custom_rules`, `document_reviews`, and `document_review_findings` for clause-grounded document review; read queries handle Postgres `42P01` until applied).
 - **Drift engine:** `worker.mjs` wraps `.open-next/worker.js` and invokes `POST /api/internal/drift-sync` with `X-Policai-Drift-Secret` at 00:30 Sydney time to diff `https://policai.org/data/audit-catalog.json` against pinned `obligation_responses`, log `drift_events`, and send Postmark + HTTPS Slack/Teams Change-Impact Digests.
 
 ## Routes and APIs
 
-- **App Router pages:** `/`, `/demo`, `/pack`, `/packs/[token]`, `/login`, `/workspaces`, `/workspaces/[assessmentId]`.
+- **App Router pages:** `/`, `/demo`, `/pricing`, `/pack`, `/pack/sample`, `/packs/[token]`, `/login`, `/workspaces`, `/workspaces/[assessmentId]`.
 - **Auth, checkout & billing APIs:** `/api/auth/{request-link,verify,logout}`, `/api/checkout/pack`, `/api/packs/[token]`, `/api/billing/{checkout,portal}`, `/api/webhooks/stripe`, `/api/internal/drift-sync`.
-- **Workspace APIs:** `/api/workspaces/{alerts,team,assessments}`, `/api/workspaces/assessments/[assessmentId]`, and `/api/workspaces/assessments/[assessmentId]/{export,responses/[responseId],responses/bulk,responses/[responseId]/history,drift/[driftEventId]/acknowledge}`.
+- **Workspace APIs:** `/api/workspaces/{alerts,team,assessments,rules}`, `/api/workspaces/rules/[ruleId]`, `/api/workspaces/assessments/[assessmentId]`, and `/api/workspaces/assessments/[assessmentId]/{export,responses/[responseId],responses/bulk,responses/[responseId]/history,drift/[driftEventId]/acknowledge,reviews,reviews/[reviewId]/findings/[findingId]}`.
 
 ## Commands
 

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { IconRefreshCw } from '@/components/icons';
+import type { DocumentReviewRecord, OrgCustomRule } from '@/lib/review-types';
 import type { OrgRole } from '@/lib/roles';
 import type { AssessmentDetail } from '@/lib/workspace';
 import { AssessmentWorkbench } from './AssessmentWorkbench';
@@ -14,6 +15,8 @@ export interface DemoWorkspaceShellProps {
   actorEmail: string;
   initialDetail: AssessmentDetail;
   initialTab?: WorkbenchTab;
+  initialReviews?: readonly DocumentReviewRecord[];
+  initialCustomRules?: readonly OrgCustomRule[];
 }
 
 export function DemoWorkspaceShell({
@@ -22,6 +25,8 @@ export function DemoWorkspaceShell({
   actorEmail,
   initialDetail,
   initialTab = 'overview',
+  initialReviews = [],
+  initialCustomRules = [],
 }: DemoWorkspaceShellProps) {
   const [resetVersion, setResetVersion] = useState(0);
 
@@ -58,6 +63,8 @@ export function DemoWorkspaceShell({
         actorEmail={actorEmail}
         detail={initialDetail}
         initialTab={initialTab}
+        initialReviews={initialReviews}
+        initialCustomRules={initialCustomRules}
       />
     </div>
   );

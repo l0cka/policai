@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { AssessmentWorkbench } from '@/components/workbench/AssessmentWorkbench';
 import { parseInitialTab } from '@/components/workbench/workbench-tabs';
 import { withDb } from '@/lib/db';
+import { listAssessmentReviews, listOrgCustomRules } from '@/lib/review-store';
 import { getCurrentSession } from '@/lib/session';
 import { getOrgAssessmentDetail } from '@/lib/workspace';
 
@@ -28,12 +29,25 @@ export default async function AssessmentDetailPage({
   const initialTab = parseInitialTab(queryParams.tab);
   const acknowledged = queryParams.acknowledged === '1';
 
-  const detail = await withDb((query) =>
-    getOrgAssessmentDetail(query, {
+  const { detail, reviews, customRules } = await withDb(async (query) => {
+    const assessmentDetail = await getOrgAssessmentDetail(query, {
       orgId: session.activeOrg.id,
       assessmentId,
-    }),
-  );
+    });
+    if (!assessmentDetail) {
+      return { detail: null, reviews: [], customRules: [] };
+    }
+    const [assessmentReviews, orgRules] = await Promise.all([
+      listAssessmentReviews(query, {
+        orgId: session.activeOrg.id,
+        assessmentId,
+      }),
+      listOrgCustomRules(query, {
+        orgId: session.activeOrg.id,
+      }),
+    ]);
+    return { detail: assessmentDetail, reviews: assessmentReviews, customRules: orgRules };
+  });
 
   if (!detail) {
     notFound();
@@ -54,6 +68,8 @@ export default async function AssessmentDetailPage({
         actorEmail={session.user.email}
         detail={detail}
         initialTab={initialTab}
+        initialReviews={reviews}
+        initialCustomRules={customRules}
       />
     </div>
   );

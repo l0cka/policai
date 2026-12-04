@@ -38,6 +38,9 @@ vi.mock('@/lib/session', () => {
 const ASSESSMENT = '22222222-2222-4222-8222-222222222222';
 const RESPONSE = '33333333-3333-4333-8333-333333333333';
 const DRIFT = '44444444-4444-4444-8444-444444444444';
+const RULE = '55555555-5555-4555-8555-555555555555';
+const REVIEW = '77777777-7777-4777-8777-777777777777';
+const FINDING = '88888888-8888-4888-8888-888888888888';
 
 function jsonRequest(path: string, body: string, method = 'POST') {
   return new Request(`https://audit.policai.org${path}`, {
@@ -66,6 +69,12 @@ async function jsonRoutes(): Promise<Record<string, Call>> {
   const acknowledge = await import(
     './workspaces/assessments/[assessmentId]/drift/[driftEventId]/acknowledge/route'
   );
+  const rules = await import('./workspaces/rules/route');
+  const rule = await import('./workspaces/rules/[ruleId]/route');
+  const reviews = await import('./workspaces/assessments/[assessmentId]/reviews/route');
+  const finding = await import(
+    './workspaces/assessments/[assessmentId]/reviews/[reviewId]/findings/[findingId]/route'
+  );
   return {
     'auth/request-link': (b) => requestLink.POST(jsonRequest('/api/auth/request-link', b)),
     'checkout/pack': (b) => packCheckout.POST(jsonRequest('/api/checkout/pack', b)),
@@ -87,6 +96,23 @@ async function jsonRoutes(): Promise<Record<string, Call>> {
         jsonRequest(`/api/workspaces/assessments/${ASSESSMENT}/drift/${DRIFT}/acknowledge`, b),
         params({ assessmentId: ASSESSMENT, driftEventId: DRIFT }),
       ),
+    'workspaces/rules POST': (b) => rules.POST(jsonRequest('/api/workspaces/rules', b)),
+    'workspaces/rules/[id] PATCH': (b) =>
+      rule.PATCH(jsonRequest(`/api/workspaces/rules/${RULE}`, b, 'PATCH'), params({ ruleId: RULE })),
+    'assessments/[id]/reviews POST': (b) =>
+      reviews.POST(
+        jsonRequest(`/api/workspaces/assessments/${ASSESSMENT}/reviews`, b),
+        params({ assessmentId: ASSESSMENT }),
+      ),
+    'findings/[id] PATCH': (b) =>
+      finding.PATCH(
+        jsonRequest(
+          `/api/workspaces/assessments/${ASSESSMENT}/reviews/${REVIEW}/findings/${FINDING}`,
+          b,
+          'PATCH',
+        ),
+        params({ assessmentId: ASSESSMENT, reviewId: REVIEW, findingId: FINDING }),
+      ),
   };
 }
 
@@ -107,7 +133,7 @@ describe('API error handling', () => {
 
   it('answers malformed JSON with 400 on every JSON route without touching the database', async () => {
     const routes = await jsonRoutes();
-    expect(Object.keys(routes)).toHaveLength(10);
+    expect(Object.keys(routes)).toHaveLength(14);
     for (const [name, call] of Object.entries(routes)) {
       for (const malformed of ['{"email": ', '[1,2]', 'null']) {
         const res = await call(malformed);

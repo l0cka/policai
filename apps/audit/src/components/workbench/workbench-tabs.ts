@@ -1,8 +1,9 @@
-export type WorkbenchTab = 'overview' | 'tracker' | 'gaps' | 'audit';
+export type WorkbenchTab = 'overview' | 'tracker' | 'review' | 'gaps' | 'audit';
 
 export const VALID_TABS: ReadonlySet<WorkbenchTab> = new Set<WorkbenchTab>([
   'overview',
   'tracker',
+  'review',
   'gaps',
   'audit',
 ]);

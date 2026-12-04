@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DemoWorkspaceShell } from '@/components/workbench/DemoWorkspaceShell';
 import { parseInitialTab } from '@/components/workbench/workbench-tabs';
+import { buildDemoReviewData } from '@/lib/demo-review-fixture';
 import {
   DEMO_ACTOR_EMAIL,
   DEMO_ORG_NAME,
@@ -22,6 +23,7 @@ export default async function DemoWorkspacePage({
 }) {
   const [params, detail] = await Promise.all([searchParams, loadDemoAssessmentDetail()]);
   const initialTab = parseInitialTab(params.tab);
+  const demoReviewData = buildDemoReviewData(detail.catalog);
 
   return (
     <DemoWorkspaceShell
@@ -30,6 +32,8 @@ export default async function DemoWorkspacePage({
       actorEmail={DEMO_ACTOR_EMAIL}
       initialDetail={detail}
       initialTab={initialTab}
+      initialReviews={demoReviewData.reviews}
+      initialCustomRules={demoReviewData.customRules}
     />
   );
 }

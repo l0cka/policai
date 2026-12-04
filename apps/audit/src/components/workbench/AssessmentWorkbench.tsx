@@ -22,6 +22,13 @@ import {
   type ExportResponseOverlay,
   type ExportView,
 } from '@/lib/export-pack';
+import { CustomRulesPanel } from '@/components/review/CustomRulesPanel';
+import { DocumentReviewTab } from '@/components/review/DocumentReviewTab';
+import type {
+  DocumentReviewFindingRecord,
+  DocumentReviewRecord,
+  OrgCustomRule,
+} from '@/lib/review-types';
 import { hasMinimumRole, type OrgRole } from '@/lib/roles';
 import type {
   AssessmentDetail,
@@ -51,6 +58,8 @@ export interface AssessmentWorkbenchProps {
   actorEmail: string;
   detail: AssessmentDetail;
   initialTab?: WorkbenchTab;
+  initialReviews?: readonly DocumentReviewRecord[];
+  initialCustomRules?: readonly OrgCustomRule[];
 }
 
 const DEFAULT_TRACKER_FILTERS: TrackerFilterState = {
@@ -96,11 +105,14 @@ export function AssessmentWorkbench({
   actorEmail,
   detail,
   initialTab = 'overview',
+  initialReviews = [],
+  initialCustomRules = [],
 }: AssessmentWorkbenchProps) {
   const [activeTab, setActiveTab] = useState<WorkbenchTab>(() => parseInitialTab(initialTab));
   const [responses, setResponses] = useState<ObligationResponseRecord[]>(detail.responses);
   const [attestations, setAttestations] = useState<AttestationEventRecord[]>(detail.attestations);
   const [driftEvents, setDriftEvents] = useState<DriftEventRecord[]>(detail.driftEvents);
+  const [customRules, setCustomRules] = useState<OrgCustomRule[]>(() => [...initialCustomRules]);
   const [filters, setFilters] = useState<TrackerFilterState>(DEFAULT_TRACKER_FILTERS);
 
   const [drawerRowKey, setDrawerRowKey] = useState<string | null>(null);
@@ -113,7 +125,57 @@ export function AssessmentWorkbench({
   const assessmentId = detail.assessment.id;
   const archived = detail.assessment.status === 'archived';
   const canEdit = !archived && hasMinimumRole(actorRole, 'contributor');
+  const canDeleteRules = !archived && hasMinimumRole(actorRole, 'auditor');
   const canReactivate = archived && mode === 'workspace' && hasMinimumRole(actorRole, 'auditor');
+
+  const handleRouteFindingToGap = useCallback(
+    (
+      finding: DocumentReviewFindingRecord,
+      updatedResponse?: ObligationResponseRecord | null,
+    ) => {
+      if (updatedResponse) {
+        setResponses((prev) =>
+          prev.some((row) => row.id === updatedResponse.id)
+            ? prev.map((row) => (row.id === updatedResponse.id ? updatedResponse : row))
+            : [...prev, updatedResponse],
+        );
+        return;
+      }
+      if (mode !== 'demo' || !finding.obligationId) return;
+      const nowIso = new Date().toISOString();
+      setResponses((prev) =>
+        prev.map((row) => {
+          if (row.obligationId !== finding.obligationId) return row;
+          const noteLine = `Routed from Document Review: ${finding.suggestedAction}`;
+          return {
+            ...row,
+            readinessStatus: 'gap_identified',
+            priority: finding.severity === 'attention_required' ? 'high' : row.priority,
+            remediationPlan: row.remediationPlan
+              ? `${row.remediationPlan}\n${noteLine}`
+              : noteLine,
+            updatedAt: nowIso,
+          };
+        }),
+      );
+      setAttestations((prev) => [
+        {
+          id: `demo-route-${finding.id}-${Date.now()}`,
+          responseId: finding.obligationId ?? finding.id,
+          obligationId: finding.obligationId ?? finding.id,
+          policyId: finding.policyId ?? detail.assessment.selectedPolicyIds[0] ?? 'custom',
+          actorEmail,
+          previousStatus: null,
+          newStatus: 'gap_identified',
+          note: `Routed from Document Review finding: ${finding.title}`,
+          sourceContentHash: finding.sourceContentHash ?? detail.assessment.catalogVersion,
+          createdAt: nowIso,
+        },
+        ...prev,
+      ]);
+    },
+    [actorEmail, detail.assessment.catalogVersion, detail.assessment.selectedPolicyIds, mode],
+  );
 
   async function reactivateAssessment() {
     setReactivating(true);
@@ -633,6 +695,18 @@ export function AssessmentWorkbench({
           <button
             type="button"
             role="tab"
+            aria-selected={activeTab === 'review'}
+            className="wb-tab"
+            onClick={() => switchTab('review')}
+          >
+            <span>Document review</span>
+            {initialReviews.length > 0 ? (
+              <span className="wb-tab-chip">{initialReviews.length}</span>
+            ) : null}
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={activeTab === 'gaps'}
             className="wb-tab"
             onClick={() => switchTab('gaps')}
@@ -723,6 +797,31 @@ export function AssessmentWorkbench({
             onOpenRow={openDrawerForRow}
             onBulkApply={handleBulkApply}
           />
+        ) : null}
+
+        {activeTab === 'review' ? (
+          <div style={{ display: 'grid', gap: 'var(--space-6)' }}>
+            <DocumentReviewTab
+              mode={mode}
+              assessmentId={assessmentId}
+              canEdit={canEdit}
+              archived={archived}
+              catalog={detail.catalog}
+              scopedPolicyIds={detail.assessment.selectedPolicyIds}
+              initialReviews={initialReviews}
+              customRules={customRules}
+              onRouteToGap={handleRouteFindingToGap}
+            />
+            {mode === 'demo' ? (
+              <CustomRulesPanel
+                mode="demo"
+                canEdit={canEdit}
+                canDelete={canDeleteRules}
+                initialRules={customRules}
+                onRulesChange={setCustomRules}
+              />
+            ) : null}
+          </div>
         ) : null}
 
         {activeTab === 'gaps' ? (
