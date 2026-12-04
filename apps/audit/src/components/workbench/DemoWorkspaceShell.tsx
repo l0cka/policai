@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { IconRefreshCw } from '@/components/icons';
 import type { OrgRole } from '@/lib/roles';
@@ -35,10 +36,18 @@ export function DemoWorkspaceShell({
           <strong>Sample workspace.</strong> A fictional organisation mapped to real instruments.
           Edits stay in your browser and are not saved.
         </p>
-        <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
-          <IconRefreshCw size={14} />
-          <span>Reset sample</span>
-        </button>
+        <div className="sample-banner-actions">
+          <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
+            <IconRefreshCw size={14} />
+            <span>Reset sample</span>
+          </button>
+          <Link href="/login" className="btn btn-sm">
+            Start a free workspace
+          </Link>
+          <Link href="/pack" className="btn btn-secondary btn-sm">
+            Buy a one-off pack
+          </Link>
+        </div>
       </aside>
 
       <AssessmentWorkbench
