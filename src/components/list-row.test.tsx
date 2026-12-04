@@ -46,12 +46,12 @@ describe('ListRow', () => {
     expect(shown).toHaveClass('text-[var(--caution)]');
   });
 
-  it('keeps one line from 1024px and two lines below', () => {
+  it('keeps one line from 1280px and two lines below', () => {
     const { container } = render(<ListRow {...base} />);
     const grid = container.querySelector('article > div')!;
-    expect(grid.className).toContain('lg:grid-cols-[0.625rem_minmax(0,5fr)_minmax(0,4fr)_8.125rem_6.25rem_5.75rem]');
+    expect(grid.className).toContain('xl:grid-cols-[0.625rem_minmax(0,5fr)_minmax(0,4fr)_8.75rem_7.5rem_5.75rem]');
     expect(grid.className).toContain('grid-cols-[0.625rem_minmax(0,auto)_minmax(0,1fr)_auto]');
-    expect(screen.getByRole('link', { name: base.title })).toHaveClass('lg:truncate');
+    expect(screen.getByRole('link', { name: base.title })).toHaveClass('xl:truncate');
   });
 
   it('opens an external source in a new tab', () => {
