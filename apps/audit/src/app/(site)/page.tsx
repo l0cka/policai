@@ -1,172 +1,75 @@
 import Link from 'next/link';
-import {
-  IconArrowRight,
-  IconCheck,
-  IconFileText,
-  IconRefreshCw,
-  IconScale,
-  IconShield,
-} from '@/components/icons';
-import {
-  AustraliaReadinessMap,
-  type JurisdictionMapStat,
-} from '@/components/viz/AustraliaReadinessMap';
-import { AUSTRALIA_JURISDICTION_ORDER } from '@/lib/australia-map-paths';
+import { PageBar } from '@/components/layout/PageBar';
 import { fetchAuditCatalog, type AuditCatalog } from '@/lib/catalog';
-import {
-  getJurisdictionColorVar,
-  getJurisdictionLabel,
-  getJurisdictionOrder,
-  getJurisdictionShortLabel,
-  getLegalForceLabel,
-  getLegalForceOrder,
-} from '@/lib/taxonomy';
+import { PACK_PRODUCTS, SUBSCRIPTION_PLANS } from '@/lib/pricing';
+import { buildSamplePreview, type SamplePreviewStatus } from '@/lib/sample-preview';
+import { getJurisdictionLabel, getReadinessStatusLabel } from '@/lib/taxonomy';
 
 export const dynamic = 'force-dynamic';
 
-interface FeaturedInstrument {
-  id: string;
-  title: string;
-  jurisdiction: string;
-  legalForce: string;
-  obligationCount: number;
+const STATUS_TONE: Record<SamplePreviewStatus, string> = {
+  drift_review_required: 'drift',
+  gap_identified: 'gap',
+  evidence_recorded: 'evidence',
+  not_assessed: 'unassessed',
+};
+
+const audFormat = new Intl.NumberFormat('en-AU', {
+  style: 'currency',
+  currency: 'AUD',
+  maximumFractionDigits: 0,
+});
+
+function formatAud(cents: number): string {
+  return audFormat.format(cents / 100);
 }
 
-const WORKFLOW_STEPS = [
+function plural(count: number, one: string, many: string): string {
+  return `${count} ${count === 1 ? one : many}`;
+}
+
+function catalogSummary(catalog: AuditCatalog | null): string | null {
+  if (!catalog || catalog.policies.length === 0) return null;
+  const jurisdictions = new Set(catalog.policies.map((policy) => policy.jurisdiction.toLowerCase()));
+  return [
+    plural(catalog.policies.length, 'instrument', 'instruments'),
+    plural(catalog.obligations.length, 'obligation', 'obligations'),
+    plural(jurisdictions.size, 'jurisdiction', 'jurisdictions'),
+  ].join(', ');
+}
+
+const packPrices = [PACK_PRODUCTS.court_pack, PACK_PRODUCTS.organisation_pack]
+  .map((pack) => pack.amountCentsAud)
+  .sort((a, b) => a - b)
+  .map(formatAud)
+  .join(' or ');
+
+const workspaceFrom = SUBSCRIPTION_PLANS.practitioner.monthlyCentsAud ?? 0;
+
+const PLANS = [
   {
-    step: '01',
-    title: 'Scope & pin',
-    detail: 'Select Commonwealth, state, or court instruments pinned to live SHA-256 hashes.',
+    name: 'Sample workspace',
+    detail: 'A fictional organisation mapped to real instruments. Edits stay in your browser.',
+    price: 'Free',
+    href: '/demo',
+    action: 'Open the sample',
   },
   {
-    step: '02',
-    title: 'Record evidence & attest',
-    detail: 'Assign internal control owners, due dates, and auditor-gated readiness states.',
+    name: 'One-off audit pack',
+    detail:
+      'A pinned snapshot as a board brief, CSV, JSON and Markdown, with a web explorer for 90 days.',
+    price: packPrices,
+    href: '/pack',
+    action: 'Build a pack',
   },
   {
-    step: '03',
-    title: 'Monitor SHA-256 drift',
-    detail: 'Surface daily source-text changes and re-attest affected obligations.',
+    name: 'Workspace',
+    detail: 'A standing register with owners, attestations and daily source checks.',
+    price: `From ${formatAud(workspaceFrom)} a month`,
+    href: '/workspaces',
+    action: 'Open workspaces',
   },
 ] as const;
-
-function buildCoverageStats(catalog: AuditCatalog | null): {
-  stats: Record<string, JurisdictionMapStat>;
-  instrumentCount: number;
-  obligationCount: number;
-  courtCount: number;
-  catalogHash: string | null;
-  featuredInstruments: FeaturedInstrument[];
-} {
-  const stats: Record<string, JurisdictionMapStat> = {};
-  for (const jur of AUSTRALIA_JURISDICTION_ORDER) {
-    stats[jur] = {
-      jurisdiction: jur,
-      label: getJurisdictionLabel(jur),
-      policyCount: 0,
-      obligationCount: 0,
-      total: 0,
-      evidenceRecorded: 0,
-      gapIdentified: 0,
-      driftReviewRequired: 0,
-      notApplicable: 0,
-      notAssessed: 0,
-      assessedCount: 0,
-      unacknowledgedDrifts: 0,
-    };
-  }
-
-  if (!catalog) {
-    return {
-      stats,
-      instrumentCount: 0,
-      obligationCount: 0,
-      courtCount: 31,
-      catalogHash: null,
-      featuredInstruments: [],
-    };
-  }
-
-  const policyJurisdiction = new Map<string, string>();
-  const obligationsByPolicy = new Map<string, number>();
-  const scopeByPolicy = new Map(catalog.ruleScopes.map((scope) => [scope.policyId, scope]));
-  let courtCount = 0;
-
-  for (const policy of catalog.policies) {
-    const jur = policy.jurisdiction.toLowerCase();
-    policyJurisdiction.set(policy.id, jur);
-    if (policy.type === 'practice_note') {
-      courtCount += 1;
-    }
-    const target = stats[jur];
-    if (target) {
-      target.policyCount += 1;
-    }
-  }
-
-  for (const obligation of catalog.obligations) {
-    obligationsByPolicy.set(
-      obligation.policyId,
-      (obligationsByPolicy.get(obligation.policyId) ?? 0) + 1,
-    );
-    const jur = policyJurisdiction.get(obligation.policyId);
-    if (!jur) continue;
-    const target = stats[jur];
-    if (target) {
-      target.obligationCount += 1;
-      target.total += 1;
-      target.notAssessed += 1;
-    }
-  }
-
-  const rankedCandidates: FeaturedInstrument[] = catalog.policies
-    .map((policy) => {
-      const scope = scopeByPolicy.get(policy.id);
-      const legalForce =
-        scope && scope.kind === 'rule' && scope.legalForce ? scope.legalForce : 'unscoped';
-      return {
-        id: policy.id,
-        title: policy.title,
-        jurisdiction: policy.jurisdiction.toLowerCase(),
-        legalForce,
-        obligationCount: obligationsByPolicy.get(policy.id) ?? 0,
-      };
-    })
-    .sort((a, b) => {
-      if ((b.obligationCount > 0 ? 1 : 0) !== (a.obligationCount > 0 ? 1 : 0)) {
-        return (b.obligationCount > 0 ? 1 : 0) - (a.obligationCount > 0 ? 1 : 0);
-      }
-      const forceDiff = getLegalForceOrder(a.legalForce) - getLegalForceOrder(b.legalForce);
-      if (forceDiff !== 0) return forceDiff;
-      if (b.obligationCount !== a.obligationCount) return b.obligationCount - a.obligationCount;
-      const jurDiff = getJurisdictionOrder(a.jurisdiction) - getJurisdictionOrder(b.jurisdiction);
-      if (jurDiff !== 0) return jurDiff;
-      return a.title.localeCompare(b.title);
-    });
-
-  const featuredInstruments: FeaturedInstrument[] = [];
-  const seenJurisdictions = new Set<string>();
-  for (const item of rankedCandidates) {
-    if (featuredInstruments.length >= 3) break;
-    if (seenJurisdictions.has(item.jurisdiction)) continue;
-    seenJurisdictions.add(item.jurisdiction);
-    featuredInstruments.push(item);
-  }
-  for (const item of rankedCandidates) {
-    if (featuredInstruments.length >= 3) break;
-    if (featuredInstruments.some((picked) => picked.id === item.id)) continue;
-    featuredInstruments.push(item);
-  }
-
-  return {
-    stats,
-    instrumentCount: catalog.policies.length,
-    obligationCount: catalog.obligations.length,
-    courtCount: courtCount > 0 ? courtCount : 31,
-    catalogHash: catalog.catalogVersion,
-    featuredInstruments,
-  };
-}
 
 export default async function AuditHomePage() {
   let catalog: AuditCatalog | null = null;
@@ -176,308 +79,97 @@ export default async function AuditHomePage() {
     catalog = null;
   }
 
-  const coverage = buildCoverageStats(catalog);
+  const summary = catalogSummary(catalog);
+  const preview = buildSamplePreview(catalog);
+  const tiles = [
+    { label: 'Evidence recorded', value: preview.evidenceRecorded, tone: 'evidence' },
+    { label: 'Open gaps', value: preview.gapIdentified, tone: 'gap' },
+    { label: 'Drift review', value: preview.driftReviewRequired, tone: 'drift' },
+    { label: 'Not assessed', value: preview.notAssessed, tone: 'unassessed' },
+  ];
 
   return (
-    <div>
-      <section className="landing-hero">
-        <div className="landing-hero-copy">
-          <p className="page-eyebrow">
-            Australian AI audit readiness · Primary-sourced on policai.org
-          </p>
-          <h1 className="hero-title">
+    <div className="home">
+      <PageBar title="Overview" count={summary ?? undefined} />
+
+      <section className="home-hero" aria-labelledby="home-headline">
+        <div className="home-hero-copy">
+          <h2 id="home-headline" className="home-headline">
             Turn verified Australian AI rules into audit-ready evidence.
-          </h1>
-          <p className="landing-hero-lead">
-            Built directly on Policai&apos;s SHA-256-fingerprinted register of Commonwealth, state,
-            territory, and court AI instruments. Produce timestamped readiness packs in minutes,
-            maintain human-attested evidence registers, and surface regulatory drift the day an
-            official source hash changes.
+          </h2>
+          <p className="home-lead">
+            Each obligation is quoted from its official source and pinned to a fingerprint of that
+            source. When the source changes, the affected rows are flagged for review.
           </p>
-          <div className="landing-hero-actions">
-            <Link href="/demo" className="btn">
-              <span>Explore Live Demo</span>
-              <IconArrowRight size={16} />
+          <div className="home-actions">
+            <Link href="/demo" className="btn btn-lg">
+              Open the sample workspace
             </Link>
-            <Link href="/pack" className="btn btn-secondary">
-              Build Audit Pack
-            </Link>
-            <Link href="/workspaces" className="btn btn-secondary">
-              Open Workspace
+            <Link href="/pack" className="btn btn-secondary btn-lg">
+              Build an audit pack
             </Link>
           </div>
+          <p className="home-boundary">
+            Record-keeping, not legal advice. No account needed for the sample.
+          </p>
+        </div>
 
-          <dl className="landing-stats-strip">
-            <div className="landing-stat-cell">
-              <dt className="landing-stat-label">Verified instruments</dt>
-              <dd className="landing-stat-value">
-                {coverage.instrumentCount > 0 ? coverage.instrumentCount : 'Live'}
-              </dd>
-            </div>
-            <div className="landing-stat-cell">
-              <dt className="landing-stat-label">Pinned obligations</dt>
-              <dd className="landing-stat-value">
-                {coverage.obligationCount > 0 ? coverage.obligationCount : 'Pinned'}
-              </dd>
-            </div>
-            <div className="landing-stat-cell">
-              <dt className="landing-stat-label">Courts &amp; tribunals</dt>
-              <dd className="landing-stat-value">{coverage.courtCount}</dd>
-            </div>
-            <div className="landing-stat-cell">
-              <dt className="landing-stat-label">AU jurisdictions</dt>
-              <dd className="landing-stat-value">9</dd>
-            </div>
+        <section className="sample-preview" aria-labelledby="sample-preview-title">
+          <div className="sample-preview-head">
+            <h3 id="sample-preview-title" className="sample-preview-title">
+              Sample workspace
+            </h3>
+            <span className="sample-preview-count">
+              {plural(preview.itemCount, 'tracked item', 'tracked items')},{' '}
+              {plural(preview.instrumentCount, 'instrument', 'instruments')}
+            </span>
+          </div>
+          <dl className="sample-preview-tiles">
+            {tiles.map((tile) => (
+              <div key={tile.label} className="sample-preview-tile">
+                <dt>{tile.label}</dt>
+                <dd className={`sample-preview-value sample-tone--${tile.tone}`}>{tile.value}</dd>
+              </div>
+            ))}
           </dl>
-
-          {coverage.catalogHash ? (
-            <p className="landing-snapshot">
-              Latest snapshot SHA-256 · <code>{coverage.catalogHash.slice(0, 16)}…</code>
-            </p>
-          ) : null}
-
-          <div className="landing-hero-ledger" aria-label="Primary-sourced instruments and audit workflow">
-            {coverage.featuredInstruments.length > 0 ? (
-              <>
-                <div className="landing-ledger-head">
-                  <span className="page-eyebrow">Live register highlights</span>
-                  <Link href="/pack" className="landing-ledger-more">
-                    Explore full scope →
-                  </Link>
-                </div>
-                <ul className="landing-ledger-list">
-                  {coverage.featuredInstruments.map((item) => (
-                    <li key={item.id} className="landing-ledger-item">
-                      <Link
-                        href={`/pack?policies=${encodeURIComponent(item.id)}`}
-                        className="landing-ledger-link"
-                      >
-                        <div className="landing-ledger-main">
-                          <span className="landing-ledger-meta">
-                            <span
-                              className="landing-ledger-dot"
-                              style={{ background: getJurisdictionColorVar(item.jurisdiction) }}
-                              aria-hidden="true"
-                            />
-                            <span>{getJurisdictionShortLabel(item.jurisdiction)}</span>
-                            <span>·</span>
-                            <span>{getLegalForceLabel(item.legalForce)}</span>
-                          </span>
-                          <span className="landing-ledger-title">{item.title}</span>
-                        </div>
-                        <span className="landing-ledger-count tabular">
-                          {item.obligationCount > 0
-                            ? `${item.obligationCount} ${item.obligationCount === 1 ? 'obligation' : 'obligations'}`
-                            : 'Instrument scope'}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : (
-              <>
-                <div className="landing-ledger-head">
-                  <span className="page-eyebrow">How Policai Audit works</span>
-                  <Link href="/demo" className="landing-ledger-more">
-                    Inspect sample →
-                  </Link>
-                </div>
-                <ol className="landing-ledger-list">
-                  {WORKFLOW_STEPS.map((item) => (
-                    <li key={item.step} className="landing-ledger-item landing-ledger-step-row">
-                      <span className="landing-ledger-step tabular">{item.step}</span>
-                      <div className="landing-ledger-main">
-                        <span className="landing-ledger-title">{item.title}</span>
-                        <span className="landing-ledger-desc">{item.detail}</span>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </>
-            )}
-          </div>
-        </div>
-
-        <AustraliaReadinessMap
-          mode="coverage"
-          stats={coverage.stats}
-          title="Live Australian catalog footprint"
-          className="landing-hero-map"
-        />
+          <ul className="sample-preview-rows">
+            {preview.rows.map((row) => (
+              <li key={row.policyId} className="sample-preview-row">
+                <span className="sample-preview-row-main">
+                  <span className="sample-preview-row-title">{row.title}</span>
+                  <span className="sample-preview-row-meta">
+                    {getJurisdictionLabel(row.jurisdiction)},{' '}
+                    {plural(row.itemCount, 'tracked item', 'tracked items')}
+                  </span>
+                </span>
+                <span className={`sample-preview-status sample-tone--${STATUS_TONE[row.status]}`}>
+                  {getReadinessStatusLabel(row.status)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </section>
 
-      <section className="landing-section" aria-labelledby="offerings-heading">
-        <div className="landing-section-head">
-          <div>
-            <p className="page-eyebrow">Three ways to use Policai Audit</p>
-            <h2 id="offerings-heading" className="page-title">
-              From one-off board packs to continuous drift-monitored workspaces
-            </h2>
-          </div>
-          <p className="label">All prices in AUD incl. GST</p>
-        </div>
-
-        <div className="offering-grid">
-          <article className="offering-card">
-            <div>
-              <p className="page-eyebrow">One-off deliverables</p>
-              <h3 className="record-title">
-                One-Off Audit Packs
-              </h3>
-              <p className="audit-price">$249 – $495</p>
-              <p className="field-hint">
-                Generate a pinned, timestamped snapshot without a subscription. 100% creditable
-                toward a workspace plan within 30 days.
-              </p>
-              <ul className="offering-features">
-                <li>
-                  <IconCheck size={15} />
-                  <span>Court AI Pack ($249): all {coverage.courtCount} courts and tribunals</span>
-                </li>
-                <li>
-                  <IconCheck size={15} />
-                  <span>Organisation Pack ($495): tailored Federal + state obligation scope</span>
-                </li>
-                <li>
-                  <IconCheck size={15} />
-                  <span>Print-ready HTML/PDF board brief, CSV, JSON, Markdown, and web explorer</span>
-                </li>
-              </ul>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <Link href="/pack" className="btn btn-secondary">
-                Preview Organisation Pack
-              </Link>
-              <Link href="/pack?pack=court" className="btn btn-ghost">
-                Court Pack
-              </Link>
-            </div>
-          </article>
-
-          <article className="offering-card offering-card--featured">
-            <div>
-              <p className="page-eyebrow">Interactive preview · No account needed</p>
-              <h3 className="record-title">
-                Live Interactive Demo
-              </h3>
-              <p className="audit-price">Free to inspect</p>
-              <p className="field-hint">
-                Test the full obligation workbench on a realistic multi-jurisdiction Australian
-                assessment before purchasing or signing in.
-              </p>
-              <ul className="offering-features">
-                <li>
-                  <IconCheck size={15} />
-                  <span>Interactive Australia readiness &amp; drift choropleth cross-filtering</span>
-                </li>
-                <li>
-                  <IconCheck size={15} />
-                  <span>Slide-over source-quote drawer with verbatim pinpoints and SHA-256 hashes</span>
-                </li>
-                <li>
-                  <IconCheck size={15} />
-                  <span>Gap triage queue, drift diff review, and print-ready brief preview</span>
-                </li>
-              </ul>
-            </div>
-            <Link href="/demo" className="btn">
-              <span>Launch Live Demo</span>
-              <IconArrowRight size={16} />
-            </Link>
-          </article>
-
-          <article className="offering-card">
-            <div>
-              <p className="page-eyebrow">Recurring SaaS · Persistent registers</p>
-              <h3 className="record-title">
-                Enterprise Workspaces
-              </h3>
-              <p className="audit-price">From $149/mo</p>
-              <p className="field-hint">
-                Continuous audit readiness for legal, risk, and governance teams across multiple
-                AI systems and matters.
-              </p>
-              <ul className="offering-features">
-                <li>
-                  <IconCheck size={15} />
-                  <span>Role-based control ownership &amp; auditor-gated attestation trails</span>
-                </li>
-                <li>
-                  <IconCheck size={15} />
-                  <span>Daily SHA-256 drift detection with email and Slack/Teams digests</span>
-                </li>
-                <li>
-                  <IconCheck size={15} />
-                  <span>Practitioner ($149/mo), Team ($449/mo, 10 seats), and Enterprise tiers</span>
-                </li>
-              </ul>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <Link href="/workspaces" className="btn btn-secondary">
-                Open Workspaces
-              </Link>
-              <Link href="/login" className="btn btn-ghost">
-                Sign in
-              </Link>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="provenance-heading" className="landing-provenance">
-        <p className="page-eyebrow">Editorial &amp; cryptographic provenance</p>
-        <h2 id="provenance-heading" className="page-title">
-          Built for defensible internal evidence, never automated legal verdicts
+      <section className="home-plans" aria-labelledby="home-plans-title">
+        <h2 id="home-plans-title" className="home-plans-title">
+          Three ways to use it
         </h2>
-
-        <div className="provenance-ledger">
-          <article className="provenance-item">
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-              <IconFileText size={18} />
-              <h3 className="section-title">Verbatim pinpoints &amp; SHA-256</h3>
-            </div>
-            <p>
-              Every obligation row links directly to the primary official government or court
-              instrument, carrying its verbatim scope quote, pinpoint locator, and verified SHA-256
-              content hash from policai.org.
-            </p>
-          </article>
-
-          <article className="provenance-item">
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-              <IconRefreshCw size={18} />
-              <h3 className="section-title">Automated drift flagging</h3>
-            </div>
-            <p>
-              Scheduled catalog sync compares your pinned obligation hashes against the latest
-              verified snapshot each day. Changed instruments automatically transition affected rows
-              to <code>drift_review_required</code> for human review.
-            </p>
-          </article>
-
-          <article className="provenance-item">
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-              <IconScale size={18} />
-              <h3 className="section-title">Strict non-legal-advice boundary</h3>
-            </div>
-            <p>
-              Policai Audit never computes automated legal compliance verdicts. Every row records
-              one of five human-owned readiness states: <code>not_assessed</code>,{' '}
-              <code>evidence_recorded</code>, <code>gap_identified</code>,{' '}
-              <code>not_applicable_documented</code>, or <code>drift_review_required</code>.
-            </p>
-          </article>
-        </div>
-
-        <div className="audit-banner" style={{ marginTop: '2rem', display: 'flex', gap: '0.75rem' }}>
-          <IconShield size={18} style={{ flexShrink: 0, marginTop: '0.15rem', color: 'var(--primary)' }} />
-          <div>
-            <strong>General information and record-keeping infrastructure.</strong> Policai Audit
-            does not provide legal advice. Always review primary instruments and obtain qualified
-            Australian legal counsel for binding compliance determinations.
-          </div>
-        </div>
+        <ul className="plan-list">
+          {PLANS.map((plan) => (
+            <li key={plan.name} className="plan-row">
+              <div className="plan-copy">
+                <h3 className="plan-name">{plan.name}</h3>
+                <p className="plan-detail">{plan.detail}</p>
+              </div>
+              <span className="plan-price tabular">{plan.price}</span>
+              <Link href={plan.href} className="btn btn-secondary">
+                {plan.action}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="home-plans-note">Prices in Australian dollars, GST included.</p>
       </section>
     </div>
   );

@@ -77,15 +77,6 @@ export function IconX(props: IconProps) {
   );
 }
 
-export function IconArrowUpRight(props: IconProps) {
-  return (
-    <SvgIcon {...props}>
-      <path d="M7 7h10v10" />
-      <path d="M7 17 17 7" />
-    </SvgIcon>
-  );
-}
-
 export function IconArrowRight(props: IconProps) {
   return (
     <SvgIcon {...props}>
@@ -238,18 +229,6 @@ export function IconFileText(props: IconProps) {
       <path d="M10 9H8" />
       <path d="M16 13H8" />
       <path d="M16 17H8" />
-    </SvgIcon>
-  );
-}
-
-export function IconScale(props: IconProps) {
-  return (
-    <SvgIcon {...props}>
-      <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-      <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-      <path d="M7 21h10" />
-      <path d="M12 3v18" />
-      <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
     </SvgIcon>
   );
 }
