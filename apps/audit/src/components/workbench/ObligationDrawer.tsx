@@ -320,9 +320,7 @@ export function ObligationDrawer({
                 aria-hidden="true"
               />
               <span>{getJurisdictionLabel(row.jurisdiction)}</span>
-              <span>·</span>
               <span>{getLegalForceLabel(row.legalForce)}</span>
-              <span>·</span>
               <span>{row.isInstrumentLevel ? 'Instrument-level' : getModalityLabel(row.modality)}</span>
             </div>
             <h2 id="obligation-drawer-title" className="record-title">
@@ -343,7 +341,7 @@ export function ObligationDrawer({
         <div className="wb-drawer-body">
           <section className="wb-drawer-section" aria-label="Primary source and drift truth">
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
-              <span className="page-eyebrow">1. Primary Source &amp; Drift Truth</span>
+              <span className="page-eyebrow">1. Primary source and drift</span>
               <StatusPill status={row.readinessStatus} compact />
             </div>
 
@@ -370,7 +368,7 @@ export function ObligationDrawer({
                 </dd>
               </div>
               <div className="wb-prop">
-                <dt>Pinpoint / Locator</dt>
+                <dt>Pinpoint or locator</dt>
                 <dd>{row.locator}</dd>
               </div>
               <div className="wb-prop">
@@ -426,7 +424,7 @@ export function ObligationDrawer({
 
             <div>
               <p className="label" style={{ marginBottom: '0.25rem' }}>
-                Pinned Primary Source SHA-256
+                Pinned primary source SHA-256
               </p>
               <div className="wb-hash-row">
                 <code className="wb-hash-full" title={row.sourceContentHash}>
@@ -482,7 +480,7 @@ export function ObligationDrawer({
 
           <section className="wb-drawer-section" aria-label="Human controls and attestation history">
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.5rem' }}>
-              <span className="page-eyebrow">2. Human Controls &amp; Immutable History</span>
+              <span className="page-eyebrow">2. Human controls and history</span>
               {row.response?.attestedAt ? (
                 <span className="wb-cell-sub tabular">
                   Last attested {row.response.attestedAt.slice(0, 10)}
@@ -737,9 +735,7 @@ export function ObligationDrawer({
                     <li key={ev.id} className="wb-timeline-item">
                       <div className="wb-timeline-meta tabular">
                         <span>{ev.createdAt.slice(0, 19).replace('T', ' ')}Z</span>
-                        <span>·</span>
                         <span>{ev.actorEmail ?? 'system'}</span>
-                        <span>·</span>
                         <code title={ev.sourceContentHash}>
                           {ev.sourceContentHash.slice(0, 10)}…
                         </code>

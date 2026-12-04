@@ -12,7 +12,7 @@ export function NotFoundContent() {
             Policai Audit home
           </Link>
           <Link href="/pack" className="btn btn-secondary">
-            Audit Packs
+            Audit packs
           </Link>
         </>
       }

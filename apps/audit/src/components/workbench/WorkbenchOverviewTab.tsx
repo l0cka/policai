@@ -184,7 +184,7 @@ export function WorkbenchOverviewTab({
                       {policy?.title ?? ev.policyId}
                     </div>
                     <div className="wb-cell-sub">
-                      <code>{ev.obligationId}</code> ·{' '}
+                      <code>{ev.obligationId}</code>,{' '}
                       <code>{ev.previousStatus ?? 'initial'}</code> →{' '}
                       <strong>{getReadinessStatusLabel(ev.newStatus)}</strong>
                     </div>

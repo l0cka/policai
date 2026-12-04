@@ -581,7 +581,7 @@ export function WorkbenchTrackerTab({
           <div className="wb-bulk-head">
             <div>
               <span className="wb-bulk-title">
-                Bulk assignment · {selectedIds.size} selected
+                Bulk assignment: {selectedIds.size} selected
               </span>
               <p className="wb-bulk-note">
                 Assign owner, due date, priority, or control reference across selected items.
@@ -695,8 +695,8 @@ export function WorkbenchTrackerTab({
                     />
                   </th>
                 ) : null}
-                <th className="wb-col-status">Readiness Status</th>
-                <th className="wb-col-obligation">Instrument &amp; Obligation</th>
+                <th className="wb-col-status">Readiness status</th>
+                <th className="wb-col-obligation">Instrument and obligation</th>
                 <th className="wb-col-ref">Control Ref</th>
                 <th className="wb-col-owner">Owner</th>
                 <th className="wb-col-priority">Priority</th>
@@ -733,7 +733,7 @@ export function WorkbenchTrackerTab({
                     ) : null}
 
                     <td className="wb-col-status">
-                      <span className="wb-mobile-label">Readiness Status</span>
+                      <span className="wb-mobile-label">Readiness status</span>
                       <StatusPill status={row.readinessStatus} compact />
                     </td>
 
@@ -750,7 +750,6 @@ export function WorkbenchTrackerTab({
                             aria-hidden="true"
                           />
                           <span>{getJurisdictionLabel(row.jurisdiction)}</span>
-                          <span>·</span>
                           <span>{getLegalForceLabel(row.legalForce)}</span>
                         </span>
                         <span className="wb-instrument-title">{row.policy.title}</span>

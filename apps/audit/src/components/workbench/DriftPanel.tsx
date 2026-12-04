@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { IconAlertOctagon, IconArrowRight, IconExternalLink } from '@/components/icons';
+import { formatAuditDate } from '@/components/packs/pack-explorer-helpers';
 import { hasMinimumRole, type OrgRole } from '@/lib/roles';
 import type { AuditCatalogPolicy } from '@/lib/catalog';
 import { getJurisdictionLabel, getReadinessStatusLabel } from '@/lib/taxonomy';
@@ -92,7 +93,7 @@ export function DriftPanel({
           <div className="drift-panel-title-wrap">
             <IconAlertOctagon size={16} />
             <span className="page-eyebrow" style={{ color: 'var(--alarm)' }}>
-              Source SHA-256 drift detected · {unacknowledged.length} unacknowledged
+              Source SHA-256 drift detected, {unacknowledged.length} unacknowledged
             </span>
           </div>
           <h3 className="drift-panel-title">
@@ -121,10 +122,10 @@ export function DriftPanel({
                 <div>
                   <h4 className="drift-card-policy">{policy?.title ?? ev.policyId}</h4>
                   <p className="wb-cell-sub tabular">
-                    {policy ? `${getJurisdictionLabel(policy.jurisdiction)} · ` : ''}
+                    {policy ? `${getJurisdictionLabel(policy.jurisdiction)}, ` : ''}
                     {ev.affectedObligationCount} obligation
-                    {ev.affectedObligationCount === 1 ? '' : 's'} flagged · Detected{' '}
-                    {ev.detectedAt.slice(0, 10)}
+                    {ev.affectedObligationCount === 1 ? '' : 's'} flagged, detected{' '}
+                    {formatAuditDate(ev.detectedAt)}
                   </p>
                 </div>
                 <span className="status-pill status-pill--drift_review_required status-pill--compact">
@@ -151,20 +152,17 @@ export function DriftPanel({
                   <div className="drift-clause-diff-head">
                     <span className="label">Changed sections</span>
                     <span className="drift-clause-counts tabular">
-                      {ev.diffSummary.added.length > 0 ? `+${ev.diffSummary.added.length} added` : null}
-                      {ev.diffSummary.added.length > 0 &&
-                      (ev.diffSummary.modified.length > 0 || ev.diffSummary.removed.length > 0)
-                        ? ' · '
-                        : null}
-                      {ev.diffSummary.modified.length > 0
-                        ? `~${ev.diffSummary.modified.length} modified`
-                        : null}
-                      {ev.diffSummary.modified.length > 0 && ev.diffSummary.removed.length > 0
-                        ? ' · '
-                        : null}
-                      {ev.diffSummary.removed.length > 0
-                        ? `-${ev.diffSummary.removed.length} removed`
-                        : null}
+                      {[
+                        ev.diffSummary.added.length > 0 ? `${ev.diffSummary.added.length} added` : null,
+                        ev.diffSummary.modified.length > 0
+                          ? `${ev.diffSummary.modified.length} modified`
+                          : null,
+                        ev.diffSummary.removed.length > 0
+                          ? `${ev.diffSummary.removed.length} removed`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(', ')}
                     </span>
                   </div>
                   <ul className="drift-clause-list">

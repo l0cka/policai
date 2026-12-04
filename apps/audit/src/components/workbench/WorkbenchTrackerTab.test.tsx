@@ -47,7 +47,7 @@ describe('obligation tracker rows', () => {
   });
 
   it('keeps the tab names and the legal-advice notice', () => {
-    for (const tab of ['Overview', 'Obligation Tracker', 'Gaps &amp; Remediation', 'Audit Trail']) {
+    for (const tab of ['Overview', 'Obligation tracker', 'Gaps and remediation', 'Audit trail']) {
       expect(html).toContain(`<span>${tab}</span>`);
     }
     expect(html).toContain('It does not provide legal advice or');

@@ -100,8 +100,8 @@ export default async function PackPreviewPage({
     return (
       <section>
         <PageIntro
-          eyebrow="Audit Pack · Purchase confirmed"
-          title="Your Policai Audit Pack is ready."
+          eyebrow="Purchase confirmed"
+          title="Your audit pack is ready."
           lead={
             downloadToken
               ? 'Your primary-sourced Australian AI obligation snapshot has been frozen with SHA-256 provenance and is ready to inspect online or download in four formats.'
@@ -110,12 +110,12 @@ export default async function PackPreviewPage({
           actions={
             encodedToken ? (
               <Link href={`/packs/${encodedToken}`} className="btn">
-                <span>Open Interactive Web Pack Explorer</span>
+                <span>Open the pack explorer</span>
                 <IconArrowRight size={16} />
               </Link>
             ) : (
               <Link href="/pack" className="btn btn-secondary">
-                Back to Pack Builder
+                Back to the pack builder
               </Link>
             )
           }
@@ -128,12 +128,12 @@ export default async function PackPreviewPage({
                 <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                   <IconCheckCircle size={20} style={{ color: 'var(--readiness-evidence)' }} />
                   <p className="page-eyebrow" style={{ color: 'var(--readiness-evidence)' }}>
-                    Interactive Explorer · Active for 90 days
+                    Pack explorer, active for 90 days
                   </p>
                 </div>
 
                 <h2 className="record-title">
-                  {packDetails?.document.packTitle ?? 'Interactive Web Pack Explorer'}
+                  {packDetails?.document.packTitle ?? 'Pack explorer'}
                 </h2>
 
                 <p className="pack-kind-desc">
@@ -168,7 +168,7 @@ export default async function PackPreviewPage({
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
                   <Link href={`/packs/${encodedToken}`} className="btn">
-                    <span>Open Interactive Web Pack Explorer</span>
+                    <span>Open the pack explorer</span>
                     <IconArrowRight size={16} />
                   </Link>
                   <a
@@ -176,7 +176,7 @@ export default async function PackPreviewPage({
                     className="btn btn-secondary"
                   >
                     <IconFileText size={15} />
-                    <span>Board Summary Print View</span>
+                    <span>Board summary print view</span>
                   </a>
                 </div>
               </article>
@@ -254,7 +254,7 @@ export default async function PackPreviewPage({
                     href="/login?redirectTo=%2Fworkspaces%3Fupgrade%3D1"
                     className="btn btn-secondary btn-sm"
                   >
-                    <span>Activate Live Workspace</span>
+                    <span>Activate a workspace</span>
                     <IconArrowRight size={14} />
                   </Link>
                 </article>
@@ -301,17 +301,17 @@ export default async function PackPreviewPage({
   return (
     <section>
       <PageIntro
-        eyebrow="Audit Packs · One-off verified deliverables"
-        title="Build an Australian AI Audit Pack"
+        eyebrow="One-off verified deliverables"
+        title="Build an Australian AI audit pack"
         lead="Configure your jurisdiction and audience scope, inspect live primary-sourced coverage across all nine Australian jurisdictions, and generate a SHA-256-provenanced snapshot with interactive Web Explorer and print-ready board exports."
         actions={
           <>
             <Link href="/demo" className="btn btn-secondary btn-sm">
-              <span>Try Interactive Demo</span>
+              <span>Open the sample workspace</span>
               <IconArrowRight size={14} />
             </Link>
             <Link href="/workspaces" className="btn btn-ghost btn-sm">
-              Open Workspaces
+              Open workspaces
             </Link>
           </>
         }

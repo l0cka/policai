@@ -208,7 +208,7 @@ export function PackExplorer({
   return (
     <div className="pack-explorer">
       <PageIntro
-        eyebrow={`Audit Pack Explorer · ${packKind === 'court_pack' ? 'Court AI Pack' : 'Organisation AI Pack'}`}
+        eyebrow={packKind === 'court_pack' ? 'Court AI pack' : 'Organisation AI pack'}
         title={document.packTitle}
         lead="Frozen, primary-sourced Australian AI obligation snapshot with verbatim quotes, pinpoint locators, and SHA-256 verification hashes from policai.org."
         actions={
@@ -218,7 +218,7 @@ export function PackExplorer({
               className="btn btn-secondary btn-sm"
             >
               <IconFileText size={15} />
-              <span>Board Summary Print View</span>
+              <span>Board summary print view</span>
             </a>
             <button
               type="button"
@@ -226,7 +226,7 @@ export function PackExplorer({
               onClick={() => window.print()}
             >
               <IconPrinter size={15} />
-              <span>Print Board Summary</span>
+              <span>Print board summary</span>
             </button>
           </>
         }
@@ -312,7 +312,7 @@ export function PackExplorer({
             className="btn btn-secondary btn-sm"
           >
             <IconFileText size={14} />
-            <span>Board Summary View</span>
+            <span>Board summary view</span>
           </a>
           <a href={`/api/packs/${encodedToken}?format=csv`} className="btn btn-secondary btn-sm">
             <IconDownload size={14} />
@@ -370,7 +370,7 @@ export function PackExplorer({
         <FacetBreakdownChart
           mode="coverage"
           eyebrow="Click any bar to cross-filter"
-          title="By Legal Force"
+          title="By legal force"
           items={coverage.byLegalForce}
           selectedKey={filters.legalForce}
           onSelectKey={(key) => setFilters((prev) => ({ ...prev, legalForce: key }))}
@@ -378,7 +378,7 @@ export function PackExplorer({
         <FacetBreakdownChart
           mode="coverage"
           eyebrow="Click any bar to cross-filter"
-          title="By Theme"
+          title="By theme"
           items={coverage.byTheme}
           selectedKey={filters.theme}
           onSelectKey={(key) => setFilters((prev) => ({ ...prev, theme: key }))}
@@ -391,7 +391,7 @@ export function PackExplorer({
           <div>
             <p className="page-eyebrow">Primary-sourced register</p>
             <h2 id="pack-explorer-heading" className="section-title">
-              Obligation &amp; Pinpoint Explorer
+              Obligations and pinpoints
             </h2>
           </div>
           <p className="label">
@@ -408,7 +408,7 @@ export function PackExplorer({
                 aria-pressed={filters.viewMode === 'obligations'}
                 onClick={() => setFilters((prev) => ({ ...prev, viewMode: 'obligations' }))}
               >
-                <span>Structured Obligations</span>
+                <span>Structured obligations</span>
                 <span className="pack-pill-count">{structuredRows.length}</span>
               </button>
               <button
@@ -417,7 +417,7 @@ export function PackExplorer({
                 aria-pressed={filters.viewMode === 'instruments'}
                 onClick={() => setFilters((prev) => ({ ...prev, viewMode: 'instruments' }))}
               >
-                <span>All Instruments in Scope</span>
+                <span>All instruments in scope</span>
                 <span className="pack-pill-count">{instrumentRows.length}</span>
               </button>
             </div>
@@ -609,8 +609,8 @@ export function PackExplorer({
               </p>
               <p className="field-hint">
                 {structuredRows.length === 0
-                  ? 'Switch to All Instruments in Scope to inspect verbatim scope quotes, legal force, and SHA-256 hashes for every instrument included in this pack.'
-                  : 'Clear one or more filters or switch to All Instruments in Scope.'}
+                  ? 'Switch to All instruments in scope to inspect verbatim scope quotes, legal force, and SHA-256 hashes for every instrument included in this pack.'
+                  : 'Clear one or more filters or switch to All instruments in scope.'}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
                 {hasActiveFilters ? (
@@ -623,7 +623,7 @@ export function PackExplorer({
                   className="btn btn-sm"
                   onClick={() => setFilters((prev) => ({ ...prev, viewMode: 'instruments' }))}
                 >
-                  View All Instruments in Scope ({instrumentRows.length})
+                  View all instruments in scope ({instrumentRows.length})
                 </button>
               </div>
             </div>
@@ -687,7 +687,7 @@ export function PackExplorer({
 
                         <div className="pack-detail-grid">
                           <div className="pack-detail-block">
-                            <span className="label">Pinpoint / Locator</span>
+                            <span className="label">Pinpoint or locator</span>
                             <span
                               style={{
                                 display: 'inline-flex',
@@ -1043,11 +1043,11 @@ export function PackExplorer({
           )}
 
           <Link href="/login?redirectTo=%2Fworkspaces%3Fupgrade%3D1" className="btn">
-            <span>Upgrade to Live Workspace</span>
+            <span>Upgrade to a workspace</span>
             <IconArrowRight size={16} />
           </Link>
           <Link href="/demo" className="btn btn-secondary">
-            Preview Interactive Workspace Demo
+            Open the sample workspace
           </Link>
         </div>
       </section>

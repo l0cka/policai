@@ -164,7 +164,7 @@ export function WorkbenchAuditTrailTab({
                     {policy?.title ?? entry.policyId}
                   </div>
                   <div className="wb-cell-sub" style={{ marginTop: '0.15rem' }}>
-                    <code>{entry.obligationId}</code> · <strong>{entry.summary}</strong>
+                    <code>{entry.obligationId}</code>, <strong>{entry.summary}</strong>
                   </div>
                   {entry.note ? (
                     <p style={{ fontSize: 'var(--type-small)', marginTop: '0.25rem' }}>
