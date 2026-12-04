@@ -26,5 +26,5 @@ export function dataFile(
 	name: keyof typeof DATA_FILES,
 	root: string = process.cwd(),
 ): string {
-	return path.join(root, DATA_FILES[name]);
+	return path.join(/*turbopackIgnore: true*/ root, DATA_FILES[name]);
 }

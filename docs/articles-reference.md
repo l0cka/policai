@@ -11,9 +11,9 @@ tier see [trust-model.md](./trust-model.md).
 Pieces are Markdown files with YAML frontmatter, parsed by `parseArticle` in
 `src/lib/articles.ts` into `Article` (`src/types/index.ts`), a union on
 `status`. Frontmatter goes through `parseFrontmatter` (`src/lib/frontmatter.ts`),
-which accepts YAML only: any other fence language, such as `---js` or
-`---json`, is a parse error and is never evaluated. Every gray-matter call
-uses it. The rules for voice, formats and citations are in
+which parses YAML directly with `js-yaml`: any other fence language, such as
+`---js` or `---json`, is a parse error and is never evaluated. The rules for
+voice, formats and citations are in
 [editorial-policy.md](./editorial-policy.md). The tier is described in
 [trust-model.md](./trust-model.md).
 

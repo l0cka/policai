@@ -22,10 +22,11 @@
     { "binding": "CORPUS_R2", "bucket_name": "policai-corpus" }
   ],
   "vectorize": [
-    { "binding": "VECTORIZE_CHUNKS", "index_name": "policai-chunks" }
+    { "binding": "VECTORIZE_CHUNKS", "index_name": "policai-chunks", "remote": true }
   ],
   "ai": {
-    "binding": "AI"
+    "binding": "AI",
+    "remote": true
   },
   "ratelimits": [
     { "name": "RATE_LIMIT_AUDIT_API", "namespace_id": "3001", "simple": { "limit": 60, "period": 60 } },

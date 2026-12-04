@@ -19,7 +19,7 @@ describe("parseFrontmatter", () => {
 		["js", "frontmatter must be YAML, not js"],
 		["javascript", "frontmatter must be YAML, not javascript"],
 		["json", "frontmatter must be YAML, not json"],
-		["coffee", 'gray-matter engine "coffee" is not registered'],
+		["coffee", "frontmatter must be YAML, not coffee"],
 	])("refuses ---%s frontmatter", (language, message) => {
 		const probe = globalThis as { policaiFrontmatterEvaluated?: boolean };
 		delete probe.policaiFrontmatterEvaluated;

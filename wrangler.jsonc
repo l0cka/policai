@@ -24,10 +24,11 @@
 		{ "binding": "CORPUS_R2", "bucket_name": "policai-corpus" }
 	],
 	"vectorize": [
-		{ "binding": "VECTORIZE_CHUNKS", "index_name": "policai-chunks" }
+		{ "binding": "VECTORIZE_CHUNKS", "index_name": "policai-chunks", "remote": true }
 	],
 	"ai": {
-		"binding": "AI"
+		"binding": "AI",
+		"remote": true
 	},
 	// policai.org serves from this Worker. The tunnel CNAMEs stay in the zone
 	// as the rollback: delete these routes and the tunnel answers again.

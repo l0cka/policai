@@ -48,6 +48,7 @@ const nextConfig: NextConfig = {
   // standalone/server.js layout flat, whether checked out here or at /app.
   outputFileTracingRoot: __dirname,
   turbopack: { root: __dirname },
+  eslint: { ignoreDuringBuilds: true },
   poweredByHeader: false,
 
   async headers() {

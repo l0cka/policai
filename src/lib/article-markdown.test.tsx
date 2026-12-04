@@ -1,6 +1,6 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import matter from 'gray-matter';
+import { parseFrontmatter } from './frontmatter';
 import { describe, expect, it } from 'vitest';
 import path from 'path';
 import { readArticleSources } from './articles';
@@ -28,7 +28,7 @@ async function fixtureSource(slug: string) {
 describe('article markdown tables', () => {
   it('renders pipe tables with thead, th and td inside a focusable scroll region', async () => {
     const { source } = await fixtureSource('fixture-tables-published');
-    const html = render(matter(source).content, true, true);
+    const html = render(parseFrontmatter(source).content, true, true);
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const tables = doc.querySelectorAll('table');
     expect(tables).toHaveLength(2);
@@ -44,7 +44,7 @@ describe('article markdown tables', () => {
 
   it('leaves pipe tables as paragraphs without the plugin', async () => {
     const { source } = await fixtureSource('fixture-tables-published');
-    const html = render(matter(source).content, false);
+    const html = render(parseFrontmatter(source).content, false);
     expect(html).not.toContain('<table');
   });
 
@@ -59,7 +59,7 @@ describe('article markdown tables', () => {
     );
     expect(others.length).toBeGreaterThan(5);
     for (const entry of others) {
-      const body = matter(entry.source).content;
+      const body = parseFrontmatter(entry.source).content;
       expect(render(body, true), entry.slug).toBe(render(body, false));
     }
   });
