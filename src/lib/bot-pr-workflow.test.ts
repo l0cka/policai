@@ -6,7 +6,7 @@ import yaml from "js-yaml";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 type Workflow = {
-	jobs: { reopen: { if: string; steps: { with: { script: string } }[] } };
+	jobs: { reopen: { if: string; "runs-on": string; steps: { with: { script: string } }[] } };
 };
 
 const workflow = yaml.load(
@@ -63,6 +63,10 @@ afterEach(() => {
 });
 
 describe("bot PR workflow", () => {
+	it("runs on ubuntu-latest instead of the shared self-hosted runner pool", () => {
+		expect(workflow.jobs.reopen["runs-on"]).toBe("ubuntu-latest");
+	});
+
 	it("only moves same-repo PRs opened as the maintainer account", () => {
 		expect(workflow.jobs.reopen.if).toContain("user.login == 'l0cka'");
 		expect(workflow.jobs.reopen.if).toContain(

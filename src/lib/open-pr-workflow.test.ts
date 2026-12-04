@@ -10,6 +10,7 @@ type Workflow = {
 	on: { workflow_dispatch: { inputs: Record<string, unknown> } };
 	jobs: {
 		open: {
+			"runs-on": string;
 			steps: {
 				uses?: string;
 				run?: string;
@@ -87,6 +88,10 @@ afterEach(() => {
 });
 
 describe("open PR workflow", () => {
+	it("runs on ubuntu-latest instead of the shared self-hosted runner pool", () => {
+		expect(workflow.jobs.open["runs-on"]).toBe("ubuntu-latest");
+	});
+
 	it("runs with the bot's token, so the maintainer is never the author", () => {
 		expect(step.with["github-token"]).toBe("${{ secrets.POLICAI_BOT_TOKEN }}");
 		expect(Object.keys(workflow.on.workflow_dispatch.inputs)).toEqual(
