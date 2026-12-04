@@ -28,6 +28,7 @@ import { useCopyStatus } from '@/hooks/use-copy-status';
 import { citeRecord } from '@/lib/cite';
 import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/labels';
 import type { PolicyChunkBundle } from '@/lib/chunks/types';
+import { smoothScrollBehavior } from '@/lib/scroll';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { parseSourceUrl } from '@/lib/source-url';
 import { AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
@@ -321,10 +322,7 @@ export function PolicyDetailTabs({
         const target = document.getElementById(`chunk-${slug}`);
         if (!target) return;
         target.focus({ preventScroll: true });
-        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'auto'
-          : 'smooth';
-        target.scrollIntoView({ behavior, block: 'start' });
+        target.scrollIntoView({ behavior: smoothScrollBehavior(), block: 'start' });
       });
     };
     activateFromHash();

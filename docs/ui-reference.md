@@ -112,6 +112,14 @@ variable names, so a real theme name there adds CSS to the build.
   The focus move keeps keyboard and screen-reader users on the page after the
   button unmounts; `back-to-top.test.tsx` pins the threshold, the listener
   cleanup, the focus call and both scroll behaviors.
+- **Reduced-motion-aware scrolling:** `src/lib/scroll.ts`
+  (`smoothScrollBehavior`) is the single source of the `behavior` value for
+  programmatic scrolling: `'smooth'` normally, `'auto'` when
+  `prefers-reduced-motion: reduce` matches. BackToTop, the register search
+  submit (which scrolls `#policy-register` into view) and the policy detail
+  clause deep links all read it, so no scroll path animates for a user who
+  asked for reduced motion; `scroll.test.ts` pins both branches and each
+  consumer suite pins its wiring.
 
 ## Tab lists
 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
+import { smoothScrollBehavior } from '@/lib/scroll';
 import { Button } from './button';
 
 export function BackToTop() {
@@ -21,12 +22,9 @@ export function BackToTop() {
 
   const scrollToTop = () => {
     document.getElementById('main-content')?.focus({ preventScroll: true });
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 'auto'
-      : 'smooth';
     window.scrollTo({
       top: 0,
-      behavior,
+      behavior: smoothScrollBehavior(),
     });
   };
 

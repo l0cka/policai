@@ -20,6 +20,7 @@ import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolic
 import { getThemeLabel, type ThemeId } from '@/lib/themes';
 import { useRegisterState } from '@/hooks/use-register-state';
 import { formatPolicyDate } from '@/lib/format-policy-date';
+import { smoothScrollBehavior } from '@/lib/scroll';
 import { upcomingDateCountdown, type DeadlinesDueSoon, type UpcomingPolicyDate } from '@/lib/this-week';
 import {
   JURISDICTION_NAMES,
@@ -227,7 +228,7 @@ export function PolicyBrowser({
     event.preventDefault();
     document
       .getElementById('policy-register')
-      ?.scrollIntoView({ behavior: 'smooth' });
+      ?.scrollIntoView({ behavior: smoothScrollBehavior() });
   };
 
   const control =

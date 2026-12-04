@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 beforeEach(() => window.history.replaceState({}, '', '/'));
 import { PolicyBrowser } from './policy-browser';
@@ -55,6 +55,43 @@ describe('Editorial register', () => {
     expect(new URLSearchParams(window.location.search).get('q')).toBe('all');
     expect(new URLSearchParams(window.location.search).has('page')).toBe(false);
     expect(window.history.state.marker).toBe('preserve');
+  });
+
+  describe('register search scroll', () => {
+    function stubMatchMedia(matches: boolean) {
+      Object.defineProperty(window, 'matchMedia', {
+        configurable: true,
+        writable: true,
+        value: () => ({ matches }),
+      });
+    }
+
+    function stubScrollIntoView() {
+      const scrollIntoView = vi.fn();
+      Element.prototype.scrollIntoView = scrollIntoView;
+      return scrollIntoView;
+    }
+
+    afterEach(() => {
+      Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    });
+
+    it('scrolls the register into view smoothly when the search form is submitted', () => {
+      stubMatchMedia(false);
+      const scrollIntoView = stubScrollIntoView();
+      render(<PolicyBrowser {...props} />);
+      fireEvent.submit(screen.getByRole('search'));
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' });
+      expect(scrollIntoView.mock.instances[0]).toBe(document.getElementById('policy-register'));
+    });
+
+    it('scrolls the register into view instantly when reduced motion is requested', () => {
+      stubMatchMedia(true);
+      const scrollIntoView = stubScrollIntoView();
+      render(<PolicyBrowser {...props} />);
+      fireEvent.submit(screen.getByRole('search'));
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto' });
+    });
   });
 
   it.each([
