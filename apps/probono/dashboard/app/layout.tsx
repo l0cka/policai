@@ -52,15 +52,18 @@ function formatDataDate(value: string | null): string {
   })}`;
 }
 
-const FOOTER_GROUPS: Array<{ label: string; links: Array<[href: string, label: string, external?: 'external']> }> = [
-  { label: 'Radar', links: [['/', 'Feed'], ['/this-week', 'This week'], ['/deadlines', 'Deadlines']] },
-  { label: 'Reference', links: [['/sector', 'Sector'], ['/health', 'Source health']] },
+const FOOTER_GROUPS: Array<{
+  label: string;
+  inSidebar?: true;
+  links: Array<[href: string, label: string, external?: 'external']>;
+}> = [
+  { label: 'Radar', inSidebar: true, links: [['/', 'Feed'], ['/this-week', 'This week'], ['/deadlines', 'Deadlines']] },
+  { label: 'Reference', inSidebar: true, links: [['/sector', 'Sector'], ['/health', 'Source health']] },
   {
     label: 'About',
     links: [
       ['https://policai.org/methodology', 'Methodology'],
       ['https://github.com/l0cka/probono-radar', 'GitHub', 'external'],
-      ['https://policai.org', 'Policai'],
     ],
   },
 ];
@@ -107,7 +110,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
             <nav aria-label="Footer" className="footer-groups">
               {FOOTER_GROUPS.map((group) => (
-                <div key={group.label}>
+                <div key={group.label} className={group.inSidebar ? 'footer-in-sidebar' : undefined}>
                   <p className="footer-group-label">{group.label}</p>
                   {group.links.map(([href, label, external]) =>
                     href.startsWith('http') ? (
