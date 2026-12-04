@@ -15,13 +15,13 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Pricing',
   description:
-    'Transparent Australian pricing (AUD incl. GST) for Policai Audit one-off board packs and continuous SHA-256 drift-monitored AI compliance workspaces.',
+    'Transparent Australian pricing (AUD, no GST charged) for Policai Audit one-off board packs and continuous SHA-256 drift-monitored AI compliance workspaces.',
 };
 
 const COMPARISON_ROWS = [
   {
     feature: 'Pricing & procurement',
-    policai: 'Transparent self-serve AUD (incl. GST) from $249 one-off or $149/mo; PO/tax invoice for Enterprise',
+    policai: 'Transparent self-serve AUD (no GST charged) from $249 one-off or $149/mo; PO and invoice for Enterprise',
     legacy: 'Opaque custom enterprise quotes and multi-month sales cycles',
   },
   {
@@ -48,8 +48,8 @@ const COMPARISON_ROWS = [
 
 const FAQ_ITEMS = [
   {
-    q: 'Do prices include GST and Australian tax invoices?',
-    a: 'Yes. Every AUD price shown includes 10% GST. Stripe Checkout captures your organisation ABN and issues a compliant Australian tax invoice automatically. Enterprise and government teams can also pay via 30-day Purchase Order / tax invoice.',
+    q: 'Do prices include GST?',
+    a: 'No GST is charged. Tideflow Pty Ltd is not registered for GST, so every AUD price shown is the full amount you pay. Stripe Checkout can record your organisation ABN and issues a PDF invoice and receipt, which is not a tax invoice. Enterprise and government teams can also pay by 30-day purchase order and invoice.',
   },
   {
     q: 'How does the 30-day 100% Audit Pack credit work?',
@@ -88,9 +88,9 @@ export default async function PricingPage() {
   return (
     <div className="pricing-page">
       <PageIntro
-        eyebrow="Transparent Australian pricing · AUD incl. GST"
+        eyebrow="Transparent Australian pricing · AUD, no GST charged"
         title="Start with a pinned Audit Pack or run continuous SHA-256 workspaces"
-        lead={`Built on ${instrumentCount}+ verified Australian instruments, ${obligationCount}+ structured obligations, and ${courtCount} courts and tribunals. Self-serve Stripe Checkout for individuals and teams, or 30-day tax invoice / PO billing for government and enterprise.`}
+        lead={`Built on ${instrumentCount}+ verified Australian instruments, ${obligationCount}+ structured obligations, and ${courtCount} courts and tribunals. Self-serve Stripe Checkout for individuals and teams, or 30-day invoice / PO billing for government and enterprise.`}
         actions={
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             <Link href="/pack/sample" className="btn btn-secondary">
@@ -120,7 +120,7 @@ export default async function PricingPage() {
             <div>
               <p className="page-eyebrow">Litigation &amp; chambers</p>
               <h3 className="record-title">{PACK_PRODUCTS.court_pack.name}</h3>
-              <p className="audit-price">$249 <span className="pricing-unit">one-off · incl. GST</span></p>
+              <p className="audit-price">$249 <span className="pricing-unit">one-off · no GST charged</span></p>
               <p className="field-hint">{PACK_PRODUCTS.court_pack.description}</p>
               <ul className="offering-features">
                 <li>
@@ -152,7 +152,7 @@ export default async function PricingPage() {
             <div>
               <p className="page-eyebrow">In-house legal, risk &amp; procurement</p>
               <h3 className="record-title">{PACK_PRODUCTS.organisation_pack.name}</h3>
-              <p className="audit-price">$495 <span className="pricing-unit">one-off · incl. GST</span></p>
+              <p className="audit-price">$495 <span className="pricing-unit">one-off · no GST charged</span></p>
               <p className="field-hint">{PACK_PRODUCTS.organisation_pack.description}</p>
               <ul className="offering-features">
                 <li>
@@ -190,7 +190,7 @@ export default async function PricingPage() {
               Recurring Workspace Subscriptions
             </h2>
           </div>
-          <p className="label">Annual plans include 2 months free</p>
+          <p className="label">Practitioner and Team annual plans include 2 months free</p>
         </div>
 
         <div className="pricing-tier-grid">
@@ -265,21 +265,21 @@ export default async function PricingPage() {
               <p className="page-eyebrow">Government &amp; regulated enterprise</p>
               <h3 className="record-title">{SUBSCRIPTION_PLANS.enterprise.name}</h3>
               <p className="audit-price">
-                $1,250 <span className="pricing-unit">/ mo · $15,000/yr</span>
+                $15,000 <span className="pricing-unit">/ yr ($1,250/mo equivalent, annual PO and invoice)</span>
               </p>
               <p className="field-hint">
                 Whole-of-organisation AI compliance readiness with PO / tax-invoice billing and onboarding.
               </p>
               <ul className="offering-features">
                 <li><IconCheck size={15} /><span>100 seats · unlimited active assessments</span></li>
-                <li><IconCheck size={15} /><span>30-day Australian Tax Invoice / Purchase Order billing</span></li>
+                <li><IconCheck size={15} /><span>30-day invoice / purchase order billing</span></li>
                 <li><IconCheck size={15} /><span>Dedicated onboarding &amp; custom scope configuration</span></li>
                 <li><IconCheck size={15} /><span>Sydney PostgreSQL residency &amp; security questionnaire pack</span></li>
               </ul>
             </div>
             <a href={ENTERPRISE_MAILTO} className="btn btn-secondary">
               <IconMail size={15} />
-              <span>Request Tax Invoice / PO</span>
+              <span>Request invoice / PO</span>
             </a>
           </article>
         </div>
@@ -289,10 +289,10 @@ export default async function PricingPage() {
         <div>
           <p className="page-eyebrow">Australian Government, Law Firms &amp; Enterprise Procurement</p>
           <h2 id="enterprise-po-heading" className="record-title">
-            Need a formal quote, ABN tax invoice, or vendor security pack?
+            Need a formal quote, an invoice showing our ABN, or a vendor security pack?
           </h2>
           <p className="field-hint" style={{ marginTop: '0.4rem' }}>
-            We issue 30-day AUD tax invoices (incl. GST) for Annual Team ($4,490/yr) and Enterprise
+            We issue 30-day AUD invoices (no GST charged) for Annual Team ($4,490/yr) and Enterprise
             ($15,000/yr) workspaces, and can provision your organisation workspace before payment
             clears.
           </p>

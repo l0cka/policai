@@ -19,10 +19,21 @@ export interface PostmarkConfig {
   serverToken: string;
   from: string;
   messageStream?: string;
+  legalEntityFooter?: string;
   fetchImpl?: typeof fetch;
 }
 
 export const DEFAULT_FROM_EMAIL = 'Policai Audit <audit@policai.org>';
+export const DEFAULT_LEGAL_ENTITY_FOOTER =
+  'Policai Audit is operated by Tideflow Pty Ltd (ACN 695 473 093, ABN 84 695 473 093), Sydney, NSW, Australia. Contact: audit@policai.org';
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 export function createPostmarkTransportFromEnv(
   env: Readonly<Record<string, string | undefined>> = process.env,
@@ -32,12 +43,14 @@ export function createPostmarkTransportFromEnv(
   return createPostmarkTransport({
     serverToken,
     from: env.AUDIT_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL,
+    legalEntityFooter: env.LEGAL_ENTITY_FOOTER?.trim() || DEFAULT_LEGAL_ENTITY_FOOTER,
   });
 }
 
 export function createPostmarkTransport(config: PostmarkConfig): EmailTransport {
   const fetchImpl = config.fetchImpl ?? fetch;
   const messageStream = config.messageStream ?? 'outbound';
+  const footer = config.legalEntityFooter ?? DEFAULT_LEGAL_ENTITY_FOOTER;
 
   return {
     async send(message: EmailMessage): Promise<EmailSendResult> {
@@ -52,8 +65,10 @@ export function createPostmarkTransport(config: PostmarkConfig): EmailTransport 
           From: config.from,
           To: message.to,
           Subject: message.subject,
-          TextBody: message.textBody,
-          ...(message.htmlBody ? { HtmlBody: message.htmlBody } : {}),
+          TextBody: `${message.textBody}\n\n${footer}`,
+          ...(message.htmlBody
+            ? { HtmlBody: `${message.htmlBody}<p>${escapeHtml(footer).replace(/\n/g, '<br>')}</p>` }
+            : {}),
           ...(message.tag ? { Tag: message.tag } : {}),
           MessageStream: messageStream,
         }),

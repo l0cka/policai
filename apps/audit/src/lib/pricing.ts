@@ -22,15 +22,15 @@ export const PACK_PRODUCTS: Readonly<Record<PackKind, PackProduct>> = {
     kind: 'court_pack',
     name: 'Policai Court AI Readiness Pack',
     amountCentsAud: 24900,
-    displayPrice: 'AUD $249 (incl. GST)',
+    displayPrice: 'AUD $249 (no GST charged)',
     description:
-      'All verified Australian court and tribunal AI practice notes, structured requirements, verbatim pinpoints, and SHA-256 provenance (PDF, CSV, JSON, Markdown).',
+      'All verified Australian court and tribunal AI practice notes, structured requirements, verbatim pinpoints, and SHA-256 provenance (PDF, CSV, JSON, Markdown). 100% creditable toward a subscription within 30 days.',
   },
   organisation_pack: {
     kind: 'organisation_pack',
     name: 'Policai Organisation AI Obligation Pack',
     amountCentsAud: 49500,
-    displayPrice: 'AUD $495 (incl. GST)',
+    displayPrice: 'AUD $495 (no GST charged)',
     description:
       'Tailored Federal and state AI obligation scope with legal force, verbatim scope quotes, verified obligations, and SHA-256 provenance. 100% creditable toward a subscription within 30 days.',
   },

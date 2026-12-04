@@ -12,6 +12,7 @@ import {
   isBillingInterval,
   isPaidSubscriptionPlan,
 } from '@/lib/billing';
+import { assertTermsAccepted } from '@/lib/legal';
 import { allowCheckoutRequest } from '@/lib/rate-limit';
 import { getCurrentSession } from '@/lib/session';
 
@@ -40,16 +41,20 @@ export async function POST(request: Request) {
     const json = isJsonRequest(request);
     let rawPlan: unknown = 'practitioner';
     let rawInterval: unknown = 'month';
+    let acceptTerms: unknown;
 
     if (json) {
       const body = await readJsonBody(request);
       rawPlan = body.plan;
       rawInterval = body.interval ?? 'month';
+      acceptTerms = body.acceptTerms;
     } else {
       const form = await readFormBody(request);
       rawPlan = form.get('plan');
       rawInterval = form.get('interval') ?? 'month';
+      acceptTerms = form.get('acceptTerms');
     }
+    assertTermsAccepted(acceptTerms);
 
     if (!isPaidSubscriptionPlan(rawPlan) || !isBillingInterval(rawInterval)) {
       return NextResponse.json(

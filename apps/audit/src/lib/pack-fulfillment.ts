@@ -22,7 +22,6 @@ export type PaidPackLookupResult =
   | {
       status: 'expired';
       packKind: PackScopeParams['packKind'];
-      purchaserEmail: string;
       createdAt: string;
       expiresAt: string;
     }
@@ -176,7 +175,6 @@ export async function getPaidPackByToken(
     return {
       status: 'expired',
       packKind: row.pack_kind,
-      purchaserEmail: row.purchaser_email,
       createdAt,
       expiresAt,
     };

@@ -180,7 +180,7 @@ export default async function AuditHomePage() {
             </li>
           ))}
         </ul>
-        <p className="home-plans-note">Prices in Australian dollars, GST included.</p>
+        <p className="home-plans-note">Prices in Australian dollars. No GST is charged: Tideflow Pty Ltd is not registered for GST.</p>
       </section>
     </div>
   );

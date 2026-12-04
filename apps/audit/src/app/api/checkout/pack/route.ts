@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
+import { assertTermsAccepted } from '@/lib/legal';
 import { isPackKind } from '@/lib/pricing';
 import { allowCheckoutRequest } from '@/lib/rate-limit';
 import { createPackCheckoutSession } from '@/lib/stripe';
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
     let audiences: string[] = [];
     let jurisdictions: string[] = [];
     let policyIds: string[] = [];
+    let acceptTerms: unknown;
 
     if (json) {
       const body = await readJsonBody(request);
@@ -51,6 +53,7 @@ export async function POST(request: Request) {
       audiences = stringArray(body.audiences);
       jurisdictions = stringArray(body.jurisdictions);
       policyIds = stringArray(body.policyIds);
+      acceptTerms = body.acceptTerms;
     } else {
       const form = await readFormBody(request);
       email = String(form.get('email') ?? '').trim();
@@ -58,7 +61,9 @@ export async function POST(request: Request) {
       audiences = splitList(form.get('who') ? String(form.get('who')) : null);
       jurisdictions = splitList(form.get('j') ? String(form.get('j')) : null);
       policyIds = splitList(form.get('policies') ? String(form.get('policies')) : null);
+      acceptTerms = form.get('acceptTerms');
     }
+    assertTermsAccepted(acceptTerms);
 
     if (!email || !email.includes('@')) {
       return NextResponse.json({ error: 'A valid email address is required.' }, { status: 400 });

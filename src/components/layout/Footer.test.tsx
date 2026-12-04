@@ -37,7 +37,21 @@ it('keeps only the links the sidebar lacks from 1024px', () => {
     .getAllByRole('link')
     .filter((link) => !link.className.includes('lg:hidden') && !link.parentElement?.className.includes('lg:hidden'))
     .map((link) => link.textContent);
-  expect(shownOnDesktop).toEqual(['RSS', 'Refusing sites', 'Reuse terms', 'API', 'GitHub', 'Feedback']);
+  expect(shownOnDesktop).toEqual([
+    'RSS',
+    'Refusing sites',
+    'Reuse terms',
+    'API',
+    'GitHub',
+    'Feedback',
+    'Terms',
+    'Privacy policy',
+    'Disclaimer',
+  ]);
+  expect(within(footer).getByRole('link', { name: 'Privacy policy' })).toHaveAttribute(
+    'href',
+    'https://audit.policai.org/privacy',
+  );
   expect(within(footer).getByText('Register').parentElement).toHaveClass('lg:hidden');
   expect(within(footer).getByText('Collections').parentElement).toHaveClass('lg:hidden');
 });

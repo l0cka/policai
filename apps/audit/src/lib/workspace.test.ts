@@ -19,6 +19,7 @@ import {
   parseEvidenceLinks,
   updateAssessmentMeta,
   updateObligationResponse,
+  PLAN_ASSESSMENT_LIMITS,
 } from './workspace';
 
 const CATALOG: AuditCatalog = {
@@ -116,7 +117,7 @@ describe('workspace tenant isolation, RBAC, enterprise tracker mutations, and li
         scope: { packKind: 'court_pack', audiences: [], jurisdictions: [], policyIds: [] },
         catalog: CATALOG,
       }),
-    ).rejects.toThrow(/free plan allows up to 1/i);
+    ).rejects.toThrow(/free plan allows up to 1 active assessment\./i);
 
     await expect(
       createAssessment(query, {
@@ -128,7 +129,31 @@ describe('workspace tenant isolation, RBAC, enterprise tracker mutations, and li
         scope: { packKind: 'court_pack', audiences: [], jurisdictions: [], policyIds: [] },
         catalog: CATALOG,
       }),
-    ).rejects.toThrow(/free plan allows up to 1/i);
+    ).rejects.toThrow(/free plan allows up to 1 active assessment\./i);
+  });
+
+  it.each([
+    ['practitioner', 5],
+    ['team', 25],
+  ] as const)('stops a %s workspace at %i active assessments', async (plan, limit) => {
+    const query: DbQuery = vi.fn(async (sql: string) => {
+      if (sql.includes('COUNT(*)')) {
+        return { rows: [{ count: String(limit) }], rowCount: 1 } as never;
+      }
+      return { rows: [], rowCount: 0 } as never;
+    });
+
+    await expect(
+      createAssessment(query, {
+        orgId: 'org-a',
+        userId: 'user-a',
+        plan,
+        title: 'One more assessment',
+        scope: { packKind: 'court_pack', audiences: [], jurisdictions: [], policyIds: [] },
+        catalog: CATALOG,
+      }),
+    ).rejects.toThrow(new RegExp(`${plan} plan allows up to ${limit} active assessments`, 'i'));
+    expect(PLAN_ASSESSMENT_LIMITS.enterprise).toBeNull();
   });
 
   it('seeds granular obligations and instrument-level fallback rows for policies with zero obligations', async () => {

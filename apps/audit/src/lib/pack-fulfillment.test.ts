@@ -178,10 +178,10 @@ describe('pack fulfillment, token lookup, and Stripe session retrieval', () => {
     expect(expiredResult).toEqual({
       status: 'expired',
       packKind: 'court_pack',
-      purchaserEmail: 'gc@firm.com.au',
       createdAt,
       expiresAt,
     });
+    expect(JSON.stringify(expiredResult)).not.toContain('gc@firm.com.au');
   });
 
   it('retrieves and normalizes a paid Stripe Checkout session', async () => {

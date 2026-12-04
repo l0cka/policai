@@ -114,13 +114,19 @@ database-isolated from both `policai.org` (static Git-backed JSON) and
 - **Worker secrets:** Set via `wrangler secret put` (in `apps/audit`) or the
   Cloudflare dashboard: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
   `POSTMARK_SERVER_TOKEN`, `AUDIT_DRIFT_SYNC_SECRET`, and optionally
-  `AUDIT_DOWNLOAD_TOKEN_SECRET`, `AUDIT_FROM_EMAIL`, `AUDIT_APP_ORIGIN`, and
-  `POLICAI_CATALOG_URL`.
+  `AUDIT_DOWNLOAD_TOKEN_SECRET`, `AUDIT_FROM_EMAIL`, `AUDIT_APP_ORIGIN`,
+  `LEGAL_ENTITY_FOOTER`, and `POLICAI_CATALOG_URL`.
 - **Stripe webhook:** Point a Stripe endpoint at
   `https://audit.policai.org/api/webhooks/stripe` subscribed to
   `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
-  `customer.subscription.created`, `customer.subscription.updated`, and
-  `customer.subscription.deleted`.
+  `customer.subscription.created`, `customer.subscription.updated`,
+  `customer.subscription.deleted`, and `charge.refunded` (voids the pack credit
+  code when a pack payment is fully refunded). Both Checkout flows set
+  `consent_collection[terms_of_service]=required`, which Stripe rejects until a
+  Terms of Service URL is set under Settings, Public details. That account
+  setting belongs to Tideflow PM, which shares the Stripe account, so both flows
+  also send `custom_text[terms_of_service_acceptance][message]` linking to
+  `https://audit.policai.org/terms` and `/disclaimer`.
 - **Daily SHA-256 drift cron:** `apps/audit/wrangler.jsonc` schedules
   `30 13 * * *` and `30 14 * * *` UTC; `apps/audit/worker.mjs` fires whichever
   matches 00:30 Sydney time (25 minutes after `policai.org`'s nightly rebuild)

@@ -80,6 +80,7 @@ async function jsonRoutes(): Promise<Record<string, Call>> {
   const requestLink = await import('./auth/request-link/route');
   const packCheckout = await import('./checkout/pack/route');
   const billingCheckout = await import('./billing/checkout/route');
+  const workspaces = await import('./workspaces/route');
   const team = await import('./workspaces/team/route');
   const alerts = await import('./workspaces/alerts/route');
   const assessments = await import('./workspaces/assessments/route');
@@ -101,6 +102,7 @@ async function jsonRoutes(): Promise<Record<string, Call>> {
     'auth/request-link': (b) => requestLink.POST(jsonRequest('/api/auth/request-link', b)),
     'checkout/pack': (b) => packCheckout.POST(jsonRequest('/api/checkout/pack', b)),
     'billing/checkout': (b) => billingCheckout.POST(jsonRequest('/api/billing/checkout', b)),
+    'workspaces DELETE': (b) => workspaces.DELETE(jsonRequest('/api/workspaces', b, 'DELETE')),
     'workspaces/team': (b) => team.POST(jsonRequest('/api/workspaces/team', b)),
     'workspaces/alerts': (b) => alerts.POST(jsonRequest('/api/workspaces/alerts', b)),
     'workspaces/assessments': (b) => assessments.POST(jsonRequest('/api/workspaces/assessments', b)),
@@ -168,7 +170,7 @@ describe('API error handling', () => {
 
   it('answers malformed JSON with 400 on every JSON route without touching the database', async () => {
     const routes = await jsonRoutes();
-    expect(Object.keys(routes)).toHaveLength(16);
+    expect(Object.keys(routes)).toHaveLength(17);
     for (const [name, call] of Object.entries(routes)) {
       for (const malformed of ['{"email": ', '[1,2]', 'null']) {
         const res = await call(malformed);
@@ -219,6 +221,7 @@ describe('API error handling', () => {
     const logout = await import('./auth/logout/route');
     const billingCheckout = await import('./billing/checkout/route');
     const billingPortal = await import('./billing/portal/route');
+    const workspaces = await import('./workspaces/route');
     const team = await import('./workspaces/team/route');
     const alerts = await import('./workspaces/alerts/route');
     const assessments = await import('./workspaces/assessments/route');
@@ -248,6 +251,13 @@ describe('API error handling', () => {
         ),
         billingPortal.POST(
           new Request('https://audit.policai.org/api/billing/portal', { method: 'POST', headers }),
+        ),
+        workspaces.DELETE(
+          new Request('https://audit.policai.org/api/workspaces', {
+            method: 'DELETE',
+            headers,
+            body: JSON.stringify({ confirmName: 'Harbour Legal' }),
+          }),
         ),
         team.POST(
           new Request('https://audit.policai.org/api/workspaces/team', {

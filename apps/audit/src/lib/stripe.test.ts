@@ -11,15 +11,20 @@ import {
 } from './stripe';
 
 describe('Stripe Checkout and webhook verification', () => {
-  it('creates an AUD GST-inclusive Stripe Checkout session with ABN collection', async () => {
+  it('creates an AUD Stripe Checkout session with no tax calculation, ABN collection and an invoice', async () => {
     const fetchImpl = vi.fn(async (_url: string, init?: RequestInit) => {
       const body = new URLSearchParams(String(init?.body ?? ''));
       expect(body.get('mode')).toBe('payment');
       expect(body.get('line_items[0][price_data][currency]')).toBe('aud');
       expect(body.get('line_items[0][price_data][unit_amount]')).toBe('24900');
-      expect(body.get('line_items[0][price_data][tax_behavior]')).toBe('inclusive');
-      expect(body.get('automatic_tax[enabled]')).toBe('true');
+      expect(body.has('line_items[0][price_data][tax_behavior]')).toBe(false);
+      expect(body.has('automatic_tax[enabled]')).toBe(false);
       expect(body.get('tax_id_collection[enabled]')).toBe('true');
+      expect(body.get('invoice_creation[enabled]')).toBe('true');
+      expect(body.get('consent_collection[terms_of_service]')).toBe('required');
+      expect(body.get('custom_text[terms_of_service_acceptance][message]')).toContain(
+        '(https://audit.policai.org/terms)',
+      );
       expect(body.get('metadata[pack_kind]')).toBe('court_pack');
       return new Response(
         JSON.stringify({ id: 'cs_test_123', url: 'https://checkout.stripe.com/c/pay/cs_test_123' }),

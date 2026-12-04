@@ -3,6 +3,7 @@ import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/
 import { createMagicLink, normalizeEmail, sanitizeRedirectPath } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
 import { createPostmarkTransportFromEnv } from '@/lib/email';
+import { assertTermsAccepted } from '@/lib/legal';
 import { allowSignInRequest } from '@/lib/rate-limit';
 
 const RATE_LIMITED_MESSAGE = 'Too many sign-in requests. Wait a while, then try again.';
@@ -13,18 +14,22 @@ export async function POST(request: Request) {
     let email = '';
     let orgName = '';
     let redirectTo = '/workspaces';
+    let acceptTerms: unknown;
 
     if (json) {
       const body = await readJsonBody(request);
       email = String(body.email ?? '');
       orgName = String(body.orgName ?? '');
       redirectTo = sanitizeRedirectPath(String(body.redirectTo ?? '/workspaces'));
+      acceptTerms = body.acceptTerms;
     } else {
       const form = await readFormBody(request);
       email = String(form.get('email') ?? '');
       orgName = String(form.get('orgName') ?? '');
       redirectTo = sanitizeRedirectPath(String(form.get('redirectTo') ?? '/workspaces'));
+      acceptTerms = form.get('acceptTerms');
     }
+    assertTermsAccepted(acceptTerms);
 
     const origin = process.env.AUDIT_APP_ORIGIN ?? new URL(request.url).origin;
     const rateLimited = () => {

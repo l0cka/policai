@@ -133,8 +133,8 @@ export interface AssessmentMetaRecord {
 
 export const PLAN_ASSESSMENT_LIMITS: Readonly<Record<SubscriptionPlan, number | null>> = {
   free: 1,
-  practitioner: 3,
-  team: null,
+  practitioner: 5,
+  team: 25,
   enterprise: null,
 };
 
@@ -404,7 +404,7 @@ export async function createAssessment(
     );
     if (Number(activeCount.rows[0]?.count ?? 0) >= limit) {
       throw new ConflictError(
-        `Your ${effectivePlan} plan allows up to ${limit} active assessment(s). Upgrade to Practitioner or Team for more.`,
+        `Your ${effectivePlan} plan allows up to ${limit} active ${limit === 1 ? 'assessment' : 'assessments'}. Archive one or upgrade your plan for more.`,
       );
     }
   }

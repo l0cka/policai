@@ -45,6 +45,15 @@ const FOOTER_GROUPS: Array<{ label: string; links: FooterLinkItem[] }> = [
       { href: 'https://github.com/l0cka/policai', label: 'GitHub', external: true },
     ],
   },
+  {
+    label: 'Legal',
+    links: [
+      { href: '/terms', label: 'Terms' },
+      { href: '/privacy', label: 'Privacy policy' },
+      { href: '/disclaimer', label: 'Disclaimer and acceptable use' },
+      { href: '/refunds', label: 'Refunds and pack credit' },
+    ],
+  },
 ];
 
 export function AuditFooter() {

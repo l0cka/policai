@@ -1,6 +1,7 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { PackScopeParams } from './catalog';
 import { ValidationError } from './errors';
+import { CHECKOUT_TERMS_MESSAGE } from './legal';
 import { PACK_PRODUCTS } from './pricing';
 
 export const STRIPE_CHECKOUT_SESSION_ID_RE = /^cs_(live|test)_[A-Za-z0-9]+$/;
@@ -109,12 +110,13 @@ export async function createPackCheckoutSession(
   form.set('customer_email', input.customerEmail);
   form.set('success_url', input.successUrl);
   form.set('cancel_url', input.cancelUrl);
-  form.set('automatic_tax[enabled]', 'true');
   form.set('tax_id_collection[enabled]', 'true');
+  form.set('invoice_creation[enabled]', 'true');
+  form.set('consent_collection[terms_of_service]', 'required');
+  form.set('custom_text[terms_of_service_acceptance][message]', CHECKOUT_TERMS_MESSAGE);
   form.set('line_items[0][quantity]', '1');
   form.set('line_items[0][price_data][currency]', 'aud');
   form.set('line_items[0][price_data][unit_amount]', String(product.amountCentsAud));
-  form.set('line_items[0][price_data][tax_behavior]', 'inclusive');
   form.set('line_items[0][price_data][product_data][name]', product.name);
   form.set('line_items[0][price_data][product_data][description]', product.description);
   form.set('metadata[pack_kind]', input.scope.packKind);

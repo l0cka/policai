@@ -60,6 +60,7 @@ describe('demo-review-fixture & DocumentReviewTab', () => {
     expect(html).toContain('Route to gap register');
     expect(html).toContain('Dismiss with rationale');
     expect(html).toContain('SHA-256');
+    expect(html).toContain('Findings are automated triage prompts. A person must review each one.');
     expect(html).not.toMatch(/\bCompliant\b/);
     expect(html).not.toMatch(/\bNon-Compliant\b/);
   });

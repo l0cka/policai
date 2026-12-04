@@ -1525,3 +1525,81 @@ time,
   flex-direction: column;
   gap: var(--space-1);
 }
+
+.consent-field {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--type-meta);
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.consent-field input {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  accent-color: var(--primary);
+}
+
+.consent-field a,
+.collection-notice a {
+  text-decoration: underline;
+}
+
+.ws-upgrade-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.legal-document {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+
+.legal-document + .legal-document {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border);
+}
+
+.legal-document h1,
+.legal-document h2,
+.legal-document h3 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.legal-document p,
+.legal-document ul,
+.legal-document ol,
+.legal-document blockquote,
+.legal-document table {
+  margin: 0 0 var(--space-3);
+}
+
+.legal-document ul,
+.legal-document ol {
+  padding-left: 1.4rem;
+}
+
+.legal-document a {
+  text-decoration: underline;
+}
+
+.legal-document table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--type-meta);
+}
+
+.legal-document th,
+.legal-document td {
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
