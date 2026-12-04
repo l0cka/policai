@@ -1,12 +1,15 @@
-import { deflateRawSync } from 'node:zlib';
+import { deflateRawSync, deflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import {
+  MAX_PDF_DOCUMENT_BYTES,
   MAX_REVIEW_DOCUMENT_BYTES,
   detectDocumentFormat,
+  detectUploadedDocumentFormat,
   extractDocumentFromBytes,
   extractDocumentFromText,
   extractDocxBytes,
   extractDocxXmlText,
+  extractUploadedDocument,
   sha256Hex,
   splitIntoParagraphs,
 } from './document-extract';
@@ -231,5 +234,59 @@ describe('document-extract', () => {
     await expect(
       extractDocumentFromBytes({ fileName: 'bomb.docx', bytes: zipBombHeader }),
     ).rejects.toThrow(ValidationError);
+  });
+
+  it('detects and extracts uploaded PDF documents alongside txt, md, and docx', async () => {
+    expect(detectUploadedDocumentFormat('board-policy.pdf')).toBe('pdf');
+    expect(detectUploadedDocumentFormat('upload', 'application/pdf')).toBe('pdf');
+    expect(detectUploadedDocumentFormat('draft.docx')).toBe('docx');
+    expect(detectUploadedDocumentFormat('notes.md')).toBe('md');
+    expect(detectUploadedDocumentFormat('plain.txt')).toBe('txt');
+    expect(() => detectUploadedDocumentFormat('archive.zip', 'application/zip')).toThrow(
+      ValidationError,
+    );
+
+    const streamBody = new Uint8Array(
+      deflateSync(
+        Buffer.from(
+          'BT\n/F1 12 Tf\n72 720 Td\n(Board AI Governance Policy) Tj\n0 -28 Td\n(Human review is mandatory before publishing AI outputs.) Tj\nET\n',
+          'latin1',
+        ),
+      ),
+    );
+    const header = Buffer.from(
+      `%PDF-1.7\n1 0 obj\n<< /Length ${streamBody.byteLength} /Filter /FlateDecode >>\nstream\n`,
+      'latin1',
+    );
+    const footer = Buffer.from('\nendstream\nendobj\n%%EOF\n', 'latin1');
+    const pdfBytes = new Uint8Array(
+      header.byteLength + streamBody.byteLength + footer.byteLength,
+    );
+    pdfBytes.set(header, 0);
+    pdfBytes.set(streamBody, header.byteLength);
+    pdfBytes.set(footer, header.byteLength + streamBody.byteLength);
+
+    const extractedPdf = await extractUploadedDocument({
+      fileName: 'board-policy.pdf',
+      bytes: pdfBytes,
+      mimeType: 'application/pdf',
+    });
+
+    expect(extractedPdf.sourceFormat).toBe('pdf');
+    expect(extractedPdf.paragraphCount).toBe(2);
+    expect(extractedPdf.paragraphs.map((p) => p.text)).toEqual([
+      'Board AI Governance Policy',
+      'Human review is mandatory before publishing AI outputs.',
+    ]);
+    expect(extractedPdf.documentHash).toBe(await sha256Hex(pdfBytes));
+    expect(MAX_PDF_DOCUMENT_BYTES).toBe(2 * 1024 * 1024);
+
+    const txtBytes = new TextEncoder().encode('Line one\n\nLine two');
+    const extractedTxt = await extractUploadedDocument({
+      fileName: 'draft.txt',
+      bytes: txtBytes,
+    });
+    expect(extractedTxt.sourceFormat).toBe('txt');
+    expect(extractedTxt.paragraphCount).toBe(2);
   });
 });

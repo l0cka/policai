@@ -196,13 +196,14 @@ export async function handleReviewCourtRequirement(input: {
   revision?: CourtRequirementRevision;
 }) {
   return audited('review_court_requirement', {}, async () => {
+    const id = input.id.trim();
     const notes = input.notes?.trim();
     if (!notes) throw new Error('Review notes are required');
     const subject = approvalSubject({
       kind: 'court-requirement',
-      id: input.id.trim(),
+      id,
       actionHash: hashActionPayload({
-        id: input.id.trim(),
+        id,
         decision: input.decision,
         notes,
         revision: input.revision ?? null,
@@ -210,7 +211,7 @@ export async function handleReviewCourtRequirement(input: {
     });
     const reviewer = await resolveVerifiedEditorialReviewer(subject, input.reviewer);
     return reviewCourtRequirement({
-      id: input.id,
+      id,
       decision: input.decision,
       reviewer,
       notes,
@@ -394,7 +395,7 @@ export async function handleRecordManualSourceReview(input: {
     });
     const reviewer = await resolveVerifiedEditorialReviewer(subject, input.reviewer);
     return recordManualSourceReview({
-      sourceId: input.sourceId,
+      sourceId,
       status: input.status,
       actor: reviewer,
       notes: input.notes,
@@ -403,8 +404,25 @@ export async function handleRecordManualSourceReview(input: {
   });
 }
 
+function canonicalValue(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => canonicalValue(item));
+  }
+  if (value !== null && typeof value === 'object') {
+    const sorted: Record<string, unknown> = {};
+    for (const key of Object.keys(value as Record<string, unknown>).sort()) {
+      const entry = (value as Record<string, unknown>)[key];
+      if (entry !== undefined) {
+        sorted[key] = canonicalValue(entry);
+      }
+    }
+    return sorted;
+  }
+  return value;
+}
+
 function hashActionPayload(payload: unknown): string {
-  return createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+  return createHash('sha256').update(JSON.stringify(canonicalValue(payload))).digest('hex');
 }
 
 async function resolveVerifiedEditorialReviewer(
@@ -459,7 +477,7 @@ export async function handleVerifyRegisterRecord(input: {
     });
     const reviewer = await resolveVerifiedEditorialReviewer(subject, input.reviewer);
     return verifyRegisterRecord({
-      policyId: input.policyId,
+      policyId,
       actor: reviewer,
       notes: input.notes,
     });

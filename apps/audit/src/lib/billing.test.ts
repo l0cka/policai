@@ -97,6 +97,28 @@ describe('Stripe subscriptions, pack credit hook, and team invites', () => {
     expect(activated).toEqual({ applied: true, orgId: 'org-1' });
     expect(recordedValues[0]).toEqual(['org-1', 'team', 10, 'month', 'cus_team_1', 'sub_team_1']);
 
+    const promoActivated = await applySubscriptionWebhookEvent(query, {
+      type: 'checkout.session.completed',
+      data: {
+        object: {
+          mode: 'subscription',
+          payment_status: 'no_payment_required',
+          customer: 'cus_promo_1',
+          subscription: 'sub_promo_1',
+          metadata: { org_id: 'org-1', plan: 'practitioner', billing_interval: 'month' },
+        },
+      },
+    });
+    expect(promoActivated).toEqual({ applied: true, orgId: 'org-1' });
+    expect(recordedValues[1]).toEqual([
+      'org-1',
+      'practitioner',
+      1,
+      'month',
+      'cus_promo_1',
+      'sub_promo_1',
+    ]);
+
     const deleted = await applySubscriptionWebhookEvent(query, {
       type: 'customer.subscription.deleted',
       data: {
@@ -109,7 +131,7 @@ describe('Stripe subscriptions, pack credit hook, and team invites', () => {
       },
     });
     expect(deleted).toEqual({ applied: true, orgId: 'org-1' });
-    expect(recordedValues[1]?.slice(0, 3)).toEqual(['free', 'canceled', 1]);
+    expect(recordedValues[2]?.slice(0, 3)).toEqual(['free', 'canceled', 1]);
   });
 
   it('ignores unpaid checkout.session.completed and downgrades non-entitled subscription statuses to free', async () => {

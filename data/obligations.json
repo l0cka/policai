@@ -122,5 +122,1224 @@
     "verification": {
       "status": "pending_review"
     }
+  },
+  {
+    "id": "ovic-public-genai-no-personal-info",
+    "policyId": "vic-ovic-public-generative-ai-guidance",
+    "domain": "privacy",
+    "actor": "Victorian Public Sector (VPS) organisations",
+    "modality": "should_not",
+    "action": "Allow staff, contracted service providers, or other personnel to enter personal information into publicly available Generative AI tools.",
+    "conditions": [
+      "Personnel or contracted service providers use publicly available Generative AI tools"
+    ],
+    "exceptions": [],
+    "topics": [
+      "privacy",
+      "generative-ai",
+      "personal-information"
+    ],
+    "source": {
+      "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
+      "contentHash": "f6a64e4609f4d294176e3f169dd9716e12e0ff5039372dc779cfc312d5df276f",
+      "locator": "Personal information and publicly available Generative AI tools",
+      "quote": "VPS organisations should ensure their staff, contracted service providers and other personnel do not enter personal information into publicly available Generative AI tools."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "ovic-public-genai-outputs-as-collection",
+    "policyId": "vic-ovic-public-generative-ai-guidance",
+    "domain": "privacy",
+    "actor": "Victorian Public Sector (VPS) organisations",
+    "modality": "must",
+    "action": "Treat Generative AI outputs that contain personal information as a collection of personal information and handle them in accordance with the Victorian Information Privacy Principles (IPPs).",
+    "conditions": [
+      "A Generative AI tool output contains or reveals personal information, including opinions about individuals"
+    ],
+    "exceptions": [],
+    "topics": [
+      "privacy",
+      "generative-ai",
+      "personal-information"
+    ],
+    "source": {
+      "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
+      "contentHash": "f6a64e4609f4d294176e3f169dd9716e12e0ff5039372dc779cfc312d5df276f",
+      "locator": "Personal information and publicly available Generative AI tools",
+      "quote": "VPS organisations must treat outputs that contain personal information as a collection of personal information, and handle the information in accordance with the IPPs."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "ovic-enterprise-genai-security-risk-assessment",
+    "policyId": "vic-ovic-enterprise-generative-ai-guidance",
+    "domain": "privacy",
+    "actor": "Victorian public sector body heads",
+    "modality": "must",
+    "action": "Assess information security risks to the confidentiality, integrity, and availability of public sector information and systems proposed for an enterprise Generative AI tool and ensure adherence to the Victorian Protective Data Security Standards before implementation.",
+    "conditions": [
+      "Prior to implementing any enterprise Generative AI tool in a VPS organisation"
+    ],
+    "exceptions": [],
+    "topics": [
+      "privacy",
+      "information-security",
+      "risk-assessment"
+    ],
+    "source": {
+      "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
+      "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
+      "locator": "Information security requirements",
+      "quote": "Before VPS organisations implement any enterprise Generative AI tool, the public sector body head must assess the information security risks to the confidentiality, integrity and availability of public sector information and systems proposed to be used by the enterprise Generative AI tool, and ensure adherence to the Victorian Protective Data Security Standards (the Standards)."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "ovic-enterprise-genai-csp-security-evaluation",
+    "policyId": "vic-ovic-enterprise-generative-ai-guidance",
+    "domain": "privacy",
+    "actor": "Victorian Public Sector (VPS) organisations",
+    "modality": "must",
+    "action": "Include an evaluation of contracted service providers (CSPs) relevant to an enterprise Generative AI tool in the organisation security risk assessment.",
+    "conditions": [
+      "Contracted service providers are involved in providing or operating an enterprise Generative AI tool"
+    ],
+    "exceptions": [],
+    "topics": [
+      "privacy",
+      "information-security",
+      "third-party-risk"
+    ],
+    "source": {
+      "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
+      "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
+      "locator": "Information security requirements",
+      "quote": "VPS organisations therefore must ensure their security risk assessment includes an evaluation of CSPs relevant to the enterprise Generative AI tool."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "ovic-enterprise-genai-access-controls",
+    "policyId": "vic-ovic-enterprise-generative-ai-guidance",
+    "domain": "privacy",
+    "actor": "Victorian Public Sector (VPS) organisations",
+    "modality": "should",
+    "action": "Review and update access controls for any organisational platforms integrated with enterprise Generative AI tools to prevent unauthorised access to personal information.",
+    "conditions": [
+      "An enterprise Generative AI tool is integrated with organisational systems holding personal information"
+    ],
+    "exceptions": [],
+    "topics": [
+      "privacy",
+      "access-control",
+      "data-breach-prevention"
+    ],
+    "source": {
+      "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
+      "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
+      "locator": "Security of personal information",
+      "quote": "Organisations should review and update access controls for any platforms integrated with enterprise Generative AI tools."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "ovic-enterprise-genai-privacy-policy-disclosure",
+    "policyId": "vic-ovic-enterprise-generative-ai-guidance",
+    "domain": "privacy",
+    "actor": "Victorian Public Sector (VPS) organisations",
+    "modality": "should",
+    "action": "Clearly state in the organisation privacy policy where personal information is handled by an enterprise Generative AI tool, particularly when outputs inform decisions about individuals.",
+    "conditions": [
+      "Personal information is handled by an enterprise Generative AI tool"
+    ],
+    "exceptions": [],
+    "topics": [
+      "privacy",
+      "transparency",
+      "automated-decision-making"
+    ],
+    "source": {
+      "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
+      "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
+      "locator": "Privacy policies",
+      "quote": "Where personal information is handled by an enterprise Generative AI tool, a VPS organisation’s privacy policy should be clear about this."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "ai-ethics-privacy-protection-and-security",
+    "policyId": "australias-ai-ethics-framework",
+    "domain": "privacy",
+    "actor": "Organisations designing, developing, deploying, or operating AI systems",
+    "modality": "should",
+    "action": "Ensure AI systems respect and uphold privacy rights and data protection and maintain data security throughout the AI lifecycle.",
+    "conditions": [
+      "Voluntary national ethics principle across the AI system lifecycle"
+    ],
+    "exceptions": [],
+    "topics": [
+      "privacy",
+      "data-protection",
+      "security"
+    ],
+    "source": {
+      "url": "https://www.industry.gov.au/publications/australias-ai-ethics-principles",
+      "contentHash": "71b3cd1d51dec114287f2d86344a59d12681a45d698445c19d812f756a9af657",
+      "locator": "Privacy protection and security",
+      "quote": "Throughout their lifecycle, AI systems should respect and uphold privacy rights and data protection, and ensure the security of data."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "asd-ism-2074-ai-usage-policy",
+    "policyId": "asd-blueprint-secure-cloud-ai-usage-policy",
+    "domain": "safety",
+    "actor": "Organisations implementing ASD Information Security Manual (ISM) controls",
+    "modality": "must",
+    "action": "Develop and maintain a general-purpose artificial intelligence usage policy in accordance with ISM control ISM-2074.",
+    "conditions": [
+      "The organisation operates systems under ASD Information Security Manual (ISM) / Blueprint for Secure Cloud controls"
+    ],
+    "exceptions": [],
+    "topics": [
+      "cyber-security",
+      "ai-governance",
+      "usage-policy"
+    ],
+    "source": {
+      "url": "https://blueprint.asd.gov.au/security-and-governance/policies",
+      "contentHash": "26fc80900e29100acc656fb0c54317de37275059c52719743aea5061f51c907e",
+      "locator": "Artificial intelligence usage policy",
+      "quote": "A general-purpose artificial intelligence usage policy is a requirement of ISM control ISM-2074."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "asd-protect-ai-services-security-sensitive-asset",
+    "policyId": "asd-protect-organisations-ai-services-2026",
+    "domain": "safety",
+    "actor": "Australian organisations",
+    "modality": "should",
+    "action": "Treat access to advanced AI services as a security-sensitive asset.",
+    "conditions": [
+      "The organisation uses or provides access to advanced AI services"
+    ],
+    "exceptions": [],
+    "topics": [
+      "cyber-security",
+      "access-control",
+      "ai-services"
+    ],
+    "source": {
+      "url": "https://www.cyber.gov.au/advisory/protect-your-organisations-ai-services",
+      "contentHash": "7b8e211df5ac7c93eb4b1f95cb1f0ad4acd286eaca744a4cddf85039d752b4c2",
+      "locator": "Introduction",
+      "quote": "Organisations should treat access to advanced AI services as a security-sensitive asset."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "asd-frontier-ai-assess-external-exposure",
+    "policyId": "asd-frontier-ai-models-cyber-security-2026",
+    "domain": "safety",
+    "actor": "Australian organisations",
+    "modality": "should",
+    "action": "Assess which systems are exposed to external networks and whether external connectivity is operationally necessary to mitigate frontier AI cyber threats.",
+    "conditions": [
+      "The organisation operates internet-facing or externally exposed systems"
+    ],
+    "exceptions": [],
+    "topics": [
+      "cyber-security",
+      "frontier-ai",
+      "attack-surface"
+    ],
+    "source": {
+      "url": "https://www.cyber.gov.au/blog/frontier-models-and-their-impact-on-cyber-security",
+      "contentHash": "8e0357750e7de57bb00e5783e72162c39298fa834edf8c3c55a992f4f4f6c542",
+      "locator": "Recommendations",
+      "quote": "Organisations should assess which systems are exposed to external networks and whether such connectivity is operationally necessary."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "sa-electoral-115c-ai-ad-disclosure-statement",
+    "policyId": "sa-electoral-ai-generated-advertisements",
+    "domain": "safety",
+    "actor": "Any person distributing electoral advertisements in South Australia",
+    "modality": "must_not",
+    "action": "Distribute, or cause or permit to be distributed, a prescribed artificially generated electoral advertisement unless it contains the required disclosure statement in the prescribed audible or legible form.",
+    "conditions": [
+      "The advertisement is a prescribed artificially generated electoral advertisement under s 115C of the Electoral Act 1985 (SA)"
+    ],
+    "exceptions": [],
+    "topics": [
+      "electoral-integrity",
+      "synthetic-media",
+      "disclosure"
+    ],
+    "source": {
+      "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
+      "contentHash": "84f0b942eebc7f1256cf96fcd82ddd5556d0001f53bdaa38b6a1f860eb112dce",
+      "locator": "Pages 14–15, telecommunications technology",
+      "quote": "A person must not distribute, or cause or permit to be distributed, a prescribed artificially generated electoral advertisement unless the advertisement contains a statement that it is a prescribed artificially generated electoral advertisement"
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "sa-summary-offences-26h-invasive-simulated-depiction",
+    "policyId": "sa-summary-offences-ai-generated-depictions",
+    "domain": "safety",
+    "actor": "Any person in South Australia",
+    "modality": "prohibited",
+    "action": "Distribute an invasive depiction of a simulated person under s 26H(2) of the Summary Offences Act 1953 (SA).",
+    "conditions": [
+      "The material is an invasive depiction of a simulated person"
+    ],
+    "exceptions": [
+      "Written consent of each real person depicted (where effective consent applies)",
+      "Law enforcement personnel and legal practitioners acting in the course of law enforcement or legal proceedings",
+      "Works of artistic merit with no undue emphasis on invasive aspects"
+    ],
+    "topics": [
+      "deepfakes",
+      "online-safety",
+      "criminal-offence"
+    ],
+    "source": {
+      "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
+      "contentHash": "6a503b2e0ce6684bf15635c6ae1804bc3a7383237e97a04f47dce4f6d0150748",
+      "locator": "Pages 3–4, generated depictions",
+      "quote": "A person who distributes an invasive depiction of a simulated person is guilty of an offence."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "sa-summary-offences-26i-threat-distribute-simulated-depiction",
+    "policyId": "sa-summary-offences-ai-generated-depictions",
+    "domain": "safety",
+    "actor": "Any person in South Australia",
+    "modality": "prohibited",
+    "action": "Threaten to distribute an invasive depiction of a simulated person with intent to arouse fear that the threat will be carried out or with reckless indifference to arousing such fear.",
+    "conditions": [
+      "The threat relates to distributing an invasive depiction of a simulated person and is made with intent or reckless indifference to arousing fear"
+    ],
+    "exceptions": [
+      "Written consent of each real person depicted (where effective consent applies)"
+    ],
+    "topics": [
+      "deepfakes",
+      "online-safety",
+      "criminal-offence"
+    ],
+    "source": {
+      "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
+      "contentHash": "6a503b2e0ce6684bf15635c6ae1804bc3a7383237e97a04f47dce4f6d0150748",
+      "locator": "Pages 4–5, generated depictions",
+      "quote": "A person who— - (a) threatens to distribute an invasive depiction of a simulated person; and - (b) intends to arouse a fear that the threat will be, or is likely to be, carried out, or is recklessly indifferent as to whether such a fear is aroused, is guilty of an offence."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "guidance-ai-adoption-statutory-compliance",
+    "policyId": "guidance-for-ai-adoption",
+    "domain": "safety",
+    "actor": "Australian organisations adopting AI",
+    "modality": "must",
+    "action": "Ensure every AI solution complies with applicable consumer, privacy, anti-discrimination, workplace, intellectual property, and sector-specific Australian laws.",
+    "conditions": [
+      "The organisation develops, procures, or operates an AI solution in Australia"
+    ],
+    "exceptions": [],
+    "topics": [
+      "legal-compliance",
+      "ai-governance",
+      "consumer-protection"
+    ],
+    "source": {
+      "url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices",
+      "contentHash": "a23da00b99819014897715988c3a6ab711ffc5be94d52db7dcf80e27cd3c6ba8",
+      "locator": "Show Transcript (part 1)",
+      "quote": "Your AI solution must therefore comply with the full range of consumer privacy, anti-discrimination, workplace, intellectual property, and any other laws that apply to your industry or products."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "guidance-ai-adoption-understand-system-and-harm",
+    "policyId": "guidance-for-ai-adoption",
+    "domain": "safety",
+    "actor": "Australian organisations adopting AI",
+    "modality": "must",
+    "action": "Ensure someone in the organisation understands how the AI system works and how it could cause harm, even where a third party provides the AI system.",
+    "conditions": [
+      "The organisation deploys or uses an AI system, including a third-party provided system"
+    ],
+    "exceptions": [],
+    "topics": [
+      "ai-governance",
+      "risk-management",
+      "third-party-risk"
+    ],
+    "source": {
+      "url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices",
+      "contentHash": "a23da00b99819014897715988c3a6ab711ffc5be94d52db7dcf80e27cd3c6ba8",
+      "locator": "Show Transcript (part 2)",
+      "quote": "This means that you or someone in your organization must understand how the system works and how it could cause harm. This is the case even if a third party provides your AI system."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "ai-ethics-reliability-and-safety",
+    "policyId": "australias-ai-ethics-framework",
+    "domain": "safety",
+    "actor": "Organisations designing, developing, deploying, or operating AI systems",
+    "modality": "should",
+    "action": "Ensure AI systems do not pose unreasonable safety risks, adopt risk-proportionate safety measures, and undergo ongoing monitoring, testing, and risk management.",
+    "conditions": [
+      "Voluntary national ethics principle across the AI system lifecycle"
+    ],
+    "exceptions": [],
+    "topics": [
+      "ai-safety",
+      "testing",
+      "monitoring"
+    ],
+    "source": {
+      "url": "https://www.industry.gov.au/publications/australias-ai-ethics-principles",
+      "contentHash": "71b3cd1d51dec114287f2d86344a59d12681a45d698445c19d812f756a9af657",
+      "locator": "Reliability and safety",
+      "quote": "AI systems should not pose unreasonable safety risks, and should adopt safety measures that are proportionate to the magnitude of potential risks. AI systems should be monitored and tested to ensure they continue to meet their intended purpose, and any identified problems should be addressed with ongoing risk management as appropriate."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "ai-ethics-contestability",
+    "policyId": "australias-ai-ethics-framework",
+    "domain": "safety",
+    "actor": "Organisations deploying or operating AI systems",
+    "modality": "should",
+    "action": "Provide a timely, accessible process allowing people to challenge the use or outcomes of an AI system whenever it significantly impacts a person, community, group, or environment.",
+    "conditions": [
+      "An AI system significantly impacts a person, community, group, or environment"
+    ],
+    "exceptions": [],
+    "topics": [
+      "contestability",
+      "accountability",
+      "human-rights"
+    ],
+    "source": {
+      "url": "https://www.industry.gov.au/publications/australias-ai-ethics-principles",
+      "contentHash": "71b3cd1d51dec114287f2d86344a59d12681a45d698445c19d812f756a9af657",
+      "locator": "Contestability",
+      "quote": "When an AI system significantly impacts a person, community, group or environment, there should be a timely process to allow people to challenge the use or outcomes of the AI system."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "apra-ai-risk-management-oversight",
+    "policyId": "apra-ai-industry-letter-2026",
+    "domain": "sector",
+    "actor": "APRA-regulated entities",
+    "modality": "must",
+    "action": "Ensure appropriate risk management of AI, including setting risk appetite, managing AI-related exposures, and ensuring appropriate oversight and accountability.",
+    "conditions": [
+      "The entity is regulated by APRA and adopts or is exposed to AI systems"
+    ],
+    "exceptions": [],
+    "topics": [
+      "financial-services",
+      "risk-management",
+      "oversight"
+    ],
+    "source": {
+      "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
+      "contentHash": "fe4c092159fc11bdcca4651ab67c3a1ae634c58c99c8c3c2f58c9013a88b309d",
+      "locator": "Summary of common weaknesses and expectations for regulated entities - April 2026",
+      "quote": "APRA requires regulated entities to ensure appropriate risk management of AI, including setting risk appetite, managing AI related exposures, and ensuring appropriate oversight and accountability."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "apra-ai-supply-chain-and-contract-assurance",
+    "policyId": "apra-ai-industry-letter-2026",
+    "domain": "sector",
+    "actor": "APRA-regulated entities",
+    "modality": "should",
+    "action": "Map and maintain visibility over the full AI supply chain (including material third-party and fourth-party dependencies) and maintain contractual and governance arrangements providing transparency, auditability, and assurance.",
+    "conditions": [
+      "The entity uses third-party or embedded AI services or models"
+    ],
+    "exceptions": [],
+    "topics": [
+      "financial-services",
+      "third-party-risk",
+      "supply-chain"
+    ],
+    "source": {
+      "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
+      "contentHash": "fe4c092159fc11bdcca4651ab67c3a1ae634c58c99c8c3c2f58c9013a88b309d",
+      "locator": "Supplier risk management is in place, but supplier concentration and opacity present challenges",
+      "quote": "APRA expects entities to manage supplier risks, this would include, at a minimum: - mapping and maintain visibility over the full AI supply chain, including material, third‑party and fourth‑party dependencies; - contractual and governance arrangements which provide sufficient transparency, auditability and assurance over AI services."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "apra-ai-lifecycle-security-assessment-monitoring",
+    "policyId": "apra-ai-industry-letter-2026",
+    "domain": "sector",
+    "actor": "APRA-regulated entities",
+    "modality": "should",
+    "action": "Conduct comprehensive risk and information security assessments prior to AI deployment and maintain continuous monitoring proportionate to use case criticality, including model purpose, limitations, explainability, and customer impacts.",
+    "conditions": [
+      "The entity deploys and operates dynamic AI solutions across their lifecycle"
+    ],
+    "exceptions": [],
+    "topics": [
+      "financial-services",
+      "monitoring",
+      "information-security"
+    ],
+    "source": {
+      "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
+      "contentHash": "fe4c092159fc11bdcca4651ab67c3a1ae634c58c99c8c3c2f58c9013a88b309d",
+      "locator": "Traditional change management and assurance is in place but is not sufficient for dynamic AI solutions",
+      "quote": "conducting comprehensive risk and information security assessments prior to deployment and throughout the lifecycle. Monitoring should be continuous and proportionate to the criticality of the use case, including consideration of model purpose, limitations, explainability and potential customer impacts."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "asic-apra-frontier-ai-tested-resilience",
+    "policyId": "asic-apra-resilience-at-frontier-ai-speed-2026",
+    "domain": "sector",
+    "actor": "APRA- and ASIC-regulated financial entities",
+    "modality": "should",
+    "action": "Lift operational and cyber resilience and demonstrate that key decisions, escalation pathways, recovery arrangements, assurance activities, and governance processes can operate at the speed required by emerging frontier AI threats.",
+    "conditions": [
+      "The entity operates in the Australian financial system subject to APRA or ASIC supervision"
+    ],
+    "exceptions": [],
+    "topics": [
+      "financial-services",
+      "operational-resilience",
+      "frontier-ai"
+    ],
+    "source": {
+      "url": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+      "contentHash": "9b8658e9da9dbd16cf52e92b1f8765ec1783a2f3046f812e11032594b25b4bd7",
+      "locator": "Page 3, From awareness to action – what entities should do next",
+      "quote": "As set out in APRA’s and ASIC’s letters, the regulators expect entities to take action now to lift their resilience and to demonstrate that key decisions, escalation pathways, recovery arrangements, assurance activities and governance processes can operate at the speed required by emerging frontier AI threats."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "asic-mir-ai-trading-gatekeeper-controls",
+    "policyId": "asic-market-integrity-rules-ai-trading-2026",
+    "domain": "sector",
+    "actor": "Securities and futures market participants",
+    "modality": "must",
+    "action": "Maintain gatekeeper controls to test, monitor, and govern automated and AI-enabled trading systems and algorithms under the amended ASIC Market Integrity Rules.",
+    "conditions": [
+      "The participant operates automated or AI-enabled trading systems on Australian securities or futures markets (taking effect after the 18-month transition period in 2028)"
+    ],
+    "exceptions": [],
+    "topics": [
+      "financial-markets",
+      "algorithmic-trading",
+      "testing"
+    ],
+    "source": {
+      "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
+      "contentHash": "e7fa9e82e71022e776f0cbd92addc28d668d64b7d85223724c520e7b4f225dd6",
+      "locator": "Section 1",
+      "quote": "The reforms bolster important gatekeeper controls requiring participants to test, monitor and govern trading systems and algorithms as markets evolve and the adoption of AI increases."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "corporations-act-s180-director-ai-governance",
+    "policyId": "guidance-for-ai-adoption",
+    "domain": "sector",
+    "actor": "Company directors in Australia",
+    "modality": "must",
+    "action": "Exercise care and diligence under section 180 of the Corporations Act, including ensuring adequate governance systems exist to manage risks created by the company AI systems.",
+    "conditions": [
+      "The individual is a company director of an Australian corporation using AI systems"
+    ],
+    "exceptions": [],
+    "topics": [
+      "corporate-governance",
+      "directors-duties",
+      "risk-management"
+    ],
+    "source": {
+      "url": "https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices",
+      "contentHash": "a23da00b99819014897715988c3a6ab711ffc5be94d52db7dcf80e27cd3c6ba8",
+      "locator": "Show Transcript (part 1)",
+      "quote": "Moreover, if you are a company director, you personally have a duty under section 180 of the Corporations Act that requires you to act with care and diligence. This includes ensuring that adequate governance systems exist to manage the risks created by your AI systems."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "data-centres-protect-sensitive-data-and-access",
+    "policyId": "expectations-data-centres-ai-infrastructure-2026",
+    "domain": "sector",
+    "actor": "Data centre and large-scale AI compute operators in Australia",
+    "modality": "should",
+    "action": "Protect sensitive and personal data, prepare for threats and disruptions, and limit physical and digital access to data centres to those with a right to it.",
+    "conditions": [
+      "New or expanded co-location sites, hyperscale operations, or large-scale AI compute centres in Australia"
+    ],
+    "exceptions": [
+      "Small-scale edge or on-site enterprise data centres"
+    ],
+    "topics": [
+      "ai-infrastructure",
+      "data-sovereignty",
+      "physical-and-cyber-security"
+    ],
+    "source": {
+      "url": "https://www.industry.gov.au/publications/expectations-data-centres-and-ai-infrastructure-developers",
+      "contentHash": "e0824e047206520d2d599b82002a0745b90bb1c2948d794d03ce44a29ce7bb82",
+      "locator": "Expectation 1 – Prioritising Australia’s national interest",
+      "quote": "They should protect sensitive and personal data, prepare for threats and disruptions, and limit physical and digital access to their data centres to those with a right to it."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "schools-framework-student-data-protection",
+    "policyId": "australian-framework-generative-ai-in-schools",
+    "domain": "sector",
+    "actor": "Australian schools and education providers using generative AI",
+    "modality": "prohibited",
+    "action": "Sell student data or collect, retain, or distribute student data unnecessarily when using generative AI tools in schools.",
+    "conditions": [
+      "Generative AI tools are used in Australian school environments"
+    ],
+    "exceptions": [],
+    "topics": [
+      "education",
+      "student-privacy",
+      "data-protection"
+    ],
+    "source": {
+      "url": "https://www.education.gov.au/schooling/resources/australian-framework-generative-artificial-intelligence-ai-schools",
+      "contentHash": "8575f43af1c06544006434e299219185c58aa35192a0ce7eddcc55574fda7fb3",
+      "locator": "Australian Framework for Generative Artificial Intelligence in Schools",
+      "quote": "Privacy and data protection: generative AI tools are used in ways that respect and uphold privacy and data rights, comply with Australian law, and avoid the unnecessary collection, limit the retention, prevent further distribution, and prohibit the sale of student data."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "nesa-stage-6-assessments-reflect-student-work",
+    "policyId": "nsw-nesa-stage-6-take-home-assessment-ai-rules",
+    "domain": "sector",
+    "actor": "NSW schools delivering Stage 6 courses",
+    "modality": "must",
+    "action": "Design formal assessment tasks so that marks reflect the student own knowledge, skills, and understanding, and must not reflect the student use of generative AI.",
+    "conditions": [
+      "Formal school-based Stage 6 assessment tasks in NSW from Term 4 2026"
+    ],
+    "exceptions": [],
+    "topics": [
+      "education",
+      "academic-integrity",
+      "assessment"
+    ],
+    "source": {
+      "url": "https://www.nsw.gov.au/education-and-training/nesa/news/all/new-take-home-assessment-rules",
+      "contentHash": "fae8545d8ca4d6d2681af71387d214a2424fab03d56b764a306744331094a61a",
+      "locator": "Design tasks so they reflect the student’s own work",
+      "quote": "Schools must design formal assessment tasks so that marks reflect the student’s own knowledge, skills and understanding. Marks must not reflect a student’s use of generative AI."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "nesa-stage-6-no-sole-reliance-ai-detectors",
+    "policyId": "nsw-nesa-stage-6-take-home-assessment-ai-rules",
+    "domain": "sector",
+    "actor": "NSW schools delivering Stage 6 courses",
+    "modality": "should_not",
+    "action": "Rely on AI detection tools as the main safeguard against malpractice or as sole proof of AI use or malpractice.",
+    "conditions": [
+      "Managing malpractice in NSW Stage 6 school-based assessments"
+    ],
+    "exceptions": [],
+    "topics": [
+      "education",
+      "academic-integrity",
+      "ai-detection"
+    ],
+    "source": {
+      "url": "https://www.nsw.gov.au/education-and-training/nesa/news/all/new-take-home-assessment-rules",
+      "contentHash": "fae8545d8ca4d6d2681af71387d214a2424fab03d56b764a306744331094a61a",
+      "locator": "Do not rely on AI detection software",
+      "quote": "Schools should not rely on AI detection tools as the main safeguard against malpractice. If used at all, detection software should be treated as only one input for teacher professional review, not as sole proof of AI use or malpractice."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "dta-ai-policy-v2-mandatory-requirements",
+    "policyId": "policy-responsible-use-ai-government-v2",
+    "domain": "government",
+    "actor": "Non-corporate Commonwealth departments and agencies",
+    "modality": "must",
+    "action": "Meet mandatory requirements for accountable officials, transparency statements, strategic AI adoption, operationalising responsible AI, AI use case accountability, internal use case registers, staff training on AI, and AI use case impact assessment.",
+    "conditions": [
+      "The body is a non-corporate Commonwealth entity under the PGPA Act"
+    ],
+    "exceptions": [
+      "Specified exceptions under the Policy for the Responsible Use of AI in Government v2"
+    ],
+    "topics": [
+      "government-ai",
+      "accountability",
+      "use-case-register"
+    ],
+    "source": {
+      "url": "https://www.digital.gov.au/ai/ai-in-government-policy",
+      "contentHash": "f17696ba41d95b102e214ea9eccafa33ad3f2a469b8b4132bc7349efdf2635d4",
+      "locator": "Need to know",
+      "quote": "Departments and agencies must meet the mandatory requirements for: - accountable official(s) - transparency statements - developing a strategic approach to AI adoption - operationalising the responsible use of AI - AI use case accountability - internal use case registers - staff training on AI - AI use case impact assessment"
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "aps-recruitment-ai-candidate-principles-notice",
+    "policyId": "ai-in-recruitment",
+    "domain": "government",
+    "actor": "Australian Public Service (APS) agencies conducting recruitment",
+    "modality": "must",
+    "action": "Link to or provide a copy of the Principles for candidate use of AI in recruitment (or agency-specific principles) in the candidate pack or recruitment advertisement.",
+    "conditions": [
+      "An APS agency advertises or conducts a recruitment process"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "recruitment",
+      "transparency"
+    ],
+    "source": {
+      "url": "https://www.apsc.gov.au/working-aps/hr-practitioners/recruitment-aps/ai-recruitment",
+      "contentHash": "4f0eaca36c21d2aae60fe50a40069b3760c115c53f0d837a68deef41395dc7e6",
+      "locator": "Page 2, Set Clear Expectations",
+      "quote": "Agencies must either: - - link to, or provide a copy of the Principles for candidate use of AI in recruitment, either in the candidate pack or agency recruitment system advertisement, or - - where agencies have developed their own principles, link or provide a copy of their agency specific principles."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "afp-ai-human-control-and-oversight",
+    "policyId": "afp-ai-strategy-2026-28",
+    "domain": "government",
+    "actor": "Australian Federal Police (AFP) members",
+    "modality": "must",
+    "action": "Retain human control over decisions where rights, freedoms, or public safety are at stake and embed human oversight with clear escalation and accountability pathways in all AI-supported processes.",
+    "conditions": [
+      "AI tools are used to support AFP policing or operational processes"
+    ],
+    "exceptions": [],
+    "topics": [
+      "law-enforcement",
+      "human-oversight",
+      "accountability"
+    ],
+    "source": {
+      "url": "https://www.afp.gov.au/news-centre/publications/artificial-intelligence-strategy-2026-28",
+      "contentHash": "2901c59ea817b7a28a7e02852e7118b606bb76c1702011dba292225420e77c98",
+      "locator": "Page 16, OFFICIAL",
+      "quote": "AFP members must retain control over decisions, especially where rights, freedoms or public safety are at stake. Human oversight must be embedded in all AI-supported processes, with clear escalation and accountability pathways."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "national-assurance-framework-avoid-overreliance",
+    "policyId": "national-framework-assurance-ai-government",
+    "domain": "government",
+    "actor": "Australian federal, state, and territory governments",
+    "modality": "must",
+    "action": "Remain responsible for all outputs generated by AI systems and ensure incorrect outputs are flagged and addressed.",
+    "conditions": [
+      "A government agency uses AI systems to generate outputs or support service delivery"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "accountability",
+      "human-oversight"
+    ],
+    "source": {
+      "url": "https://www.finance.gov.au/government/public-data/data-and-digital-ministers-meeting/national-framework-assurance-artificial-intelligence-government",
+      "contentHash": "4b3a35e9e6480e15584c53d9637e91a7ca1a510670416fd4ce3d4754d5eaa100",
+      "locator": "Page 28, 8.4. Avoid overreliance",
+      "quote": "Governments remain responsible for all outputs generated by AI systems and must ensure incorrect outputs are flagged and addressed."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "nsw-ai-operational-policy-mandatory-governance",
+    "policyId": "nsw-ai-operational-policy",
+    "domain": "government",
+    "actor": "NSW Government agencies",
+    "modality": "must",
+    "action": "Appoint an accountable official to coordinate with NSW GovAI, register all AI use cases in the AIAF Platform, apply the AIAF where required, and refer high-risk and critical-risk use cases to the AI Review Committee.",
+    "conditions": [
+      "The agency is a NSW Government agency using, designing, developing, deploying, or implementing AI systems"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "use-case-register",
+      "risk-assessment"
+    ],
+    "source": {
+      "url": "https://www.digital.nsw.gov.au/policy/artificial-intelligence/ai-strategy-and-operational-policy/nsw-ai-operational-policy",
+      "contentHash": "ab6aac49fdfd29bbe3b7f6a365501c0d79824a7a763344c082fc4ab8cc6d4475",
+      "locator": "Agencies",
+      "quote": "Agencies must follow the mandatory requirements in the policy, including to: - Adhere to Australia’s AI Ethics Principles when using, designing, developing, deploying and implementing AI systems. Agencies should use AI in ways that benefit individuals, society and the environment. - Appoint an accountable official to oversee the policy’s implementation and act as a point of coordination with NSW GovAI. - Establish governance and assurance of AI use using existing functions where possible. - Ensure that all AI use cases are registered in the AI Assessment Framework Platform and maintain accurate and complete records through the AI system lifecycle. - Apply the AI Assessment Framework to an AI use case where the registration process determines an assessment is required. - Refer high-risk and critical-risk AI use cases to the AI Review Committee for advice on risk mitigation."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "nsw-aiaf-high-critical-risk-review-committee",
+    "policyId": "nsw-artificial-intelligence-assessment-framework",
+    "domain": "government",
+    "actor": "NSW Government agencies",
+    "modality": "must",
+    "action": "Submit completed AI self-assessments to the NSW AI Review Committee whenever the assessed risk rating is high or critical.",
+    "conditions": [
+      "An agency completes an AIAF self-assessment resulting in a high or critical risk rating"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "risk-assessment",
+      "review-committee"
+    ],
+    "source": {
+      "url": "https://www.digital.nsw.gov.au/policy/artificial-intelligence/ai-governance-assurance-and-frameworks/nsw-ai-assessment-framework",
+      "contentHash": "e91bf00aad4e907f07302c07f7d657ca938df70a64b60cfdf68d4583cf1b3cdd",
+      "locator": "When to submit your project to the AI Review Committee",
+      "quote": "Agencies are required to submit their completed AI self-assessment to the AI Review Committee if the resulting risk is high or critical."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "qld-faira-lifecycle-monitoring",
+    "policyId": "queensland-foundational-ai-risk-assessment-guideline",
+    "domain": "government",
+    "actor": "Queensland Government agencies",
+    "modality": "must",
+    "action": "Implement monitoring, feedback, and evaluation mechanisms to enhance Foundational AI Risk Assessments (FAIRA) across the AI lifecycle.",
+    "conditions": [
+      "An agency deploys or manages an IT solution meeting the Queensland Government definition of AI"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "risk-assessment",
+      "monitoring"
+    ],
+    "source": {
+      "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/foundational-artificial-intelligence-risk-assessment-guideline",
+      "contentHash": "de40b17f5916ff8369ca0e4c1e13db5259ce95ede4aef31db45435f1af78a961",
+      "locator": "When to use FAIRA",
+      "quote": "Monitoring, feedback and evaluation mechanisms must be implemented to enhance risk assessments across the AI lifecycle."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "sa-ai-ethics-aboriginal-impact-consultation",
+    "policyId": "sa-artificial-intelligence-ethics-policy",
+    "domain": "government",
+    "actor": "South Australian Government agencies",
+    "modality": "must",
+    "action": "Assess and consider the risk of negative bias and consult with Aboriginal and Torres Strait Islander peoples where AI is used in circumstances that may impact them.",
+    "conditions": [
+      "Artificial intelligence is used in circumstances that may impact Aboriginal and Torres Strait Islander peoples"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "fairness",
+      "indigenous-consultation"
+    ],
+    "source": {
+      "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+      "contentHash": "03b6ff4249d686e98f4d09766eab493dabf4f02c88c596380119756f276e8a6f",
+      "locator": "Page 2, Artificial Intelligence Ethics Policy",
+      "quote": "As this policy presents general guidance only, where artificial intelligence is used in circumstances that may impact Aboriginal and Torres Strait Islander peoples, agencies must assess and consider the risk of negative bias and consult with Aboriginal and Torres Strait Islander peoples."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "sa-genai-guideline-accountability-verification",
+    "policyId": "sa-guideline-use-of-generative-ai-and-llm-tools",
+    "domain": "government",
+    "actor": "South Australian Government agencies",
+    "modality": "must",
+    "action": "Remain accountable for the accuracy of all sources, including AI-generated outputs, and research and verify sources before relying on them in government work.",
+    "conditions": [
+      "Agency staff use Generative AI or LLM tools to produce or inform government work"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "verification",
+      "accountability"
+    ],
+    "source": {
+      "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
+      "contentHash": "61d74ef98a688b9a67bd1eabfec6b40c29cdd8576ec8b04d04c32f998a1fcc6c",
+      "locator": "Pages 4–5, Guideline detail",
+      "quote": "Agencies must remain accountable for the accuracy of all sources, including AI generated outputs, and should research and verify sources as required before they are used in their work."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "wa-ai-assurance-self-assessment-mandatory",
+    "policyId": "wa-ai-governance-toolkit",
+    "domain": "government",
+    "actor": "Western Australian public sector entities",
+    "modality": "must",
+    "action": "Complete the WA Government AI Assurance Framework self-assessment for any system or project driven by AI or automated decision-making.",
+    "conditions": [
+      "The entity develops, procures, or operates a system or project driven by AI or automated decision-making"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "risk-assessment",
+      "assurance"
+    ],
+    "source": {
+      "url": "https://www.wa.gov.au/organisation/department-of-the-premier-and-cabinet/office-of-digital-government/artificial-intelligence-governance-toolkit-wa-public-sector-entities",
+      "contentHash": "14146211a95e393485b21f61711c0ae58c9c6f7c617f2e4ae6af855c43202e57",
+      "locator": "How does the WA Government govern AI?",
+      "quote": "Entities must use the self-assessment for any system or project that is driven by AI or automated decision making."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "act-ai-policy-assurance-self-assessment-aiag-review",
+    "policyId": "act-ai-policy",
+    "domain": "government",
+    "actor": "ACT Government directorates",
+    "modality": "must",
+    "action": "Manage AI risk using the ACT AI Assurance Framework self-assessment tool and submit completed self-assessments to the ACT AI Advisory Group (AIAG) for contestability review.",
+    "conditions": [
+      "The directorate undertakes an in-scope AI initiative under the ACT Government AI Policy"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "risk-assessment",
+      "assurance"
+    ],
+    "source": {
+      "url": "https://www.act.gov.au/open/act-government-artificial-intelligence-policy",
+      "contentHash": "3bdbd8db21249763b2b6668f1d03b6bdb5ccadc8a17925bd1223a262c4622b76",
+      "locator": "Page 13, AI Assurance Framework",
+      "quote": "Directorates must manage AI risk through use of the assurance self- assessment tool. Completed self-assessments must be submitted to the AIAG for contestability review."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
+  },
+  {
+    "id": "nt-ai-assurance-bias-safeguards",
+    "policyId": "nt-artificial-intelligence-assurance-framework",
+    "domain": "government",
+    "actor": "Northern Territory Government agencies and government owned corporations",
+    "modality": "must",
+    "action": "Proactively and continuously manage AI systems to identify, mitigate, and include safeguards against data bias and prevent unjust outcomes.",
+    "conditions": [
+      "NT Government agencies or government owned corporations design, build, or use AI-enabled systems"
+    ],
+    "exceptions": [],
+    "topics": [
+      "government-ai",
+      "fairness",
+      "bias-mitigation"
+    ],
+    "source": {
+      "url": "https://dcdd.nt.gov.au/publications/artificial-intelligence-assurance-framework",
+      "contentHash": "4815d228196159377db31c72d06bbb513aadcf79b8a9caacb02a5fdeae349730",
+      "locator": "AI ethics principles for responsible use",
+      "quote": "Use of AI systems must be proactively and continuously managed to identify, mitigate and include safeguards against bias, preventing the risk of data bias, or creating or perpetuating unjust outcomes."
+    },
+    "extraction": {
+      "method": "manual",
+      "extractedAt": "2026-12-04T04:00:00.000Z",
+      "extractedBy": "Antigravity (agent)"
+    },
+    "verification": {
+      "status": "pending_review"
+    }
   }
 ]

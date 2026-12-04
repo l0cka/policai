@@ -27,6 +27,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {
     label: 'Collections',
     links: [
+      { href: '/guides', label: 'Guides' },
       { href: '/legislation', label: 'Legislation' },
       { href: '/courts', label: 'Courts' },
       { href: '/analysis', label: 'Analysis' },

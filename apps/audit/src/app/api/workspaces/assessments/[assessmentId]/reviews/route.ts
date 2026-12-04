@@ -11,10 +11,14 @@ import { assertOrgRole } from '@/lib/auth';
 import { selectPackScope } from '@/lib/catalog';
 import { withDb, withDbTransaction } from '@/lib/db';
 import {
-  extractDocumentFromBytes,
   extractDocumentFromText,
+  extractUploadedDocument,
 } from '@/lib/document-extract';
 import { ValidationError } from '@/lib/errors';
+import {
+  queryPrivateSemanticClauses,
+  resolveCloudflareSemanticEnv,
+} from '@/lib/private-semantic-search';
 import type { RateLimitBinding } from '@/lib/rate-limit';
 import { buildClauseSearchQueries, reviewDocument } from '@/lib/review-engine';
 import {
@@ -40,7 +44,6 @@ interface AuditRateLimitEnv {
   RATE_LIMIT_AUDIT_API?: RateLimitBinding;
 }
 
-const DEFAULT_CLAUSE_SEARCH_URL = 'https://policai.org/api/search/clauses';
 const CLAUSE_SEARCH_TIMEOUT_MS = 4000;
 
 function clientRateKey(ip: string): string {
@@ -107,123 +110,27 @@ function isFileLike(value: unknown): value is File {
   );
 }
 
-function normalizeClauseHit(raw: unknown): ClauseSearchHit | null {
-  if (!raw || typeof raw !== 'object') return null;
-  const record = raw as Record<string, unknown>;
-  const chunkId = typeof record.chunkId === 'string' ? record.chunkId.trim() : '';
-  const policyId = typeof record.policyId === 'string' ? record.policyId.trim() : '';
-  const locator = typeof record.locator === 'string' ? record.locator.trim() : '';
-  const excerpt = typeof record.excerpt === 'string' ? record.excerpt.trim() : '';
-  const text = typeof record.text === 'string' ? record.text.trim() : undefined;
-  if (!chunkId || !policyId || !locator || (!excerpt && !text)) {
-    return null;
-  }
-
-  return {
-    chunkId,
-    policyId,
-    policyTitle:
-      typeof record.policyTitle === 'string' && record.policyTitle.trim()
-        ? record.policyTitle.trim()
-        : policyId,
-    jurisdiction: typeof record.jurisdiction === 'string' ? record.jurisdiction : undefined,
-    policyType: typeof record.policyType === 'string' ? record.policyType : undefined,
-    legalForce:
-      typeof record.legalForce === 'string' || record.legalForce === null
-        ? record.legalForce
-        : undefined,
-    locator,
-    anchorSlug: typeof record.anchorSlug === 'string' ? record.anchorSlug : undefined,
-    headingPath: Array.isArray(record.headingPath)
-      ? record.headingPath.filter((item): item is string => typeof item === 'string')
-      : undefined,
-    clauseKind: typeof record.clauseKind === 'string' ? record.clauseKind : undefined,
-    excerpt: excerpt || text || '',
-    text,
-    citation: typeof record.citation === 'string' ? record.citation : undefined,
-    sourceUrl: typeof record.sourceUrl === 'string' ? record.sourceUrl : '',
-    sourceContentHash:
-      typeof record.sourceContentHash === 'string' ? record.sourceContentHash : '',
-    chunkHash: typeof record.chunkHash === 'string' ? record.chunkHash : undefined,
-    score: typeof record.score === 'number' && Number.isFinite(record.score) ? record.score : 0,
-  };
-}
-
-async function fetchSemanticClauseHits(
+async function fetchPrivateSemanticClauseHits(
   queries: readonly string[],
   policyIds: readonly string[],
 ): Promise<{ hits: ClauseSearchHit[]; searchMode: ReviewSearchMode }> {
-  if (queries.length === 0) {
+  if (queries.length === 0 || policyIds.length === 0) {
     return { hits: [], searchMode: 'lexical' };
   }
-
-  const baseUrl = process.env.POLICAI_CLAUSE_SEARCH_URL?.trim() || DEFAULT_CLAUSE_SEARCH_URL;
-  const scopedPolicyIds = policyIds.slice(0, 120);
-
-  const outcomes = await Promise.allSettled(
-    queries.map(async (queryText) => {
-      const response = await fetch(baseUrl, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          q: queryText,
-          ...(scopedPolicyIds.length > 0 ? { policyIds: scopedPolicyIds } : {}),
-          limit: 8,
-        }),
-        signal: AbortSignal.timeout(CLAUSE_SEARCH_TIMEOUT_MS),
-      });
-      if (!response.ok) {
-        return { mode: null as string | null, hits: [] as ClauseSearchHit[] };
-      }
-
-      const payload = (await response.json()) as {
-        mode?: unknown;
-        data?: unknown;
-        results?: unknown;
-      };
-      const rawItems = Array.isArray(payload.data)
-        ? payload.data
-        : Array.isArray(payload.results)
-          ? payload.results
-          : [];
-      const hits: ClauseSearchHit[] = [];
-      for (const item of rawItems) {
-        const normalized = normalizeClauseHit(item);
-        if (normalized) hits.push(normalized);
-      }
-      return {
-        mode: typeof payload.mode === 'string' ? payload.mode : null,
-        hits,
-      };
-    }),
-  );
-
-  const hitsByChunkId = new Map<string, ClauseSearchHit>();
-  let sawHybrid = false;
-  let sawAnyMode = false;
-
-  for (const outcome of outcomes) {
-    if (outcome.status !== 'fulfilled') continue;
-    if (outcome.value.mode) {
-      sawAnyMode = true;
-      if (outcome.value.mode === 'hybrid') sawHybrid = true;
-    }
-    for (const hit of outcome.value.hits) {
-      const existing = hitsByChunkId.get(hit.chunkId);
-      if (!existing || hit.score > existing.score) {
-        hitsByChunkId.set(hit.chunkId, hit);
-      }
-    }
+  const semanticEnv = await resolveCloudflareSemanticEnv();
+  if (!semanticEnv) {
+    return { hits: [], searchMode: 'lexical' };
   }
-
-  const hits = Array.from(hitsByChunkId.values()).sort((a, b) => b.score - a.score);
-  const searchMode: ReviewSearchMode =
-    hits.length === 0 ? 'lexical' : sawHybrid || !sawAnyMode ? 'hybrid' : 'lexical';
-
-  return { hits, searchMode };
+  const hits = await queryPrivateSemanticClauses({
+    queries,
+    allowedPolicyIds: policyIds,
+    env: semanticEnv,
+    timeoutMs: CLAUSE_SEARCH_TIMEOUT_MS,
+  });
+  return {
+    hits,
+    searchMode: hits.length > 0 ? 'hybrid' : 'lexical',
+  };
 }
 
 async function parseReviewRequest(request: Request): Promise<{
@@ -271,7 +178,7 @@ async function parseReviewRequest(request: Request): Promise<{
   let extracted: ExtractedDocument;
   if (isFileLike(uploaded) && (uploaded.size > 0 || content.trim().length === 0)) {
     const bytes = new Uint8Array(await uploaded.arrayBuffer());
-    extracted = await extractDocumentFromBytes({
+    extracted = await extractUploadedDocument({
       fileName: uploaded.name || filename || title || 'document.txt',
       bytes,
       mimeType: uploaded.type,
@@ -378,7 +285,7 @@ export async function POST(
     );
 
     const queries = buildClauseSearchQueries(parsed.extracted.paragraphs, 3);
-    const clauseSearch = await fetchSemanticClauseHits(
+    const clauseSearch = await fetchPrivateSemanticClauseHits(
       queries,
       scoped.policies.map((policy) => policy.id),
     );

@@ -9,6 +9,7 @@ const state = vi.hoisted(() => ({
   session: null as SessionContext | null,
   dbRun: null as null | ((fn: (query: DbQuery) => unknown) => unknown),
   limiter: null as RateLimitBinding | null,
+  semanticEnv: null as Record<string, unknown> | null,
 }));
 
 vi.mock('@/lib/db', () => ({
@@ -24,6 +25,7 @@ vi.mock('@opennextjs/cloudflare', () => ({
   getCloudflareContext: () => ({
     env: {
       RATE_LIMIT_AUDIT_API: state.limiter ?? undefined,
+      ...(state.semanticEnv ?? {}),
     },
   }),
 }));
@@ -346,12 +348,12 @@ describe('document review & custom rules API routes', () => {
     }
 
     const unsupportedForm = new FormData();
-    unsupportedForm.set('title', 'Invalid PDF');
+    unsupportedForm.set('title', 'Unsupported Image');
     unsupportedForm.set('documentType', 'internal_policy');
     unsupportedForm.set(
       'file',
-      new File([new TextEncoder().encode('%PDF-1.7')], 'policy.pdf', {
-        type: 'application/pdf',
+      new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], 'diagram.png', {
+        type: 'image/png',
       }),
     );
     const unsupportedRes = await postReview(
@@ -367,6 +369,29 @@ describe('document review & custom rules API routes', () => {
     );
     expect(unsupportedRes.status).toBe(400);
     expect((await unsupportedRes.json()).error).toMatch(/Unsupported document format/i);
+
+    const emptyPdfForm = new FormData();
+    emptyPdfForm.set('title', 'Scanned PDF');
+    emptyPdfForm.set('documentType', 'internal_policy');
+    emptyPdfForm.set(
+      'file',
+      new File([new TextEncoder().encode('%PDF-1.7')], 'scanned.pdf', {
+        type: 'application/pdf',
+      }),
+    );
+    const emptyPdfRes = await postReview(
+      new Request(
+        `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/reviews`,
+        {
+          method: 'POST',
+          headers: { origin: 'https://audit.policai.org' },
+          body: emptyPdfForm,
+        },
+      ),
+      params({ assessmentId: ASSESSMENT_ID }),
+    );
+    expect(emptyPdfRes.status).toBe(400);
+    expect((await emptyPdfRes.json()).error).toMatch(/No selectable text/i);
 
     const oversizedForm = new FormData();
     oversizedForm.set('title', 'Too big');
@@ -657,32 +682,52 @@ describe('document review & custom rules API routes', () => {
     expect(seenOrgIds.every(Boolean)).toBe(true);
   });
 
-  it('creates a hybrid review from JSON, lists reviews, and routes a finding to the Gap Register', async () => {
-    fetchSpy.mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          success: true,
-          mode: 'hybrid',
-          total: 1,
-          data: [
+  it('creates a hybrid review from JSON using private Cloudflare bindings with zero outbound HTTP, lists reviews, and routes a finding to the Gap Register', async () => {
+    state.semanticEnv = {
+      AI: {
+        run: async (_model: string, inputs: { text: string[] }) => ({
+          data: inputs.text.map(() => [0.5, 0.5, 0.5]),
+        }),
+      },
+      VECTORIZE_CHUNKS: {
+        query: async () => ({
+          matches: [
             {
-              chunkId: 'chunk-nsw-15',
-              policyId: 'nsw-sc-gen-23',
-              policyTitle: 'Supreme Court of NSW Practice Note SC Gen 23',
-              locator: 'Paragraph 15',
-              headingPath: ['Disclosure of AI use'],
-              clauseKind: 'obligation',
-              excerpt:
-                'Legal practitioners must disclose the use of generative AI in written submissions where ordered.',
-              sourceUrl: 'https://supremecourt.nsw.gov.au/sc-gen-23',
-              sourceContentHash: 'a'.repeat(64),
+              id: 'chunk-nsw-15',
               score: 0.91,
+              metadata: { policyId: 'nsw-sc-gen-23', locator: 'Paragraph 15' },
             },
           ],
         }),
-        { status: 200, headers: { 'content-type': 'application/json' } },
-      ),
-    );
+      },
+      CORPUS_R2: {
+        get: async (key: string) =>
+          key === 'chunks/v1/nsw-sc-gen-23.json'
+            ? {
+                text: async () =>
+                  JSON.stringify({
+                    policyId: 'nsw-sc-gen-23',
+                    policyTitle: 'Supreme Court of NSW Practice Note SC Gen 23',
+                    sourceUrl: 'https://supremecourt.nsw.gov.au/sc-gen-23',
+                    sourceContentHash: 'a'.repeat(64),
+                    chunks: [
+                      {
+                        id: 'chunk-nsw-15',
+                        policyId: 'nsw-sc-gen-23',
+                        locator: 'Paragraph 15',
+                        headingPath: ['Disclosure of AI use'],
+                        clauseKind: 'obligation',
+                        excerpt:
+                          'Legal practitioners must disclose the use of generative AI in written submissions where ordered.',
+                        sourceUrl: 'https://supremecourt.nsw.gov.au/sc-gen-23',
+                        sourceContentHash: 'a'.repeat(64),
+                      },
+                    ],
+                  }),
+              }
+            : null,
+      },
+    };
 
     const insertedFindingRows: Array<Record<string, unknown>> = [];
     let currentResponseStatus = 'not_assessed';
@@ -972,20 +1017,8 @@ describe('document review & custom rules API routes', () => {
         (f: { sourceKind: string }) => f.sourceKind === 'semantic_clause',
       ),
     ).toBe(true);
-    expect(fetchSpy).toHaveBeenCalled();
-    const calledUrl = String(fetchSpy.mock.calls[0][0]);
-    const calledInit = fetchSpy.mock.calls[0][1] as RequestInit | undefined;
-    expect(calledUrl).toBe('https://policai.org/api/search/clauses');
-    expect(calledUrl).not.toContain('?q=');
-    expect(calledInit?.method).toBe('POST');
-    const sentPayload = JSON.parse(String(calledInit?.body ?? '{}')) as {
-      q?: string;
-      policyIds?: string[];
-      limit?: number;
-    };
-    expect(sentPayload.policyIds).toEqual(['nsw-sc-gen-23']);
-    expect(sentPayload.limit).toBe(8);
-    expect(sentPayload.q).not.toContain('Lawyers may freely use');
+    expect(fetchSpy).not.toHaveBeenCalled();
+    state.semanticEnv = null;
 
     const listRes = await getReviews(
       new Request(`https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/reviews`),

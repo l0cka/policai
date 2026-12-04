@@ -222,7 +222,9 @@ export async function applySubscriptionWebhookEvent(
   const metadata = (obj.metadata ?? {}) as Record<string, unknown>;
 
   if (event.type === 'checkout.session.completed' && obj.mode === 'subscription') {
-    if (obj.payment_status !== 'paid') return { applied: false, orgId: null };
+    if (obj.payment_status !== 'paid' && obj.payment_status !== 'no_payment_required') {
+      return { applied: false, orgId: null };
+    }
     const orgId = typeof metadata.org_id === 'string' ? metadata.org_id : null;
     if (!orgId) return { applied: false, orgId: null };
     const plan: SubscriptionPlan = isSubscriptionPlan(metadata.plan)

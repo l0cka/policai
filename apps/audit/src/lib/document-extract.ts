@@ -1,12 +1,26 @@
 import { ValidationError } from './errors';
+import {
+  extractPdfDocument,
+  MAX_PDF_DOCUMENT_BYTES,
+} from './pdf-extract';
 import type {
   DocumentParagraph,
   DocumentSourceFormat,
   ExtractedDocument,
 } from './review-types';
 
+export { MAX_PDF_DOCUMENT_BYTES };
 export const MAX_REVIEW_DOCUMENT_BYTES = 512 * 1024;
 export const MAX_EXTRACTED_DOCX_XML_BYTES = 4 * 1024 * 1024;
+
+export const EXTRACTED_SOURCE_FORMATS = ['txt', 'md', 'docx', 'pdf'] as const;
+export type ExtractedSourceFormat = (typeof EXTRACTED_SOURCE_FORMATS)[number];
+
+export interface ExtractedUploadedDocument
+  extends Omit<ExtractedDocument, 'sourceFormat'> {
+  sourceFormat: ExtractedSourceFormat;
+  paragraphCount: number;
+}
 
 const EOCD_SIGNATURE = 0x06054b50;
 const CENTRAL_DIR_SIGNATURE = 0x02014b50;
@@ -43,6 +57,38 @@ export function detectDocumentFormat(
 
   throw new ValidationError(
     'Unsupported document format. Upload a .txt, .md, or .docx file.',
+  );
+}
+
+export function detectUploadedDocumentFormat(
+  fileName: string,
+  mimeType?: string | null,
+): ExtractedSourceFormat {
+  const normalizedName = fileName.trim().toLowerCase();
+  if (normalizedName.endsWith('.pdf')) return 'pdf';
+  if (normalizedName.endsWith('.docx')) return 'docx';
+  if (normalizedName.endsWith('.md') || normalizedName.endsWith('.markdown')) return 'md';
+  if (normalizedName.endsWith('.txt')) return 'txt';
+
+  const normalizedMime = (mimeType ?? '').split(';')[0].trim().toLowerCase();
+  if (normalizedMime === 'application/pdf' || normalizedMime === 'application/x-pdf') {
+    return 'pdf';
+  }
+  if (
+    normalizedMime ===
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  ) {
+    return 'docx';
+  }
+  if (normalizedMime === 'text/markdown' || normalizedMime === 'text/x-markdown') {
+    return 'md';
+  }
+  if (normalizedMime === 'text/plain') {
+    return 'txt';
+  }
+
+  throw new ValidationError(
+    'Unsupported document format. Upload a .pdf, .docx, .md, or .txt file.',
   );
 }
 
@@ -433,6 +479,42 @@ export async function extractDocumentFromBytes(input: {
     documentHash,
     text: parsed.text,
     paragraphs: parsed.paragraphs,
+    wordCount: parsed.wordCount,
+    byteLength: input.bytes.byteLength,
+  };
+}
+
+export async function extractUploadedDocument(input: {
+  fileName: string;
+  bytes: Uint8Array;
+  mimeType?: string | null;
+}): Promise<ExtractedUploadedDocument> {
+  const documentName = input.fileName.trim().slice(0, 200) || 'document.txt';
+  const sourceFormat = detectUploadedDocumentFormat(documentName, input.mimeType);
+
+  if (sourceFormat === 'pdf') {
+    return extractPdfDocument({
+      fileName: documentName,
+      bytes: input.bytes,
+    });
+  }
+
+  assertByteLimit(input.bytes.byteLength);
+  const rawText =
+    sourceFormat === 'docx'
+      ? await extractDocxBytes(input.bytes)
+      : UTF8_DECODER.decode(input.bytes);
+
+  const parsed = splitIntoParagraphs(rawText);
+  const documentHash = await sha256Hex(input.bytes);
+
+  return {
+    documentName,
+    sourceFormat,
+    documentHash,
+    text: parsed.text,
+    paragraphs: parsed.paragraphs,
+    paragraphCount: parsed.paragraphs.length,
     wordCount: parsed.wordCount,
     byteLength: input.bytes.byteLength,
   };

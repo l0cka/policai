@@ -22,6 +22,7 @@ const LLMS_TXT = `# Policai — Australian AI Policy Register
 - Verified court AI requirements: https://policai.org/api/court-requirements
 - Rule finder by organisation profile: https://policai.org/api/rule-finder
 - Verified audit catalog snapshot: https://policai.org/data/audit-catalog.json
+- Sector compliance guides: https://policai.org/guides (court-ai-rules, privacy-adm-app-1-7, financial-services-ai, government-ai-frameworks, health-and-cyber-ai)
 - Browser WebMCP tools: search_policies, get_policy, search_court_requirements, list_developments, find_rules, search_clauses
 
 ## Provenance & Licence Tiering

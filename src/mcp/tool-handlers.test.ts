@@ -76,8 +76,25 @@ import {
   handleVerifyRegisterRecord,
 } from './tool-handlers';
 
+function canonicalValue(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => canonicalValue(item));
+  }
+  if (value !== null && typeof value === 'object') {
+    const sorted: Record<string, unknown> = {};
+    for (const key of Object.keys(value as Record<string, unknown>).sort()) {
+      const entry = (value as Record<string, unknown>)[key];
+      if (entry !== undefined) {
+        sorted[key] = canonicalValue(entry);
+      }
+    }
+    return sorted;
+  }
+  return value;
+}
+
 function actionHash(payload: unknown): string {
-  return createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+  return createHash('sha256').update(JSON.stringify(canonicalValue(payload))).digest('hex');
 }
 
 describe('MCP tool handlers', () => {
@@ -362,6 +379,75 @@ describe('MCP tool handlers', () => {
       status: 'checked',
       actor: 'Daniel Alkurdi',
       notes: 'Checked in a browser.',
+    });
+
+    const trimmedVerifySubject = approvalSubject({
+      kind: 'verify-register',
+      id: 'policy-trim',
+      actionHash: actionHash({ notes: 'Trimmed.', policyId: 'policy-trim' }),
+    });
+    mailbox.push(editor.approve(trimmedVerifySubject));
+    verifyRegisterRecord.mockResolvedValue({ id: 'policy-trim' });
+    await handleVerifyRegisterRecord({
+      policyId: '  policy-trim  ',
+      notes: 'Trimmed.',
+    });
+    expect(verifyRegisterRecord).toHaveBeenLastCalledWith({
+      policyId: 'policy-trim',
+      actor: 'Daniel Alkurdi',
+      notes: 'Trimmed.',
+    });
+
+    const reorderedEvidenceSubject = approvalSubject({
+      kind: 'manual-source-review',
+      id: 'dta-trim',
+      actionHash: actionHash({
+        evidence: { title: 'Notice', excerpt: 'Body' },
+        notes: 'Canonical.',
+        sourceId: 'dta-trim',
+        status: 'checked',
+      }),
+    });
+    mailbox.push(editor.approve(reorderedEvidenceSubject));
+    recordManualSourceReview.mockResolvedValue({ sourceId: 'dta-trim' });
+    await handleRecordManualSourceReview({
+      sourceId: '  dta-trim  ',
+      status: 'checked',
+      notes: 'Canonical.',
+      evidence: { excerpt: 'Body', title: 'Notice' } as never,
+    });
+    expect(recordManualSourceReview).toHaveBeenLastCalledWith({
+      sourceId: 'dta-trim',
+      status: 'checked',
+      actor: 'Daniel Alkurdi',
+      notes: 'Canonical.',
+      evidence: { excerpt: 'Body', title: 'Notice' },
+    });
+
+    const trimmedCourtSubject = approvalSubject({
+      kind: 'court-requirement',
+      id: 'req-trim',
+      actionHash: actionHash({
+        revision: { summary: 'Updated', locator: 'Para 4' },
+        notes: 'Canonical revision.',
+        decision: 'verified',
+        id: 'req-trim',
+      }),
+    });
+    mailbox.push(editor.approve(trimmedCourtSubject));
+    reviewCourtRequirement.mockResolvedValue({ id: 'req-trim' });
+    await handleReviewCourtRequirement({
+      id: '  req-trim  ',
+      decision: 'verified',
+      notes: 'Canonical revision.',
+      revision: { locator: 'Para 4', summary: 'Updated' } as never,
+    });
+    expect(reviewCourtRequirement).toHaveBeenLastCalledWith({
+      id: 'req-trim',
+      decision: 'verified',
+      reviewer: 'Daniel Alkurdi',
+      notes: 'Canonical revision.',
+      revision: { locator: 'Para 4', summary: 'Updated' },
     });
   });
 

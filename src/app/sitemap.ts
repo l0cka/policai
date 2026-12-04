@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { articleEditorialDate } from '@/lib/articles';
 import { getArticles, getCollectionMeta, getPolicies } from '@/lib/data-service';
+import { GUIDE_SLUGS } from '@/lib/guides';
 import { SITE_URL } from '@/lib/site-seo';
 
 export const revalidate = 3600;
@@ -29,8 +30,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  // Habit surfaces first: this-week and developments lead human nav after home
-  // (Cloudflare visits, Sep–Oct 2026). Include them explicitly for crawl clarity.
+  const guideEntries: MetadataRoute.Sitemap = GUIDE_SLUGS.map((slug) => ({
+    url: `${SITE_URL}/guides/${slug}`,
+    ...(collectedAt ? { lastModified: collectedAt } : {}),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
   const staticPages: MetadataRoute.Sitemap = (
     [
       {
@@ -47,6 +53,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${SITE_URL}/developments`,
         changeFrequency: 'daily',
         priority: 0.9,
+      },
+      {
+        url: `${SITE_URL}/guides`,
+        changeFrequency: 'weekly',
+        priority: 0.85,
       },
       {
         url: `${SITE_URL}/analysis`,
@@ -103,5 +114,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     collectedAt ? { ...page, lastModified: collectedAt } : page,
   );
 
-  return [...staticPages, ...articleEntries, ...policyEntries];
+  return [...staticPages, ...guideEntries, ...articleEntries, ...policyEntries];
 }
