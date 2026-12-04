@@ -121,6 +121,7 @@ describe('root layout', () => {
     expect(doc.body.firstElementChild).toBe(skipLink);
     const main = doc.querySelector('main');
     expect(main?.id).toBe('main-content');
+    expect(main?.getAttribute('tabindex')).toBe('-1');
     expect(main?.textContent).toContain('Page body');
   });
 

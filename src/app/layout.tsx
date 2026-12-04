@@ -80,7 +80,7 @@ export default async function RootLayout({
         <Header {...collectionStripProps(collectionMeta)} recordCount={policies.length} />
         <div className="flex flex-1 flex-col bg-background lg:my-2 lg:ml-60 lg:mr-2 lg:overflow-clip lg:rounded-[10px] lg:border lg:border-border">
           <SectionNav />
-          <main id="main-content" className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
           <Footer collectedAt={collectionMeta.lastCollectedAt} />
         </div>
         <BackToTop />

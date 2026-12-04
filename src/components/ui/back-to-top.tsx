@@ -9,14 +9,10 @@ export function BackToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 300);
     };
 
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', toggleVisibility);
@@ -24,9 +20,13 @@ export function BackToTop() {
   }, []);
 
   const scrollToTop = () => {
+    document.getElementById('main-content')?.focus({ preventScroll: true });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior,
     });
   };
 

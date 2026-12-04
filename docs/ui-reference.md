@@ -103,6 +103,15 @@ variable names, so a real theme name there adds CSS to the build.
   renders the system option because it cannot know the stored choice. Storage
   can be unavailable (private mode, blocked cookies); the choice then applies
   to the current page view only.
+- **Scroll to top:** `src/components/ui/back-to-top.tsx` shows a fixed
+  "Scroll to top" button once the page is past 300px, with a passive scroll
+  listener. Activating it focuses `#main-content` (the root layout's `<main>`
+  carries `tabindex="-1"`, so it is a focus target but not a tab stop) with
+  `preventScroll`, then scrolls with `behavior: 'smooth'` unless
+  `prefers-reduced-motion: reduce` matches, in which case it jumps instantly.
+  The focus move keeps keyboard and screen-reader users on the page after the
+  button unmounts; `back-to-top.test.tsx` pins the threshold, the listener
+  cleanup, the focus call and both scroll behaviors.
 
 ## Tab lists
 
