@@ -5,7 +5,7 @@ export function SiteSwitcher({ className }: { className?: string }) {
   return (
     <nav
       aria-label="Policai sites"
-      className={cn('grid grid-cols-3 gap-0.5 rounded-lg bg-border p-0.5', className)}
+      className={cn('grid grid-flow-col auto-cols-fr gap-0.5 rounded-lg bg-border p-0.5', className)}
     >
       {POLICAI_SITES.map((site) => (
         <a

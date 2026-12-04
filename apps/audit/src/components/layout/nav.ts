@@ -8,6 +8,7 @@ export const MARKETING_NAV: readonly NavItem[] = [
   { href: '/', label: 'Overview', matchPrefixes: ['/'] },
   { href: '/demo', label: 'Sample workspace', matchPrefixes: ['/demo'] },
   { href: '/pack', label: 'Audit packs', matchPrefixes: ['/pack', '/packs'] },
+  { href: '/pricing', label: 'Pricing', matchPrefixes: ['/pricing'] },
   { href: '/workspaces', label: 'Your workspaces', matchPrefixes: ['/workspaces'] },
 ];
 

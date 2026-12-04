@@ -28,6 +28,7 @@ import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/label
 import type { PolicyChunkBundle } from '@/lib/chunks/types';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { parseSourceUrl } from '@/lib/source-url';
+import { AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
 import { reuseLabel, type SiteReuse } from '@/lib/watch-coverage/site-reuse';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatPolicyDate } from '@/lib/format-policy-date';
@@ -60,6 +61,123 @@ function getRequirements(policy: Policy): string[] {
   if (contentRequirements.length > 0) return contentRequirements.slice(0, 6);
   if (policy.aiSummary) return [policy.aiSummary];
   return [policy.description];
+}
+
+const INLINE_VERBATIM_CHAR_LIMIT = 8000;
+
+interface VerbatimSection {
+  id: string;
+  heading: string | null;
+  paragraphs: string[];
+}
+
+interface VerbatimSourceDocument {
+  sections: VerbatimSection[];
+  plainText: string;
+  charCount: number;
+  licenceLabel: string;
+}
+
+function assembleVerbatimSource(chunkBundle?: PolicyChunkBundle): VerbatimSourceDocument | null {
+  if (!chunkBundle || chunkBundle.reproductionTier !== 'verbatim_full' || chunkBundle.origin !== 'source_document') {
+    return null;
+  }
+  const sections: VerbatimSection[] = [];
+  const plainParts: string[] = [];
+  let lastHeadingKey = '';
+
+  for (const chunk of chunkBundle.chunks) {
+    const rawText = chunk.text?.trim();
+    if (!rawText) continue;
+    const heading = chunk.headingPath.length > 0 ? chunk.headingPath.join(' › ') : null;
+    const showHeading = heading !== null && heading !== lastHeadingKey;
+    if (heading !== null) lastHeadingKey = heading;
+    const paragraphs = rawText
+      .split(/\n{2,}/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    if (paragraphs.length === 0) continue;
+    sections.push({
+      id: chunk.id,
+      heading: showHeading ? heading : null,
+      paragraphs,
+    });
+    if (showHeading && heading) plainParts.push(heading);
+    plainParts.push(...paragraphs);
+  }
+
+  if (sections.length === 0) return null;
+  const plainText = plainParts.join('\n\n');
+  return {
+    sections,
+    plainText,
+    charCount: plainText.length,
+    licenceLabel: chunkBundle.licenceLabel,
+  };
+}
+
+function VerbatimOfficialText({
+  document,
+  sourceUrl,
+  sourceHost,
+  reuseTermsUrl,
+}: {
+  document: VerbatimSourceDocument;
+  sourceUrl?: string;
+  sourceHost: string | null;
+  reuseTermsUrl?: string;
+}) {
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)] px-4 py-3 text-xs text-muted-foreground">
+        <p className="min-w-0 leading-5">
+          Reproduced verbatim from{' '}
+          {sourceUrl ? (
+            <a
+              href={sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+            >
+              {sourceHost ?? 'official source'}
+            </a>
+          ) : (
+            <span className="font-medium text-foreground">{sourceHost ?? 'official source'}</span>
+          )}{' '}
+          under{' '}
+          {reuseTermsUrl ? (
+            <a
+              href={reuseTermsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary underline underline-offset-4 hover:no-underline"
+            >
+              {document.licenceLabel}
+            </a>
+          ) : (
+            <span className="font-medium text-foreground">{document.licenceLabel}</span>
+          )}
+          .
+        </p>
+        <CopyContentButton text={document.plainText} inline />
+      </div>
+
+      <div className="space-y-5 text-[0.9375rem] leading-[1.75] text-foreground">
+        {document.sections.map((section) => (
+          <div key={section.id} className="space-y-3">
+            {section.heading ? (
+              <h3 className="pt-1 text-base font-semibold text-foreground">{section.heading}</h3>
+            ) : null}
+            {section.paragraphs.map((paragraph, idx) => (
+              <p key={idx} className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function StatusBadge({ policy }: { policy: Policy }) {
@@ -154,6 +272,9 @@ export function PolicyDetailTabs({
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [highlightedAnchor, setHighlightedAnchor] = useState<string | null>(null);
   const requirements = useMemo(() => getRequirements(policy), [policy]);
+  const verbatimSource = useMemo(() => assembleVerbatimSource(chunkBundle), [chunkBundle]);
+  const showInlineVerbatim =
+    verbatimSource !== null && verbatimSource.charCount <= INLINE_VERBATIM_CHAR_LIMIT;
   const baseCitation = useMemo(() => citeRecord(policy).citation, [policy]);
   const primaryDate = getPrimaryPolicyDate(policy);
   const instrumentDates = policy.dates.filter((date) => !isDeadlineDateType(date.type));
@@ -279,6 +400,17 @@ export function PolicyDetailTabs({
                   <FileCode2 className="h-4 w-4" />
                   Clauses (JSONL)
                 </a>
+                {AUDIT_CTA_ENABLED ? (
+                  <a
+                    href={`${AUDIT_URL}/pack?policies=${encodeURIComponent(policy.id)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    Include in Audit Pack
+                  </a>
+                ) : null}
               </div>
             </details>
           </div>
@@ -316,15 +448,55 @@ export function PolicyDetailTabs({
 
           {activeTab === 'overview' ? (
             <div className="py-6">
+              {showInlineVerbatim ? (
+                <section aria-labelledby="official-source-text-heading" className="min-w-0">
+                  <h2 id="official-source-text-heading" className="section-title mb-3">
+                    Official source text
+                  </h2>
+                  <VerbatimOfficialText
+                    document={verbatimSource}
+                    sourceUrl={policy.sourceUrl}
+                    sourceHost={sourceHost}
+                    reuseTermsUrl={sourceReuse?.termsUrl}
+                  />
+                </section>
+              ) : null}
+
+              {!showInlineVerbatim && verbatimSource ? (
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)] px-4 py-3 text-sm">
+                  <p className="text-foreground">
+                    Full official source text is reproduced verbatim under{' '}
+                    <span className="font-medium">{verbatimSource.licenceLabel}</span>.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('content')}
+                    className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
+                  >
+                    Read full text <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              ) : null}
+
               {policy.aiSummary && !summaryRepeatsDescription(policy) ? (
-                <section className="rounded-lg border border-border bg-[var(--chrome)] p-4 sm:p-5">
+                <section
+                  className={cn(
+                    'rounded-lg border border-border bg-[var(--chrome)] p-4 sm:p-5',
+                    showInlineVerbatim ? 'mt-8' : undefined,
+                  )}
+                >
                   <p className="label-caps text-muted-foreground">Machine-assisted editorial summary</p>
                   <h2 className="section-title mt-1.5">What this means</h2>
                   <p className="mt-2 text-[0.9375rem] leading-7 text-foreground/90">{policy.aiSummary}</p>
                 </section>
               ) : null}
 
-              <div className={cn('min-w-0', policy.aiSummary && !summaryRepeatsDescription(policy) ? 'mt-8' : 'mt-1')}>
+              <div
+                className={cn(
+                  'min-w-0',
+                  showInlineVerbatim || (policy.aiSummary && !summaryRepeatsDescription(policy)) ? 'mt-8' : 'mt-1',
+                )}
+              >
                 <h2 className="section-title">Editorial summary</h2>
                 <ol className="mt-3 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
                   {requirements.slice(0, 3).map((requirement, index) => (
@@ -518,9 +690,32 @@ export function PolicyDetailTabs({
 
           {activeTab === 'content' ? (
             <div className="py-6">
-              {policy.content ? (
-                <div className="relative">
-                  <CopyContentButton text={policy.content} />
+              {verbatimSource ? (
+                <VerbatimOfficialText
+                  document={verbatimSource}
+                  sourceUrl={policy.sourceUrl}
+                  sourceHost={sourceHost}
+                  reuseTermsUrl={sourceReuse?.termsUrl}
+                />
+              ) : policy.content ? (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)] px-4 py-3 text-xs text-muted-foreground">
+                    <p className="min-w-0 leading-5">
+                      Policai editorial summary — full source text is not reproduced under the
+                      publisher’s reuse terms.{' '}
+                      {policy.sourceUrl ? (
+                        <a
+                          href={policy.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-primary underline underline-offset-4 hover:no-underline"
+                        >
+                          Read the official source
+                        </a>
+                      ) : null}
+                    </p>
+                    <CopyContentButton text={policy.content} inline />
+                  </div>
                   <div className="whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-foreground/90 [overflow-wrap:anywhere]">{policy.content}</div>
                 </div>
               ) : (
@@ -605,7 +800,7 @@ export function PolicyDetailTabs({
   );
 }
 
-function CopyContentButton({ text }: { text: string }) {
+function CopyContentButton({ text, inline = false }: { text: string; inline?: boolean }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -615,7 +810,10 @@ function CopyContentButton({ text }: { text: string }) {
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1800);
       }}
-      className="float-right ml-4 inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-[var(--rule)] hover:text-foreground"
+      className={cn(
+        'inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-[var(--rule)] hover:text-foreground',
+        inline ? 'min-h-8 shrink-0' : 'float-right ml-4 min-h-10',
+      )}
     >
       {copied ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Copy className="h-4 w-4" />}
       {copied ? 'Copied' : 'Copy text'}

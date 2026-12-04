@@ -15,6 +15,7 @@ describe('navigation model', () => {
       ['/', 'Overview'],
       ['/demo', 'Sample workspace'],
       ['/pack', 'Audit packs'],
+      ['/pricing', 'Pricing'],
       ['/workspaces', 'Your workspaces'],
     ]);
   });

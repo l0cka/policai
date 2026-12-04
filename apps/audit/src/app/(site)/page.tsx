@@ -53,6 +53,7 @@ const PLANS = [
     price: 'Free',
     href: '/demo',
     action: 'Open the sample',
+    more: null,
   },
   {
     name: 'One-off audit pack',
@@ -61,13 +62,15 @@ const PLANS = [
     price: packPrices,
     href: '/pack',
     action: 'Build a pack',
+    more: { href: '/pack/sample', label: 'See a sample board brief' },
   },
   {
     name: 'Workspace',
     detail: 'A standing register with owners, attestations and daily source checks.',
     price: `From ${formatAud(workspaceFrom)} a month`,
-    href: '/workspaces',
-    action: 'Open workspaces',
+    href: '/pricing',
+    action: 'Compare plans',
+    more: null,
   },
 ] as const;
 
@@ -160,7 +163,15 @@ export default async function AuditHomePage() {
             <li key={plan.name} className="plan-row">
               <div className="plan-copy">
                 <h3 className="plan-name">{plan.name}</h3>
-                <p className="plan-detail">{plan.detail}</p>
+                <p className="plan-detail">
+                  {plan.detail}
+                  {plan.more ? (
+                    <>
+                      {' '}
+                      <Link href={plan.more.href}>{plan.more.label}</Link>
+                    </>
+                  ) : null}
+                </p>
               </div>
               <span className="plan-price tabular">{plan.price}</span>
               <Link href={plan.href} className="btn btn-secondary">

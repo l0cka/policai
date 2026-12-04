@@ -15,6 +15,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   invalid_or_expired:
     'That sign-in link has already been used or expired. Request a fresh link below.',
   rate_limited: 'Too many sign-in requests for this address. Wait a while, then request a new link.',
+  email_unavailable:
+    'Email sign-in delivery is temporarily unavailable. Contact audit@policai.org for immediate workspace access or explore the Live Demo.',
 };
 
 export default async function LoginPage({

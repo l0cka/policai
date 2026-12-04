@@ -51,12 +51,12 @@ const RECORD_ROUTES = ['/policies'];
 
 export const A2J_URL = 'https://a2j.policai.org';
 export const AUDIT_URL = 'https://audit.policai.org';
-export const AUDIT_CTA_ENABLED = process.env.NEXT_PUBLIC_POLICAI_AUDIT_LIVE === 'true';
+export const AUDIT_CTA_ENABLED = process.env.NEXT_PUBLIC_POLICAI_AUDIT_LIVE !== 'false';
 
 export const POLICAI_SITES: readonly (NavLink & { current: boolean })[] = [
   { href: 'https://policai.org', label: 'Register', current: true },
   { href: A2J_URL, label: 'A2J', current: false },
-  { href: AUDIT_URL, label: 'Audit', current: false },
+  ...(AUDIT_CTA_ENABLED ? [{ href: AUDIT_URL, label: 'Audit', current: false }] : []),
 ];
 
 function routeContains(pathname: string, href: string): boolean {

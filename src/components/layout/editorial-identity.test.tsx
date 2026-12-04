@@ -74,7 +74,7 @@ describe('Editorial identity and navigation', () => {
     const wordmark = within(sidebar).getByRole('link', { name: 'Policai home' });
     expect(wordmark.nextElementSibling).toBe(sites);
     for (const link of links) expect(link).toHaveClass('h-[30px]', 'pointer-coarse:h-11', 'rounded-md', 'font-medium');
-    expect(sites).toHaveClass('grid-cols-3', 'rounded-lg', 'p-0.5', 'bg-border');
+    expect(sites).toHaveClass('grid-flow-col', 'auto-cols-fr', 'rounded-lg', 'p-0.5', 'bg-border');
     expect(within(sidebar).getAllByRole('link', { name: /A2J|Policai register/ })).toEqual([links[1]]);
   });
 

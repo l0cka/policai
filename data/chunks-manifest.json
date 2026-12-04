@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T11:26:14.574Z",
+  "generatedAt": "2026-12-04T00:23:45.074Z",
   "embeddingModel": "@cf/baai/bge-m3",
   "embeddingDimensions": 1024,
   "entries": [
@@ -32,7 +32,7 @@
       "origin": "source_document",
       "licenceLabel": "CC BY 4.0",
       "chunkCount": 20,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:15:58.337Z",
       "outline": [
         {
           "chunkId": "act-ai-policy::page-1-policy",
@@ -809,7 +809,7 @@
       "origin": "source_document",
       "licenceLabel": "CC BY 4.0",
       "chunkCount": 3,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:16:25.530Z",
       "outline": [
         {
           "chunkId": "agentic-ai-addendum-technical-standard-2026::agentic-ai-addendum-to-the-ai-technical-standard",
@@ -851,7 +851,7 @@
       "origin": "source_document",
       "licenceLabel": "CC BY 4.0",
       "chunkCount": 9,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:17:03.563Z",
       "outline": [
         {
           "chunkId": "ai-in-recruitment::page-1-about-this-guide",
@@ -948,7 +948,7 @@
       "origin": "source_document",
       "licenceLabel": "CC BY 4.0",
       "chunkCount": 4,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:17:41.054Z",
       "outline": [
         {
           "chunkId": "ai-technical-standard::technical-standard-for-government-s-use-of-artif",
@@ -1131,7 +1131,7 @@
       "origin": "source_document",
       "licenceLabel": "CC BY 4.0",
       "chunkCount": 5,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:12:50.485Z",
       "outline": [
         {
           "chunkId": "aps-ai-plan-2025::adopting-ai-to-deliver-for-australians",
@@ -2035,6 +2035,38 @@
       ]
     },
     {
+      "policyId": "australia-singapore-cooperation-on-artificial-intelligence",
+      "sourceContentHash": "a177ce2a62d4eb33bcbb016f84b5131d029b7abb7b2a39a6571999a6d7bc4c40",
+      "reproductionTier": "verbatim_full",
+      "origin": "source_document",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 3,
+      "generatedAt": "2026-12-04T00:23:04.998Z",
+      "outline": [
+        {
+          "chunkId": "australia-singapore-cooperation-on-artificial-intelligence::section-1",
+          "anchorSlug": "section-1",
+          "locator": "Section 1",
+          "headingPath": [],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "australia-singapore-cooperation-on-artificial-intelligence::section-2",
+          "anchorSlug": "section-2",
+          "locator": "Section 2",
+          "headingPath": [],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "australia-singapore-cooperation-on-artificial-intelligence::section-3",
+          "anchorSlug": "section-3",
+          "locator": "Section 3",
+          "headingPath": [],
+          "clauseKind": "background"
+        }
+      ]
+    },
+    {
       "policyId": "australian-framework-generative-ai-in-schools",
       "sourceContentHash": "8575f43af1c06544006434e299219185c58aa35192a0ce7eddcc55574fda7fb3",
       "reproductionTier": "verbatim_full",
@@ -2179,7 +2211,7 @@
       "origin": "source_document",
       "licenceLabel": "Source reuse terms unmapped",
       "chunkCount": 15,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:18:18.990Z",
       "outline": [
         {
           "chunkId": "australias-ai-ethics-framework::share",
@@ -2330,15 +2362,45 @@
           "clauseKind": "guidance"
         },
         {
-          "chunkId": "australias-ai-ethics-framework::testing-the-ai-ethics-principles",
-          "anchorSlug": "testing-the-ai-ethics-principles",
-          "locator": "Testing the AI Ethics Principles",
+          "chunkId": "australias-ai-ethics-framework::testing-the-ai-ethics-principles-external-link",
+          "anchorSlug": "testing-the-ai-ethics-principles-external-link",
+          "locator": "Testing the AI Ethics Principles (external link)",
           "headingPath": [
             "Australia’s AI Ethics Principles",
             "How we developed the principles",
-            "Testing the AI Ethics Principles"
+            "Testing the AI Ethics Principles (external link)"
           ],
           "clauseKind": "guidance"
+        }
+      ]
+    },
+    {
+      "policyId": "data-centre-safeguards-bill-2026-54-of-2026",
+      "sourceContentHash": "1baa44c02f654484f9abff8075dca2e54e7d9a645c639e3fcbfbdb2f780330e4",
+      "reproductionTier": "pinpoint_excerpt",
+      "origin": "source_document",
+      "licenceLabel": "Source reuse terms unmapped",
+      "chunkCount": 2,
+      "generatedAt": "2026-12-04T00:23:45.074Z",
+      "outline": [
+        {
+          "chunkId": "data-centre-safeguards-bill-2026-54-of-2026::data-centre-safeguards-bill-2026-54-of-2026",
+          "anchorSlug": "data-centre-safeguards-bill-2026-54-of-2026",
+          "locator": "Data Centre Safeguards Bill 2026 (54 of 2026)",
+          "headingPath": [
+            "Data Centre Safeguards Bill 2026 (54 of 2026)"
+          ],
+          "clauseKind": "background"
+        },
+        {
+          "chunkId": "data-centre-safeguards-bill-2026-54-of-2026::related-documents",
+          "anchorSlug": "related-documents",
+          "locator": "Related Documents",
+          "headingPath": [
+            "Data Centre Safeguards Bill 2026 (54 of 2026)",
+            "Related Documents"
+          ],
+          "clauseKind": "background"
         }
       ]
     },
@@ -2349,7 +2411,7 @@
       "origin": "source_document",
       "licenceLabel": "CC BY 4.0",
       "chunkCount": 4,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:13:48.326Z",
       "outline": [
         {
           "chunkId": "dta-ai-reference-architecture::section-1",
@@ -2448,7 +2510,7 @@
       "origin": "source_document",
       "licenceLabel": "Source reuse terms unmapped",
       "chunkCount": 10,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:18:53.975Z",
       "outline": [
         {
           "chunkId": "expectations-data-centres-ai-infrastructure-2026::share",
@@ -2501,8 +2563,8 @@
           "clauseKind": "guidance"
         },
         {
-          "chunkId": "expectations-data-centres-ai-infrastructure-2026::expectation-1-prioritising-australia-s-national-",
-          "anchorSlug": "expectation-1-prioritising-australia-s-national-",
+          "chunkId": "expectations-data-centres-ai-infrastructure-2026::expectation-1-prioritising-australias-national-i",
+          "anchorSlug": "expectation-1-prioritising-australias-national-i",
           "locator": "Expectation 1 – Prioritising Australia’s national interest",
           "headingPath": [
             "Expectations of data centres and AI infrastructure developers",
@@ -2511,8 +2573,8 @@
           "clauseKind": "guidance"
         },
         {
-          "chunkId": "expectations-data-centres-ai-infrastructure-2026::expectation-2-supporting-australia-s-energy-tran",
-          "anchorSlug": "expectation-2-supporting-australia-s-energy-tran",
+          "chunkId": "expectations-data-centres-ai-infrastructure-2026::expectation-2-supporting-australias-energy-trans",
+          "anchorSlug": "expectation-2-supporting-australias-energy-trans",
           "locator": "Expectation 2 – Supporting Australia’s energy transition",
           "headingPath": [
             "Expectations of data centres and AI infrastructure developers",
@@ -4176,7 +4238,7 @@
       "origin": "source_document",
       "licenceLabel": "CC BY 4.0",
       "chunkCount": 2,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:14:44.932Z",
       "outline": [
         {
           "chunkId": "government-response-privacy-act-review-report::government-response-to-the-privacy-act-review-re",
@@ -4206,7 +4268,7 @@
       "origin": "source_document",
       "licenceLabel": "Source reuse terms unmapped",
       "chunkCount": 9,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:19:28.646Z",
       "outline": [
         {
           "chunkId": "guidance-for-ai-adoption::essential-ai-practices",
@@ -4311,13 +4373,15 @@
       "origin": "source_document",
       "licenceLabel": "Source reuse terms unmapped",
       "chunkCount": 12,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:15:22.339Z",
       "outline": [
         {
-          "chunkId": "implementation-plan-policy-responsible-use-ai-government-2025::section-1",
-          "anchorSlug": "section-1",
-          "locator": "Section 1",
-          "headingPath": [],
+          "chunkId": "implementation-plan-policy-responsible-use-ai-government-2025::on-this-page",
+          "anchorSlug": "on-this-page",
+          "locator": "On this page",
+          "headingPath": [
+            "On this page"
+          ],
           "clauseKind": "background"
         },
         {
@@ -4423,13 +4487,58 @@
       ]
     },
     {
+      "policyId": "inaugural-ai-review-committee-sets-out-expert-advice-on-publ",
+      "sourceContentHash": "e8f1a9b960f1dd0d9f267c4a73841a6edbbaef9fd088e0b24b9ca0a59c920c55",
+      "reproductionTier": "verbatim_full",
+      "origin": "source_document",
+      "licenceLabel": "CC BY 4.0",
+      "chunkCount": 4,
+      "generatedAt": "2026-12-04T00:23:07.694Z",
+      "outline": [
+        {
+          "chunkId": "inaugural-ai-review-committee-sets-out-expert-advice-on-publ::paragraph-7",
+          "anchorSlug": "paragraph-7",
+          "locator": "Paragraph 7",
+          "headingPath": [],
+          "clauseKind": "background"
+        },
+        {
+          "chunkId": "inaugural-ai-review-committee-sets-out-expert-advice-on-publ::strengthening-governance-and-transparency",
+          "anchorSlug": "strengthening-governance-and-transparency",
+          "locator": "Strengthening governance and transparency",
+          "headingPath": [
+            "Strengthening governance and transparency"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "inaugural-ai-review-committee-sets-out-expert-advice-on-publ::first-agency-ai-use-cases-considered",
+          "anchorSlug": "first-agency-ai-use-cases-considered",
+          "locator": "First agency AI use cases considered",
+          "headingPath": [
+            "First agency AI use cases considered"
+          ],
+          "clauseKind": "guidance"
+        },
+        {
+          "chunkId": "inaugural-ai-review-committee-sets-out-expert-advice-on-publ::about-the-committee",
+          "anchorSlug": "about-the-committee",
+          "locator": "About the Committee",
+          "headingPath": [
+            "About the Committee"
+          ],
+          "clauseKind": "obligation"
+        }
+      ]
+    },
+    {
       "policyId": "national-ai-plan-2025",
       "sourceContentHash": "f9212eef7aee92b0acfc77c1394146bf4388ccfa946d811121abb34ba5b93737",
       "reproductionTier": "pinpoint_excerpt",
       "origin": "source_document",
       "licenceLabel": "Source reuse terms unmapped",
       "chunkCount": 71,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:12:12.354Z",
       "outline": [
         {
           "chunkId": "national-ai-plan-2025::page-2-industry-gov-au-nationalaiplan",
@@ -5080,7 +5189,7 @@
       "origin": "source_document",
       "licenceLabel": "CC BY 4.0",
       "chunkCount": 59,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:20:05.650Z",
       "outline": [
         {
           "chunkId": "national-framework-assurance-ai-government::page-2-21-june-2024",
@@ -7060,7 +7169,7 @@
       "origin": "source_document",
       "licenceLabel": "Source reuse terms unmapped",
       "chunkCount": 6,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:20:46.007Z",
       "outline": [
         {
           "chunkId": "nt-artificial-intelligence-assurance-framework::artificial-intelligence-assurance-framework",
@@ -7127,188 +7236,20 @@
       "policyId": "oaic-app-1-7-adm-transparency-guidance",
       "sourceContentHash": "a6b01db6ba23d8d261250dce50d26bcfdd3ba994a9d822786fa20b63aa0dc206",
       "reproductionTier": "verbatim_full",
-      "origin": "source_document",
+      "origin": "verified_clauses",
       "licenceLabel": "CC BY 4.0",
-      "chunkCount": 20,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "chunkCount": 1,
+      "generatedAt": "2026-10-06T23:09:42.833Z",
       "outline": [
         {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-1-section-1",
-          "anchorSlug": "page-1-section-1",
-          "locator": "Page 1, Section 1",
-          "headingPath": [],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-1-fact-sheet",
-          "anchorSlug": "page-1-fact-sheet",
-          "locator": "Page 1, Fact Sheet",
+          "chunkId": "oaic-app-1-7-adm-transparency-guidance::scope-p-1",
+          "anchorSlug": "scope-p-1",
+          "locator": "p 1",
           "headingPath": [
-            "Fact Sheet"
+            "OAIC guidance on APP 1.7–1.9 transparency for automated decision-making",
+            "Scope and Application"
           ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::pages-1-2-fact-sheet-part-1",
-          "anchorSlug": "pages-1-2-fact-sheet-part-1",
-          "locator": "Pages 1–2, Fact Sheet (part 1)",
-          "headingPath": [
-            "Fact Sheet"
-          ],
-          "clauseKind": "obligation"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::pages-1-2-fact-sheet-part-2",
-          "anchorSlug": "pages-1-2-fact-sheet-part-2",
-          "locator": "Pages 1–2, Fact Sheet (part 2)",
-          "headingPath": [
-            "Fact Sheet"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-3-fact-sheet",
-          "anchorSlug": "page-3-fact-sheet",
-          "locator": "Page 3, Fact Sheet",
-          "headingPath": [
-            "Fact Sheet"
-          ],
-          "clauseKind": "obligation"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::fact-sheet-paragraph-1-part-1",
-          "anchorSlug": "fact-sheet-paragraph-1-part-1",
-          "locator": "Fact Sheet — Paragraph 1 (part 1)",
-          "headingPath": [
-            "Fact Sheet"
-          ],
-          "clauseKind": "obligation"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::pages-3-4-fact-sheet-part-2",
-          "anchorSlug": "pages-3-4-fact-sheet-part-2",
-          "locator": "Pages 3–4, Fact Sheet (part 2)",
-          "headingPath": [
-            "Fact Sheet"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-5-fact-sheet",
-          "anchorSlug": "page-5-fact-sheet",
-          "locator": "Page 5, Fact Sheet",
-          "headingPath": [
-            "Fact Sheet"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::pages-5-6-appendix-1-notes-on-the-app-1-7-1-9-tr",
-          "anchorSlug": "pages-5-6-appendix-1-notes-on-the-app-1-7-1-9-tr",
-          "locator": "Pages 5–6, Appendix 1: Notes on the APP 1.7-1.9 Transparency Obligation",
-          "headingPath": [
-            "Appendix 1: Notes on the APP 1.7-1.9 Transparency Obligation"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-6-appendix-2-app-1-7-1-9-transparency-oblig",
-          "anchorSlug": "page-6-appendix-2-app-1-7-1-9-transparency-oblig",
-          "locator": "Page 6, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples (part 1)",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-6-appendix-2-app-1-7-1-9-transparency-oblig-2",
-          "anchorSlug": "page-6-appendix-2-app-1-7-1-9-transparency-oblig-2",
-          "locator": "Page 6, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples (part 2)",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-7-appendix-2-app-1-7-1-9-transparency-oblig",
-          "anchorSlug": "page-7-appendix-2-app-1-7-1-9-transparency-oblig",
-          "locator": "Page 7, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples (part 1)",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "obligation"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-7-appendix-2-app-1-7-1-9-transparency-oblig-2",
-          "anchorSlug": "page-7-appendix-2-app-1-7-1-9-transparency-oblig-2",
-          "locator": "Page 7, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples (part 2)",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "obligation"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-8-appendix-2-app-1-7-1-9-transparency-oblig",
-          "anchorSlug": "page-8-appendix-2-app-1-7-1-9-transparency-oblig",
-          "locator": "Page 8, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples (part 1)",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "obligation"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-8-appendix-2-app-1-7-1-9-transparency-oblig-2",
-          "anchorSlug": "page-8-appendix-2-app-1-7-1-9-transparency-oblig-2",
-          "locator": "Page 8, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples (part 2)",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-9-appendix-2-app-1-7-1-9-transparency-oblig",
-          "anchorSlug": "page-9-appendix-2-app-1-7-1-9-transparency-oblig",
-          "locator": "Page 9, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples (part 1)",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "obligation"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-9-appendix-2-app-1-7-1-9-transparency-oblig-2",
-          "anchorSlug": "page-9-appendix-2-app-1-7-1-9-transparency-oblig-2",
-          "locator": "Page 9, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples (part 2)",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-10-appendix-2-app-1-7-1-9-transparency-obli",
-          "anchorSlug": "page-10-appendix-2-app-1-7-1-9-transparency-obli",
-          "locator": "Page 10, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-10-appendix-2-app-1-7-1-9-transparency-obli-2",
-          "anchorSlug": "page-10-appendix-2-app-1-7-1-9-transparency-obli-2",
-          "locator": "Page 10, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "oaic-app-1-7-adm-transparency-guidance::page-11-appendix-2-app-1-7-1-9-transparency-obli",
-          "anchorSlug": "page-11-appendix-2-app-1-7-1-9-transparency-obli",
-          "locator": "Page 11, Appendix 2: APP 1.7-1.9 Transparency Obligation Examples",
-          "headingPath": [
-            "Appendix 2: APP 1.7-1.9 Transparency Obligation Examples"
-          ],
-          "clauseKind": "background"
+          "clauseKind": "scope"
         }
       ]
     },
@@ -7361,7 +7302,7 @@
       "origin": "source_document",
       "licenceLabel": "CC BY 4.0",
       "chunkCount": 7,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:21:19.266Z",
       "outline": [
         {
           "chunkId": "policy-responsible-use-ai-government-v2::need-to-know",
@@ -8307,193 +8248,20 @@
       "policyId": "queensland-ai-governance-policy",
       "sourceContentHash": "f80962af801d5af96b5e8d637271e83df2e9e2ee0309a4dfb8e5d6474cc1fbd2",
       "reproductionTier": "pinpoint_excerpt",
-      "origin": "source_document",
+      "origin": "verified_clauses",
       "licenceLabel": "Source reuse terms unmapped",
-      "chunkCount": 18,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "chunkCount": 1,
+      "generatedAt": "2026-11-01T11:03:04.240Z",
       "outline": [
         {
-          "chunkId": "queensland-ai-governance-policy::document-type",
-          "anchorSlug": "document-type",
-          "locator": "Document type:",
+          "chunkId": "queensland-ai-governance-policy::scope-application",
+          "anchorSlug": "scope-application",
+          "locator": "Application",
           "headingPath": [
             "Artificial intelligence governance policy",
-            "Document type:"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::version",
-          "anchorSlug": "version",
-          "locator": "Version:",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Version:"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::status",
-          "anchorSlug": "status",
-          "locator": "Status:",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Status:"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::effective",
-          "anchorSlug": "effective",
-          "locator": "Effective:",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Effective:"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::security-classification",
-          "anchorSlug": "security-classification",
-          "locator": "Security classification:",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Security classification:"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::category",
-          "anchorSlug": "category",
-          "locator": "Category:",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Category:"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::purpose",
-          "anchorSlug": "purpose",
-          "locator": "Purpose",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Purpose"
+            "Scope and Application"
           ],
           "clauseKind": "scope"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::policy-statement",
-          "anchorSlug": "policy-statement",
-          "locator": "Policy statement",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Policy statement"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::policy-benefits",
-          "anchorSlug": "policy-benefits",
-          "locator": "Policy benefits",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Policy benefits"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::applicability",
-          "anchorSlug": "applicability",
-          "locator": "Applicability",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Applicability"
-          ],
-          "clauseKind": "scope"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::1-agencies-must-establish-ai-governance-arrangem",
-          "anchorSlug": "1-agencies-must-establish-ai-governance-arrangem",
-          "locator": "1. Agencies must establish AI governance arrangements with regard to ISO 38507",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Policy requirements",
-            "1. Agencies must establish AI governance arrangements with regard to ISO 38507"
-          ],
-          "clauseKind": "obligation"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::2-agencies-must-align-to-australia-s-ai-ethics-p",
-          "anchorSlug": "2-agencies-must-align-to-australia-s-ai-ethics-p",
-          "locator": "2. Agencies must align to Australia’s AI Ethics Principles by applying the FAIRA as a consistent and evidence-based process to evaluate the transparency, accountability, and risk associated with AI across its lifecycle",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Policy requirements",
-            "2. Agencies must align to Australia’s AI Ethics Principles by applying the FAIRA as a consistent and evidence-based process to evaluate the transparency, accountability, and risk associated with AI across its lifecycle"
-          ],
-          "clauseKind": "obligation"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::advice",
-          "anchorSlug": "advice",
-          "locator": "Advice",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Advice"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::scope",
-          "anchorSlug": "scope",
-          "locator": "Scope",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Scope"
-          ],
-          "clauseKind": "scope"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::implementation",
-          "anchorSlug": "implementation",
-          "locator": "Implementation",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Implementation"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::reporting-requirements",
-          "anchorSlug": "reporting-requirements",
-          "locator": "Reporting requirements",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Reporting requirements"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::issue-and-approval",
-          "anchorSlug": "issue-and-approval",
-          "locator": "Issue and approval",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Issue and approval"
-          ],
-          "clauseKind": "governance"
-        },
-        {
-          "chunkId": "queensland-ai-governance-policy::last-updated-paragraph-26",
-          "anchorSlug": "last-updated-paragraph-26",
-          "locator": "Last updated: — Paragraph 26",
-          "headingPath": [
-            "Artificial intelligence governance policy",
-            "Issue and approval",
-            "Last updated:"
-          ],
-          "clauseKind": "governance"
         }
       ]
     },
@@ -8503,135 +8271,514 @@
       "reproductionTier": "pinpoint_excerpt",
       "origin": "source_document",
       "licenceLabel": "Source reuse terms unmapped",
-      "chunkCount": 14,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "chunkCount": 47,
+      "generatedAt": "2026-12-04T00:22:08.943Z",
       "outline": [
         {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-1-qgea-technology-classification-framework-",
-          "anchorSlug": "page-1-qgea-technology-classification-framework-",
-          "locator": "Page 1, QGEA | Technology Classification Framework | Classifications (Version 5.0 - August 2024)",
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::document-type",
+          "anchorSlug": "document-type",
+          "locator": "Document type:",
           "headingPath": [
-            "QGEA | Technology Classification Framework | Classifications (Version 5.0 - August 2024)"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-storage-storage-plat-06-plat-06-plat-06",
-          "anchorSlug": "page-2-storage-storage-plat-06-plat-06-plat-06",
-          "locator": "Page 2, Storage Storage PLAT-06 PLAT-06 PLAT-06",
-          "headingPath": [
-            "Storage Storage PLAT-06 PLAT-06 PLAT-06"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-service-management-service-management-gvr",
-          "anchorSlug": "page-2-service-management-service-management-gvr",
-          "locator": "Page 2, Service Management Service Management GVRC-01 GVRC-01 GVRC-01",
-          "headingPath": [
-            "Service Management Service Management GVRC-01 GVRC-01 GVRC-01"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-identity-management-identity-management-s",
-          "anchorSlug": "page-2-identity-management-identity-management-s",
-          "locator": "Page 2, Identity Management Identity Management SCTY-01 SCTY-01 SCTY-01",
-          "headingPath": [
-            "Identity Management Identity Management SCTY-01 SCTY-01 SCTY-01"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-security-management-security-management-s",
-          "anchorSlug": "page-2-security-management-security-management-s",
-          "locator": "Page 2, Security Management Security Management SCTY-03 SCTY-03 SCTY-03",
-          "headingPath": [
-            "Security Management Security Management SCTY-03 SCTY-03 SCTY-03"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-network-network-infr-02-infr-02-infr-02",
-          "anchorSlug": "page-2-network-network-infr-02-infr-02-infr-02",
-          "locator": "Page 2, Network Network INFR-02 INFR-02 INFR-02",
-          "headingPath": [
-            "Network Network INFR-02 INFR-02 INFR-02"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-application-development-application-devel",
-          "anchorSlug": "page-2-application-development-application-devel",
-          "locator": "Page 2, Application Development Application Development PLAT-07 PLAT-07 PLAT-07",
-          "headingPath": [
-            "Facilities Facilities INFR-01 INFR-01 INFR-01",
-            "Application Development Application Development PLAT-07 PLAT-07 PLAT-07"
-          ],
-          "clauseKind": "scope"
-        },
-        {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-database-service-database-service-plat-02",
-          "anchorSlug": "page-2-database-service-database-service-plat-02",
-          "locator": "Page 2, Database Service Database Service PLAT-02 PLAT-02 PLAT-02 Data Retention Data Retention PLAT-03 PLAT-03 PLAT-03",
-          "headingPath": [
-            "Database Service Database Service PLAT-02 PLAT-02 PLAT-02 Data Retention Data Retention PLAT-03 PLAT-03 PLAT-03"
-          ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-data-governance-data-governance-plat-05-p",
-          "anchorSlug": "page-2-data-governance-data-governance-plat-05-p",
-          "locator": "Page 2, Data Governance Data Governance PLAT-05 PLAT-05 PLAT-05",
-          "headingPath": [
-            "Data Governance Data Governance PLAT-05 PLAT-05 PLAT-05"
+            "Foundational artificial intelligence risk assessment guideline",
+            "Document type:"
           ],
           "clauseKind": "governance"
         },
         {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-api-management-api-management-intg-01-int",
-          "anchorSlug": "page-2-api-management-api-management-intg-01-int",
-          "locator": "Page 2, API Management API Management INTG-01 INTG-01 INTG-01",
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::version",
+          "anchorSlug": "version",
+          "locator": "Version:",
           "headingPath": [
-            "API Management API Management INTG-01 INTG-01 INTG-01"
+            "Foundational artificial intelligence risk assessment guideline",
+            "Version:"
           ],
-          "clauseKind": "background"
+          "clauseKind": "governance"
         },
         {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-process-orchestration-process-orchestrati",
-          "anchorSlug": "page-2-process-orchestration-process-orchestrati",
-          "locator": "Page 2, Process Orchestration Process Orchestration INTG-02 INTG-02 INTG-02",
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::status",
+          "anchorSlug": "status",
+          "locator": "Status:",
           "headingPath": [
-            "Process Orchestration Process Orchestration INTG-02 INTG-02 INTG-02"
+            "Foundational artificial intelligence risk assessment guideline",
+            "Status:"
           ],
-          "clauseKind": "procedural"
+          "clauseKind": "governance"
         },
         {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-application-and-data-integration-applicat",
-          "anchorSlug": "page-2-application-and-data-integration-applicat",
-          "locator": "Page 2, Application and Data Integration Application and Data Integration INTG-03 INTG-03 INTG-03",
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::effective",
+          "anchorSlug": "effective",
+          "locator": "Effective:",
           "headingPath": [
-            "Application and Data Integration Application and Data Integration INTG-03 INTG-03 INTG-03"
+            "Foundational artificial intelligence risk assessment guideline",
+            "Effective:"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::security-classification",
+          "anchorSlug": "security-classification",
+          "locator": "Security classification:",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Security classification:"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::category",
+          "anchorSlug": "category",
+          "locator": "Category:",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Category:"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::purpose",
+          "anchorSlug": "purpose",
+          "locator": "Purpose",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Purpose"
           ],
           "clauseKind": "scope"
         },
         {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-multidomain-multidomain-mlti-mlti-mlti",
-          "anchorSlug": "page-2-multidomain-multidomain-mlti-mlti-mlti",
-          "locator": "Page 2, Multidomain Multidomain MLTI MLTI MLTI",
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::audience",
+          "anchorSlug": "audience",
+          "locator": "Audience",
           "headingPath": [
-            "Multidomain Multidomain MLTI MLTI MLTI"
+            "Foundational artificial intelligence risk assessment guideline",
+            "Audience"
           ],
-          "clauseKind": "background"
+          "clauseKind": "governance"
         },
         {
-          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::page-2-qgea-technology-classification-framework-",
-          "anchorSlug": "page-2-qgea-technology-classification-framework-",
-          "locator": "Page 2, QGEA | Technology Classification Framework | Classifications and Identifiers (Version 5.0 - August 2024)",
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::scope",
+          "anchorSlug": "scope",
+          "locator": "Scope",
           "headingPath": [
-            "QGEA | Technology Classification Framework | Classifications and Identifiers (Version 5.0 - August 2024)"
+            "Foundational artificial intelligence risk assessment guideline",
+            "Scope"
           ],
-          "clauseKind": "background"
+          "clauseKind": "scope"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::scope-2",
+          "anchorSlug": "scope-2",
+          "locator": "Scope",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Scope"
+          ],
+          "clauseKind": "scope"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::background",
+          "anchorSlug": "background",
+          "locator": "Background",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Background"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::what-is-ai",
+          "anchorSlug": "what-is-ai",
+          "locator": "What is AI",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "What is AI"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::what-is-ai-2",
+          "anchorSlug": "what-is-ai-2",
+          "locator": "What is AI",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "What is AI"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::when-to-use-faira",
+          "anchorSlug": "when-to-use-faira",
+          "locator": "When to use FAIRA",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA"
+          ],
+          "clauseKind": "obligation"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::technology-or-application-asset",
+          "anchorSlug": "technology-or-application-asset",
+          "locator": "Technology or application asset",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Change type and affect",
+            "Technology or application asset"
+          ],
+          "clauseKind": "scope"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::business-processes",
+          "anchorSlug": "business-processes",
+          "locator": "Business processes",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Change type and affect",
+            "Business processes"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::risk-controls",
+          "anchorSlug": "risk-controls",
+          "locator": "Risk controls",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Change type and affect",
+            "Risk controls"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::risk-controls-2",
+          "anchorSlug": "risk-controls-2",
+          "locator": "Risk controls",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Change type and affect",
+            "Risk controls"
+          ],
+          "clauseKind": "obligation"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::establish-the-context",
+          "anchorSlug": "establish-the-context",
+          "locator": "Establish the context",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Establish the context"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::understand-the-internal-and-external-environment",
+          "anchorSlug": "understand-the-internal-and-external-environment",
+          "locator": "Understand the internal and external environment",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Understand the internal and external environment"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::understand-the-internal-and-external-environment-2",
+          "anchorSlug": "understand-the-internal-and-external-environment-2",
+          "locator": "Understand the internal and external environment",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Understand the internal and external environment"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::risk-management-context",
+          "anchorSlug": "risk-management-context",
+          "locator": "Risk management context",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Risk management context"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::information-assets",
+          "anchorSlug": "information-assets",
+          "locator": "Information assets",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Other considerations",
+            "Information assets"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::automated-decision-making",
+          "anchorSlug": "automated-decision-making",
+          "locator": "Automated decision making",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "When to use FAIRA",
+            "Other considerations",
+            "Automated decision making"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::ai-risk-identification-framework",
+          "anchorSlug": "ai-risk-identification-framework",
+          "locator": "AI risk identification framework",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "AI risk identification framework"
+          ],
+          "clauseKind": "obligation"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::action",
+          "anchorSlug": "action",
+          "locator": "Action",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Action"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::risk-analysis-evaluation-and-treatment",
+          "anchorSlug": "risk-analysis-evaluation-and-treatment",
+          "locator": "Risk analysis, evaluation and treatment",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Action",
+            "Risk analysis, evaluation and treatment"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::risk-analysis",
+          "anchorSlug": "risk-analysis",
+          "locator": "Risk analysis",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Action",
+            "Risk analysis"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::risk-evaluation-and-treatment",
+          "anchorSlug": "risk-evaluation-and-treatment",
+          "locator": "Risk evaluation and treatment",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Action",
+            "Risk evaluation and treatment"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::risk-evaluation-and-treatment-2",
+          "anchorSlug": "risk-evaluation-and-treatment-2",
+          "locator": "Risk evaluation and treatment",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Action",
+            "Risk evaluation and treatment"
+          ],
+          "clauseKind": "obligation"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::reduce",
+          "anchorSlug": "reduce",
+          "locator": "Reduce",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Action",
+            "Risk evaluation and treatment",
+            "Reduce"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::avoid",
+          "anchorSlug": "avoid",
+          "locator": "Avoid",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Action",
+            "Risk evaluation and treatment",
+            "Avoid"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::share-and-transfer",
+          "anchorSlug": "share-and-transfer",
+          "locator": "Share and transfer",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Action",
+            "Risk evaluation and treatment",
+            "Share and transfer"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::accept",
+          "anchorSlug": "accept",
+          "locator": "Accept",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Action",
+            "Risk evaluation and treatment",
+            "Accept"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::reporting-requirements",
+          "anchorSlug": "reporting-requirements",
+          "locator": "Reporting requirements",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Reporting requirements"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::ict-profiling",
+          "anchorSlug": "ict-profiling",
+          "locator": "ICT profiling",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Reporting requirements",
+            "ICT profiling"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::assurance",
+          "anchorSlug": "assurance",
+          "locator": "Assurance",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Reporting requirements",
+            "Assurance"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::privacy",
+          "anchorSlug": "privacy",
+          "locator": "Privacy",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Reporting requirements",
+            "Privacy"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::cyber-security",
+          "anchorSlug": "cyber-security",
+          "locator": "Cyber security",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Reporting requirements",
+            "Cyber security"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::risk",
+          "anchorSlug": "risk",
+          "locator": "Risk",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Reporting requirements",
+            "Risk"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::advice",
+          "anchorSlug": "advice",
+          "locator": "Advice",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Advice"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::alignment",
+          "anchorSlug": "alignment",
+          "locator": "Alignment",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Alignment"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::alignment-2",
+          "anchorSlug": "alignment-2",
+          "locator": "Alignment",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Alignment"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::ai-policies",
+          "anchorSlug": "ai-policies",
+          "locator": "AI policies",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Resources",
+            "AI policies"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::international",
+          "anchorSlug": "international",
+          "locator": "International",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Resources",
+            "International"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::national-government",
+          "anchorSlug": "national-government",
+          "locator": "National government",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Resources",
+            "National government"
+          ],
+          "clauseKind": "governance"
+        },
+        {
+          "chunkId": "queensland-foundational-ai-risk-assessment-guideline::appendices",
+          "anchorSlug": "appendices",
+          "locator": "Appendices — Paragraph 2",
+          "headingPath": [
+            "Foundational artificial intelligence risk assessment guideline",
+            "Appendices"
+          ],
+          "clauseKind": "governance"
         }
       ]
     },
@@ -8639,296 +8786,20 @@
       "policyId": "queensland-use-of-generative-ai-in-government",
       "sourceContentHash": "3d5e72739bb3fe7ae8bd7bc456766292a664472190e2c46cb8cfbaed5d60f0a8",
       "reproductionTier": "pinpoint_excerpt",
-      "origin": "source_document",
+      "origin": "verified_clauses",
       "licenceLabel": "Source reuse terms unmapped",
-      "chunkCount": 29,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "chunkCount": 1,
+      "generatedAt": "2026-10-16T00:00:00.000Z",
       "outline": [
         {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-1-overview",
-          "anchorSlug": "page-1-overview",
-          "locator": "Page 1, Overview",
+          "chunkId": "queensland-use-of-generative-ai-in-government::scope-p-1",
+          "anchorSlug": "scope-p-1",
+          "locator": "p 1",
           "headingPath": [
-            "Overview"
+            "Use of generative AI in government",
+            "Scope and Application"
           ],
-          "clauseKind": "background"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-1-privacy-and-security",
-          "anchorSlug": "page-1-privacy-and-security",
-          "locator": "Page 1, Privacy and security",
-          "headingPath": [
-            "Overview",
-            "Privacy and security"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-1-considerations",
-          "anchorSlug": "page-1-considerations",
-          "locator": "Page 1, Considerations:",
-          "headingPath": [
-            "Overview",
-            "Considerations:"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-1-recommendations",
-          "anchorSlug": "page-1-recommendations",
-          "locator": "Page 1, Recommendations :",
-          "headingPath": [
-            "Overview",
-            "Recommendations :"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-1-accuracy",
-          "anchorSlug": "page-1-accuracy",
-          "locator": "Page 1, Accuracy",
-          "headingPath": [
-            "Overview",
-            "Accuracy"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-1-considerations-2",
-          "anchorSlug": "page-1-considerations-2",
-          "locator": "Page 1, Considerations :",
-          "headingPath": [
-            "Overview",
-            "Considerations :"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::pages-1-2-recommendations",
-          "anchorSlug": "pages-1-2-recommendations",
-          "locator": "Pages 1–2, Recommendations :",
-          "headingPath": [
-            "Overview",
-            "Recommendations :"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-examples-of-ai-use",
-          "anchorSlug": "page-2-examples-of-ai-use",
-          "locator": "Page 2, Examples of AI use",
-          "headingPath": [
-            "Examples of AI use"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-summarising-research",
-          "anchorSlug": "page-2-summarising-research",
-          "locator": "Page 2, Summarising research",
-          "headingPath": [
-            "Examples of AI use",
-            "Summarising research"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-is-this-an-appropriate-use-of-generative-",
-          "anchorSlug": "page-2-is-this-an-appropriate-use-of-generative-",
-          "locator": "Page 2, Is this an appropriate use of generative AI?",
-          "headingPath": [
-            "Examples of AI use",
-            "Is this an appropriate use of generative AI?"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-document-drafting",
-          "anchorSlug": "page-2-document-drafting",
-          "locator": "Page 2, Document drafting",
-          "headingPath": [
-            "Examples of AI use",
-            "Document drafting"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-is-this-an-appropriate-use-of-generative--2",
-          "anchorSlug": "page-2-is-this-an-appropriate-use-of-generative--2",
-          "locator": "Page 2, Is this an appropriate use of generative AI?",
-          "headingPath": [
-            "Examples of AI use",
-            "Is this an appropriate use of generative AI?"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-legislation",
-          "anchorSlug": "page-2-legislation",
-          "locator": "Page 2, Legislation",
-          "headingPath": [
-            "Examples of AI use",
-            "Legislation"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-considerations",
-          "anchorSlug": "page-2-considerations",
-          "locator": "Page 2, Considerations :",
-          "headingPath": [
-            "Examples of AI use",
-            "Considerations :"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-recommendations",
-          "anchorSlug": "page-2-recommendations",
-          "locator": "Page 2, Recommendations :",
-          "headingPath": [
-            "Examples of AI use",
-            "Recommendations :"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-transparency",
-          "anchorSlug": "page-2-transparency",
-          "locator": "Page 2, transparency",
-          "headingPath": [
-            "Examples of AI use",
-            "transparency"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-considerations-2",
-          "anchorSlug": "page-2-considerations-2",
-          "locator": "Page 2, Considerations :",
-          "headingPath": [
-            "Examples of AI use",
-            "Considerations :"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-recommendations-2",
-          "anchorSlug": "page-2-recommendations-2",
-          "locator": "Page 2, Recommendations :",
-          "headingPath": [
-            "Examples of AI use",
-            "Recommendations :"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-and-safety-generative-ai-tools-can",
-          "anchorSlug": "page-2-and-safety-generative-ai-tools-can",
-          "locator": "Page 2, and safety Generative AI tools can",
-          "headingPath": [
-            "Examples of AI use",
-            "and safety Generative AI tools can"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-2-considerations-3",
-          "anchorSlug": "page-2-considerations-3",
-          "locator": "Page 2, Considerations :",
-          "headingPath": [
-            "Examples of AI use",
-            "Considerations :"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::pages-2-3-recommendations",
-          "anchorSlug": "pages-2-3-recommendations",
-          "locator": "Pages 2–3, Recommendations :",
-          "headingPath": [
-            "Examples of AI use",
-            "Recommendations :"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-3-policy-analysis",
-          "anchorSlug": "page-3-policy-analysis",
-          "locator": "Page 3, Policy analysis",
-          "headingPath": [
-            "Examples of AI use",
-            "Policy analysis"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-3-is-this-an-appropriate-use-of-generative-",
-          "anchorSlug": "page-3-is-this-an-appropriate-use-of-generative-",
-          "locator": "Page 3, Is this an appropriate use of generative AI?",
-          "headingPath": [
-            "Examples of AI use",
-            "Is this an appropriate use of generative AI?"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-3-decision-making-assistance",
-          "anchorSlug": "page-3-decision-making-assistance",
-          "locator": "Page 3, Decision making assistance",
-          "headingPath": [
-            "Examples of AI use",
-            "Decision making assistance"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-3-is-this-an-appropriate-use-of-generative--2",
-          "anchorSlug": "page-3-is-this-an-appropriate-use-of-generative--2",
-          "locator": "Page 3, Is this an appropriate use of generative AI?",
-          "headingPath": [
-            "Examples of AI use",
-            "Is this an appropriate use of generative AI?"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-3-using-generated-images",
-          "anchorSlug": "page-3-using-generated-images",
-          "locator": "Page 3, Using generated images",
-          "headingPath": [
-            "Examples of AI use",
-            "Using generated images"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-3-is-this-an-appropriate-use-of-generative--3",
-          "anchorSlug": "page-3-is-this-an-appropriate-use-of-generative--3",
-          "locator": "Page 3, Is this an appropriate use of generative AI?",
-          "headingPath": [
-            "Examples of AI use",
-            "Is this an appropriate use of generative AI?"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-3-licence",
-          "anchorSlug": "page-3-licence",
-          "locator": "Page 3, Licence",
-          "headingPath": [
-            "Licence"
-          ],
-          "clauseKind": "guidance"
-        },
-        {
-          "chunkId": "queensland-use-of-generative-ai-in-government::page-3-copyright",
-          "anchorSlug": "page-3-copyright",
-          "locator": "Page 3, Copyright",
-          "headingPath": [
-            "Copyright"
-          ],
-          "clauseKind": "guidance"
+          "clauseKind": "scope"
         }
       ]
     },
@@ -11447,7 +11318,7 @@
       "origin": "source_document",
       "licenceLabel": "Source reuse terms unmapped",
       "chunkCount": 3,
-      "generatedAt": "2026-12-03T11:26:14.574Z",
+      "generatedAt": "2026-12-04T00:22:29.985Z",
       "outline": [
         {
           "chunkId": "voluntary-ai-safety-standard::share",

@@ -62,10 +62,16 @@ export async function POST(request: Request) {
         ].join('\n'),
       });
     } else if (process.env.NODE_ENV === 'production') {
-      return NextResponse.json(
-        { error: 'Transactional email delivery is not configured.' },
-        { status: 503 },
-      );
+      if (json) {
+        return NextResponse.json(
+          { error: 'Transactional email delivery is not configured.' },
+          { status: 503 },
+        );
+      }
+      const unavailableUrl = new URL('/login', origin);
+      unavailableUrl.searchParams.set('error', 'email_unavailable');
+      unavailableUrl.searchParams.set('email', issued.email);
+      return NextResponse.redirect(unavailableUrl, 303);
     }
 
     if (json) {
