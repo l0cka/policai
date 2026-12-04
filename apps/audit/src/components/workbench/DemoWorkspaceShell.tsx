@@ -26,6 +26,7 @@ export interface DemoWorkspaceShellProps {
   initialReviews?: readonly DocumentReviewRecord[];
   initialCustomRules?: readonly OrgCustomRule[];
   initialAiSystems?: readonly AiSystemRecord[];
+  betaLocked?: boolean;
 }
 
 export function DemoWorkspaceShell({
@@ -38,6 +39,7 @@ export function DemoWorkspaceShell({
   initialReviews = [],
   initialCustomRules = [],
   initialAiSystems = [],
+  betaLocked = false,
 }: DemoWorkspaceShellProps) {
   const [resetVersion, setResetVersion] = useState(0);
 
@@ -61,20 +63,36 @@ export function DemoWorkspaceShell({
     <div>
       <aside className="sample-banner" aria-label="Sample workspace notice">
         <p className="sample-banner-text">
-          <strong>Sample workspace.</strong> A fictional organisation mapped to real instruments.
-          Edits stay in your browser and are not saved.
+          <strong>{betaLocked ? 'Private beta preview.' : 'Sample workspace.'}</strong> A fictional
+          organisation mapped to real instruments. Edits stay in your browser and are not saved.
         </p>
         <div className="sample-banner-actions">
           <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
             <IconRefreshCw size={14} />
             <span>Reset sample</span>
           </button>
-          <Link href="/login" className="btn btn-sm">
-            Start a free workspace
-          </Link>
-          <Link href={activePreset?.packHref ?? '/pack'} className="btn btn-secondary btn-sm">
-            Buy a one-off pack
-          </Link>
+          {betaLocked ? (
+            <>
+              <Link href="/#beta-access" className="btn btn-sm">
+                Unlock beta access
+              </Link>
+              <a
+                href="mailto:audit@policai.org?subject=Policai%20Audit%20Private%20Beta%20Access"
+                className="btn btn-secondary btn-sm"
+              >
+                Request early access
+              </a>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="btn btn-sm">
+                Start a free workspace
+              </Link>
+              <Link href={activePreset?.packHref ?? '/pack'} className="btn btn-secondary btn-sm">
+                Buy a one-off pack
+              </Link>
+            </>
+          )}
         </div>
       </aside>
 

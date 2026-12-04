@@ -57,7 +57,20 @@ const FOOTER_GROUPS: Array<{ label: string; links: FooterLinkItem[] }> = [
   },
 ];
 
-export function AuditFooter() {
+const AUDIT_BETA_LINKS: FooterLinkItem[] = [
+  { href: '/', label: 'Coming soon', inSidebar: true },
+  { href: '/demo', label: 'Sample workspace', inSidebar: true },
+  { href: '/pack/sample', label: 'Sample board brief', inSidebar: true },
+  { href: '/#beta-access', label: 'Beta access' },
+];
+
+export function AuditFooter({ betaLocked = false }: { betaLocked?: boolean }) {
+  const groups = betaLocked
+    ? FOOTER_GROUPS.map((group) =>
+        group.label === 'Audit' ? { ...group, links: AUDIT_BETA_LINKS } : group,
+      )
+    : FOOTER_GROUPS;
+
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -70,7 +83,7 @@ export function AuditFooter() {
         </div>
 
         <nav aria-label="Footer" className="footer-nav">
-          {FOOTER_GROUPS.map((group) => (
+          {groups.map((group) => (
             <div key={group.label} className="footer-group">
               <p className="footer-group-title">{group.label}</p>
               {group.links.map((item) => {

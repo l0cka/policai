@@ -3,22 +3,25 @@
 import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { IconMenu, IconX } from '@/components/icons';
-import { isPathActive, MARKETING_NAV } from '@/components/layout/nav';
+import { IconLock, IconMenu, IconX } from '@/components/icons';
+import { BETA_PREVIEW_NAV, isPathActive, MARKETING_NAV, type NavItem } from '@/components/layout/nav';
 import { PolicaiAuditLogo } from '@/components/layout/PolicaiAuditLogo';
 import { SiteSwitcher } from '@/components/layout/SiteSwitcher';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
+import '@/components/beta/beta.css';
 
 function SiteNavLinks({
+  items,
   pathname,
   onNavigate,
 }: {
+  items: readonly NavItem[];
   pathname: string;
   onNavigate?: () => void;
 }) {
   return (
     <>
-      {MARKETING_NAV.map((item) => (
+      {items.map((item) => (
         <Link
           key={item.href}
           href={item.href}
@@ -33,7 +36,15 @@ function SiteNavLinks({
   );
 }
 
-export function AuditHeader({ isSignedIn = false }: { isSignedIn?: boolean }) {
+export function AuditHeader({
+  isSignedIn = false,
+  betaMode = false,
+  betaLocked = false,
+}: {
+  isSignedIn?: boolean;
+  betaMode?: boolean;
+  betaLocked?: boolean;
+}) {
   const pathname = usePathname() ?? '/';
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
@@ -58,11 +69,14 @@ export function AuditHeader({ isSignedIn = false }: { isSignedIn?: boolean }) {
     closeMobile();
   };
 
-  const accountHref = isSignedIn ? '/workspaces' : '/login';
-  const accountLabel = isSignedIn ? 'Your workspaces' : 'Sign in';
-  const accountActive = isSignedIn
-    ? isPathActive(pathname, ['/workspaces'])
-    : pathname === '/login';
+  const navItems = betaLocked ? BETA_PREVIEW_NAV : MARKETING_NAV;
+  const accountHref = betaLocked ? '/#beta-access' : isSignedIn ? '/workspaces' : '/login';
+  const accountLabel = betaLocked ? 'Beta access' : isSignedIn ? 'Your workspaces' : 'Sign in';
+  const accountActive = betaLocked
+    ? false
+    : isSignedIn
+      ? isPathActive(pathname, ['/workspaces'])
+      : pathname === '/login';
 
   return (
     <>
@@ -74,7 +88,7 @@ export function AuditHeader({ isSignedIn = false }: { isSignedIn?: boolean }) {
         <SiteSwitcher />
 
         <nav aria-label="Primary" className="app-nav">
-          <SiteNavLinks pathname={pathname} />
+          <SiteNavLinks items={navItems} pathname={pathname} />
         </nav>
 
         <div className="app-sidebar-foot">
@@ -83,8 +97,23 @@ export function AuditHeader({ isSignedIn = false }: { isSignedIn?: boolean }) {
             aria-current={accountActive ? 'page' : undefined}
             className="nav-item"
           >
-            {accountLabel}
+            <span>{accountLabel}</span>
+            {betaLocked ? <IconLock size={14} /> : null}
           </Link>
+          {betaMode && !betaLocked ? (
+            <div className="beta-sidebar-status">
+              <span className="beta-sidebar-badge">
+                <span className="beta-pill-dot" aria-hidden="true" />
+                Private beta
+              </span>
+              <form action="/api/beta/lock" method="POST">
+                <button type="submit" className="beta-lock-button">
+                  <IconLock size={12} />
+                  <span>Lock preview</span>
+                </button>
+              </form>
+            </div>
+          ) : null}
           <div className="app-sidebar-theme">
             <ThemeToggle label="Colour theme, sidebar" size="compact" />
           </div>
@@ -112,7 +141,7 @@ export function AuditHeader({ isSignedIn = false }: { isSignedIn?: boolean }) {
           <div id="audit-mobile-navigation" className="menu-panel" onBlur={handleFocusLeave}>
             <SiteSwitcher />
             <nav aria-label="Mobile" className="menu-links">
-              <SiteNavLinks pathname={pathname} onNavigate={closeMobile} />
+              <SiteNavLinks items={navItems} pathname={pathname} onNavigate={closeMobile} />
               <hr className="menu-sep" />
               <Link
                 href={accountHref}
@@ -121,7 +150,16 @@ export function AuditHeader({ isSignedIn = false }: { isSignedIn?: boolean }) {
                 onClick={closeMobile}
               >
                 <span>{accountLabel}</span>
+                {betaLocked ? <IconLock size={14} /> : null}
               </Link>
+              {betaMode && !betaLocked ? (
+                <form action="/api/beta/lock" method="POST">
+                  <button type="submit" className="nav-item" onClick={closeMobile}>
+                    <span>Lock beta preview</span>
+                    <IconLock size={14} />
+                  </button>
+                </form>
+              ) : null}
               <hr className="menu-sep" />
               <div className="menu-footer">
                 <span className="menu-footer-label">Colour theme</span>

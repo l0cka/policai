@@ -13,6 +13,12 @@ export const MARKETING_NAV: readonly NavItem[] = [
   { href: '/workspaces', label: 'Your workspaces', matchPrefixes: ['/workspaces'] },
 ];
 
+export const BETA_PREVIEW_NAV: readonly NavItem[] = [
+  { href: '/', label: 'Coming soon', matchPrefixes: ['/'] },
+  { href: '/demo', label: 'Sample workspace', matchPrefixes: ['/demo'] },
+  { href: '/pack/sample', label: 'Sample board brief', matchPrefixes: ['/pack/sample'] },
+];
+
 export const WORKSPACE_NAV: readonly NavItem[] = [
   {
     href: '/workspaces',

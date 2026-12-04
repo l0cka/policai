@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { MCP_PROTOCOL_VERSION, MCP_TOOLS } from '@/lib/agent-mcp';
 import { API_PLAN_QUOTAS } from '@/lib/api-keys';
+import { isBetaModeEnabled } from '@/lib/beta-gate';
 import { NON_LEGAL_ADVICE_NOTICE } from '@/lib/export-pack';
 
 const LLMS_TXT_BODY = [
@@ -63,11 +64,20 @@ const LLMS_TXT_BODY = [
 ].join('\n');
 
 export async function GET() {
-  return new NextResponse(LLMS_TXT_BODY, {
+  const betaNote = isBetaModeEnabled()
+    ? [
+        '## Availability',
+        '',
+        '- Policai Audit is currently in Private Beta. Public visitors can preview the sample workspace (/demo) and sample board brief (/pack/sample); workspaces, sign-in, and checkout require a beta invite code or email audit@policai.org.',
+        '',
+      ].join('\n')
+    : '';
+  const body = betaNote ? `${LLMS_TXT_BODY}\n${betaNote}` : LLMS_TXT_BODY;
+  return new NextResponse(body, {
     status: 200,
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600',
+      'Cache-Control': isBetaModeEnabled() ? 'public, max-age=300' : 'public, max-age=3600',
       'Access-Control-Allow-Origin': '*',
     },
   });

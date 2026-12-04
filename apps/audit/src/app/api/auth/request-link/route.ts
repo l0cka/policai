@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server';
 import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
 import { createMagicLink, normalizeEmail, sanitizeRedirectPath } from '@/lib/auth';
+import { isBetaEmailAllowed } from '@/lib/beta-gate';
 import { withDbTransaction } from '@/lib/db';
 import { createPostmarkTransportFromEnv } from '@/lib/email';
 import { assertTermsAccepted } from '@/lib/legal';
 import { allowSignInRequest } from '@/lib/rate-limit';
 
 const RATE_LIMITED_MESSAGE = 'Too many sign-in requests. Wait a while, then try again.';
+const BETA_INVITE_MESSAGE =
+  'This email address is not on the private beta list yet. Contact audit@policai.org to request an invite.';
 
 export async function POST(request: Request) {
   try {
@@ -43,7 +46,18 @@ export async function POST(request: Request) {
       limitedUrl.searchParams.set('error', 'rate_limited');
       return NextResponse.redirect(limitedUrl, 303);
     };
-    if (!(await allowSignInRequest(request, normalizeEmail(email)))) return rateLimited();
+    const normalizedEmail = normalizeEmail(email);
+    if (!isBetaEmailAllowed(normalizedEmail)) {
+      if (json) {
+        return NextResponse.json({ error: BETA_INVITE_MESSAGE }, { status: 403 });
+      }
+      const blockedUrl = new URL('/login', origin);
+      blockedUrl.searchParams.set('error', 'beta_not_invited');
+      blockedUrl.searchParams.set('email', normalizedEmail);
+      return NextResponse.redirect(blockedUrl, 303);
+    }
+
+    if (!(await allowSignInRequest(request, normalizedEmail))) return rateLimited();
 
     const issued = await withDbTransaction((query) =>
       createMagicLink(query, { email, orgName, redirectTo }),

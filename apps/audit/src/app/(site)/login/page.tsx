@@ -18,6 +18,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   rate_limited: 'Too many sign-in requests for this address. Wait a while, then request a new link.',
   email_unavailable:
     'Email sign-in delivery is temporarily unavailable. Contact audit@policai.org for immediate workspace access or explore the Sample workspace.',
+  beta_not_invited:
+    'This email address is not on the private beta invite list yet. Contact audit@policai.org to request beta access.',
 };
 
 function resolveLoginRedirect(params: Record<string, string | string[] | undefined>): string {
