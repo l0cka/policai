@@ -47,7 +47,7 @@ it('shows bills before Parliament, upcoming dates and recently made instruments'
   const before = screen.getByRole('region', { name: 'Before Parliament 1' });
   expect(within(before).getByRole('link', { name: 'My Face, My Rights Bill 2025' })).toHaveAttribute('href', '/policies/my-face');
   expect(within(before).getByText('Introduced in the Senate')).toBeInTheDocument();
-  expect(within(before).getByText('Passed 0 of 2 chambers')).toBeInTheDocument();
+  expect(within(before).getByRole('link', { name: 'My Face, My Rights Bill 2025' }).closest('article')).toHaveTextContent('Passed 0 of 2 chambers');
 
   const coming = screen.getByRole('region', { name: 'Coming up 1' });
   expect(within(coming).getByText(/Scheduled commencement/)).toBeInTheDocument();

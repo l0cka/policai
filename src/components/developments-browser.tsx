@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, CircleAlert } from 'lucide-react';
 import { PageIntro } from '@/components/layout';
 import { FilterBar, FilterSearch, FilterSelect } from '@/components/filter-bar';
-import { UpdateFeedRow } from '@/components/update-feed-row';
+import { DOT_TONES, ListRow, RowDot, reviewLabel } from '@/components/list-row';
 import { formatPolicyDate } from '@/lib/format-policy-date';
 import { precisionDateTime } from '@/lib/this-week';
 import { JURISDICTION_NAMES, getJurisdictionName } from '@/types';
@@ -131,55 +131,46 @@ function DevelopmentFeed({
           </h2>
           <div>
             {developments.map((development) => {
-              const verified = development.verification.status === 'verified';
               const confirmed = isConfirmedDevelopment(development);
               const stream = streamById[development.id] ?? 'government';
-              const streamLabel = getDevelopmentStreamName(stream);
-              const jurisdictionLabel = getJurisdictionName(development.jurisdiction);
               return (
-                <UpdateFeedRow
+                <ListRow
                   key={development.id}
                   id={development.id}
-                  indicator={confirmed ? { kind: 'verified' } : { kind: 'radar' }}
+                  marker={
+                    <RowDot
+                      label={confirmed ? 'Confirmed' : 'Collector radar lead'}
+                      className={confirmed ? DOT_TONES.settled : DOT_TONES.pending}
+                    />
+                  }
                   title={development.title}
-                  href={development.url}
-                  external
-                  meta={
+                  action={{ kind: 'external', href: development.url }}
+                  review={confirmed ? reviewLabel(development.verification.status) : 'Awaiting review'}
+                  summary={
                     <>
-                      {verified ? null : (
-                        <>
-                          <span className="inline-flex shrink-0 items-center gap-1 text-[var(--caution)]">
-                            <CircleAlert aria-hidden="true" className="h-3 w-3" />
-                            {confirmed ? 'Review due' : 'Awaiting review'}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                        </>
-                      )}
-                      <span className="lg:hidden">{jurisdictionLabel}</span>
-                      <span aria-hidden="true" className="lg:hidden">
-                        ·
-                      </span>
-                      <span className="xl:shrink-0">{development.sourceName}</span>
-                      {development.relatedPolicyId ? (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <Link
-                            href={`/policies/${development.relatedPolicyId}`}
-                            className="inline-flex shrink-0 items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
-                          >
-                            In register
-                            <ArrowRight aria-hidden="true" className="h-3 w-3" />
-                          </Link>
-                        </>
+                      {development.sourceName}
+                      {development.summary ? (
+                        <span className="ml-3">{development.summary}</span>
                       ) : null}
                     </>
                   }
-                  summary={development.summary}
-                  badge={streamLabel}
-                  badgeTone={stream === 'consultation' || !confirmed ? 'caution' : 'default'}
-                  secondaryColumn={jurisdictionLabel}
-                  dateLabel={developmentDate(development)}
-                  dateTime={developmentDateTime(development)}
+                  links={
+                    development.relatedPolicyId ? (
+                      <Link
+                        href={`/policies/${development.relatedPolicyId}`}
+                        className="inline-flex items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
+                      >
+                        In register
+                        <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                      </Link>
+                    ) : null
+                  }
+                  kind={getDevelopmentStreamName(stream)}
+                  place={getJurisdictionName(development.jurisdiction)}
+                  date={{
+                    label: developmentDate(development),
+                    dateTime: developmentDateTime(development),
+                  }}
                 />
               );
             })}

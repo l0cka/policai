@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { PageIntro } from '@/components/layout';
-import { Chip, EntryDetail, EntryRow, LegislativeRow, SourceLink } from '@/components/legislative-entry';
+import { ArrowUpRight } from 'lucide-react';
+import { ListRow, reviewLabel } from '@/components/list-row';
+import { StatusDot } from '@/components/policy-indicators';
+import { formatPolicyDate } from '@/lib/format-policy-date';
+import { precisionDateTime } from '@/lib/this-week';
 import { sydneyCalendarDate } from '@/lib/calendar-date';
 import { getPolicies } from '@/lib/data-service';
 import {
@@ -12,10 +16,10 @@ import {
   madeLaws,
   recentlyMade,
   type BillInParliament,
-  type MadeLaw,
+  type DatedEntry,
 } from '@/lib/legislation/overview';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
-import { getPolicyTypeName } from '@/types';
+import { getJurisdictionName, getPolicyTypeName } from '@/types';
 
 export const revalidate = 3600;
 
@@ -36,7 +40,6 @@ export const metadata: Metadata = {
 };
 
 function ChamberBar({ bill }: { bill: BillInParliament }) {
-  const label = `Passed ${bill.chambersPassed} of ${bill.chambers} ${bill.chambers === 1 ? 'chamber' : 'chambers'}`;
   return (
     <span className="inline-flex items-center gap-1.5">
       <span aria-hidden="true" className="inline-flex gap-0.5">
@@ -45,51 +48,63 @@ function ChamberBar({ bill }: { bill: BillInParliament }) {
             key={index}
             className={
               index < bill.chambersPassed
-                ? 'h-1.5 w-5 rounded-full bg-primary'
-                : 'h-1.5 w-5 rounded-full border border-border'
+                ? 'h-1.5 w-3 rounded-full bg-primary'
+                : 'h-1.5 w-3 rounded-full border border-border'
             }
           />
         ))}
       </span>
-      {label}
+      <span>
+        <span className="sr-only">Passed </span>
+        {bill.chambersPassed} of {bill.chambers} {bill.chambers === 1 ? 'chamber' : 'chambers'}
+      </span>
     </span>
   );
 }
 
-function BillRow({ bill }: { bill: BillInParliament }) {
+function SourceLink({ href }: { href: string }) {
   return (
-    <LegislativeRow entry={bill.last} chip={<Chip><ChamberBar bill={bill} /></Chip>}>
-      <span>{bill.last.label}</span>
-      {bill.last.detail ? (
-        <>
-          <span aria-hidden="true">·</span>
-          <EntryDetail detail={bill.last.detail} />
-        </>
-      ) : null}
-      <span aria-hidden="true">·</span>
-      <SourceLink href={bill.last.sourceUrl} />
-    </LegislativeRow>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-0.5 font-medium text-primary underline-offset-4 hover:underline"
+    >
+      Source
+      <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
+    </a>
   );
 }
 
-function LawRow({ law }: { law: MadeLaw }) {
+function stageText(entry: DatedEntry): string {
+  return entry.detail ? `${entry.label}: ${entry.detail}` : entry.label;
+}
+
+function LegislativeRow({
+  entry,
+  kind,
+  summary = stageText(entry),
+}: {
+  entry: DatedEntry;
+  kind: ReactNode;
+  summary?: ReactNode;
+}) {
+  const { record } = entry;
   return (
-    <LegislativeRow
-      entry={law.last}
-      chip={<Chip>{LEGISLATIVE_STAGE_NAMES[law.stage]}</Chip>}
-    >
-      <span>{getPolicyTypeName(law.record.type)}</span>
-      <span aria-hidden="true">·</span>
-      <span>{law.last.label}</span>
-      {law.last.detail ? (
-        <>
-          <span aria-hidden="true">·</span>
-          <EntryDetail detail={law.last.detail} />
-        </>
-      ) : null}
-      <span aria-hidden="true">·</span>
-      <SourceLink href={law.last.sourceUrl} />
-    </LegislativeRow>
+    <ListRow
+      marker={<StatusDot status={record.status} dates={record.dates} />}
+      title={record.title}
+      action={{ kind: 'link', href: `/policies/${record.id}` }}
+      review={reviewLabel(record.verification.status)}
+      summary={<span title={stageText(entry)}>{summary}</span>}
+      links={<SourceLink href={entry.sourceUrl} />}
+      kind={kind}
+      place={getJurisdictionName(record.jurisdiction)}
+      date={{
+        label: formatPolicyDate({ type: 'published', date: entry.date, precision: entry.precision }, { short: true }),
+        dateTime: precisionDateTime(entry.date, entry.precision),
+      }}
+    />
   );
 }
 
@@ -172,7 +187,7 @@ export default async function LegislationPage() {
         empty="No AI-related bill in the register is before a Parliament."
       >
         {bills.map((bill) => (
-          <BillRow key={bill.record.id} bill={bill} />
+          <LegislativeRow key={bill.record.id} entry={bill.last} kind={<ChamberBar bill={bill} />} />
         ))}
       </Section>
 
@@ -184,7 +199,11 @@ export default async function LegislationPage() {
         empty="No upcoming legislative dates in the register."
       >
         {upcoming.map((entry) => (
-          <EntryRow key={`${entry.record.id}-${entry.label}-${entry.date}`} entry={entry} />
+          <LegislativeRow
+            key={`${entry.record.id}-${entry.label}-${entry.date}`}
+            entry={entry}
+            kind={getPolicyTypeName(entry.record.type)}
+          />
         ))}
       </Section>
 
@@ -196,7 +215,11 @@ export default async function LegislationPage() {
         empty={`Nothing assented, registered or commenced in the last ${RECENT_DAYS} days.`}
       >
         {made.map((entry) => (
-          <EntryRow key={`${entry.record.id}-${entry.label}-${entry.date}`} entry={entry} />
+          <LegislativeRow
+            key={`${entry.record.id}-${entry.label}-${entry.date}`}
+            entry={entry}
+            kind={getPolicyTypeName(entry.record.type)}
+          />
         ))}
       </Section>
 
@@ -208,7 +231,17 @@ export default async function LegislationPage() {
         empty="No AI-related Act or instrument in the register has been made yet."
       >
         {laws.map((law) => (
-          <LawRow key={law.record.id} law={law} />
+          <LegislativeRow
+            key={law.record.id}
+            entry={law.last}
+            kind={LEGISLATIVE_STAGE_NAMES[law.stage]}
+            summary={
+              <>
+                {getPolicyTypeName(law.record.type)}
+                <span className="ml-3">{stageText(law.last)}</span>
+              </>
+            }
+          />
         ))}
       </Section>
     </div>

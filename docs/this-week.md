@@ -28,7 +28,7 @@ one newest-first briefing (`buildWeeklyActivityStream`):
 - Published analysis (`selectWeeklyArticles`), matched by `publishedAt` Sydney
   calendar day inside the window.
 - Verified, non-dismissed developments (`selectWeeklyDevelopments`), matched by
-  `detectedAt` inside the window and badged with their derived stream label.
+  `detectedAt` inside the window and shown as "Development" in the kind column.
 - Dated, sourced legislative lifecycle stages (`stagesBetween` in
   `src/lib/legislation/overview.ts`) for tracked bills, Acts and instruments in
   the register whose stage date falls inside the same seven-day window.
@@ -53,8 +53,10 @@ storage with separate precision metadata.
 
 ### Relationship with `/developments`
 
-`/this-week` and `/developments` share one row component
-(`src/components/update-feed-row.tsx`) but serve distinct roles:
+`/this-week` and `/developments` share the list row
+(`src/components/list-row.tsx`, described in
+[design-direction.md](./design-direction.md#other-pages)) with Timeline, Courts
+and Legislation, but serve distinct roles:
 
 - `/this-week` is the curated weekly briefing (confirmed activity across
   analysis, developments and parliamentary stages, plus upcoming dates).
