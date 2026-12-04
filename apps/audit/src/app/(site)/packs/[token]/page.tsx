@@ -40,12 +40,12 @@ export default async function PaidPackExplorerPage({
     return (
       <section>
         <PageIntro
-          eyebrow="Audit Pack Explorer · Hosted link expired"
-          title="This 90-day Audit Pack link has expired."
+          eyebrow="Hosted link expired"
+          title="This 90-day audit pack link has expired."
           lead="One-off Audit Pack explorer links remain active for 90 days from purchase. Generate a fresh verified snapshot against the latest policai.org register, or move to a continuous drift-monitored workspace."
           actions={
             <Link href="/pack" className="btn">
-              <span>Generate Fresh Audit Pack</span>
+              <span>Build a new audit pack</span>
               <IconArrowRight size={16} />
             </Link>
           }
@@ -85,11 +85,11 @@ export default async function PaidPackExplorerPage({
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
             <Link href="/pack" className="btn">
-              <span>Build New Audit Pack</span>
+              <span>Build a new audit pack</span>
               <IconArrowRight size={15} />
             </Link>
             <Link href="/login?redirectTo=%2Fworkspaces" className="btn btn-secondary">
-              Open Live Workspaces
+              Open workspaces
             </Link>
             <a
               href="mailto:audit@policai.org"

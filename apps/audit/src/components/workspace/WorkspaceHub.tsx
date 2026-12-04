@@ -286,7 +286,7 @@ export function WorkspaceHub({
                         className="btn btn-ghost btn-sm"
                       >
                         <IconPrinter size={14} />
-                        <span>Board Report</span>
+                        <span>Board report</span>
                       </a>
                       <a
                         href={`/api/workspaces/assessments/${assessment.id}/export?format=csv`}
@@ -306,7 +306,7 @@ export function WorkspaceHub({
         {canCreate ? (
           <aside className="ws-side" aria-labelledby="new-assessment-heading">
             <h2 id="new-assessment-heading" className="section-title">
-              Seed from Verified Catalog
+              Seed from verified catalog
             </h2>
             <p className="page-bar-count">New assessment</p>
             <form action="/api/workspaces/assessments" method="POST" className="wb-form-grid">
@@ -341,7 +341,7 @@ export function WorkspaceHub({
                     Organisation Pack (Privacy Act, Regulators, States &amp; Courts)
                   </option>
                   <option value="court_pack">
-                    Court Pack (All Verified Australian Court &amp; Tribunal Practice Notes)
+                    Court pack (all verified Australian court and tribunal practice notes)
                   </option>
                 </select>
               </label>
@@ -371,7 +371,7 @@ export function WorkspaceHub({
               </fieldset>
 
               <button type="submit" className="btn">
-                Create Obligation Register →
+                Create obligation register
               </button>
             </form>
           </aside>
@@ -384,7 +384,7 @@ export function WorkspaceHub({
             <h2 id="billing-heading" className="section-title">
               Plan: {planDef.name}
             </h2>
-            <p className="page-bar-count">Subscription &amp; Billing · AUD incl. GST</p>
+            <p className="page-bar-count">Subscription and billing, AUD incl. GST</p>
           </div>
           <p className="field-hint">
             Practitioner ($149/mo · 1 seat · 3 active assessments) and Team ($449/mo · 10 seats ·
@@ -410,7 +410,7 @@ export function WorkspaceHub({
               {org.stripeCustomerId ? (
                 <form action="/api/billing/portal" method="POST">
                   <button type="submit" className="btn btn-secondary btn-sm">
-                    Manage Billing Portal
+                    Manage billing
                   </button>
                 </form>
               ) : null}
@@ -423,7 +423,7 @@ export function WorkspaceHub({
         <section className="ws-setting" aria-labelledby="team-heading">
           <div className="ws-setting-head">
             <h2 id="team-heading" className="section-title">
-              Members &amp; Roles
+              Members and roles
             </h2>
             <p className="page-bar-count">
               Team ({team.members.length}/{org.seatLimit} seats)
@@ -470,7 +470,7 @@ export function WorkspaceHub({
               </div>
               <div className="ws-setting-actions">
                 <button type="submit" className="btn btn-secondary btn-sm">
-                  Send Invitation
+                  Send invitation
                 </button>
               </div>
             </form>
@@ -481,7 +481,7 @@ export function WorkspaceHub({
           <section className="ws-setting ws-setting--wide" aria-labelledby="alerts-heading">
             <div className="ws-setting-head">
               <h2 id="alerts-heading" className="section-title">
-                Change-Impact Digest Channels
+                Change-impact digest channels
               </h2>
               <p className="page-bar-count">Automated SHA-256 drift alerts</p>
             </div>
@@ -510,7 +510,7 @@ export function WorkspaceHub({
                 />
               </label>
               <button type="submit" className="btn btn-secondary">
-                Save Alert Settings
+                Save alert settings
               </button>
             </form>
           </section>

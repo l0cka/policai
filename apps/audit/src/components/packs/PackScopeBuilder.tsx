@@ -196,12 +196,12 @@ export function PackScopeBuilder({
       <section aria-labelledby="pack-kind-heading">
         <div className="pack-section-head" style={{ marginBottom: 'var(--space-3)' }}>
           <div>
-            <p className="page-eyebrow">Step 1 · Select pack format</p>
+            <p className="page-eyebrow">Step 1: select pack format</p>
             <h2 id="pack-kind-heading" className="section-title">
-              Choose Court AI Pack or tailored Organisation Pack
+              Choose a court AI pack or a tailored organisation pack
             </h2>
           </div>
-          <p className="label">One-off AUD payment · Incl. GST · 90-day hosted explorer</p>
+          <p className="label">One-off AUD payment, GST included, 90-day hosted explorer</p>
         </div>
 
         <div className="pack-kind-grid" role="group" aria-label="Audit pack type">
@@ -213,7 +213,7 @@ export function PackScopeBuilder({
           >
             <div>
               <div className="pack-kind-head">
-                <p className="page-eyebrow">Enterprise &amp; Government</p>
+                <p className="page-eyebrow">Enterprise and government</p>
                 <span className="pack-kind-price">AUD $495</span>
               </div>
               <h3 className="record-title" style={{ marginTop: 'var(--space-1)' }}>
@@ -226,7 +226,7 @@ export function PackScopeBuilder({
             <div className="pack-kind-meta">
               <span>Tailored jurisdiction &amp; audience scope</span>
               <span>·</span>
-              <span>Interactive Web Explorer + 4 export formats</span>
+              <span>Web explorer and 4 export formats</span>
             </div>
           </button>
 
@@ -238,7 +238,7 @@ export function PackScopeBuilder({
           >
             <div>
               <div className="pack-kind-head">
-                <p className="page-eyebrow">Litigation &amp; Chambers</p>
+                <p className="page-eyebrow">Litigation and chambers</p>
                 <span className="pack-kind-price">AUD $249</span>
               </div>
               <h3 className="record-title" style={{ marginTop: 'var(--space-1)' }}>
@@ -251,7 +251,7 @@ export function PackScopeBuilder({
             <div className="pack-kind-meta">
               <span>All Australian court &amp; tribunal practice notes</span>
               <span>·</span>
-              <span>Interactive Web Explorer + 4 export formats</span>
+              <span>Web explorer and 4 export formats</span>
             </div>
           </button>
         </div>
@@ -289,7 +289,7 @@ export function PackScopeBuilder({
           <section className="pack-section" aria-labelledby="scope-jurisdictions-heading">
             <div className="pack-section-head">
               <div>
-                <p className="page-eyebrow">Step 2 · Jurisdiction footprint</p>
+                <p className="page-eyebrow">Step 2: jurisdiction footprint</p>
                 <h2 id="scope-jurisdictions-heading" className="section-title">
                   Australian jurisdictions
                 </h2>
@@ -346,7 +346,7 @@ export function PackScopeBuilder({
           <section className="pack-section pack-section--hair" aria-labelledby="scope-audiences-heading">
             <div className="pack-section-head">
               <div>
-                <p className="page-eyebrow">Step 3 · Regulated entity profile</p>
+                <p className="page-eyebrow">Step 3: regulated entity profile</p>
                 <h2 id="scope-audiences-heading" className="section-title">
                   Target audiences
                 </h2>
@@ -464,14 +464,14 @@ export function PackScopeBuilder({
                 <FacetBreakdownChart
                   mode="coverage"
                   eyebrow="Legal standing"
-                  title="By Legal Force"
+                  title="By legal force"
                   items={displayedPreview.coverage.byLegalForce}
                   emptyMessage="No instruments match the current scope."
                 />
                 <FacetBreakdownChart
                   mode="coverage"
                   eyebrow="Regulatory domains"
-                  title="By Theme"
+                  title="By theme"
                   items={displayedPreview.coverage.byTheme}
                   initialLimit={8}
                   emptyMessage="No themes match the current scope."
@@ -585,7 +585,7 @@ export function PackScopeBuilder({
         <aside className="pack-builder-sidebar" aria-label="Pack checkout and upgrade details">
           <div className="pack-checkout-card">
             <div>
-              <p className="page-eyebrow">Purchase via Stripe Checkout</p>
+              <p className="page-eyebrow">Purchase via Stripe checkout</p>
               <h2 className="record-title" style={{ marginTop: 'var(--space-1)' }}>
                 {activeProduct.name}
               </h2>
@@ -647,7 +647,7 @@ export function PackScopeBuilder({
               </label>
 
               <button type="submit" className="btn">
-                <span>Continue to Stripe Checkout</span>
+                <span>Continue to Stripe checkout</span>
                 <IconArrowRight size={16} />
               </button>
             </form>
@@ -681,7 +681,7 @@ export function PackScopeBuilder({
             <div className="pack-demo-callout">
               <p className="label">Want to inspect the workspace tracker first?</p>
               <Link href="/demo" className="btn btn-secondary">
-                <span>Explore Interactive Enterprise Demo</span>
+                <span>Open the sample workspace</span>
                 <IconArrowRight size={15} />
               </Link>
             </div>

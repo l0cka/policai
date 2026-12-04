@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { IconArrowUpRight, IconMenu, IconX } from '@/components/icons';
+import { IconMenu, IconX } from '@/components/icons';
 import { isPathActive, WORKSPACE_NAV } from '@/components/layout/nav';
 import { PolicaiAuditLogo } from '@/components/layout/PolicaiAuditLogo';
-import { PUBLIC_REGISTER_URL } from '@/components/layout/site-copy';
+import { SiteSwitcher } from '@/components/layout/SiteSwitcher';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 
 function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
@@ -23,33 +23,6 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () 
           {item.label}
         </Link>
       ))}
-    </>
-  );
-}
-
-function RegisterLink({ onNavigate }: { onNavigate?: () => void }) {
-  return (
-    <>
-      <a
-        href={PUBLIC_REGISTER_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="nav-item"
-        onClick={onNavigate}
-      >
-        <span>Policai register</span>
-        <IconArrowUpRight size={14} />
-      </a>
-      <a
-        href={`${PUBLIC_REGISTER_URL}/search`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="nav-item"
-        onClick={onNavigate}
-      >
-        <span>Clause search</span>
-        <IconArrowUpRight size={14} />
-      </a>
     </>
   );
 }
@@ -95,11 +68,11 @@ export function WorkspaceNav() {
         <Link href="/" aria-label="Policai Audit home" className="app-brand">
           <PolicaiAuditLogo />
         </Link>
+        <SiteSwitcher />
         <nav aria-label="Primary" className="app-nav">
           <NavLinks pathname={pathname} />
         </nav>
         <div className="app-sidebar-foot">
-          <RegisterLink />
           <SignOutForm />
           <div className="app-sidebar-theme">
             <ThemeToggle label="Colour theme, sidebar" size="compact" />
@@ -125,10 +98,10 @@ export function WorkspaceNav() {
 
         {menuOpen ? (
           <div id="workspace-mobile-navigation" className="menu-panel" onBlur={handleFocusLeave}>
+            <SiteSwitcher />
             <nav aria-label="Mobile" className="menu-links">
               <NavLinks pathname={pathname} onNavigate={closeMenu} />
               <hr className="menu-sep" />
-              <RegisterLink onNavigate={closeMenu} />
               <SignOutForm />
               <hr className="menu-sep" />
               <div className="menu-footer">

@@ -6,7 +6,6 @@ import {
   IconDownload,
   IconLock,
   IconPrinter,
-  IconRefreshCw,
 } from '@/components/icons';
 import { PageBar } from '@/components/layout/PageBar';
 import {
@@ -52,7 +51,6 @@ export interface AssessmentWorkbenchProps {
   actorEmail: string;
   detail: AssessmentDetail;
   initialTab?: WorkbenchTab;
-  onResetDemo?: () => void;
 }
 
 const DEFAULT_TRACKER_FILTERS: TrackerFilterState = {
@@ -98,7 +96,6 @@ export function AssessmentWorkbench({
   actorEmail,
   detail,
   initialTab = 'overview',
-  onResetDemo,
 }: AssessmentWorkbenchProps) {
   const [activeTab, setActiveTab] = useState<WorkbenchTab>(() => parseInitialTab(initialTab));
   const [responses, setResponses] = useState<ObligationResponseRecord[]>(detail.responses);
@@ -525,7 +522,7 @@ export function AssessmentWorkbench({
             className="btn btn-sm"
           >
             <IconPrinter size={14} />
-            <span>Board Brief (Print/PDF)</span>
+            <span>Board brief</span>
           </a>
           <a
             href={`/api/workspaces/assessments/${encodeURIComponent(assessmentId)}/export?format=csv`}
@@ -555,7 +552,7 @@ export function AssessmentWorkbench({
             onClick={() => handleDemoExport('html', 'executive')}
           >
             <IconPrinter size={14} />
-            <span>Board Brief (Print/PDF)</span>
+            <span>Board brief</span>
           </button>
           <button
             type="button"
@@ -579,12 +576,6 @@ export function AssessmentWorkbench({
           >
             <span>JSON</span>
           </button>
-          {onResetDemo ? (
-            <button type="button" className="btn btn-ghost btn-sm" onClick={onResetDemo}>
-              <IconRefreshCw size={14} />
-              <span>Reset sample</span>
-            </button>
-          ) : null}
         </>
       )}
     </div>
@@ -605,14 +596,17 @@ export function AssessmentWorkbench({
         }
         title={detail.assessment.title}
         count={
-          <>
-            {detail.assessment.matterOrSystemRef
-              ? `Ref: ${detail.assessment.matterOrSystemRef} · `
-              : ''}
-            {metrics.totalPolicies} instruments · {metrics.total} tracked items
-            {mode === 'workspace' ? ` · Role: ${actorRole}` : ''} · Catalog{' '}
-            <code>{detail.assessment.catalogVersion.slice(0, 12)}…</code>
-          </>
+          <span className="wb-bar-meta">
+            {detail.assessment.matterOrSystemRef ? (
+              <span>Ref {detail.assessment.matterOrSystemRef}</span>
+            ) : null}
+            <span>{metrics.totalPolicies} instruments</span>
+            <span>{metrics.total} tracked items</span>
+            {mode === 'workspace' ? <span>Role: {actorRole}</span> : null}
+            <span>
+              Catalog <code>{detail.assessment.catalogVersion.slice(0, 12)}</code>
+            </span>
+          </span>
         }
         actions={exportActions}
       >
@@ -633,7 +627,7 @@ export function AssessmentWorkbench({
             className="wb-tab"
             onClick={() => switchTab('tracker')}
           >
-            <span>Obligation Tracker</span>
+            <span>Obligation tracker</span>
             <span className="wb-tab-chip">{metrics.total}</span>
           </button>
           <button
@@ -643,7 +637,7 @@ export function AssessmentWorkbench({
             className="wb-tab"
             onClick={() => switchTab('gaps')}
           >
-            <span>Gaps &amp; Remediation</span>
+            <span>Gaps and remediation</span>
             {metrics.openGapsCount > 0 ? (
               <span className="wb-tab-chip wb-tab-chip--gap">{metrics.openGapsCount}</span>
             ) : null}
@@ -660,7 +654,7 @@ export function AssessmentWorkbench({
             className="wb-tab"
             onClick={() => switchTab('audit')}
           >
-            <span>Audit Trail</span>
+            <span>Audit trail</span>
             <span className="wb-tab-chip">{attestations.length + driftEvents.length}</span>
           </button>
         </nav>

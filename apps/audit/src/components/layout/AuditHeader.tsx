@@ -3,17 +3,11 @@
 import { useEffect, useRef, useState, type FocusEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { IconArrowUpRight, IconMenu, IconX } from '@/components/icons';
+import { IconMenu, IconX } from '@/components/icons';
 import { isPathActive, MARKETING_NAV } from '@/components/layout/nav';
 import { PolicaiAuditLogo } from '@/components/layout/PolicaiAuditLogo';
-import { PUBLIC_REGISTER_URL } from '@/components/layout/site-copy';
+import { SiteSwitcher } from '@/components/layout/SiteSwitcher';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
-
-const REGISTER_LINKS = [
-  { href: PUBLIC_REGISTER_URL, label: 'Public Register' },
-  { href: `${PUBLIC_REGISTER_URL}/rule-finder`, label: 'Rule Finder' },
-  { href: `${PUBLIC_REGISTER_URL}/search`, label: 'Clause Search' },
-] as const;
 
 function SiteNavLinks({
   pathname,
@@ -24,14 +18,6 @@ function SiteNavLinks({
 }) {
   return (
     <>
-      <Link
-        href="/"
-        aria-current={pathname === '/' ? 'page' : undefined}
-        className="nav-item"
-        onClick={onNavigate}
-      >
-        Overview
-      </Link>
       {MARKETING_NAV.map((item) => (
         <Link
           key={item.href}
@@ -42,26 +28,6 @@ function SiteNavLinks({
         >
           {item.label}
         </Link>
-      ))}
-    </>
-  );
-}
-
-function RegisterLinks({ onNavigate }: { onNavigate?: () => void }) {
-  return (
-    <>
-      {REGISTER_LINKS.map((item) => (
-        <a
-          key={item.href}
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="nav-item"
-          onClick={onNavigate}
-        >
-          <span>{item.label}</span>
-          <IconArrowUpRight size={14} />
-        </a>
       ))}
     </>
   );
@@ -101,6 +67,8 @@ export function AuditHeader() {
           <PolicaiAuditLogo />
         </Link>
 
+        <SiteSwitcher />
+
         <nav aria-label="Primary" className="app-nav">
           <SiteNavLinks pathname={pathname} />
         </nav>
@@ -113,7 +81,6 @@ export function AuditHeader() {
           >
             Sign in
           </Link>
-          <RegisterLinks />
           <div className="app-sidebar-theme">
             <ThemeToggle label="Colour theme, sidebar" size="compact" />
           </div>
@@ -139,6 +106,7 @@ export function AuditHeader() {
 
         {mobileOpen ? (
           <div id="audit-mobile-navigation" className="menu-panel" onBlur={handleFocusLeave}>
+            <SiteSwitcher />
             <nav aria-label="Mobile" className="menu-links">
               <SiteNavLinks pathname={pathname} onNavigate={closeMobile} />
               <hr className="menu-sep" />
@@ -150,7 +118,6 @@ export function AuditHeader() {
               >
                 <span>Sign in</span>
               </Link>
-              <RegisterLinks onNavigate={closeMobile} />
               <hr className="menu-sep" />
               <div className="menu-footer">
                 <span className="menu-footer-label">Colour theme</span>

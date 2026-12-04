@@ -108,7 +108,7 @@ export function GapRegister({
     { key: 'all', label: 'All action items', count: allOpenRows.length },
     { key: 'overdue', label: 'Overdue', count: counts.overdue },
     { key: 'drift', label: 'Drift review', count: counts.driftPending },
-    { key: 'critical_high', label: 'Critical & High', count: counts.criticalHigh },
+    { key: 'critical_high', label: 'Critical and high', count: counts.criticalHigh },
     { key: 'unassigned', label: 'Unassigned', count: counts.unassigned },
   ];
 
@@ -149,11 +149,9 @@ export function GapRegister({
                       aria-hidden="true"
                     />
                     <span>{getJurisdictionLabel(row.jurisdiction)}</span>
-                    <span>·</span>
                     <span>{getLegalForceLabel(row.legalForce)}</span>
                     {row.controlRef ? (
                       <>
-                        <span>·</span>
                         <span className="control-ref-badge">{row.controlRef}</span>
                       </>
                     ) : null}
@@ -244,7 +242,7 @@ export function GapRegister({
           <span className="kpi-sub">Past target date</span>
         </div>
         <div className="kpi-cell">
-          <span className="label">Critical / High</span>
+          <span className="label">Critical or high</span>
           <span className={`kpi-value ${counts.criticalHigh > 0 ? 'kpi-value--gap' : ''}`}>
             {counts.criticalHigh}
           </span>
@@ -281,7 +279,7 @@ export function GapRegister({
                 className="btn btn-secondary btn-sm"
               >
                 <IconDownload size={14} />
-                <span>Export Gap Register CSV</span>
+                <span>Export gap register CSV</span>
               </a>
               <a
                 href={`/api/workspaces/assessments/${encodeURIComponent(assessmentId)}/export?format=html&view=gaps`}
@@ -290,7 +288,7 @@ export function GapRegister({
                 className="btn btn-secondary btn-sm"
               >
                 <IconPrinter size={14} />
-                <span>Print Gap Brief</span>
+                <span>Print gap brief</span>
               </a>
             </>
           ) : (
@@ -301,7 +299,7 @@ export function GapRegister({
                 onClick={onExportCsv}
               >
                 <IconDownload size={14} />
-                <span>Export Gap Register CSV</span>
+                <span>Export gap register CSV</span>
               </button>
               <button
                 type="button"
@@ -309,7 +307,7 @@ export function GapRegister({
                 onClick={onPrintBrief}
               >
                 <IconPrinter size={14} />
-                <span>Print Gap Brief</span>
+                <span>Print gap brief</span>
               </button>
             </>
           )}

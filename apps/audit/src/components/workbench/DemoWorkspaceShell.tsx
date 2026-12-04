@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { IconRefreshCw } from '@/components/icons';
 import type { OrgRole } from '@/lib/roles';
@@ -31,29 +30,15 @@ export function DemoWorkspaceShell({
 
   return (
     <div>
-      <aside className="sample-banner" role="region" aria-label="Sample workspace notice">
-        <div className="sample-banner-copy">
-          <span className="sample-banner-eyebrow">
-            Sample workspace · Read-only enterprise preview
-          </span>
-          <p className="sample-banner-text">
-            Fictional Australian organisation mapped to real Policai primary-sourced instruments.
-            Edits, bulk assignments, and drift acknowledgements run locally in your browser and are
-            not persisted.
-          </p>
-        </div>
-        <div className="sample-banner-actions">
-          <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
-            <IconRefreshCw size={14} />
-            <span>Reset sample</span>
-          </button>
-          <Link href="/login" className="btn btn-sm">
-            Start Free Workspace
-          </Link>
-          <Link href="/pack" className="btn btn-secondary btn-sm">
-            Buy One-Off Pack
-          </Link>
-        </div>
+      <aside className="sample-banner" aria-label="Sample workspace notice">
+        <p className="sample-banner-text">
+          <strong>Sample workspace.</strong> A fictional organisation mapped to real instruments.
+          Edits stay in your browser and are not saved.
+        </p>
+        <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
+          <IconRefreshCw size={14} />
+          <span>Reset sample</span>
+        </button>
       </aside>
 
       <AssessmentWorkbench
@@ -64,7 +49,6 @@ export function DemoWorkspaceShell({
         actorEmail={actorEmail}
         detail={initialDetail}
         initialTab={initialTab}
-        onResetDemo={handleReset}
       />
     </div>
   );
