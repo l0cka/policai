@@ -103,7 +103,7 @@ function repository() {
     spawnSync(
       path.join(repoRoot, 'node_modules', '.bin', 'tsx'),
       ['--tsconfig', path.join(repoRoot, 'tsconfig.json'), path.join(repoRoot, 'scripts', 'check-signed-records.ts'), base, head],
-      { cwd, encoding: 'utf8' },
+      { cwd, encoding: 'utf8', env: { ...process.env, NODE_NO_WARNINGS: '1' } },
     );
   git('init', '--quiet', '--initial-branch=main');
   return { git, commit, check };

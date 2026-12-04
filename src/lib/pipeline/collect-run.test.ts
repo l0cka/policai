@@ -718,6 +718,7 @@ describe('collect CLI flags', () => {
     const env = { ...process.env };
     delete env.USE_CLEF_CLASSIFIER;
     delete env.POLICAI_COLLECTOR_STATE;
+    env.NODE_NO_WARNINGS = '1';
     return spawnSync(
       path.join(repoRoot, 'node_modules', '.bin', 'tsx'),
       [
