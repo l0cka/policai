@@ -14,7 +14,7 @@ tokens from `app/design-tokens.css` and declares A2J-only values after them:
 `--sidebar-width`, `--topbar-height`, `--control-height`, the stream colours
 `--s-*` and the sector category colours `--cat-*`. Stream colours are data
 colours: they fill the dot on a row and on its filter, and the row also names
-its stream in a chip, so colour is never the only cue.
+its stream in words, so colour is never the only cue.
 
 ## Shell
 
@@ -81,10 +81,21 @@ its stream in a chip, so colour is never the only cue.
 ## Rows
 
 - **Signals.** `app/signal-row.tsx` renders one row on the feed and on
-  `/this-week`: stream dot, title (to the source, new tab) with the source name
-  beside it, a second line with the summary or the opportunity reason, the
-  stream chip and the date on the right. Rows are about 44px and one or two
-  lines; below 720px the title wraps and the chip moves under the date.
+  `/this-week`, in Policai's shared row order: stream dot, title (to the
+  source, new tab), summary, stream, source and date. The summary is the blurb,
+  or the opportunity reason on an opportunity. `.rows` is a size container.
+  When it is at least 52rem wide the row is one 44px line with fixed columns
+  (`0.5rem minmax(0, 5fr) minmax(0, 4fr) 6.5rem 9rem 6rem`); the summary,
+  stream and source are muted text and truncate. Narrower (phones, tablets and
+  the feed beside the 1280px rail) it is two lines: the full title with the
+  date on the right, then the source and one truncated line of summary with
+  the stream on the right. The stream is always written out, since the dot is
+  colour only; an unknown stream reads "Unclassified".
+- **Exception labels.** A row carries a label only when it differs from the
+  list it sits in. "Opportunity" (caution, 500) follows the title of an open
+  opportunity on the unfiltered feed; with the opportunities filter on, and in
+  the opportunities section of `/this-week`, every row is one, so none is
+  labelled (`markOpportunity`).
 - **Feed.** The radar is GET forms and links only: search, stream, opportunity
   and screened-out filters, and pagination work without JavaScript. The page
   bar carries the search; the filter strip sits under it. Results come before

@@ -78,7 +78,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rad
 
           <RadarPagination state={state} pagination={pagination} />
           <div className="rows">
-            {rows.map((row) => <SignalRow key={row.id} item={row} opportunity={row.opportunity_open} />)}
+            {rows.map((row) => <SignalRow key={row.id} item={row} opportunity={row.opportunity_open} markOpportunity={!opp} />)}
           </div>
           <RadarPagination state={state} pagination={pagination} position="bottom" />
 
