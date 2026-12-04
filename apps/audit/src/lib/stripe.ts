@@ -1,5 +1,6 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { PackScopeParams } from './catalog';
+import { CHECKOUT_TERMS_MESSAGE } from './legal';
 import { PACK_PRODUCTS } from './pricing';
 
 export interface CreatePackCheckoutInput {
@@ -102,6 +103,7 @@ export async function createPackCheckoutSession(
   form.set('tax_id_collection[enabled]', 'true');
   form.set('invoice_creation[enabled]', 'true');
   form.set('consent_collection[terms_of_service]', 'required');
+  form.set('custom_text[terms_of_service_acceptance][message]', CHECKOUT_TERMS_MESSAGE);
   form.set('line_items[0][quantity]', '1');
   form.set('line_items[0][price_data][currency]', 'aud');
   form.set('line_items[0][price_data][unit_amount]', String(product.amountCentsAud));

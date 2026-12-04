@@ -2,22 +2,22 @@
 export const LEGAL_CONTENT = {
   websiteTerms: {
     html: "",
-    unresolvedReviewItems: 16,
+    unresolvedReviewItems: 40,
   },
   commercialTerms: {
     html: "",
-    unresolvedReviewItems: 31,
+    unresolvedReviewItems: 71,
   },
   privacy: {
     html: "",
-    unresolvedReviewItems: 22,
+    unresolvedReviewItems: 47,
   },
   disclaimer: {
     html: "",
-    unresolvedReviewItems: 5,
+    unresolvedReviewItems: 18,
   },
   refunds: {
     html: "",
-    unresolvedReviewItems: 4,
+    unresolvedReviewItems: 8,
   },
 } as const;

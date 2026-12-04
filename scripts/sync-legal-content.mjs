@@ -14,6 +14,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const sourceDir = resolve(process.argv[2] ?? join(root, 'docs/legal'));
 const target = join(root, 'apps/audit/src/lib/legal-content.generated.ts');
 const REFUND_PART_HEADING = '## Part C';
+const UNRESOLVED_MARKER =
+  /REVIEW REQUIRED|\bDRAFT\b|UNRESOLVED|review-pack\.md|engineering-handoff\.md|\b(?:ENG|CORP|COMM|STAT)-\d/g;
 
 function remarkGfmTables() {
   const data = this.data();
@@ -46,7 +48,7 @@ const documents = {
 };
 
 const entries = Object.entries(documents).map(([key, markdown]) => {
-  const unresolved = (markdown.match(/\[REVIEW REQUIRED/g) ?? []).length;
+  const unresolved = (markdown.match(UNRESOLVED_MARKER) ?? []).length;
   const html = unresolved === 0 ? render(markdown) : '';
   return `  ${key}: {\n    html: ${JSON.stringify(html)},\n    unresolvedReviewItems: ${unresolved},\n  },`;
 });

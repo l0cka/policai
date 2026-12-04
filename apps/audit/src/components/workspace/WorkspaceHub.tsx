@@ -466,7 +466,6 @@ export function WorkspaceHub({
                     required
                     placeholder="colleague@organisation.com.au"
                   />
-                  <CollectionNotice purpose="send your colleague a workspace invitation" />
                 </label>
                 <label className="field">
                   <span className="label">Role</span>
@@ -478,6 +477,7 @@ export function WorkspaceHub({
                   </select>
                 </label>
               </div>
+              <CollectionNotice purpose="send your colleague a workspace invitation" />
               <div className="ws-setting-actions">
                 <button type="submit" className="btn btn-secondary btn-sm">
                   Send invitation

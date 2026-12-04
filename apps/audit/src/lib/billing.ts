@@ -5,6 +5,7 @@ import {
   type PackKind,
   type SubscriptionPlan,
 } from './pricing';
+import { CHECKOUT_TERMS_MESSAGE } from './legal';
 import type { CheckoutSessionResult } from './stripe';
 
 export type PaidSubscriptionPlan = 'practitioner' | 'team';
@@ -53,6 +54,7 @@ export async function createSubscriptionCheckoutSession(input: {
   form.set('cancel_url', input.cancelUrl);
   form.set('allow_promotion_codes', 'true');
   form.set('consent_collection[terms_of_service]', 'required');
+  form.set('custom_text[terms_of_service_acceptance][message]', CHECKOUT_TERMS_MESSAGE);
   form.set('automatic_tax[enabled]', 'true');
   form.set('tax_id_collection[enabled]', 'true');
   form.set('line_items[0][quantity]', '1');
@@ -246,11 +248,29 @@ async function stripeJson<T>(input: {
   return (await response.json()) as T;
 }
 
-function sessionPromotionCodeIds(session: Record<string, unknown>): string[] {
-  const discounts = Array.isArray(session.discounts) ? session.discounts : [];
-  return discounts
-    .map((discount) => (discount as { promotion_code?: unknown } | null)?.promotion_code)
-    .filter((id): id is string => typeof id === 'string' && id.length > 0);
+interface ExpandedCheckoutSession {
+  discounts?: Array<{ promotion_code?: unknown } | null> | null;
+  total_details?: {
+    amount_discount?: number | null;
+    breakdown?: {
+      discounts?: Array<{ discount?: { promotion_code?: unknown } | null } | null> | null;
+    } | null;
+  } | null;
+}
+
+function promotionCodeId(value: unknown): string | null {
+  if (typeof value === 'string' && value) return value;
+  const id = (value as { id?: unknown } | null)?.id;
+  return typeof id === 'string' && id ? id : null;
+}
+
+function sessionPromotionCodeIds(session: ExpandedCheckoutSession): string[] {
+  const attached = (session.discounts ?? []).map((entry) => entry?.promotion_code);
+  const applied = (session.total_details?.breakdown?.discounts ?? []).map(
+    (entry) => entry?.discount?.promotion_code,
+  );
+  const ids = [...attached, ...applied].map(promotionCodeId);
+  return Array.from(new Set(ids.filter((id): id is string => id !== null)));
 }
 
 export async function rollOverUnusedPackCredit(input: {
@@ -260,13 +280,19 @@ export async function rollOverUnusedPackCredit(input: {
   fetchImpl?: typeof fetch;
 }): Promise<{ creditedCentsAud: number }> {
   const fetchImpl = input.fetchImpl ?? fetch;
-  const { secretKey, session } = input;
-  const customerId = typeof session.customer === 'string' ? session.customer : null;
-  const subscriptionSessionId = typeof session.id === 'string' ? session.id : null;
+  const { secretKey } = input;
+  const customerId = typeof input.session.customer === 'string' ? input.session.customer : null;
+  const subscriptionSessionId = typeof input.session.id === 'string' ? input.session.id : null;
+  if (!customerId || !subscriptionSessionId) return { creditedCentsAud: 0 };
+
+  const session = await stripeJson<ExpandedCheckoutSession>({
+    secretKey,
+    method: 'GET',
+    path: `checkout/sessions/${encodeURIComponent(subscriptionSessionId)}?expand[]=total_details.breakdown`,
+    fetchImpl,
+  });
   const promotionCodeIds = sessionPromotionCodeIds(session);
-  if (!customerId || !subscriptionSessionId || promotionCodeIds.length === 0) {
-    return { creditedCentsAud: 0 };
-  }
+  if (promotionCodeIds.length === 0) return { creditedCentsAud: 0 };
 
   let packCheckoutSessionId: string | null = null;
   for (const promotionCodeId of promotionCodeIds) {
@@ -291,9 +317,7 @@ export async function rollOverUnusedPackCredit(input: {
     );
   }
 
-  const totalDetails = (session.total_details ?? {}) as { amount_discount?: unknown };
-  const appliedCents =
-    typeof totalDetails.amount_discount === 'number' ? totalDetails.amount_discount : 0;
+  const appliedCents = session.total_details?.amount_discount ?? 0;
   const remainderCents = PACK_PRODUCTS[packKind].amountCentsAud - appliedCents;
   if (remainderCents <= 0) return { creditedCentsAud: 0 };
 
