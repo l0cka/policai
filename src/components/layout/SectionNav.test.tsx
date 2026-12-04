@@ -20,6 +20,9 @@ describe('SectionNav', () => {
     ['/following', 'Register views', ['Records', 'Timeline', 'Coverage map', 'Rule finder', 'Clause search', 'Following'], 'Following'],
     ['/this-week', 'Updates views', ['This week', 'Developments'], 'This week'],
     ['/developments', 'Updates views', ['This week', 'Developments'], 'Developments'],
+    ['/legislation', 'Collections views', ['Legislation', 'Courts', 'Analysis'], 'Legislation'],
+    ['/courts', 'Collections views', ['Legislation', 'Courts', 'Analysis'], 'Courts'],
+    ['/analysis', 'Collections views', ['Legislation', 'Courts', 'Analysis'], 'Analysis'],
     ['/methodology', 'About views', ['Methodology', 'Source status', 'Refusing sites', 'Reuse terms'], 'Methodology'],
     ['/status', 'About views', ['Methodology', 'Source status', 'Refusing sites', 'Reuse terms'], 'Source status'],
     ['/status/refusals', 'About views', ['Methodology', 'Source status', 'Refusing sites', 'Reuse terms'], 'Refusing sites'],
@@ -43,7 +46,7 @@ describe('SectionNav', () => {
     for (const link of screen.getAllByRole('link')) expect(link).toHaveClass('min-h-11');
   });
 
-  it.each(['/policies/some-record', '/legislation', '/courts', '/analysis', '/analysis/some-piece'])(
+  it.each(['/policies/some-record', '/analysis/some-piece', '/approve'])(
     'renders nothing on %s',
     (path) => {
       const { container } = renderAt(path);

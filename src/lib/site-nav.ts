@@ -1,21 +1,14 @@
-/**
- * The site's information architecture. The header shows each section once;
- * a section's views are different ways of reading the same material, and the
- * footer lists them under their section.
- */
 export type NavLink = { href: string; label: string };
 
-export type NavSection = NavLink & {
-  views: readonly NavLink[];
-  /** Routes that belong to the section without being one of its views. */
-  alsoMatches?: readonly string[];
+export type NavGroup = {
+  label: string;
+  links: readonly NavLink[];
 };
 
-export const PRIMARY_SECTIONS: readonly NavSection[] = [
+export const NAV_GROUPS: readonly NavGroup[] = [
   {
-    href: '/',
     label: 'Register',
-    views: [
+    links: [
       { href: '/', label: 'Records' },
       { href: '/timeline', label: 'Timeline' },
       { href: '/coverage', label: 'Coverage map' },
@@ -23,54 +16,62 @@ export const PRIMARY_SECTIONS: readonly NavSection[] = [
       { href: '/search', label: 'Clause search' },
       { href: '/following', label: 'Following' },
     ],
-    alsoMatches: ['/policies'],
   },
   {
-    href: '/this-week',
     label: 'Updates',
-    views: [
+    links: [
       { href: '/this-week', label: 'This week' },
       { href: '/developments', label: 'Developments' },
     ],
   },
-  { href: '/legislation', label: 'Legislation', views: [] },
-  { href: '/courts', label: 'Courts', views: [] },
-  { href: '/analysis', label: 'Analysis', views: [] },
+  {
+    label: 'Collections',
+    links: [
+      { href: '/legislation', label: 'Legislation' },
+      { href: '/courts', label: 'Courts' },
+      { href: '/analysis', label: 'Analysis' },
+    ],
+  },
 ];
 
-export const ABOUT_SECTION: NavSection = {
-  href: '/methodology',
+export const SOURCE_STATUS_HREF = '/status';
+export const METHODOLOGY_LINK: NavLink = { href: '/methodology', label: 'Methodology' };
+
+export const ABOUT_GROUP: NavGroup = {
   label: 'About',
-  views: [
-    { href: '/methodology', label: 'Methodology' },
-    { href: '/status', label: 'Source status' },
+  links: [
+    METHODOLOGY_LINK,
+    { href: SOURCE_STATUS_HREF, label: 'Source status' },
     { href: '/status/refusals', label: 'Refusing sites' },
     { href: '/status/reuse', label: 'Reuse terms' },
   ],
 };
 
+const RECORD_ROUTES = ['/policies'];
+
 export const A2J_URL = 'https://a2j.policai.org';
 export const AUDIT_URL = 'https://audit.policai.org';
 export const AUDIT_CTA_ENABLED = process.env.NEXT_PUBLIC_POLICAI_AUDIT_LIVE === 'true';
 
-function routeMatches(pathname: string, href: string): boolean {
-  if (href === '/') return pathname === '/';
-  return pathname === href || pathname.startsWith(`${href}/`);
+export const POLICAI_SITES: readonly (NavLink & { current: boolean })[] = [
+  { href: 'https://policai.org', label: 'Register', current: true },
+  { href: A2J_URL, label: 'A2J', current: false },
+  { href: AUDIT_URL, label: 'Audit', current: false },
+];
+
+function routeContains(pathname: string, href: string): boolean {
+  return href !== '/' && pathname.startsWith(`${href}/`);
 }
 
-function sectionRoutes(section: NavSection): string[] {
-  return [section.href, ...section.views.map((view) => view.href), ...(section.alsoMatches ?? [])];
+export function linkCurrent(href: string, pathname: string): 'page' | 'true' | undefined {
+  if (pathname === href) return 'page';
+  if (routeContains(pathname, href)) return 'true';
+  if (href === '/' && RECORD_ROUTES.some((route) => pathname === route || routeContains(pathname, route))) {
+    return 'true';
+  }
+  return undefined;
 }
 
-export function isSectionActive(section: NavSection, pathname: string): boolean {
-  return sectionRoutes(section).some((href) => routeMatches(pathname, href));
-}
-
-/** The section whose views include this exact page, for the section sub-nav. */
-export function sectionForView(pathname: string): NavSection | null {
-  return (
-    [...PRIMARY_SECTIONS, ABOUT_SECTION].find(
-      (section) => section.views.length > 1 && section.views.some((view) => view.href === pathname),
-    ) ?? null
-  );
+export function groupForPage(pathname: string): NavGroup | null {
+  return [...NAV_GROUPS, ABOUT_GROUP].find((group) => group.links.some((link) => link.href === pathname)) ?? null;
 }

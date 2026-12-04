@@ -8,7 +8,7 @@ import { SectionNav } from '@/components/layout/SectionNav';
 import { themeInitScript } from '@/components/layout/theme-init';
 import { BackToTop } from '@/components/ui/back-to-top';
 import { WebMcpTools } from '@/components/webmcp-tools';
-import { getCollectionMeta } from '@/lib/data-service';
+import { getCollectionMeta, getPolicies } from '@/lib/data-service';
 import {
   SITE_ATOM_FEEDS,
   SITE_DESCRIPTION,
@@ -57,7 +57,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const collectionMeta = await getCollectionMeta();
+  const [collectionMeta, policies] = await Promise.all([getCollectionMeta(), getPolicies()]);
 
   return (
     <html
@@ -77,7 +77,7 @@ export default async function RootLayout({
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:text-sm focus:font-medium">
           Skip to content
         </a>
-        <Header {...collectionStripProps(collectionMeta)} />
+        <Header {...collectionStripProps(collectionMeta)} recordCount={policies.length} />
         <div className="flex flex-1 flex-col bg-background lg:my-2 lg:ml-60 lg:mr-2 lg:overflow-clip lg:rounded-[10px] lg:border lg:border-border">
           <SectionNav />
           <main id="main-content" className="flex-1">{children}</main>

@@ -1,27 +1,35 @@
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { formatCollectedAt } from '@/lib/collection-strip';
-import { A2J_URL, ABOUT_SECTION, PRIMARY_SECTIONS, type NavLink } from '@/lib/site-nav';
+import { cn } from '@/lib/utils';
+import { A2J_URL, ABOUT_GROUP, METHODOLOGY_LINK, NAV_GROUPS, SOURCE_STATUS_HREF, type NavLink } from '@/lib/site-nav';
 
-type FooterLink = NavLink & { external?: boolean; file?: boolean };
+type FooterLink = NavLink & { external?: boolean; file?: boolean; inSidebar?: boolean };
 
-const [register, updates, ...sections] = PRIMARY_SECTIONS;
+const SIDEBAR_HREFS = new Set([
+  ...NAV_GROUPS.flatMap((group) => group.links.map((link) => link.href)),
+  SOURCE_STATUS_HREF,
+  METHODOLOGY_LINK.href,
+  A2J_URL,
+]);
 
-const groups: Array<{ label: string; links: FooterLink[] }> = [
-  { label: register.label, links: [...register.views] },
-  { label: updates.label, links: [...updates.views, { href: '/feed.xml', label: 'RSS', file: true }] },
-  { label: 'Sections', links: sections.map(({ href, label }) => ({ href, label })) },
-  {
-    label: ABOUT_SECTION.label,
-    links: [
-      ...ABOUT_SECTION.views,
-      { href: '/api/policies', label: 'API', file: true },
-      { href: 'https://github.com/l0cka/policai', label: 'GitHub', external: true },
-      { href: 'https://github.com/l0cka/policai/issues', label: 'Feedback', external: true },
-      { href: A2J_URL, label: 'Policai A2J' },
-    ],
-  },
-];
+const extras: Record<string, FooterLink[]> = {
+  Updates: [{ href: '/feed.xml', label: 'RSS', file: true }],
+  About: [
+    { href: '/api/policies', label: 'API', file: true },
+    { href: 'https://github.com/l0cka/policai', label: 'GitHub', external: true },
+    { href: 'https://github.com/l0cka/policai/issues', label: 'Feedback', external: true },
+    { href: A2J_URL, label: 'Policai A2J' },
+  ],
+};
+
+const groups = [...NAV_GROUPS, ABOUT_GROUP].map((group) => {
+  const links: FooterLink[] = [...group.links, ...(extras[group.label] ?? [])].map((link) => ({
+    ...link,
+    inSidebar: SIDEBAR_HREFS.has(link.href),
+  }));
+  return { label: group.label, links, inSidebar: links.every((link) => link.inSidebar) };
+});
 
 const linkClass =
   'underline-grow transition-colors duration-[var(--dur-fast)] hover:text-foreground pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center';
@@ -43,9 +51,12 @@ export function Footer({ collectedAt }: { collectedAt: string | null }) {
           <p className="text-xs ">{formatCollectedAt(collectedAt)}</p>
           <ThemeToggle className="mt-2 self-start lg:hidden" />
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-6 text-xs sm:grid-cols-4">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-6 text-xs sm:grid-cols-4 lg:grid-cols-2">
           {groups.map((group) => (
-            <div key={group.label} className="flex flex-col gap-2.5 pointer-coarse:gap-0">
+            <div
+              key={group.label}
+              className={cn('flex flex-col gap-2.5 pointer-coarse:gap-0', group.inSidebar && 'lg:hidden')}
+            >
               <p className="page-eyebrow text-foreground/80">{group.label}</p>
               {group.links.map((link) =>
                 link.file || link.href.startsWith('http') ? (
@@ -53,12 +64,16 @@ export function Footer({ collectedAt }: { collectedAt: string | null }) {
                     key={link.href}
                     href={link.href}
                     {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className={`${linkClass} self-start text-muted-foreground`}
+                    className={cn(linkClass, 'self-start text-muted-foreground', link.inSidebar && 'lg:hidden')}
                   >
                     {link.label}
                   </a>
                 ) : (
-                  <Link key={link.href} href={link.href} className={`${linkClass} self-start text-muted-foreground`}>
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(linkClass, 'self-start text-muted-foreground', link.inSidebar && 'lg:hidden')}
+                  >
                     {link.label}
                   </Link>
                 ),

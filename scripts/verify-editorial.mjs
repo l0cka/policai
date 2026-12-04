@@ -284,15 +284,15 @@ try {
   await page.getByRole('button', { name: 'Open menu' }).click();
   const mobile = page.getByRole('navigation', { name: 'Mobile' });
   for (const name of [
-    'Register',
-    'Updates',
+    'This week',
+    'Developments',
     'Legislation',
     'Courts',
     'Analysis',
-    'About',
-    'A2J',
+    'Methodology',
   ])
     assert(await mobile.getByRole('link', { name, exact: true }).isVisible());
+  assert(await page.getByRole('navigation', { name: 'Policai sites' }).getByRole('link', { name: 'A2J', exact: true }).isVisible());
   await shot('mobile-navigation');
   await audit('mobile-navigation');
   await page.keyboard.press('Escape');
