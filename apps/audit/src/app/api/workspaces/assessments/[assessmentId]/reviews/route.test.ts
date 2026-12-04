@@ -117,7 +117,10 @@ function makeSession(role: OrgRole): SessionContext {
 function jsonRequest(path: string, body: string, method = 'POST'): Request {
   return new Request(`https://audit.policai.org${path}`, {
     method,
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      origin: 'https://audit.policai.org',
+    },
     body,
   });
 }
@@ -224,6 +227,7 @@ describe('document review & custom rules API routes', () => {
       deleteRule(
         new Request(`https://audit.policai.org/api/workspaces/rules/${RULE_ID}`, {
           method: 'DELETE',
+          headers: { origin: 'https://audit.policai.org' },
         }),
         params({ ruleId: RULE_ID }),
       ),
@@ -304,6 +308,7 @@ describe('document review & custom rules API routes', () => {
     const contributorDelete = await deleteRule(
       new Request(`https://audit.policai.org/api/workspaces/rules/${RULE_ID}`, {
         method: 'DELETE',
+        headers: { origin: 'https://audit.policai.org' },
       }),
       params({ ruleId: RULE_ID }),
     );
@@ -352,7 +357,11 @@ describe('document review & custom rules API routes', () => {
     const unsupportedRes = await postReview(
       new Request(
         `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/reviews`,
-        { method: 'POST', body: unsupportedForm },
+        {
+          method: 'POST',
+          headers: { origin: 'https://audit.policai.org' },
+          body: unsupportedForm,
+        },
       ),
       params({ assessmentId: ASSESSMENT_ID }),
     );
@@ -371,7 +380,11 @@ describe('document review & custom rules API routes', () => {
     const oversizedRes = await postReview(
       new Request(
         `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/reviews`,
-        { method: 'POST', body: oversizedForm },
+        {
+          method: 'POST',
+          headers: { origin: 'https://audit.policai.org' },
+          body: oversizedForm,
+        },
       ),
       params({ assessmentId: ASSESSMENT_ID }),
     );
@@ -635,6 +648,7 @@ describe('document review & custom rules API routes', () => {
     const deleteRes = await deleteRule(
       new Request(`https://audit.policai.org/api/workspaces/rules/${RULE_ID}`, {
         method: 'DELETE',
+        headers: { origin: 'https://audit.policai.org' },
       }),
       params({ ruleId: RULE_ID }),
     );
@@ -960,8 +974,18 @@ describe('document review & custom rules API routes', () => {
     ).toBe(true);
     expect(fetchSpy).toHaveBeenCalled();
     const calledUrl = String(fetchSpy.mock.calls[0][0]);
-    expect(calledUrl).toContain('https://policai.org/api/search/clauses');
-    expect(calledUrl).toContain('policyIds=nsw-sc-gen-23');
+    const calledInit = fetchSpy.mock.calls[0][1] as RequestInit | undefined;
+    expect(calledUrl).toBe('https://policai.org/api/search/clauses');
+    expect(calledUrl).not.toContain('?q=');
+    expect(calledInit?.method).toBe('POST');
+    const sentPayload = JSON.parse(String(calledInit?.body ?? '{}')) as {
+      q?: string;
+      policyIds?: string[];
+      limit?: number;
+    };
+    expect(sentPayload.policyIds).toEqual(['nsw-sc-gen-23']);
+    expect(sentPayload.limit).toBe(8);
+    expect(sentPayload.q).not.toContain('Lawyers may freely use');
 
     const listRes = await getReviews(
       new Request(`https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/reviews`),
@@ -1099,7 +1123,11 @@ describe('document review & custom rules API routes', () => {
     const res = await postReview(
       new Request(
         `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT_ID}/reviews`,
-        { method: 'POST', body: form },
+        {
+          method: 'POST',
+          headers: { origin: 'https://audit.policai.org' },
+          body: form,
+        },
       ),
       params({ assessmentId: ASSESSMENT_ID }),
     );
@@ -1237,9 +1265,96 @@ describe('document review & custom rules API routes', () => {
     const missingDeleteRes = await deleteRule(
       new Request(`https://audit.policai.org/api/workspaces/rules/${RULE_ID}`, {
         method: 'DELETE',
+        headers: { origin: 'https://audit.policai.org' },
       }),
       params({ ruleId: RULE_ID }),
     );
     expect(missingDeleteRes.status).toBe(404);
+  });
+
+  it('returns 403 when a contributor routes a finding whose obligation is in drift_review_required', async () => {
+    state.session = makeSession('contributor');
+    const writes: string[] = [];
+    state.dbRun = (fn) =>
+      fn((async (sql: string) => {
+        if (/^\s*(INSERT|UPDATE|DELETE)/.test(sql)) writes.push(sql);
+        if (sql.includes('FROM document_review_findings f')) {
+          return {
+            rows: [
+              {
+                id: FINDING_ID,
+                org_id: ORG_ID,
+                review_id: REVIEW_ID,
+                assessment_id: ASSESSMENT_ID,
+                severity: 'attention_required',
+                disposition: 'open',
+                disposition_note: '',
+                source_kind: 'obligation',
+                title: 'Must not use generative AI to generate affidavits',
+                rationale: 'Permissive drafting found.',
+                matched_excerpt: 'Staff may use generative AI to draft affidavits.',
+                paragraph_number: 1,
+                policy_id: 'nsw-sc-gen-23',
+                policy_title: 'Supreme Court of NSW Practice Note SC Gen 23',
+                obligation_id: 'nsw-sc-gen-23-001',
+                custom_rule_id: null,
+                source_quote:
+                  'Generative AI must not be used to generate the content of affidavits.',
+                source_locator: 'Paragraph 10',
+                source_url: 'https://supremecourt.nsw.gov.au/sc-gen-23',
+                source_content_hash: 'a'.repeat(64),
+                suggested_action: 'Route to Gap Register.',
+                linked_response_id: null,
+                updated_by: null,
+                created_at: '2026-12-03T00:00:00.000Z',
+                updated_at: '2026-12-03T00:00:00.000Z',
+                assessment_status: 'active',
+                document_name: 'draft.md',
+              },
+            ],
+            rowCount: 1,
+          };
+        }
+        if (sql.includes('FROM obligation_responses r')) {
+          return {
+            rows: [
+              {
+                id: RESPONSE_ID,
+                org_id: ORG_ID,
+                assessment_id: ASSESSMENT_ID,
+                policy_id: 'nsw-sc-gen-23',
+                obligation_id: 'nsw-sc-gen-23-001',
+                readiness_status: 'drift_review_required',
+                control_ref: 'AI-01',
+                priority: 'medium',
+                remediation_plan: '',
+                owner_name: 'General Counsel',
+                control_notes: '',
+                evidence_links: [],
+                due_date: null,
+                pinned_policy_revision_hash: 'r'.repeat(64),
+                pinned_source_content_hash: 'a'.repeat(64),
+                attested_by: USER_ID,
+                attested_by_email: 'auditor@harbour.example',
+                attested_at: '2026-12-02T00:00:00.000Z',
+                updated_at: '2026-12-02T00:00:00.000Z',
+              },
+            ],
+            rowCount: 1,
+          };
+        }
+        return { rows: [], rowCount: 0 };
+      }) as unknown as DbQuery);
+
+    const res = await patchFinding(
+      jsonRequest(
+        `/api/workspaces/assessments/${ASSESSMENT_ID}/reviews/${REVIEW_ID}/findings/${FINDING_ID}`,
+        JSON.stringify({ disposition: 'routed_to_gap' }),
+        'PATCH',
+      ),
+      params({ assessmentId: ASSESSMENT_ID, reviewId: REVIEW_ID, findingId: FINDING_ID }),
+    );
+    expect(res.status).toBe(403);
+    expect(writes).toEqual([]);
   });
 });

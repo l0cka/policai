@@ -1,6 +1,12 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { NextResponse } from 'next/server';
-import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
+import {
+  assertSameOrigin,
+  errorResponse,
+  isJsonRequest,
+  readFormBody,
+  readJsonBody,
+} from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { selectPackScope } from '@/lib/catalog';
 import { withDb, withDbTransaction } from '@/lib/db';
@@ -152,19 +158,21 @@ async function fetchSemanticClauseHits(
   }
 
   const baseUrl = process.env.POLICAI_CLAUSE_SEARCH_URL?.trim() || DEFAULT_CLAUSE_SEARCH_URL;
-  const scopedPolicyParam = policyIds.slice(0, 120).join(',');
+  const scopedPolicyIds = policyIds.slice(0, 120);
 
   const outcomes = await Promise.allSettled(
     queries.map(async (queryText) => {
-      const url = new URL(baseUrl);
-      url.searchParams.set('q', queryText);
-      if (scopedPolicyParam) {
-        url.searchParams.set('policyIds', scopedPolicyParam);
-      }
-      url.searchParams.set('limit', '8');
-
-      const response = await fetch(url.toString(), {
-        headers: { Accept: 'application/json' },
+      const response = await fetch(baseUrl, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          q: queryText,
+          ...(scopedPolicyIds.length > 0 ? { policyIds: scopedPolicyIds } : {}),
+          limit: 8,
+        }),
         signal: AbortSignal.timeout(CLAUSE_SEARCH_TIMEOUT_MS),
       });
       if (!response.ok) {
@@ -325,6 +333,8 @@ export async function POST(
   context: { params: Promise<{ assessmentId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'contributor');
 
