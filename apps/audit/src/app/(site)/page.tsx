@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PageBar } from '@/components/layout/PageBar';
+import { AuditEditorialShowcase, ProvenanceDriftDiagram } from '@/components/visuals/AuditVisuals';
 import { fetchAuditCatalog, type AuditCatalog } from '@/lib/catalog';
 import { PACK_PRODUCTS, SUBSCRIPTION_PLANS } from '@/lib/pricing';
 import { buildSamplePreview, type SamplePreviewStatus } from '@/lib/sample-preview';
@@ -152,6 +153,11 @@ export default async function AuditHomePage() {
             ))}
           </ul>
         </section>
+      </section>
+
+      <section className="audit-visual-band" aria-label="Evidence pack and provenance workflow">
+        <AuditEditorialShowcase />
+        <ProvenanceDriftDiagram />
       </section>
 
       <section className="home-plans" aria-labelledby="home-plans-title">

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
+import { GUIDE_SPOT_IMAGES, SectorIcon } from '@/components/guides/SectorIcon';
 import { MetricStrip, PageIntro } from '@/components/layout';
 import { getGuides } from '@/lib/guides';
 import { AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
@@ -122,18 +124,41 @@ export default async function GuidesIndexPage() {
         </p>
 
         <div className="guides-grid">
-          {guides.map((guide) => (
-            <article key={guide.slug} className="guide-card">
-              <div className="guide-card-top">
-                <span className="guide-eyebrow">{guide.sectorLabel}</span>
-                <h2 className="guide-card-title">
-                  <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
-                </h2>
-                <p className="guide-card-description">{guide.description}</p>
-                <p className="guide-card-audience">
-                  <strong>Built for:</strong> {guide.audience}
-                </p>
-              </div>
+          {guides.map((guide) => {
+            const spot = GUIDE_SPOT_IMAGES[guide.slug];
+            return (
+              <article key={guide.slug} className="guide-card">
+                <div className="guide-card-top">
+                  <div className="guide-card-header-row">
+                    <div className="guide-card-heading-group">
+                      <span className="guide-eyebrow-row">
+                        <SectorIcon slug={guide.slug} size={20} className="guide-sector-icon" />
+                        <span className="guide-eyebrow">{guide.sectorLabel}</span>
+                      </span>
+                      <h2 className="guide-card-title">
+                        <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
+                      </h2>
+                    </div>
+                    <Link
+                      href={`/guides/${guide.slug}`}
+                      className="guide-spot-thumb"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    >
+                      <Image
+                        src={spot.src}
+                        alt=""
+                        width={120}
+                        height={90}
+                        unoptimized
+                      />
+                    </Link>
+                  </div>
+                  <p className="guide-card-description">{guide.description}</p>
+                  <p className="guide-card-audience">
+                    <strong>Built for:</strong> {guide.audience}
+                  </p>
+                </div>
 
               <div>
                 <dl className="guide-stats">
@@ -183,7 +208,8 @@ export default async function GuidesIndexPage() {
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {AUDIT_CTA_ENABLED ? (

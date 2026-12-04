@@ -12,6 +12,7 @@ import {
   IconX,
 } from '@/components/icons';
 import { formatAuditDate } from '@/components/packs/pack-explorer-helpers';
+import { AuditFeatureIcon, DocumentScanAnimation } from '@/components/visuals/AuditVisuals';
 import type { AuditCatalog } from '@/lib/catalog';
 import { SAMPLE_DRAFT_TEXT, SAMPLE_DRAFT_TITLE } from '@/lib/demo-review-fixture';
 import {
@@ -545,8 +546,13 @@ export function DocumentReviewTab({
       <section className="review-composer" aria-label="Submit document for review">
         <div className="review-composer-head">
           <div className="review-composer-copy">
-            <p className="page-eyebrow">Document &amp; AI system review</p>
-            <h2 className="section-title">Scan a policy, DPIA, RFP, or court draft</h2>
+            <div className="audit-feature-heading">
+              <AuditFeatureIcon kind="doc-review" />
+              <div>
+                <p className="page-eyebrow">Document &amp; AI system review</p>
+                <h2 className="section-title">Scan a policy, DPIA, RFP, or court draft</h2>
+              </div>
+            </div>
             <p className="review-meta-note">
               Checks draft paragraphs against {scopedPolicyIds.length || catalog.policies.length}{' '}
               scoped Australian instrument
@@ -702,24 +708,35 @@ export function DocumentReviewTab({
         </section>
       ) : null}
 
-      {!activeReview ? (
-        <div className="review-empty-state" role="region" aria-label="Empty document reviews">
-          <IconFileText size={24} />
-          <h3 className="section-title">No document reviews recorded yet</h3>
-          <p>
-            Upload a .pdf, .docx, .md, or .txt draft or paste policy text above to surface source-grounded
-            findings across scoped Australian obligations and internal rules.
+      {submitting ? (
+        <div className="audit-scan-card" role="status" aria-live="polite">
+          <DocumentScanAnimation active />
+          <p className="audit-scan-status">
+            Matching draft paragraphs against verified Australian obligations and internal rules…
           </p>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={handleLoadSampleDraft}
-            disabled={!canMutate}
-          >
-            <IconFileText size={14} />
-            <span>Load sample draft</span>
-          </button>
         </div>
+      ) : null}
+
+      {!activeReview ? (
+        submitting ? null : (
+          <div className="review-empty-state" role="region" aria-label="Empty document reviews">
+            <DocumentScanAnimation />
+            <h3 className="section-title">No document reviews recorded yet</h3>
+            <p>
+              Upload a .pdf, .docx, .md, or .txt draft or paste policy text above to surface source-grounded
+              findings across scoped Australian obligations and internal rules.
+            </p>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={handleLoadSampleDraft}
+              disabled={!canMutate}
+            >
+              <IconFileText size={14} />
+              <span>Load sample draft</span>
+            </button>
+          </div>
+        )
       ) : (
         <>
           <div className="review-active-header">

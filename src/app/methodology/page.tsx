@@ -8,6 +8,7 @@ import {
 import { WATCH_SOURCES } from '@/lib/pipeline/sources';
 import { summarizeManualSourceCoverage } from '@/lib/source-monitoring';
 import { MetricStrip, PageIntro } from '@/components/layout';
+import { ProvenancePipelineSvg } from '@/components/methodology/ProvenancePipelineSvg';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
 
 export const revalidate = 3600;
@@ -94,6 +95,10 @@ export default async function MethodologyPage() {
               </dd>
             </div>
           </dl>
+          <ProvenancePipelineSvg
+            sourceCount={meta.collector.automaticSourceCount + manualCoverage.total}
+            recordCount={publicPolicies.length}
+          />
         </section>
 
         <section className="space-y-2 border-t border-border pt-6">

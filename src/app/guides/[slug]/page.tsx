@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { GUIDE_SPOT_IMAGES, SectorIcon } from '@/components/guides/SectorIcon';
 import { MetricStrip, PageIntro } from '@/components/layout';
 import { StatusPill } from '@/components/policy-indicators';
 import { formatPolicyDate } from '@/lib/format-policy-date';
@@ -436,6 +438,22 @@ export default async function GuideDetailPage({ params }: Params) {
           </div>
 
           <aside className="guide-detail-aside" aria-label="Guide actions and navigation">
+            <figure className="guide-aside-spot">
+              <div className="guide-aside-spot-frame">
+                <Image
+                  src={GUIDE_SPOT_IMAGES[guide.slug].src}
+                  alt={GUIDE_SPOT_IMAGES[guide.slug].alt}
+                  width={440}
+                  height={328}
+                  unoptimized
+                />
+              </div>
+              <figcaption className="guide-aside-spot-caption">
+                <SectorIcon slug={guide.slug} size={18} className="guide-sector-icon" />
+                <span>{guide.sectorLabel}</span>
+              </figcaption>
+            </figure>
+
             {guide.auditCta ? (
               <section className="guide-cta-card" aria-labelledby="guide-audit-cta">
                 <span className="guide-eyebrow">Policai Audit</span>

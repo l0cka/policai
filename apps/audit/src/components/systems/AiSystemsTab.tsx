@@ -14,6 +14,7 @@ import {
   IconX,
 } from '@/components/icons';
 import { formatAuditDate } from '@/components/packs/pack-explorer-helpers';
+import { AuditFeatureIcon } from '@/components/visuals/AuditVisuals';
 import './systems.css';
 
 export type AiSystemDeploymentStatus = 'planned' | 'pilot' | 'production' | 'retired';
@@ -893,8 +894,13 @@ export function AiSystemsTab({
 
       <div className="systems-header">
         <div className="systems-header-copy">
-          <p className="page-eyebrow">AI system &amp; vendor inventory</p>
-          <h2 className="section-title">Human-owned AI register &amp; regulatory drift map</h2>
+          <div className="audit-feature-heading">
+            <AuditFeatureIcon kind="ai-systems" />
+            <div>
+              <p className="page-eyebrow">AI system &amp; vendor inventory</p>
+              <h2 className="section-title">Human-owned AI register &amp; regulatory drift map</h2>
+            </div>
+          </div>
           <p className="systems-meta-note">
             Track deployed and planned AI systems, APP 1.7 automated decision-making exposure, and
             live primary-source regulatory drift across linked obligations.
