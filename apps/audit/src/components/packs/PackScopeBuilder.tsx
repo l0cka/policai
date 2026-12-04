@@ -202,7 +202,7 @@ export function PackScopeBuilder({
               Choose a court AI pack or a tailored organisation pack
             </h2>
           </div>
-          <p className="label">One-off AUD payment, GST included, 90-day hosted explorer</p>
+          <p className="label">One-off AUD payment, no GST charged, 90-day hosted explorer</p>
         </div>
 
         <div className="pack-kind-grid" role="group" aria-label="Audit pack type">
@@ -643,7 +643,7 @@ export function PackScopeBuilder({
                   className="input"
                 />
                 <span className="field-hint">
-                  GST tax invoice and ABN capture handled via Stripe Checkout.
+                  Stripe Checkout issues a PDF invoice and receipt. No GST is charged: Tideflow Pty Ltd is not registered for GST.
                 </span>
               </label>
               <CollectionNotice purpose="deliver your Audit Pack and receipt" />

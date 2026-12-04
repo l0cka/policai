@@ -55,12 +55,10 @@ export async function createSubscriptionCheckoutSession(input: {
   form.set('allow_promotion_codes', 'true');
   form.set('consent_collection[terms_of_service]', 'required');
   form.set('custom_text[terms_of_service_acceptance][message]', CHECKOUT_TERMS_MESSAGE);
-  form.set('automatic_tax[enabled]', 'true');
   form.set('tax_id_collection[enabled]', 'true');
   form.set('line_items[0][quantity]', '1');
   form.set('line_items[0][price_data][currency]', 'aud');
   form.set('line_items[0][price_data][unit_amount]', String(unitAmount));
-  form.set('line_items[0][price_data][tax_behavior]', 'inclusive');
   form.set('line_items[0][price_data][recurring][interval]', input.interval);
   form.set(
     'line_items[0][price_data][product_data][name]',

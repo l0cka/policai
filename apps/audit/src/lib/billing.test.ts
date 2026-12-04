@@ -12,7 +12,7 @@ import type { DbQuery } from './db';
 import { createOrgInvitation } from './team';
 
 describe('Stripe subscriptions, pack credit hook, and team invites', () => {
-  it('builds AUD GST-inclusive subscription checkout sessions with promotion codes enabled', async () => {
+  it('builds AUD subscription checkout sessions with no tax calculation and promotion codes enabled', async () => {
     let capturedBody = '';
     const fetchImpl = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
       capturedBody = String(init?.body ?? '');
@@ -38,6 +38,8 @@ describe('Stripe subscriptions, pack credit hook, and team invites', () => {
     const form = new URLSearchParams(capturedBody);
     expect(form.get('mode')).toBe('subscription');
     expect(form.get('allow_promotion_codes')).toBe('true');
+    expect(form.has('automatic_tax[enabled]')).toBe(false);
+    expect(form.has('line_items[0][price_data][tax_behavior]')).toBe(false);
     expect(form.get('consent_collection[terms_of_service]')).toBe('required');
     expect(form.get('custom_text[terms_of_service_acceptance][message]')).toContain(
       '(https://audit.policai.org/disclaimer)',

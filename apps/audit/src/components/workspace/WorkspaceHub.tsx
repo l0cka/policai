@@ -390,7 +390,7 @@ export function WorkspaceHub({
             <h2 id="billing-heading" className="section-title">
               Plan: {planDef.name}
             </h2>
-            <p className="page-bar-count">Subscription and billing, AUD incl. GST</p>
+            <p className="page-bar-count">Subscription and billing, AUD, no GST charged</p>
           </div>
           <p className="field-hint">
             Practitioner ($149/mo · 1 seat · 5 active assessments) and Team ($449/mo · 10 seats ·
