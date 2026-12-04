@@ -679,11 +679,16 @@ export function PackScopeBuilder({
               and automated nightly SHA-256 source drift alerts.
             </p>
             <div className="pack-demo-callout">
-              <p className="label">Want to inspect the workspace tracker first?</p>
-              <Link href="/demo" className="btn btn-secondary">
-                <span>Explore Interactive Enterprise Demo</span>
-                <IconArrowRight size={15} />
-              </Link>
+              <p className="label">Want to inspect the deliverable before buying?</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <Link href="/pack/sample" className="btn btn-secondary">
+                  <span>Sample Board Brief</span>
+                  <IconArrowRight size={15} />
+                </Link>
+                <Link href="/demo" className="btn btn-ghost">
+                  <span>Live Demo</span>
+                </Link>
+              </div>
             </div>
           </div>
 

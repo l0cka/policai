@@ -347,10 +347,10 @@ export default async function AuditHomePage() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               <Link href="/pack" className="btn btn-secondary">
-                Preview Organisation Pack
+                Configure Pack
               </Link>
-              <Link href="/pack?pack=court" className="btn btn-ghost">
-                Court Pack
+              <Link href="/pack/sample" className="btn btn-ghost">
+                Sample PDF
               </Link>
             </div>
           </article>
@@ -414,8 +414,8 @@ export default async function AuditHomePage() {
               </ul>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <Link href="/workspaces" className="btn btn-secondary">
-                Open Workspaces
+              <Link href="/pricing" className="btn btn-secondary">
+                Compare Plans
               </Link>
               <Link href="/login" className="btn btn-ghost">
                 Sign in

@@ -14,7 +14,7 @@ import {
   isCollectionStale,
   type CollectionStrip,
 } from '@/lib/collection-strip';
-import { A2J_URL, ABOUT_SECTION, PRIMARY_SECTIONS, isSectionActive, type NavSection } from '@/lib/site-nav';
+import { A2J_URL, ABOUT_SECTION, AUDIT_CTA_ENABLED, AUDIT_URL, PRIMARY_SECTIONS, isSectionActive, type NavSection } from '@/lib/site-nav';
 
 const navItemClass = (active: boolean, sub = false) =>
   cn(
@@ -150,6 +150,14 @@ export function Header(status: CollectionStrip) {
     </a>
   );
 
+  const auditLink = (onNavigate?: () => void) =>
+    AUDIT_CTA_ENABLED ? (
+      <a href={AUDIT_URL} onClick={onNavigate} className={navItemClass(false)}>
+        Audit
+        <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 opacity-55" />
+      </a>
+    ) : null;
+
   return (
     <>
       <aside aria-label="Site" data-print-hidden className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col gap-4 overflow-y-auto bg-chrome p-3 lg:flex">
@@ -168,6 +176,7 @@ export function Header(status: CollectionStrip) {
             {ABOUT_SECTION.label}
           </Link>
           {a2jLink()}
+          {auditLink()}
           <div className="mt-2 flex flex-col gap-2 border-t border-border px-2.5 pt-2">
             <SourceStatusLink status={status} stale={stale} labelled className="min-h-9 pointer-coarse:min-h-11" />
             <ThemeToggle label="Colour theme, header" size="compact" className="self-start" />
@@ -214,6 +223,7 @@ export function Header(status: CollectionStrip) {
               <div className="my-2 border-t border-border" />
               {sectionLinks(ABOUT_SECTION, closeMobile)}
               {a2jLink(closeMobile)}
+              {auditLink(closeMobile)}
               <div className="my-2 border-t border-border" />
               <div className="flex flex-col gap-1 px-2.5 pb-2">
                 <SourceStatusLink status={status} stale={stale} onNavigate={closeMobile} labelled className="min-h-11" />

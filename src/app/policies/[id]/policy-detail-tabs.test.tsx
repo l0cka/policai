@@ -123,3 +123,62 @@ describe('PolicyDetailTabs related slot', () => {
     expect(screen.getByText('related slot')).toBeInTheDocument();
   });
 });
+
+describe('PolicyDetailTabs verbatim official text and Audit link', () => {
+  it('renders verbatim official source text inline on Overview and Full text for CC BY instruments', () => {
+    render(
+      <PolicyDetailTabs
+        policy={policy}
+        chunkBundle={{
+          schemaVersion: 1,
+          policyId: policy.id,
+          policyTitle: policy.title,
+          jurisdiction: policy.jurisdiction,
+          policyType: policy.type,
+          legalForce: null,
+          sourceUrl: policy.sourceUrl,
+          sourceContentHash: 'abc123',
+          reproductionTier: 'verbatim_full',
+          origin: 'source_document',
+          licenceLabel: 'CC BY 4.0',
+          generatedAt: '2026-12-04T00:00:00Z',
+          chunkCount: 1,
+          chunks: [
+            {
+              id: 'chunk-1',
+              policyId: policy.id,
+              sequence: 1,
+              anchorSlug: 'section-1',
+              locator: 'Section 1',
+              headingPath: ['Joint statement'],
+              clauseKind: 'obligation',
+              themes: ['generative-ai'],
+              reproductionTier: 'verbatim_full',
+              licenceLabel: 'CC BY 4.0',
+              text: 'Verbatim official first paragraph.\n\nVerbatim official second paragraph.',
+              excerpt: 'Verbatim official first paragraph.',
+              tokenEstimate: 12,
+              chunkHash: 'deadbeef01',
+              sourceContentHash: 'abc123',
+              sourceUrl: policy.sourceUrl,
+            },
+          ],
+        }}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Official source text' })).toBeInTheDocument();
+    expect(screen.getByText('Verbatim official first paragraph.')).toBeInTheDocument();
+    expect(screen.getByText('Verbatim official second paragraph.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Full text' }));
+    expect(screen.getByText('Verbatim official first paragraph.')).toBeInTheDocument();
+  });
+
+  it('links to Policai Audit pack builder inside More menu', () => {
+    render(<PolicyDetailTabs policy={policy} />);
+    const more = screen.getByText('More').closest('details')!;
+    expect(within(more).getByRole('link', { name: 'Include in Audit Pack', hidden: true })).toHaveAttribute(
+      'href',
+      'https://audit.policai.org/pack?policies=record-1',
+    );
+  });
+});

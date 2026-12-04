@@ -1264,6 +1264,208 @@ time,
   }
 }
 
+.pricing-page,
+.sample-pack-page {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.pricing-unit {
+  font-size: var(--type-meta);
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.pricing-pack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: var(--space-4);
+}
+
+.pricing-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap: var(--space-4);
+}
+
+.pricing-enterprise-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--chrome);
+}
+
+.pricing-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--space-4);
+}
+
+.pricing-faq-item {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.sample-brief-sheet {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+
+.sample-brief-header {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.sample-brief-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--chrome);
+}
+
+.sample-brief-meta dt {
+  font-size: var(--type-micro);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.sample-brief-meta dd {
+  margin: 0.2rem 0 0;
+  font-size: var(--type-meta);
+  color: var(--foreground);
+}
+
+.sample-brief-section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sample-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.sample-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-meta);
+}
+
+.sample-table th,
+.sample-table td {
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.sample-table th {
+  font-size: var(--type-micro);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  background: var(--chrome);
+}
+
+.sample-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sample-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sample-source-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.sample-jur-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.sample-obligation-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-hair);
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.sample-obligation-item {
+  display: grid;
+  gap: 0.4rem;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--rule-hair);
+}
+
+.sample-obligation-item:last-child {
+  border-bottom: 0;
+}
+
+.sample-obligation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sample-obligation-summary {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.sample-obligation-quote {
+  margin: 0.2rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 2px solid var(--primary);
+  background: var(--chrome);
+  font-size: var(--type-small);
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.sample-brief-footer {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule-hair);
+  font-size: var(--type-small);
+  color: var(--muted-foreground);
+}
+
 @media print {
   :root,
   :root[data-theme='dark'],

@@ -245,4 +245,11 @@ describe('source status link', () => {
   it('stays in the header on article pages, so the header keeps one height', () => {
     expect(statusLink(renderStrip(metaFixture(), '/analysis/some-piece'))).not.toBeNull();
   });
+
+  it('links to Policai Audit alongside A2J in the sidebar', () => {
+    const container = renderStrip(metaFixture());
+    const auditLinks = Array.from(container.querySelectorAll('a[href="https://audit.policai.org"]'));
+    expect(auditLinks.length).toBeGreaterThanOrEqual(1);
+    expect(auditLinks[0]?.textContent).toContain('Audit');
+  });
 });

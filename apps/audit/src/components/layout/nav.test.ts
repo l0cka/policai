@@ -10,10 +10,11 @@ describe('navigation model', () => {
     expect(isPathActive('/', ['/demo'])).toBe(false);
   });
 
-  it('keeps the marketing labels and routes the header has always linked', () => {
+  it('keeps the marketing labels and routes the header links', () => {
     expect(MARKETING_NAV.map((item) => [item.href, item.label])).toEqual([
       ['/pack', 'Audit Packs'],
       ['/demo', 'Live Demo'],
+      ['/pricing', 'Pricing'],
       ['/workspaces', 'Workspaces'],
     ]);
   });
