@@ -37,7 +37,17 @@ export function TimelineBrowser({
 }) {
   const [jurisdictionFilter, setJurisdictionFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
+  const [yearFilter, setYearFilter] = useState<string>('all');
   const [selectedEvent, setSelectedEvent] = useState<ClientTimelineEvent | null>(null);
+
+  const yearOptions = useMemo(() => {
+    const years = new Set(
+      timelineData.map((event) =>
+        parseCalendarDateForDisplay(event.date).getFullYear(),
+      ),
+    );
+    return [...years].sort((a, b) => b - a);
+  }, [timelineData]);
 
   const legendTypes = useMemo(
     () =>
@@ -51,9 +61,12 @@ export function TimelineBrowser({
       const matchesJurisdiction =
         jurisdictionFilter === 'all' || event.jurisdiction === jurisdictionFilter;
       const matchesType = typeFilter === 'all' || event.type === typeFilter;
-      return matchesJurisdiction && matchesType;
+      const matchesYear =
+        yearFilter === 'all' ||
+        parseCalendarDateForDisplay(event.date).getFullYear() === Number(yearFilter);
+      return matchesJurisdiction && matchesType && matchesYear;
     });
-  }, [jurisdictionFilter, typeFilter, timelineData]);
+  }, [jurisdictionFilter, typeFilter, yearFilter, timelineData]);
 
   // Get related policy details
   const relatedPolicy = selectedEvent?.relatedPolicyId
@@ -78,10 +91,12 @@ export function TimelineBrowser({
     };
   }, [timelineData]);
 
-  const hasActiveFilters = jurisdictionFilter !== 'all' || typeFilter !== 'all';
+  const hasActiveFilters =
+    jurisdictionFilter !== 'all' || typeFilter !== 'all' || yearFilter !== 'all';
   const clearFilters = () => {
     setJurisdictionFilter('all');
     setTypeFilter('all');
+    setYearFilter('all');
   };
 
   return (
@@ -105,6 +120,12 @@ export function TimelineBrowser({
         active={hasActiveFilters}
         onClear={clearFilters}
       >
+        <FilterSelect label="Filter by year" value={yearFilter} onChange={setYearFilter}>
+          <option value="all">All years</option>
+          {yearOptions.map((year) => (
+            <option key={year} value={year}>{year}</option>
+          ))}
+        </FilterSelect>
         <FilterSelect label="Filter by jurisdiction" value={jurisdictionFilter} onChange={setJurisdictionFilter}>
           <option value="all">All jurisdictions</option>
           {Object.entries(JURISDICTION_NAMES).map(([value, label]) => (

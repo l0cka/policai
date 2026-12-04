@@ -252,3 +252,17 @@ owns that region; `policy-detail-tabs.tsx` and `register-passkey.tsx` render
 plain labels. Both tests are behaviour tests: `clipboard.test.ts` pins the
 fallback order, and `copy-text-button.test.tsx` pins the live-region
 announcement and the failed state.
+
+## Timeline browser filters
+
+`/timeline` (`src/components/timeline-browser.tsx`) narrows events with three
+`FilterSelect` controls inside the shared `FilterBar`: year, jurisdiction and
+event type. The year options are derived from the loaded events (via
+`parseCalendarDateForDisplay(...).getFullYear()`), sorted newest first, so the
+control only ever offers years that exist in the data. Year filtering and the
+"years covered" metric both read the same parse, so a date string that does
+not match the `YYYY-MM-DD` prefix pattern falls back to `new Date(value)`
+consistently. All three filters combine with AND, the live-region count in
+`FilterBar` updates as they change, and "Clear filters" resets all three.
+`timeline-browser.test.tsx` pins the option list, the combined narrowing and
+the single clear control.
