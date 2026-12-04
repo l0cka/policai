@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server';
-import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
+import {
+  assertSameOrigin,
+  errorResponse,
+  isJsonRequest,
+  readFormBody,
+  readJsonBody,
+} from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { fetchAuditCatalog, type PackScopeParams } from '@/lib/catalog';
 import { withDb, withDbTransaction } from '@/lib/db';
@@ -36,6 +42,8 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'contributor');
 
@@ -73,6 +81,7 @@ export async function POST(request: Request) {
         orgId: session.activeOrg.id,
         userId: session.user.id,
         plan: session.activeOrg.plan,
+        planStatus: session.activeOrg.planStatus,
         title,
         matterOrSystemRef,
         scope,

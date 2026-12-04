@@ -5,6 +5,52 @@ import { ConflictError, ValidationError } from './errors';
 export const INVALID_JSON_MESSAGE = 'Invalid JSON request body.';
 export const INVALID_FORM_MESSAGE = 'Invalid form request body.';
 export const UNEXPECTED_ERROR_MESSAGE = 'Something went wrong on our side. Please try again.';
+export const CROSS_ORIGIN_MESSAGE = 'Cross-origin request rejected.';
+
+function resolveExpectedOrigin(request: Request): string {
+  const configured = process.env.AUDIT_APP_ORIGIN?.trim();
+  if (configured) {
+    try {
+      return new URL(configured).origin;
+    } catch {
+    }
+  }
+  return new URL(request.url).origin;
+}
+
+export function assertSameOrigin(request: Request): void {
+  const expectedOrigin = resolveExpectedOrigin(request);
+
+  const secFetchSite = request.headers.get('sec-fetch-site')?.trim().toLowerCase();
+  if (secFetchSite && secFetchSite !== 'same-origin') {
+    throw new AuthError(403, CROSS_ORIGIN_MESSAGE);
+  }
+
+  const originHeader = request.headers.get('origin')?.trim();
+  if (originHeader) {
+    if (originHeader !== expectedOrigin) {
+      throw new AuthError(403, CROSS_ORIGIN_MESSAGE);
+    }
+    return;
+  }
+
+  const refererHeader = request.headers.get('referer')?.trim();
+  if (refererHeader) {
+    try {
+      if (new URL(refererHeader).origin === expectedOrigin) {
+        return;
+      }
+    } catch {
+    }
+    throw new AuthError(403, CROSS_ORIGIN_MESSAGE);
+  }
+
+  if (secFetchSite === 'same-origin') {
+    return;
+  }
+
+  throw new AuthError(403, CROSS_ORIGIN_MESSAGE);
+}
 
 export function isJsonRequest(request: Request): boolean {
   return (request.headers.get('content-type') ?? '').includes('application/json');

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { allowSignInRequest, type RateLimitBinding } from './rate-limit';
+import {
+  allowCheckoutRequest,
+  allowSignInRequest,
+  type RateLimitBinding,
+} from './rate-limit';
 
 function fixedWindowLimiter(limit: number): RateLimitBinding {
   const counts = new Map<string, number>();
@@ -50,5 +54,23 @@ describe('sign-in rate limit', () => {
 
   it('allows every request when no limiter is bound outside Workers', async () => {
     expect(await allowSignInRequest(signInRequest('203.0.113.9'), 'a@example.com', null)).toBe(true);
+  });
+
+  it('enforces checkout rate limits on both Request and Headers inputs', async () => {
+    const limiter = fixedWindowLimiter(2);
+    const req = new Request('https://audit.policai.org/api/checkout/pack', {
+      method: 'POST',
+      headers: { 'cf-connecting-ip': '203.0.113.55' },
+    });
+    expect(await allowCheckoutRequest(req, 'pack', [], limiter)).toBe(true);
+    expect(await allowCheckoutRequest(req, 'pack', [], limiter)).toBe(true);
+    expect(await allowCheckoutRequest(req, 'pack', [], limiter)).toBe(false);
+
+    const claimHeaders = new Headers({ 'cf-connecting-ip': '2001:db8:9:10::1' });
+    const claimHeaders2 = new Headers({ 'cf-connecting-ip': '2001:db8:9:10::99' });
+    expect(await allowCheckoutRequest(claimHeaders, 'pack-claim', [], limiter)).toBe(true);
+    expect(await allowCheckoutRequest(claimHeaders2, 'pack-claim', [], limiter)).toBe(true);
+    expect(await allowCheckoutRequest(claimHeaders2, 'pack-claim', [], limiter)).toBe(false);
+    expect(await allowCheckoutRequest(claimHeaders, 'pack-claim', [], null)).toBe(true);
   });
 });

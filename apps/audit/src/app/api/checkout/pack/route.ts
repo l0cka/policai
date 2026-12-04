@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
 import { isPackKind } from '@/lib/pricing';
+import { allowCheckoutRequest } from '@/lib/rate-limit';
 import { createPackCheckoutSession } from '@/lib/stripe';
 
 function splitList(raw: string | null): string[] {
@@ -21,6 +22,13 @@ function stringArray(value: unknown): string[] {
 
 export async function POST(request: Request) {
   try {
+    if (!(await allowCheckoutRequest(request, 'pack'))) {
+      return NextResponse.json(
+        { error: 'Too many checkout requests. Wait a moment, then try again.' },
+        { status: 429, headers: { 'Retry-After': '60' } },
+      );
+    }
+
     const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
     if (!secretKey) {
       return NextResponse.json(

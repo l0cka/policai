@@ -1,6 +1,6 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { NextResponse } from 'next/server';
-import { errorResponse, readJsonBody } from '@/lib/api';
+import { assertSameOrigin, errorResponse, readJsonBody } from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
 import { ValidationError } from '@/lib/errors';
@@ -69,6 +69,8 @@ export async function PATCH(
   context: { params: Promise<{ ruleId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'contributor');
 
@@ -171,6 +173,8 @@ export async function DELETE(
   context: { params: Promise<{ ruleId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'auditor');
 

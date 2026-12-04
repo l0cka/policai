@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server';
-import { errorResponse, isJsonRequest, readFormBody, readJsonBody } from '@/lib/api';
+import {
+  assertSameOrigin,
+  errorResponse,
+  isJsonRequest,
+  readFormBody,
+  readJsonBody,
+} from '@/lib/api';
 import { assertOrgRole, normalizeEmail } from '@/lib/auth';
 import { withDb } from '@/lib/db';
 import { validateDriftWebhookUrl } from '@/lib/drift-sync';
@@ -7,6 +13,8 @@ import { getCurrentSession } from '@/lib/session';
 
 export async function POST(request: Request) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'owner');
 

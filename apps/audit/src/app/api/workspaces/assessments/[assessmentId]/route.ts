@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { errorResponse, readJsonBody } from '@/lib/api';
+import { assertSameOrigin, errorResponse, readJsonBody } from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { withDb, withDbTransaction } from '@/lib/db';
 import { getCurrentSession } from '@/lib/session';
@@ -35,6 +35,8 @@ export async function PATCH(
   context: { params: Promise<{ assessmentId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'auditor');
 

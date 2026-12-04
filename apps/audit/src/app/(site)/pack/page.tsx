@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import {
   IconAlertOctagon,
@@ -21,7 +22,12 @@ import {
   type PaidPackLookupResult,
 } from '@/lib/pack-fulfillment';
 import { PACK_PRODUCTS } from '@/lib/pricing';
-import { resolvePackTokenSecret, retrieveCheckoutSession } from '@/lib/stripe';
+import { allowCheckoutRequest } from '@/lib/rate-limit';
+import {
+  isValidCheckoutSessionId,
+  resolvePackTokenSecret,
+  retrieveCheckoutSession,
+} from '@/lib/stripe';
 import '@/components/packs/packs.css';
 
 export const dynamic = 'force-dynamic';
@@ -56,42 +62,57 @@ export default async function PackPreviewPage({
     let packDetails: Extract<PaidPackLookupResult, { status: 'ok' }> | null = null;
 
     try {
-      const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
-      if (!secretKey) {
-        throw new Error('Stripe is not configured on this environment.');
-      }
-      const session = await retrieveCheckoutSession(sessionId, secretKey);
-      if (session.mode !== 'payment' || session.paymentStatus !== 'paid') {
-        throw new Error('Payment has not completed yet. Refresh in a moment to claim your pack.');
-      }
-      const catalog = await fetchAuditCatalog();
-      const tokenSecret = resolvePackTokenSecret();
-      const outcome = await withDbTransaction(async (dbQuery) => {
-        const fulfilled = await fulfillPaidCheckoutSession({
-          query: dbQuery,
-          session: {
-            sessionId: session.id,
-            purchaserEmail: session.customerEmail || 'buyer@policai.org',
-            metadata: session.metadata,
-          },
-          catalog,
-          tokenSecret,
-        });
-        const lookup = fulfilled.token
-          ? await getPaidPackByToken(dbQuery, fulfilled.token)
-          : null;
-        return { fulfilled, lookup };
-      });
-      downloadToken = outcome.fulfilled.token;
-      if (outcome.lookup?.status === 'ok') {
-        packDetails = outcome.lookup;
-      }
-      if (!downloadToken) {
+      const requestHeaders = await headers();
+      if (!(await allowCheckoutRequest(requestHeaders, 'pack-claim'))) {
+        claimError = 'Too many pack claim attempts. Wait a moment and refresh this page.';
+      } else if (!isValidCheckoutSessionId(sessionId)) {
         claimError =
-          'This Audit Pack was already issued under an earlier download link. Use the link in your receipt email or contact audit@policai.org.';
+          'Invalid checkout session reference. Use the link in your receipt email or contact audit@policai.org.';
+      } else {
+        const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
+        if (!secretKey) {
+          console.error('STRIPE_SECRET_KEY is not configured for pack claim.');
+          claimError =
+            'Unable to claim your Audit Pack right now. Refresh in a moment or contact audit@policai.org.';
+        } else {
+          const session = await retrieveCheckoutSession(sessionId, secretKey);
+          if (session.mode !== 'payment' || session.paymentStatus !== 'paid') {
+            claimError =
+              'Payment has not completed yet. Refresh in a moment to claim your pack.';
+          } else {
+            const catalog = await fetchAuditCatalog();
+            const tokenSecret = resolvePackTokenSecret();
+            const outcome = await withDbTransaction(async (dbQuery) => {
+              const fulfilled = await fulfillPaidCheckoutSession({
+                query: dbQuery,
+                session: {
+                  sessionId: session.id,
+                  purchaserEmail: session.customerEmail || 'buyer@policai.org',
+                  metadata: session.metadata,
+                },
+                catalog,
+                tokenSecret,
+              });
+              const lookup = fulfilled.token
+                ? await getPaidPackByToken(dbQuery, fulfilled.token)
+                : null;
+              return { fulfilled, lookup };
+            });
+            downloadToken = outcome.fulfilled.token;
+            if (outcome.lookup?.status === 'ok') {
+              packDetails = outcome.lookup;
+            }
+            if (!downloadToken) {
+              claimError =
+                'This Audit Pack was already issued under an earlier download link. Use the link in your receipt email or contact audit@policai.org.';
+            }
+          }
+        }
       }
     } catch (error) {
-      claimError = error instanceof Error ? error.message : 'Unable to claim your Audit Pack.';
+      console.error('Pack claim error:', error);
+      claimError =
+        'Unable to claim your Audit Pack right now. Refresh in a moment, use the link in your receipt email, or contact audit@policai.org.';
     }
 
     const encodedToken = downloadToken ? encodeURIComponent(downloadToken) : null;
