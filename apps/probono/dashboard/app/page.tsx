@@ -4,6 +4,8 @@ import { getRadarPage, getRadarStats, getRadarSourceStats, getRadarOverview } fr
 import { parseRadarState, type RadarSearchParams } from '../lib/radar-state';
 import { RadarFilters, RadarPagination, RadarSearch } from './radar-controls';
 import { RailDeadlines } from './deadlines';
+import { DeadlineStrip } from './deadline-strip';
+import { dueSoon } from '../lib/due-soon';
 import { getUpcomingDeadlines, sydneyToday } from '../lib/deadline-data';
 import { sourceHealthHeadline } from '../lib/health-data';
 import { ArrowRight } from './icons';
@@ -33,17 +35,19 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rad
   const { stream, q, opp, filtered } = state;
   const isResearch = Boolean(stream || q || opp || filtered || state.page > 1);
   const [{ rows, pagination }, stats, sources, deadlines, overview] = await Promise.all([
-    getRadarPage(state), getRadarStats(), getRadarSourceStats(), getUpcomingDeadlines(5),
+    getRadarPage(state), getRadarStats(), getRadarSourceStats(), getUpcomingDeadlines(),
     isResearch ? null : getRadarOverview(),
   ]);
   const { networkPairs = [], networkSignals = [] } = overview ?? {};
 
   const today = sydneyToday();
+  const due = isResearch ? null : dueSoon(deadlines, today);
   const sourceHeadline = sourceHealthHeadline(sources);
   const reporting = sources.total ? Math.round((sources.ok / sources.total) * 100) : 0;
 
   return (
     <div className="radar-register" id="radar-feed">
+      {due ? <DeadlineStrip due={due} /> : null}
       <header className="page-bar">
         <div className="page-bar-title">
           <h1>{isResearch ? 'Search the radar' : 'Radar feed'}</h1>
@@ -89,7 +93,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rad
         <section className="rail" aria-label="Deadlines and source health">
           <section className="rail-section">
             <h2>Upcoming deadlines</h2>
-            <RailDeadlines rows={deadlines} today={today} />
+            <RailDeadlines rows={deadlines.slice(0, 5)} today={today} />
             <Link href="/deadlines" className="rail-more">
               All deadlines <ArrowRight />
             </Link>

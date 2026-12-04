@@ -733,6 +733,60 @@ main {
   scroll-margin-top: var(--topbar-height);
 }
 
+.deadline-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3.25rem;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--caution) 25%, var(--border));
+  background: color-mix(in srgb, var(--caution) 7%, var(--background));
+  color: var(--foreground);
+  font-size: var(--type-meta);
+}
+
+.deadline-strip-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.deadline-strip-due {
+  color: var(--caution);
+  font-weight: 500;
+}
+
+.deadline-strip-next {
+  overflow: hidden;
+  color: var(--muted-foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deadline-strip-more {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted-foreground);
+}
+
+.deadline-strip-more svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.deadline-strip:hover .deadline-strip-more {
+  color: var(--foreground);
+}
+
+@media (min-width: 1024px) {
+  .deadline-strip {
+    display: none;
+  }
+}
+
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

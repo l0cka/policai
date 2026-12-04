@@ -91,6 +91,13 @@ its stream in a chip, so colour is never the only cue.
   the rail in the markup, so the visual order and the keyboard order match;
   from 1280px the rail is a 20rem column on the right. The signal network is a
   native disclosure under the list on the unfiltered feed only.
+- **Phone deadline strip.** Below 1024px the rail sits under the list, so the
+  unfiltered feed opens with one tinted line above the page bar when a closing
+  date falls within 14 days (`dueSoon()` in `lib/due-soon.ts`, day-precision
+  dates from today to today plus 14): the count, then the soonest date, its
+  countdown and title, linking to `/deadlines`. With no such date, and on
+  filtered or paginated views, there is no strip. The feed fetches every
+  closing card once and gives the rail the first five.
 - **Deadlines.** Closing dates group by week (Monday to Sunday) under the
   eight-week strip; each strip bar jumps to its week, and week headings clear
   the sticky top bar. The sector calendar and recently closed lists use the
