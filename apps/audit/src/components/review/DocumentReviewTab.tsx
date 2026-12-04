@@ -15,8 +15,8 @@ import { formatAuditDate } from '@/components/packs/pack-explorer-helpers';
 import type { AuditCatalog } from '@/lib/catalog';
 import { SAMPLE_DRAFT_TEXT, SAMPLE_DRAFT_TITLE } from '@/lib/demo-review-fixture';
 import {
-  extractDocumentFromBytes,
   extractDocumentFromText,
+  extractUploadedDocument,
 } from '@/lib/document-extract';
 import { reviewDocument } from '@/lib/review-engine';
 import {
@@ -155,7 +155,7 @@ export async function runClientDocumentReview(
   input: RunClientReviewInput,
 ): Promise<DocumentReviewRecord> {
   const extracted = input.file
-    ? await extractDocumentFromBytes({
+    ? await extractUploadedDocument({
         fileName: input.file.name,
         bytes: input.file.bytes,
         mimeType: input.file.type ?? null,
@@ -410,7 +410,7 @@ export function DocumentReviewTab({
     if (!canMutate || submitting) return;
 
     if (!selectedFile && !pastedText.trim()) {
-      setSubmitError('Upload a .txt, .md, or .docx document or paste draft text to review.');
+      setSubmitError('Upload a .pdf, .docx, .md, or .txt document or paste draft text to review.');
       return;
     }
 
@@ -602,13 +602,13 @@ export function DocumentReviewTab({
 
           <div className="review-upload-row">
             <label className="field" style={{ flex: '1 1 16rem', minWidth: 0 }}>
-              <span className="label">Upload .txt, .md, or .docx file (up to 512 KiB)</span>
+              <span className="label">Upload .pdf, .docx, .md, or .txt file (PDF up to 2 MiB; others 512 KiB)</span>
               <input
                 ref={fileInputRef}
                 className="review-file-input"
                 type="file"
                 name="documentFile"
-                accept=".txt,.md,.markdown,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                accept=".pdf,.txt,.md,.markdown,.docx,application/pdf,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                 onChange={handleFileChange}
                 disabled={!canMutate || submitting}
               />
@@ -707,7 +707,7 @@ export function DocumentReviewTab({
           <IconFileText size={24} />
           <h3 className="section-title">No document reviews recorded yet</h3>
           <p>
-            Upload a .txt, .md, or .docx draft or paste policy text above to surface source-grounded
+            Upload a .pdf, .docx, .md, or .txt draft or paste policy text above to surface source-grounded
             findings across scoped Australian obligations and internal rules.
           </p>
           <button
@@ -736,7 +736,7 @@ export function DocumentReviewTab({
                 </span>
                 <span>
                   {activeReview.searchMode === 'hybrid'
-                    ? 'Hybrid clause search'
+                    ? 'Private semantic + lexical check'
                     : 'Lexical scoped check'}
                 </span>
                 <code className="review-hash" title={activeReview.documentHash}>

@@ -24,6 +24,11 @@ import {
 } from '@/lib/export-pack';
 import { CustomRulesPanel } from '@/components/review/CustomRulesPanel';
 import { DocumentReviewTab } from '@/components/review/DocumentReviewTab';
+import { AiSystemsTab } from '@/components/systems/AiSystemsTab';
+import {
+  computeSystemDriftImpacts,
+  type AiSystemRecord,
+} from '@/lib/ai-systems-types';
 import type {
   DocumentReviewFindingRecord,
   DocumentReviewRecord,
@@ -60,6 +65,7 @@ export interface AssessmentWorkbenchProps {
   initialTab?: WorkbenchTab;
   initialReviews?: readonly DocumentReviewRecord[];
   initialCustomRules?: readonly OrgCustomRule[];
+  initialAiSystems?: readonly AiSystemRecord[];
 }
 
 const DEFAULT_TRACKER_FILTERS: TrackerFilterState = {
@@ -107,12 +113,14 @@ export function AssessmentWorkbench({
   initialTab = 'overview',
   initialReviews = [],
   initialCustomRules = [],
+  initialAiSystems = [],
 }: AssessmentWorkbenchProps) {
   const [activeTab, setActiveTab] = useState<WorkbenchTab>(() => parseInitialTab(initialTab));
   const [responses, setResponses] = useState<ObligationResponseRecord[]>(detail.responses);
   const [attestations, setAttestations] = useState<AttestationEventRecord[]>(detail.attestations);
   const [driftEvents, setDriftEvents] = useState<DriftEventRecord[]>(detail.driftEvents);
   const [customRules, setCustomRules] = useState<OrgCustomRule[]>(() => [...initialCustomRules]);
+  const [aiSystems, setAiSystems] = useState<AiSystemRecord[]>(() => [...initialAiSystems]);
   const [filters, setFilters] = useState<TrackerFilterState>(DEFAULT_TRACKER_FILTERS);
 
   const [drawerRowKey, setDrawerRowKey] = useState<string | null>(null);
@@ -230,6 +238,48 @@ export function AssessmentWorkbench({
   const policiesById = useMemo(
     () => new Map(detail.catalog.policies.map((policy) => [policy.id, policy])),
     [detail.catalog.policies],
+  );
+
+  const policyTitlesById = useMemo(
+    () =>
+      Object.fromEntries(detail.catalog.policies.map((policy) => [policy.id, policy.title])),
+    [detail.catalog.policies],
+  );
+
+  const driftImpactsBySystemId = useMemo(
+    () => computeSystemDriftImpacts(aiSystems, responses, driftEvents, policyTitlesById),
+    [aiSystems, driftEvents, policyTitlesById, responses],
+  );
+
+  const driftedSystemsCount = useMemo(
+    () =>
+      Object.values(driftImpactsBySystemId).filter((impact) => impact.openDriftCount > 0).length,
+    [driftImpactsBySystemId],
+  );
+
+  const availableSystemObligations = useMemo(() => {
+    const obligationsById = new Map(
+      detail.catalog.obligations.map((obligation) => [obligation.id, obligation]),
+    );
+    return responses.map((response) => {
+      const obligation = obligationsById.get(response.obligationId);
+      const policy = policiesById.get(response.policyId);
+      return {
+        id: response.obligationId,
+        policyId: response.policyId,
+        policyTitle: policy?.title ?? response.policyId,
+        action: obligation?.action ?? response.obligationId,
+      };
+    });
+  }, [detail.catalog.obligations, policiesById, responses]);
+
+  const availableSystemReviews = useMemo(
+    () =>
+      initialReviews.map((review) => ({
+        id: review.id,
+        documentName: review.documentName,
+      })),
+    [initialReviews],
   );
 
   const trackerRows = useMemo(
@@ -695,6 +745,21 @@ export function AssessmentWorkbench({
           <button
             type="button"
             role="tab"
+            aria-selected={activeTab === 'systems'}
+            className="wb-tab"
+            onClick={() => switchTab('systems')}
+          >
+            <span>AI systems</span>
+            {aiSystems.length > 0 ? (
+              <span className="wb-tab-chip">{aiSystems.length}</span>
+            ) : null}
+            {driftedSystemsCount > 0 ? (
+              <span className="wb-tab-chip wb-tab-chip--drift">{driftedSystemsCount} drift</span>
+            ) : null}
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={activeTab === 'review'}
             className="wb-tab"
             onClick={() => switchTab('review')}
@@ -796,6 +861,32 @@ export function AssessmentWorkbench({
             onResetFilters={resetAllFilters}
             onOpenRow={openDrawerForRow}
             onBulkApply={handleBulkApply}
+          />
+        ) : null}
+
+        {activeTab === 'systems' ? (
+          <AiSystemsTab
+            assessmentId={assessmentId}
+            isDemo={mode === 'demo'}
+            isArchived={archived}
+            actorRole={actorRole}
+            initialSystems={aiSystems}
+            driftImpactsBySystemId={driftImpactsBySystemId}
+            availableObligations={availableSystemObligations}
+            availableReviews={availableSystemReviews}
+            onJumpToObligation={(obligationId) => {
+              const targetRow = trackerRows.find(
+                (row) =>
+                  row.obligation?.id === obligationId ||
+                  row.response?.obligationId === obligationId,
+              );
+              switchTab('tracker');
+              if (targetRow) {
+                setDrawerRowKey(targetRow.key);
+              }
+            }}
+            onJumpToReview={() => switchTab('review')}
+            onSystemsChange={setAiSystems}
           />
         ) : null}
 

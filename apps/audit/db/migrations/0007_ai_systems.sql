@@ -60,3 +60,11 @@ CREATE TABLE IF NOT EXISTS ai_system_reviews (
 
 CREATE INDEX IF NOT EXISTS ai_system_reviews_org_review_idx
   ON ai_system_reviews (org_id, assessment_id, review_id);
+
+ALTER TABLE document_reviews
+  DROP CONSTRAINT IF EXISTS document_reviews_source_format_check;
+
+ALTER TABLE document_reviews
+  ADD CONSTRAINT document_reviews_source_format_check CHECK (
+    source_format IN ('txt', 'md', 'docx', 'pdf')
+  );

@@ -103,7 +103,7 @@ export const REVIEW_DOCUMENT_TYPE_LABELS: Readonly<Record<ReviewDocumentType, st
   other: 'Other document',
 };
 
-export const DOCUMENT_SOURCE_FORMATS = ['txt', 'md', 'docx'] as const;
+export const DOCUMENT_SOURCE_FORMATS = ['txt', 'md', 'docx', 'pdf'] as const;
 
 export type DocumentSourceFormat = (typeof DOCUMENT_SOURCE_FORMATS)[number];
 

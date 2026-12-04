@@ -41,6 +41,7 @@ const DRIFT = '44444444-4444-4444-8444-444444444444';
 const RULE = '55555555-5555-4555-8555-555555555555';
 const REVIEW = '77777777-7777-4777-8777-777777777777';
 const FINDING = '88888888-8888-4888-8888-888888888888';
+const SYSTEM = '99999999-9999-4999-8999-999999999999';
 
 function jsonRequest(path: string, body: string, method = 'POST') {
   return new Request(`https://audit.policai.org${path}`, {
@@ -75,6 +76,8 @@ async function jsonRoutes(): Promise<Record<string, Call>> {
   const finding = await import(
     './workspaces/assessments/[assessmentId]/reviews/[reviewId]/findings/[findingId]/route'
   );
+  const systems = await import('./workspaces/assessments/[assessmentId]/systems/route');
+  const system = await import('./workspaces/assessments/[assessmentId]/systems/[systemId]/route');
   return {
     'auth/request-link': (b) => requestLink.POST(jsonRequest('/api/auth/request-link', b)),
     'checkout/pack': (b) => packCheckout.POST(jsonRequest('/api/checkout/pack', b)),
@@ -113,6 +116,16 @@ async function jsonRoutes(): Promise<Record<string, Call>> {
         ),
         params({ assessmentId: ASSESSMENT, reviewId: REVIEW, findingId: FINDING }),
       ),
+    'assessments/[id]/systems POST': (b) =>
+      systems.POST(
+        jsonRequest(`/api/workspaces/assessments/${ASSESSMENT}/systems`, b),
+        params({ assessmentId: ASSESSMENT }),
+      ),
+    'systems/[id] PATCH': (b) =>
+      system.PATCH(
+        jsonRequest(`/api/workspaces/assessments/${ASSESSMENT}/systems/${SYSTEM}`, b, 'PATCH'),
+        params({ assessmentId: ASSESSMENT, systemId: SYSTEM }),
+      ),
   };
 }
 
@@ -133,7 +146,7 @@ describe('API error handling', () => {
 
   it('answers malformed JSON with 400 on every JSON route without touching the database', async () => {
     const routes = await jsonRoutes();
-    expect(Object.keys(routes)).toHaveLength(14);
+    expect(Object.keys(routes)).toHaveLength(16);
     for (const [name, call] of Object.entries(routes)) {
       for (const malformed of ['{"email": ', '[1,2]', 'null']) {
         const res = await call(malformed);
