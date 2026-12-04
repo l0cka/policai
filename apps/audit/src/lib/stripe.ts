@@ -100,6 +100,8 @@ export async function createPackCheckoutSession(
   form.set('cancel_url', input.cancelUrl);
   form.set('automatic_tax[enabled]', 'true');
   form.set('tax_id_collection[enabled]', 'true');
+  form.set('invoice_creation[enabled]', 'true');
+  form.set('consent_collection[terms_of_service]', 'required');
   form.set('line_items[0][quantity]', '1');
   form.set('line_items[0][price_data][currency]', 'aud');
   form.set('line_items[0][price_data][unit_amount]', String(product.amountCentsAud));

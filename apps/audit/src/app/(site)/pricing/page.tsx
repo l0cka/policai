@@ -190,7 +190,7 @@ export default async function PricingPage() {
               Recurring Workspace Subscriptions
             </h2>
           </div>
-          <p className="label">Annual plans include 2 months free</p>
+          <p className="label">Practitioner and Team annual plans include 2 months free</p>
         </div>
 
         <div className="pricing-tier-grid">
@@ -265,7 +265,7 @@ export default async function PricingPage() {
               <p className="page-eyebrow">Government &amp; regulated enterprise</p>
               <h3 className="record-title">{SUBSCRIPTION_PLANS.enterprise.name}</h3>
               <p className="audit-price">
-                $1,250 <span className="pricing-unit">/ mo · $15,000/yr</span>
+                $15,000 <span className="pricing-unit">/ yr ($1,250/mo equivalent, annual PO and tax invoice)</span>
               </p>
               <p className="field-hint">
                 Whole-of-organisation AI compliance readiness with PO / tax-invoice billing and onboarding.

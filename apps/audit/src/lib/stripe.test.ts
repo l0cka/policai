@@ -17,6 +17,8 @@ describe('Stripe Checkout and webhook verification', () => {
       expect(body.get('line_items[0][price_data][tax_behavior]')).toBe('inclusive');
       expect(body.get('automatic_tax[enabled]')).toBe('true');
       expect(body.get('tax_id_collection[enabled]')).toBe('true');
+      expect(body.get('invoice_creation[enabled]')).toBe('true');
+      expect(body.get('consent_collection[terms_of_service]')).toBe('required');
       expect(body.get('metadata[pack_kind]')).toBe('court_pack');
       return new Response(
         JSON.stringify({ id: 'cs_test_123', url: 'https://checkout.stripe.com/c/pay/cs_test_123' }),

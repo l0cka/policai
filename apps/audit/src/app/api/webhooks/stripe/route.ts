@@ -2,11 +2,16 @@ import { NextResponse } from 'next/server';
 import {
   applySubscriptionWebhookEvent,
   createPackCreditPromoCode,
+  formatPackCreditExpiry,
+  rollOverUnusedPackCredit,
+  voidPackCreditForRefundedCharge,
+  type PackCreditPromoCode,
 } from '@/lib/billing';
 import { fetchAuditCatalog } from '@/lib/catalog';
 import { withDb, withDbTransaction } from '@/lib/db';
 import { createPostmarkTransportFromEnv } from '@/lib/email';
 import { fulfillPaidCheckoutSession, parseSessionScope } from '@/lib/pack-fulfillment';
+import { isPackKind } from '@/lib/pricing';
 import { resolvePackTokenSecret, verifyStripeWebhookSignature } from '@/lib/stripe';
 
 interface StripeEvent {
@@ -24,6 +29,27 @@ function isPaidPackCheckoutEvent(event: StripeEvent): boolean {
     event.type === 'checkout.session.completed' &&
     event.data.object.payment_status === 'paid'
   );
+}
+
+async function lookupPackRow(
+  packCheckoutSessionId: string,
+): Promise<{ pack_kind: string; credit_promo_code: string | null } | null> {
+  return withDb(async (query) => {
+    const result = await query<{ pack_kind: string; credit_promo_code: string | null }>(
+      `SELECT pack_kind, credit_promo_code FROM paid_audit_packs WHERE stripe_checkout_session_id = $1`,
+      [packCheckoutSessionId],
+    );
+    return result.rows[0] ?? null;
+  });
+}
+
+async function lookupPackKindBySession(packCheckoutSessionId: string) {
+  const row = await lookupPackRow(packCheckoutSessionId);
+  return row && isPackKind(row.pack_kind) ? row.pack_kind : null;
+}
+
+async function lookupCreditPromoCodeBySession(packCheckoutSessionId: string) {
+  return (await lookupPackRow(packCheckoutSessionId))?.credit_promo_code ?? null;
 }
 
 export async function POST(request: Request) {
@@ -65,18 +91,52 @@ export async function POST(request: Request) {
   const tokenSecret = isPaidPackEvent ? resolvePackTokenSecret() : null;
   const catalog = isPaidPackEvent ? await fetchAuditCatalog() : null;
 
-  let mintedPromoCode: string | null = null;
+  let mintedCredit: PackCreditPromoCode | null = null;
   const stripeSecretKey = process.env.STRIPE_SECRET_KEY?.trim();
-  if (isPaidPackEvent && stripeSecretKey && checkoutSessionId && !prior.creditAlreadyIssued) {
-    const scope = parseSessionScope(
-      (event.data.object.metadata ?? {}) as Record<string, unknown>,
-    );
-    mintedPromoCode = await createPackCreditPromoCode({
-      secretKey: stripeSecretKey,
-      packKind: scope.packKind,
-      checkoutSessionId,
-    }).catch(() => null);
+  if (stripeSecretKey) {
+    try {
+      if (isPaidPackEvent && checkoutSessionId && !prior.creditAlreadyIssued) {
+        const scope = parseSessionScope(
+          (event.data.object.metadata ?? {}) as Record<string, unknown>,
+        );
+        mintedCredit = await createPackCreditPromoCode({
+          secretKey: stripeSecretKey,
+          packKind: scope.packKind,
+          checkoutSessionId,
+        });
+      } else if (
+        event.type === 'checkout.session.completed' &&
+        event.data.object.mode === 'subscription'
+      ) {
+        await rollOverUnusedPackCredit({
+          secretKey: stripeSecretKey,
+          session: event.data.object,
+          lookupPackKind: lookupPackKindBySession,
+        });
+      } else if (event.type === 'charge.refunded') {
+        await voidPackCreditForRefundedCharge({
+          secretKey: stripeSecretKey,
+          charge: event.data.object,
+          lookupCreditPromoCode: lookupCreditPromoCodeBySession,
+        });
+      }
+    } catch (error) {
+      console.error(
+        JSON.stringify({
+          scope: 'stripe-webhook',
+          step: 'pack-credit',
+          eventId: event.id,
+          eventType: event.type,
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      );
+      return NextResponse.json(
+        { error: 'Pack credit step failed; retry this event.' },
+        { status: 500 },
+      );
+    }
   }
+  const mintedPromoCode = mintedCredit?.code ?? null;
 
   const outcome = await withDbTransaction(async (query) => {
     const inserted = await query<{ event_id: string }>(
@@ -135,10 +195,10 @@ export async function POST(request: Request) {
           '',
           'This download link remains active for 90 days and is pinned to the verified SHA-256 Policai catalog snapshot at purchase time.',
         ];
-        if (creditPromoCode) {
+        if (creditPromoCode && mintedCredit) {
           bodyLines.push(
             '',
-            `Upgrade credit (valid 30 days): apply code ${creditPromoCode} at checkout to credit 100% of this pack toward a Practitioner or Team workspace subscription (${origin}/workspaces).`,
+            `Included 30-day credit entitlement: Your purchase includes a 100% upgrade credit code (${creditPromoCode}, valid until ${formatPackCreditExpiry(mintedCredit.expiresAt)}) if you choose to apply it toward a Policai Audit workspace subscription.`,
           );
         }
         await transport.send({

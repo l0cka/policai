@@ -4,6 +4,9 @@ import {
   createBillingPortalSession,
   createPackCreditPromoCode,
   createSubscriptionCheckoutSession,
+  formatPackCreditExpiry,
+  rollOverUnusedPackCredit,
+  voidPackCreditForRefundedCharge,
 } from './billing';
 import type { DbQuery } from './db';
 import { createOrgInvitation } from './team';
@@ -35,6 +38,7 @@ describe('Stripe subscriptions, pack credit hook, and team invites', () => {
     const form = new URLSearchParams(capturedBody);
     expect(form.get('mode')).toBe('subscription');
     expect(form.get('allow_promotion_codes')).toBe('true');
+    expect(form.get('consent_collection[terms_of_service]')).toBe('required');
     expect(form.get('line_items[0][price_data][currency]')).toBe('aud');
     expect(form.get('line_items[0][price_data][unit_amount]')).toBe('44900');
     expect(form.get('metadata[org_id]')).toBe('org-1');
@@ -63,13 +67,175 @@ describe('Stripe subscriptions, pack credit hook, and team invites', () => {
         new Response(JSON.stringify({ code: 'PACKCREDIT495' }), { status: 200 }),
       ) as unknown as typeof fetch;
 
-    const code = await createPackCreditPromoCode({
+    const credit = await createPackCreditPromoCode({
       secretKey: 'sk_test_123',
       packKind: 'organisation_pack',
       checkoutSessionId: 'cs_pack_1',
+      nowMs: Date.parse('2026-12-04T03:00:00Z'),
       fetchImpl: promoFetch,
     });
-    expect(code).toBe('PACKCREDIT495');
+    expect(credit).toEqual({ code: 'PACKCREDIT495', expiresAt: '2027-01-03T03:00:00.000Z' });
+    expect(formatPackCreditExpiry(credit.expiresAt)).toBe('3 January 2027');
+    expect(formatPackCreditExpiry('2027-01-03T14:30:00.000Z')).toBe('4 January 2027');
+  });
+
+  function stripeStub(routes: Record<string, unknown>) {
+    const calls: Array<{ method: string; path: string; body: URLSearchParams; idempotencyKey: string | null }> = [];
+    const fetchImpl = (async (url: string | URL | Request, init?: RequestInit) => {
+      const path = String(url).replace('https://api.stripe.com/v1/', '');
+      const method = init?.method ?? 'GET';
+      calls.push({
+        method,
+        path,
+        body: new URLSearchParams(String(init?.body ?? '')),
+        idempotencyKey:
+          (init?.headers as Record<string, string> | undefined)?.['Idempotency-Key'] ?? null,
+      });
+      const key = `${method} ${path}`;
+      if (!(key in routes)) return new Response('not found', { status: 404 });
+      return new Response(JSON.stringify(routes[key]), { status: 200 });
+    }) as unknown as typeof fetch;
+    return { calls, fetchImpl };
+  }
+
+  const subscriptionSession = {
+    id: 'cs_sub_9',
+    mode: 'subscription',
+    customer: 'cus_9',
+    discounts: [{ coupon: 'cpn_1', promotion_code: 'promo_1' }],
+    total_details: { amount_discount: 14900 },
+  };
+
+  it('carries the unused $346 of a $495 pack credit to the customer balance when it exceeds a $149 first invoice', async () => {
+    const { calls, fetchImpl } = stripeStub({
+      'GET promotion_codes/promo_1': { metadata: { checkout_session_id: 'cs_pack_1' } },
+      'GET customers/cus_9/balance_transactions?limit=100': { data: [] },
+      'POST customers/cus_9/balance_transactions': { id: 'cbtxn_1' },
+    });
+
+    const result = await rollOverUnusedPackCredit({
+      secretKey: 'sk_test_123',
+      session: subscriptionSession,
+      lookupPackKind: async (id) => (id === 'cs_pack_1' ? 'organisation_pack' : null),
+      fetchImpl,
+    });
+
+    expect(result).toEqual({ creditedCentsAud: 34600 });
+    const credit = calls.find((call) => call.method === 'POST');
+    expect(credit?.body.get('amount')).toBe('-34600');
+    expect(credit?.body.get('currency')).toBe('aud');
+    expect(credit?.body.get('metadata[pack_checkout_session_id]')).toBe('cs_pack_1');
+    expect(credit?.idempotencyKey).toBe('pack-credit-rollover:cs_pack_1');
+  });
+
+  it('credits nothing when the pack credit was fully used, was already carried over, or no pack code was applied', async () => {
+    const fullyUsed = stripeStub({
+      'GET promotion_codes/promo_1': { metadata: { checkout_session_id: 'cs_pack_1' } },
+    });
+    expect(
+      await rollOverUnusedPackCredit({
+        secretKey: 'sk_test_123',
+        session: { ...subscriptionSession, total_details: { amount_discount: 24900 } },
+        lookupPackKind: async () => 'court_pack',
+        fetchImpl: fullyUsed.fetchImpl,
+      }),
+    ).toEqual({ creditedCentsAud: 0 });
+
+    const replay = stripeStub({
+      'GET promotion_codes/promo_1': { metadata: { checkout_session_id: 'cs_pack_1' } },
+      'GET customers/cus_9/balance_transactions?limit=100': {
+        data: [{ metadata: { pack_checkout_session_id: 'cs_pack_1' } }],
+      },
+    });
+    expect(
+      await rollOverUnusedPackCredit({
+        secretKey: 'sk_test_123',
+        session: subscriptionSession,
+        lookupPackKind: async () => 'organisation_pack',
+        fetchImpl: replay.fetchImpl,
+      }),
+    ).toEqual({ creditedCentsAud: 0 });
+    expect(replay.calls.some((call) => call.method === 'POST')).toBe(false);
+
+    const otherPromo = stripeStub({ 'GET promotion_codes/promo_1': { metadata: {} } });
+    expect(
+      await rollOverUnusedPackCredit({
+        secretKey: 'sk_test_123',
+        session: subscriptionSession,
+        lookupPackKind: async () => null,
+        fetchImpl: otherPromo.fetchImpl,
+      }),
+    ).toEqual({ creditedCentsAud: 0 });
+
+    const noDiscount = stripeStub({});
+    expect(
+      await rollOverUnusedPackCredit({
+        secretKey: 'sk_test_123',
+        session: { ...subscriptionSession, discounts: [] },
+        lookupPackKind: async () => null,
+        fetchImpl: noDiscount.fetchImpl,
+      }),
+    ).toEqual({ creditedCentsAud: 0 });
+    expect(noDiscount.calls).toHaveLength(0);
+  });
+
+  it('fails the rollover, so the webhook is retried, when Stripe rejects the balance credit', async () => {
+    const { fetchImpl } = stripeStub({
+      'GET promotion_codes/promo_1': { metadata: { checkout_session_id: 'cs_pack_1' } },
+      'GET customers/cus_9/balance_transactions?limit=100': { data: [] },
+    });
+    await expect(
+      rollOverUnusedPackCredit({
+        secretKey: 'sk_test_123',
+        session: subscriptionSession,
+        lookupPackKind: async () => 'organisation_pack',
+        fetchImpl,
+      }),
+    ).rejects.toThrow(/balance_transactions error \(404\)/);
+  });
+
+  it('deactivates the pack credit code when the pack payment is fully refunded and leaves it for partial refunds', async () => {
+    const routes = {
+      'GET checkout/sessions?payment_intent=pi_1&limit=1': {
+        data: [{ id: 'cs_pack_1', mode: 'payment' }],
+      },
+      'GET promotion_codes?code=PACKCREDIT495&limit=1': { data: [{ id: 'promo_1' }] },
+      'POST promotion_codes/promo_1': { id: 'promo_1', active: false },
+    };
+    const full = stripeStub(routes);
+    expect(
+      await voidPackCreditForRefundedCharge({
+        secretKey: 'sk_test_123',
+        charge: { id: 'ch_1', refunded: true, payment_intent: 'pi_1' },
+        lookupCreditPromoCode: async (id) => (id === 'cs_pack_1' ? 'PACKCREDIT495' : null),
+        fetchImpl: full.fetchImpl,
+      }),
+    ).toEqual({ voided: true });
+    expect(full.calls.at(-1)?.path).toBe('promotion_codes/promo_1');
+    expect(full.calls.at(-1)?.body.get('active')).toBe('false');
+
+    const partial = stripeStub(routes);
+    expect(
+      await voidPackCreditForRefundedCharge({
+        secretKey: 'sk_test_123',
+        charge: { id: 'ch_1', refunded: false, amount_refunded: 5000, payment_intent: 'pi_1' },
+        lookupCreditPromoCode: async () => 'PACKCREDIT495',
+        fetchImpl: partial.fetchImpl,
+      }),
+    ).toEqual({ voided: false });
+    expect(partial.calls).toHaveLength(0);
+
+    const subscriptionCharge = stripeStub({
+      'GET checkout/sessions?payment_intent=pi_1&limit=1': { data: [] },
+    });
+    expect(
+      await voidPackCreditForRefundedCharge({
+        secretKey: 'sk_test_123',
+        charge: { id: 'ch_2', refunded: true, payment_intent: 'pi_1' },
+        lookupCreditPromoCode: async () => null,
+        fetchImpl: subscriptionCharge.fetchImpl,
+      }),
+    ).toEqual({ voided: false });
   });
 
   it('updates organisation plan and seat limit on subscription lifecycle webhooks', async () => {

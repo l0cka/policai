@@ -24,7 +24,7 @@ export const PACK_PRODUCTS: Readonly<Record<PackKind, PackProduct>> = {
     amountCentsAud: 24900,
     displayPrice: 'AUD $249 (incl. GST)',
     description:
-      'All verified Australian court and tribunal AI practice notes, structured requirements, verbatim pinpoints, and SHA-256 provenance (PDF, CSV, JSON, Markdown).',
+      'All verified Australian court and tribunal AI practice notes, structured requirements, verbatim pinpoints, and SHA-256 provenance (PDF, CSV, JSON, Markdown). 100% creditable toward a subscription within 30 days.',
   },
   organisation_pack: {
     kind: 'organisation_pack',
