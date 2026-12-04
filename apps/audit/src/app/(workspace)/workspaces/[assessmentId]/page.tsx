@@ -1,9 +1,14 @@
+import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { AssessmentWorkbench } from '@/components/workbench/AssessmentWorkbench';
 import { parseInitialTab } from '@/components/workbench/workbench-tabs';
 import { withDb } from '@/lib/db';
 import { getCurrentSession } from '@/lib/session';
 import { getOrgAssessmentDetail } from '@/lib/workspace';
+
+export const metadata: Metadata = {
+  title: 'Assessment',
+};
 
 export const dynamic = 'force-dynamic';
 

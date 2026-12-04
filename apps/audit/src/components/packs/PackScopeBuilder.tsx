@@ -675,7 +675,7 @@ export function PackScopeBuilder({
               100% of your {packKind === 'court_pack' ? 'AUD $249' : 'AUD $495'} pack fee can be
               credited toward a <strong>Practitioner ($149/mo)</strong> or{' '}
               <strong>Team ($449/mo, 10 seats)</strong> workspace subscription within 30 days of
-              purchase — unlocking persistent control tracking, auditor-gated attestation trails,
+              purchase, unlocking persistent control tracking, auditor-gated attestation trails,
               and automated nightly SHA-256 source drift alerts.
             </p>
             <div className="pack-demo-callout">

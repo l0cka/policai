@@ -1,9 +1,14 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { WorkspaceHub, type StatusFilter } from '@/components/workspace/WorkspaceHub';
 import { withDb } from '@/lib/db';
 import { getCurrentSession } from '@/lib/session';
 import { listOrgMembersAndInvites } from '@/lib/team';
 import { listOrgAssessments } from '@/lib/workspace';
+
+export const metadata: Metadata = {
+  title: 'Workspaces',
+};
 
 export const dynamic = 'force-dynamic';
 

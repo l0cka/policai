@@ -1,7 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { IconArrowRight, IconLock, IconMail } from '@/components/icons';
 import { PageIntro } from '@/components/layout/PageIntro';
 import { sanitizeRedirectPath } from '@/lib/auth';
+
+export const metadata: Metadata = {
+  title: 'Sign in',
+};
 
 export const dynamic = 'force-dynamic';
 

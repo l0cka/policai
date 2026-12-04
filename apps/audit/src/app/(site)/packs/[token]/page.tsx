@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
-  title: 'Audit Pack Explorer | Policai Audit',
+  title: 'Audit pack explorer',
 };
 
 export default async function PaidPackExplorerPage({

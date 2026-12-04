@@ -13,7 +13,7 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Policai Audit — Australian AI Obligation & Readiness Workspace',
+    default: 'Policai Audit · Australian AI obligation and readiness workspace',
     template: '%s · Policai Audit',
   },
   description:

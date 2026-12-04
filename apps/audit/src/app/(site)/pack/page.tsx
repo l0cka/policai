@@ -27,7 +27,7 @@ import '@/components/packs/packs.css';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Audit Packs | Policai Audit',
+  title: 'Audit packs',
   description:
     'Configure and generate a SHA-256-verified Australian AI Court or Organisation Audit Pack with interactive Web Pack Explorer and print-ready board brief.',
 };

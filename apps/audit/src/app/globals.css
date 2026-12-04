@@ -390,6 +390,10 @@ time,
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: var(--space-12);
   }
+
+  .footer-colophon .theme-toggle {
+    display: none;
+  }
 }
 
 .footer-colophon {

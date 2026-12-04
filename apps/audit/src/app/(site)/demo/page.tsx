@@ -10,7 +10,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Interactive Enterprise Sample Workspace — Policai Audit',
+  title: 'Sample workspace',
   description:
     'Explore a sample Australian AI governance readiness assessment mapped to primary-sourced Policai obligations with zero sign-in required.',
 };
