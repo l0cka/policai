@@ -117,6 +117,18 @@ describe('workspace tenant isolation, RBAC, enterprise tracker mutations, and li
         catalog: CATALOG,
       }),
     ).rejects.toThrow(/free plan allows up to 1/i);
+
+    await expect(
+      createAssessment(query, {
+        orgId: 'org-a',
+        userId: 'user-a',
+        plan: 'team',
+        planStatus: 'past_due',
+        title: 'Unpaid Second Assessment',
+        scope: { packKind: 'court_pack', audiences: [], jurisdictions: [], policyIds: [] },
+        catalog: CATALOG,
+      }),
+    ).rejects.toThrow(/free plan allows up to 1/i);
   });
 
   it('seeds granular obligations and instrument-level fallback rows for policies with zero obligations', async () => {

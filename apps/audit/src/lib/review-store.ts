@@ -25,6 +25,7 @@ import { isRemediationPriority, type RemediationPriority } from './taxonomy';
 import {
   assertAssessmentWritable,
   isUuid,
+  requiresAuditorForStatusTransition,
   type AttestationEventRecord,
   type EvidenceLink,
   type ObligationResponseRecord,
@@ -815,7 +816,8 @@ export async function updateFindingDisposition(
        WHERE r.assessment_id = $1
          AND r.org_id = $2
          AND r.policy_id = $3
-         AND r.obligation_id = $4`,
+         AND r.obligation_id = $4
+       FOR UPDATE OF r`,
       [input.assessmentId, input.orgId, existing.policy_id, existing.obligation_id],
     );
 
@@ -824,6 +826,15 @@ export async function updateFindingDisposition(
     let previousStatus: string | null = null;
 
     if (existingResponse) {
+      if (
+        requiresAuditorForStatusTransition(existingResponse.readiness_status, 'gap_identified') &&
+        !hasMinimumRole(input.actorRole, 'auditor')
+      ) {
+        throw new AuthError(
+          403,
+          'Auditor or owner role is required to record sign-off, alter attested statuses, or clear drift review.',
+        );
+      }
       previousStatus = existingResponse.readiness_status;
       const currentPriority = isRemediationPriority(existingResponse.priority)
         ? existingResponse.priority
