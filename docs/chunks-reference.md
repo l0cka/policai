@@ -31,7 +31,7 @@ Owner document for Policai's licence-tiered semantic chunking pipeline (`src/lib
    - `GET /llms.txt` — static agent-discovery manifest documenting all public RAG endpoints.
    - WebMCP tool `search_clauses` (`src/components/webmcp-tools.tsx`, 6th read-only browser tool).
 3. **Editorial-Index UI:**
-   - `/search` (`src/app/search/page.tsx`, `src/components/clause-search.tsx`) — dedicated clause search view under `Register` with jurisdiction/legal-force/clause-kind/type facets, starter queries, AGLC4 citation copy buttons, and licence badges.
+   - `/search` (`src/app/search/page.tsx`, `src/components/clause-search.tsx`) — dedicated clause search view under `Register` with jurisdiction/legal-force/clause-kind/type facets, starter queries, AGLC4 citation copy buttons, and licence badges. `q`, `jurisdiction`, `type`, `legalForce` and `clauseKind` are URL-backed; a filter-only URL (no `q`) stages the facets, focuses the search input and shows a "search with the selected filters" prompt because `GET /api/search/clauses` requires `q`.
    - `/policies/[id]` (`Clauses & sections` tab in `policy-detail-tabs.tsx`) — interactive jump-linked section outline with `#chunk-<anchorSlug>` deep linking, copyable AGLC4 pinpoint citations, and `JSON` / `JSONL` / `Markdown` export links.
 4. **Policai Audit integration (`apps/audit`):**
    - `npm run stage:obligations` (`scripts/stage-obligations-from-chunks.ts`) extracts candidate non-court obligations via local loopback Ollama (`inkling-2-mini:latest`) strictly as `pending_review` rows in `data/obligations.json` (never auto-verified).

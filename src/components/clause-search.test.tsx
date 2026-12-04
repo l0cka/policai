@@ -97,6 +97,85 @@ describe('ClauseSearch', () => {
     );
   });
 
+  it('stages filters from a filter-only URL, prompts for a query, and focuses the search input', async () => {
+    window.history.replaceState(null, '', '/search?jurisdiction=nsw&clauseKind=prohibition');
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ success: true, mode: 'lexical', total: 0, data: [] }),
+    );
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Enter a search term to search with the selected filters:'),
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText('Jurisdiction: New South Wales')).toBeInTheDocument();
+    expect(screen.getByText('Clause kind: Prohibition')).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(
+      screen.getByLabelText('Search Australian AI clauses and requirements'),
+    ).toHaveFocus();
+  });
+
+  it('runs the search with staged filters once a query is submitted and clears the prompt', async () => {
+    window.history.replaceState(null, '', '/search?jurisdiction=nsw&clauseKind=prohibition');
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({
+        success: true,
+        mode: 'lexical',
+        total: 1,
+        data: [
+          {
+            chunkId: 'policy-court:0001:ccc33333',
+            policyId: 'policy-court',
+            policyTitle: 'Supreme Court Practice Note SC Gen 23',
+            jurisdiction: 'nsw',
+            policyType: 'practice_note',
+            legalForce: 'court_direction',
+            locator: 'para 10',
+            anchorSlug: 'para-10',
+            headingPath: ['Affidavits'],
+            clauseKind: 'prohibition',
+            reproductionTier: 'pinpoint_excerpt',
+            licenceLabel: 'All rights reserved',
+            excerpt: 'Generative AI must not be used to generate affidavit content.',
+            citation: 'Supreme Court of NSW, SC Gen 23 (Practice note, 2025), para 10',
+            sourceUrl: 'https://supremecourt.nsw.gov.au/example',
+            sourceContentHash: 'c'.repeat(64),
+            chunkHash: '3'.repeat(64),
+            score: 11,
+          },
+        ],
+      }),
+    );
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Enter a search term to search with the selected filters:'),
+      ).toBeInTheDocument();
+    });
+
+    fireEvent.change(screen.getByLabelText('Search Australian AI clauses and requirements'), {
+      target: { value: 'affidavits' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Search clauses' }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        '/api/search/clauses?q=affidavits&jurisdiction=nsw&clauseKind=prohibition',
+        expect.objectContaining({ headers: { Accept: 'application/json' } }),
+      );
+    });
+    expect(
+      screen.queryByText('Enter a search term to search with the selected filters:'),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText('1 matching clause for "affidavits"')).toBeInTheDocument();
+    expect(screen.getByText('Supreme Court Practice Note SC Gen 23')).toBeInTheDocument();
+  });
+
   it('triggers a search when clicking a starter query chip', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       Response.json({

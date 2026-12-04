@@ -47,6 +47,12 @@ function formatLegalForceLabel(value: string | null): string | null {
   return matched ? matched.label : value;
 }
 
+function formatClauseKindLabel(value: string): string {
+  return CLAUSE_KINDS.includes(value as ClauseKind)
+    ? getClauseKindLabel(value as ClauseKind)
+    : value;
+}
+
 function buildSearchParams(query: string, filters: SearchFilters): URLSearchParams {
   const params = new URLSearchParams();
   if (query.trim()) params.set('q', query.trim());
@@ -71,6 +77,7 @@ export function ClauseSearch({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const runSearch = useCallback(
     async (nextQuery: string, nextFilters: SearchFilters, syncUrl = true) => {
@@ -161,6 +168,8 @@ export function ClauseSearch({
       setFilters(initialFilters);
       if (initialQ.trim()) {
         void runSearch(initialQ, initialFilters, false);
+      } else {
+        inputRef.current?.focus();
       }
     });
     return () => {
@@ -172,6 +181,12 @@ export function ClauseSearch({
   const hasActiveFilters = Boolean(
     filters.jurisdiction || filters.policyType || filters.legalForce || filters.clauseKind,
   );
+  const stagedFilterLabels = [
+    filters.jurisdiction ? `Jurisdiction: ${getJurisdictionName(filters.jurisdiction)}` : null,
+    filters.legalForce ? `Legal force: ${formatLegalForceLabel(filters.legalForce)}` : null,
+    filters.clauseKind ? `Clause kind: ${formatClauseKindLabel(filters.clauseKind)}` : null,
+    filters.policyType ? `Instrument type: ${getPolicyTypeName(filters.policyType)}` : null,
+  ].filter((label): label is string => Boolean(label));
   const uniquePolicyIds = response
     ? [...new Set(response.results.map((hit) => hit.policyId))]
     : [];
@@ -217,6 +232,7 @@ export function ClauseSearch({
             </label>
             <input
               id="clause-search-input"
+              ref={inputRef}
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -333,6 +349,25 @@ export function ClauseSearch({
           ))}
         </div>
       </section>
+
+      {hasActiveFilters && !submittedQuery && !loading ? (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/50 px-4 py-2.5 text-xs text-muted-foreground sm:px-5"
+        >
+          <span className="font-medium text-foreground">
+            Enter a search term to search with the selected filters:
+          </span>
+          {stagedFilterLabels.map((label) => (
+            <span
+              key={label}
+              className="rounded border border-border bg-background px-1.5 py-0.5 font-medium text-foreground"
+            >
+              {label}
+            </span>
+          ))}
+        </div>
+      ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule-hair)] px-4 py-2.5 text-xs text-muted-foreground sm:px-5">
         <p aria-live="polite">
