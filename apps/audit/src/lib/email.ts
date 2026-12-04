@@ -25,7 +25,7 @@ export interface PostmarkConfig {
 
 export const DEFAULT_FROM_EMAIL = 'Policai Audit <audit@policai.org>';
 export const DEFAULT_LEGAL_ENTITY_FOOTER =
-  'Policai Audit is operated by Tideflow Pty Ltd (ACN 695 473 093, ABN 84 695 473 093), Sydney, NSW. Contact: audit@policai.org';
+  'Policai Audit is operated by Tideflow Pty Ltd (ACN 695 473 093, ABN 84 695 473 093), Sydney, NSW, Australia. Contact: audit@policai.org';
 
 function escapeHtml(value: string): string {
   return value
