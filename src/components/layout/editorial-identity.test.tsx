@@ -48,7 +48,7 @@ describe('Editorial identity and navigation', () => {
     expect(groups.map((group) => within(group).getAllByRole('link').map((link) => link.textContent))).toEqual([
       ['Records104', 'Timeline', 'Coverage map', 'Rule finder', 'Clause search', 'Following'],
       ['This week', 'Developments'],
-      ['Legislation', 'Courts', 'Analysis'],
+      ['Guides', 'Legislation', 'Courts', 'Analysis'],
     ]);
     expect(groups.map((group) => group.getAttribute('aria-labelledby')).map((id) => document.getElementById(id!)?.textContent)).toEqual([
       'Register',
@@ -87,6 +87,8 @@ describe('Editorial identity and navigation', () => {
     ['/following', 'Following', 'page'],
     ['/this-week', 'This week', 'page'],
     ['/developments', 'Developments', 'page'],
+    ['/guides', 'Guides', 'page'],
+    ['/guides/court-ai-rules', 'Guides', 'true'],
     ['/legislation', 'Legislation', 'page'],
     ['/courts', 'Courts', 'page'],
     ['/analysis/some-piece', 'Analysis', 'true'],
@@ -153,6 +155,7 @@ describe('Editorial identity and navigation', () => {
       '/following',
       '/this-week',
       '/developments',
+      '/guides',
       '/legislation',
       '/courts',
       '/analysis',
