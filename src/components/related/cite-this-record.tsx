@@ -1,9 +1,27 @@
 import { CopyTextButton } from '@/components/copy-text-button';
 
-export function CiteThisRecord({ citation, permalink }: { citation: string; permalink: string }) {
-  const lines = [
+type CiteLine = {
+  id: string;
+  label: string;
+  text: string;
+  copyLabel: string;
+};
+
+export function CiteThisRecord({
+  citation,
+  permalink,
+  markdown,
+  bibtex,
+}: {
+  citation: string;
+  permalink: string;
+  markdown: string;
+  bibtex: string;
+}) {
+  const lines: CiteLine[] = [
     { id: 'cite-source', label: 'Primary source', text: citation, copyLabel: 'Copy the suggested citation' },
     { id: 'cite-policai', label: 'This record', text: permalink, copyLabel: 'Copy the Policai record link' },
+    { id: 'cite-markdown', label: 'Markdown', text: markdown, copyLabel: 'Copy the Markdown link' },
   ];
   return (
     <section aria-labelledby="cite-this-record" className="mt-10 border-t border-border pt-5">
@@ -25,6 +43,17 @@ export function CiteThisRecord({ citation, permalink }: { citation: string; perm
             <CopyTextButton text={line.text} label={line.copyLabel} />
           </div>
         ))}
+        <details className="py-3.5">
+          <summary className="label cursor-pointer list-none text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+            BibTeX
+          </summary>
+          <pre className="mt-2 overflow-x-auto rounded-md border border-[var(--rule-hair)] bg-background p-3 font-mono text-xs leading-5 text-foreground">
+            {bibtex}
+          </pre>
+          <div className="mt-2">
+            <CopyTextButton text={bibtex} label="Copy the BibTeX entry" />
+          </div>
+        </details>
       </div>
     </section>
   );

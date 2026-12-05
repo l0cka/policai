@@ -1,11 +1,15 @@
 # Citing a record
 
 `/policies/[id]` shows a "Cite this record" block under the related
-instruments. It gives two lines, each with a copy button:
+instruments. It gives three lines, each with a copy button, plus one collapsed
+disclosure:
 
 1. **Primary source.** A suggested citation to the instrument itself.
 2. **This record.** The record's title, its Policai permalink and, when the
    record has a `lastReviewedAt`, the Sydney date it was last verified.
+3. **Markdown.** A Markdown link to the record, for a note, issue or pull
+   request, with the same verification date suffix.
+4. **BibTeX** (collapsed). A `@misc` entry, for a reference manager.
 
 The block is labelled "Suggested citation. Check it against the source." The
 citation is built from the record's fields, never from the source document, so
@@ -15,11 +19,11 @@ citation block.
 ## Code
 
 - `src/lib/cite.ts` is pure. `citeRecord(policy)` returns `{ citation,
-  permalink }` as finished plain text. `CITATION_PATTERNS` maps every
-  `PolicyType` to a pattern, so a new policy type fails the typecheck until it
-  has one.
-- `src/components/related/cite-this-record.tsx` is a server component. Both
-  lines are in the server HTML, so the block reads the same without
+  permalink, markdown, bibtex }` as finished text. `CITATION_PATTERNS` maps
+  every `PolicyType` to a pattern, so a new policy type fails the typecheck
+  until it has one.
+- `src/components/related/cite-this-record.tsx` is a server component. All
+  four outputs are in the server HTML, so the block reads the same without
   JavaScript.
 - `src/components/copy-text-button.tsx` is the only client component. It takes
   the finished text as a prop, and the server page imports nothing else from
@@ -46,6 +50,21 @@ citation block.
   day-precision date prints "1 May 2024", a month-precision date "May 2024"
   and a year-precision date "2024". A month or year date never prints a day.
 
+## Machine-readable formats
+
+- **Markdown** is `[<Title>](<policai permalink>)`, with ` (verified <Sydney
+  date>)` appended when the record has a `lastReviewedAt`, the same date the
+  "This record" line claims. Square brackets in a title are escaped, so a
+  title with a `[draft]` marker still renders as one link.
+- **BibTeX** is a `@misc` entry keyed `policai_<id>`, with the record id
+  reduced to letters, digits and underscores. `author` is every agency joined
+  with " and ", or `howpublished = {Policai register record}` when the record
+  names no agency. `year` comes from the primary date, not the verification
+  date. `url` is the record's `sourceUrl`, and is left out when it has none.
+  `note` carries the Policai permalink and, when present, the verification
+  date. Backslashes, braces and the other BibTeX specials are escaped in the
+  title and the agencies, so an imported entry parses the same as the record.
+
 ## What is approximate
 
 - **Plain text.** AGLC4 italicises the titles of Acts and documents. The
@@ -68,11 +87,19 @@ citation block.
   not the publication date AGLC4 expects.
 - **Author.** Agencies are the bodies the register links to the record. They
   are usually, but not always, the publishing body.
+- **Markdown.** The Markdown line is a link, not a citation. It carries the
+  record title and the verification date, and nothing about the instrument.
+- **BibTeX.** The entry type is `@misc`, because the register holds no
+  journal, publisher or document-type field. Corporate authors are not
+  double-braced, so a style that lower-cases corporate names will still
+  treat them as personal names. The `year` is the primary date's year, which
+  for an Act is often its commencement year.
 
 ## Tests
 
 `src/lib/cite.test.ts` asserts the exact string for every `PolicyType` at every
-date precision, each jurisdiction abbreviation, the author forms and the
-permalink line with and without a verification date.
-`src/components/related/cite-this-record.test.tsx` asserts the server HTML and
-what each button copies.
+date precision, each jurisdiction abbreviation, the author forms, the permalink
+line, the Markdown link and the BibTeX entry, each with and without a
+verification date, plus the escaping and missing-field edges.
+`src/components/related/cite-this-record.test.tsx` asserts the server HTML, the
+collapsed BibTeX disclosure and what each button copies.
