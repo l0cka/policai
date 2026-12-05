@@ -254,6 +254,36 @@ describe('CoverageMap', () => {
     expect(window.location.search).toBe('?by=type');
   });
 
+  it('offers the copy-link affordance only while the URL carries view state', () => {
+    renderMap();
+    expect(screen.queryByRole('button', { name: 'Copy link to this view' })).not.toBeInTheDocument();
+
+    act(() => cell(/^Courts and tribunals, New South Wales/).click());
+    expect(screen.getByRole('button', { name: 'Copy link to this view' })).toBeInTheDocument();
+
+    act(() => screen.getByRole('button', { name: 'Clear selection' }).click());
+    expect(screen.queryByRole('button', { name: 'Copy link to this view' })).not.toBeInTheDocument();
+  });
+
+  it('shows the copy-link affordance for an axis-only shared link', () => {
+    renderMap('by=type');
+    expect(screen.getByRole('button', { name: 'Copy link to this view' })).toBeInTheDocument();
+  });
+
+  it('copies the drilled URL when the copy-link affordance is clicked', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    try {
+      renderMap('theme=courts-tribunals&j=nsw');
+      fireEvent.click(screen.getByRole('button', { name: 'Copy link to this view' }));
+      expect(writeText).toHaveBeenCalledWith(window.location.href);
+      expect(writeText.mock.calls[0][0]).toContain('/coverage?theme=courts-tribunals&j=nsw');
+      expect(await screen.findByText('Copied')).toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('shows the empty sentence and the theme counts when no theme is charted', () => {
     renderMap('', [], VOCABULARY);
     expect(screen.queryByRole('table')).not.toBeInTheDocument();

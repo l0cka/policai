@@ -10,6 +10,7 @@ import {
   type RefObject,
 } from 'react';
 import Link from 'next/link';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { StatusPill } from '@/components/policy-indicators';
 import { cn } from '@/lib/utils';
 import {
@@ -250,6 +251,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
   const selectedRow = 'row' in selection ? selection.row : null;
   const selectedColumn = 'column' in selection ? selection.column : null;
   const rowNoun = state.axis === 'theme' ? 'Theme' : 'Type';
+  const hasUrlState = serializeCoverageViewState(state).toString() !== '';
 
   const drillRow =
     selection.kind === 'none' ? null : (
@@ -275,13 +277,16 @@ export function CoverageMap({ data }: { data: CoverageData }) {
             </button>
           ))}
         </div>
-        <div className="coverage-legend" aria-hidden="true">
-          <span>Records</span>
-          {COVERAGE_LEVELS.map(({ level, label }) => (
-            <span key={level} className="coverage-swatch" data-level={level}>
-              {label}
-            </span>
-          ))}
+        <div className="inline-flex items-center gap-3 text-[0.8125rem]">
+          <div className="coverage-legend" aria-hidden="true">
+            <span>Records</span>
+            {COVERAGE_LEVELS.map(({ level, label }) => (
+              <span key={level} className="coverage-swatch" data-level={level}>
+                {label}
+              </span>
+            ))}
+          </div>
+          {hasUrlState ? <CopyViewLinkButton className="h-8 px-2 pointer-coarse:h-11" /> : null}
         </div>
       </div>
 
