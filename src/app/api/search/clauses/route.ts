@@ -5,6 +5,7 @@ import {
   enumParam,
   paginationParams,
   publicApiError,
+  publicApiInternalError,
   publicApiJson,
   publicApiOptions,
 } from '@/lib/public-api';
@@ -88,8 +89,7 @@ export async function GET(request: Request) {
       data: outcome.results,
     });
   } catch (error) {
-    console.error('Error searching policy clauses:', error);
-    return publicApiError('Clause search failed', 500);
+    return publicApiInternalError('search/clauses', error);
   }
 }
 

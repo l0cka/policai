@@ -7,6 +7,7 @@ import {
 import {
   checkPublicApiRequest,
   enumParam,
+  publicApiInternalError,
   publicApiJson,
   publicApiOptions,
 } from "@/lib/public-api";
@@ -17,18 +18,22 @@ export async function GET(request: Request) {
   const limited = await checkPublicApiRequest(request);
   if (limited) return limited;
 
-  const { searchParams } = parseSourceUrl(request.url);
-  const jurisdiction = enumParam(searchParams, "jurisdiction", JURISDICTIONS);
-  if (jurisdiction.error) return jurisdiction.error;
-  const stage = enumParam(searchParams, "stage", LEGISLATIVE_STAGES);
-  if (stage.error) return stage.error;
+  try {
+    const { searchParams } = parseSourceUrl(request.url);
+    const jurisdiction = enumParam(searchParams, "jurisdiction", JURISDICTIONS);
+    if (jurisdiction.error) return jurisdiction.error;
+    const stage = enumParam(searchParams, "stage", LEGISLATIVE_STAGES);
+    if (stage.error) return stage.error;
 
-  const policies = await getPolicies({ jurisdiction: jurisdiction.value });
-  const data = policies
-    .filter(isLegislativeRecord)
-    .map((record) => ({ ...record, stage: legislativeStage(record) }))
-    .filter((record) => !stage.value || record.stage === stage.value);
-  return publicApiJson({ data, total: data.length, success: true });
+    const policies = await getPolicies({ jurisdiction: jurisdiction.value });
+    const data = policies
+      .filter(isLegislativeRecord)
+      .map((record) => ({ ...record, stage: legislativeStage(record) }))
+      .filter((record) => !stage.value || record.stage === stage.value);
+    return publicApiJson({ data, total: data.length, success: true });
+  } catch (error) {
+    return publicApiInternalError("legislation", error);
+  }
 }
 
 export function OPTIONS() {

@@ -1,13 +1,18 @@
 /* @vitest-environment node */
 
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET as agencies } from "@/app/api/agencies/route";
 import { GET as courtRequirements } from "@/app/api/court-requirements/route";
 import { GET as developments } from "@/app/api/developments/route";
 import { GET as legislation } from "@/app/api/legislation/route";
 import { GET as policies } from "@/app/api/policies/route";
 import { GET as timeline } from "@/app/api/timeline/route";
-import { enumListParam, enumParam, paginationParams } from "@/lib/public-api";
+import {
+  enumListParam,
+  enumParam,
+  paginationParams,
+  publicApiInternalError,
+} from "@/lib/public-api";
 
 const JURISDICTION_MESSAGE =
   "Invalid jurisdiction. Allowed values: federal, nsw, vic, qld, wa, sa, tas, act, nt";
@@ -189,6 +194,35 @@ describe("enumListParam", () => {
       error: "Invalid favourite colour. Allowed values: red, green, hidden",
       success: false,
     });
+  });
+});
+
+describe("publicApiInternalError", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("returns a no-store 500 with the shared error envelope", async () => {
+    const error = new Error("corpus unavailable");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const response = publicApiInternalError("policies", error);
+
+    expect(response.status).toBe(500);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    await expect(response.json()).resolves.toEqual({
+      error: "Internal server error",
+      success: false,
+    });
+  });
+
+  it("logs the scope and the underlying error server-side only", () => {
+    const error = new Error("corpus unavailable");
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    publicApiInternalError("timeline", error);
+
+    expect(consoleError).toHaveBeenCalledWith("[public-api:timeline]", error);
   });
 });
 

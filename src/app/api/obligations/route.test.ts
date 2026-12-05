@@ -387,6 +387,20 @@ describe("GET /api/obligations", () => {
     expect(longQuery.status).toBe(400);
   });
 
+  it("returns a no-store 500 when the register cannot be read", async () => {
+    mockGetObligations.mockRejectedValue(new Error("corpus unavailable"));
+    const { GET } = await import("./route");
+
+    const response = await GET(new Request("https://policai.org/api/obligations"));
+
+    expect(response.status).toBe(500);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    await expect(response.json()).resolves.toEqual({
+      error: "Internal server error",
+      success: false,
+    });
+  });
+
   it("enforces RATE_LIMIT_PUBLIC_API via checkPublicApiRequest", async () => {
     mockCheckPublicApiRequest.mockResolvedValueOnce(
       NextResponse.json(

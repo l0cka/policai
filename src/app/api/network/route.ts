@@ -2,7 +2,7 @@ import { getPolicies } from "@/lib/data-service";
 import { buildNetworkData } from "@/lib/network-data";
 import {
   checkPublicApiRequest,
-  publicApiError,
+  publicApiInternalError,
   publicApiJson,
   publicApiOptions,
 } from "@/lib/public-api";
@@ -16,8 +16,7 @@ export async function GET(request?: Request) {
 
     return publicApiJson({ nodes, edges, success: true });
   } catch (error) {
-    console.error("[network] Failed to compute graph:", error);
-    return publicApiError("Failed to load network data", 500);
+    return publicApiInternalError("network", error);
   }
 }
 

@@ -83,6 +83,21 @@ describe("/api/chunks/manifest", () => {
     });
   });
 
+  it("returns a no-store 500 when the manifest cannot be read", async () => {
+    getChunksManifest.mockRejectedValue(new Error("corpus unavailable"));
+
+    const response = await GET(
+      new Request("https://policai.org/api/chunks/manifest"),
+    );
+
+    expect(response.status).toBe(500);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    await expect(response.json()).resolves.toEqual({
+      error: "Internal server error",
+      success: false,
+    });
+  });
+
   it("returns the rate-limit response untouched without reading the manifest or register", async () => {
     const limited = NextResponse.json(
       { error: "Too many requests", success: false },

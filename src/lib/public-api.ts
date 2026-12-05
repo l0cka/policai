@@ -27,6 +27,11 @@ export function publicApiError(error: string, status = 400) {
   return publicApiJson({ error, success: false }, { status });
 }
 
+export function publicApiInternalError(scope: string, error: unknown) {
+  console.error(`[public-api:${scope}]`, error);
+  return publicApiError("Internal server error", 500);
+}
+
 export function enumParam<T extends string>(
   searchParams: URLSearchParams,
   name: string,

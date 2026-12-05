@@ -3,11 +3,11 @@ import { buildPolicyMarkdown } from "@/lib/policy-markdown";
 import {
   checkPublicApiRequest,
   publicApiError,
+  publicApiInternalError,
   publicApiOptions,
   publicApiText,
 } from "@/lib/public-api";
 
-// GET - A public register record as Markdown with provenance (read-only)
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
@@ -29,8 +29,7 @@ export async function GET(
       { "Content-Disposition": `inline; filename="${policy.id.replace(/[^a-z0-9-]/gi, "_")}.md"` },
     );
   } catch (error) {
-    console.error("Error rendering policy markdown:", error);
-    return publicApiError("Failed to read policy", 500);
+    return publicApiInternalError("policies/[id]/markdown", error);
   }
 }
 

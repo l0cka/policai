@@ -267,7 +267,7 @@ describe("/api/search/clauses", () => {
     expect(response.status).toBe(500);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     await expect(response.json()).resolves.toEqual({
-      error: "Clause search failed",
+      error: "Internal server error",
       success: false,
     });
   });

@@ -197,6 +197,19 @@ describe("/api/status", () => {
 		expect(getDevelopments).toHaveBeenCalledWith({ limit: 1, orderBy: "detected" });
 	});
 
+	it("returns a no-store 500 when collection metadata cannot be read", async () => {
+		getCollectionMeta.mockRejectedValue(new Error("meta unavailable"));
+
+		const response = await GET();
+
+		expect(response.status).toBe(500);
+		expect(response.headers.get("Cache-Control")).toBe("no-store");
+		await expect(response.json()).resolves.toEqual({
+			error: "Internal server error",
+			success: false,
+		});
+	});
+
 	it("counts an automatic source with a stale completed check as overdue", async () => {
 		getCollectionMeta.mockResolvedValue({
 			lastCollectedAt: null,

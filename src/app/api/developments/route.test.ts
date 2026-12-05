@@ -141,6 +141,21 @@ describe("/api/developments", () => {
     expect(getDevelopments).not.toHaveBeenCalled();
   });
 
+  it("returns a no-store 500 when the register cannot be read", async () => {
+    getDevelopments.mockRejectedValue(new Error("corpus unavailable"));
+
+    const response = await GET(
+      new Request("https://example.com/api/developments"),
+    );
+
+    expect(response.status).toBe(500);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    await expect(response.json()).resolves.toEqual({
+      error: "Internal server error",
+      success: false,
+    });
+  });
+
   it("rejects invalid public filters", async () => {
     const response = await GET(
       new Request(

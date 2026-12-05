@@ -265,7 +265,7 @@ describe("/api/policies/[id]/chunks", () => {
     expect(response.status).toBe(500);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     await expect(response.json()).resolves.toEqual({
-      error: "Failed to read policy chunks",
+      error: "Internal server error",
       success: false,
     });
   });
