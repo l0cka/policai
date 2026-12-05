@@ -350,6 +350,43 @@
 
 .systems-search-input {
   padding-left: var(--space-8);
+  padding-right: var(--space-8);
+}
+
+.systems-search-kbd {
+  position: absolute;
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--muted-foreground);
+  font-size: var(--type-small);
+  pointer-events: none;
+}
+
+.systems-search-clear {
+  position: absolute;
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.systems-search-clear:hover {
+  color: var(--foreground);
 }
 
 .systems-filter-toggles-row {

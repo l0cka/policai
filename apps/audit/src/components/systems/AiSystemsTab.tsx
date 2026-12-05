@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   IconAlertOctagon,
   IconAlertTriangle,
@@ -725,6 +725,7 @@ export function AiSystemsTab({
   const [formError, setFormError] = useState<string | null>(null);
   const [busySystemId, setBusySystemId] = useState<string | null>(null);
   const [cardErrors, setCardErrors] = useState<Record<string, string>>({});
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const canMutate = canMutateAiSystems(actorRole, isArchived);
   const canDelete = canDeleteAiSystems(actorRole, isArchived);
@@ -732,6 +733,28 @@ export function AiSystemsTab({
   useEffect(() => {
     setSystems([...initialSystems]);
   }, [initialSystems]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (searchInputRef.current) {
+        event.preventDefault();
+        searchInputRef.current.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const kpis = useMemo(
     () => computeAiSystemsKpis(systems, driftImpactsBySystemId),
@@ -1266,15 +1289,42 @@ export function AiSystemsTab({
           <div className="systems-search-wrap">
             <IconSearch size={15} className="systems-search-icon" />
             <input
+              ref={searchInputRef}
               type="search"
               className="input systems-search-input"
               value={filters.search}
               onChange={(event) =>
                 setFilters((prev) => ({ ...prev, search: event.target.value }))
               }
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  if (filters.search !== '') {
+                    setFilters((prev) => ({ ...prev, search: '' }));
+                  } else {
+                    event.currentTarget.blur();
+                  }
+                }
+              }}
               placeholder="Search name, vendor, model, or owner…"
               aria-label="Search AI systems"
             />
+            {filters.search !== '' ? (
+              <button
+                type="button"
+                className="systems-search-clear"
+                aria-label="Clear AI systems search"
+                onClick={() => {
+                  setFilters((prev) => ({ ...prev, search: '' }));
+                  searchInputRef.current?.focus();
+                }}
+              >
+                <IconX size={14} />
+              </button>
+            ) : (
+              <span className="systems-search-kbd" aria-hidden="true">
+                /
+              </span>
+            )}
           </div>
 
           <select
@@ -1342,7 +1392,7 @@ export function AiSystemsTab({
           </div>
 
           <div className="systems-filter-summary">
-            <span className="systems-meta-note tabular">
+            <span className="systems-meta-note tabular" aria-live="polite">
               Showing {visibleSystems.length} of {systems.length} AI system
               {systems.length === 1 ? '' : 's'}
             </span>

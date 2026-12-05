@@ -1,10 +1,12 @@
+// @vitest-environment jsdom
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactElement, ReactNode } from 'react';
 import { isValidElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   AiSystemCard,
   AiSystemsTab,
@@ -563,5 +565,81 @@ describe('AiSystemsTab', () => {
     for (const token of usedTokens) {
       expect(definedTokens.has(token)).toBe(true);
     }
+  });
+});
+
+describe('AiSystemsTab search keyboard and clear affordances', () => {
+  afterEach(cleanup);
+
+  function renderLiveTab() {
+    return render(
+      <AiSystemsTab
+        assessmentId={ASSESSMENT_ID}
+        isDemo={true}
+        isArchived={false}
+        actorRole="auditor"
+        initialSystems={SAMPLE_SYSTEMS}
+        driftImpactsBySystemId={SAMPLE_DRIFT_IMPACTS}
+        availableObligations={AVAILABLE_OBLIGATIONS}
+        availableReviews={AVAILABLE_REVIEWS}
+      />,
+    );
+  }
+
+  it('focuses the search input when / is pressed outside an editable field', () => {
+    renderLiveTab();
+    const input = screen.getByLabelText<HTMLInputElement>('Search AI systems');
+    expect(document.activeElement).not.toBe(input);
+    fireEvent.keyDown(document.body, { key: '/' });
+    expect(document.activeElement).toBe(input);
+    expect(input.value).toBe('');
+  });
+
+  it('keeps / typing intact while an editable field has focus', () => {
+    renderLiveTab();
+    const riskTierSelect = screen.getByLabelText<HTMLSelectElement>('Filter by risk tier');
+    riskTierSelect.focus();
+    fireEvent.keyDown(riskTierSelect, { key: '/' });
+    expect(document.activeElement).toBe(riskTierSelect);
+    expect(screen.getByLabelText<HTMLInputElement>('Search AI systems')).not.toBe(
+      document.activeElement,
+    );
+  });
+
+  it('shows a clear button while the search has a value and restores focus on clear', () => {
+    renderLiveTab();
+    const input = screen.getByLabelText<HTMLInputElement>('Search AI systems');
+    expect(screen.queryByLabelText('Clear AI systems search')).toBeNull();
+
+    fireEvent.change(input, { target: { value: 'claims' } });
+    const clearButton = screen.getByLabelText('Clear AI systems search');
+    input.blur();
+    fireEvent.click(clearButton);
+    expect(input.value).toBe('');
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('clears the search on Escape and blurs when the search is already empty', () => {
+    renderLiveTab();
+    const input = screen.getByLabelText<HTMLInputElement>('Search AI systems');
+    fireEvent.change(input, { target: { value: 'copilot' } });
+    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(input.value).toBe('');
+
+    input.focus();
+    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(document.activeElement).not.toBe(input);
+  });
+
+  it('announces the visible system count through a polite live region', () => {
+    renderLiveTab();
+    const initialCount = screen.getByText(/Showing 4 of 4 AI systems/);
+    expect(initialCount.getAttribute('aria-live')).toBe('polite');
+
+    fireEvent.change(screen.getByLabelText('Search AI systems'), {
+      target: { value: 'claims' },
+    });
+    const filteredCount = screen.getByText(/Showing 1 of 4 AI systems/);
+    expect(filteredCount.getAttribute('aria-live')).toBe('polite');
   });
 });
