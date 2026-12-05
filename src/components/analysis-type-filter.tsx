@@ -65,7 +65,7 @@ export function AnalysisTypeFilter({
         Showing {published} of {totalCount} {totalCount === 1 ? 'piece' : 'pieces'} ·{' '}
         {type ? ARTICLE_TYPE_NAMES[type].toLowerCase() : 'all formats'}
       </p>
-      {type && typeCounts[type] ? (
+      {type ? (
         <style>{`[data-article-type]:not([data-article-type="${type}"]){display:none}`}</style>
       ) : null}
       {type && !typeCounts[type] ? (

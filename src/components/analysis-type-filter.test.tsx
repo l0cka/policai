@@ -34,8 +34,13 @@ describe('AnalysisTypeFilter', () => {
 
   it('says so when a format has no published articles', () => {
     query = 'type=weekly_briefing';
-    render(<AnalysisTypeFilter typeCounts={{ explainer: 2 }} totalCount={2} />);
+    const { container } = render(
+      <AnalysisTypeFilter typeCounts={{ explainer: 2 }} totalCount={2} />,
+    );
     expect(screen.getByText(/No published .* yet/)).toBeInTheDocument();
+    expect(container.querySelector('style')?.textContent).toBe(
+      '[data-article-type]:not([data-article-type="weekly_briefing"]){display:none}',
+    );
   });
 
   it('ignores an unknown format', () => {

@@ -186,7 +186,8 @@ describe('/analysis index page', () => {
     serve([buildArticle()]);
     const { container } = await renderPage();
     const style = container.querySelector('style');
-    expect(style).toBeNull();
+    expect(style).not.toBeNull();
+    expect(style?.textContent).toContain('[data-article-type]:not([data-article-type="explainer"])');
     expect(screen.getByText('No published explainer yet')).toBeInTheDocument();
     expect(screen.getByText('Showing 0 of 1 piece · explainer')).toBeInTheDocument();
   });
