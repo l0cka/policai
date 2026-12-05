@@ -114,6 +114,7 @@ describe("/api/search/clauses", () => {
       policyId: "policy-9",
       policyIds: undefined,
       limit: 12,
+      offset: 0,
     });
   });
 
@@ -204,6 +205,35 @@ describe("/api/search/clauses", () => {
     expect(searchPolicyClauses).toHaveBeenNthCalledWith(
       2,
       expect.objectContaining({ limit: 12 }),
+    );
+  });
+
+  it("rejects a negative or non-integer offset", async () => {
+    for (const offset of ["-1", "2.5", "abc"]) {
+      const response = await GET(clauseSearchUrl(`q=privacy&offset=${offset}`));
+
+      expect(response.status).toBe(400);
+      await expect(response.json()).resolves.toEqual({
+        error: "offset must be an integer of 0 or more.",
+        success: false,
+      });
+    }
+    expect(searchPolicyClauses).not.toHaveBeenCalled();
+  });
+
+  it("passes an explicit offset through and defaults an empty one to 0", async () => {
+    const response = await GET(clauseSearchUrl("q=privacy&offset=24"));
+    const emptyResponse = await GET(clauseSearchUrl("q=privacy&offset="));
+
+    expect(response.status).toBe(200);
+    expect(emptyResponse.status).toBe(200);
+    expect(searchPolicyClauses).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({ offset: 24 }),
+    );
+    expect(searchPolicyClauses).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({ offset: 0 }),
     );
   });
 

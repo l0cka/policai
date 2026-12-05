@@ -74,6 +74,16 @@ export async function GET(request: Request) {
     limit = parsed;
   }
 
+  const rawOffset = searchParams.get('offset');
+  let offset = 0;
+  if (rawOffset !== null && rawOffset !== '') {
+    const parsed = Number(rawOffset);
+    if (!Number.isInteger(parsed) || parsed < 0) {
+      return publicApiError('offset must be an integer of 0 or more.');
+    }
+    offset = parsed;
+  }
+
   try {
     const outcome = await searchPolicyClauses({
       q,
@@ -84,6 +94,7 @@ export async function GET(request: Request) {
       policyId,
       policyIds,
       limit,
+      offset,
     });
     return publicApiJson({
       success: true,

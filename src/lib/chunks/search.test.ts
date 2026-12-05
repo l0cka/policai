@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Host } from '@/lib/pipeline/host';
+import type { RuleScope } from '@/lib/rule-finder/scope';
 import type { SiteReuse } from '@/lib/watch-coverage/site-reuse';
 import type { CourtRequirement, Policy } from '@/types';
 import { fuseReciprocalRank, searchPolicyClauses } from './search';
@@ -264,6 +265,63 @@ describe('searchPolicyClauses', () => {
     expect(hybrid.results.map((r) => r.policyId)).toEqual([
       'nsw-supreme-court-sc-gen-23',
     ]);
+  });
+
+  it('paginates lexical results with offset while total stays the full match count', async () => {
+    const ruleScopes: RuleScope[] = [
+      {
+        policyId: 'nsw-supreme-court-sc-gen-23',
+        kind: 'rule',
+        legalForce: 'binding',
+        appliesTo: ['court_user'],
+        scope: {
+          quote:
+            'Generative AI must not be used in proceedings without disclosure.',
+          pinpoint: 'Paragraph 4',
+          url: 'https://supremecourt.nsw.gov.au/sc-gen-23',
+        },
+        review: {
+          status: 'reviewed',
+          draftedBy: 'agent',
+          draftedAt: '2026-11-01',
+          reviewedBy: 'l0cka',
+          reviewedAt: '2026-11-01',
+        },
+      },
+    ];
+    const deps = {
+      policies: POLICIES,
+      courtRequirements: COURT_REQS,
+      ruleScopes,
+      siteReuse: SITE_REUSE,
+      overrides: [],
+      bindings: {},
+    };
+    const baseline = await searchPolicyClauses(
+      { q: 'generative AI', limit: 30 },
+      deps,
+    );
+    expect(baseline.total).toBeGreaterThanOrEqual(2);
+
+    const firstPage = await searchPolicyClauses(
+      { q: 'generative AI', limit: 1 },
+      deps,
+    );
+    const secondPage = await searchPolicyClauses(
+      { q: 'generative AI', limit: 1, offset: 1 },
+      deps,
+    );
+    const pastEnd = await searchPolicyClauses(
+      { q: 'generative AI', limit: 1, offset: 99 },
+      deps,
+    );
+
+    expect(firstPage.total).toBe(baseline.total);
+    expect(secondPage.total).toBe(baseline.total);
+    expect(firstPage.results).toHaveLength(1);
+    expect(secondPage.results).toHaveLength(1);
+    expect(secondPage.results[0].chunkId).toBe(baseline.results[1].chunkId);
+    expect(pastEnd.results).toEqual([]);
   });
 
   it('computes reciprocal rank fusion monotonically', () => {

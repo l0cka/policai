@@ -32,6 +32,7 @@ export interface ClauseSearchQuery {
   policyId?: string;
   policyIds?: readonly string[];
   limit?: number;
+  offset?: number;
 }
 
 export interface ClauseSearchHit {
@@ -222,6 +223,7 @@ export async function searchPolicyClauses(
 ): Promise<ClauseSearchResponse> {
   const trimmedQuery = input.q.trim();
   const limit = Math.min(30, Math.max(1, input.limit ?? 12));
+  const offset = Math.max(0, input.offset ?? 0);
   if (!trimmedQuery) {
     return { mode: 'lexical', total: 0, results: [] };
   }
@@ -374,12 +376,12 @@ export async function searchPolicyClauses(
           .sort((a, b) => b.fused - a.fused);
 
         const capped = input.policyId
-          ? ranked.slice(0, limit)
+          ? ranked.slice(offset, offset + limit)
           : diversifyResults(
               ranked.map((item) => ({ ...item, policyId: item.policy.id })),
-              limit,
+              offset + limit,
               3,
-            );
+            ).slice(offset);
         return {
           mode: 'hybrid',
           total: ranked.length,
@@ -433,12 +435,12 @@ export async function searchPolicyClauses(
 
   scored.sort((a, b) => b.score - a.score);
   const capped = input.policyId
-    ? scored.slice(0, limit)
+    ? scored.slice(offset, offset + limit)
     : diversifyResults(
         scored.map((item) => ({ ...item, policyId: item.policy.id })),
-        limit,
+        offset + limit,
         3,
-      );
+      ).slice(offset);
   return {
     mode: 'lexical',
     total: scored.length,

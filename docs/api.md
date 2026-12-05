@@ -156,6 +156,7 @@ so explicitly. Records that are not public return the same JSON 404 as
 | `policyId` | Single register policy id (up to 200 characters). |
 | `policyIds` | Comma-separated register policy ids (up to 120 ids). |
 | `limit` | An integer from 1 through 30. The default is 12. |
+| `offset` | An integer of 0 or more. The default is 0. |
 
 `GET /api/policies/{id}/chunks` accepts `format=json` (default), `format=jsonl` (or `Accept: application/x-ndjson`), and `format=md` (or `Accept: text/markdown`).
 
@@ -230,7 +231,7 @@ All API endpoints have these controls:
 - A `Retry-After` header on `429` responses.
 - Shared-cache freshness of five minutes, with stale responses permitted during refresh.
 - A `400` response for invalid filters, with `Cache-Control: no-store` so a rejected request is never cached.
-- `/api/developments`, `/api/court-requirements` and `/api/obligations` paginate with `limit` and `offset`: `data` holds the requested page, `total` is always the full match count, and an `offset` past the end returns an empty page.
+- `/api/developments`, `/api/court-requirements`, `/api/obligations` and `/api/search/clauses` paginate with `limit` and `offset`: `data` holds the requested page, `total` is always the full match count, and an `offset` past the end returns an empty page.
 
 Set `POLICAI_CORS_ORIGIN` on the server to restrict cross-origin access to one origin. The default permits all origins.
 
