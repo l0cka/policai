@@ -478,6 +478,7 @@ export async function callPublicMcpTool(
         policyId: input.policyId,
         policyIds: input.policyIds,
         limit: input.limit ?? 12,
+        offset: input.offset,
       });
       const results = outcome.results.map((hit) => ({
         ...hit,
@@ -489,6 +490,7 @@ export async function callPublicMcpTool(
           notice: PUBLIC_REGISTER_NOTICE,
           mode: outcome.mode,
           total: outcome.total,
+          offset: input.offset ?? 0,
           count: results.length,
           results,
         },

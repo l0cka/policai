@@ -124,6 +124,7 @@ export const PUBLIC_TOOL_SCHEMAS = {
     policyId: z.string().max(200).optional(),
     policyIds: z.array(z.string().min(1).max(200)).max(120).optional(),
     limit: z.number().int().min(1).max(30).optional(),
+    offset: z.number().int().min(0).optional(),
   },
   get_policy_chunks: {
     policyId: z.string().min(1).max(200),
@@ -336,6 +337,7 @@ export const PUBLIC_MCP_TOOLS: readonly PublicMcpToolDefinition[] = [
           items: { type: "string", minLength: 1, maxLength: 200 },
         },
         limit: { type: "integer", minimum: 1, maximum: 30 },
+        offset: { type: "integer", minimum: 0 },
       },
       required: ["q"],
       additionalProperties: false,

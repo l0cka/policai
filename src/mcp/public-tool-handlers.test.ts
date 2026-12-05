@@ -277,6 +277,26 @@ describe("public MCP tool handlers", () => {
     );
   });
 
+  it("forwards offset when paginating clauses", async () => {
+    const { fetch, options } = client({
+      mode: "lexical",
+      total: 0,
+      data: [],
+      success: true,
+    });
+
+    const result = await handleSearchClauses(
+      { q: "generative AI", limit: 5, offset: 50 },
+      options,
+    );
+
+    expect(String(fetch.mock.calls[0]?.[0])).toBe(
+      "https://example.test/api/search/clauses?q=generative+AI&limit=5&offset=50",
+    );
+    expect(result.offset).toBe(50);
+    expect(result.results).toEqual([]);
+  });
+
   it("fetches and slices policy chunks with provenance", async () => {
     const { fetch, options } = client({
       data: {

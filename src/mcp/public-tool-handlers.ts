@@ -442,6 +442,7 @@ export async function handleSearchClauses(
     policyId?: string;
     policyIds?: string[];
     limit?: number;
+    offset?: number;
   },
   options: PublicClientOptions = {},
 ) {
@@ -458,6 +459,7 @@ export async function handleSearchClauses(
         ? input.policyIds.join(",")
         : undefined,
       limit: input.limit ?? 12,
+      offset: input.offset,
     },
     options,
   );
@@ -469,6 +471,7 @@ export async function handleSearchClauses(
     notice: PUBLIC_REGISTER_NOTICE,
     mode: response.mode,
     total: response.total,
+    offset: input.offset ?? 0,
     count: results.length,
     results,
   };

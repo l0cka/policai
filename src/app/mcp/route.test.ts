@@ -367,6 +367,71 @@ describe("Public Stateless Streamable HTTP MCP (/mcp)", () => {
     expect(negative.result.isError).toBe(true);
   });
 
+  it("pages search_clauses with offset and rejects negative offsets", async () => {
+    const { POST } = await import("./route");
+
+    async function callSearchClauses(id: number, args: Record<string, unknown>) {
+      const res = await POST(
+        postRpc({
+          jsonrpc: "2.0",
+          id,
+          method: "tools/call",
+          params: { name: "search_clauses", arguments: args },
+        }),
+      );
+      return (await res.json()) as {
+        result: {
+          isError?: boolean;
+          structuredContent: {
+            total: number;
+            offset: number;
+            count: number;
+            results: Array<{ chunkId: string }>;
+          };
+        };
+      };
+    }
+
+    const full = await callSearchClauses(45, { q: "generative AI", limit: 30 });
+    expect(full.result.isError).toBeFalsy();
+    expect(full.result.structuredContent.total).toBeGreaterThan(10);
+    expect(full.result.structuredContent.count).toBe(30);
+
+    const firstPage = await callSearchClauses(46, { q: "generative AI", limit: 5 });
+    const secondPage = await callSearchClauses(47, {
+      q: "generative AI",
+      limit: 5,
+      offset: 5,
+    });
+    expect(firstPage.result.isError).toBeFalsy();
+    expect(secondPage.result.isError).toBeFalsy();
+    expect(firstPage.result.structuredContent.results.map((item) => item.chunkId)).toEqual(
+      full.result.structuredContent.results.slice(0, 5).map((item) => item.chunkId),
+    );
+    expect(secondPage.result.structuredContent.results.map((item) => item.chunkId)).toEqual(
+      full.result.structuredContent.results.slice(5, 10).map((item) => item.chunkId),
+    );
+    expect(secondPage.result.structuredContent.offset).toBe(5);
+    expect(secondPage.result.structuredContent.total).toBe(
+      full.result.structuredContent.total,
+    );
+
+    const beyondEnd = await callSearchClauses(48, {
+      q: "generative AI",
+      limit: 5,
+      offset: full.result.structuredContent.total + 10,
+    });
+    expect(beyondEnd.result.isError).toBeFalsy();
+    expect(beyondEnd.result.structuredContent.count).toBe(0);
+    expect(beyondEnd.result.structuredContent.results).toEqual([]);
+    expect(beyondEnd.result.structuredContent.total).toBe(
+      full.result.structuredContent.total,
+    );
+
+    const negative = await callSearchClauses(49, { q: "generative AI", offset: -1 });
+    expect(negative.result.isError).toBe(true);
+  });
+
   it("handles unknown tools, invalid arguments, unknown methods, invalid JSON, and oversized payloads", async () => {
     const { POST } = await import("./route");
 
