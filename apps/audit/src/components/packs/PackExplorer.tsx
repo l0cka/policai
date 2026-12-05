@@ -1,7 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState, type CSSProperties } from 'react';
+import {
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from 'react';
 import {
   IconArrowRight,
   IconCheck,
@@ -62,6 +68,8 @@ export interface PackExplorerProps {
   serverNowMs?: number;
 }
 
+const PACK_VIEW_MODES: readonly PackViewMode[] = ['obligations', 'instruments'];
+
 export function PackExplorer({
   token,
   document,
@@ -82,6 +90,8 @@ export function PackExplorer({
   });
   const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
   const [copyFeedback, setCopyFeedback] = useState<{ id: string; ok: boolean } | null>(null);
+  const viewTabRefs = useRef(new Map<PackViewMode, HTMLButtonElement>());
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const encodedToken = encodeURIComponent(token);
   const product = PACK_PRODUCTS[packKind];
@@ -160,6 +170,43 @@ export function PackExplorer({
   const creditDaysRemaining = computeDaysRemaining(creditExpiresAt, referenceNowMs);
 
   const isCopied = (id: string) => copyFeedback?.id === id && copyFeedback.ok;
+
+  const switchViewMode = (mode: PackViewMode) => {
+    setFilters((prev) => ({ ...prev, viewMode: mode }));
+    viewTabRefs.current.get(mode)?.focus();
+  };
+
+  const handleViewTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentMode: PackViewMode,
+  ) => {
+    const index = PACK_VIEW_MODES.indexOf(currentMode);
+    if (index < 0) return;
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      switchViewMode(PACK_VIEW_MODES[(index + 1) % PACK_VIEW_MODES.length]);
+      return;
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      switchViewMode(PACK_VIEW_MODES[(index - 1 + PACK_VIEW_MODES.length) % PACK_VIEW_MODES.length]);
+      return;
+    }
+    if (event.key === 'Home') {
+      event.preventDefault();
+      switchViewMode(PACK_VIEW_MODES[0]);
+      return;
+    }
+    if (event.key === 'End') {
+      event.preventDefault();
+      switchViewMode(PACK_VIEW_MODES[PACK_VIEW_MODES.length - 1]);
+    }
+  };
+
+  const clearSearchAndRefocus = () => {
+    setFilters((prev) => ({ ...prev, query: '' }));
+    searchInputRef.current?.focus();
+  };
 
   const handleCopy = async (id: string, text: string) => {
     const ok = await copyTextToClipboard(text);
@@ -437,21 +484,39 @@ export function PackExplorer({
 
         <div className="pack-explorer-toolbar" data-print-hidden>
           <div className="pack-view-tabs">
-            <div className="pack-segmented" role="group" aria-label="Explorer view mode">
+            <div className="pack-segmented" role="tablist" aria-label="Explorer view mode">
               <button
                 type="button"
+                role="tab"
+                id="pack-tab-obligations"
+                aria-controls="pack-panel-obligations"
+                aria-selected={filters.viewMode === 'obligations'}
+                tabIndex={filters.viewMode === 'obligations' ? 0 : -1}
+                ref={(el) => {
+                  if (el) viewTabRefs.current.set('obligations', el);
+                  else viewTabRefs.current.delete('obligations');
+                }}
                 className="pack-segmented-btn"
-                aria-pressed={filters.viewMode === 'obligations'}
-                onClick={() => setFilters((prev) => ({ ...prev, viewMode: 'obligations' }))}
+                onClick={() => switchViewMode('obligations')}
+                onKeyDown={(event) => handleViewTabKeyDown(event, 'obligations')}
               >
                 <span>Structured obligations</span>
                 <span className="pack-pill-count">{structuredRows.length}</span>
               </button>
               <button
                 type="button"
+                role="tab"
+                id="pack-tab-instruments"
+                aria-controls="pack-panel-instruments"
+                aria-selected={filters.viewMode === 'instruments'}
+                tabIndex={filters.viewMode === 'instruments' ? 0 : -1}
+                ref={(el) => {
+                  if (el) viewTabRefs.current.set('instruments', el);
+                  else viewTabRefs.current.delete('instruments');
+                }}
                 className="pack-segmented-btn"
-                aria-pressed={filters.viewMode === 'instruments'}
-                onClick={() => setFilters((prev) => ({ ...prev, viewMode: 'instruments' }))}
+                onClick={() => switchViewMode('instruments')}
+                onKeyDown={(event) => handleViewTabKeyDown(event, 'instruments')}
               >
                 <span>All instruments in scope</span>
                 <span className="pack-pill-count">{instrumentRows.length}</span>
@@ -473,11 +538,20 @@ export function PackExplorer({
             <div className="pack-search-wrap">
               <IconSearch size={16} className="pack-search-icon" />
               <input
+                ref={searchInputRef}
                 type="search"
                 value={filters.query}
                 onChange={(event) =>
                   setFilters((prev) => ({ ...prev, query: event.target.value }))
                 }
+                onKeyDown={(event) => {
+                  if (event.key !== 'Escape') return;
+                  if (filters.query !== '') {
+                    setFilters((prev) => ({ ...prev, query: '' }));
+                  } else {
+                    event.currentTarget.blur();
+                  }
+                }}
                 placeholder="Search title, actor, action, verbatim quote, pinpoint, conditions, exceptions…"
                 aria-label="Search obligations and instruments"
                 className="input pack-search-input"
@@ -486,8 +560,8 @@ export function PackExplorer({
                 <button
                   type="button"
                   className="pack-search-clear"
-                  aria-label="Clear search query"
-                  onClick={() => setFilters((prev) => ({ ...prev, query: '' }))}
+                  aria-label="Clear pack search"
+                  onClick={clearSearchAndRefocus}
                 >
                   <IconX size={14} />
                 </button>
@@ -572,7 +646,7 @@ export function PackExplorer({
           </div>
 
           <div className="pack-filter-status">
-            <span className="tabular">
+            <span className="tabular" aria-live="polite">
               Showing{' '}
               <strong>
                 {filters.viewMode === 'obligations'
@@ -635,6 +709,11 @@ export function PackExplorer({
           </div>
         </div>
 
+        <div
+          role="tabpanel"
+          id={`pack-panel-${filters.viewMode}`}
+          aria-labelledby={`pack-tab-${filters.viewMode}`}
+        >
         {filters.viewMode === 'obligations' ? (
           filteredObligations.length === 0 ? (
             <div className="pack-empty-state">
@@ -999,6 +1078,7 @@ export function PackExplorer({
             })}
           </div>
         )}
+        </div>
       </section>
 
       <section
