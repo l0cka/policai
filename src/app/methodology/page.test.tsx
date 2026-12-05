@@ -43,6 +43,19 @@ beforeEach(() => {
   vi.mocked(getSourceMonitoring).mockResolvedValue({ manualReviews: [] });
 });
 
+it('lands keyboard focus on every on-this-page jump target', async () => {
+  render(await MethodologyPage());
+  const nav = screen.getByRole('navigation', { name: 'On this page' });
+  const links = nav.querySelectorAll('a[href^="#"]');
+  expect(links).toHaveLength(6);
+  for (const link of links) {
+    expect(document.querySelector(link.getAttribute('href') ?? '')).toHaveAttribute(
+      'tabindex',
+      '-1',
+    );
+  }
+});
+
 it('indexes machine feeds and API surfaces under a dedicated heading', async () => {
   render(await MethodologyPage());
   const section = screen

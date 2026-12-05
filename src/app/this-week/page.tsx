@@ -284,7 +284,7 @@ export default async function ThisWeekPage() {
         ) : null}
       </PageIntro>
 
-      <section id="activity" className="scroll-mt-20">
+      <section id="activity" tabIndex={-1} className="scroll-mt-20">
         <SectionHead title="This week's activity" count={activity.length}>
           {window
             ? `Covering ${dateLabel(window.start)} – ${dateLabel(window.end)} (Sydney). `
@@ -363,7 +363,7 @@ export default async function ThisWeekPage() {
         </p>
       </section>
 
-      <section id="coming-up" className="scroll-mt-20">
+      <section id="coming-up" tabIndex={-1} className="scroll-mt-20">
         <SectionHead title="Coming up" count={upcoming.length}>
           From today, {dateLabel(now.getTime())} (Sydney): recorded deadlines and commencement
           dates for verified proposed, active or amended instruments. Month- and year-only dates

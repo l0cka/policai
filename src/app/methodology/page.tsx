@@ -65,7 +65,7 @@ export default async function MethodologyPage() {
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem]">
       <div className="max-w-[72ch] space-y-8 px-4 py-6 text-sm leading-6 sm:px-6 lg:px-10 lg:py-8">
         <section className="space-y-2">
-          <h2 id="trust-levels" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Trust levels</h2>
+          <h2 id="trust-levels" tabIndex={-1} className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Trust levels</h2>
           <dl className="space-y-2">
             <div className="rounded-md border border-border bg-card px-4 py-3">
               <dt className="flex items-center gap-2 font-medium">
@@ -103,7 +103,7 @@ export default async function MethodologyPage() {
         </section>
 
         <section className="space-y-2 border-t border-border pt-6">
-          <h2 id="source-and-date-rules" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Source and date rules</h2>
+          <h2 id="source-and-date-rules" tabIndex={-1} className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Source and date rules</h2>
           <ul className="list-disc pl-5 text-muted-foreground space-y-2">
             <li>
               Verified records use the official instrument page or document.
@@ -124,7 +124,7 @@ export default async function MethodologyPage() {
         </section>
 
         <section className="space-y-2 border-t border-border pt-6">
-          <h2 id="register-state" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Current register state</h2>
+          <h2 id="register-state" tabIndex={-1} className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Current register state</h2>
           <p className="text-muted-foreground">
             {publicPolicies.length} records are currently publishable in the
             public register.
@@ -135,7 +135,7 @@ export default async function MethodologyPage() {
         </section>
 
         <section className="space-y-2 border-t border-border pt-6">
-          <h2 id="collection-health" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Collection health</h2>
+          <h2 id="collection-health" tabIndex={-1} className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Collection health</h2>
           <p className="text-muted-foreground">
             The latest run is <strong>{meta.collector.health}</strong>, with{' '}
             {meta.collector.successfulSourceCount} of{' '}
@@ -164,7 +164,7 @@ export default async function MethodologyPage() {
         </section>
 
         <section className="space-y-2 border-t border-border pt-6">
-          <h2 id="machine-feeds" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">
+          <h2 id="machine-feeds" tabIndex={-1} className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">
             Machine feeds and API
           </h2>
           <p className="text-muted-foreground">
@@ -426,7 +426,7 @@ export default async function MethodologyPage() {
         </section>
 
         <section className="space-y-2 border-t border-border pt-6">
-          <h2 id="open-data" className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Open data and corrections</h2>
+          <h2 id="open-data" tabIndex={-1} className="scroll-mt-20 text-[0.9375rem] font-semibold tracking-[-0.01em]">Open data and corrections</h2>
           <p className="text-muted-foreground">
             Canonical records are versioned in Git and available as{' '}
             <a

@@ -131,6 +131,16 @@ variable names, so a real theme name there adds CSS to the build.
   The first render never moves focus, so a shared `?who=…&where=…` link
   loads without stealing it; `page.test.tsx` pins the three focus moves, the
   no-steal on load and Next.js history-state retention across query writes.
+- **In-page jump targets:** The "On this page" navs on `/this-week`,
+  `/legislation`, `/guides/[slug]` and `/methodology` link to section and
+  heading ids, and every target carries `tabindex="-1"` (the two `/this-week`
+  sections directly, the `/legislation` `Section` component, the guide and
+  methodology `<h2>`s). Fragment navigation then moves keyboard and
+  screen-reader focus to the target, so a jump lands the reader inside the
+  section instead of leaving them tabbing from the page top; the targets are
+  focus destinations but never tab stops. No JavaScript is involved — all
+  four pages stay server-rendered — and each page suite pins every hash link
+  in its nav to a focusable target.
 
 ## Tab lists
 

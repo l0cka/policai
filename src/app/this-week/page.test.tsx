@@ -130,6 +130,17 @@ it('exposes jump links, counts, radar link and the developments Atom feed', asyn
   );
 });
 
+it('lands keyboard focus on every in-page jump target', async () => {
+  render(await ThisWeekPage());
+  const nav = screen.getByRole('navigation', { name: 'On this page' });
+  for (const link of nav.querySelectorAll('a[href^="#"]')) {
+    expect(document.querySelector(link.getAttribute('href') ?? '')).toHaveAttribute(
+      'tabindex',
+      '-1',
+    );
+  }
+});
+
 it('reads each section heading with its count as separate words', async () => {
   render(await ThisWeekPage());
   expect(

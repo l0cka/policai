@@ -162,6 +162,19 @@ describe('sector guide detail page', () => {
     expect(within(instruments).getAllByRole('link', { name: 'Register record' })).toHaveLength(2);
   });
 
+  it('lands keyboard focus on every on-this-page jump target', async () => {
+    await renderGuide();
+    const nav = screen.getByRole('navigation', { name: 'On this page' });
+    const links = nav.querySelectorAll('a[href^="#"]');
+    expect(links).toHaveLength(5);
+    for (const link of links) {
+      expect(document.querySelector(link.getAttribute('href') ?? '')).toHaveAttribute(
+        'tabindex',
+        '-1',
+      );
+    }
+  });
+
   it('404s an unknown slug and reports a not-found title in metadata', async () => {
     serve(null);
     await expect(renderGuide('not-a-slug')).rejects.toThrow('NEXT_NOT_FOUND');
