@@ -1,6 +1,6 @@
-import { LEGISLATIVE_STAGE_NAMES, legislativeStage } from '@/lib/legislation/overview';
+import { LEGISLATIVE_STAGE_NAMES, legislativeStage, type LegislativeStage } from '@/lib/legislation/overview';
 import { datesWithoutSources, statusOnly, type StatusOnly } from '@/lib/client-records';
-import { isThemeId, type ThemeId } from '@/lib/themes';
+import { getThemeLabel, isThemeId, type ThemeId } from '@/lib/themes';
 import {
   JURISDICTION_NAMES, POLICY_TYPE_NAMES, POLICY_STATUS_NAMES,
   getJurisdictionName, getPolicyTypeName, getPolicyStatusName, getPrimaryPolicyDate,
@@ -125,4 +125,81 @@ export function selectRegisterPolicies<P extends RegisterPolicy>(policies: P[], 
     const comparison = label(a).localeCompare(label(b), 'en-AU') || a.id.localeCompare(b.id);
     return state.sortDirection === 'asc' ? comparison : -comparison;
   });
+}
+
+type RelaxationDimension = 'search' | 'jurisdictions' | 'themes' | 'types' | 'statuses' | 'stages';
+
+export interface FilterRelaxation {
+  dimension: RelaxationDimension;
+  label: string;
+  count: number;
+  patch: Partial<RegisterState>;
+}
+
+const RELAXATION_LIMIT = 4;
+const RELAXATION_ORDER: RelaxationDimension[] = ['search', 'jurisdictions', 'themes', 'types', 'statuses', 'stages'];
+const RELAXATION_PLURALS = {
+  jurisdictions: 'jurisdictions',
+  themes: 'themes',
+  types: 'policy types',
+  statuses: 'statuses',
+  stages: 'legislative stages',
+} as const;
+
+function relaxationLabel<V extends string>(values: readonly V[], plural: string, name: (value: V) => string): string {
+  return values.length === 1 ? `Remove ${name(values[0])}` : `Clear ${plural}`;
+}
+
+export function suggestFilterRelaxations(
+  policies: readonly RegisterPolicy[],
+  state: RegisterState,
+  limit = RELAXATION_LIMIT,
+): FilterRelaxation[] {
+  const rows: RegisterPolicy[] = [...policies];
+  const candidates: FilterRelaxation[] = [];
+  const consider = (dimension: RelaxationDimension, label: string, patch: Partial<RegisterState>) => {
+    const count = selectRegisterPolicies(rows, { ...state, ...patch }).length;
+    if (count > 0) candidates.push({ dimension, label, count, patch });
+  };
+  if (state.search.trim()) {
+    consider('search', 'Clear search', { search: '' });
+  }
+  if (state.jurisdictions.length) {
+    consider(
+      'jurisdictions',
+      relaxationLabel(state.jurisdictions, RELAXATION_PLURALS.jurisdictions, getJurisdictionName),
+      { jurisdictions: [] },
+    );
+  }
+  if (state.themes.length) {
+    consider(
+      'themes',
+      relaxationLabel(state.themes, RELAXATION_PLURALS.themes, getThemeLabel),
+      { themes: [] },
+    );
+  }
+  if (state.types.length) {
+    consider(
+      'types',
+      relaxationLabel(state.types, RELAXATION_PLURALS.types, getPolicyTypeName),
+      { types: [] },
+    );
+  }
+  if (state.statuses.length) {
+    consider(
+      'statuses',
+      relaxationLabel(state.statuses, RELAXATION_PLURALS.statuses, getPolicyStatusName),
+      { statuses: [] },
+    );
+  }
+  if (state.stages.length) {
+    consider(
+      'stages',
+      relaxationLabel(state.stages, RELAXATION_PLURALS.stages, stage => LEGISLATIVE_STAGE_NAMES[stage as LegislativeStage]),
+      { stages: [] },
+    );
+  }
+  return candidates
+    .sort((a, b) => b.count - a.count || RELAXATION_ORDER.indexOf(a.dimension) - RELAXATION_ORDER.indexOf(b.dimension))
+    .slice(0, limit);
 }

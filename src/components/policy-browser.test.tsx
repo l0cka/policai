@@ -369,4 +369,44 @@ describe('Editorial register', () => {
       '/search?q=affidavit%20verification',
     );
   });
+
+  it('recovers records from the zero-result state with one-click filter suggestions', () => {
+    window.history.replaceState({}, '', '/?q=public+sector&jurisdiction=nsw');
+    render(<PolicyBrowser {...props} />);
+    expect(screen.getByRole('status')).toHaveTextContent('0 policies');
+    const suggestions = screen.getByRole('group', { name: 'Recover records by removing a filter' });
+    expect(within(suggestions).getByRole('button', { name: 'Clear search (1 record)' })).toBeInTheDocument();
+    expect(within(suggestions).getByRole('button', { name: 'Remove New South Wales (1 record)' })).toBeInTheDocument();
+    fireEvent.click(within(suggestions).getByRole('button', { name: 'Remove New South Wales (1 record)' }));
+    expect(screen.getByRole('status')).toHaveTextContent('1 policy');
+    expect(screen.getByRole('link', { name: 'Federal framework' })).toBeInTheDocument();
+    const params = new URLSearchParams(window.location.search);
+    expect(params.get('q')).toBe('public sector');
+    expect(params.has('jurisdiction')).toBe(false);
+  });
+
+  it('clears only the search when the suggestion targets it', () => {
+    window.history.replaceState({}, '', '/?q=public+sector&jurisdiction=nsw');
+    render(<PolicyBrowser {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search (1 record)' }));
+    expect(screen.getByRole('link', { name: 'NSW guidance' })).toBeInTheDocument();
+    const params = new URLSearchParams(window.location.search);
+    expect(params.has('q')).toBe(false);
+    expect(params.get('jurisdiction')).toBe('nsw');
+  });
+
+  it('omits the suggestions when a single search alone returns nothing', () => {
+    window.history.replaceState({}, '', '/?q=affidavit');
+    render(<PolicyBrowser {...props} />);
+    expect(screen.getByRole('status')).toHaveTextContent('0 policies');
+    expect(screen.queryByRole('group', { name: 'Recover records by removing a filter' })).not.toBeInTheDocument();
+  });
+
+  it('omits the suggestions when a single filter alone returns nothing', () => {
+    window.history.replaceState({}, '', '/?jurisdiction=act');
+    render(<PolicyBrowser {...props} />);
+    expect(screen.getByRole('status')).toHaveTextContent('0 policies');
+    expect(screen.queryByRole('group', { name: 'Recover records by removing a filter' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reset the register' })).toBeInTheDocument();
+  });
 });

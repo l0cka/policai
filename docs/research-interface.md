@@ -28,6 +28,16 @@ Filter lists are comma-separated. Default values are omitted. The free-text
 query `all` is literal text, not a filter sentinel. Existing unrelated URL fields
 and Next.js history state are preserved.
 
+When a combined view returns zero records, `suggestFilterRelaxations` proposes
+up to four one-click recoveries: clearing the search or removing a whole filter
+dimension, each labelled with the record count it would bring back. A dimension
+is suggested only when its removal actually recovers records, ranked by that
+count, so a filter that removes every row is never offered as the fix. Chips
+appear only when at least two filters are active or a search combines with at
+least one filter; a single search alone returning nothing shows no chip. Each
+chip applies its own patch through the shared URL state, so recovery stays
+shareable and Back works. "Reset the register" remains below the chips.
+
 ## A2J radar
 
 - `apps/probono/dashboard/lib/radar-state.ts` validates incoming search parameters,

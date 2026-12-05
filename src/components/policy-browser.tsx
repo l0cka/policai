@@ -16,7 +16,7 @@ import { FilterControls, type FilterGroup } from '@/components/filter-sidebar';
 import { PolicyPreview } from '@/components/policy-preview';
 import { PolicyTable } from '@/components/policy-table';
 import { LEGISLATIVE_STAGE_NAMES } from '@/lib/legislation/overview';
-import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
+import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, suggestFilterRelaxations, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
 import { getThemeLabel, type ThemeId } from '@/lib/themes';
 import { useRegisterState } from '@/hooks/use-register-state';
 import { useSearchShortcut } from '@/hooks/use-search-shortcut';
@@ -133,6 +133,15 @@ export function PolicyBrowser({
   }, []);
 
   const filteredPolicies = useMemo(() => selectRegisterPolicies(policies, deferredState), [policies, deferredState]);
+  const relaxations = useMemo(() => {
+    if (filteredPolicies.length > 0) return [];
+    const activeFilters =
+      deferredState.jurisdictions.length + deferredState.types.length +
+      deferredState.statuses.length + deferredState.stages.length + deferredState.themes.length;
+    const hasSearch = deferredState.search.trim().length > 0;
+    if (activeFilters < 2 && !(hasSearch && activeFilters >= 1)) return [];
+    return suggestFilterRelaxations(policies, deferredState);
+  }, [policies, deferredState, filteredPolicies.length]);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const previewed = filteredPolicies.find((policy) => policy.id === previewId) ?? null;
   const closePreview = () => {
@@ -427,6 +436,8 @@ export function PolicyBrowser({
             previewId={previewed?.id ?? null}
             onPreview={(id) => setPreviewId((current) => (current === id ? null : id))}
             searchQuery={search.trim()}
+            relaxations={relaxations}
+            onRelax={updateState}
           />
         </section>
         <aside

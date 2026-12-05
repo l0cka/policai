@@ -18,7 +18,15 @@ import { formatPolicyDate } from '@/lib/format-policy-date';
 import { jurisdictionRailStyle } from '@/lib/jurisdiction-accent';
 import { cn } from '@/lib/utils';
 
-import { REGISTER_PAGE_SIZE, type RegisterPolicy, type PolicySortField, type PolicySortDirection, type PolicyViewMode } from '@/lib/policy-register';
+import {
+  REGISTER_PAGE_SIZE,
+  type FilterRelaxation,
+  type PolicySortField,
+  type PolicySortDirection,
+  type PolicyViewMode,
+  type RegisterPolicy,
+  type RegisterState,
+} from '@/lib/policy-register';
 
 import { SourceState, StatusDot, StatusPill } from './policy-indicators';
 
@@ -129,6 +137,8 @@ export function PolicyTable({
   previewId,
   onPreview,
   searchQuery = '',
+  relaxations,
+  onRelax,
 }: {
   policies: RegisterPolicy[];
   viewMode: PolicyViewMode;
@@ -141,6 +151,8 @@ export function PolicyTable({
   previewId: string | null;
   onPreview: (id: string) => void;
   searchQuery?: string;
+  relaxations: FilterRelaxation[];
+  onRelax: (patch: Partial<RegisterState>) => void;
 }) {
   const totalPages = Math.ceil(policies.length / REGISTER_PAGE_SIZE);
   const safePage = Math.max(1, Math.min(page, totalPages));
@@ -160,6 +172,27 @@ export function PolicyTable({
             ? `Register search checks titles, descriptions, tags and agencies. Try searching inside indexed clause text for “${searchQuery}”, or reset the register.`
             : 'Remove a filter or search for a broader term.'}
         </p>
+        {relaxations.length > 0 ? (
+          <div
+            role="group"
+            aria-label="Recover records by removing a filter"
+            className="mt-4 flex flex-wrap items-center justify-center gap-2"
+          >
+            {relaxations.map(({ dimension, label, count, patch }) => (
+              <button
+                key={dimension}
+                type="button"
+                onClick={() => onRelax(patch)}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
+              >
+                {label}{' '}
+                <span className="text-muted-foreground tabular">
+                  ({count} {count === 1 ? 'record' : 'records'})
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           {searchQuery ? (
             <Link
