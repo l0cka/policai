@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import {
   IconDownload,
   IconLock,
@@ -52,10 +52,19 @@ import {
   type BulkAssignmentPatch,
   type TrackerFilterState,
 } from './WorkbenchTrackerTab';
-import { parseInitialTab, VALID_TABS, type WorkbenchTab } from './workbench-tabs';
+import { parseInitialTab, VALID_TABS, WORKBENCH_TAB_ORDER, type WorkbenchTab } from './workbench-tabs';
 import './workbench.css';
 
 export type { WorkbenchTab };
+
+const WORKBENCH_TAB_LABELS: Record<WorkbenchTab, string> = {
+  overview: 'Overview',
+  tracker: 'Obligation tracker',
+  systems: 'AI systems',
+  review: 'Document review',
+  gaps: 'Gaps and remediation',
+  audit: 'Audit trail',
+};
 
 export interface AssessmentWorkbenchProps {
   mode: 'workspace' | 'demo';
@@ -121,6 +130,7 @@ export function AssessmentWorkbench({
   initialAiSystems = [],
 }: AssessmentWorkbenchProps) {
   const [activeTab, setActiveTab] = useState<WorkbenchTab>(() => parseInitialTab(initialTab));
+  const tabRefs = useRef(new Map<WorkbenchTab, HTMLButtonElement>());
   const [responses, setResponses] = useState<ObligationResponseRecord[]>(detail.responses);
   const [attestations, setAttestations] = useState<AttestationEventRecord[]>(detail.attestations);
   const [driftEvents, setDriftEvents] = useState<DriftEventRecord[]>(detail.driftEvents);
@@ -249,9 +259,43 @@ export function AssessmentWorkbench({
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       url.searchParams.set('tab', tab);
-      window.history.replaceState(null, '', url.toString());
+      window.history.replaceState(window.history.state, '', url.toString());
     }
   }, []);
+
+  const focusTabButton = useCallback((tab: WorkbenchTab) => {
+    switchTab(tab);
+    tabRefs.current.get(tab)?.focus();
+  }, [switchTab]);
+
+  const handleTabKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLButtonElement>, currentTab: WorkbenchTab) => {
+      const index = WORKBENCH_TAB_ORDER.indexOf(currentTab);
+      if (index < 0) return;
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        focusTabButton(WORKBENCH_TAB_ORDER[(index + 1) % WORKBENCH_TAB_ORDER.length]);
+        return;
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        focusTabButton(
+          WORKBENCH_TAB_ORDER[(index - 1 + WORKBENCH_TAB_ORDER.length) % WORKBENCH_TAB_ORDER.length],
+        );
+        return;
+      }
+      if (event.key === 'Home') {
+        event.preventDefault();
+        focusTabButton(WORKBENCH_TAB_ORDER[0]);
+        return;
+      }
+      if (event.key === 'End') {
+        event.preventDefault();
+        focusTabButton(WORKBENCH_TAB_ORDER[WORKBENCH_TAB_ORDER.length - 1]);
+      }
+    },
+    [focusTabButton],
+  );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -854,79 +898,60 @@ export function AssessmentWorkbench({
         ) : null}
 
         <nav className="wb-tabs-bar" role="tablist" aria-label="Assessment views" data-print-hidden>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'overview'}
-            className="wb-tab"
-            onClick={() => switchTab('overview')}
-          >
-            <span>Overview</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'tracker'}
-            className="wb-tab"
-            onClick={() => switchTab('tracker')}
-          >
-            <span>Obligation tracker</span>
-            <span className="wb-tab-chip">{metrics.total}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'systems'}
-            className="wb-tab"
-            onClick={() => switchTab('systems')}
-          >
-            <span>AI systems</span>
-            {aiSystems.length > 0 ? (
-              <span className="wb-tab-chip">{aiSystems.length}</span>
-            ) : null}
-            {driftedSystemsCount > 0 ? (
-              <span className="wb-tab-chip wb-tab-chip--drift">{driftedSystemsCount} drift</span>
-            ) : null}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'review'}
-            className="wb-tab"
-            onClick={() => switchTab('review')}
-          >
-            <span>Document review</span>
-            {reviews.length > 0 ? (
-              <span className="wb-tab-chip">{reviews.length}</span>
-            ) : null}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'gaps'}
-            className="wb-tab"
-            onClick={() => switchTab('gaps')}
-          >
-            <span>Gaps and remediation</span>
-            {metrics.openGapsCount > 0 ? (
-              <span className="wb-tab-chip wb-tab-chip--gap">{metrics.openGapsCount}</span>
-            ) : null}
-            {metrics.driftReviewRequired > 0 ? (
-              <span className="wb-tab-chip wb-tab-chip--drift">
-                {metrics.driftReviewRequired} drift
-              </span>
-            ) : null}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'audit'}
-            className="wb-tab"
-            onClick={() => switchTab('audit')}
-          >
-            <span>Audit trail</span>
-            <span className="wb-tab-chip">{attestations.length + driftEvents.length}</span>
-          </button>
+          {WORKBENCH_TAB_ORDER.map((tab) => {
+            const selected = activeTab === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                id={`wb-tab-${tab}`}
+                aria-controls={`wb-panel-${tab}`}
+                aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
+                ref={(el) => {
+                  if (el) tabRefs.current.set(tab, el);
+                  else tabRefs.current.delete(tab);
+                }}
+                className="wb-tab"
+                onClick={() => switchTab(tab)}
+                onKeyDown={(event) => handleTabKeyDown(event, tab)}
+              >
+                <span>{WORKBENCH_TAB_LABELS[tab]}</span>
+                {tab === 'tracker' ? <span className="wb-tab-chip">{metrics.total}</span> : null}
+                {tab === 'systems' ? (
+                  <>
+                    {aiSystems.length > 0 ? (
+                      <span className="wb-tab-chip">{aiSystems.length}</span>
+                    ) : null}
+                    {driftedSystemsCount > 0 ? (
+                      <span className="wb-tab-chip wb-tab-chip--drift">
+                        {driftedSystemsCount} drift
+                      </span>
+                    ) : null}
+                  </>
+                ) : null}
+                {tab === 'review' && reviews.length > 0 ? (
+                  <span className="wb-tab-chip">{reviews.length}</span>
+                ) : null}
+                {tab === 'gaps' ? (
+                  <>
+                    {metrics.openGapsCount > 0 ? (
+                      <span className="wb-tab-chip wb-tab-chip--gap">{metrics.openGapsCount}</span>
+                    ) : null}
+                    {metrics.driftReviewRequired > 0 ? (
+                      <span className="wb-tab-chip wb-tab-chip--drift">
+                        {metrics.driftReviewRequired} drift
+                      </span>
+                    ) : null}
+                  </>
+                ) : null}
+                {tab === 'audit' ? (
+                  <span className="wb-tab-chip">{attestations.length + driftEvents.length}</span>
+                ) : null}
+              </button>
+            );
+          })}
         </nav>
       </PageBar>
 
@@ -963,66 +988,89 @@ export function AssessmentWorkbench({
         ) : null}
 
         {activeTab === 'overview' ? (
-          <WorkbenchOverviewTab
-            mode={mode}
-            assessmentId={assessmentId}
-            actorRole={actorRole}
-            archived={archived}
-            metrics={metrics}
-            driftEvents={driftEvents}
-            attestations={attestations}
-            policiesById={policiesById}
-            selectedJurisdiction={filters.jurisdiction === 'all' ? null : filters.jurisdiction}
-            onClearJurisdiction={() => updateFilters({ jurisdiction: 'all' })}
-            onJumpToTracker={jumpToTrackerWith}
-            onOpenAuditTrail={() => switchTab('audit')}
-            onAcknowledgeDrift={handleAcknowledgeDrift}
-          />
+          <section
+            role="tabpanel"
+            id={`wb-panel-overview`}
+            aria-labelledby={`wb-tab-overview`}
+          >
+            <WorkbenchOverviewTab
+              mode={mode}
+              assessmentId={assessmentId}
+              actorRole={actorRole}
+              archived={archived}
+              metrics={metrics}
+              driftEvents={driftEvents}
+              attestations={attestations}
+              policiesById={policiesById}
+              selectedJurisdiction={filters.jurisdiction === 'all' ? null : filters.jurisdiction}
+              onClearJurisdiction={() => updateFilters({ jurisdiction: 'all' })}
+              onJumpToTracker={jumpToTrackerWith}
+              onOpenAuditTrail={() => switchTab('audit')}
+              onAcknowledgeDrift={handleAcknowledgeDrift}
+            />
+          </section>
         ) : null}
 
         {activeTab === 'tracker' ? (
-          <WorkbenchTrackerTab
-            assessmentId={assessmentId}
-            mode={mode}
-            canEdit={canEdit}
-            todayDate={todayDate}
-            trackerRows={trackerRows}
-            filters={filters}
-            onUpdateFilters={updateFilters}
-            onResetFilters={resetAllFilters}
-            onOpenRow={openDrawerForRow}
-            onBulkApply={handleBulkApply}
-          />
+          <section
+            role="tabpanel"
+            id={`wb-panel-tracker`}
+            aria-labelledby={`wb-tab-tracker`}
+          >
+            <WorkbenchTrackerTab
+              assessmentId={assessmentId}
+              mode={mode}
+              canEdit={canEdit}
+              todayDate={todayDate}
+              trackerRows={trackerRows}
+              filters={filters}
+              onUpdateFilters={updateFilters}
+              onResetFilters={resetAllFilters}
+              onOpenRow={openDrawerForRow}
+              onBulkApply={handleBulkApply}
+            />
+          </section>
         ) : null}
 
         {activeTab === 'systems' ? (
-          <AiSystemsTab
-            assessmentId={assessmentId}
-            isDemo={mode === 'demo'}
-            isArchived={archived}
-            actorRole={actorRole}
-            initialSystems={aiSystems}
-            driftImpactsBySystemId={driftImpactsBySystemId}
-            availableObligations={availableSystemObligations}
-            availableReviews={availableSystemReviews}
-            onJumpToObligation={(obligationId) => {
-              const targetRow = trackerRows.find(
-                (row) =>
-                  row.obligation?.id === obligationId ||
-                  row.response?.obligationId === obligationId,
-              );
-              switchTab('tracker');
-              if (targetRow) {
-                setDrawerRowKey(targetRow.key);
-              }
-            }}
-            onJumpToReview={() => switchTab('review')}
-            onSystemsChange={setAiSystems}
-          />
+          <section
+            role="tabpanel"
+            id={`wb-panel-systems`}
+            aria-labelledby={`wb-tab-systems`}
+          >
+            <AiSystemsTab
+              assessmentId={assessmentId}
+              isDemo={mode === 'demo'}
+              isArchived={archived}
+              actorRole={actorRole}
+              initialSystems={aiSystems}
+              driftImpactsBySystemId={driftImpactsBySystemId}
+              availableObligations={availableSystemObligations}
+              availableReviews={availableSystemReviews}
+              onJumpToObligation={(obligationId) => {
+                const targetRow = trackerRows.find(
+                  (row) =>
+                    row.obligation?.id === obligationId ||
+                    row.response?.obligationId === obligationId,
+                );
+                switchTab('tracker');
+                if (targetRow) {
+                  setDrawerRowKey(targetRow.key);
+                }
+              }}
+              onJumpToReview={() => switchTab('review')}
+              onSystemsChange={setAiSystems}
+            />
+          </section>
         ) : null}
 
         {activeTab === 'review' ? (
-          <div style={{ display: 'grid', gap: 'var(--space-6)' }}>
+          <div
+            role="tabpanel"
+            id={`wb-panel-review`}
+            aria-labelledby={`wb-tab-review`}
+            style={{ display: 'grid', gap: 'var(--space-6)' }}
+          >
             <DocumentReviewTab
               mode={mode}
               assessmentId={assessmentId}
@@ -1075,23 +1123,35 @@ export function AssessmentWorkbench({
         ) : null}
 
         {activeTab === 'gaps' ? (
-          <GapRegister
-            mode={mode}
-            assessmentId={assessmentId}
-            rows={trackerRows}
-            todayDate={todayDate}
-            onOpenRow={openDrawerForRow}
-            onExportCsv={mode === 'demo' ? () => handleDemoExport('csv', 'gaps') : undefined}
-            onPrintBrief={mode === 'demo' ? () => handleDemoExport('html', 'gaps') : undefined}
-          />
+          <section
+            role="tabpanel"
+            id={`wb-panel-gaps`}
+            aria-labelledby={`wb-tab-gaps`}
+          >
+            <GapRegister
+              mode={mode}
+              assessmentId={assessmentId}
+              rows={trackerRows}
+              todayDate={todayDate}
+              onOpenRow={openDrawerForRow}
+              onExportCsv={mode === 'demo' ? () => handleDemoExport('csv', 'gaps') : undefined}
+              onPrintBrief={mode === 'demo' ? () => handleDemoExport('html', 'gaps') : undefined}
+            />
+          </section>
         ) : null}
 
         {activeTab === 'audit' ? (
-          <WorkbenchAuditTrailTab
-            attestations={attestations}
-            driftEvents={driftEvents}
-            policiesById={policiesById}
-          />
+          <section
+            role="tabpanel"
+            id={`wb-panel-audit`}
+            aria-labelledby={`wb-tab-audit`}
+          >
+            <WorkbenchAuditTrailTab
+              attestations={attestations}
+              driftEvents={driftEvents}
+              policiesById={policiesById}
+            />
+          </section>
         ) : null}
 
         <ObligationDrawer
