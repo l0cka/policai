@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, useId, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useId, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -321,17 +321,36 @@ export function PolicyDetailTabs({
       const slug = decodeURIComponent(hash.slice('#chunk-'.length));
       setActiveTab('clauses');
       setHighlightedAnchor(slug);
-      window.requestAnimationFrame(() => {
-        const target = document.getElementById(`chunk-${slug}`);
-        if (!target) return;
-        target.focus({ preventScroll: true });
-        target.scrollIntoView({ behavior: smoothScrollBehavior(), block: 'start' });
-      });
     };
     activateFromHash();
     window.addEventListener('hashchange', activateFromHash);
     return () => window.removeEventListener('hashchange', activateFromHash);
   }, []);
+
+  const pendingDeepLinkSlug = useMemo(() => {
+    if (typeof window === 'undefined') return null;
+    const hash = window.location.hash;
+    if (!hash.startsWith('#chunk-')) return null;
+    return decodeURIComponent(hash.slice('#chunk-'.length));
+  }, []);
+  const deepLinkActivated = useRef(false);
+  const deepLinkTargetPresent =
+    pendingDeepLinkSlug !== null &&
+    highlightedAnchor === pendingDeepLinkSlug &&
+    (resolvedChunkBundle?.chunks ?? []).some((chunk) => chunk.anchorSlug === pendingDeepLinkSlug);
+
+  useEffect(() => {
+    if (!deepLinkTargetPresent || pendingDeepLinkSlug === null || deepLinkActivated.current) return;
+    const target = document.getElementById(`chunk-${pendingDeepLinkSlug}`);
+    if (!target) return;
+    const frame = window.requestAnimationFrame(() => {
+      if (deepLinkActivated.current) return;
+      deepLinkActivated.current = true;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: smoothScrollBehavior(), block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [deepLinkTargetPresent, pendingDeepLinkSlug, resolvedChunkBundle]);
 
   const downloadPolicy = () => {
     const blob = new Blob([JSON.stringify(policy, null, 2)], {

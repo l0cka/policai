@@ -388,6 +388,61 @@ describe('PolicyDetailTabs clause deep links', () => {
       });
     });
   });
+
+  it('focuses and scrolls the deep-linked clause once async chunk hydration delivers it', async () => {
+    window.history.replaceState({}, '', '/policies/record-1#chunk-section-1');
+    let releaseChunks: () => void = () => {};
+    const chunksReady = new Promise<void>((resolve) => {
+      releaseChunks = resolve;
+    });
+    vi.spyOn(globalThis, 'fetch').mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          chunksReady.then(() =>
+            resolve(
+              new Response(
+                JSON.stringify({ success: true, data: { ...clauseDeepLinkBundle, policyId: policy.id } }),
+                { status: 200, headers: { 'Content-Type': 'application/json' } },
+              ),
+            ),
+          );
+        }),
+    );
+
+    render(<PolicyDetailTabs policy={policy} hasIndexedChunks />);
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: /Clauses/ })).toHaveAttribute('aria-selected', 'true');
+    });
+    expect(document.getElementById('chunk-section-1')).toBeNull();
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+
+    releaseChunks();
+
+    const chunk = await waitFor(() => {
+      const target = document.getElementById('chunk-section-1');
+      expect(target).not.toBeNull();
+      return target!;
+    });
+    await waitFor(() => {
+      expect(document.activeElement).toBe(chunk);
+      expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
+  it('focuses the deep-linked clause exactly once when SSR chunks are already present', async () => {
+    window.history.replaceState({}, '', '/policies/record-1#chunk-section-1');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={clauseDeepLinkBundle} />);
+    await waitFor(() => {
+      expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('PolicyDetailTabs superseded banner', () => {
