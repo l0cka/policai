@@ -513,6 +513,31 @@ describe('PolicyDetailTabs clause deep links', () => {
       expect(document.activeElement).toBe(first);
     });
   });
+
+  it('accents the deep-linked clause and reserves a transparent accent track on the others', async () => {
+    window.history.replaceState({}, '', '/policies/record-1#chunk-section-1');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={twoClauseDeepLinkBundle} />);
+    await waitFor(() => {
+      expect(document.getElementById('chunk-section-1')).toHaveClass('border-l-primary');
+    });
+    expect(document.getElementById('chunk-section-1')).toHaveClass('rounded-md');
+    expect(document.getElementById('chunk-section-2')).toHaveClass('border-l-transparent');
+    expect(document.getElementById('chunk-section-2')).not.toHaveClass('border-l-primary');
+  });
+
+  it('moves the accent from the previous clause when hashchange targets another anchor', async () => {
+    window.history.replaceState({}, '', '/policies/record-1#chunk-section-1');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={twoClauseDeepLinkBundle} />);
+    await waitFor(() => {
+      expect(document.getElementById('chunk-section-1')).toHaveClass('border-l-primary');
+    });
+
+    window.location.hash = '#chunk-section-2';
+    await waitFor(() => {
+      expect(document.getElementById('chunk-section-2')).toHaveClass('border-l-primary');
+    });
+    expect(document.getElementById('chunk-section-1')).toHaveClass('border-l-transparent');
+  });
 });
 
 describe('PolicyDetailTabs clause deep-link copy', () => {

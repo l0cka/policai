@@ -545,3 +545,20 @@ public projection, the banner falls back to the plain historical-record
 sentence and never names a non-public record. Both test files pin the linked
 state, the plain fallback, the closed-record sentence and the no-banner state
 for active records.
+
+## Clause arrival highlight
+
+Every clause row in the `/policies/[id]` Clauses tab reserves a 3px left
+border track (`src/app/policies/[id]/policy-detail-tabs.tsx`), matching the
+accent track on `/search` clause results that deep-link into the page. The
+targeted clause — reached by a `#chunk-…` deep link, an outline click or a
+hashchange — paints that track `--primary` (the current-selection accent in
+[design-direction.md](./design-direction.md)), keeps the `--row-hover` tint
+and rounds its corners; every other row keeps a transparent track, so moving
+the target between clauses changes colour only and never reflows the list.
+The accent is a shape cue as well as a colour cue, so the arrival reads
+without relying on colour perception alone. The focus and scroll behaviour on
+arrival is pinned above (reduced-motion-aware scrolling);
+`policy-detail-tabs.test.tsx` additionally pins the accent on the deep-linked
+clause, the transparent track on the others, and the accent moving with
+hashchange.

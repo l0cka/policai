@@ -746,8 +746,10 @@ export function PolicyDetailTabs({
                           id={`chunk-${chunk.anchorSlug}`}
                           tabIndex={-1}
                           className={cn(
-                            'scroll-mt-20 py-5 transition-colors',
-                            isTargeted && 'rounded-md bg-[var(--row-hover)]/70 px-3',
+                            'scroll-mt-20 border-l-[3px] py-5 transition-colors',
+                            isTargeted
+                              ? 'rounded-md border-l-primary bg-[var(--row-hover)]/70 px-3'
+                              : 'border-l-transparent',
                           )}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
