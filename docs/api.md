@@ -189,7 +189,7 @@ curl 'https://policai.org/api/obligations?status=verified&limit=20&offset=20'
 
 ### Rule finder and analysis filters
 
-`GET /api/rule-finder` accepts `who` (comma-separated audience keys from `src/lib/rule-finder/scope.ts`) and `j` (comma-separated state or territory jurisdiction codes). It returns reviewed rules over verified public register records, grouped by legal force.
+`GET /api/rule-finder` accepts `who` (comma-separated audience keys from `src/lib/rule-finder/scope.ts`) and `j` (comma-separated state or territory jurisdiction codes). It returns reviewed rules over verified public register records, grouped by legal force. An unknown audience key or jurisdiction code returns a `400` listing that filter's allowed values (`Invalid audience. Allowed values: …` or `Invalid state or territory jurisdiction. Allowed values: …`) without echoing the submitted value back.
 
 ```bash
 curl 'https://policai.org/api/rule-finder?who=privacy_act_entity&j=nsw,vic'

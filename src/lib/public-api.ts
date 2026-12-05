@@ -47,6 +47,32 @@ export function enumParam<T extends string>(
   return { value };
 }
 
+export function enumListParam<T extends string>(
+  searchParams: URLSearchParams,
+  name: string,
+  values: readonly T[],
+  label: string = name,
+):
+  | { value: T[]; error?: undefined }
+  | { value?: undefined; error: NextResponse } {
+  const raw = searchParams.get(name);
+  const tokens =
+    raw === null || raw === "" ? [] : raw.split(",").filter(Boolean);
+  const value: T[] = [];
+  for (const token of tokens) {
+    const match = values.find((candidate) => candidate === token);
+    if (!match) {
+      return {
+        error: publicApiError(
+          `Invalid ${label}. Allowed values: ${values.join(", ")}`,
+        ),
+      };
+    }
+    value.push(match);
+  }
+  return { value };
+}
+
 export function paginationParams(
   searchParams: URLSearchParams,
   defaultLimit: number,

@@ -7,7 +7,7 @@ import { GET as developments } from "@/app/api/developments/route";
 import { GET as legislation } from "@/app/api/legislation/route";
 import { GET as policies } from "@/app/api/policies/route";
 import { GET as timeline } from "@/app/api/timeline/route";
-import { enumParam, paginationParams } from "@/lib/public-api";
+import { enumListParam, enumParam, paginationParams } from "@/lib/public-api";
 
 const JURISDICTION_MESSAGE =
   "Invalid jurisdiction. Allowed values: federal, nsw, vic, qld, wa, sa, tas, act, nt";
@@ -142,6 +142,51 @@ describe("enumParam", () => {
       ).error?.json(),
     ).resolves.toEqual({
       error: "Invalid colour. Allowed values: red, green",
+      success: false,
+    });
+  });
+});
+
+describe("enumListParam", () => {
+  const colours = ["red", "green", "hidden"] as const;
+
+  it("reads a comma-separated list as every matching value", () => {
+    expect(
+      enumListParam(new URLSearchParams("colour=red,hidden"), "colour", colours),
+    ).toEqual({ value: ["red", "hidden"] });
+  });
+
+  it.each(["", "other=red"])("reads ?%s as an empty list", (query) => {
+    expect(enumListParam(new URLSearchParams(query), "colour", colours)).toEqual(
+      { value: [] },
+    );
+  });
+
+  it("rejects a token outside the list with a 400 naming the label and every value without echoing the token", async () => {
+    const { error, value } = enumListParam(
+      new URLSearchParams("colour=red,blue"),
+      "colour",
+      colours,
+    );
+
+    expect(value).toBeUndefined();
+    expect(error?.status).toBe(400);
+    await expect(error?.json()).resolves.toEqual({
+      error: "Invalid colour. Allowed values: red, green, hidden",
+      success: false,
+    });
+  });
+
+  it("names a custom label instead of the parameter", async () => {
+    const { error } = enumListParam(
+      new URLSearchParams("colour=blue"),
+      "colour",
+      colours,
+      "favourite colour",
+    );
+
+    await expect(error?.json()).resolves.toEqual({
+      error: "Invalid favourite colour. Allowed values: red, green, hidden",
       success: false,
     });
   });
