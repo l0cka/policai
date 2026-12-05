@@ -389,3 +389,43 @@ describe('PolicyDetailTabs clause deep links', () => {
     });
   });
 });
+
+describe('PolicyDetailTabs superseded banner', () => {
+  it('links the superseded banner to the published replacement', () => {
+    render(
+      <PolicyDetailTabs
+        policy={{ ...policy, status: 'superseded', supersededBy: 'policy-2' }}
+        supersededByPolicy={{ id: 'policy-2', title: 'Guidance for AI Adoption' }}
+      />,
+    );
+    const banner = screen.getByRole('status');
+    expect(banner).toHaveTextContent(
+      'This instrument has been superseded by Guidance for AI Adoption and is retained for the historical record.',
+    );
+    expect(within(banner).getByRole('link', { name: 'Guidance for AI Adoption' })).toHaveAttribute(
+      'href',
+      '/policies/policy-2',
+    );
+  });
+
+  it('keeps the superseded banner plain when no public replacement is given', () => {
+    render(<PolicyDetailTabs policy={{ ...policy, status: 'superseded', supersededBy: 'policy-2' }} />);
+    const banner = screen.getByRole('status');
+    expect(banner).toHaveTextContent(
+      'This instrument has been superseded and is retained for the historical record.',
+    );
+    expect(within(banner).queryByRole('link')).toBeNull();
+  });
+
+  it('announces the closed banner as a status without a link', () => {
+    render(<PolicyDetailTabs policy={{ ...policy, status: 'closed' }} />);
+    const banner = screen.getByRole('status');
+    expect(banner).toHaveTextContent('This consultation or proposal is closed and no longer active.');
+    expect(within(banner).queryByRole('link')).toBeNull();
+  });
+
+  it('shows no banner for an active record', () => {
+    render(<PolicyDetailTabs policy={policy} />);
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+});

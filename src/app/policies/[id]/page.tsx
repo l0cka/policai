@@ -85,6 +85,10 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
     getChunksManifest(),
   ]);
   const hasIndexedChunks = chunksManifest.entries.some((entry) => entry.policyId === policy.id);
+  const supersededByPolicy =
+    policy.status === 'superseded' && policy.supersededBy
+      ? publicPolicies.find((candidate) => candidate.id === policy.supersededBy) ?? null
+      : null;
   const sourceReuse = policy.sourceUrl ? reuseForUrl(siteReuse, policy.sourceUrl) : undefined;
   const courtRequirements = policy.type === "practice_note" ? await getPublicCourtRequirements({ policyId: id }) : [];
   const policyScope = scopes.find((scope) => scope.policyId === policy.id);
@@ -120,6 +124,7 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
         hasIndexedChunks={hasIndexedChunks}
         courtRequirements={courtRequirements.map(toShownRequirement)}
         sourceReuse={sourceReuse?.status === 'stated' ? sourceReuse : undefined}
+        supersededByPolicy={supersededByPolicy ? { id: supersededByPolicy.id, title: supersededByPolicy.title } : null}
         progress={policy.legislative ? <LegislativeProgress policy={{ ...policy, legislative: policy.legislative }} /> : null}
         related={
           <>

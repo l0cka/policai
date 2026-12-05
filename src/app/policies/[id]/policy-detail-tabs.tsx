@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useId, type ReactNode } from 'react';
+import Link from 'next/link';
 import {
   ArrowRight,
   Check,
@@ -261,6 +262,7 @@ export function PolicyDetailTabs({
   related,
   courtRequirements = [],
   sourceReuse,
+  supersededByPolicy = null,
 }: {
   policy: Policy;
   chunkBundle?: PolicyChunkBundle;
@@ -269,6 +271,7 @@ export function PolicyDetailTabs({
   related?: ReactNode;
   courtRequirements?: ShownCourtRequirement[];
   sourceReuse?: Extract<SiteReuse, { status: 'stated' }>;
+  supersededByPolicy?: { id: string; title: string } | null;
 }) {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const baseId = useId();
@@ -345,10 +348,28 @@ export function PolicyDetailTabs({
   return (
     <div>
       {(policy.status === 'superseded' || policy.status === 'closed') ? (
-        <div className="border-b border-border bg-[var(--status-proposed-bg)] px-4 py-2.5 text-[13px] text-[var(--status-proposed)] sm:px-5">
-          {policy.status === 'superseded'
-            ? 'This instrument has been superseded and is retained for the historical record.'
-            : 'This consultation or proposal is closed and no longer active.'}
+        <div
+          role="status"
+          className="border-b border-border bg-[var(--status-proposed-bg)] px-4 py-2.5 text-[13px] text-[var(--status-proposed)] sm:px-5"
+        >
+          {policy.status === 'superseded' ? (
+            supersededByPolicy ? (
+              <>
+                This instrument has been superseded by{' '}
+                <Link
+                  href={`/policies/${encodeURIComponent(supersededByPolicy.id)}`}
+                  className="font-medium underline underline-offset-4 hover:no-underline"
+                >
+                  {supersededByPolicy.title}
+                </Link>{' '}
+                and is retained for the historical record.
+              </>
+            ) : (
+              'This instrument has been superseded and is retained for the historical record.'
+            )
+          ) : (
+            'This consultation or proposal is closed and no longer active.'
+          )}
         </div>
       ) : null}
 

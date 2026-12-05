@@ -415,3 +415,21 @@ mobile-menu Escape handler does not fire at the same time; with an empty
 field `Escape` passes through untouched so the menu still closes.
 `filter-bar.test.tsx` pins the button's visibility toggle, the hint swap,
 clear-plus-focus-return on click, and both Escape states.
+
+## Superseded record banner
+
+The `/policies/[id]` banner for a superseded or closed record renders as
+`role="status"` (`src/app/policies/[id]/policy-detail-tabs.tsx`), so assistive
+tech announces the record's terminal state on arrival. When the superseded
+record's `supersededBy` resolves to a publicly visible successor, `page.tsx`
+resolves it inside `getPolicies()` — the public projection, which already
+strips `supersededBy` while the successor is withheld
+([trust-model.md](./trust-model.md)) — and passes that record's `{ id, title }`
+down; the banner then reads "This instrument has been superseded by
+`<title>` and is retained for the historical record." with a direct link to
+`/policies/<id>`, so readers reach the replacement without hunting through
+Related Instruments. When `supersededBy` is absent or names nothing in the
+public projection, the banner falls back to the plain historical-record
+sentence and never names a non-public record. Both test files pin the linked
+state, the plain fallback, the closed-record sentence and the no-banner state
+for active records.

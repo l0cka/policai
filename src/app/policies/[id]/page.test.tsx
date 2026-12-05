@@ -415,6 +415,36 @@ describe('policy detail page', () => {
     expect(screen.queryByRole('heading', { level: 2, name: 'Who this applies to' })).not.toBeInTheDocument();
   });
 
+  it('links the superseded banner to the published replacement record', async () => {
+    const superseded = buildPolicy({ status: 'superseded', supersededBy: 'policy-2' });
+    const replacement = buildPolicy({ id: 'policy-2', title: 'Guidance for AI Adoption' });
+    getPolicyById.mockResolvedValue(superseded);
+    getPolicies.mockResolvedValue([superseded, replacement]);
+    await renderPolicy();
+
+    const banner = screen.getByRole('status');
+    expect(banner).toHaveTextContent(
+      'This instrument has been superseded by Guidance for AI Adoption and is retained for the historical record.',
+    );
+    expect(within(banner).getByRole('link', { name: 'Guidance for AI Adoption' })).toHaveAttribute(
+      'href',
+      '/policies/policy-2',
+    );
+  });
+
+  it('holds back the replacement link when the successor is not a public record', async () => {
+    const superseded = buildPolicy({ status: 'superseded', supersededBy: 'policy-2' });
+    getPolicyById.mockResolvedValue(superseded);
+    getPolicies.mockResolvedValue([superseded]);
+    await renderPolicy();
+
+    const banner = screen.getByRole('status');
+    expect(banner).toHaveTextContent(
+      'This instrument has been superseded and is retained for the historical record.',
+    );
+    expect(within(banner).queryByRole('link')).toBeNull();
+  });
+
   it('offers the register feed and the record citation', async () => {
     await renderPolicy();
 
