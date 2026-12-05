@@ -9,6 +9,7 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 function copyViaSelection(text: string): boolean {
+  const previouslyFocused = document.activeElement;
   const area = document.createElement('textarea');
   area.value = text;
   area.setAttribute('readonly', '');
@@ -25,5 +26,8 @@ function copyViaSelection(text: string): boolean {
     copied = false;
   }
   area.remove();
+  if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+    previouslyFocused.focus();
+  }
   return copied;
 }

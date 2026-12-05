@@ -321,7 +321,12 @@ copies its lines. All of them copy through `copyTextToClipboard` in
 `src/lib/clipboard.ts`: it tries `navigator.clipboard.writeText` and, when the
 API is missing or rejects (for example on an insecure origin or a denied
 permission), falls back to a hidden textarea plus `document.execCommand('copy')`
-and returns whether either path succeeded.
+and returns whether either path succeeded. The fallback moves focus to the
+temporary textarea, so `copyViaSelection` captures `document.activeElement`
+before appending it and restores focus afterwards; keyboard and screen-reader
+users stay on the copy button they activated instead of being dropped on
+`<body>`, which matters because the fallback is the common path on Firefox and
+any non-HTTPS origin.
 
 `useCopyStatus` in `src/hooks/use-copy-status.ts` holds the button state for
 every copy button: `idle`, `copied`, or `failed`, resetting to `idle` after
@@ -329,8 +334,8 @@ every copy button: `idle`, `copied`, or `failed`, resetting to `idle` after
 `aria-live="polite"` region so screen readers hear the outcome. `copy-text-button.tsx`
 owns that region; `policy-detail-tabs.tsx` and `register-passkey.tsx` render
 plain labels. Both tests are behaviour tests: `clipboard.test.ts` pins the
-fallback order, and `copy-text-button.test.tsx` pins the live-region
-announcement and the failed state.
+fallback order and the focus restore, and `copy-text-button.test.tsx` pins the
+live-region announcement and the failed state.
 
 `copy-view-link-button.tsx` extends the pattern to filtered research views: it
 copies `window.location.href` read at click time (the URL mutates as filters

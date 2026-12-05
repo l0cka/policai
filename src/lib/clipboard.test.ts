@@ -13,6 +13,7 @@ function stubClipboard(writeText: unknown) {
 function stubExecCommand(result: boolean | (() => boolean)) {
   const execCommand = vi.fn(() => (typeof result === 'function' ? result() : result));
   vi.stubGlobal('document', {
+    activeElement: null,
     createElement: () => ({ style: {}, setAttribute: () => {}, select: () => {}, remove: () => {} }),
     body: { appendChild: () => {} },
     execCommand,
@@ -54,5 +55,36 @@ describe('copyTextToClipboard', () => {
       throw new Error('not supported');
     });
     await expect(copyTextToClipboard('hello')).resolves.toBe(false);
+  });
+
+  it('restores keyboard focus to the trigger after selection copy', async () => {
+    stubClipboard(undefined);
+    const doc = document as unknown as { execCommand?: unknown };
+    const originalExecCommand = doc.execCommand;
+    doc.execCommand = vi.fn(() => true);
+    try {
+      const button = document.createElement('button');
+      document.body.appendChild(button);
+      button.focus();
+      const focusSpy = vi.spyOn(button, 'focus');
+      await copyTextToClipboard('hello');
+      expect(focusSpy).toHaveBeenCalled();
+      expect(document.activeElement).toBe(button);
+      button.remove();
+    } finally {
+      doc.execCommand = originalExecCommand;
+    }
+  });
+
+  it('leaves focus untouched when the clipboard API succeeds', async () => {
+    stubClipboard(vi.fn().mockResolvedValue(undefined));
+    const button = document.createElement('button');
+    document.body.appendChild(button);
+    button.focus();
+    const focusSpy = vi.spyOn(button, 'focus');
+    await copyTextToClipboard('hello');
+    expect(focusSpy).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(button);
+    button.remove();
   });
 });
