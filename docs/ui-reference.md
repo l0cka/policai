@@ -298,7 +298,9 @@ copies `window.location.href` read at click time (the URL mutates as filters
 change, and `window` is absent during SSR), and appears only where the current
 view carries URL state — beside the count in the shared `FilterBar` (`/timeline`,
 `/courts`, `/developments`), in the register filter row beside "Clear search and
-filters" (`/policies`), and beside Reset on `/search`. A plain page keeps its
+filters" (`/policies`), beside Reset on `/search`, and in the rule-finder
+results action row (`/rule-finder`), whose `?who=&where=&use=` query is the
+whole answer state a shared link needs. A plain page keeps its
 address bar as the shareable URL, so the button stays hidden until a filter,
 search term, or staged facet makes the URL worth sharing.
 

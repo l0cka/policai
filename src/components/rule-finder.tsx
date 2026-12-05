@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import Link from 'next/link';
 import { ArrowUpRight, Check, FileSearch, Search, X } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 import { getClauseKindLabel } from '@/lib/chunks/labels';
 import type { ClauseSearchHit } from '@/lib/chunks/search';
@@ -529,6 +530,7 @@ function FinderResults({
               ) : null}
             </>
           ) : null}
+          <CopyViewLinkButton className={quietButton} />
           <button
             type="button"
             onClick={onRestart}

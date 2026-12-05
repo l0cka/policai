@@ -94,6 +94,17 @@ it('opens a shared link on its results', async () => {
   expect(screen.getByRole('link', { name: 'SC Gen 23' })).toBeInTheDocument();
 });
 
+it('copies the answers URL from the results view', async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  window.history.replaceState(null, '', '/rule-finder?who=court_user&where=nsw');
+  render(await RuleFinderPage());
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Copy link to this view' }));
+  expect(writeText).toHaveBeenCalledWith(expect.stringContaining('/rule-finder?who=court_user&where=nsw'));
+  expect(await screen.findByText('Copied')).toBeInTheDocument();
+});
+
 it('offers ranked recovery chips when no rule matches and recovers on click', async () => {
   window.history.replaceState(null, '', '/rule-finder?who=court_user&where=');
   render(await RuleFinderPage());
