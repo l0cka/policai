@@ -130,7 +130,9 @@ its stream in words, so colour is never the only cue.
   directory is shareable and survives reload and Back/Forward, invalid parameter
   values fall back to the unfiltered default, defaults stay out of the URL,
   unrelated parameters are preserved, and the `Showing N of M` count sits in an
-  `aria-live="polite"` region.
+  `aria-live="polite"` region. The search box keeps a local draft while typing,
+  so multi-word queries and trailing spaces are not swallowed by the trimmed URL
+  read; filtering itself uses the trimmed, deferred value.
 - **Diagram and map.** The diagram scrolls inside its own frame rather than
   shrinking, so its labels stay readable and the page never scrolls sideways.
   Its type sizes are viewBox units against a 1440-unit width, and the SVG keeps

@@ -48,11 +48,15 @@ export function parseSectorDirectoryState(params: SectorDirectoryParams): Sector
   };
 }
 
-export function sectorDirectoryHref(state: SectorDirectoryState): string {
-  const params = new URLSearchParams();
-  if (state.q) params.set('q', state.q);
-  if (state.jurisdiction) params.set('j', state.jurisdiction);
-  if (state.tier) params.set('tier', state.tier);
-  if (state.onlyMonitored) params.set('monitored', '1');
-  return params.size ? `?${params}` : '';
+export function sectorDirectoryUrlFromState(href: string, state: SectorDirectoryState): string {
+  const url = new URL(href, 'https://a2j.policai.org');
+  const setOrDelete = (key: string, value: string) => {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  };
+  setOrDelete('q', state.q);
+  setOrDelete('j', state.jurisdiction);
+  setOrDelete('tier', state.tier);
+  setOrDelete('monitored', state.onlyMonitored ? '1' : '');
+  return `${url.pathname}${url.search}${url.hash}`;
 }

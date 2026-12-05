@@ -11,8 +11,8 @@ import {
   type TierKey,
 } from '../lib/sector-data';
 import {
-  sectorDirectoryHref,
   sectorDirectoryParamsFromUrl,
+  sectorDirectoryUrlFromState,
   type SectorDirectoryState,
 } from '../lib/sector-directory-url';
 import { Search } from './icons';
@@ -52,15 +52,17 @@ export default function SectorDirectory({
   );
   const { q, jurisdiction, tier, onlyMonitored } = urlState;
   const [expanded, setExpanded] = useState<Set<TierKey>>(new Set());
-  const deferredQ = useDeferredValue(q.trim().toLowerCase());
+  const [draftQ, setDraftQ] = useState('');
+  const searchValue = draftQ.trim() === q ? draftQ : q;
+  const deferredQ = useDeferredValue(searchValue.trim().toLowerCase());
 
   const update = (patch: Partial<SectorDirectoryState>) => {
-    const url = new URL(window.location.href);
-    const next = { ...sectorDirectoryParamsFromUrl(url.searchParams), ...patch };
-    for (const key of ['q', 'j', 'tier', 'monitored']) url.searchParams.delete(key);
-    const href = sectorDirectoryHref(next);
-    if (href) url.search = href;
-    window.history.replaceState(window.history.state, '', url);
+    const next = { ...urlState, ...patch };
+    window.history.replaceState(
+      window.history.state,
+      '',
+      sectorDirectoryUrlFromState(window.location.href, next),
+    );
     window.dispatchEvent(new Event(STATE_EVENT));
   };
 
@@ -122,8 +124,11 @@ export default function SectorDirectory({
           <span className="sr-only">Search the sector</span>
           <input
             type="search"
-            value={q}
-            onChange={(e) => update({ q: e.target.value })}
+            value={searchValue}
+            onChange={(e) => {
+              setDraftQ(e.target.value);
+              update({ q: e.target.value });
+            }}
             placeholder={`Search ${orgs.length} organisations by name, acronym or what they do`}
           />
         </label>
