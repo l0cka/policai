@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 beforeEach(() => window.history.replaceState({}, '', '/'));
+afterEach(() => vi.unstubAllGlobals());
 import { PolicyBrowser } from './policy-browser';
 import { UpcomingDeadlinesRail } from './upcoming-deadlines-rail';
 import { REGISTER_PAGE_SIZE } from '@/lib/policy-register';
@@ -55,6 +56,22 @@ describe('Editorial register', () => {
     expect(new URLSearchParams(window.location.search).get('q')).toBe('all');
     expect(new URLSearchParams(window.location.search).has('page')).toBe(false);
     expect(window.history.state.marker).toBe('preserve');
+  });
+
+  it('hides Copy link to this view until the register view carries state', () => {
+    render(<PolicyBrowser {...props} />);
+    expect(screen.queryByRole('button', { name: 'Copy link to this view' })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'assurance' } });
+    expect(screen.getByRole('button', { name: 'Copy link to this view' })).toBeInTheDocument();
+  });
+
+  it('copies the register URL with its filters', () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    window.history.replaceState({}, '', '/?jurisdiction=federal');
+    render(<PolicyBrowser {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link to this view' }));
+    expect(writeText.mock.calls[0][0]).toContain('jurisdiction=federal');
   });
 
   describe('register search scroll', () => {

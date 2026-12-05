@@ -42,6 +42,16 @@ it('offers Clear filters only while a filter is active', () => {
   expect(screen.queryByRole('button', { name: 'Clear filters' })).not.toBeInTheDocument();
 });
 
+it('offers Copy link to this view only while a filter is active', () => {
+  renderBar();
+  expect(screen.queryByRole('button', { name: 'Copy link to this view' })).not.toBeInTheDocument();
+});
+
+it('offers Copy link to this view beside the count while a filter is active', () => {
+  renderBar({ active: true });
+  expect(screen.getByRole('button', { name: 'Copy link to this view' })).toBeInTheDocument();
+});
+
 it('clears every filter from one control', () => {
   const onClear = vi.fn();
   renderBar({ active: true, onClear });

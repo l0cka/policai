@@ -118,6 +118,25 @@ describe('ClauseSearch', () => {
     expect(window.history.state).toEqual({ nextId__: 'k', scroll: true });
   });
 
+  it('hides Copy link to this view on a fresh search page', () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ success: true, mode: 'lexical', total: 0, data: [] }),
+    );
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+    expect(screen.queryByRole('button', { name: 'Copy link to this view' })).not.toBeInTheDocument();
+  });
+
+  it('offers Copy link to this view once the URL carries filters', async () => {
+    window.history.replaceState(null, '', '/search?jurisdiction=nsw');
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ success: true, mode: 'lexical', total: 0, data: [] }),
+    );
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Copy link to this view' })).toBeInTheDocument();
+    });
+  });
+
   it('stages filters from a filter-only URL, prompts for a query, and focuses the search input', async () => {
     window.history.replaceState(null, '', '/search?jurisdiction=nsw&clauseKind=prohibition');
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(

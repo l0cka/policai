@@ -9,6 +9,7 @@ import {
 } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, List, Search, Table2 } from 'lucide-react';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { FollowControl } from '@/components/follow-control';
 import { FilterSelect } from '@/components/filter-bar';
 import { FilterControls, type FilterGroup } from '@/components/filter-sidebar';
@@ -377,13 +378,16 @@ export function PolicyBrowser({
             <FollowControl follow={{ kind: 'theme', id: themes[0] }} label={getThemeLabel(themes[0])} />
           ) : null}
           {hasActiveFilters || search ? (
-          <button
-            type="button"
-            onClick={resetSearch}
-            className="min-h-7 px-1 text-xs font-medium text-primary underline-offset-4 hover:underline pointer-coarse:min-h-11"
-          >
-            Clear search and filters
-          </button>
+            <>
+              <CopyViewLinkButton className="min-h-7 px-2 text-xs pointer-coarse:min-h-11" />
+              <button
+                type="button"
+                onClick={resetSearch}
+                className="min-h-7 px-1 text-xs font-medium text-primary underline-offset-4 hover:underline pointer-coarse:min-h-11"
+              >
+                Clear search and filters
+              </button>
+            </>
           ) : null}
       </div>
       <div className={cn(viewMode === 'list' && 'xl:grid xl:grid-cols-[minmax(0,1fr)_380px]')}>

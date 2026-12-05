@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from 'react';
 import { ChevronDown, Search, X } from 'lucide-react';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 
 const CONTROL =
@@ -35,6 +36,7 @@ export function FilterBar({
         <p className="tabular-nums" aria-live="polite">
           {shown} of {total} {noun}
         </p>
+        {active ? <CopyViewLinkButton className="h-8 px-2 pointer-coarse:h-11" /> : null}
         {active ? (
           <button
             type="button"

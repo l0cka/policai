@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ExternalLink, FileSearch, RotateCcw, Search } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/labels';
@@ -290,7 +291,7 @@ export function ClauseSearch({
               className="min-h-11 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="submit"
               disabled={loading}
@@ -307,6 +308,9 @@ export function ClauseSearch({
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset
               </button>
+            ) : null}
+            {submittedQuery || hasActiveFilters ? (
+              <CopyViewLinkButton className="min-h-11 border border-border bg-background px-3 text-sm text-muted-foreground hover:text-foreground" />
             ) : null}
           </div>
         </form>
