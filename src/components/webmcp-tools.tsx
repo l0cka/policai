@@ -53,7 +53,7 @@ async function fetchApi<T>(
   url: string,
   fetchImpl: Fetch,
   signal?: AbortSignal,
-): Promise<T> {
+): Promise<{ data: T; total?: number }> {
   const response = await fetchImpl(url, {
     headers: { Accept: 'application/json' },
     signal,
@@ -66,7 +66,7 @@ async function fetchApi<T>(
     );
   }
 
-  return body.data;
+  return { data: body.data, total: body.total };
 }
 
 function assertAllowedKeys(
@@ -102,12 +102,20 @@ function optionalInteger(
   input: ToolInput,
   key: string,
   minimum: number,
-  maximum: number,
+  maximum?: number,
 ) {
   const value = input[key];
   if (value === undefined) return undefined;
-  if (!Number.isInteger(value) || (value as number) < minimum || (value as number) > maximum) {
-    throw new TypeError(`${key} must be an integer from ${minimum} to ${maximum}`);
+  if (
+    !Number.isInteger(value) ||
+    (value as number) < minimum ||
+    (maximum !== undefined && (value as number) > maximum)
+  ) {
+    throw new TypeError(
+      maximum === undefined
+        ? `${key} must be an integer of ${minimum} or more`
+        : `${key} must be an integer from ${minimum} to ${maximum}`,
+    );
   }
   return value as number;
 }
@@ -156,7 +164,7 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
         const limit = optionalInteger(input, 'limit', 1, 50) ?? 20;
 
         const query = params.size ? `?${params}` : '';
-        const policies = await fetchApi<Policy[]>(
+        const { data: policies } = await fetchApi<Policy[]>(
           `/api/policies${query}`,
           fetchImpl,
           options?.signal,
@@ -201,11 +209,12 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           throw new TypeError('id must be a non-empty string');
         }
 
-        return fetchApi<Policy>(
+        const { data: policy } = await fetchApi<Policy>(
           `/api/policies/${encodeURIComponent(input.id)}`,
           fetchImpl,
           options?.signal,
         );
+        return policy;
       },
     },
     {
@@ -226,6 +235,7 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           },
           topic: { type: 'string', maxLength: 200 },
           limit: { type: 'integer', minimum: 1, maximum: 100, default: 50 },
+          offset: { type: 'integer', minimum: 0, default: 0 },
         },
         additionalProperties: false,
       },
@@ -239,6 +249,7 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           'modality',
           'topic',
           'limit',
+          'offset',
         ]);
         const params = new URLSearchParams();
         const filters = {
@@ -257,13 +268,21 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           if (value) params.set(key, value);
         }
         params.set('limit', String(optionalInteger(input, 'limit', 1, 100) ?? 50));
+        const offset = optionalInteger(input, 'offset', 0);
+        if (offset !== undefined) params.set('offset', String(offset));
 
-        const requirements = await fetchApi<ApiCourtRequirement[]>(
-          `/api/court-requirements?${params}`,
-          fetchImpl,
-          options?.signal,
-        );
-        return { total: requirements.length, requirements };
+        const { data: requirements, total = 0 } =
+          await fetchApi<ApiCourtRequirement[]>(
+            `/api/court-requirements?${params}`,
+            fetchImpl,
+            options?.signal,
+          );
+        return {
+          total,
+          offset: offset ?? 0,
+          count: requirements.length,
+          requirements,
+        };
       },
     },
     {
@@ -283,6 +302,7 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
             description: 'Only return developments detected on or after this ISO 8601 timestamp.',
           },
           limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
+          offset: { type: 'integer', minimum: 0, default: 0 },
         },
         additionalProperties: false,
       },
@@ -294,6 +314,7 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           'status',
           'since',
           'limit',
+          'offset',
         ]);
         const params = new URLSearchParams();
         const filters = {
@@ -309,13 +330,21 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           if (value) params.set(key, value);
         }
         params.set('limit', String(optionalInteger(input, 'limit', 1, 100) ?? 20));
+        const offset = optionalInteger(input, 'offset', 0);
+        if (offset !== undefined) params.set('offset', String(offset));
 
-        const developments = await fetchApi<Development[]>(
-          `/api/developments?${params}`,
-          fetchImpl,
-          options?.signal,
-        );
-        return { total: developments.length, developments };
+        const { data: developments, total = 0 } =
+          await fetchApi<Development[]>(
+            `/api/developments?${params}`,
+            fetchImpl,
+            options?.signal,
+          );
+        return {
+          total,
+          offset: offset ?? 0,
+          count: developments.length,
+          developments,
+        };
       },
     },
     {
@@ -368,7 +397,7 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           if (list.length > 0) params.set('j', list.join(','));
         }
         const query = params.toString();
-        const groups = await fetchApi<unknown[]>(
+        const { data: groups } = await fetchApi<unknown[]>(
           query ? `/api/rule-finder?${query}` : '/api/rule-finder',
           fetchImpl,
           options?.signal,
@@ -399,6 +428,7 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           clauseKind: { type: 'string', enum: [...CLAUSE_KINDS] },
           policyId: { type: 'string', maxLength: 200 },
           limit: { type: 'integer', minimum: 1, maximum: 30, default: 10 },
+          offset: { type: 'integer', minimum: 0, default: 0 },
         },
         required: ['query'],
         additionalProperties: false,
@@ -413,6 +443,7 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           'clauseKind',
           'policyId',
           'limit',
+          'offset',
         ]);
         const query = optionalString(input, 'query', 300);
         if (!query) throw new TypeError('query must be a non-empty string');
@@ -432,13 +463,20 @@ function createTools(fetchImpl: Fetch): WebMcpTool[] {
           if (value) params.set(key, value);
         }
         params.set('limit', String(optionalInteger(input, 'limit', 1, 30) ?? 10));
+        const offset = optionalInteger(input, 'offset', 0);
+        if (offset !== undefined) params.set('offset', String(offset));
 
-        const clauses = await fetchApi<unknown[]>(
+        const { data: clauses, total = 0 } = await fetchApi<unknown[]>(
           `/api/search/clauses?${params}`,
           fetchImpl,
           options?.signal,
         );
-        return { total: clauses.length, clauses };
+        return {
+          total,
+          offset: offset ?? 0,
+          count: clauses.length,
+          clauses,
+        };
       },
     },
   ];

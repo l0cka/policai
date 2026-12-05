@@ -80,6 +80,7 @@ describe('Policai WebMCP tools', () => {
               },
             },
           ],
+          total: 1,
           success: true,
         });
       }
@@ -165,6 +166,8 @@ describe('Policai WebMCP tools', () => {
     );
     expect(requirementResult).toMatchObject({
       total: 1,
+      offset: 0,
+      count: 1,
       requirements: [{ id: 'requirement-a', modality: 'must_not' }],
     });
 
@@ -178,11 +181,83 @@ describe('Policai WebMCP tools', () => {
     );
     expect(clauseResult).toMatchObject({
       total: 1,
+      offset: 0,
+      count: 1,
       clauses: [{ chunkId: 'policy-a:0001:abcdef12', locator: 'Section 1' }],
     });
 
     await expect(
       registered[0].execute({ jurisdiction: 'overseas' }),
     ).rejects.toThrow('jurisdiction must be one of');
+  });
+
+  it('forwards offset pagination and echoes the page metadata', async () => {
+    const registered: Parameters<WebMcpModelContext['registerTool']>[0][] = [];
+    const urls: string[] = [];
+    const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      urls.push(String(input));
+      if (String(input).startsWith('/api/developments')) {
+        return Response.json({
+          data: [{ id: 'dev-a', title: 'Development A' }],
+          total: 42,
+          success: true,
+        });
+      }
+      return Response.json({ data: [], total: 42, success: true });
+    }) as unknown as typeof fetch;
+
+    await registerPolicaiWebMcpTools(
+      {
+        registerTool: async (tool) => {
+          registered.push(tool);
+        },
+      },
+      fetchImpl,
+    );
+
+    const requirementPage = await registered[2].execute({
+      jurisdiction: 'nsw',
+      limit: 10,
+      offset: 10,
+    });
+    expect(urls[urls.length - 1]).toBe(
+      '/api/court-requirements?jurisdiction=nsw&limit=10&offset=10',
+    );
+    expect(requirementPage).toEqual({
+      total: 42,
+      offset: 10,
+      count: 0,
+      requirements: [],
+    });
+
+    const developmentPage = await registered[3].execute({ offset: 20 });
+    expect(urls[urls.length - 1]).toBe('/api/developments?limit=20&offset=20');
+    expect(developmentPage).toEqual({
+      total: 42,
+      offset: 20,
+      count: 1,
+      developments: [{ id: 'dev-a', title: 'Development A' }],
+    });
+
+    const clausePage = await registered[5].execute({
+      query: 'transparency statement',
+      offset: 6,
+    });
+    expect(urls[urls.length - 1]).toBe(
+      '/api/search/clauses?q=transparency+statement&limit=10&offset=6',
+    );
+    expect(clausePage).toEqual({
+      total: 42,
+      offset: 6,
+      count: 0,
+      clauses: [],
+    });
+
+    await expect(
+      registered[5].execute({ query: 'transparency statement', offset: -1 }),
+    ).rejects.toThrow('offset must be an integer of 0 or more');
+    await expect(
+      registered[2].execute({ offset: 1.5 }),
+    ).rejects.toThrow('offset must be an integer of 0 or more');
   });
 });

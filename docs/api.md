@@ -345,6 +345,8 @@ When a browser exposes `document.modelContext`, `src/components/webmcp-tools.tsx
 - `find_rules` (`GET /api/rule-finder`)
 - `search_clauses` (`GET /api/search/clauses`)
 
+`search_court_requirements`, `list_developments`, and `search_clauses` accept `offset` (an integer of 0 or more, default 0) and return `total` (the full match count), `offset`, and `count` (the page size) alongside their items, matching the pagination contract above.
+
 See [docs/research/webmcp.md](./research/webmcp.md) for scope and safety boundaries (including A2J's separate `FirstContactWebMcp` tool).
 
 ## Policai suite surfaces
