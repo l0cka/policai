@@ -11,6 +11,7 @@ import {
   IconX,
 } from '@/components/icons';
 import type { TrackerRow } from '@/lib/analytics';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { hasMinimumRole, type OrgRole } from '@/lib/roles';
 import {
   getJurisdictionColorVar,
@@ -98,7 +99,7 @@ export function ObligationDrawer({
   const [saveFeedback, setSaveFeedback] = useState<{ kind: 'ok' | 'error'; text: string } | null>(
     null,
   );
-  const [copiedHash, setCopiedHash] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [historyEvents, setHistoryEvents] = useState<AttestationEventRecord[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
 
@@ -117,7 +118,7 @@ export function ObligationDrawer({
     setRemediationPlan(row.remediationPlan);
     setAttestationNote('');
     setSaveFeedback(null);
-    setCopiedHash(false);
+    setCopyState('idle');
   }, [row?.key, row?.response?.updatedAt]);
 
   useEffect(() => {
@@ -212,13 +213,9 @@ export function ObligationDrawer({
 
   async function handleCopyHash() {
     if (!row) return;
-    try {
-      await navigator.clipboard.writeText(row.sourceContentHash);
-      setCopiedHash(true);
-      window.setTimeout(() => setCopiedHash(false), 1800);
-    } catch {
-      setCopiedHash(false);
-    }
+    const ok = await copyTextToClipboard(row.sourceContentHash);
+    setCopyState(ok ? 'copied' : 'failed');
+    window.setTimeout(() => setCopyState('idle'), 1800);
   }
 
   function addEvidenceRow() {
@@ -436,10 +433,26 @@ export function ObligationDrawer({
                   onClick={handleCopyHash}
                   aria-label="Copy source SHA-256 hash"
                 >
-                  {copiedHash ? <IconCheck size={14} /> : <IconCopy size={14} />}
-                  <span>{copiedHash ? 'Copied' : 'Copy'}</span>
+                  {copyState === 'copied' ? <IconCheck size={14} /> : <IconCopy size={14} />}
+                  <span>{copyState === 'copied' ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
+              <p
+                role="status"
+                aria-live="polite"
+                style={{
+                  margin: '0.25rem 0 0',
+                  minHeight: '1.2em',
+                  fontSize: 'var(--type-small)',
+                  color: copyState === 'failed' ? 'var(--alarm)' : 'var(--muted-foreground)',
+                }}
+              >
+                {copyState === 'copied'
+                  ? 'Copied to clipboard'
+                  : copyState === 'failed'
+                    ? 'Copy failed'
+                    : ''}
+              </p>
             </div>
 
             <div className="drift-links">

@@ -22,6 +22,7 @@ import { PageIntro } from '@/components/layout/PageIntro';
 import { AustraliaReadinessMap } from '@/components/viz/AustraliaReadinessMap';
 import { FacetBreakdownChart } from '@/components/viz/BreakdownCharts';
 import type { PackScopeParams } from '@/lib/catalog';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import type { AuditPackDocument } from '@/lib/export-pack';
 import { PACK_PRODUCTS } from '@/lib/pricing';
 import {
@@ -80,7 +81,7 @@ export function PackExplorer({
     viewMode: initialViewMode,
   });
   const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyFeedback, setCopyFeedback] = useState<{ id: string; ok: boolean } | null>(null);
 
   const encodedToken = encodeURIComponent(token);
   const product = PACK_PRODUCTS[packKind];
@@ -158,17 +159,14 @@ export function PackExplorer({
   const daysRemaining = computeDaysRemaining(expiresAt, referenceNowMs);
   const creditDaysRemaining = computeDaysRemaining(creditExpiresAt, referenceNowMs);
 
+  const isCopied = (id: string) => copyFeedback?.id === id && copyFeedback.ok;
+
   const handleCopy = async (id: string, text: string) => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedId(id);
-      window.setTimeout(() => {
-        setCopiedId((current) => (current === id ? null : current));
-      }, 2000);
-    } catch {
-      setCopiedId(null);
-    }
+    const ok = await copyTextToClipboard(text);
+    setCopyFeedback({ id, ok });
+    window.setTimeout(() => {
+      setCopyFeedback((current) => (current?.id === id ? null : current));
+    }, 2000);
   };
 
   const toggleRow = (key: string) => {
@@ -297,12 +295,25 @@ export function PackExplorer({
                 className="pack-copy-btn"
                 onClick={() => handleCopy('catalog-sha', document.catalogVersion)}
               >
-                {copiedId === 'catalog-sha' ? <IconCheck size={12} /> : <IconCopy size={12} />}
-                <span>{copiedId === 'catalog-sha' ? 'Copied SHA-256' : 'Copy SHA-256'}</span>
+                {isCopied('catalog-sha') ? <IconCheck size={12} /> : <IconCopy size={12} />}
+                <span>{isCopied('catalog-sha') ? 'Copied SHA-256' : 'Copy SHA-256'}</span>
               </button>
             </dd>
           </div>
         </dl>
+        <p
+          role="status"
+          aria-live="polite"
+          style={{
+            margin: 'var(--space-1) 0 0',
+            minHeight: '1.25em',
+            fontSize: 'var(--type-small)',
+            color:
+              copyFeedback && !copyFeedback.ok ? 'var(--alarm)' : 'var(--muted-foreground)',
+          }}
+        >
+          {copyFeedback ? (copyFeedback.ok ? 'Copied to clipboard' : 'Copy failed') : ''}
+        </p>
       </section>
 
       <div className="audit-banner" style={{ marginBlock: 0, display: 'flex', gap: '0.75rem' }}>
@@ -735,13 +746,13 @@ export function PackExplorer({
                                 className="pack-copy-btn"
                                 onClick={() => handleCopy(`hash-${row.key}`, row.sourceContentHash)}
                               >
-                                {copiedId === `hash-${row.key}` ? (
+                                {isCopied(`hash-${row.key}`) ? (
                                   <IconCheck size={12} />
                                 ) : (
                                   <IconCopy size={12} />
                                 )}
                                 <span>
-                                  {copiedId === `hash-${row.key}` ? 'Copied' : 'Copy SHA-256'}
+                                  {isCopied(`hash-${row.key}`) ? 'Copied' : 'Copy SHA-256'}
                                 </span>
                               </button>
                             </div>
@@ -906,13 +917,13 @@ export function PackExplorer({
                                 handleCopy(`inst-hash-${row.policy.id}`, row.sourceContentHash)
                               }
                             >
-                              {copiedId === `inst-hash-${row.policy.id}` ? (
+                              {isCopied(`inst-hash-${row.policy.id}`) ? (
                                 <IconCheck size={12} />
                               ) : (
                                 <IconCopy size={12} />
                               )}
                               <span>
-                                {copiedId === `inst-hash-${row.policy.id}`
+                                {isCopied(`inst-hash-${row.policy.id}`)
                                   ? 'Copied'
                                   : 'Copy SHA-256'}
                               </span>
@@ -1047,8 +1058,8 @@ export function PackExplorer({
                   className="pack-copy-btn"
                   onClick={() => handleCopy('promo-code', creditPromoCode)}
                 >
-                  {copiedId === 'promo-code' ? <IconCheck size={12} /> : <IconCopy size={12} />}
-                  <span>{copiedId === 'promo-code' ? 'Copied' : 'Copy code'}</span>
+                  {isCopied('promo-code') ? <IconCheck size={12} /> : <IconCopy size={12} />}
+                  <span>{isCopied('promo-code') ? 'Copied' : 'Copy code'}</span>
                 </button>
               </div>
               <p className="field-hint">
