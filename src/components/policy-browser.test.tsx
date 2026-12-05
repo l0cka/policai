@@ -266,6 +266,30 @@ describe('Editorial register', () => {
     expect(opener).toHaveFocus();
   });
 
+  it('closes the preview with Escape from the pane or a nested control and restores focus to the opener', () => {
+    render(<PolicyBrowser {...props} />);
+    const opener = screen.getAllByRole('button', { name: 'Preview Federal framework' })[0];
+    fireEvent.click(opener);
+    fireEvent.keyDown(screen.getByRole('region', { name: 'Record preview' }), { key: 'Escape' });
+    expect(screen.queryByRole('region', { name: 'Record preview' })).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+    fireEvent.click(opener);
+    fireEvent.keyDown(
+      within(screen.getByRole('region', { name: 'Record preview' })).getByRole('link', { name: 'Open record' }),
+      { key: 'Escape' },
+    );
+    expect(screen.queryByRole('region', { name: 'Record preview' })).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+  });
+
+  it('leaves other controls alone when Escape is pressed with the preview closed', () => {
+    render(<PolicyBrowser {...props} />);
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'framework' } });
+    fireEvent.keyDown(screen.getByRole('searchbox'), { key: 'Escape' });
+    expect(screen.getByRole('searchbox')).toHaveValue('framework');
+    expect(screen.queryByRole('region', { name: 'Record preview' })).not.toBeInTheDocument();
+  });
+
   it('lists upcoming recorded dates with an honest countdown', () => {
     const upcoming = (policyId: string, policyTitle: string, dateType: 'effective' | 'consultation_closed' | 'commenced', date: string, precision: 'day' | 'month') => ({
       policyId, policyTitle, dateType, date, precision,

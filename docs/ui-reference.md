@@ -340,6 +340,21 @@ and focuses the revealed row (the #937/#938 focus-before-scroll behaviour).
 combined filter narrowing, unrelated-parameter preservation, history-state
 retention, Back/Forward re-sync and the default-omitted `view` parameter.
 
+## Register record preview
+
+The policy register's record preview pane (`src/components/policy-preview.tsx`)
+opens from a row's Preview button (`[data-preview-for="<id>"]`) and moves focus
+to the pane on open. Pressing `Escape` while focus is anywhere inside the pane
+closes it — the same guard-and-`preventDefault()` pattern as the coverage map's
+selection — and `PolicyBrowser`'s `closePreview` returns focus to the row's
+Preview button, so keyboard users are never stranded when the pane unmounts;
+the Close button remains the pointer path to the same handler. The handler is
+scoped to the pane's `<section>`, so `Escape` with the preview closed does not
+touch other controls (the filter disclosures keep their own Escape behaviour).
+`policy-browser.test.tsx` pins Escape closing the pane from the pane itself and
+from a nested control, focus returning to the opener, the Close button working,
+and Escape with the preview closed leaving the search field alone.
+
 ## Keyboard search shortcut
 
 `useSearchShortcut` (`src/hooks/use-search-shortcut.ts`) focuses a page's
