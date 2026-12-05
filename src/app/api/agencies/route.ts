@@ -29,6 +29,11 @@ export async function GET(request: Request) {
   }
 
   if (commonwealth === "true") {
+    if (level || jurisdiction.value) {
+      return publicApiError(
+        "commonwealth=true cannot be combined with level or jurisdiction.",
+      );
+    }
     const agencies = await getCommonwealthAgencies();
     return publicApiJson({
       data: agencies,

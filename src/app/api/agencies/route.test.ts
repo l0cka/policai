@@ -36,6 +36,30 @@ describe('/api/agencies', () => {
     })
   })
 
+  it('rejects commonwealth=true combined with a jurisdiction filter', async () => {
+    const response = await GET(
+      new Request('https://example.com/api/agencies?commonwealth=true&jurisdiction=federal'),
+    )
+
+    expect(response.status).toBe(400)
+    expect(getCommonwealthAgencies).not.toHaveBeenCalled()
+    expect(getAgencies).not.toHaveBeenCalled()
+    await expect(response.json()).resolves.toEqual({
+      error: 'commonwealth=true cannot be combined with level or jurisdiction.',
+      success: false,
+    })
+  })
+
+  it('rejects commonwealth=true combined with a level filter', async () => {
+    const response = await GET(
+      new Request('https://example.com/api/agencies?commonwealth=true&level=state'),
+    )
+
+    expect(response.status).toBe(400)
+    expect(getCommonwealthAgencies).not.toHaveBeenCalled()
+    expect(getAgencies).not.toHaveBeenCalled()
+  })
+
   it('forwards level and jurisdiction filters to the data service', async () => {
     const agencies = [buildAgency({ id: 'federal-agency' })]
     getAgencies.mockResolvedValue(agencies)

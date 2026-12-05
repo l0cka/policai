@@ -118,7 +118,7 @@ curl 'https://policai.org/api/developments?since=2026-08-01&limit=20'
 
 ### Agency and timeline filters
 
-`GET /api/agencies` accepts `level`, `jurisdiction`, and `commonwealth`. The `level` value is `federal` or `state`. The `commonwealth` value is `true` or `false`.
+`GET /api/agencies` accepts `level`, `jurisdiction`, and `commonwealth`. The `level` value is `federal` or `state`. The `commonwealth` value is `true` or `false`. `commonwealth=true` returns the Commonwealth agencies shortcut and cannot be combined with `level` or `jurisdiction`; combining them returns `400`.
 
 `GET /api/timeline` accepts `jurisdiction`.
 
