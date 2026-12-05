@@ -364,6 +364,7 @@ export async function handleListObligations(
     status?: PublicObligationStatus;
     q?: string;
     limit?: number;
+    offset?: number;
   },
   options: PublicClientOptions = {},
 ) {
@@ -377,12 +378,14 @@ export async function handleListObligations(
       status: input.status,
       q: input.q,
       limit: input.limit ?? 50,
+      offset: input.offset,
     },
     options,
   );
   return {
     notice: PUBLIC_REGISTER_NOTICE,
     total: response.total,
+    offset: input.offset ?? 0,
     count: response.data.length,
     obligations: response.data,
   };

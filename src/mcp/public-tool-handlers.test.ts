@@ -166,6 +166,21 @@ describe("public MCP tool handlers", () => {
     expect(result.obligations).toEqual([obligation]);
   });
 
+  it("forwards offset when paginating obligations", async () => {
+    const { fetch, options } = client({ data: [], total: 0, success: true });
+
+    const result = await handleListObligations(
+      { domain: "privacy", limit: 25, offset: 50 },
+      options,
+    );
+
+    expect(String(fetch.mock.calls[0]?.[0])).toBe(
+      "https://example.test/api/obligations?domain=privacy&limit=25&offset=50",
+    );
+    expect(result.offset).toBe(50);
+    expect(result.obligations).toEqual([]);
+  });
+
   it("finds rules with official sourceUrl and policaiUrl provenance", async () => {
     const { fetch, options } = client({
       data: [

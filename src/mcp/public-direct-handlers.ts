@@ -390,12 +390,14 @@ export async function callPublicMcpTool(
         q: input.q,
       });
       const limit = input.limit ?? 50;
-      const sliced = obligations.slice(0, limit);
+      const offset = input.offset ?? 0;
+      const sliced = obligations.slice(offset, offset + limit);
       return {
         ok: true,
         data: {
           notice: PUBLIC_REGISTER_NOTICE,
           total: obligations.length,
+          offset,
           count: sliced.length,
           obligations: sliced,
         },

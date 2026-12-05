@@ -301,6 +301,72 @@ describe("Public Stateless Streamable HTTP MCP (/mcp)", () => {
     }
   });
 
+  it("pages list_obligations with offset and rejects negative offsets", async () => {
+    const { POST } = await import("./route");
+
+    async function callListObligations(id: number, args: Record<string, unknown>) {
+      const res = await POST(
+        postRpc({
+          jsonrpc: "2.0",
+          id,
+          method: "tools/call",
+          params: { name: "list_obligations", arguments: args },
+        }),
+      );
+      return (await res.json()) as {
+        result: {
+          isError?: boolean;
+          structuredContent: {
+            total: number;
+            offset: number;
+            count: number;
+            obligations: Array<{ id: string }>;
+          };
+        };
+      };
+    }
+
+    const full = await callListObligations(40, { limit: 200 });
+    expect(full.result.isError).toBeFalsy();
+    expect(full.result.structuredContent.total).toBeGreaterThan(10);
+    expect(full.result.structuredContent.count).toBe(
+      full.result.structuredContent.total,
+    );
+
+    const firstPage = await callListObligations(41, { limit: 5 });
+    const secondPage = await callListObligations(42, { limit: 5, offset: 5 });
+    expect(firstPage.result.isError).toBeFalsy();
+    expect(secondPage.result.isError).toBeFalsy();
+    expect(
+      firstPage.result.structuredContent.obligations.map((item) => item.id),
+    ).toEqual(
+      full.result.structuredContent.obligations.slice(0, 5).map((item) => item.id),
+    );
+    expect(
+      secondPage.result.structuredContent.obligations.map((item) => item.id),
+    ).toEqual(
+      full.result.structuredContent.obligations.slice(5, 10).map((item) => item.id),
+    );
+    expect(secondPage.result.structuredContent.offset).toBe(5);
+    expect(secondPage.result.structuredContent.total).toBe(
+      full.result.structuredContent.total,
+    );
+
+    const beyondEnd = await callListObligations(43, {
+      limit: 5,
+      offset: full.result.structuredContent.total + 10,
+    });
+    expect(beyondEnd.result.isError).toBeFalsy();
+    expect(beyondEnd.result.structuredContent.count).toBe(0);
+    expect(beyondEnd.result.structuredContent.obligations).toEqual([]);
+    expect(beyondEnd.result.structuredContent.total).toBe(
+      full.result.structuredContent.total,
+    );
+
+    const negative = await callListObligations(44, { offset: -1 });
+    expect(negative.result.isError).toBe(true);
+  });
+
   it("handles unknown tools, invalid arguments, unknown methods, invalid JSON, and oversized payloads", async () => {
     const { POST } = await import("./route");
 

@@ -109,6 +109,7 @@ export const PUBLIC_TOOL_SCHEMAS = {
     status: z.enum(PUBLIC_OBLIGATION_STATUSES).optional(),
     q: z.string().max(200).optional(),
     limit: z.number().int().min(1).max(200).optional(),
+    offset: z.number().int().min(0).optional(),
   },
   find_rules: {
     audiences: z.array(z.enum(AUDIENCE_KEYS)).max(12).optional(),
@@ -286,6 +287,7 @@ export const PUBLIC_MCP_TOOLS: readonly PublicMcpToolDefinition[] = [
         status: { type: "string", enum: [...PUBLIC_OBLIGATION_STATUSES] },
         q: { type: "string", maxLength: 200 },
         limit: { type: "integer", minimum: 1, maximum: 200 },
+        offset: { type: "integer", minimum: 0 },
       },
       additionalProperties: false,
     },
