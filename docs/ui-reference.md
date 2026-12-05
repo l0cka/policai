@@ -416,6 +416,28 @@ field `Escape` passes through untouched so the menu still closes.
 `filter-bar.test.tsx` pins the button's visibility toggle, the hint swap,
 clear-plus-focus-return on click, and both Escape states.
 
+## Court guidance filter recovery
+
+On `/courts`, a search plus jurisdiction plus audience combination can leave
+zero instruments, and the shared `NoResultsState` alone offered only the full
+`Clear filters` reset. When at least two of the three filters (`q`,
+`jurisdiction`, `audience`) are active and the result list is empty,
+`suggestCourtRecoveries` (`src/components/courts-browser.tsx`) computes, for
+each active filter, how many instruments a single removal would recover and
+renders one pill chip per removal that recovers more than zero:
+`Clear search`, `Show all jurisdictions`, `Show all audiences`, each labelled
+with its recovered count (`(1 instrument)` / `(N instruments)`). Chips are
+sorted by recovered count descending, then by a fixed stability order
+(audience, jurisdiction, search) so equal counts never reshuffle between
+renders. The chips share `courtNoteMatchesFilters` with the displayed filter,
+so a chip's count can never disagree with what clicking it shows. Clicking a
+chip clears only that filter through `updateCourtUrl` and keeps the other
+active filters; the coverage-gap branch (jurisdiction with no verified
+instruments) is untouched and shows no chips. `courts-browser.test.tsx` pins
+the chip computation and ordering, single-filter click recovery with the
+other filters intact, the empty-state-only fallback when no removal recovers
+anything, and the absence of chips with a single active filter.
+
 ## Following OPML export
 
 `/following` lets readers carry their followed feeds away in one click.

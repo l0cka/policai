@@ -78,6 +78,88 @@ function matchesAudience(note: CourtNote, audience: AudienceFilter, requirements
 	return requirements.some(({ actor }) => actorPatterns[audience].test(actor.replace(/\bnon[- ]lawyers?\b/gi, audience === "profession" ? "" : "$&")));
 }
 
+type CourtFilterKey = "q" | "jurisdiction" | "audience";
+
+interface CourtFilterState {
+	q: string;
+	jurisdiction: Jurisdiction | "all";
+	audience: AudienceFilter;
+}
+
+interface CourtFilterContext {
+	requirementsByPolicy: Map<string, CourtRequirementActor[]>;
+	detailsByPolicy: Map<string, ShownCourtRequirement[]>;
+}
+
+interface CourtRecovery {
+	key: CourtFilterKey;
+	label: string;
+	count: number;
+}
+
+const COURT_FILTER_KEYS: CourtFilterKey[] = ["q", "jurisdiction", "audience"];
+
+const COURT_RECOVERY_LABELS: Record<CourtFilterKey, string> = {
+	q: "Clear search",
+	jurisdiction: "Show all jurisdictions",
+	audience: "Show all audiences",
+};
+
+const COURT_RECOVERY_STABILITY: Record<CourtFilterKey, number> = {
+	audience: 0,
+	jurisdiction: 1,
+	q: 2,
+};
+
+function courtNoteMatchesFilters(note: CourtNote, filters: CourtFilterState, context: CourtFilterContext): boolean {
+	if (filters.jurisdiction !== "all" && note.jurisdiction !== filters.jurisdiction) return false;
+	if (!matchesAudience(note, filters.audience, context.requirementsByPolicy.get(note.id))) return false;
+	const query = filters.q.trim().toLowerCase();
+	if (!query) return true;
+	return [
+		note.title,
+		note.courtName,
+		JURISDICTION_NAMES[note.jurisdiction],
+		note.description,
+		note.aiSummary,
+		...note.tags,
+		...(context.requirementsByPolicy.get(note.id) ?? []).map(({ actor }) => actor),
+		...(context.detailsByPolicy.get(note.id) ?? []).flatMap((requirement) => [
+			requirement.action, requirement.source.quote, requirement.source.locator,
+			...requirement.conditions, ...requirement.exceptions, ...requirement.topics,
+		]),
+	]
+		.filter(Boolean)
+		.join(" ")
+		.toLowerCase()
+		.includes(query);
+}
+
+function relaxCourtFilters(filters: CourtFilterState, key: CourtFilterKey): CourtFilterState {
+	if (key === "q") return { ...filters, q: "" };
+	if (key === "jurisdiction") return { ...filters, jurisdiction: "all" };
+	return { ...filters, audience: "all" };
+}
+
+function suggestCourtRecoveries(notes: readonly CourtNote[], filters: CourtFilterState, context: CourtFilterContext): CourtRecovery[] {
+	const activeKeys = COURT_FILTER_KEYS.filter((key) =>
+		key === "q" ? filters.q.trim() !== "" : filters[key] !== "all",
+	);
+	if (activeKeys.length < 2) return [];
+	const candidates: CourtRecovery[] = [];
+	for (const key of activeKeys) {
+		const count = notes
+			.filter((note) => courtNoteMatchesFilters(note, relaxCourtFilters(filters, key), context))
+			.length;
+		if (count > 0) candidates.push({ key, label: COURT_RECOVERY_LABELS[key], count });
+	}
+	return candidates.sort(
+		(a, b) =>
+			b.count - a.count ||
+			COURT_RECOVERY_STABILITY[a.key] - COURT_RECOVERY_STABILITY[b.key],
+	);
+}
+
 function instrumentLabel(note: CourtNote): string {
 	const tags = note.tags.map((tag) => tag.toLowerCase());
 	if (tags.includes("procedural direction")) return "Procedural direction";
@@ -207,30 +289,19 @@ export function CourtsBrowser({
 	}, [details.requirements]);
 
 	const filteredNotes = useMemo(() => {
-		const query = search.trim().toLowerCase();
-		return practiceNotes.filter((note) => {
-			if (jurisdiction !== "all" && note.jurisdiction !== jurisdiction) return false;
-			if (!matchesAudience(note, audience, requirementsByPolicy.get(note.id))) return false;
-			if (!query) return true;
-			return [
-				note.title,
-				note.courtName,
-				JURISDICTION_NAMES[note.jurisdiction],
-				note.description,
-				note.aiSummary,
-				...note.tags,
-				...(requirementsByPolicy.get(note.id) ?? []).map(({ actor }) => actor),
-				...(detailsByPolicy.get(note.id) ?? []).flatMap((requirement) => [
-					requirement.action, requirement.source.quote, requirement.source.locator,
-					...requirement.conditions, ...requirement.exceptions, ...requirement.topics,
-				]),
-			]
-				.filter(Boolean)
-				.join(" ")
-				.toLowerCase()
-				.includes(query);
-		});
+		const filters: CourtFilterState = { q: search, jurisdiction, audience };
+		const context: CourtFilterContext = { requirementsByPolicy, detailsByPolicy };
+		return practiceNotes.filter((note) => courtNoteMatchesFilters(note, filters, context));
 	}, [audience, jurisdiction, practiceNotes, search, requirementsByPolicy, detailsByPolicy]);
+
+	const recoveries = useMemo(() => {
+		if (filteredNotes.length > 0) return [];
+		return suggestCourtRecoveries(
+			practiceNotes,
+			{ q: search, jurisdiction, audience },
+			{ requirementsByPolicy, detailsByPolicy },
+		);
+	}, [filteredNotes.length, practiceNotes, search, jurisdiction, audience, requirementsByPolicy, detailsByPolicy]);
 
 	const grouped = useMemo(() => {
 		const map = new Map<Jurisdiction, CourtNote[]>();
@@ -274,6 +345,12 @@ export function CourtsBrowser({
 
 	function clearFilters() {
 		updateCourtUrl({ q: null, jurisdiction: null, audience: null, expanded: null });
+	}
+
+	function relaxFilter(key: CourtFilterKey) {
+		if (key === "q") updateCourtUrl({ q: null });
+		else if (key === "jurisdiction") updateCourtUrl({ jurisdiction: "all" });
+		else updateCourtUrl({ audience: "all" });
 	}
 
 	return (
@@ -369,7 +446,30 @@ export function CourtsBrowser({
 			) : null}
 
 			{filteredNotes.length === 0 && !coverageGap ? (
-				<NoResultsState query={search.trim() || undefined} className="border-t-0" />
+				<>
+					<NoResultsState query={search.trim() || undefined} className="border-t-0" />
+					{recoveries.length > 0 ? (
+						<div
+							role="group"
+							aria-label="Recover instruments by removing a filter"
+							className="flex flex-wrap items-center justify-center gap-2 border-x border-b border-[var(--rule-hair)] bg-card/50 px-6 py-5"
+						>
+							{recoveries.map((recovery) => (
+								<button
+									key={recovery.key}
+									type="button"
+									onClick={() => relaxFilter(recovery.key)}
+									className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
+								>
+									{recovery.label}{' '}
+									<span className="text-muted-foreground tabular-nums">
+										({recovery.count} {recovery.count === 1 ? "instrument" : "instruments"})
+									</span>
+								</button>
+							))}
+						</div>
+					) : null}
+				</>
 			) : sections.map((section) => {
 				const sectionJurisdiction = section.id === "newest" ? null : section.id as Jurisdiction;
 				return (
