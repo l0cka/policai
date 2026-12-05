@@ -41,6 +41,7 @@ Error responses use this form:
 | `GET` | `/api/chunks/manifest` | Get the public semantic chunk outline manifest. |
 | `GET` | `/llms.txt` | Machine-readable agent discovery index for public APIs and chunk exports, served from a one-hour public cache (`Cache-Control: public, max-age=3600`). |
 | `GET` | `/api/court-requirements` | Search reviewer-verified Australian court and tribunal AI requirements. |
+| `GET` | `/api/obligations` | Search verified and pending-review instrument obligations with source anchors. |
 | `GET` | `/api/rule-finder` | Filter reviewed register rules by audience and state/territory jurisdiction, grouped by legal force. |
 | `GET` | `/api/analysis` | List metadata for published analysis pieces (excluding raw Markdown bodies). |
 | `GET` | `/api/developments` | Search public policy developments. |
@@ -177,6 +178,14 @@ so explicitly. Records that are not public return the same JSON 404 as
 curl 'https://policai.org/api/court-requirements?jurisdiction=nsw&limit=20'
 ```
 
+### Obligations filters
+
+`GET /api/obligations` returns verified and pending-review instrument obligations, each with its source anchor, review status, and the policy record it belongs to. Court obligations stay on `/api/court-requirements`. It accepts `policyId` and `q` (text filters up to 200 characters), `domain`, `jurisdiction`, `modality`, and `status` (`verified` or `pending_review`), plus `limit` (an integer from 1 through 200, default 50) and `offset` (an integer of 0 or more, default 0).
+
+```bash
+curl 'https://policai.org/api/obligations?status=verified&limit=20&offset=20'
+```
+
 ### Rule finder and analysis filters
 
 `GET /api/rule-finder` accepts `who` (comma-separated audience keys from `src/lib/rule-finder/scope.ts`) and `j` (comma-separated state or territory jurisdiction codes). It returns reviewed rules over verified public register records, grouped by legal force.
@@ -221,7 +230,7 @@ All API endpoints have these controls:
 - A `Retry-After` header on `429` responses.
 - Shared-cache freshness of five minutes, with stale responses permitted during refresh.
 - A `400` response for invalid filters, with `Cache-Control: no-store` so a rejected request is never cached.
-- `/api/developments` and `/api/court-requirements` paginate with `limit` and `offset`: `data` holds the requested page, `total` is always the full match count, and an `offset` past the end returns an empty page.
+- `/api/developments`, `/api/court-requirements` and `/api/obligations` paginate with `limit` and `offset`: `data` holds the requested page, `total` is always the full match count, and an `offset` past the end returns an empty page.
 
 Set `POLICAI_CORS_ORIGIN` on the server to restrict cross-origin access to one origin. The default permits all origins.
 

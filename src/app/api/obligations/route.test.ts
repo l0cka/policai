@@ -302,6 +302,62 @@ describe("GET /api/obligations", () => {
     expect(limitBody.data).toHaveLength(1);
   });
 
+  it("paginates with offset while total stays the full match count", async () => {
+    const { GET } = await import("./route");
+
+    const secondPage = await GET(
+      new Request("https://policai.org/api/obligations?limit=1&offset=1"),
+    );
+    const secondBody = (await secondPage.json()) as {
+      data: Array<{ id: string }>;
+      total: number;
+    };
+    expect(secondBody.total).toBe(2);
+    expect(secondBody.data.map((item) => item.id)).toEqual([
+      "ob-verified-privacy",
+    ]);
+
+    const pastEnd = await GET(
+      new Request("https://policai.org/api/obligations?offset=99"),
+    );
+    const pastEndBody = (await pastEnd.json()) as {
+      data: Array<{ id: string }>;
+      total: number;
+    };
+    expect(pastEndBody.total).toBe(2);
+    expect(pastEndBody.data).toEqual([]);
+
+    const emptyOffset = await GET(
+      new Request("https://policai.org/api/obligations?offset="),
+    );
+    const emptyOffsetBody = (await emptyOffset.json()) as {
+      data: Array<{ id: string }>;
+    };
+    expect(emptyOffsetBody.data.map((item) => item.id)).toEqual([
+      "ob-pending-nsw",
+      "ob-verified-privacy",
+    ]);
+  });
+
+  it("rejects negative and non-integer offsets with HTTP 400", async () => {
+    const { GET } = await import("./route");
+
+    const negative = await GET(
+      new Request("https://policai.org/api/obligations?offset=-1"),
+    );
+    expect(negative.status).toBe(400);
+
+    const fractional = await GET(
+      new Request("https://policai.org/api/obligations?offset=1.5"),
+    );
+    expect(fractional.status).toBe(400);
+
+    const notANumber = await GET(
+      new Request("https://policai.org/api/obligations?offset=abc"),
+    );
+    expect(notANumber.status).toBe(400);
+  });
+
   it("rejects invalid filter values and limits over 200 with HTTP 400", async () => {
     const { GET } = await import("./route");
 

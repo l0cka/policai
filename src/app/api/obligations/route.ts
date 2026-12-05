@@ -47,6 +47,12 @@ export async function GET(request: Request) {
     return publicApiError("Limit must be an integer from 1 to 200.");
   }
 
+  const rawOffset = searchParams.get("offset");
+  const offset = rawOffset === null || rawOffset === "" ? 0 : Number(rawOffset);
+  if (!Number.isInteger(offset) || offset < 0) {
+    return publicApiError("Offset must be an integer of 0 or more.");
+  }
+
   const obligations = await getPublicObligations({
     domain: domain.value,
     jurisdiction: jurisdiction.value,
@@ -57,7 +63,7 @@ export async function GET(request: Request) {
   });
 
   return publicApiJson({
-    data: obligations.slice(0, limit),
+    data: obligations.slice(offset, offset + limit),
     total: obligations.length,
     success: true,
   });
