@@ -1,4 +1,5 @@
-import { safeHref, type DeadlineCard } from './deadline-data';
+import { safeHref } from './deadline-days';
+import type { DeadlineCard } from './deadline-model';
 import type { RadarRow } from './radar-data';
 import { STREAMS } from './radar-state';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from './site-meta';

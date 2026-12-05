@@ -118,10 +118,17 @@ its stream in words, so colour is never the only cue.
   filtered or paginated views, there is no strip. The feed fetches every
   closing card once and gives the rail the first five.
 - **Deadlines.** Closing dates group by week (Monday to Sunday) under the
-  eight-week strip; each strip bar jumps to its week, and week headings clear
-  the sticky top bar. The sector calendar and recently closed lists use the
-  same row grammar without urgency colour, and keep the precision the source
-  gave ("Sep 2026", never an invented day).
+  eight-week strip; each strip bar jumps to its week, the week section takes
+  keyboard focus on arrival (`tabIndex={-1}` on every `#week-<date>` anchor),
+  and week headings clear the sticky top bar. The closing list is a
+  client-side layer (`app/closing-soon.tsx`) over the server-rendered rows:
+  a keyword search over title, kind and also-reported-by sources, a closing
+  window (all, 14 or 30 days) and a `Showing`-style `N of M` count in an
+  `aria-live="polite"` region, with one-click clearing when a filter is
+  active and a no-matches state. Without JavaScript the full list renders.
+  The sector calendar and recently closed lists use the same row grammar
+  without urgency colour, and keep the precision the source gave ("Sep 2026",
+  never an invented day).
 - **Sector.** The reference is file-backed and renders without Postgres in a
   local checkout; production still fails loudly if a configured database cannot
   be queried. The directory is two-line rows that open in place, and its search
@@ -147,17 +154,18 @@ its stream in words, so colour is never the only cue.
 
 - **Size.** Controls are 32 to 36px (`--control-height`) and grow to
   `--touch-target` (44px) on coarse pointers.
-- **Search inputs.** The feed and sector directory inputs share one rule for
-  border, `--radius-control`, background and minimum height. Each input's own
-  rule sets only its size and padding. Focus changes the border colour, and
-  keyboard focus adds the shared outline; the `:focus` rule sets no outline. No
-  input draws a `box-shadow` ring.
+- **Search inputs.** The feed, sector directory and deadlines closing inputs
+  share one rule for border, `--radius-control`, background and minimum
+  height. Each input's own rule sets only its size and padding. Focus changes
+  the border colour, and keyboard focus adds the shared outline; the `:focus`
+  rule sets no outline. No input draws a `box-shadow` ring.
 - **Search shortcuts.** Pressing `/` outside an editable element focuses the
-  feed or sector search input without typing the slash; the listener ignores
-  modified keys, in-progress composition, editable targets and open dialogs.
-  The sector search additionally clears with Escape or its labelled clear
-  button and returns focus to the input. Both are progressive layers on the
-  JavaScript-free form and directory.
+  feed, sector or deadlines search input without typing the slash; the
+  listener ignores modified keys, in-progress composition, editable targets
+  and open dialogs. The sector search and the deadlines closing search both
+  clear with Escape or their labelled clear button and return focus to the
+  input. These are progressive layers on the JavaScript-free form, directory
+  and deadline list.
 - **Selected state.** The selected sector tab, the pressed relationship chip
   and the checked theme option use `--selected-bg`, `--selected-fg` and
   `--selected-border`. A selected filter or navigation item uses a neutral

@@ -1,4 +1,5 @@
-import { daysUntil, safeHref, type DeadlineCard, type DeadlineView } from './deadline-data';
+import { daysUntil, safeHref } from './deadline-days';
+import type { DeadlineCard, DeadlineView } from './deadline-model';
 import type { RadarRow } from './radar-data';
 import { STREAMS } from './radar-state';
 import {

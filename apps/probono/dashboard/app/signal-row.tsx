@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
 import type { RadarRow } from '../lib/radar-data';
 import { STREAMS } from '../lib/radar-state';
-import { countdown, daysUntil, safeHref, sydneyToday, urgency } from '../lib/deadline-data';
+import { countdown, daysUntil, safeHref, urgency } from '../lib/deadline-days';
+import { sydneyToday } from '../lib/deadline-data';
 import { formatDeadlineDate } from '../lib/deadline-model';
 import { sydneyShortDate } from '../lib/au-date';
 import { ArrowUpRight } from './icons';
