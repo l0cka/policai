@@ -67,6 +67,14 @@ its stream in words, so colour is never the only cue.
   page. From 1024px it keeps the about text, the data date and only the links
   the sidebar lacks (Methodology and GitHub): groups marked `inSidebar` in
   `app/layout.tsx` and the footer theme toggle are hidden.
+- **Scroll to top.** The fixed button in `app/back-to-top.tsx` appears after
+  300px of scroll. Activating it focuses `#main-content` (`tabIndex={-1}` on
+  `<main>` in `app/layout.tsx`) with `preventScroll: true` before scrolling to
+  the top, so keyboard and screen-reader focus stays on the page when the
+  button unmounts; the scroll is `auto` under `prefers-reduced-motion: reduce`
+  and `smooth` otherwise. The button carries `data-print-hidden`, which the
+  `@media print` block hides with the other chrome. `test/back-to-top.test.mjs`
+  pins all of it.
 - **Titles and canonicals.** Titles read "Page · Policai A2J". The site answers
   on a2j.policai.org and on probono.policai.org from before the rename, so each
   page sets a canonical; `alternates.canonical: './'` resolves against

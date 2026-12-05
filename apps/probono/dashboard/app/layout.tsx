@@ -100,7 +100,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <Nav status={statusLink} />
         <div className="panel">
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <footer className="site-footer">
             <div className="footer-about">
               <p>

@@ -3534,6 +3534,7 @@ tbody th[scope='row'] {
   .site-footer,
   .rail,
   .back-to-top,
+  [data-print-hidden],
   .radar-controls,
   .page-bar-actions {
     display: none;

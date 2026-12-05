@@ -5,6 +5,10 @@ import { ArrowUp } from './icons';
 
 const SHOW_AFTER_PX = 300;
 
+function smoothScrollBehavior(): ScrollBehavior {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 
@@ -22,7 +26,11 @@ export default function BackToTop() {
       type="button"
       className="back-to-top"
       aria-label="Scroll to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      data-print-hidden
+      onClick={() => {
+        document.getElementById('main-content')?.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: smoothScrollBehavior() });
+      }}
     >
       <ArrowUp />
     </button>
