@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -26,6 +26,7 @@ import {
 import { CopyTextButton } from '@/components/copy-text-button';
 import { TabList, tabPanelId, type TabItem } from '@/components/tab-list';
 import { useCopyStatus } from '@/hooks/use-copy-status';
+import { useDismissDetailsOnOutsideClick } from '@/hooks/use-dismiss-details-on-outside-click';
 import { citeRecord } from '@/lib/cite';
 import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/labels';
 import type { PolicyChunkBundle } from '@/lib/chunks/types';
@@ -95,19 +96,6 @@ function decodeChunkSlug(hash: string): string | null {
   } catch {
     return null;
   }
-}
-
-function useDismissDetailsOnOutsideClick(ref: RefObject<HTMLDetailsElement | null>) {
-  useEffect(() => {
-    const dismiss = (event: MouseEvent) => {
-      const element = ref.current;
-      if (!element?.open) return;
-      if (element.contains(event.target as Node)) return;
-      element.open = false;
-    };
-    document.addEventListener('click', dismiss);
-    return () => document.removeEventListener('click', dismiss);
-  }, [ref]);
 }
 
 function getRequirements(policy: Policy): string[] {

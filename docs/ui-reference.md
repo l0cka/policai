@@ -173,14 +173,20 @@ through the same write, so the override can never fight an explicit selection.
 fallback, the write with unrelated-parameter preservation and default omission,
 the Back/Forward re-sync, and the hash override-and-release behaviour.
 
-The two popover menus on the policy detail page — the "More" action menu and
-the "Developer / RAG" export menu on the Clauses tab — also close on an
-outside click. A document-level `click` listener closes a menu only when it is
-open and the click lands outside its `<details>` element, so interactions
-inside the menu (copy, download, the nested disclosure) keep it open while a
-tap on empty space dismisses it: the native dismissal gesture `<details>`
-does not provide on touch devices, where an open overlay would otherwise stay
-over the content. `policy-detail-tabs.test.tsx` pins both directions.
+The popover menus on the policy detail page — the "More" action menu and the
+"Developer / RAG" export menu on the Clauses tab — and the register's filter
+disclosures also close on an outside click, through the shared
+`useDismissDetailsOnOutsideClick` hook
+(`src/hooks/use-dismiss-details-on-outside-click.ts`). The hook takes a ref to
+a `<details>` element or to a container holding them — the policy detail page
+wires its two menus, `PolicyBrowser` wires the filter group once — and a
+document-level `click` listener closes every open menu the click landed
+outside, so interactions inside a menu (copy, download, the nested disclosure,
+ticking filter checkboxes) keep it open while a tap on empty space dismisses
+it: the native dismissal gesture `<details>` does not provide on touch
+devices, where an open overlay would otherwise stay over the content.
+`policy-detail-tabs.test.tsx` and `policy-browser.test.tsx` pin both
+directions.
 
 ## Coverage map
 

@@ -264,6 +264,22 @@ describe('Editorial register', () => {
     expect(details.querySelector('summary')).toHaveFocus();
   });
 
+  it('closes an open filter disclosure when the click lands outside it', () => {
+    const { container } = render(<PolicyBrowser {...props} />);
+    const details = container.querySelector('details')!;
+    details.open = true;
+    fireEvent.click(screen.getByRole('searchbox'));
+    expect(details.open).toBe(false);
+  });
+
+  it('keeps an open filter disclosure open when the click lands inside it', () => {
+    const { container } = render(<PolicyBrowser {...props} />);
+    const details = container.querySelector('details')!;
+    details.open = true;
+    fireEvent.click(within(details).getByRole('checkbox', { name: /Federal/ }));
+    expect(details.open).toBe(true);
+  });
+
   it('keeps year-only dates and full-record navigation in editorial rows', () => {
     render(<PolicyBrowser {...props} />);
     expect(

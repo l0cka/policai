@@ -18,6 +18,7 @@ import { PolicyTable } from '@/components/policy-table';
 import { LEGISLATIVE_STAGE_NAMES } from '@/lib/legislation/overview';
 import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, suggestFilterRelaxations, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
 import { getThemeLabel, type ThemeId } from '@/lib/themes';
+import { useDismissDetailsOnOutsideClick } from '@/hooks/use-dismiss-details-on-outside-click';
 import { useRegisterState } from '@/hooks/use-register-state';
 import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 import { formatPolicyDate } from '@/lib/format-policy-date';
@@ -120,6 +121,8 @@ export function PolicyBrowser({
   const deferredState = useDeferredValue(state);
   const searchRef = useRef<HTMLInputElement>(null);
   useSearchShortcut(searchRef);
+  const filterMenusRef = useRef<HTMLDivElement>(null);
+  useDismissDetailsOnOutsideClick(filterMenusRef);
 
   const filteredPolicies = useMemo(() => selectRegisterPolicies(policies, deferredState), [policies, deferredState]);
   const relaxations = useMemo(() => {
@@ -307,7 +310,7 @@ export function PolicyBrowser({
         </nav>
       </div>
       <div className="flex flex-wrap items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5">
-        <div role="group" aria-label="Register filters" className="relative flex flex-wrap items-center gap-2">
+        <div ref={filterMenusRef} role="group" aria-label="Register filters" className="relative flex flex-wrap items-center gap-2">
           {filterGroups.map((group) => {
             const selectedCount = group.selectedValues.length;
             return (
