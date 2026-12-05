@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -95,6 +95,19 @@ function decodeChunkSlug(hash: string): string | null {
   } catch {
     return null;
   }
+}
+
+function useDismissDetailsOnOutsideClick(ref: RefObject<HTMLDetailsElement | null>) {
+  useEffect(() => {
+    const dismiss = (event: MouseEvent) => {
+      const element = ref.current;
+      if (!element?.open) return;
+      if (element.contains(event.target as Node)) return;
+      element.open = false;
+    };
+    document.addEventListener('click', dismiss);
+    return () => document.removeEventListener('click', dismiss);
+  }, [ref]);
 }
 
 function getRequirements(policy: Policy): string[] {
@@ -326,6 +339,10 @@ export function PolicyDetailTabs({
     return parsePolicyTab(new URLSearchParams(hashIndex < 0 ? urlState : urlState.slice(0, hashIndex)));
   }, [urlState]);
   const baseId = useId();
+  const moreMenuRef = useRef<HTMLDetailsElement>(null);
+  const developerMenuRef = useRef<HTMLDetailsElement>(null);
+  useDismissDetailsOnOutsideClick(moreMenuRef);
+  useDismissDetailsOnOutsideClick(developerMenuRef);
   const [highlightedAnchor, setHighlightedAnchor] = useState<string | null>(null);
   const [pendingDeepLinkSlug, setPendingDeepLinkSlug] = useState<string | null>(null);
   const [hydratedBundle, setHydratedBundle] = useState<PolicyChunkBundle | null>(null);
@@ -488,6 +505,7 @@ export function PolicyDetailTabs({
               </a>
             ) : null}
             <details
+              ref={moreMenuRef}
               className="relative"
               onKeyDown={(event) => {
                 if (event.key !== 'Escape') return;
@@ -704,7 +722,7 @@ export function PolicyDetailTabs({
                       </span>
                       <span>{resolvedChunkBundle.licenceLabel}</span>
                     </div>
-                    <details className="relative">
+                    <details ref={developerMenuRef} className="relative">
                       <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded border border-border bg-background px-2 py-1 font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
                         <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
                         Developer / RAG

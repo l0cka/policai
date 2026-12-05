@@ -689,3 +689,45 @@ describe('PolicyDetailTabs tab URL state', () => {
     expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
   });
 });
+
+describe('PolicyDetailTabs popover menus', () => {
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/');
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      writable: true,
+      value: () => ({ matches: false }),
+    });
+    Element.prototype.scrollIntoView = vi.fn();
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('closes the More menu when the click lands outside it', () => {
+    render(<PolicyDetailTabs policy={policy} />);
+    const more = screen.getByText('More').closest('details')!;
+    more.open = true;
+    fireEvent.click(screen.getByRole('tab', { name: 'Overview' }));
+    expect(more.open).toBe(false);
+  });
+
+  it('keeps the More menu open when the click lands inside it', () => {
+    render(<PolicyDetailTabs policy={policy} />);
+    const more = screen.getByText('More').closest('details')!;
+    more.open = true;
+    fireEvent.click(within(more).getByText('Developer & RAG exports'));
+    expect(more.open).toBe(true);
+  });
+
+  it('closes the Developer / RAG menu when the click lands outside it', () => {
+    window.history.replaceState({}, '', '/policies/record-1?tab=clauses');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={clauseDeepLinkBundle} />);
+    const developer = screen.getByText('Developer / RAG').closest('details')!;
+    developer.open = true;
+    fireEvent.click(screen.getByRole('tab', { name: 'Overview' }));
+    expect(developer.open).toBe(false);
+  });
+});

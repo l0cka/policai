@@ -173,6 +173,15 @@ through the same write, so the override can never fight an explicit selection.
 fallback, the write with unrelated-parameter preservation and default omission,
 the Back/Forward re-sync, and the hash override-and-release behaviour.
 
+The two popover menus on the policy detail page — the "More" action menu and
+the "Developer / RAG" export menu on the Clauses tab — also close on an
+outside click. A document-level `click` listener closes a menu only when it is
+open and the click lands outside its `<details>` element, so interactions
+inside the menu (copy, download, the nested disclosure) keep it open while a
+tap on empty space dismisses it: the native dismissal gesture `<details>`
+does not provide on touch devices, where an open overlay would otherwise stay
+over the content. `policy-detail-tabs.test.tsx` pins both directions.
+
 ## Coverage map
 
 `/coverage` answers "who has an instrument on this subject, and where is
