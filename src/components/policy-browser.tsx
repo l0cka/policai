@@ -2,7 +2,6 @@
 
 import {
   useDeferredValue,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -120,17 +119,6 @@ export function PolicyBrowser({
   const deferredState = useDeferredValue(state);
   const searchRef = useRef<HTMLInputElement>(null);
   useSearchShortcut(searchRef);
-
-  useEffect(() => {
-    const handleSearchShortcut = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        searchRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', handleSearchShortcut);
-    return () => window.removeEventListener('keydown', handleSearchShortcut);
-  }, []);
 
   const filteredPolicies = useMemo(() => selectRegisterPolicies(policies, deferredState), [policies, deferredState]);
   const relaxations = useMemo(() => {

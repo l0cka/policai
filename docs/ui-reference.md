@@ -393,27 +393,29 @@ and Escape with the preview closed leaving the search field alone.
 ## Keyboard search shortcut
 
 `useSearchShortcut` (`src/hooks/use-search-shortcut.ts`) focuses a page's
-search input when `/` is pressed while no field has focus, the standard
-research-tool shortcut for jumping straight to a query. The listener ignores
-`Ctrl`/`Cmd`/`Alt` combinations (so browser and editor chords still work),
-in-progress IME composition, keys typed inside an `input`, `textarea`,
-`select` or contenteditable region, and presses whose target sits inside an
-open `role="dialog"` — `/` keeps typing normally everywhere else, and the
-hook calls `preventDefault()` only when it actually moves focus.
+search input for the two standard research-tool chords: a bare `/`, and
+`Ctrl`/`Cmd`+`K`. Both ignore `Alt` combinations (so browser and editor
+chords still work), in-progress IME composition, keys typed inside an
+`input`, `textarea`, `select` or contenteditable region, and presses whose
+target sits inside an open `role="dialog"` — the keys keep typing normally
+everywhere else, and the hook calls `preventDefault()` only when it actually
+moves focus. The home register used to carry its own separate unguarded
+`Ctrl K` listener; that was removed and the shared hook is the single owner
+of both chords.
 
-Every search surface wires the hook to its input: the shared `FilterSearch`
-(used by `/courts`, `/developments` and `/timeline`), the home register
-(alongside its existing `Ctrl K` focus shortcut), `/search`
+Every search surface wires the hook to its input: the home register, the
+shared `FilterSearch` (used by `/courts` and `/developments`), `/search`
 (`clause-search.tsx`, whose staged-facet focus in #933 reuses the same ref)
-and the rule finder's use-case input. `FilterSearch` renders the shortcut as
-a visible `/` key hint at the input's right edge on `sm+` screens, mirroring
-the register's `Ctrl K` hint, so the shortcut is discoverable without
-announcing anything to screen readers (`aria-hidden`).
+and the rule finder's use-case input, so `Ctrl`/`Cmd`+`K` now works on all
+of them with the same guards. The register keeps its `Ctrl K` key hint and
+`FilterSearch` renders a visible `/` hint at the input's right edge on `sm+`
+screens; both are `aria-hidden`, so the shortcuts are discoverable without
+announcing anything to screen readers.
 
-`use-search-shortcut.test.tsx` pins the focus move, the editable-field,
-contenteditable, dialog and modifier-key guards, the unmounted-input no-op
-and listener cleanup; `filter-bar.test.tsx` pins the shared control's wiring
-and its `/` hint.
+`use-search-shortcut.test.tsx` pins the focus move for both chords, the
+editable-field, contenteditable, dialog and modifier-key guards, the
+unmounted-input no-op and listener cleanup; `filter-bar.test.tsx` pins the
+shared control's wiring and its `/` hint.
 
 ## Analysis format filter
 

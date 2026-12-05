@@ -5,7 +5,9 @@ import { useEffect, type RefObject } from 'react';
 export function useSearchShortcut(ref: RefObject<HTMLInputElement | null>) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      const slash = event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey;
+      const chord = event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey) && !event.altKey;
+      if (!slash && !chord) return;
       if (event.isComposing) return;
       const target = event.target;
       if (target instanceof HTMLElement) {
