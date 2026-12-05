@@ -379,3 +379,22 @@ announcing anything to screen readers (`aria-hidden`).
 contenteditable, dialog and modifier-key guards, the unmounted-input no-op
 and listener cleanup; `filter-bar.test.tsx` pins the shared control's wiring
 and its `/` hint.
+
+## Filter search clear and Escape
+
+The shared `FilterSearch` control (`src/components/filter-bar.tsx`, used by
+`/courts` and `/developments`) gives every consumer an explicit accessible
+clear path instead of relying on the browser-specific native
+`<input type="search">` widget. While the field holds text, a 24×24
+`Clear search` button (the shared `X` icon, `aria-label="Clear search"`,
+global `:focus-visible` ring) sits at the input's right edge and the
+decorative `/` hint yields that space; the input's right padding widens so
+typed text never overlaps the button. Clicking the button calls
+`onChange('')` and moves focus back to the input.
+
+Pressing `Escape` while the input is focused and non-empty clears the field
+and calls `preventDefault()` and `stopPropagation()`, so the header's
+mobile-menu Escape handler does not fire at the same time; with an empty
+field `Escape` passes through untouched so the menu still closes.
+`filter-bar.test.tsx` pins the button's visibility toggle, the hint swap,
+clear-plus-focus-return on click, and both Escape states.

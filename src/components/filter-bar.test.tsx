@@ -2,12 +2,12 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { FilterBar, FilterSearch, FilterSelect } from '@/components/filter-bar';
 
-function renderBar({ active = false, onClear = () => {} } = {}) {
+function renderBar({ active = false, onClear = () => {}, value = '' } = {}) {
   const onSearch = vi.fn();
   const onSelect = vi.fn();
   render(
     <FilterBar label="Find things" shown={3} total={12} noun="things" active={active} onClear={onClear}>
-      <FilterSearch label="Search things" placeholder="Search" value="" onChange={onSearch} />
+      <FilterSearch label="Search things" placeholder="Search" value={value} onChange={onSearch} />
       <FilterSelect label="Filter by colour" value="all" onChange={onSelect}>
         <option value="all">All colours</option>
         <option value="red">Red</option>
@@ -66,4 +66,43 @@ it('lets / type normally inside the search box', () => {
   const searchbox = screen.getByRole('searchbox');
   expect(fireEvent.keyDown(searchbox, { key: '/' })).toBe(true);
   expect(searchbox).not.toHaveFocus();
+});
+
+it('hides the Clear search button while the search box is empty', () => {
+  renderBar();
+  expect(screen.queryByRole('button', { name: 'Clear search' })).not.toBeInTheDocument();
+});
+
+it('shows a named Clear search button once the search box has text', () => {
+  renderBar({ value: 'ink' });
+  expect(screen.getByRole('button', { name: 'Clear search' })).toBeInTheDocument();
+});
+
+it('replaces the / hint with the clear button while typing', () => {
+  renderBar({ value: 'ink' });
+  const region = screen.getByRole('region', { name: 'Find things' });
+  expect(within(region).queryByText('/')).not.toBeInTheDocument();
+});
+
+it('clears the search and returns focus to the input from the clear button', () => {
+  const { onSearch } = renderBar({ value: 'ink' });
+  fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+  expect(onSearch).toHaveBeenCalledWith('');
+  expect(screen.getByRole('searchbox')).toHaveFocus();
+});
+
+it('clears the search on Escape while the input has text', () => {
+  const { onSearch } = renderBar({ value: 'ink' });
+  const searchbox = screen.getByRole('searchbox');
+  searchbox.focus();
+  expect(fireEvent.keyDown(searchbox, { key: 'Escape' })).toBe(false);
+  expect(onSearch).toHaveBeenCalledWith('');
+});
+
+it('leaves Escape alone when the search box is already empty', () => {
+  const { onSearch } = renderBar();
+  const searchbox = screen.getByRole('searchbox');
+  searchbox.focus();
+  expect(fireEvent.keyDown(searchbox, { key: 'Escape' })).toBe(true);
+  expect(onSearch).not.toHaveBeenCalled();
 });

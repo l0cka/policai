@@ -72,16 +72,36 @@ export function FilterSearch({
           type="search"
           value={value}
           onChange={(event) => onChange(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== 'Escape' || !value) return;
+            event.preventDefault();
+            event.stopPropagation();
+            onChange('');
+          }}
           placeholder={placeholder}
-          className={`${CONTROL} w-full pl-8 pr-2.5 sm:pr-8`}
+          className={`${CONTROL} w-full pl-8 ${value ? 'pr-9' : 'pr-2.5 sm:pr-8'}`}
         />
       </label>
-      <kbd
-        aria-hidden="true"
-        className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-border px-1 font-sans text-[11px] leading-4 text-muted-foreground sm:block"
-      >
-        /
-      </kbd>
+      {value ? (
+        <button
+          type="button"
+          aria-label="Clear search"
+          onClick={() => {
+            onChange('');
+            inputRef.current?.focus();
+          }}
+          className="absolute right-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+        >
+          <X aria-hidden="true" className="h-3.5 w-3.5" />
+        </button>
+      ) : (
+        <kbd
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-border px-1 font-sans text-[11px] leading-4 text-muted-foreground sm:block"
+        >
+          /
+        </kbd>
+      )}
     </div>
   );
 }
