@@ -82,6 +82,7 @@ export const PUBLIC_TOOL_SCHEMAS = {
     modality: z.enum(COURT_REQUIREMENT_MODALITIES).optional(),
     topic: z.string().max(200).optional(),
     limit: defaultLimitSchema,
+    offset: z.number().int().min(0).optional(),
   },
   search_developments: {
     query: z.string().max(200).optional(),
@@ -89,6 +90,7 @@ export const PUBLIC_TOOL_SCHEMAS = {
     status: z.enum(DEVELOPMENT_PUBLIC_STATUSES).optional(),
     since: z.string().max(40).optional(),
     limit: defaultLimitSchema,
+    offset: z.number().int().min(0).optional(),
   },
   list_timeline: {
     jurisdiction: jurisdictionSchema.optional(),
@@ -207,6 +209,7 @@ export const PUBLIC_MCP_TOOLS: readonly PublicMcpToolDefinition[] = [
         },
         topic: { type: "string", maxLength: 200 },
         limit: { type: "integer", minimum: 1, maximum: 100 },
+        offset: { type: "integer", minimum: 0 },
       },
       additionalProperties: false,
     },
@@ -225,6 +228,7 @@ export const PUBLIC_MCP_TOOLS: readonly PublicMcpToolDefinition[] = [
         status: { type: "string", enum: [...DEVELOPMENT_PUBLIC_STATUSES] },
         since: { type: "string", maxLength: 40 },
         limit: { type: "integer", minimum: 1, maximum: 100 },
+        offset: { type: "integer", minimum: 0 },
       },
       additionalProperties: false,
     },

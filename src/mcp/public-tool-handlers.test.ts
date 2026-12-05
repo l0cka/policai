@@ -91,6 +91,21 @@ describe("public MCP tool handlers", () => {
     ]);
   });
 
+  it("forwards offset when paginating developments", async () => {
+    const { fetch, options } = client({ data: [], total: 0, success: true });
+
+    const result = await handleSearchDevelopments(
+      { status: "detected", limit: 5, offset: 10 },
+      options,
+    );
+
+    expect(String(fetch.mock.calls[0]?.[0])).toBe(
+      "https://example.test/api/developments?status=detected&limit=5&offset=10",
+    );
+    expect(result.offset).toBe(10);
+    expect(result.developments).toEqual([]);
+  });
+
   it("returns source-anchored court requirements", async () => {
     const requirement = {
       id: "requirement-a",
@@ -121,9 +136,25 @@ describe("public MCP tool handlers", () => {
     );
     expect(result).toEqual({
       total: 1,
+      offset: 0,
       count: 1,
       requirements: [requirement],
     });
+  });
+
+  it("forwards offset when paginating court requirements", async () => {
+    const { fetch, options } = client({ data: [], total: 0, success: true });
+
+    const result = await handleSearchCourtRequirements(
+      { jurisdiction: "nsw", limit: 10, offset: 30 },
+      options,
+    );
+
+    expect(String(fetch.mock.calls[0]?.[0])).toBe(
+      "https://example.test/api/court-requirements?jurisdiction=nsw&limit=10&offset=30",
+    );
+    expect(result.offset).toBe(30);
+    expect(result.requirements).toEqual([]);
   });
 
   it("lists verified non-court obligations via /api/obligations", async () => {

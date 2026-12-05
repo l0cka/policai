@@ -165,12 +165,14 @@ export async function callPublicMcpTool(
         topic: input.topic,
       });
       const limit = input.limit ?? 50;
-      const sliced = requirements.slice(0, limit);
+      const offset = input.offset ?? 0;
+      const sliced = requirements.slice(offset, offset + limit);
       return {
         ok: true,
         data: {
           notice: PUBLIC_REGISTER_NOTICE,
           total: requirements.length,
+          offset,
           count: sliced.length,
           requirements: sliced.map((requirement) => {
             const shown = toShownRequirement(requirement);
@@ -206,12 +208,14 @@ export async function callPublicMcpTool(
         since: input.since,
       });
       const limit = input.limit ?? 20;
-      const sliced = developments.slice(0, limit);
+      const offset = input.offset ?? 0;
+      const sliced = developments.slice(offset, offset + limit);
       return {
         ok: true,
         data: {
           notice: PUBLIC_REGISTER_NOTICE,
           total: developments.length,
+          offset,
           count: sliced.length,
           developments: sliced.map((development) => ({
             id: development.id,

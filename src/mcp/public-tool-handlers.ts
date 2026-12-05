@@ -211,6 +211,7 @@ export async function handleSearchCourtRequirements(
     modality?: CourtRequirementModality;
     topic?: string;
     limit?: number;
+    offset?: number;
   },
   options: PublicClientOptions = {},
 ) {
@@ -224,11 +225,13 @@ export async function handleSearchCourtRequirements(
       modality: input.modality,
       topic: input.topic,
       limit: input.limit ?? 50,
+      offset: input.offset,
     },
     options,
   );
   return {
     total: response.total,
+    offset: input.offset ?? 0,
     count: response.data.length,
     requirements: response.data,
   };
@@ -241,6 +244,7 @@ export async function handleSearchDevelopments(
     status?: string;
     since?: string;
     limit?: number;
+    offset?: number;
   },
   options: PublicClientOptions = {},
 ) {
@@ -252,11 +256,13 @@ export async function handleSearchDevelopments(
       status: input.status,
       since: input.since,
       limit: input.limit ?? 20,
+      offset: input.offset,
     },
     options,
   );
   return {
     total: response.total,
+    offset: input.offset ?? 0,
     developments: response.data.map((development) => ({
       id: development.id,
       title: development.title,
