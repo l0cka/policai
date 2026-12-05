@@ -487,6 +487,32 @@ describe('PolicyDetailTabs clause deep links', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(2);
   });
+
+  it('ignores a malformed percent-encoded #chunk- anchor on arrival without breaking the page', () => {
+    window.history.replaceState({}, '', '/policies/record-1#chunk-100%');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={clauseDeepLinkBundle} />);
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('heading', { name: 'Guidance note' })).toBeInTheDocument();
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it('keeps deep links working after a malformed #chunk- anchor arrives via hashchange', async () => {
+    window.history.replaceState({}, '', '/policies/record-1');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={twoClauseDeepLinkBundle} />);
+    window.location.hash = '#chunk-%zz';
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
+
+    window.location.hash = '#chunk-section-1';
+    const first = await waitFor(() => {
+      const target = document.getElementById('chunk-section-1');
+      expect(target).not.toBeNull();
+      return target!;
+    });
+    await waitFor(() => {
+      expect(document.activeElement).toBe(first);
+    });
+  });
 });
 
 describe('PolicyDetailTabs clause deep-link copy', () => {

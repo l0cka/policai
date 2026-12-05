@@ -320,7 +320,12 @@ export function PolicyDetailTabs({
     const activateFromHash = () => {
       const hash = window.location.hash;
       if (!hash.startsWith('#chunk-')) return;
-      const slug = decodeURIComponent(hash.slice('#chunk-'.length));
+      let slug: string;
+      try {
+        slug = decodeURIComponent(hash.slice('#chunk-'.length));
+      } catch {
+        return;
+      }
       setActiveTab('clauses');
       setHighlightedAnchor(slug);
       setPendingDeepLinkSlug(slug);
