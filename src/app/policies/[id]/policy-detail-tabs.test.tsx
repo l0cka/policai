@@ -489,6 +489,52 @@ describe('PolicyDetailTabs clause deep links', () => {
   });
 });
 
+describe('PolicyDetailTabs clause deep-link copy', () => {
+  const twoClauseCopyBundle: PolicyChunkBundle = {
+    ...clauseDeepLinkBundle,
+    chunkCount: 2,
+    chunks: [
+      clauseDeepLinkBundle.chunks[0],
+      {
+        ...clauseDeepLinkBundle.chunks[0],
+        id: 'chunk-2',
+        sequence: 2,
+        locator: 'Section 2',
+        anchorSlug: 'section 2',
+        excerpt: 'Bounded excerpt of Section 2.',
+      },
+    ],
+  };
+
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/');
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('copies the canonical deep-link URL for each clause under a distinct accessible label', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    render(<PolicyDetailTabs policy={policy} chunkBundle={twoClauseCopyBundle} />);
+    fireEvent.click(screen.getByRole('tab', { name: /Clauses/ }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link to Section 1' }));
+    expect(writeText).toHaveBeenCalledWith(
+      'https://policai.org/policies/record-1#chunk-section-1',
+    );
+    expect(await screen.findByText('Copied')).toBeInTheDocument();
+
+    writeText.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'Copy link to Section 2' }));
+    expect(writeText).toHaveBeenCalledWith(
+      'https://policai.org/policies/record-1#chunk-section%202',
+    );
+  });
+});
+
 describe('PolicyDetailTabs superseded banner', () => {
   it('links the superseded banner to the published replacement', () => {
     render(

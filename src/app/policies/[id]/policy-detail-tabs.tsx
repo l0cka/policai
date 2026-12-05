@@ -33,6 +33,7 @@ import { smoothScrollBehavior } from '@/lib/scroll';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { parseSourceUrl } from '@/lib/source-url';
 import { AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
+import { SITE_URL } from '@/lib/site-seo';
 import { reuseLabel, type SiteReuse } from '@/lib/watch-coverage/site-reuse';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatPolicyDate } from '@/lib/format-policy-date';
@@ -728,6 +729,7 @@ export function PolicyDetailTabs({
                   <ol className="divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
                     {resolvedChunkBundle.chunks.map((chunk) => {
                       const pinpointCitation = `${baseCitation}, ${chunk.locator}`;
+                      const deepLinkUrl = `${SITE_URL}/policies/${policy.id}#chunk-${encodeURIComponent(chunk.anchorSlug)}`;
                       const isTargeted = highlightedAnchor === chunk.anchorSlug;
                       const bodyText =
                         chunk.reproductionTier === 'verbatim_full' && chunk.text
@@ -760,6 +762,10 @@ export function PolicyDetailTabs({
                               >
                                 sha256:{chunk.chunkHash.slice(0, 10)}
                               </span>
+                              <CopyTextButton
+                                text={deepLinkUrl}
+                                label={`Copy link to ${chunk.locator}`}
+                              />
                               <CopyTextButton
                                 text={pinpointCitation}
                                 label={`Copy AGLC4 citation for ${chunk.locator}`}
