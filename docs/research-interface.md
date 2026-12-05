@@ -38,7 +38,11 @@ least one filter; a single search alone returning nothing shows no chip. Each
 chip applies its own patch through the shared URL state, so recovery stays
 shareable and Back works, and moves focus to the persistent results count
 (`#register-results`) so keyboard users keep their place when the chip
-unmounts. "Reset the register" remains below the chips.
+unmounts. "Reset the register" remains below the chips. The filter bar's
+`Remove filter:` chips — one per selected filter option and theme — unmount on
+click too; each applies the removal through the same URL state and then moves
+focus to `#register-results`, so removing one filter while others remain never
+strands focus on the document body.
 
 ## A2J radar
 

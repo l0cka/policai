@@ -348,7 +348,10 @@ export function PolicyBrowser({
                   key={`${group.id}-${option.value}`}
                   type="button"
                   aria-label={`Remove filter: ${option.label}`}
-                  onClick={() => group.onToggle(option.value)}
+                  onClick={() => {
+                    group.onToggle(option.value);
+                    document.getElementById('register-results')?.focus({ preventScroll: true });
+                  }}
                   className={chip}
                 >
                   {option.label}
@@ -361,7 +364,10 @@ export function PolicyBrowser({
               key={theme}
               type="button"
               aria-label={`Remove filter: ${getThemeLabel(theme)}`}
-              onClick={() => updateState({ themes: themes.filter((item) => item !== theme) })}
+              onClick={() => {
+                updateState({ themes: themes.filter((item) => item !== theme) });
+                document.getElementById('register-results')?.focus({ preventScroll: true });
+              }}
               className={chip}
             >
               {getThemeLabel(theme)}

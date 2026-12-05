@@ -228,6 +228,7 @@ describe('Editorial register', () => {
     fireEvent.click(
       screen.getByRole('button', { name: 'Remove filter: Proposed' }),
     );
+    expect(document.activeElement).toBe(document.getElementById('register-results'));
     fireEvent.change(screen.getByRole('searchbox'), {
       target: { value: 'public sector' },
     });
@@ -238,6 +239,18 @@ describe('Editorial register', () => {
     expect(screen.getByRole('status')).toHaveTextContent('2 policies');
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     expect(screen.getByRole('searchbox')).toHaveFocus();
+  });
+
+  it('moves focus to the results count when a theme chip is removed', () => {
+    window.history.replaceState({}, '', '/?theme=risk-assurance');
+    render(<PolicyBrowser {...props} />);
+    expect(screen.getByRole('status')).toHaveTextContent('2 policies');
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Remove filter: Risk and assurance' }),
+    );
+    expect(document.activeElement).toBe(document.getElementById('register-results'));
+    expect(new URLSearchParams(window.location.search).get('theme')).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('2 policies');
   });
 
   it('closes filter disclosures with Escape and returns focus to the disclosure', () => {
