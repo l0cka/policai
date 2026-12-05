@@ -315,9 +315,21 @@ vocabularies — a year must be a four-digit year present among the loaded
 events, a jurisdiction must be a `JURISDICTION_NAMES` key, a type must be one
 of `POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES` — and anything else falls back to
 `all`, so the selects never hold a value without a matching option. "Clear
-filters" removes all three parameters. `timeline-browser.test.tsx` pins the
-option list, the combined narrowing, the single clear control, URL hydration,
-invalid-value fallback, URL writes and popstate re-sync.
+filters" removes all three parameters.
+
+When two or more filters are active and the result is empty,
+`suggestTimelineRecoveries` (`src/lib/timeline-filters.ts`) offers one
+removal per active filter whose relaxed match recovers events, ranked by the
+recovered count (ties keep the year → jurisdiction → type order) and rendered
+as chips in the timeline's empty state. The match predicate
+`timelineEventMatchesFilters` is shared with the displayed filter, so the
+suggested counts can never drift from what the selects show. Clicking a chip
+removes only that one filter through the same URL write path, and the
+recovered events appear immediately. No chips appear when a single filter is
+active or when removing any one of them recovers nothing.
+`timeline-browser.test.tsx` pins the option list, the combined narrowing, the
+single clear control, URL hydration, invalid-value fallback, URL writes,
+popstate re-sync, chip ranking, single-filter removal and the no-chips cases.
 
 ## Developments browser filters
 

@@ -152,3 +152,64 @@ it('re-syncs the filters when the browser navigates back or forward', () => {
   expect(screen.getByRole('combobox', { name: 'Filter by jurisdiction' })).toHaveValue('federal');
   expect(screen.getByText('1 of 3 events')).toBeInTheDocument();
 });
+
+it('offers recovery chips ranked by the events each single-filter removal brings back', () => {
+  window.history.replaceState(null, '', '/timeline?jurisdiction=nsw&type=policy_introduced');
+  renderTimeline();
+  expect(screen.getByText('0 of 3 events')).toBeInTheDocument();
+  const group = screen.getByRole('group', { name: 'Recover events by removing a filter' });
+  expect(within(group).getAllByRole('button').map((button) => button.textContent)).toEqual([
+    'Show all event types (2 events)',
+    'Show all jurisdictions (1 event)',
+  ]);
+});
+
+it('a recovery chip removes only its own filter and shows the recovered events', () => {
+  window.history.replaceState(null, '', '/timeline?jurisdiction=nsw&type=policy_introduced');
+  renderTimeline();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Show all jurisdictions (1 event)' }));
+  const params = new URLSearchParams(window.location.search);
+  expect(params.get('jurisdiction')).toBeNull();
+  expect(params.get('type')).toBe('policy_introduced');
+  expect(screen.getByRole('combobox', { name: 'Filter by jurisdiction' })).toHaveValue('all');
+  expect(screen.getByText('1 of 3 events')).toBeInTheDocument();
+  expect(screen.getByText('Federal guidance published')).toBeInTheDocument();
+  expect(
+    screen.queryByRole('group', { name: 'Recover events by removing a filter' }),
+  ).not.toBeInTheDocument();
+});
+
+it('the type recovery chip keeps the jurisdiction filter untouched', () => {
+  window.history.replaceState(null, '', '/timeline?jurisdiction=nsw&type=policy_introduced');
+  renderTimeline();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Show all event types (2 events)' }));
+  const params = new URLSearchParams(window.location.search);
+  expect(params.get('type')).toBeNull();
+  expect(params.get('jurisdiction')).toBe('nsw');
+  expect(screen.getByRole('combobox', { name: 'Filter by event type' })).toHaveValue('all');
+  expect(screen.getByText('2 of 3 events')).toBeInTheDocument();
+  expect(screen.getByText('NSW framework amended')).toBeInTheDocument();
+  expect(screen.getByText('NSW framework announced')).toBeInTheDocument();
+});
+
+it('offers no recovery chips when removing any single filter recovers nothing', () => {
+  window.history.replaceState(null, '', '/timeline?jurisdiction=vic&type=policy_repealed');
+  renderTimeline();
+  expect(screen.getByText('0 of 3 events')).toBeInTheDocument();
+  expect(screen.getByText('No matching events')).toBeInTheDocument();
+  expect(
+    screen.queryByRole('group', { name: 'Recover events by removing a filter' }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Clear filters' })).toBeInTheDocument();
+});
+
+it('offers no recovery chips while a single filter is active', () => {
+  window.history.replaceState(null, '', '/timeline?type=policy_repealed');
+  renderTimeline();
+  expect(screen.getByText('0 of 3 events')).toBeInTheDocument();
+  expect(
+    screen.queryByRole('group', { name: 'Recover events by removing a filter' }),
+  ).not.toBeInTheDocument();
+});

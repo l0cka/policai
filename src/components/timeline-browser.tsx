@@ -20,18 +20,20 @@ import {
   getPolicyTypeName,
   type TimelineEvent,
 } from '@/types';
-import type { StatusOnly } from '@/lib/client-records';
 import type { RegisterPolicy } from '@/lib/policy-register';
-
-type ClientTimelineEvent = StatusOnly<TimelineEvent>;
+import {
+  TIMELINE_FILTER_KEYS,
+  suggestTimelineRecoveries,
+  timelineEventMatchesFilters,
+  type ClientTimelineEvent,
+  type TimelineFilterKey,
+  type TimelineFilters,
+} from '@/lib/timeline-filters';
 import { MetricStrip, PageIntro } from '@/components/layout';
 import { cn } from '@/lib/utils';
 import { FilterBar, FilterSelect } from '@/components/filter-bar';
 
 const TIMELINE_STATE_EVENT = 'timeline-state';
-const TIMELINE_FILTER_KEYS = ['year', 'jurisdiction', 'type'] as const;
-
-type TimelineFilters = Record<(typeof TIMELINE_FILTER_KEYS)[number], string>;
 
 const ALL_TIMELINE_FILTERS: TimelineFilters = { year: 'all', jurisdiction: 'all', type: 'all' };
 
@@ -111,24 +113,28 @@ export function TimelineBrowser({
       ),
     [timelineData],
   );
-  const filteredEvents = useMemo(() => {
-    return timelineData.filter((event) => {
-      const matchesJurisdiction =
-        filters.jurisdiction === 'all' || event.jurisdiction === filters.jurisdiction;
-      const matchesType = filters.type === 'all' || event.type === filters.type;
-      const matchesYear =
-        filters.year === 'all' ||
-        parseCalendarDateForDisplay(event.date).getFullYear() === Number(filters.year);
-      return matchesJurisdiction && matchesType && matchesYear;
-    });
-  }, [filters, timelineData]);
+  const filteredEvents = useMemo(
+    () => timelineData.filter((event) => timelineEventMatchesFilters(event, filters)),
+    [filters, timelineData],
+  );
+  const relaxations = useMemo(
+    () =>
+      filteredEvents.length === 0
+        ? suggestTimelineRecoveries(timelineData, filters)
+        : [],
+    [filteredEvents.length, timelineData, filters],
+  );
 
-  // Get related policy details
+  const relaxFilter = (key: TimelineFilterKey) => {
+    const relaxed = { ...filters };
+    relaxed[key] = 'all';
+    writeTimelineFilters(relaxed);
+  };
+
   const relatedPolicy = selectedEvent?.relatedPolicyId
     ? policiesData.find((p) => p.id === selectedEvent.relatedPolicyId)
     : null;
 
-  // Calculate stats
   const stats = useMemo(() => {
     const jurisdictions = new Set(timelineData.map((e) => e.jurisdiction));
     return {
@@ -195,6 +201,8 @@ export function TimelineBrowser({
 
       <Timeline
         events={filteredEvents}
+        relaxations={relaxations}
+        onRelax={relaxFilter}
         onEventClick={(event) => setSelectedEvent(event)}
       />
 
