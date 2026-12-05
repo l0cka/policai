@@ -42,6 +42,21 @@ const EMPTY_FILTERS: SearchFilters = {
   clauseKind: '',
 };
 
+const LEGAL_FORCE_KEYS = new Set<string>(LEGAL_FORCES.map((force) => force.key));
+
+function parseFilters(params: URLSearchParams): SearchFilters {
+  const jurisdiction = params.get('jurisdiction') ?? '';
+  const policyType = params.get('type') ?? '';
+  const legalForce = params.get('legalForce') ?? '';
+  const clauseKind = params.get('clauseKind') ?? '';
+  return {
+    jurisdiction: JURISDICTIONS.some((value) => value === jurisdiction) ? jurisdiction : '',
+    policyType: POLICY_TYPES.some((value) => value === policyType) ? policyType : '',
+    legalForce: LEGAL_FORCE_KEYS.has(legalForce) ? legalForce : '',
+    clauseKind: CLAUSE_KINDS.some((value) => value === clauseKind) ? clauseKind : '',
+  };
+}
+
 function formatLegalForceLabel(value: string | null): string | null {
   if (!value) return null;
   const matched = LEGAL_FORCES.find((item) => item.key === value);
@@ -62,6 +77,16 @@ function buildSearchParams(query: string, filters: SearchFilters): URLSearchPara
   if (filters.legalForce) params.set('legalForce', filters.legalForce);
   if (filters.clauseKind) params.set('clauseKind', filters.clauseKind);
   return params;
+}
+
+function writeSearchUrl(query: string, filters: SearchFilters) {
+  const params = buildSearchParams(query, filters);
+  const search = params.toString();
+  window.history.replaceState(
+    window.history.state,
+    '',
+    search ? `/search?${search}` : '/search',
+  );
 }
 
 export function ClauseSearch({
@@ -91,7 +116,7 @@ export function ClauseSearch({
         setError(null);
         setLoading(false);
         if (syncUrl && typeof window !== 'undefined') {
-          window.history.replaceState(window.history.state, '', '/search');
+          writeSearchUrl('', nextFilters);
         }
         return;
       }
@@ -106,8 +131,7 @@ export function ClauseSearch({
 
       const params = buildSearchParams(trimmed, nextFilters);
       if (syncUrl && typeof window !== 'undefined') {
-        const nextUrl = `/search?${params.toString()}`;
-        window.history.replaceState(window.history.state, '', nextUrl);
+        writeSearchUrl(trimmed, nextFilters);
       }
 
       try {
@@ -145,37 +169,38 @@ export function ClauseSearch({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const initialQ = params.get('q') ?? '';
-    const initialFilters: SearchFilters = {
-      jurisdiction: params.get('jurisdiction') ?? '',
-      policyType: params.get('type') ?? '',
-      legalForce: params.get('legalForce') ?? '',
-      clauseKind: params.get('clauseKind') ?? '',
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlQuery = params.get('q') ?? '';
+      const urlFilters = parseFilters(params);
+      setQuery(urlQuery);
+      setFilters(urlFilters);
+      if (urlQuery.trim()) {
+        void runSearch(urlQuery, urlFilters, false);
+      } else {
+        abortRef.current?.abort();
+        setResponse(null);
+        setSubmittedQuery('');
+        setError(null);
+        setLoading(false);
+        inputRef.current?.focus();
+      }
     };
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = (params.get('q') ?? '').trim();
+    const initialFilters = parseFilters(params);
     const hasInitial = Boolean(
-      initialQ.trim() ||
+      initialQuery ||
         initialFilters.jurisdiction ||
         initialFilters.policyType ||
         initialFilters.legalForce ||
         initialFilters.clauseKind,
     );
-    if (!hasInitial) {
-      return () => {
-        abortRef.current?.abort();
-      };
-    }
-    const frame = window.requestAnimationFrame(() => {
-      setQuery(initialQ);
-      setFilters(initialFilters);
-      if (initialQ.trim()) {
-        void runSearch(initialQ, initialFilters, false);
-      } else {
-        inputRef.current?.focus();
-      }
-    });
+    const frame = hasInitial ? window.requestAnimationFrame(syncFromUrl) : 0;
+    window.addEventListener('popstate', syncFromUrl);
     return () => {
-      window.cancelAnimationFrame(frame);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('popstate', syncFromUrl);
       abortRef.current?.abort();
     };
   }, [runSearch]);
@@ -205,6 +230,8 @@ export function ClauseSearch({
     setFilters(nextFilters);
     if (query.trim()) {
       void runSearch(query, nextFilters);
+    } else if (typeof window !== 'undefined') {
+      writeSearchUrl('', nextFilters);
     }
   };
 

@@ -197,6 +197,117 @@ describe('ClauseSearch', () => {
     expect(screen.getByText('Supreme Court Practice Note SC Gen 23')).toBeInTheDocument();
   });
 
+  it('syncs staged facet changes to the URL when no query is typed', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ success: true, mode: 'lexical', total: 0, data: [] }),
+    );
+    window.history.replaceState({ nextId__: 'k' }, '', '/search');
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+
+    fireEvent.change(screen.getByLabelText('Filter by jurisdiction'), {
+      target: { value: 'nsw' },
+    });
+    expect(window.location.search).toContain('jurisdiction=nsw');
+    expect(window.history.state).toEqual({ nextId__: 'k' });
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText('Filter by jurisdiction'), {
+      target: { value: '' },
+    });
+    expect(window.location.search).toBe('');
+  });
+
+  it('re-syncs query and filters on popstate, aborting the in-flight fetch', async () => {
+    let seenAbort = false;
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation((_url, init) => {
+      return new Promise<Response>((resolve, reject) => {
+        const signal = (init as RequestInit | undefined)?.signal;
+        if (signal) {
+          if (signal.aborted) {
+            seenAbort = true;
+            reject(new DOMException('Aborted', 'AbortError'));
+            return;
+          }
+          signal.addEventListener('abort', () => {
+            seenAbort = true;
+            reject(new DOMException('Aborted', 'AbortError'));
+          });
+        }
+        resolve(Response.json({ success: true, mode: 'lexical', total: 0, data: [] }));
+      });
+    });
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+
+    fireEvent.change(screen.getByLabelText('Search Australian AI clauses and requirements'), {
+      target: { value: 'affidavits' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Search clauses' }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+
+    window.history.replaceState(null, '', '/search?q=guardrails&jurisdiction=nsw');
+    fireEvent.popState(window);
+
+    await waitFor(() => {
+      expect(seenAbort).toBe(true);
+      expect(fetchMock).toHaveBeenCalledWith(
+        '/api/search/clauses?q=guardrails&jurisdiction=nsw',
+        expect.objectContaining({ headers: { Accept: 'application/json' } }),
+      );
+    });
+    expect(screen.getByLabelText('Search Australian AI clauses and requirements')).toHaveValue('guardrails');
+    expect(screen.getByLabelText('Filter by jurisdiction')).toHaveValue('nsw');
+  });
+
+  it('clears results and restages staged facets on popstate to a filter-only URL', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ success: true, mode: 'lexical', total: 0, data: [] }),
+    );
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+
+    fireEvent.change(screen.getByLabelText('Search Australian AI clauses and requirements'), {
+      target: { value: 'affidavits' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Search clauses' }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+
+    window.history.replaceState(null, '', '/search?jurisdiction=nsw&clauseKind=prohibition');
+    fireEvent.popState(window);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Enter a search term to search with the selected filters:'),
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText('Jurisdiction: New South Wales')).toBeInTheDocument();
+    expect(screen.getByText('Clause kind: Prohibition')).toBeInTheDocument();
+    expect(screen.getByLabelText('Search Australian AI clauses and requirements')).toHaveValue('');
+    expect(
+      screen.getByLabelText('Search Australian AI clauses and requirements'),
+    ).toHaveFocus();
+  });
+
+  it('ignores unknown enum values on hydration', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ success: true, mode: 'lexical', total: 0, data: [] }),
+    );
+    window.history.replaceState(null, '', '/search?q=ai&type=bogus&jurisdiction=zz&legalForce=nope&clauseKind=weird');
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/search/clauses?q=ai',
+      expect.objectContaining({ headers: { Accept: 'application/json' } }),
+    );
+    expect(screen.getByLabelText('Filter by jurisdiction')).toHaveValue('');
+    expect(screen.getByLabelText('Filter by instrument type')).toHaveValue('');
+    expect(screen.getByLabelText('Filter by legal force')).toHaveValue('');
+    expect(screen.getByLabelText('Filter by clause kind')).toHaveValue('');
+  });
+
   it('triggers a search when clicking a starter query chip', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       Response.json({
