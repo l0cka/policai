@@ -189,6 +189,20 @@ describe('/analysis index page', () => {
     expect(style).not.toBeNull();
     expect(style?.textContent).toContain('[data-article-type]:not([data-article-type="explainer"])');
     expect(screen.getByText('No published explainer yet')).toBeInTheDocument();
+    expect(screen.getByText('Showing 0 of 1 piece · explainer')).toBeInTheDocument();
+  });
+
+  it('counts pieces per format on the pills and the summary line', async () => {
+    serve([
+      buildArticle({ slug: 'briefing-one' }),
+      buildArticle({ slug: 'briefing-two' }),
+      buildArticle({ slug: 'explainer-one', type: 'explainer' }),
+    ]);
+    await renderPage();
+    const nav = screen.getByRole('navigation', { name: 'Filter by format' });
+    expect(nav).toHaveTextContent('Weekly briefing2');
+    expect(nav).toHaveTextContent('Explainer1');
+    expect(screen.getByText('Showing 3 of 3 pieces · all formats')).toBeInTheDocument();
   });
 
   it('shows the empty state with register and this-week links', async () => {

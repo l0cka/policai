@@ -380,6 +380,23 @@ contenteditable, dialog and modifier-key guards, the unmounted-input no-op
 and listener cleanup; `filter-bar.test.tsx` pins the shared control's wiring
 and its `/` hint.
 
+## Analysis format filter
+
+`/analysis` filters its published pieces by format with link pills
+(`src/components/analysis-type-filter.tsx`). `AnalysisPage` computes one count
+per format server-side (`typeCounts`, zero-filled for every format in
+`ARTICLE_TYPES`) and passes it with `totalCount`; each pill renders its count
+in `tabular-nums` (`aria-hidden`, because the link's accessible name stays the
+plain format label) and zero-count pills omit the number. A live region below
+the nav announces `Showing <visible> of <total> pieces · <format>` on every
+format change, so screen-reader users hear the effect of a filter switch even
+though the list itself is filtered by the injected `display:none` style rule.
+An unpublished format keeps the `No published <format> yet` state and is
+announced as `Showing 0 of N pieces`; an unknown `?type=` value is ignored and
+reads as `all formats`. `analysis-type-filter.test.tsx` and
+`analysis/page.test.tsx` pin the counts, the live-region text (plural and
+singular), the empty-format state and the unknown-value fallback.
+
 ## Filter search clear and Escape
 
 The shared `FilterSearch` control (`src/components/filter-bar.tsx`, used by
