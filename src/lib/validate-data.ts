@@ -1,4 +1,5 @@
 import {
+  AGENCY_LEVELS,
   COLLECTION_HEALTH_STATUSES,
   DATE_PRECISIONS,
   DEADLINE_DATE_TYPES,
@@ -592,7 +593,7 @@ export function validateAgencies(
     if (!isNonEmptyString(agency.name)) errors.push(`${label}: missing name`);
     if (!isOneOf(JURISDICTIONS, agency.jurisdiction))
       errors.push(`${label}: invalid jurisdiction "${agency.jurisdiction}"`);
-    if (!isOneOf(['federal', 'state'], agency.level))
+    if (!isOneOf(AGENCY_LEVELS, agency.level))
       errors.push(`${label}: invalid level "${agency.level}"`);
     if (typeof agency.hasPublishedStatement !== 'boolean')
       errors.push(`${label}: hasPublishedStatement must be boolean`);

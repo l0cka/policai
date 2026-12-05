@@ -9,6 +9,7 @@ import {
   type LegalForce,
 } from "@/lib/rule-finder/scope";
 import {
+  AGENCY_LEVELS,
   ARTICLE_TYPES,
   COURT_REQUIREMENT_MODALITIES,
   JURISDICTIONS,
@@ -37,7 +38,6 @@ const PUBLIC_POLICY_STATUSES = [
 ] as const;
 
 const DEVELOPMENT_PUBLIC_STATUSES = ["detected", "promoted"] as const;
-const AGENCY_LEVELS = ["federal", "state"] as const;
 
 const AUDIENCE_KEYS = AUDIENCES.map(({ key }) => key) as [
   Audience,
