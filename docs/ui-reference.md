@@ -393,27 +393,27 @@ and Escape with the preview closed leaving the search field alone.
 ## Keyboard search shortcut
 
 `useSearchShortcut` (`src/hooks/use-search-shortcut.ts`) focuses a page's
-search input when `/` is pressed while no field has focus, the standard
-research-tool shortcut for jumping straight to a query. The listener ignores
-`Ctrl`/`Cmd`/`Alt` combinations (so browser and editor chords still work),
-in-progress IME composition, keys typed inside an `input`, `textarea`,
-`select` or contenteditable region, and presses whose target sits inside an
-open `role="dialog"` — `/` keeps typing normally everywhere else, and the
-hook calls `preventDefault()` only when it actually moves focus.
+search input on two chords: `/` with no modifier, and `Ctrl`/`Cmd`+`K`, the
+standard search-palette shortcut. The listener ignores in-progress IME
+composition, keys typed inside an `input`, `textarea`, `select` or
+contenteditable region, presses whose target sits inside an open
+`role="dialog"`, and every other combination, so browser and editor chords
+still work; `/` keeps typing normally everywhere else, and the hook calls
+`preventDefault()` only when it actually moves focus.
 
 Every search surface wires the hook to its input: the shared `FilterSearch`
-(used by `/courts`, `/developments` and `/timeline`), the home register
-(alongside its existing `Ctrl K` focus shortcut), `/search`
-(`clause-search.tsx`, whose staged-facet focus in #933 reuses the same ref)
-and the rule finder's use-case input. `FilterSearch` renders the shortcut as
-a visible `/` key hint at the input's right edge on `sm+` screens, mirroring
-the register's `Ctrl K` hint, so the shortcut is discoverable without
-announcing anything to screen readers (`aria-hidden`).
+(used by `/courts`, `/developments` and `/timeline`), the home register,
+`/search` (`clause-search.tsx`, whose staged-facet focus in #933 reuses the
+same ref) and the rule finder's use-case input, so both chords work on each
+of them. `FilterSearch` renders the shortcut as a visible `/` key hint at the
+input's right edge on `sm+` screens, mirroring the register's `Ctrl K` hint,
+so the shortcut is discoverable without announcing anything to screen readers
+(`aria-hidden`).
 
-`use-search-shortcut.test.tsx` pins the focus move, the editable-field,
-contenteditable, dialog and modifier-key guards, the unmounted-input no-op
-and listener cleanup; `filter-bar.test.tsx` pins the shared control's wiring
-and its `/` hint.
+`use-search-shortcut.test.tsx` pins both chords, the focus move, the
+editable-field, contenteditable, dialog and modifier-key guards, the
+unmounted-input no-op and listener cleanup; `filter-bar.test.tsx` pins the
+shared control's wiring and its `/` hint.
 
 ## Analysis format filter
 

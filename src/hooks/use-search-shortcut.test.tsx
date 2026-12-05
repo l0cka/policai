@@ -67,6 +67,42 @@ it.each(MODIFIER_CASES)('passes / through with %s held', (_name, modifiers) => {
   expect(screen.getByLabelText('Search')).not.toHaveFocus();
 });
 
+it('focuses the search input when Ctrl+K is pressed on the page', () => {
+  render(<SearchHarness />);
+  expect(fireEvent.keyDown(document.body, { key: 'k', ctrlKey: true })).toBe(false);
+  expect(screen.getByLabelText('Search')).toHaveFocus();
+});
+
+it('focuses the search input when Cmd+K is pressed on the page', () => {
+  render(<SearchHarness />);
+  expect(fireEvent.keyDown(document.body, { key: 'K', metaKey: true })).toBe(false);
+  expect(screen.getByLabelText('Search')).toHaveFocus();
+});
+
+it('leaves Ctrl+K alone while typing in another field', () => {
+  render(<SearchHarness />);
+  const other = screen.getByLabelText('Other field');
+  other.focus();
+  expect(fireEvent.keyDown(other, { key: 'k', ctrlKey: true })).toBe(true);
+  expect(other).toHaveFocus();
+  expect(screen.getByLabelText('Search')).not.toHaveFocus();
+});
+
+it('leaves Ctrl+K alone inside an open dialog', () => {
+  render(<SearchHarness />);
+  const action = screen.getByRole('button', { name: 'Dialog action' });
+  action.focus();
+  expect(fireEvent.keyDown(action, { key: 'k', ctrlKey: true })).toBe(true);
+  expect(screen.getByLabelText('Search')).not.toHaveFocus();
+});
+
+it('passes other modifier chords through', () => {
+  render(<SearchHarness />);
+  expect(fireEvent.keyDown(document.body, { key: 'j', ctrlKey: true })).toBe(true);
+  expect(fireEvent.keyDown(document.body, { key: 'k', altKey: true })).toBe(true);
+  expect(screen.getByLabelText('Search')).not.toHaveFocus();
+});
+
 it('ignores other keys', () => {
   render(<SearchHarness />);
   expect(fireEvent.keyDown(document.body, { key: 'j' })).toBe(true);
