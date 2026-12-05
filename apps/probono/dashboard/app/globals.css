@@ -1903,9 +1903,14 @@ tbody th[scope='row'] {
     min-height: var(--touch-target);
   }
 
-  .theme-toggle button {
+  .theme-toggle button,
+  .sector-search-clear {
     width: var(--touch-target);
     height: var(--touch-target);
+  }
+
+  .sector-search-field:has(.sector-search-clear) .sector-search input {
+    padding-right: 3.25rem;
   }
 }
 
@@ -3235,6 +3240,42 @@ tbody th[scope='row'] {
 .sector-search input {
   width: 100%;
   padding: 0 0.7rem 0 2.2rem;
+}
+
+.sector-search-field {
+  position: relative;
+}
+
+.sector-search-field:has(.sector-search-clear) .sector-search input {
+  padding-right: 2rem;
+}
+
+.sector-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.sector-search-clear:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.sector-search-clear svg {
+  width: 1rem;
+  height: 1rem;
 }
 
 .sector-count {

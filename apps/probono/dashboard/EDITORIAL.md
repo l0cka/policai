@@ -152,6 +152,12 @@ its stream in words, so colour is never the only cue.
   rule sets only its size and padding. Focus changes the border colour, and
   keyboard focus adds the shared outline; the `:focus` rule sets no outline. No
   input draws a `box-shadow` ring.
+- **Search shortcuts.** Pressing `/` outside an editable element focuses the
+  feed or sector search input without typing the slash; the listener ignores
+  modified keys, in-progress composition, editable targets and open dialogs.
+  The sector search additionally clears with Escape or its labelled clear
+  button and returns focus to the input. Both are progressive layers on the
+  JavaScript-free form and directory.
 - **Selected state.** The selected sector tab, the pressed relationship chip
   and the checked theme option use `--selected-bg`, `--selected-fg` and
   `--selected-border`. A selected filter or navigation item uses a neutral

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { STREAMS, isRegisterCrosslinkQuery, radarHref, type RadarState, type radarPage } from '../lib/radar-state';
 import { ArrowRight, ArrowUpRight, Flag, Search } from './icons';
+import { RadarSearchInput } from './radar-search-input';
 
 const SEARCH_COPY = {
   landing: { id: 'hero-search', form: 'Search the radar', label: 'Search the radar', button: 'Search the radar' },
@@ -16,7 +17,7 @@ export function RadarSearch({ state, research }: { state: RadarState; research: 
       {state.filtered ? <input type="hidden" name="filtered" value="1" /> : null}
       <label htmlFor={copy.id} className="sr-only">{copy.label}</label>
       <Search />
-      <input key={state.q ?? ''} id={copy.id} type="search" name="q" maxLength={300} placeholder="Search signals or sources" defaultValue={state.q ?? ''} />
+      <RadarSearchInput key={state.q ?? ''} id={copy.id} defaultValue={state.q ?? ''} />
       <button type="submit" className="button">{copy.button}</button>
     </form>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react';
+import { useDeferredValue, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import {
   JURISDICTIONS,
@@ -15,7 +15,8 @@ import {
   sectorDirectoryUrlFromState,
   type SectorDirectoryState,
 } from '../lib/sector-directory-url';
-import { Search } from './icons';
+import { Search, X } from './icons';
+import { useSearchShortcut } from './search-shortcut';
 
 const PREVIEW_ROWS = 6;
 const STATE_EVENT = 'probono-radar:sector-directory';
@@ -55,6 +56,8 @@ export default function SectorDirectory({
   const [draftQ, setDraftQ] = useState('');
   const searchValue = draftQ.trim() === q ? draftQ : q;
   const deferredQ = useDeferredValue(searchValue.trim().toLowerCase());
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  useSearchShortcut(searchInputRef);
 
   const update = (patch: Partial<SectorDirectoryState>) => {
     const next = { ...urlState, ...patch };
@@ -119,19 +122,43 @@ export default function SectorDirectory({
   return (
     <>
       <div className="sector-directory-controls">
-        <label className="sector-search">
-          <Search />
-          <span className="sr-only">Search the sector</span>
-          <input
-            type="search"
-            value={searchValue}
-            onChange={(e) => {
-              setDraftQ(e.target.value);
-              update({ q: e.target.value });
-            }}
-            placeholder={`Search ${orgs.length} organisations by name, acronym or what they do`}
-          />
-        </label>
+        <div className="sector-search-field">
+          <label className="sector-search">
+            <Search />
+            <span className="sr-only">Search the sector</span>
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={searchValue}
+              onChange={(e) => {
+                setDraftQ(e.target.value);
+                update({ q: e.target.value });
+              }}
+              onKeyDown={(e) => {
+                if (e.key !== 'Escape' || !searchValue) return;
+                e.preventDefault();
+                e.stopPropagation();
+                setDraftQ('');
+                update({ q: '' });
+              }}
+              placeholder={`Search ${orgs.length} organisations by name, acronym or what they do`}
+            />
+          </label>
+          {searchValue ? (
+            <button
+              type="button"
+              className="sector-search-clear"
+              aria-label="Clear directory search"
+              onClick={() => {
+                setDraftQ('');
+                update({ q: '' });
+                searchInputRef.current?.focus();
+              }}
+            >
+              <X />
+            </button>
+          ) : null}
+        </div>
         <div className="sector-directory-filters">
           <label>
             <span className="ctrl-label">Where</span>
