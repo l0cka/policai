@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import type { Development } from '@/types';
 import { DevelopmentsBrowser } from '@/components/developments-browser';
@@ -314,6 +314,89 @@ it('explains an empty filter result and offers a reset', () => {
   expect(
     screen.queryByRole('button', { name: 'Clear search and filters' }),
   ).not.toBeInTheDocument();
+});
+
+it('ranks recovery chips by what a single filter removal would bring back', () => {
+  window.history.replaceState(null, '', '/developments?q=senate&jurisdiction=nsw');
+
+  renderBrowser([
+    { ...development('dev-bridge', 'Harbour bridge review'), jurisdiction: 'nsw' } as Development,
+    { ...development('dev-senate', 'Senate committee report'), jurisdiction: 'vic' } as Development,
+    { ...development('dev-transport', 'Transport infrastructure plan'), jurisdiction: 'nsw' } as Development,
+  ]);
+
+  expect(screen.getByRole('status')).toHaveTextContent('No matching developments');
+  const group = screen.getByRole('group', {
+    name: 'Recover developments by removing a filter',
+  });
+  expect(within(group).getAllByRole('button').map((chip) => chip.textContent)).toEqual([
+    'Clear search (2 developments)',
+    'Show all jurisdictions (1 development)',
+  ]);
+});
+
+it('recovers from a recovery chip by removing only that filter', () => {
+  window.history.replaceState(null, '', '/developments?q=senate&jurisdiction=nsw');
+
+  renderBrowser([
+    { ...development('dev-bridge', 'Harbour bridge review'), jurisdiction: 'nsw' } as Development,
+    { ...development('dev-senate', 'Senate committee report'), jurisdiction: 'vic' } as Development,
+    { ...development('dev-transport', 'Transport infrastructure plan'), jurisdiction: 'nsw' } as Development,
+  ]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Clear search (2 developments)' }));
+
+  expect(screen.getByText('Harbour bridge review')).toBeInTheDocument();
+  expect(screen.getByText('Transport infrastructure plan')).toBeInTheDocument();
+  expect(screen.queryByText('Senate committee report')).not.toBeInTheDocument();
+  expect(new URLSearchParams(window.location.search).get('q')).toBeNull();
+  expect(new URLSearchParams(window.location.search).get('jurisdiction')).toBe('nsw');
+  expect(screen.getByLabelText('Search developments')).toHaveValue('');
+  expect(screen.getByLabelText('Filter by jurisdiction')).toHaveValue('nsw');
+});
+
+it('counts recoveries against the active tab only', () => {
+  window.history.replaceState(null, '', '/developments?q=senate&jurisdiction=federal');
+
+  renderBrowser([
+    verifiedDevelopment('dev-ver-1', 'Federal budget update'),
+    development('dev-radar-1', 'Senate inquiry into AI'),
+  ]);
+
+  expect(
+    screen.getByRole('button', { name: 'Clear search (1 development)' }),
+  ).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /Show all jurisdictions/ })).not.toBeInTheDocument();
+});
+
+it('shows no recovery chips when a single filter returns nothing', () => {
+  window.history.replaceState(null, '', '/developments?q=senate');
+
+  renderBrowser([development('dev-bridge', 'Harbour bridge review')]);
+
+  expect(screen.getByRole('status')).toHaveTextContent('No matching developments');
+  expect(
+    screen.queryByRole('group', {
+      name: 'Recover developments by removing a filter',
+    }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Clear search and filters' })).toBeInTheDocument();
+});
+
+it('shows no recovery chips when no single removal recovers anything', () => {
+  window.history.replaceState(null, '', '/developments?q=senate&jurisdiction=nsw');
+
+  renderBrowser([
+    { ...development('dev-qld', 'Queensland planning reform'), jurisdiction: 'qld' } as Development,
+  ]);
+
+  expect(screen.getByRole('status')).toHaveTextContent('No matching developments');
+  expect(
+    screen.queryByRole('group', {
+      name: 'Recover developments by removing a filter',
+    }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Clear search and filters' })).toBeInTheDocument();
 });
 
 it('gives each development an anchor id and a programmatically focusable row (#223)', () => {

@@ -17,6 +17,13 @@ import {
   getDevelopmentStreamName,
   type DevelopmentStream,
 } from '@/lib/development-streams';
+import {
+  developmentMatchesFilters,
+  suggestDevelopmentsRecoveries,
+  type DevelopmentRecovery,
+  type DevelopmentRecoveryKey,
+  type DevelopmentsFilterState,
+} from '@/lib/developments-filters';
 import { auDate, sydneyShortDate } from '@/lib/au-date';
 import { sydneyCalendarDate } from '@/lib/calendar-date';
 
@@ -24,11 +31,8 @@ type DevelopmentView = 'confirmed' | 'radar';
 
 const DEVELOPMENTS_STATE_EVENT = 'developments-state';
 
-interface DevelopmentsFilters {
+interface DevelopmentsFilters extends DevelopmentsFilterState {
   view: DevelopmentView;
-  search: string;
-  jurisdiction: string;
-  stream: 'all' | DevelopmentStream;
 }
 
 const DEFAULT_DEVELOPMENTS_FILTERS: DevelopmentsFilters = {
@@ -160,10 +164,14 @@ function DevelopmentFeed({
   items,
   streamById,
   onReset,
+  recoveries,
+  onRelax,
 }: {
   items: DevelopmentRow[];
   streamById: Record<string, DevelopmentStream>;
   onReset?: () => void;
+  recoveries: DevelopmentRecovery[];
+  onRelax: (key: DevelopmentRecoveryKey) => void;
 }) {
   const grouped = new Map<string, DevelopmentRow[]>();
   for (const development of items) {
@@ -181,6 +189,27 @@ function DevelopmentFeed({
         <p className="mt-1 text-[0.8125rem] text-muted-foreground">
           Try a broader search or jurisdiction.
         </p>
+        {recoveries.length > 0 ? (
+          <div
+            role="group"
+            aria-label="Recover developments by removing a filter"
+            className="mt-4 flex flex-wrap items-center justify-center gap-2"
+          >
+            {recoveries.map((recovery) => (
+              <button
+                key={recovery.key}
+                type="button"
+                onClick={() => onRelax(recovery.key)}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
+              >
+                {recovery.label}{' '}
+                <span className="text-muted-foreground tabular-nums">
+                  ({recovery.count} {recovery.count === 1 ? 'development' : 'developments'})
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
         {onReset ? (
           <button
             type="button"
@@ -312,18 +341,25 @@ export function DevelopmentsBrowser({
   const filtersActive = search.length > 0 || jurisdiction !== 'all' || stream !== 'all';
   const filteredItems = useMemo(
     () =>
-      activeItems.filter((item) => {
-        const matchesSearch =
-          deferredSearch.length === 0 ||
-          item.title.toLowerCase().includes(deferredSearch) ||
-          item.summary?.toLowerCase().includes(deferredSearch) ||
-          item.sourceName.toLowerCase().includes(deferredSearch);
-        const matchesJurisdiction =
-          jurisdiction === 'all' || item.jurisdiction === jurisdiction;
-        const matchesStream = stream === 'all' || streamById[item.id] === stream;
-        return matchesSearch && matchesJurisdiction && matchesStream;
-      }),
+      activeItems.filter((item) =>
+        developmentMatchesFilters(
+          item,
+          { search: deferredSearch, jurisdiction, stream },
+          streamById,
+        ),
+      ),
     [activeItems, deferredSearch, jurisdiction, stream, streamById],
+  );
+  const recoveries = useMemo(
+    () =>
+      filteredItems.length === 0
+        ? suggestDevelopmentsRecoveries(
+            activeItems,
+            { search, jurisdiction, stream },
+            streamById,
+          )
+        : [],
+    [filteredItems.length, activeItems, search, jurisdiction, stream, streamById],
   );
 
   useEffect(() => {
@@ -337,6 +373,12 @@ export function DevelopmentsBrowser({
 
   const clearFilters = () =>
     applyFilters({ search: '', jurisdiction: 'all', stream: 'all' });
+
+  const relaxFilter = (key: DevelopmentRecoveryKey) => {
+    if (key === 'search') applyFilters({ search: '' });
+    else if (key === 'jurisdiction') applyFilters({ jurisdiction: 'all' });
+    else applyFilters({ stream: 'all' });
+  };
 
   const baseId = useId();
   const tabItems: Array<TabItem<DevelopmentView>> = [
@@ -457,6 +499,8 @@ export function DevelopmentsBrowser({
           items={filteredItems}
           streamById={streamById}
           onReset={filtersActive ? clearFilters : undefined}
+          recoveries={recoveries}
+          onRelax={relaxFilter}
         />
       </div>
     </div>

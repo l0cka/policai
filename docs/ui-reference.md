@@ -352,6 +352,29 @@ and focuses the revealed row (the #937/#938 focus-before-scroll behaviour).
 combined filter narrowing, unrelated-parameter preservation, history-state
 retention, Back/Forward re-sync and the default-omitted `view` parameter.
 
+## Developments filter recovery
+
+When a search plus jurisdiction plus stream combination leaves zero
+developments on the active tab, `suggestDevelopmentsRecoveries`
+(`src/lib/developments-filters.ts`) computes, for each active filter, how
+many items a single removal would recover and renders one pill chip per
+removal that recovers more than zero: `Clear search`, `Show all
+jurisdictions`, `Show all streams`, each labelled with its recovered count
+(`(1 development)` / `(N developments)`). Chips are sorted by recovered
+count descending, then by a fixed stability order (search → jurisdiction →
+stream) so equal counts never reshuffle between renders. The match
+predicate `developmentMatchesFilters` is shared with the displayed filter,
+so a chip's count can never disagree with what clicking it shows, and
+counts are computed against the active tab's items, so a chip never
+promises items hidden behind the other tab. Clicking a chip clears only
+that filter through the same URL write path and keeps the other active
+filters; the full `Clear search and filters` reset stays below the chips.
+No chips appear when a single filter is active or when removing any one of
+them recovers nothing. `developments-browser.test.tsx` pins the chip counts
+and ordering, single-filter click recovery with the URL updated, per-tab
+counting, and the absence of chips with a single active filter or when no
+removal recovers anything.
+
 ## Register record preview
 
 The policy register's record preview pane (`src/components/policy-preview.tsx`)
