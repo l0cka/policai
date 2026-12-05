@@ -124,7 +124,13 @@ its stream in words, so colour is never the only cue.
   gave ("Sep 2026", never an invented day).
 - **Sector.** The reference is file-backed and renders without Postgres in a
   local checkout; production still fails loudly if a configured database cannot
-  be queried. The directory is two-line rows that open in place.
+  be queried. The directory is two-line rows that open in place, and its search
+  (`?q=`), jurisdiction (`?j=`), kind (`?tier=`) and radar-only (`?monitored=1`)
+  filters own validated URL state (`lib/sector-directory-url.ts`): a filtered
+  directory is shareable and survives reload and Back/Forward, invalid parameter
+  values fall back to the unfiltered default, defaults stay out of the URL,
+  unrelated parameters are preserved, and the `Showing N of M` count sits in an
+  `aria-live="polite"` region.
 - **Diagram and map.** The diagram scrolls inside its own frame rather than
   shrinking, so its labels stay readable and the page never scrolls sideways.
   Its type sizes are viewBox units against a 1440-unit width, and the SVG keeps

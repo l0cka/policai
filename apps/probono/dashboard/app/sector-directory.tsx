@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import {
   JURISDICTIONS,
@@ -10,9 +10,27 @@ import {
   type ScoredOrg,
   type TierKey,
 } from '../lib/sector-data';
+import {
+  sectorDirectoryHref,
+  sectorDirectoryParamsFromUrl,
+  type SectorDirectoryState,
+} from '../lib/sector-directory-url';
 import { Search } from './icons';
 
 const PREVIEW_ROWS = 6;
+const STATE_EVENT = 'probono-radar:sector-directory';
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener('popstate', onStoreChange);
+  window.addEventListener(STATE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener('popstate', onStoreChange);
+    window.removeEventListener(STATE_EVENT, onStoreChange);
+  };
+}
+
+const urlSnapshot = () => window.location.search;
+const serverSnapshot = () => '';
 
 function countBy<K>(orgs: ScoredOrg[], key: (org: ScoredOrg) => K) {
   const counts = new Map<K, number>();
@@ -27,12 +45,24 @@ export default function SectorDirectory({
   orgs: ScoredOrg[];
   monitoringAvailable: boolean;
 }) {
-  const [q, setQ] = useState('');
-  const [jurisdiction, setJurisdiction] = useState<Jurisdiction | ''>('');
-  const [tier, setTier] = useState<TierKey | ''>('');
-  const [onlyMonitored, setOnlyMonitored] = useState(false);
+  const queryString = useSyncExternalStore(subscribe, urlSnapshot, serverSnapshot);
+  const urlState = useMemo(
+    () => sectorDirectoryParamsFromUrl(new URLSearchParams(queryString)),
+    [queryString],
+  );
+  const { q, jurisdiction, tier, onlyMonitored } = urlState;
   const [expanded, setExpanded] = useState<Set<TierKey>>(new Set());
   const deferredQ = useDeferredValue(q.trim().toLowerCase());
+
+  const update = (patch: Partial<SectorDirectoryState>) => {
+    const url = new URL(window.location.href);
+    const next = { ...sectorDirectoryParamsFromUrl(url.searchParams), ...patch };
+    for (const key of ['q', 'j', 'tier', 'monitored']) url.searchParams.delete(key);
+    const href = sectorDirectoryHref(next);
+    if (href) url.search = href;
+    window.history.replaceState(window.history.state, '', url);
+    window.dispatchEvent(new Event(STATE_EVENT));
+  };
 
   const indexed = useMemo(
     () =>
@@ -81,10 +111,7 @@ export default function SectorDirectory({
   const narrowed = Boolean(deferredQ || jurisdiction || tier || onlyMonitored);
 
   const clearAll = () => {
-    setQ('');
-    setJurisdiction('');
-    setTier('');
-    setOnlyMonitored(false);
+    update({ q: '', jurisdiction: '', tier: '', onlyMonitored: false });
   };
 
   return (
@@ -96,7 +123,7 @@ export default function SectorDirectory({
           <input
             type="search"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => update({ q: e.target.value })}
             placeholder={`Search ${orgs.length} organisations by name, acronym or what they do`}
           />
         </label>
@@ -105,7 +132,7 @@ export default function SectorDirectory({
             <span className="ctrl-label">Where</span>
             <select
               value={jurisdiction}
-              onChange={(e) => setJurisdiction(e.target.value as Jurisdiction | '')}
+              onChange={(e) => update({ jurisdiction: e.target.value as Jurisdiction | '' })}
             >
               <option value="">Everywhere</option>
               {JURISDICTIONS.map((j) => (
@@ -117,7 +144,7 @@ export default function SectorDirectory({
           </label>
           <label>
             <span className="ctrl-label">Kind</span>
-            <select value={tier} onChange={(e) => setTier(e.target.value as TierKey | '')}>
+            <select value={tier} onChange={(e) => update({ tier: e.target.value as TierKey | '' })}>
               <option value="">All kinds</option>
               {TIERS.map((t) => (
                 <option key={t.key} value={t.key}>
@@ -131,7 +158,7 @@ export default function SectorDirectory({
               type="button"
               className="sector-radar-toggle"
               aria-pressed={onlyMonitored}
-              onClick={() => setOnlyMonitored((value) => !value)}
+              onClick={() => update({ onlyMonitored: !onlyMonitored })}
             >
               <span className="radar-dot" aria-hidden="true">●</span>
               On the radar ({monitoredTotal})
