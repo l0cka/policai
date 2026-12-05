@@ -20,6 +20,8 @@ export async function GET(request: Request) {
   const since = searchParams.get("since") || undefined;
   const rawLimit = searchParams.get("limit");
   const limit = rawLimit ? Number(rawLimit) : 50;
+  const rawOffset = searchParams.get("offset");
+  const offset = rawOffset ? Number(rawOffset) : 0;
 
   const jurisdiction = enumParam(searchParams, "jurisdiction", JURISDICTIONS);
   if (jurisdiction.error) return jurisdiction.error;
@@ -36,6 +38,9 @@ export async function GET(request: Request) {
   if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
     return publicApiError("Invalid limit. Use an integer from 1 to 100.");
   }
+  if (!Number.isInteger(offset) || offset < 0) {
+    return publicApiError("Invalid offset. Use an integer of 0 or more.");
+  }
 
   const developments = await getDevelopments({
     jurisdiction: jurisdiction.value,
@@ -44,7 +49,7 @@ export async function GET(request: Request) {
     since,
   });
   return publicApiJson({
-    data: developments.slice(0, limit),
+    data: developments.slice(offset, offset + limit),
     total: developments.length,
     success: true,
   });

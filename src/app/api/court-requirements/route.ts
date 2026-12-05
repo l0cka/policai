@@ -26,6 +26,7 @@ export async function GET(request: Request) {
 	const actor = searchParams.get("actor") || undefined;
 	const topic = searchParams.get("topic") || undefined;
 	const limit = Number(searchParams.get("limit") || "50");
+	const offset = Number(searchParams.get("offset") || "0");
 
 	const jurisdiction = enumParam(searchParams, "jurisdiction", JURISDICTIONS);
 	if (jurisdiction.error) return jurisdiction.error;
@@ -45,6 +46,9 @@ export async function GET(request: Request) {
 	if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
 		return publicApiError("Limit must be an integer from 1 to 100.");
 	}
+	if (!Number.isInteger(offset) || offset < 0) {
+		return publicApiError("Offset must be an integer of 0 or more.");
+	}
 
 	const requirements = await getPublicCourtRequirements({
 		search,
@@ -57,7 +61,7 @@ export async function GET(request: Request) {
 
 	return publicApiJson({
 		data: requirements
-			.slice(0, limit)
+			.slice(offset, offset + limit)
 			.map((requirement): ApiCourtRequirement => {
 				const shown = toShownRequirement(requirement);
 				return {

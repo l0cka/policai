@@ -76,6 +76,45 @@ describe("/api/developments", () => {
     expect(body.total).toBe(3);
   });
 
+  it("serves later pages with offset while keeping the full total", async () => {
+    getDevelopments.mockResolvedValue([{ id: "a" }, { id: "b" }, { id: "c" }]);
+
+    const response = await GET(
+      new Request("https://example.com/api/developments?limit=2&offset=1"),
+    );
+    const body = await response.json();
+
+    expect(body.data.map((d: { id: string }) => d.id)).toEqual(["b", "c"]);
+    expect(body.total).toBe(3);
+  });
+
+  it("returns an empty page when offset is past the end", async () => {
+    getDevelopments.mockResolvedValue([{ id: "a" }]);
+
+    const response = await GET(
+      new Request("https://example.com/api/developments?offset=10"),
+    );
+    const body = await response.json();
+
+    expect(body.data).toEqual([]);
+    expect(body.total).toBe(1);
+  });
+
+  it("rejects a negative or fractional offset", async () => {
+    for (const offset of ["-1", "1.5"]) {
+      const response = await GET(
+        new Request(`https://example.com/api/developments?offset=${offset}`),
+      );
+
+      expect(response.status).toBe(400);
+      await expect(response.json()).resolves.toEqual({
+        error: "Invalid offset. Use an integer of 0 or more.",
+        success: false,
+      });
+    }
+    expect(getDevelopments).not.toHaveBeenCalled();
+  });
+
   it("rejects invalid public filters", async () => {
     const response = await GET(
       new Request(

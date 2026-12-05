@@ -107,6 +107,7 @@ public `search_policies` tool all include `themes`. `/api/network` nodes carry
 | `status` | `detected` or `promoted`. |
 | `since` | An ISO 8601 date or timestamp. |
 | `limit` | An integer from 1 through 100. The default is 50. |
+| `offset` | An integer of 0 or more. The default is 0. |
 
 Example:
 
@@ -170,6 +171,7 @@ so explicitly. Records that are not public return the same JSON 404 as
 | `modality` | A supported modality from `COURT_REQUIREMENT_MODALITIES` in `src/types/index.ts`. |
 | `topic` | Topic filter string (up to 200 characters). |
 | `limit` | An integer from 1 through 100. The default is 50. |
+| `offset` | An integer of 0 or more. The default is 0. |
 
 ```bash
 curl 'https://policai.org/api/court-requirements?jurisdiction=nsw&limit=20'
@@ -219,6 +221,7 @@ All API endpoints have these controls:
 - A `Retry-After` header on `429` responses.
 - Shared-cache freshness of five minutes, with stale responses permitted during refresh.
 - A `400` response for invalid filters, with `Cache-Control: no-store` so a rejected request is never cached.
+- `/api/developments` and `/api/court-requirements` paginate with `limit` and `offset`: `data` holds the requested page, `total` is always the full match count, and an `offset` past the end returns an empty page.
 
 Set `POLICAI_CORS_ORIGIN` on the server to restrict cross-origin access to one origin. The default permits all origins.
 
