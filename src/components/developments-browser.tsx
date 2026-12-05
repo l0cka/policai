@@ -371,13 +371,16 @@ export function DevelopmentsBrowser({
     target?.scrollIntoView({ block: 'start' });
   }, [revealCount, filteredItems]);
 
-  const clearFilters = () =>
+  const clearFilters = () => {
     applyFilters({ search: '', jurisdiction: 'all', stream: 'all' });
+    document.getElementById('filter-results')?.focus({ preventScroll: true });
+  };
 
   const relaxFilter = (key: DevelopmentRecoveryKey) => {
     if (key === 'search') applyFilters({ search: '' });
     else if (key === 'jurisdiction') applyFilters({ jurisdiction: 'all' });
     else applyFilters({ stream: 'all' });
+    document.getElementById('filter-results')?.focus({ preventScroll: true });
   };
 
   const baseId = useId();

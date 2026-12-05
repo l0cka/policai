@@ -259,6 +259,7 @@ export function ClauseSearch({
     const nextFilters = { ...filters, [key]: '' };
     setFilters(nextFilters);
     void runSearch(submittedQuery, nextFilters);
+    document.getElementById('clause-results')?.focus({ preventScroll: true });
   };
 
   return (
@@ -419,7 +420,7 @@ export function ClauseSearch({
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule-hair)] px-4 py-2.5 text-xs text-muted-foreground sm:px-5">
-        <p aria-live="polite">
+        <p id="clause-results" tabIndex={-1} aria-live="polite">
           {loading
             ? `Searching clauses for "${submittedQuery}"...`
             : response

@@ -32,7 +32,7 @@ export function FilterBar({
     >
       {children}
       <div className="flex min-h-8 items-center gap-3 text-[0.8125rem] text-muted-foreground sm:ml-auto">
-        <p className="tabular-nums" aria-live="polite">
+        <p id="filter-results" tabIndex={-1} className="tabular-nums" aria-live="polite">
           {shown} of {total} {noun}
         </p>
         {active ? (

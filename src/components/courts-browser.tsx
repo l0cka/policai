@@ -345,12 +345,14 @@ export function CourtsBrowser({
 
 	function clearFilters() {
 		updateCourtUrl({ q: null, jurisdiction: null, audience: null, expanded: null });
+		document.getElementById("filter-results")?.focus({ preventScroll: true });
 	}
 
 	function relaxFilter(key: CourtFilterKey) {
 		if (key === "q") updateCourtUrl({ q: null });
 		else if (key === "jurisdiction") updateCourtUrl({ jurisdiction: "all" });
 		else updateCourtUrl({ audience: "all" });
+		document.getElementById("filter-results")?.focus({ preventScroll: true });
 	}
 
 	return (

@@ -325,7 +325,11 @@ as chips in the timeline's empty state. The match predicate
 `timelineEventMatchesFilters` is shared with the displayed filter, so the
 suggested counts can never drift from what the selects show. Clicking a chip
 removes only that one filter through the same URL write path, and the
-recovered events appear immediately. No chips appear when a single filter is
+recovered events appear immediately; focus then moves to the shared
+`FilterBar` results count (`#filter-results`), which stays mounted across
+both the zero-result and recovered states, so keyboard and screen-reader
+users keep their place when the chip unmounts. `Clear filters` makes the
+same focus move for the same reason. No chips appear when a single filter is
 active or when removing any one of them recovers nothing.
 `timeline-browser.test.tsx` pins the option list, the combined narrowing, the
 single clear control, URL hydration, invalid-value fallback, URL writes,
@@ -369,7 +373,9 @@ counts are computed against the active tab's items, so a chip never
 promises items hidden behind the other tab. Clicking a chip clears only
 that filter through the same URL write path and keeps the other active
 filters; the full `Clear search and filters` reset stays below the chips.
-No chips appear when a single filter is active or when removing any one of
+Chips and both clear controls move focus to the shared `FilterBar` results
+count (`#filter-results`) so the click never strands focus on an unmounted
+element. No chips appear when a single filter is active or when removing any one of
 them recovers nothing. `developments-browser.test.tsx` pins the chip counts
 and ordering, single-filter click recovery with the URL updated, per-tab
 counting, and the absence of chips with a single active filter or when no
@@ -469,7 +475,9 @@ sorted by recovered count descending, then by a fixed stability order
 renders. The chips share `courtNoteMatchesFilters` with the displayed filter,
 so a chip's count can never disagree with what clicking it shows. Clicking a
 chip clears only that filter through `updateCourtUrl` and keeps the other
-active filters; the coverage-gap branch (jurisdiction with no verified
+active filters; the chip and `Clear filters` both move focus to the shared
+`FilterBar` results count (`#filter-results`), which stays mounted across
+both result states. The coverage-gap branch (jurisdiction with no verified
 instruments) is untouched and shows no chips. `courts-browser.test.tsx` pins
 the chip computation and ordering, single-filter click recovery with the
 other filters intact, the empty-state-only fallback when no removal recovers
@@ -487,7 +495,9 @@ facet is active. Because clause search runs through the rate-limited
 no recovered counts (the register, timeline and courts chips do, since their
 data is in memory); each chip instead clears only its own filter through
 `handleRecover` and re-runs the same submitted query, so the shareable URL drops
-just that facet and the remaining filters stay applied. A query-only zero result
+just that facet and the remaining filters stay applied; focus then moves to the
+results count (`#clause-results`), which is rendered in both result states, so
+the click never strands focus on the unmounted chip. A query-only zero result
 shows no chips. `clause-search.test.tsx` pins the chip rendering, the
 single-filter click clearing that facet while keeping the others, the URL
 honesty after a click, and the absence of chips with no active filters.

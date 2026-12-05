@@ -104,7 +104,10 @@ export function TimelineBrowser({
   );
   const updateFilters = (patch: Partial<TimelineFilters>) =>
     writeTimelineFilters({ ...filters, ...patch });
-  const clearFilters = () => writeTimelineFilters(ALL_TIMELINE_FILTERS);
+  const clearFilters = () => {
+    writeTimelineFilters(ALL_TIMELINE_FILTERS);
+    document.getElementById('filter-results')?.focus({ preventScroll: true });
+  };
 
   const legendTypes = useMemo(
     () =>
@@ -129,6 +132,7 @@ export function TimelineBrowser({
     const relaxed = { ...filters };
     relaxed[key] = 'all';
     writeTimelineFilters(relaxed);
+    document.getElementById('filter-results')?.focus({ preventScroll: true });
   };
 
   const relatedPolicy = selectedEvent?.relatedPolicyId

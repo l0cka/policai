@@ -36,7 +36,9 @@ count, so a filter that removes every row is never offered as the fix. Chips
 appear only when at least two filters are active or a search combines with at
 least one filter; a single search alone returning nothing shows no chip. Each
 chip applies its own patch through the shared URL state, so recovery stays
-shareable and Back works. "Reset the register" remains below the chips.
+shareable and Back works, and moves focus to the persistent results count
+(`#register-results`) so keyboard users keep their place when the chip
+unmounts. "Reset the register" remains below the chips.
 
 ## A2J radar
 

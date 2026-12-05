@@ -182,7 +182,10 @@ export function PolicyTable({
               <button
                 key={dimension}
                 type="button"
-                onClick={() => onRelax(patch)}
+                onClick={() => {
+                  onRelax(patch);
+                  document.getElementById('register-results')?.focus({ preventScroll: true });
+                }}
                 className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
               >
                 {label}{' '}

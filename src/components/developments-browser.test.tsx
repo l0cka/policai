@@ -109,6 +109,7 @@ it('writes chosen filters to the URL, keeps unrelated fields, and removes them o
 
   fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
   expect(window.location.search).toBe('?utm_source=share');
+  expect(document.activeElement).toBe(document.getElementById('filter-results'));
   expect(screen.getByLabelText('Search developments')).toHaveValue('');
   expect(screen.getByLabelText('Filter by stream')).toHaveValue('all');
   expect(screen.getByText('2 of 2 developments')).toBeInTheDocument();
@@ -308,6 +309,7 @@ it('explains an empty filter result and offers a reset', () => {
   expect(screen.getByRole('status')).toHaveTextContent('No matching developments');
   fireEvent.click(screen.getByRole('button', { name: 'Clear search and filters' }));
 
+  expect(document.activeElement).toBe(document.getElementById('filter-results'));
   expect(screen.getByText('Senate opens inquiry into AI')).toBeInTheDocument();
   expect(screen.getByLabelText('Search developments')).toHaveValue('');
   expect(screen.getByLabelText('Filter by stream')).toHaveValue('all');
@@ -346,6 +348,7 @@ it('recovers from a recovery chip by removing only that filter', () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Clear search (2 developments)' }));
 
+  expect(document.activeElement).toBe(document.getElementById('filter-results'));
   expect(screen.getByText('Harbour bridge review')).toBeInTheDocument();
   expect(screen.getByText('Transport infrastructure plan')).toBeInTheDocument();
   expect(screen.queryByText('Senate committee report')).not.toBeInTheDocument();

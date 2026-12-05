@@ -368,6 +368,7 @@ describe('ClauseSearch', () => {
     expect(window.location.search).toContain('q=affidavits');
     expect(window.location.search).toContain('clauseKind=prohibition');
     expect(window.location.search).not.toContain('jurisdiction=');
+    expect(document.activeElement).toBe(document.getElementById('clause-results'));
   });
 
   it('shows no recovery chips when the zero-result search has no active filters', async () => {

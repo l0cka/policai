@@ -134,6 +134,7 @@ describe('CourtsBrowser', () => {
     render(<CourtsBrowser policies={policies} />);
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(window.location.search).toBe('?sort=newest');
+    expect(document.activeElement).toBe(document.getElementById('filter-results'));
     expect(screen.getByText('2 of 2 instruments')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Clear filters' })).not.toBeInTheDocument();
   });
@@ -372,6 +373,7 @@ describe('CourtsBrowser', () => {
     render(<CourtsBrowser policies={recoveryFixtures} />);
     fireEvent.click(await screen.findByRole('button', { name: 'Show all audiences (1 instrument)' }));
     expect(window.location.search).toBe('?q=guidance&jurisdiction=vic');
+    expect(document.activeElement).toBe(document.getElementById('filter-results'));
     expect(screen.getByText('1 of 4 instruments')).toBeInTheDocument();
     expect(screen.getByText('Judicial officers: AI guidance')).toBeInTheDocument();
     expect(screen.queryByText('Information for self-represented litigants')).not.toBeInTheDocument();

@@ -65,6 +65,7 @@ it('narrows by jurisdiction and event type, then clears both at once', () => {
   expect(screen.getByText('0 of 3 events')).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+  expect(document.activeElement).toBe(document.getElementById('filter-results'));
   expect(screen.getByText('3 of 3 events')).toBeInTheDocument();
   expect(screen.getByRole('combobox', { name: 'Filter by jurisdiction' })).toHaveValue('all');
   expect(screen.getByRole('combobox', { name: 'Filter by event type' })).toHaveValue('all');
@@ -172,6 +173,7 @@ it('a recovery chip removes only its own filter and shows the recovered events',
   const params = new URLSearchParams(window.location.search);
   expect(params.get('jurisdiction')).toBeNull();
   expect(params.get('type')).toBe('policy_introduced');
+  expect(document.activeElement).toBe(document.getElementById('filter-results'));
   expect(screen.getByRole('combobox', { name: 'Filter by jurisdiction' })).toHaveValue('all');
   expect(screen.getByText('1 of 3 events')).toBeInTheDocument();
   expect(screen.getByText('Federal guidance published')).toBeInTheDocument();

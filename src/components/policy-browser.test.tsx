@@ -378,6 +378,7 @@ describe('Editorial register', () => {
     expect(within(suggestions).getByRole('button', { name: 'Clear search (1 record)' })).toBeInTheDocument();
     expect(within(suggestions).getByRole('button', { name: 'Remove New South Wales (1 record)' })).toBeInTheDocument();
     fireEvent.click(within(suggestions).getByRole('button', { name: 'Remove New South Wales (1 record)' }));
+    expect(document.activeElement).toBe(document.getElementById('register-results'));
     expect(screen.getByRole('status')).toHaveTextContent('1 policy');
     expect(screen.getByRole('link', { name: 'Federal framework' })).toBeInTheDocument();
     const params = new URLSearchParams(window.location.search);
