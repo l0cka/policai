@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Policy } from '@/types';
 import type { PolicyChunkBundle } from '@/lib/chunks/types';
@@ -60,6 +60,10 @@ const clauseDeepLinkBundle: PolicyChunkBundle = {
     },
   ],
 };
+
+afterEach(() => {
+  window.history.replaceState({}, '', '/');
+});
 
 describe('PolicyDetailTabs', () => {
   it('renders each Requirement marker as its own labelled block', () => {
@@ -623,5 +627,65 @@ describe('PolicyDetailTabs superseded banner', () => {
   it('shows no banner for an active record', () => {
     render(<PolicyDetailTabs policy={policy} />);
     expect(screen.queryByRole('status')).toBeNull();
+  });
+});
+
+describe('PolicyDetailTabs tab URL state', () => {
+  beforeEach(() => {
+    window.history.replaceState({}, '', '/');
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      writable: true,
+      value: () => ({ matches: false }),
+    });
+    Element.prototype.scrollIntoView = vi.fn();
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('activates the tab named by ?tab= on arrival', () => {
+    window.history.replaceState({}, '', '/policies/record-1?tab=requirements');
+    render(<PolicyDetailTabs policy={policy} />);
+    expect(screen.getByRole('tab', { name: 'Key requirements' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Key requirements');
+  });
+
+  it('falls back to Overview for an unknown ?tab= value', () => {
+    window.history.replaceState({}, '', '/policies/record-1?tab=somewhere-else');
+    render(<PolicyDetailTabs policy={policy} />);
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('writes the selected tab to the URL, omits the default and preserves unrelated parameters', () => {
+    window.history.replaceState({}, '', '/policies/record-1?utm_source=share');
+    render(<PolicyDetailTabs policy={policy} />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Full text' }));
+    expect(window.location.search).toBe('?utm_source=share&tab=content');
+    fireEvent.click(screen.getByRole('tab', { name: 'Overview' }));
+    expect(window.location.search).toBe('?utm_source=share');
+  });
+
+  it('re-syncs the active tab when Back/Forward changes the URL', () => {
+    window.history.replaceState({}, '', '/policies/record-1?tab=clauses');
+    render(<PolicyDetailTabs policy={policy} />);
+    expect(screen.getByRole('tab', { name: 'Clauses & sections' })).toHaveAttribute('aria-selected', 'true');
+    act(() => {
+      window.history.pushState({}, '', '/policies/record-1?tab=content');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.getByRole('tab', { name: 'Full text' })).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('lets a #chunk- deep link override ?tab= and releases the hash when a tab is clicked', () => {
+    window.history.replaceState({}, '', '/policies/record-1?tab=overview#chunk-section-1');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={clauseDeepLinkBundle} />);
+    expect(screen.getByRole('tab', { name: /Clauses/ })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.click(screen.getByRole('tab', { name: 'Overview' }));
+    expect(window.location.search).toBe('');
+    expect(window.location.hash).toBe('');
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
   });
 });

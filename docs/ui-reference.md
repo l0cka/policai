@@ -159,6 +159,20 @@ page. Keyboard selection moves focus to the newly selected tab; the global
 the component adds none. Do not hand-roll tablist markup or keyboard
 handling in a page component; extend `TabList` instead.
 
+The policy detail tabs keep their selection in the URL (`?tab=`), the same
+`useSyncExternalStore` pattern the developments browser uses for `?view=`: the
+snapshot covers `location.search` plus `location.hash`, a selection replaces
+the current history entry while retaining Next.js history state, unrelated
+query parameters survive the write, and a parameter at the default tab is
+omitted, so a chosen section is shareable and restored by Back/Forward. An
+unknown `tab` value falls back to Overview, so the tablist never holds a value
+without a matching panel. A `#chunk-` clause deep link still overrides the
+query tab and focuses the target clause; clicking any tab releases the hash
+through the same write, so the override can never fight an explicit selection.
+`policy-detail-tabs.test.tsx` pins the URL hydration, the invalid-value
+fallback, the write with unrelated-parameter preservation and default omission,
+the Back/Forward re-sync, and the hash override-and-release behaviour.
+
 ## Coverage map
 
 `/coverage` answers "who has an instrument on this subject, and where is

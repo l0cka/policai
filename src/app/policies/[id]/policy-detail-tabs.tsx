@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useId, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -56,6 +56,46 @@ const tabs: Array<TabItem<TabId>> = [
   { id: 'clauses', label: 'Clauses & sections' },
   { id: 'content', label: 'Full text' },
 ];
+
+const POLICY_TAB_STATE_EVENT = 'policy-tabs-state';
+
+function parsePolicyTab(params: URLSearchParams): TabId {
+  const tab = params.get('tab');
+  if (tab === 'requirements' || tab === 'clauses' || tab === 'content') return tab;
+  return 'overview';
+}
+
+function writePolicyTab(tab: TabId) {
+  const url = new URL(window.location.href);
+  if (tab === 'overview') url.searchParams.delete('tab');
+  else url.searchParams.set('tab', tab);
+  url.hash = '';
+  window.history.replaceState(window.history.state, '', url);
+  window.dispatchEvent(new Event(POLICY_TAB_STATE_EVENT));
+}
+
+function subscribePolicyTabState(onChange: () => void) {
+  window.addEventListener('popstate', onChange);
+  window.addEventListener('hashchange', onChange);
+  window.addEventListener(POLICY_TAB_STATE_EVENT, onChange);
+  return () => {
+    window.removeEventListener('popstate', onChange);
+    window.removeEventListener('hashchange', onChange);
+    window.removeEventListener(POLICY_TAB_STATE_EVENT, onChange);
+  };
+}
+
+const policyTabStateSnapshot = () => window.location.search + window.location.hash;
+const serverPolicyTabStateSnapshot = () => '';
+
+function decodeChunkSlug(hash: string): string | null {
+  if (!hash.startsWith('#chunk-')) return null;
+  try {
+    return decodeURIComponent(hash.slice('#chunk-'.length)) || null;
+  } catch {
+    return null;
+  }
+}
 
 function getRequirements(policy: Policy): string[] {
   const contentRequirements = (policy.content ?? '')
@@ -274,7 +314,17 @@ export function PolicyDetailTabs({
   sourceReuse?: Extract<SiteReuse, { status: 'stated' }>;
   supersededByPolicy?: { id: string; title: string } | null;
 }) {
-  const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const urlState = useSyncExternalStore(
+    subscribePolicyTabState,
+    policyTabStateSnapshot,
+    serverPolicyTabStateSnapshot,
+  );
+  const activeTab = useMemo(() => {
+    const hashIndex = urlState.indexOf('#');
+    const slug = hashIndex < 0 ? null : decodeChunkSlug(urlState.slice(hashIndex));
+    if (slug !== null) return 'clauses';
+    return parsePolicyTab(new URLSearchParams(hashIndex < 0 ? urlState : urlState.slice(0, hashIndex)));
+  }, [urlState]);
   const baseId = useId();
   const [highlightedAnchor, setHighlightedAnchor] = useState<string | null>(null);
   const [pendingDeepLinkSlug, setPendingDeepLinkSlug] = useState<string | null>(null);
@@ -318,15 +368,8 @@ export function PolicyDetailTabs({
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const activateFromHash = () => {
-      const hash = window.location.hash;
-      if (!hash.startsWith('#chunk-')) return;
-      let slug: string;
-      try {
-        slug = decodeURIComponent(hash.slice('#chunk-'.length));
-      } catch {
-        return;
-      }
-      setActiveTab('clauses');
+      const slug = decodeChunkSlug(window.location.hash);
+      if (slug === null) return;
       setHighlightedAnchor(slug);
       setPendingDeepLinkSlug(slug);
     };
@@ -518,7 +561,7 @@ export function PolicyDetailTabs({
               ariaLabel="Policy sections"
               items={tabs}
               activeId={activeTab}
-              onSelect={setActiveTab}
+              onSelect={writePolicyTab}
               className="flex min-w-max gap-6"
               itemClassName={(selected) =>
                 cn(
@@ -567,7 +610,7 @@ export function PolicyDetailTabs({
                   </p>
                   <button
                     type="button"
-                    onClick={() => setActiveTab('content')}
+                    onClick={() => writePolicyTab('content')}
                     className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
                   >
                     Read full text <ArrowRight className="h-4 w-4" />
@@ -606,7 +649,7 @@ export function PolicyDetailTabs({
                   ))}
                 </ol>
                 {courtRequirements.length > 0 || requirements.length > 3 ? (
-                  <button type="button" onClick={() => setActiveTab('requirements')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">
+                  <button type="button" onClick={() => writePolicyTab('requirements')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">
                     View all requirements <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : null}
