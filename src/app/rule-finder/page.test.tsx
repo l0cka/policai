@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { buildPolicy } from '@/test/factories';
 import { getPolicies, getRuleScopes } from '@/lib/data-service';
 import { parseRuleScopes } from '@/lib/rule-finder/scope';
+import { STATE_JURISDICTIONS } from '@/lib/rule-finder/questions';
 import { readFollows } from '@/lib/follows';
 import RuleFinderPage from './page';
 
@@ -91,6 +92,38 @@ it('opens a shared link on its results', async () => {
   render(await RuleFinderPage());
   expect(await screen.findByRole('region', { name: 'Binding · 1' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'SC Gen 23' })).toBeInTheDocument();
+});
+
+it('offers ranked recovery chips when no rule matches and recovers on click', async () => {
+  window.history.replaceState(null, '', '/rule-finder?who=court_user&where=');
+  render(await RuleFinderPage());
+
+  expect(screen.getByRole('heading', { name: '0 rules name organisations like yours' })).toBeInTheDocument();
+  expect(screen.getByText('No reviewed rule in the register names your answers yet.')).toBeInTheDocument();
+  const recoveries = screen.getByRole('group', { name: 'Recover rules by broadening your answers' });
+  expect(within(recoveries).getAllByRole('button')).toHaveLength(3);
+  expect(within(recoveries).getByRole('button', { name: 'Broaden both your answers (2 more rules)' })).toBeInTheDocument();
+  expect(within(recoveries).getByRole('button', { name: 'Include every state and territory (1 more rule)' })).toBeInTheDocument();
+
+  fireEvent.click(within(recoveries).getByRole('button', { name: 'Include every state and territory (1 more rule)' }));
+
+  const written = new URLSearchParams(window.location.search);
+  expect(written.get('who')).toBe('court_user');
+  expect(written.get('where')).toBe(STATE_JURISDICTIONS.join(','));
+  expect(await screen.findByRole('region', { name: 'Binding · 1' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'SC Gen 23' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: '1 rule names organisations like yours' })).toHaveFocus();
+  expect(screen.queryByRole('group', { name: 'Recover rules by broadening your answers' })).not.toBeInTheDocument();
+});
+
+it('explains when broadening the answers cannot recover a rule', async () => {
+  vi.mocked(getPolicies).mockResolvedValue([buildPolicy({ id: 'gone-policy', title: 'Withdrawn policy', status: 'superseded' })]);
+  window.history.replaceState(null, '', '/rule-finder?who=court_user&where=');
+  render(await RuleFinderPage());
+
+  expect(screen.getByRole('heading', { name: '0 rules name organisations like yours' })).toBeInTheDocument();
+  expect(screen.getByText(/Broadening your answers would still find no reviewed rule/)).toBeInTheDocument();
+  expect(screen.queryByRole('group', { name: 'Recover rules by broadening your answers' })).not.toBeInTheDocument();
 });
 
 it('stays hidden until an editor has reviewed a scope entry', async () => {

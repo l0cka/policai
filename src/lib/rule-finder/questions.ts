@@ -1,5 +1,5 @@
 import { JURISDICTIONS, type Jurisdiction } from '@/types';
-import { isAudience, type Audience, type FinderAnswers } from './scope';
+import { AUDIENCES, findRules, isAudience, type Audience, type FinderAnswers, type FinderPolicy, type RuleScope } from './scope';
 
 export interface QuestionOption {
   label: string;
@@ -196,4 +196,60 @@ export function decodeAnswers(search: string): FinderAnswers | null {
     ),
     ...(useCase ? { useCase } : {}),
   };
+}
+
+export interface FinderRecovery {
+  id: 'all_states' | 'all_audiences' | 'both';
+  label: string;
+  recovered: number;
+  answers: FinderAnswers;
+}
+
+export function suggestFinderRecoveries(
+  scopes: readonly RuleScope[],
+  policies: readonly FinderPolicy[],
+  answers: FinderAnswers,
+): FinderRecovery[] {
+  const count = (candidate: FinderAnswers) =>
+    findRules(scopes, policies, candidate).reduce((sum, group) => sum + group.rules.length, 0);
+  const base = count(answers);
+  const needsStates = STATE_JURISDICTIONS.some((code) => !answers.jurisdictions.has(code));
+  const needsAudiences = AUDIENCES.some(({ key }) => !answers.audiences.has(key));
+  if (!needsStates && !needsAudiences) return [];
+  const allStatesAnswers: FinderAnswers = {
+    ...answers,
+    jurisdictions: new Set<Jurisdiction>(STATE_JURISDICTIONS),
+  };
+  const allAudiencesAnswers: FinderAnswers = {
+    ...answers,
+    audiences: new Set<Audience>(AUDIENCES.map(({ key }) => key)),
+  };
+  const candidates: FinderRecovery[] = [];
+  if (needsStates) {
+    candidates.push({
+      id: 'all_states',
+      label: 'Include every state and territory',
+      recovered: count(allStatesAnswers) - base,
+      answers: allStatesAnswers,
+    });
+  }
+  if (needsAudiences) {
+    candidates.push({
+      id: 'all_audiences',
+      label: 'Show rules for every audience',
+      recovered: count(allAudiencesAnswers) - base,
+      answers: allAudiencesAnswers,
+    });
+  }
+  if (needsStates && needsAudiences) {
+    const bothAnswers: FinderAnswers = { ...allStatesAnswers, audiences: allAudiencesAnswers.audiences };
+    const bothCount = count(bothAnswers) - base;
+    const bestSingle = Math.max(0, ...candidates.map(({ recovered: single }) => single));
+    if (bothCount > bestSingle) {
+      candidates.push({ id: 'both', label: 'Broaden both your answers', recovered: bothCount, answers: bothAnswers });
+    }
+  }
+  return candidates
+    .filter(({ recovered }) => recovered > 0)
+    .sort((left, right) => right.recovered - left.recovered);
 }

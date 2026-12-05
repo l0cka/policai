@@ -18,6 +18,7 @@ import {
   QUESTIONS,
   STATE_JURISDICTIONS,
   suggestedUseCasesForAudiences,
+  suggestFinderRecoveries,
 } from '@/lib/rule-finder/questions';
 import {
   audienceLabel,
@@ -179,6 +180,10 @@ export function RuleFinder({
         onUpdateUseCase={(useCase) =>
           replaceSearch(encodeAnswers({ ...result, useCase: useCase || undefined }))
         }
+        onRelax={(next) => {
+          replaceSearch(encodeAnswers(next));
+          document.getElementById('finder-results')?.focus({ preventScroll: true });
+        }}
         onRestart={restart}
       />
     );
@@ -327,16 +332,22 @@ function FinderResults({
   policies,
   answers,
   onUpdateUseCase,
+  onRelax,
   onRestart,
 }: {
   scopes: readonly RuleScope[];
   policies: readonly FinderPolicy[];
   answers: FinderAnswers;
   onUpdateUseCase: (useCase: string) => void;
+  onRelax: (answers: FinderAnswers) => void;
   onRestart: () => void;
 }) {
   const groups = useMemo(() => findRules(scopes, policies, answers), [scopes, policies, answers]);
   const found = useMemo(() => groups.flatMap((group) => group.rules), [groups]);
+  const recoveries = useMemo(
+    () => (found.length === 0 ? suggestFinderRecoveries(scopes, policies, answers) : []),
+    [found.length, scopes, policies, answers],
+  );
   const matchedPolicyIds = useMemo(
     () => found.map(({ policy }) => policy.id).sort(),
     [found],
@@ -527,6 +538,39 @@ function FinderResults({
           </button>
         </div>
       </div>
+
+      {found.length === 0 ? (
+        <div className="border-b border-[var(--rule-hair)] bg-card/50 px-4 py-5 sm:px-5">
+          <p className="max-w-[72ch] text-[0.8125rem] leading-5 text-muted-foreground">
+            No reviewed rule in the register names your answers yet.
+          </p>
+          {recoveries.length > 0 ? (
+            <div
+              role="group"
+              aria-label="Recover rules by broadening your answers"
+              className="mt-3 flex flex-wrap items-center gap-2"
+            >
+              {recoveries.map((recovery) => (
+                <button
+                  key={recovery.id}
+                  type="button"
+                  onClick={() => onRelax(recovery.answers)}
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
+                >
+                  {recovery.label}{' '}
+                  <span className="tabular-nums text-muted-foreground">
+                    ({recovery.recovered} more {recovery.recovered === 1 ? 'rule' : 'rules'})
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              Broadening your answers would still find no reviewed rule. Start again with different answers.
+            </p>
+          )}
+        </div>
+      ) : null}
 
       {found.length > 0 ? (
         <section

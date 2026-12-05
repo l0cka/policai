@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Jurisdiction } from '@/types';
-import { decodeAnswers, encodeAnswers, suggestedUseCasesForAudiences } from './questions';
-import type { Audience, FinderAnswers } from './scope';
+import { AUDIENCES, type Audience, type FinderAnswers, type FinderPolicy, type RuleScope } from './scope';
+import { decodeAnswers, encodeAnswers, STATE_JURISDICTIONS, suggestedUseCasesForAudiences, suggestFinderRecoveries } from './questions';
 
 function answers(overrides: Partial<FinderAnswers> = {}): FinderAnswers {
   return { audiences: new Set<Audience>(), jurisdictions: new Set<Jurisdiction>(), ...overrides };
@@ -120,5 +120,66 @@ describe('suggestedUseCasesForAudiences', () => {
     const suggestions = suggestedUseCasesForAudiences(new Set<Audience>(['court_user', 'judicial_officer']), 3);
     expect(suggestions).toHaveLength(3);
     expect(new Set(suggestions).size).toBe(3);
+  });
+});
+
+function reviewedScope(policyId: string, appliesTo: Audience[]): RuleScope {
+  return {
+    policyId,
+    kind: 'rule',
+    legalForce: 'binding',
+    appliesTo,
+    scope: { quote: 'quote', pinpoint: 'pin', url: 'https://example.gov.au/doc' },
+    review: { status: 'reviewed', draftedBy: 'draft', draftedAt: '2026-01-01', reviewedBy: 'review', reviewedAt: '2026-01-01' },
+  };
+}
+
+function registerRow(id: string, jurisdiction: Jurisdiction, status: 'active' | 'superseded' = 'active'): FinderPolicy {
+  return { id, title: id, jurisdiction, status };
+}
+
+describe('suggestFinderRecoveries', () => {
+  it('suggests only the state broadening when that alone recovers a rule', () => {
+    const recoveries = suggestFinderRecoveries(
+      [reviewedScope('sc-nsw', ['court_user'])],
+      [registerRow('sc-nsw', 'nsw')],
+      answers({ audiences: new Set<Audience>(['court_user']) }),
+    );
+    expect(recoveries.map(({ id, recovered }) => ({ id, recovered }))).toEqual([{ id: 'all_states', recovered: 1 }]);
+    expect(recoveries[0].label).toBe('Include every state and territory');
+  });
+
+  it('adds the combined chip only when it beats every single-axis broadening', () => {
+    const recoveries = suggestFinderRecoveries(
+      [reviewedScope('fed-edu', ['education']), reviewedScope('sc-nsw', ['court_user'])],
+      [registerRow('fed-edu', 'federal'), registerRow('sc-nsw', 'nsw')],
+      answers(),
+    );
+    expect(recoveries.map(({ id, recovered }) => ({ id, recovered }))).toEqual([
+      { id: 'both', recovered: 2 },
+      { id: 'all_audiences', recovered: 1 },
+    ]);
+    expect(recoveries[0].label).toBe('Broaden both your answers');
+  });
+
+  it('returns nothing when the answers are already maximally broad', () => {
+    const recoveries = suggestFinderRecoveries(
+      [reviewedScope('sc-nsw', ['court_user'])],
+      [registerRow('sc-nsw', 'nsw')],
+      answers({
+        audiences: new Set<Audience>(AUDIENCES.map(({ key }) => key)),
+        jurisdictions: new Set<Jurisdiction>(STATE_JURISDICTIONS),
+      }),
+    );
+    expect(recoveries).toEqual([]);
+  });
+
+  it('returns nothing when no broadening can recover a rule', () => {
+    const recoveries = suggestFinderRecoveries(
+      [reviewedScope('gone', ['court_user'])],
+      [registerRow('gone', 'nsw', 'superseded')],
+      answers(),
+    );
+    expect(recoveries).toEqual([]);
   });
 });

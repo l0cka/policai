@@ -467,6 +467,25 @@ shows no chips. `clause-search.test.tsx` pins the chip rendering, the
 single-filter click clearing that facet while keeping the others, the URL
 honesty after a click, and the absence of chips with no active filters.
 
+## Rule finder zero-result recovery
+
+On `/rule-finder`, an answers combination can match no reviewed rule. The zero
+result now explains itself (`No reviewed rule in the register names your
+answers yet.`) and, when broadening the answers would recover rules, offers
+ranked recovery chips (`role="group"`, `aria-label="Recover rules by broadening
+your answers"`): `Include every state and territory`, `Show rules for every
+audience`, and `Broaden both your answers`. `suggestFinderRecoveries`
+(`src/lib/rule-finder/questions.ts`) runs `findRules` for each candidate answer
+set, keeps only chips that recover at least one rule, drops the combined chip
+unless it beats every single-axis chip, and sorts by recovered count. Each chip
+shows its count (`(2 more rules)`), and clicking it writes the candidate answers
+through `encodeAnswers`, so the shareable URL stays honest about what it shows;
+focus then moves to the results heading. When no broadening recovers anything,
+the panel says so instead and points at `Start again`. `questions.test.ts` pins
+the helper's ranking, the combined-chip rule and both empty cases;
+`page.test.tsx` pins the chip rendering, the URL and focus after a click, and
+the unrecoverable fallback.
+
 ## Following OPML export
 
 `/following` lets readers carry their followed feeds away in one click.
