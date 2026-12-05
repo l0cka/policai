@@ -64,6 +64,32 @@ describe("/api/developments", () => {
     });
   });
 
+  it("trims the search filter before matching", async () => {
+    getDevelopments.mockResolvedValue([]);
+
+    const response = await GET(
+      new Request("https://example.com/api/developments?search=%20policy%20"),
+    );
+
+    expect(response.status).toBe(200);
+    expect(getDevelopments).toHaveBeenCalledWith(
+      expect.objectContaining({ search: "policy" }),
+    );
+  });
+
+  it("treats a whitespace-only search filter as absent", async () => {
+    getDevelopments.mockResolvedValue([]);
+
+    const response = await GET(
+      new Request("https://example.com/api/developments?search=%20%20"),
+    );
+
+    expect(response.status).toBe(200);
+    expect(getDevelopments).toHaveBeenCalledWith(
+      expect.objectContaining({ search: undefined }),
+    );
+  });
+
   it("reports the matching total, not the page size", async () => {
     getDevelopments.mockResolvedValue([{ id: "a" }, { id: "b" }, { id: "c" }]);
 

@@ -51,6 +51,34 @@ describe('/api/policies', () => {
     })
   })
 
+  it('trims the search filter before matching', async () => {
+    checkRateLimit.mockReturnValue(null)
+    getPolicies.mockResolvedValue([])
+
+    const response = await GET(
+      new Request('https://example.com/api/policies?search=%20ethics%20'),
+    )
+
+    expect(response.status).toBe(200)
+    expect(getPolicies).toHaveBeenCalledWith(
+      expect.objectContaining({ search: 'ethics' }),
+    )
+  })
+
+  it('treats a whitespace-only search filter as absent', async () => {
+    checkRateLimit.mockReturnValue(null)
+    getPolicies.mockResolvedValue([])
+
+    const response = await GET(
+      new Request('https://example.com/api/policies?search=%20%20'),
+    )
+
+    expect(response.status).toBe(200)
+    expect(getPolicies).toHaveBeenCalledWith(
+      expect.objectContaining({ search: undefined }),
+    )
+  })
+
   it('short-circuits GET requests that exceed the rate limit', async () => {
     checkRateLimit.mockReturnValue(
       NextResponse.json({ error: 'Too many requests', success: false }, { status: 429 }),

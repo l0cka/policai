@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   if (limited) return limited;
 
   const { searchParams } = parseSourceUrl(request.url);
-  const search = searchParams.get("search") || undefined;
+  const search = searchParams.get("search")?.trim() || undefined;
 
   if (searchParams.get("status") === "trashed")
     return publicApiError("Not found", 404);

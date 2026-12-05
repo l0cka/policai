@@ -231,6 +231,7 @@ All API endpoints have these controls:
 - A `Retry-After` header on `429` responses.
 - Shared-cache freshness of five minutes, with stale responses permitted during refresh.
 - A `400` response for invalid filters, with `Cache-Control: no-store` so a rejected request is never cached.
+- Free-text search filters (`search` on `/api/policies` and `/api/developments`, `q`/`search` on `/api/obligations` and `/api/search/clauses`, `search` on `/api/analysis` and `/api/court-requirements`) are trimmed before matching; a whitespace-only value is treated as no filter.
 - `/api/developments`, `/api/court-requirements`, `/api/obligations` and `/api/search/clauses` paginate with `limit` and `offset`: `data` holds the requested page, `total` is always the full match count, and an `offset` past the end returns an empty page. An out-of-range or non-integer `limit` or `offset` returns a `400` whose message names the bound: `Limit must be an integer from 1 to <max>.` or `Offset must be an integer of 0 or more.`
 
 Set `POLICAI_CORS_ORIGIN` on the server to restrict cross-origin access to one origin. The default permits all origins.

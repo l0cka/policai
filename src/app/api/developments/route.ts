@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   if (limited) return limited;
 
   const { searchParams } = parseSourceUrl(request.url);
-  const search = searchParams.get("search") || undefined;
+  const search = searchParams.get("search")?.trim() || undefined;
   const since = searchParams.get("since") || undefined;
   const jurisdiction = enumParam(searchParams, "jurisdiction", JURISDICTIONS);
   if (jurisdiction.error) return jurisdiction.error;
