@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { buildPolicy } from '@/test/factories';
 import type { Development, Policy } from '@/types';
 import {
+  buildFollowsOpml,
+  feedForFollow,
   jurisdictionFeed,
   registerFeed,
   renderAtomFeed,
@@ -145,5 +147,69 @@ describe('feed rendering', () => {
       'empty-summary title',
       'Sets out disclosure duties.',
     ]);
+  });
+});
+
+describe('follows OPML export', () => {
+  it('points each followed jurisdiction and theme feed at its site page', () => {
+    expect(feedForFollow({ kind: 'jurisdiction', id: 'vic' })?.home).toBe(
+      '/developments?jurisdiction=vic',
+    );
+    expect(feedForFollow({ kind: 'theme', id: 'privacy-data' })?.home).toBe(
+      '/coverage?theme=privacy-data',
+    );
+    expect(feedForFollow({ kind: 'policy', id: 'record-1' })).toBeNull();
+  });
+
+  it('renders one escaped outline per followed feed as OPML 2.0', () => {
+    const xml = buildFollowsOpml(
+      [
+        {
+          label: 'Victoria developments',
+          home: '/developments?jurisdiction=vic',
+          atom: '/feeds/jurisdiction/vic/feed.xml',
+          json: '/feeds/jurisdiction/vic/feed.json',
+        },
+        {
+          label: 'Privacy & "AI" <records>',
+          home: '/coverage?theme=privacy-data',
+          atom: '/feeds/theme/privacy-data/feed.xml',
+          json: '/feeds/theme/privacy-data/feed.json',
+        },
+      ],
+      'https://policai.org',
+    );
+    const document = new DOMParser().parseFromString(xml, 'application/xml');
+    expect(document.querySelector('parsererror')).toBeNull();
+    expect(document.documentElement.getAttribute('version')).toBe('2.0');
+    const outlines = Array.from(document.querySelectorAll('outline'));
+    expect(outlines.map((outline) => outline.getAttribute('text'))).toEqual([
+      'Victoria developments',
+      'Privacy & "AI" <records>',
+    ]);
+    expect(outlines[0]?.getAttribute('title')).toBe('Victoria developments');
+    expect(outlines[0]?.getAttribute('type')).toBe('rss');
+    expect(outlines[0]?.getAttribute('xmlUrl')).toBe(
+      'https://policai.org/feeds/jurisdiction/vic/feed.xml',
+    );
+    expect(outlines[0]?.getAttribute('htmlUrl')).toBe(
+      'https://policai.org/developments?jurisdiction=vic',
+    );
+    expect(outlines[1]?.getAttribute('xmlUrl')).toBe(
+      'https://policai.org/feeds/theme/privacy-data/feed.xml',
+    );
+    expect(outlines[1]?.getAttribute('htmlUrl')).toBe(
+      'https://policai.org/coverage?theme=privacy-data',
+    );
+  });
+
+  it('renders a valid empty document when nothing is followed', () => {
+    const document = new DOMParser().parseFromString(
+      buildFollowsOpml([], 'https://policai.org'),
+      'application/xml',
+    );
+    expect(document.querySelector('parsererror')).toBeNull();
+    expect(document.documentElement.tagName).toBe('opml');
+    expect(document.querySelectorAll('outline')).toHaveLength(0);
   });
 });

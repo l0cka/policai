@@ -14,7 +14,7 @@ import {
   type Follow,
   type FollowablePolicy,
 } from '@/lib/follows';
-import { feedForFollow } from '@/lib/feeds';
+import { buildFollowsOpml, feedForFollow, type FollowFeed } from '@/lib/feeds';
 import { AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
 import { getThemeLabel } from '@/lib/themes';
 import { getJurisdictionName, getPolicyTypeName, type Jurisdiction, type PolicyType } from '@/types';
@@ -72,6 +72,18 @@ function useClientReady(): boolean {
   return useSyncExternalStore(subscribeNoop, () => true, () => false);
 }
 
+function downloadFollowsOpml(feeds: readonly FollowFeed[]): void {
+  const blob = new Blob([buildFollowsOpml(feeds, window.location.origin)], {
+    type: 'application/xml;charset=utf-8',
+  });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'policai-following.opml';
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
 export function FollowingFeeds() {
   const ready = useClientReady();
   const follows = useSyncExternalStore(subscribeFollows, readFollows, emptyFollows);
@@ -89,6 +101,15 @@ export function FollowingFeeds() {
           lists new developments, including machine detections marked Needs review. A theme feed lists new
           and updated register records.
         </p>
+        {feeds.length >= 2 ? (
+          <button
+            type="button"
+            onClick={() => downloadFollowsOpml(feeds)}
+            className="inline-flex h-8 self-center items-center rounded-md border border-border bg-card px-2.5 text-[0.8125rem] font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
+          >
+            Download OPML
+          </button>
+        ) : null}
       </div>
       <ul>
         {feeds.map((feed) => (

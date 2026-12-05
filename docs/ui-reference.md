@@ -416,6 +416,25 @@ field `Escape` passes through untouched so the menu still closes.
 `filter-bar.test.tsx` pins the button's visibility toggle, the hint swap,
 clear-plus-focus-return on click, and both Escape states.
 
+## Following OPML export
+
+`/following` lets readers carry their followed feeds away in one click.
+`buildFollowsOpml(feeds, origin)` (`src/lib/feeds.ts`) renders OPML 2.0 from
+the feeds derived from each followed jurisdiction and theme (a policy follow
+has no feed). Every outline repeats the row label as its `text` and `title`,
+sets `type="rss"`, and points `xmlUrl` at the absolute Atom feed path and
+`htmlUrl` at the site page it belongs to (`/developments?jurisdiction=…` or
+`/coverage?theme=…`, now carried on `FollowFeed.home` by `feedForFollow`).
+All attributes go through `escapeXml`, and an empty follow set still yields a
+valid `<opml version="2.0">` document with an empty body.
+
+`FollowingFeeds` shows a `Download OPML` button only when two or more feeds
+exist; clicking it downloads `policai-following.opml` as
+`application/xml;charset=utf-8` through a Blob URL and revokes the object URL
+after the click. `feeds.test.ts` pins the OPML structure, escaping and empty
+document; `follow-control.test.tsx` pins the button visibility and the
+download wiring.
+
 ## Superseded record banner
 
 The `/policies/[id]` banner for a superseded or closed record renders as
