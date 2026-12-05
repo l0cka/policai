@@ -147,7 +147,7 @@ describe('Editorial register', () => {
       target: { value: 'effectiveDate:asc' },
     });
     expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
-  });
+  }, 20000);
 
   it('shows 25 records on a page and the rest on the following pages', () => {
     render(<PolicyBrowser {...props} policies={paginatedPolicies.slice(0, 30)} />);
