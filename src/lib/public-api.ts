@@ -47,6 +47,31 @@ export function enumParam<T extends string>(
   return { value };
 }
 
+export function paginationParams(
+  searchParams: URLSearchParams,
+  defaultLimit: number,
+  maxLimit: number,
+):
+  | { limit: number; offset: number; error?: undefined }
+  | { limit?: undefined; offset?: undefined; error: NextResponse } {
+  const rawLimit = searchParams.get("limit");
+  const limit =
+    rawLimit === null || rawLimit === "" ? defaultLimit : Number(rawLimit);
+  if (!Number.isInteger(limit) || limit < 1 || limit > maxLimit) {
+    return {
+      error: publicApiError(`Limit must be an integer from 1 to ${maxLimit}.`),
+    };
+  }
+  const rawOffset = searchParams.get("offset");
+  const offset = rawOffset === null || rawOffset === "" ? 0 : Number(rawOffset);
+  if (!Number.isInteger(offset) || offset < 0) {
+    return {
+      error: publicApiError("Offset must be an integer of 0 or more."),
+    };
+  }
+  return { limit, offset };
+}
+
 export function publicApiText(
   body: string,
   contentType: string,

@@ -5,6 +5,7 @@ import {
 import {
 	checkPublicApiRequest,
 	enumParam,
+	paginationParams,
 	publicApiError,
 	publicApiJson,
 	publicApiOptions,
@@ -25,8 +26,6 @@ export async function GET(request: Request) {
 	const policyId = searchParams.get("policyId") || undefined;
 	const actor = searchParams.get("actor") || undefined;
 	const topic = searchParams.get("topic") || undefined;
-	const limit = Number(searchParams.get("limit") || "50");
-	const offset = Number(searchParams.get("offset") || "0");
 
 	const jurisdiction = enumParam(searchParams, "jurisdiction", JURISDICTIONS);
 	if (jurisdiction.error) return jurisdiction.error;
@@ -43,12 +42,9 @@ export async function GET(request: Request) {
 	) {
 		return publicApiError("Filters must be 200 characters or fewer.");
 	}
-	if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
-		return publicApiError("Limit must be an integer from 1 to 100.");
-	}
-	if (!Number.isInteger(offset) || offset < 0) {
-		return publicApiError("Offset must be an integer of 0 or more.");
-	}
+	const pagination = paginationParams(searchParams, 50, 100);
+	if (pagination.error) return pagination.error;
+	const { limit, offset } = pagination;
 
 	const requirements = await getPublicCourtRequirements({
 		search,

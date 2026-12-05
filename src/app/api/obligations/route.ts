@@ -2,6 +2,7 @@ import { OBLIGATION_DOMAINS, OBLIGATION_MODALITIES } from "@/lib/obligations";
 import {
   checkPublicApiRequest,
   enumParam,
+  paginationParams,
   publicApiError,
   publicApiJson,
   publicApiOptions,
@@ -41,17 +42,9 @@ export async function GET(request: Request) {
     return publicApiError("Filters must be 200 characters or fewer.");
   }
 
-  const rawLimit = searchParams.get("limit");
-  const limit = rawLimit === null || rawLimit === "" ? 50 : Number(rawLimit);
-  if (!Number.isInteger(limit) || limit < 1 || limit > 200) {
-    return publicApiError("Limit must be an integer from 1 to 200.");
-  }
-
-  const rawOffset = searchParams.get("offset");
-  const offset = rawOffset === null || rawOffset === "" ? 0 : Number(rawOffset);
-  if (!Number.isInteger(offset) || offset < 0) {
-    return publicApiError("Offset must be an integer of 0 or more.");
-  }
+  const pagination = paginationParams(searchParams, 50, 200);
+  if (pagination.error) return pagination.error;
+  const { limit, offset } = pagination;
 
   const obligations = await getPublicObligations({
     domain: domain.value,

@@ -3,6 +3,7 @@ import { CLAUSE_KINDS, type ClauseKind } from '@/lib/chunks/types';
 import {
   checkPublicApiRequest,
   enumParam,
+  paginationParams,
   publicApiError,
   publicApiJson,
   publicApiOptions,
@@ -64,25 +65,9 @@ export async function GET(request: Request) {
     }
   }
 
-  const rawLimit = searchParams.get('limit');
-  let limit = 12;
-  if (rawLimit !== null && rawLimit !== '') {
-    const parsed = Number(rawLimit);
-    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 30) {
-      return publicApiError('limit must be an integer between 1 and 30.');
-    }
-    limit = parsed;
-  }
-
-  const rawOffset = searchParams.get('offset');
-  let offset = 0;
-  if (rawOffset !== null && rawOffset !== '') {
-    const parsed = Number(rawOffset);
-    if (!Number.isInteger(parsed) || parsed < 0) {
-      return publicApiError('offset must be an integer of 0 or more.');
-    }
-    offset = parsed;
-  }
+  const pagination = paginationParams(searchParams, 12, 30);
+  if (pagination.error) return pagination.error;
+  const { limit, offset } = pagination;
 
   try {
     const outcome = await searchPolicyClauses({

@@ -2,6 +2,7 @@ import { getDevelopments } from "@/lib/data-service";
 import {
   checkPublicApiRequest,
   enumParam,
+  paginationParams,
   publicApiError,
   publicApiJson,
   publicApiOptions,
@@ -18,11 +19,6 @@ export async function GET(request: Request) {
   const { searchParams } = parseSourceUrl(request.url);
   const search = searchParams.get("search") || undefined;
   const since = searchParams.get("since") || undefined;
-  const rawLimit = searchParams.get("limit");
-  const limit = rawLimit ? Number(rawLimit) : 50;
-  const rawOffset = searchParams.get("offset");
-  const offset = rawOffset ? Number(rawOffset) : 0;
-
   const jurisdiction = enumParam(searchParams, "jurisdiction", JURISDICTIONS);
   if (jurisdiction.error) return jurisdiction.error;
   const status = enumParam(searchParams, "status", PUBLIC_DEVELOPMENT_STATUSES);
@@ -35,12 +31,9 @@ export async function GET(request: Request) {
       "Invalid since value. Use an ISO 8601 date or timestamp.",
     );
   }
-  if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
-    return publicApiError("Invalid limit. Use an integer from 1 to 100.");
-  }
-  if (!Number.isInteger(offset) || offset < 0) {
-    return publicApiError("Invalid offset. Use an integer of 0 or more.");
-  }
+  const pagination = paginationParams(searchParams, 50, 100);
+  if (pagination.error) return pagination.error;
+  const { limit, offset } = pagination;
 
   const developments = await getDevelopments({
     jurisdiction: jurisdiction.value,

@@ -108,7 +108,7 @@ describe("/api/developments", () => {
 
       expect(response.status).toBe(400);
       await expect(response.json()).resolves.toEqual({
-        error: "Invalid offset. Use an integer of 0 or more.",
+        error: "Offset must be an integer of 0 or more.",
         success: false,
       });
     }

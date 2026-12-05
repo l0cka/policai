@@ -7,7 +7,7 @@ import { GET as developments } from "@/app/api/developments/route";
 import { GET as legislation } from "@/app/api/legislation/route";
 import { GET as policies } from "@/app/api/policies/route";
 import { GET as timeline } from "@/app/api/timeline/route";
-import { enumParam } from "@/lib/public-api";
+import { enumParam, paginationParams } from "@/lib/public-api";
 
 const JURISDICTION_MESSAGE =
   "Invalid jurisdiction. Allowed values: federal, nsw, vic, qld, wa, sa, tas, act, nt";
@@ -142,6 +142,53 @@ describe("enumParam", () => {
       ).error?.json(),
     ).resolves.toEqual({
       error: "Invalid colour. Allowed values: red, green",
+      success: false,
+    });
+  });
+});
+
+describe("paginationParams", () => {
+  it.each([
+    ["", 50, 0],
+    ["limit=&offset=", 50, 0],
+    ["limit=20&offset=6", 20, 6],
+    ["limit=1&offset=0", 1, 0],
+  ])("reads ?%s as limit %i and offset %i", (query, limit, offset) => {
+    expect(paginationParams(new URLSearchParams(query), 50, 100)).toEqual({
+      limit,
+      offset,
+    });
+  });
+
+  it.each([
+    ["limit=0", "Limit must be an integer from 1 to 100."],
+    ["limit=101", "Limit must be an integer from 1 to 100."],
+    ["limit=2.5", "Limit must be an integer from 1 to 100."],
+    ["limit=many", "Limit must be an integer from 1 to 100."],
+    ["offset=-1", "Offset must be an integer of 0 or more."],
+    ["offset=1.5", "Offset must be an integer of 0 or more."],
+    ["offset=abc", "Offset must be an integer of 0 or more."],
+  ])("rejects ?%s with the shared pagination 400 wording", async (query, message) => {
+    const { error, limit, offset } = paginationParams(
+      new URLSearchParams(query),
+      50,
+      100,
+    );
+
+    expect(limit).toBeUndefined();
+    expect(offset).toBeUndefined();
+    expect(error?.status).toBe(400);
+    await expect(error?.json()).resolves.toEqual({
+      error: message,
+      success: false,
+    });
+  });
+
+  it("names the route's own maximum in the limit message", async () => {
+    const { error } = paginationParams(new URLSearchParams("limit=201"), 50, 200);
+
+    await expect(error?.json()).resolves.toEqual({
+      error: "Limit must be an integer from 1 to 200.",
       success: false,
     });
   });

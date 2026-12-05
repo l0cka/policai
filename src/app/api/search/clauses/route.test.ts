@@ -185,7 +185,7 @@ describe("/api/search/clauses", () => {
 
       expect(response.status).toBe(400);
       await expect(response.json()).resolves.toEqual({
-        error: "limit must be an integer between 1 and 30.",
+        error: "Limit must be an integer from 1 to 30.",
         success: false,
       });
     }
@@ -214,7 +214,7 @@ describe("/api/search/clauses", () => {
 
       expect(response.status).toBe(400);
       await expect(response.json()).resolves.toEqual({
-        error: "offset must be an integer of 0 or more.",
+        error: "Offset must be an integer of 0 or more.",
         success: false,
       });
     }
