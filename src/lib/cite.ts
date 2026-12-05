@@ -110,7 +110,7 @@ function markdownLink(record: CitableRecord): string {
 }
 
 function escapeBibtex(value: string): string {
-  return value.replace(/[\\{}%&_#$/]/g, (character) =>
+  return value.replace(/[\\{}%&_#$]/g, (character) =>
     character === '\\' ? '\\textbackslash{}' : `\\${character}`,
   );
 }

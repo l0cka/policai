@@ -210,6 +210,17 @@ describe('citeRecord', () => {
     );
   });
 
+  it('leaves forward slashes unescaped in BibTeX titles and agencies', () => {
+    const output = citeRecord(
+      record({
+        title: 'AI/ML Governance 2025/26',
+        agencies: ['Office of AI/ML'],
+      }),
+    ).bibtex;
+    expect(output).toContain('  author = {Office of AI/ML},');
+    expect(output).toContain('  title = {AI/ML Governance 2025/26},');
+  });
+
   it('sanitises the record id into the BibTeX citation key', () => {
     expect(citeRecord(record({ id: 'Some Weird ID!!' })).bibtex).toContain(
       '@misc{policai_Some_Weird_ID,',
