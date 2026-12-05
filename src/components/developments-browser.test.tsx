@@ -464,6 +464,39 @@ it('leaves the feed alone for an unknown hash', async () => {
   expect(document.activeElement).toBe(document.body);
 });
 
+it('parses query filters separately from an unknown hash', () => {
+  window.history.replaceState(
+    null,
+    '',
+    '/developments?q=senate&jurisdiction=federal&stream=consultation#dev-missing',
+  );
+
+  renderBrowser(
+    [
+      development('dev-a', 'Senate opens inquiry into AI'),
+      development('dev-b', 'Court practice note issued'),
+    ],
+    { 'dev-a': 'consultation', 'dev-b': 'court' },
+  );
+
+  expect(screen.getByLabelText('Search developments')).toHaveValue('senate');
+  expect(screen.getByLabelText('Filter by jurisdiction')).toHaveValue('federal');
+  expect(screen.getByLabelText('Filter by stream')).toHaveValue('consultation');
+  expect(screen.getByText('Senate opens inquiry into AI')).toBeInTheDocument();
+  expect(screen.queryByText('Court practice note issued')).not.toBeInTheDocument();
+});
+
+it('keeps a shared query and hash link filterable instead of dropping filters', () => {
+  window.history.replaceState(null, '', '/developments?jurisdiction=federal#dev-missing');
+
+  renderBrowser([verifiedDevelopment('dev-a', 'Senate opens inquiry into AI')], {
+    'dev-a': 'consultation',
+  });
+
+  expect(screen.getByLabelText('Filter by jurisdiction')).toHaveValue('federal');
+  expect(screen.getByText('1 of 1 developments')).toBeInTheDocument();
+});
+
 it('puts the title before the date and type in each row', () => {
   renderBrowser([development('dev-order-1', 'Order item')]);
 

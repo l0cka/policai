@@ -94,11 +94,17 @@ function subscribeDevelopmentsState(onChange: () => void) {
 const developmentsStateSnapshot = () => window.location.search + window.location.hash;
 const serverDevelopmentsStateSnapshot = () => '';
 
-function decodeHashId(state: string): string | null {
+function splitState(state: string): { query: string; hash: string } {
   const hashIndex = state.indexOf('#');
-  if (hashIndex < 0) return null;
+  if (hashIndex < 0) return { query: state, hash: '' };
+  return { query: state.slice(0, hashIndex), hash: state.slice(hashIndex + 1) };
+}
+
+function decodeHashId(state: string): string | null {
+  const { hash } = splitState(state);
+  if (!hash) return null;
   try {
-    return decodeURIComponent(state.slice(hashIndex + 1)) || null;
+    return decodeURIComponent(hash) || null;
   } catch {
     return null;
   }
@@ -288,7 +294,7 @@ export function DevelopmentsBrowser({
   );
   const filters = useMemo(() => {
     const parsed = parseDevelopmentsFilters(
-      new URLSearchParams(urlState),
+      new URLSearchParams(splitState(urlState).query),
       defaultView,
     );
     const hashId = decodeHashId(urlState);

@@ -395,7 +395,11 @@ view state in the URL: `?q=` (free-text search over title, summary and source),
 so a filtered or tabbed developments log is shareable and survives Back/Forward
 — the same `useSyncExternalStore` pattern as the timeline browser, with the
 snapshot covering both `location.search` and `location.hash` because the page
-also serves `#<id>` deep links from the feeds and articles. A parameter at its
+also serves `#<id>` deep links from the feeds and articles. `splitState` owns
+the boundary between the two halves: `URLSearchParams` parses only the query
+half and `decodeHashId` reads only the hash half, so a shared `?q=senate#id`
+link filters on `senate` rather than on `senate#id`, and an unknown hash never
+silently drops the filters beside it. A parameter at its
 default is omitted (no `view` on the data-derived default tab, no `q` when the
 search is empty), unrelated query parameters are preserved, and writes retain
 Next.js history state. Incoming `jurisdiction` and `stream` values are validated
@@ -406,7 +410,8 @@ matches a development overrides the query filters, switches to that item's tab
 and focuses the revealed row (the #937/#938 focus-before-scroll behaviour).
 `developments-browser.test.tsx` pins URL hydration, invalid-value fallback,
 combined filter narrowing, unrelated-parameter preservation, history-state
-retention, Back/Forward re-sync and the default-omitted `view` parameter.
+retention, Back/Forward re-sync, the default-omitted `view` parameter, and
+filter parsing when the URL carries both a query and a hash.
 
 ## Developments filter recovery
 
