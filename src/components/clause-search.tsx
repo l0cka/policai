@@ -44,6 +44,20 @@ const EMPTY_FILTERS: SearchFilters = {
 
 const LEGAL_FORCE_KEYS = new Set<string>(LEGAL_FORCES.map((force) => force.key));
 
+const SEARCH_FILTER_KEYS: (keyof SearchFilters)[] = [
+  'jurisdiction',
+  'legalForce',
+  'clauseKind',
+  'policyType',
+];
+
+const RECOVERY_LABELS: Record<keyof SearchFilters, string> = {
+  jurisdiction: 'Show all jurisdictions',
+  legalForce: 'Show all legal force',
+  clauseKind: 'Show all clause kinds',
+  policyType: 'Show all instrument types',
+};
+
 function parseFilters(params: URLSearchParams): SearchFilters {
   const jurisdiction = params.get('jurisdiction') ?? '';
   const policyType = params.get('type') ?? '';
@@ -239,6 +253,12 @@ export function ClauseSearch({
     setQuery('');
     setFilters(EMPTY_FILTERS);
     void runSearch('', EMPTY_FILTERS);
+  };
+
+  const handleRecover = (key: keyof SearchFilters) => {
+    const nextFilters = { ...filters, [key]: '' };
+    setFilters(nextFilters);
+    void runSearch(submittedQuery, nextFilters);
   };
 
   return (
@@ -478,6 +498,24 @@ export function ClauseSearch({
             title="No matching clauses"
             description="Try broader wording or clear one of the jurisdiction, legal force, or clause kind filters."
           />
+          {hasActiveFilters ? (
+            <div
+              role="group"
+              aria-label="Recover clauses by removing a filter"
+              className="mx-auto flex max-w-xl flex-wrap items-center justify-center gap-2"
+            >
+              {SEARCH_FILTER_KEYS.filter((key) => filters[key]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => handleRecover(key)}
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
+                >
+                  {RECOVERY_LABELS[key]}
+                </button>
+              ))}
+            </div>
+          ) : null}
           {a2jSearchHref ? (
             <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)]/50 px-4 py-3 text-xs text-muted-foreground">
               <p className="min-w-0 leading-5">

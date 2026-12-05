@@ -335,4 +335,58 @@ describe('ClauseSearch', () => {
       'https://a2j.policai.org/?q=AI%20transparency%20statement#radar-feed',
     );
   });
+
+  it('shows per-filter recovery chips on zero results and clears only the clicked filter', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ success: true, mode: 'lexical', total: 0, data: [] }),
+    );
+    window.history.replaceState(
+      null,
+      '',
+      '/search?q=affidavits&jurisdiction=nsw&clauseKind=prohibition',
+    );
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+
+    await waitFor(() => {
+      expect(screen.getByText('No matching clauses')).toBeInTheDocument();
+    });
+    expect(
+      screen.getByRole('group', { name: 'Recover clauses by removing a filter' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show all jurisdictions' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show all clause kinds' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show all jurisdictions' }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        '/api/search/clauses?q=affidavits&clauseKind=prohibition',
+        expect.objectContaining({ headers: { Accept: 'application/json' } }),
+      );
+    });
+    expect(window.location.search).toContain('q=affidavits');
+    expect(window.location.search).toContain('clauseKind=prohibition');
+    expect(window.location.search).not.toContain('jurisdiction=');
+  });
+
+  it('shows no recovery chips when the zero-result search has no active filters', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({ success: true, mode: 'lexical', total: 0, data: [] }),
+    );
+
+    render(<ClauseSearch indexedPolicyCount={101} manifestPolicyCount={0} />);
+
+    fireEvent.change(screen.getByLabelText('Search Australian AI clauses and requirements'), {
+      target: { value: 'affidavits' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Search clauses' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('No matching clauses')).toBeInTheDocument();
+    });
+    expect(
+      screen.queryByRole('group', { name: 'Recover clauses by removing a filter' }),
+    ).not.toBeInTheDocument();
+  });
 });

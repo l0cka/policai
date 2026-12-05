@@ -450,6 +450,23 @@ the chip computation and ordering, single-filter click recovery with the
 other filters intact, the empty-state-only fallback when no removal recovers
 anything, and the absence of chips with a single active filter.
 
+## Clause search filter recovery
+
+On `/search`, a query combined with any facet can return zero clauses. The
+zero-result `EmptyState` now pairs with a recovery row (`role="group"`,
+`aria-label="Recover clauses by removing a filter"`) that renders one pill chip
+per active filter — `Show all jurisdictions`, `Show all legal force`, `Show all
+clause kinds`, `Show all instrument types`, in that order — whenever at least one
+facet is active. Because clause search runs through the rate-limited
+`/api/search/clauses` endpoint rather than a full local dataset, the chips carry
+no recovered counts (the register, timeline and courts chips do, since their
+data is in memory); each chip instead clears only its own filter through
+`handleRecover` and re-runs the same submitted query, so the shareable URL drops
+just that facet and the remaining filters stay applied. A query-only zero result
+shows no chips. `clause-search.test.tsx` pins the chip rendering, the
+single-filter click clearing that facet while keeping the others, the URL
+honesty after a click, and the absence of chips with no active filters.
+
 ## Following OPML export
 
 `/following` lets readers carry their followed feeds away in one click.
