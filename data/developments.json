@@ -1,5 +1,38 @@
 [
   {
+    "id": "dev-ai-smoke-detection-cameras-focus-on-south-west-b-2ruk55",
+    "title": "AI smoke detection cameras focus on South West bushfire season",
+    "url": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/AI-smoke-detection-cameras-focus-on-South-West-bushfire-season-20261206",
+    "sourceId": "wa-media-statements",
+    "sourceName": "WA Government — media statements",
+    "jurisdiction": "wa",
+    "publishedAt": "2026-12-06",
+    "publishedAtPrecision": "day",
+    "detectedAt": "2026-12-06T19:34:58.966Z",
+    "summary": "Personalise your viewing experience You can now switch between dark and light mode on WA.gov.au. Simply select the moon or sun icon beside the search icon. × Placeholder text Hide this bar Close menu Return to previous menu Translate Content Language selection Language * English * Afrikaans * Albanian * Amharic * Arabic * Armenian * Azerbaijani * Basque * Belarusian * Bengali * Bosnian * Bulgarian * Catalan * Chichewa * Chinese (Simplified) * Chinese (Traditional) * Corsican * Croatian * Czech * Danish * Dutch * Esperanto * Estonian * Ewe * Filipino * Finnish * French * Frisian * Galician * Ge",
+    "relevanceScore": 0.54,
+    "classification": "ai",
+    "assessment": {
+      "method": "ai",
+      "promptVersion": "clef-noul-v5",
+      "assessedAt": "2026-12-06T19:34:58.966Z"
+    },
+    "verification": {
+      "status": "needs_review",
+      "source": {
+        "url": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/AI-smoke-detection-cameras-focus-on-South-West-bushfire-season-20261206",
+        "finalUrl": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/AI-smoke-detection-cameras-focus-on-South-West-bushfire-season-20261206",
+        "retrievedAt": "2026-12-06T19:34:58.966Z",
+        "contentType": "text/plain",
+        "contentHash": "491dd4e160ac34356fb9f9170f50be9ba37d0b7cad23a4513c2619790ec140e4",
+        "title": "AI smoke detection cameras focus on South West bushfire season",
+        "publishedAt": "2026-12-06",
+        "publishedAtPrecision": "day"
+      }
+    },
+    "status": "detected"
+  },
+  {
     "id": "dev-senate-opens-inquiry-into-artificial-intelligenc-suantv",
     "title": "Senate opens inquiry into artificial intelligence and data centres",
     "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
