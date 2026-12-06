@@ -59,6 +59,7 @@ const tabs: Array<TabItem<TabId>> = [
 ];
 
 const POLICY_TAB_STATE_EVENT = 'policy-tabs-state';
+const CLAUSE_ARRIVAL_FLASH_MS = 1600;
 
 function parsePolicyTab(params: URLSearchParams): TabId {
   const tab = params.get('tab');
@@ -333,6 +334,8 @@ export function PolicyDetailTabs({
   useDismissDetailsOnOutsideClick(developerMenuRef);
   const [highlightedAnchor, setHighlightedAnchor] = useState<string | null>(null);
   const [pendingDeepLinkSlug, setPendingDeepLinkSlug] = useState<string | null>(null);
+  const [flashAnchor, setFlashAnchor] = useState<string | null>(null);
+  const flashTimerRef = useRef<number | null>(null);
   const [hydratedBundle, setHydratedBundle] = useState<PolicyChunkBundle | null>(null);
   const resolvedChunkBundle =
     hydratedBundle?.policyId === policy.id ? hydratedBundle : chunkBundle;
@@ -383,6 +386,13 @@ export function PolicyDetailTabs({
     return () => window.removeEventListener('hashchange', activateFromHash);
   }, []);
 
+  useEffect(
+    () => () => {
+      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+    },
+    [],
+  );
+
   const deepLinkActivatedSlug = useRef<string | null>(null);
   const deepLinkTargetPresent =
     pendingDeepLinkSlug !== null &&
@@ -399,6 +409,12 @@ export function PolicyDetailTabs({
       deepLinkActivatedSlug.current = pendingDeepLinkSlug;
       target.focus({ preventScroll: true });
       target.scrollIntoView({ behavior: smoothScrollBehavior(), block: 'start' });
+      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+      setFlashAnchor(pendingDeepLinkSlug);
+      flashTimerRef.current = window.setTimeout(
+        () => setFlashAnchor(null),
+        CLAUSE_ARRIVAL_FLASH_MS,
+      );
     });
     return () => window.cancelAnimationFrame(frame);
   }, [deepLinkTargetPresent, pendingDeepLinkSlug, resolvedChunkBundle]);
@@ -799,6 +815,7 @@ export function PolicyDetailTabs({
                             isTargeted
                               ? 'rounded-md border-l-primary bg-[var(--row-hover)]/70 px-3'
                               : 'border-l-transparent',
+                            flashAnchor === chunk.anchorSlug && 'clause-arrival-flash',
                           )}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">

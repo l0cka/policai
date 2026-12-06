@@ -542,6 +542,41 @@ describe('PolicyDetailTabs clause deep links', () => {
     });
     expect(document.getElementById('chunk-section-1')).toHaveClass('border-l-transparent');
   });
+
+  it('flashes the arrived clause and moves the flash when hashchange retargets', async () => {
+    window.history.replaceState({}, '', '/policies/record-1#chunk-section-1');
+    render(<PolicyDetailTabs policy={policy} chunkBundle={twoClauseDeepLinkBundle} />);
+    await waitFor(() => {
+      expect(document.getElementById('chunk-section-1')).toHaveClass('clause-arrival-flash');
+    });
+    expect(document.getElementById('chunk-section-2')).not.toHaveClass('clause-arrival-flash');
+
+    window.location.hash = '#chunk-section-2';
+    await waitFor(() => {
+      expect(document.getElementById('chunk-section-2')).toHaveClass('clause-arrival-flash');
+    });
+    expect(document.getElementById('chunk-section-1')).not.toHaveClass('clause-arrival-flash');
+  });
+
+  it('settles the arrival flash back into the persistent accent after its duration', async () => {
+    vi.useFakeTimers();
+    try {
+      window.history.replaceState({}, '', '/policies/record-1#chunk-section-1');
+      render(<PolicyDetailTabs policy={policy} chunkBundle={twoClauseDeepLinkBundle} />);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(50);
+      });
+      const chunk = document.getElementById('chunk-section-1');
+      expect(chunk).toHaveClass('clause-arrival-flash');
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1700);
+      });
+      expect(chunk).not.toHaveClass('clause-arrival-flash');
+      expect(chunk).toHaveClass('border-l-primary');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe('PolicyDetailTabs clause deep-link copy', () => {

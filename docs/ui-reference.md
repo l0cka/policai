@@ -632,10 +632,20 @@ and rounds its corners; every other row keeps a transparent track, so moving
 the target between clauses changes colour only and never reflows the list.
 The accent is a shape cue as well as a colour cue, so the arrival reads
 without relying on colour perception alone. The focus and scroll behaviour on
-arrival is pinned above (reduced-motion-aware scrolling);
+arrival is pinned above (reduced-motion-aware scrolling).
+
+On arrival the targeted clause also flashes: `.clause-arrival-flash`
+(`src/app/globals.css`) runs a 1.6s animation from a 20% `--primary`
+`color-mix` wash back into the persistent row tint (no fill mode, so the
+tint remains when the animation ends). The flash timer is replaced when a
+`hashchange` retargets another anchor and cancelled on unmount, and
+`prefers-reduced-motion: reduce` disables the animation outright — the static
+accent then carries the arrival cue on its own.
+
 `policy-detail-tabs.test.tsx` additionally pins the accent on the deep-linked
-clause, the transparent track on the others, and the accent moving with
-hashchange.
+clause, the transparent track on the others, the accent moving with
+hashchange, the flash appearing on arrival and moving with hashchange, and
+the flash settling back into the persistent accent after its duration.
 
 ## Route error boundary
 

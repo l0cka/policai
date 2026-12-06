@@ -924,6 +924,22 @@
   animation: dropdown-in var(--dur-fast) var(--ease-out-quint) both;
 }
 
+.clause-arrival-flash {
+  animation: clause-arrival-flash 1.6s var(--ease-out-quint);
+}
+
+@keyframes clause-arrival-flash {
+  from {
+    background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clause-arrival-flash {
+    animation: none;
+  }
+}
+
 .container {
   width: 100%;
   /* One page width for every route, matching the header and register. */
