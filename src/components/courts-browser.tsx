@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, useMemo, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useSyncExternalStore, useMemo, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { CourtRequirementsList } from "./court-requirements-list";
 import { ExternalLink } from "lucide-react";
@@ -255,14 +255,21 @@ export function CourtsBrowser({
 	const needsDetails = expandedId !== null || search.trim() !== "";
 	const [details, setDetails] = useState<{ status: DetailsStatus; requirements: ShownCourtRequirement[] }>({ status: "idle", requirements: [] });
 	const detailsRequested = useRef(false);
-	useEffect(() => {
-		if (!needsDetails || detailsRequested.current) return;
+	const loadDetails = useCallback(() => {
 		detailsRequested.current = true;
+		setDetails({ status: "loading", requirements: [] });
 		fetch(COURT_REQUIREMENT_DETAILS_URL)
 			.then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
 			.then((body: { requirements: ShownCourtRequirement[] }) => setDetails({ status: "ready", requirements: body.requirements }))
-			.catch(() => setDetails({ status: "error", requirements: [] }));
-	}, [needsDetails]);
+			.catch(() => {
+				detailsRequested.current = false;
+				setDetails({ status: "error", requirements: [] });
+			});
+	}, []);
+	useEffect(() => {
+		if (!needsDetails || detailsRequested.current) return;
+		loadDetails();
+	}, [needsDetails, loadDetails]);
 
 	const practiceNotes: CourtNote[] = useMemo(() => {
 		return policies
@@ -566,9 +573,20 @@ export function CourtsBrowser({
 												)}
 												{noteRequirementCount > 0 && details.status !== "ready" ? (
 													<p className="text-xs text-muted-foreground" role="status">
-														{details.status === "error"
-															? "The verified requirements could not be loaded. They are on the full record."
-															: `Loading ${noteRequirementCount} verified requirements…`}
+														{details.status === "error" ? (
+															<>
+																The verified requirements could not be loaded. They are on the full record.{" "}
+																<button
+																	type="button"
+																	onClick={loadDetails}
+																	className="font-medium text-primary underline-offset-4 hover:underline"
+																>
+																	Try again
+																</button>
+															</>
+														) : (
+															`Loading ${noteRequirementCount} verified requirements…`
+														)}
 													</p>
 												) : (
 													<CourtRequirementsList title={note.title} requirements={detailsByPolicy.get(note.id) ?? []} />

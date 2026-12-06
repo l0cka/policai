@@ -245,6 +245,21 @@ describe('CourtsBrowser', () => {
     fireEvent.click(screen.getByRole('button', { name: /Guidelines for judicial officers/ }));
     expect(await screen.findByText(/could not be loaded/)).toBeInTheDocument();
   });
+  it('retries the requirement fetch from the error state and recovers the list', async () => {
+    let attempt = 0;
+    const fetchMock = vi.fn(async () => {
+      attempt += 1;
+      return attempt === 1 ? new Response('', { status: 500 }) : Response.json({ requirements: [requirements[0]] });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<CourtsBrowser policies={policies} requirements={requirements} />);
+    fireEvent.click(screen.getByRole('button', { name: /Guidelines for judicial officers/ }));
+    expect(await screen.findByText(/could not be loaded/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByText('Use generative AI to formulate reasons.')).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText(/could not be loaded/)).not.toBeInTheDocument();
+  });
   it('shows material exceptions beside the lead rule, outside the quotation', async () => {
     const detailed = { ...requirements[0], exceptions: ['Only with prior leave and confidentiality safeguards.'] };
     serveDetails([detailed]);
