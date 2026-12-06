@@ -6,7 +6,9 @@ WebMCP is a Web Machine Learning Community Group draft (not a W3C Standard or on
 
 ### Policai (`src/components/webmcp-tools.tsx`)
 
-When `document.modelContext` is available, `WebMcpTools` registers **six** read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`, `additionalProperties: false`), validating every input at the callback boundary and unregistering via `AbortController` on unmount:
+`WebMcpTools` is a root-layout island that keeps the tool definitions out of every page's shared JavaScript: it dynamically imports the registry (`src/components/webmcp-tool-registry.ts`) only after feature detection finds `document.modelContext`, so browsers without WebMCP never fetch or evaluate the tool code.
+
+When `document.modelContext` is available, the registry provides **six** read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`, `additionalProperties: false`), validating every input at the callback boundary and unregistering via `AbortController` on unmount:
 
 - `search_policies` → `GET /api/policies` (`search`, `jurisdiction`, `type`, `status`, `limit` 1–50 default 20)
 - `get_policy` → `GET /api/policies/{id}` (`id`)

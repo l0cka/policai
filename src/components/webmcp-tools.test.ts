@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   registerPolicaiWebMcpTools,
   type WebMcpModelContext,
-} from './webmcp-tools';
+} from './webmcp-tool-registry';
 
 describe('Policai WebMCP tools', () => {
   it('registers and executes the read-only public tools', async () => {
