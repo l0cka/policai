@@ -12,19 +12,6 @@ sources:
   - https://www.oaic.gov.au/news/blog/counting-down-to-the-childrens-code-what-we-heard%2C-and-what-changed
   - https://www.oaic.gov.au/privacy/privacy-registers/privacy-codes/childrens-online-privacy-code
   - https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553
-image:
-  src: "/images/articles/childrens-online-privacy-code-final-changes-2026/lead.jpg"
-  alt: "Close-up of two children on a couch holding a blue tablet between them, their faces partly hidden behind it, in denim and white clothing."
-  width: 2048
-  height: 1367
-  title: "A boy and a girl looking at the tablet"
-  creator: "Shixart1985"
-  creatorUrl: "https://commons.wikimedia.org/wiki/User:Shixart1985"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:A_boy_and_a_girl_looking_at_the_tablet.jpg"
-  licence: "CC-BY-2.0"
-  licenceUrl: "https://creativecommons.org/licenses/by/2.0/"
-  modifications: "resized"
-  licenceCheckedAt: "2026-12-06"
 ---
 
 Privacy Commissioner Carly Kind published a blog on 4 December 2026 setting out how consultation changed the Children's Online Privacy Code, which the OAIC says will be registered on 10 December 2026 ([OAIC blog](https://www.oaic.gov.au/news/blog/counting-down-to-the-childrens-code-what-we-heard%2C-and-what-changed)). The Code is required by the Privacy and Other Legislation Amendment Act 2024 ([record](/policies/federal-privacy-and-other-legislation-amendment-act-2024)). The OAIC's Code page, as read on 6 December 2026, does not yet carry the final text ([OAIC](https://www.oaic.gov.au/privacy/privacy-registers/privacy-codes/childrens-online-privacy-code)).
