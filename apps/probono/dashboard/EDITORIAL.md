@@ -75,6 +75,16 @@ its stream in words, so colour is never the only cue.
   and `smooth` otherwise. The button carries `data-print-hidden`, which the
   `@media print` block hides with the other chrome. `test/back-to-top.test.mjs`
   pins all of it.
+- **Route errors.** `app/error.tsx` catches unexpected render errors in every
+  segment and renders a branded recovery screen inside the shell, replacing the
+  framework default. It reuses the page-bar idiom, wraps the bar and intro in
+  `role="alert"` so the swap is announced, and moves focus to the heading on
+  mount. Two recovery paths: a `Try again` button calling Next's `reset` prop,
+  which re-renders the failed segment (search and filters survive because they
+  live in the address bar), and a `Return to the feed` link. The thrown value is
+  deliberately never rendered: server errors arrive genericised with a digest
+  and client messages can leak internals. `test/error-boundary.test.mjs` pins
+  the alert region, both recovery paths, the heading focus and the no-leak rule.
 - **Titles and canonicals.** Titles read "Page · Policai A2J". The site answers
   on a2j.policai.org and on probono.policai.org from before the rename, so each
   page sets a canonical; `alternates.canonical: './'` resolves against
