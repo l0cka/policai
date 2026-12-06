@@ -40,6 +40,7 @@ These rules apply to `apps/audit/**`. Root engineering and documentation convent
 ## Routes and APIs
 
 - **App Router pages:** `/`, `/demo`, `/pricing`, `/pack`, `/pack/sample`, `/packs/[token]`, `/login`, `/terms`, `/privacy`, `/disclaimer`, `/refunds`, `/workspaces`, `/workspaces/[assessmentId]`.
+- **Error surface:** `src/app/error.tsx` catches unexpected render errors in every segment and renders a branded recovery state (`role="alert"`, heading focus on mount, `retry` button, link home). The thrown value is never rendered: server errors arrive genericised and client messages can leak internals. `src/app/error.test.tsx` pins the alert region, both recovery paths, the retry call, heading focus, and the no-leak rule.
 - **Auth, beta, checkout & billing APIs:** `/api/auth/{request-link,verify,logout}`, `/api/beta/{unlock,lock}`, `/api/checkout/pack`, `/api/packs/[token]`, `/api/billing/{checkout,portal}`, `/api/webhooks/stripe`, `/api/internal/drift-sync`.
 - **Workspace APIs:** `/api/workspaces/{alerts,team,assessments,rules}`, `/api/workspaces/rules/[ruleId]`, `/api/workspaces/assessments/[assessmentId]`, and `/api/workspaces/assessments/[assessmentId]/{export,responses/[responseId],responses/bulk,responses/[responseId]/history,drift/[driftEventId]/acknowledge,reviews,reviews/[reviewId]/findings/[findingId],systems,systems/[systemId]}`.
 
