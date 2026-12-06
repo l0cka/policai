@@ -176,6 +176,29 @@ describe('Editorial register', () => {
     expect(recordLinks()).toHaveLength(5);
   });
 
+  it('corrects an out-of-range page in the address to the last page', () => {
+    window.history.replaceState({}, '', '/?page=999');
+    render(<PolicyBrowser {...props} policies={paginatedPolicies} />);
+    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
+    expect(new URLSearchParams(window.location.search).get('page')).toBe('3');
+  });
+
+  it('corrects a deep-linked page that an active filter narrows below', () => {
+    window.history.replaceState({}, '', '/?jurisdiction=federal&page=9');
+    render(<PolicyBrowser {...props} policies={paginatedPolicies} />);
+    expect(screen.getByText('Page 2 of 2')).toBeInTheDocument();
+    const params = new URLSearchParams(window.location.search);
+    expect(params.get('page')).toBe('2');
+    expect(params.get('jurisdiction')).toBe('federal');
+  });
+
+  it('drops the page parameter when no records match', () => {
+    window.history.replaceState({}, '', '/?q=affidavit&page=4');
+    render(<PolicyBrowser {...props} policies={paginatedPolicies} />);
+    expect(screen.getByRole('status')).toHaveTextContent('0 policies');
+    expect(new URLSearchParams(window.location.search).has('page')).toBe(false);
+  });
+
   it('filters the register from the jurisdiction disclosure in the bar', () => {
     render(<PolicyBrowser {...props} />);
     const filters = screen.getByRole('group', { name: 'Register filters' });

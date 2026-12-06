@@ -2,6 +2,7 @@
 
 import {
   useDeferredValue,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -16,7 +17,7 @@ import { FilterControls, type FilterGroup } from '@/components/filter-sidebar';
 import { PolicyPreview } from '@/components/policy-preview';
 import { PolicyTable } from '@/components/policy-table';
 import { LEGISLATIVE_STAGE_NAMES } from '@/lib/legislation/overview';
-import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, suggestFilterRelaxations, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
+import { REGISTER_PAGE_SIZE, registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, suggestFilterRelaxations, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
 import { getThemeLabel, type ThemeId } from '@/lib/themes';
 import { useDismissDetailsOnOutsideClick } from '@/hooks/use-dismiss-details-on-outside-click';
 import { useRegisterState } from '@/hooks/use-register-state';
@@ -125,6 +126,12 @@ export function PolicyBrowser({
   useDismissDetailsOnOutsideClick(filterMenusRef);
 
   const filteredPolicies = useMemo(() => selectRegisterPolicies(policies, deferredState), [policies, deferredState]);
+  const totalPages = Math.ceil(filteredPolicies.length / REGISTER_PAGE_SIZE);
+  useEffect(() => {
+    if (deferredState !== state) return;
+    const lastPage = Math.max(1, totalPages);
+    if (page > lastPage) updateState({ page: lastPage });
+  }, [state, deferredState, page, totalPages, updateState]);
   const relaxations = useMemo(() => {
     if (filteredPolicies.length > 0) return [];
     const activeFilters =

@@ -16,7 +16,8 @@ canonical records, approves detections, runs a collector or changes schema.
   default snapshot; the client restores the query during hydration.
 - `src/components/policy-browser.tsx` composes controls and supplies the selected
   rows, sort and page. Changing search, a filter or sort resets the page; changing
-  the responsive view does not.
+  the responsive view does not. A `page` in the address beyond the result range is
+  corrected to the last available page, and dropped when nothing matches.
 - `src/components/policy-table.tsx` renders the controlled result view. It no
   longer owns a second sort/page state or requires remounting to reset results.
 - `src/components/policy-indicators.tsx` owns shared source, status and
