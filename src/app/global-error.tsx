@@ -122,7 +122,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
     <html lang="en-AU" suppressHydrationWarning>
       <head>
         <title>{`Unexpected error · ${SITE_NAME}`}</title>
-        <script dangerouslySetInnerHTML={{ __html: recoveryStyles }} />
+        <style dangerouslySetInnerHTML={{ __html: recoveryStyles }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>

@@ -40,6 +40,22 @@ describe('GlobalError', () => {
     expect(screen.queryByText(/internal-db-7/)).toBeNull();
   });
 
+  it('ships the recovery CSS in a style element rather than a script', () => {
+    render(<GlobalError error={new Error('boom')} retry={vi.fn()} />, {
+      baseElement: document.body,
+    });
+
+    const style = Array.from(document.head.querySelectorAll('style')).find((el) =>
+      el.textContent?.includes('color-scheme: light dark'),
+    );
+    expect(style).toBeDefined();
+    expect(style?.textContent).toContain('.button-outline');
+    const scriptWithCss = Array.from(document.head.querySelectorAll('script')).find((script) =>
+      script.innerHTML.includes('color-scheme'),
+    );
+    expect(scriptWithCss).toBeUndefined();
+  });
+
   it('applies the saved theme before the page paints', () => {
     render(<GlobalError error={new Error('boom')} retry={vi.fn()} />, {
       baseElement: document.body,
