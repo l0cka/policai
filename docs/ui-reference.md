@@ -545,6 +545,17 @@ the chip computation and ordering, single-filter click recovery with the
 other filters intact, the empty-state-only fallback when no removal recovers
 anything, and the absence of chips with a single active filter.
 
+## Court requirements fetch retry
+
+The verified requirement text for an expanded `/courts` note loads on demand
+from `/courts/requirements.json` behind a one-shot guard, so the fetch runs at
+most once per page view. If that request fails (transient `500`, network
+error), the guard resets and the expanded panel's error message carries a
+**Try again** button that re-runs the fetch; on success the requirement list
+replaces the message. There is no automatic retry — retry happens only via the
+button or a fresh expand/search transition. `courts-browser.test.tsx` pins the
+failed-then-retry path.
+
 ## Clause search filter recovery
 
 On `/search`, a query combined with any facet can return zero clauses. The
