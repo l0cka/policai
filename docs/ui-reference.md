@@ -650,8 +650,19 @@ prop, which re-renders the failed segment — filters survive because the
 URL-state browsers read them from the address bar — and an outline `Button`
 linking back to the register. The thrown value is deliberately never rendered:
 server errors arrive genericised with a `digest`, and client messages can leak
-internals, so the page stays editorial. `global-error.tsx` is intentionally
-absent — root-layout failures are rare and that file renders its own document
-without the global styles, so it is a separate change. `src/app/error.test.tsx`
+internals, so the page stays editorial. `src/app/error.test.tsx`
 pins the alert region, both recovery paths, the retry call, the heading focus
 and the no-leak rule.
+
+Root-layout failures are rarer and escape the route boundary, so
+`src/app/global-error.tsx` catches them and replaces the entire document: it
+renders its own `<html>` and `<body>` because it does not receive the global
+styles. That makes it self-contained — a `recoveryStyles` block restates the
+design tokens it needs (`light-dark()` colours, the theme pins, and a
+`pointer: coarse` touch-target bump), the `themeInitScript` from
+`components/layout/theme-init` applies the saved `data-theme` before first
+paint, and the React `<title>` replaces the metadata export that this file
+cannot use. Recovery mirrors `error.tsx`: `role="alert"`, focus moved to the
+heading on mount, a native `button` calling `retry` and an outline link back to
+the register. `src/app/global-error.test.tsx` pins the alert region, both
+recovery paths, the heading focus, the no-leak rule, and the theme-init script.
