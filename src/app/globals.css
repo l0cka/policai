@@ -935,7 +935,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clause-arrival-flash {
+  .clause-arrival-flash,
+  .pulse-live::after,
+  .dropdown-in {
     animation: none;
   }
 }

@@ -120,6 +120,15 @@ variable names, so a real theme name there adds CSS to the build.
   clause deep links all read it, so no scroll path animates for a user who
   asked for reduced motion; `scroll.test.ts` pins both branches and each
   consumer suite pins its wiring.
+- **Reduced-motion animation guards:** the `prefers-reduced-motion: reduce`
+  block in `src/app/globals.css` disables every CSS animation the root
+  stylesheet declares: the clause-arrival flash (`.clause-arrival-flash`),
+  the infinite pulse on the healthy collection-health dot
+  (`.pulse-live::after`, which stays a static same-colour dot) and the header
+  dropdown entrance (`.dropdown-in`, which appears without the slide).
+  `globals-motion.test.ts` parses the stylesheet and fails on any
+  `animation:` declaration whose selector is missing from the guard block,
+  so new animations must be guarded when they land.
 - **Rule-finder view focus:** `/rule-finder` swaps the whole question wizard
   for the results view in place (last answer, "Skip to results" or a
   practitioner preset) and back ("Start again"), so the control that
