@@ -76,6 +76,7 @@ src/
 │   ├── feeds/                    # Per-jurisdiction and per-theme Atom + JSON Feed 1.1 routes
 │   ├── data/                     # Filtered public JSON projections (policies, developments, timeline, agencies, audit-catalog)
 │   ├── not-found.tsx             # Site 404 with onward links
+│   ├── error.tsx                 # Route error boundary with retry (see ui-reference.md)
 │   ├── agencies/                 # Temporary 307 to apsaitracker.app (owner's permission; force-dynamic
 │   │                             #   so no CDN caches it). To withdraw, restore notFound()
 │   ├── policies/[id]/            # Policy detail (server) + client tabs

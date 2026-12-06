@@ -636,3 +636,22 @@ arrival is pinned above (reduced-motion-aware scrolling);
 `policy-detail-tabs.test.tsx` additionally pins the accent on the deep-linked
 clause, the transparent track on the others, and the accent moving with
 hashchange.
+
+## Route error boundary
+
+`src/app/error.tsx` catches unexpected render errors in every route segment and
+renders a branded recovery page inside the root layout, replacing the default
+error screen for client-side failures. It reuses the `not-found.tsx` idiom
+(`page-eyebrow`, `page-title`, container and rule spacing), wraps the page in
+`role="alert"` so the content swap is announced, and moves focus to the heading
+on mount so keyboard users keep their place after the crashed subtree is
+removed. Two recovery paths: a primary `Button` calling Next's stable `retry`
+prop, which re-renders the failed segment — filters survive because the
+URL-state browsers read them from the address bar — and an outline `Button`
+linking back to the register. The thrown value is deliberately never rendered:
+server errors arrive genericised with a `digest`, and client messages can leak
+internals, so the page stays editorial. `global-error.tsx` is intentionally
+absent — root-layout failures are rare and that file renders its own document
+without the global styles, so it is a separate change. `src/app/error.test.tsx`
+pins the alert region, both recovery paths, the retry call, the heading focus
+and the no-leak rule.
