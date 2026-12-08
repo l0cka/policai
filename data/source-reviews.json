@@ -1,5 +1,274 @@
 [
   {
+    "id": "source-review-follow-federal-online-safety-amendment-digital-duty-of-care-bill-2026-faf29aaf6adea404",
+    "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+    "title": "Online Safety Amendment (Digital Duty of Care) Bill 2026",
+    "entryKind": "policy",
+    "targetPolicyId": "federal-online-safety-amendment-digital-duty-of-care-bill-2026",
+    "targetPolicyBaseRevisionHash": "2c8d13365dc8f27ff8859496b741394b38a221f2e764460114c27894f79abb29",
+    "status": "pending_review",
+    "discoveredAt": "2026-12-07T19:37:16.610Z",
+    "createdBy": "collector",
+    "notes": "Online Safety Amendment (Digital Duty of Care) Bill 2026: Senate Environment and Communications Legislation Committee reported on 20 November 2026; Passed the Senate on 25 November 2026; Assented on 2 December 2026. The page also shows \"Committee of the Whole debate\" on 24 November 2026, which has no lifecycle meaning yet; read the page. Detected by the follow watch track:federal-online-safety-amendment-digital-duty-of-care-bill-2026.",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 1,
+      "suggestedType": "legislation",
+      "suggestedJurisdiction": "federal",
+      "summary": "Online Safety Amendment (Digital Duty of Care) Bill 2026: Senate Environment and Communications Legislation Committee reported on 20 November 2026; Passed the Senate on 25 November 2026; Assented on 2 December 2026. The page also shows \"Committee of the Whole debate\" on 24 November 2026, which has no lifecycle meaning yet; read the page.",
+      "tags": [
+        "digital duty of care",
+        "online safety",
+        "generative AI",
+        "bill",
+        "Parliament"
+      ],
+      "agencies": [
+        "Parliament of Australia",
+        "Department of Infrastructure, Transport, Regional Development, Communications and the Arts"
+      ]
+    },
+    "sourceEvidence": {
+      "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+      "finalUrl": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+      "retrievedAt": "2026-12-07T19:37:30.774Z",
+      "contentType": "text/html",
+      "contentHash": "c9c5668ec46d6f8bbfe81225cda766ea5713cf9a4bf44d6acd5df98cb1d3f1f7",
+      "title": "Bill home page"
+    },
+    "proposedRecord": {
+      "id": "federal-online-safety-amendment-digital-duty-of-care-bill-2026",
+      "title": "Online Safety Amendment (Digital Duty of Care) Bill 2026",
+      "description": "Proposed federal bill. The House of Representatives agreed to the third reading on 28 October 2026, with amendments: the bill home page records that 15 government amendments and 8 crossbench amendments were agreed that day. It would place a digital duty of care on online services, including services that generate material using AI. It is not law. The Senate Environment and Communications Legislation Committee is still due to report on 20 November 2026.",
+      "jurisdiction": "federal",
+      "type": "legislation",
+      "status": "active",
+      "effectiveDate": "2026-10-15",
+      "dates": [
+        {
+          "type": "published",
+          "date": "2026-10-15",
+          "precision": "day",
+          "primary": true,
+          "source": {
+            "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+            "finalUrl": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+            "title": "Online Safety Amendment (Digital Duty of Care) Bill 2026",
+            "retrievedAt": "2026-11-05T02:11:55.127Z",
+            "contentType": "text/html",
+            "contentHash": "ce61339ed67cbb14bdd0fbd32ccfa39908ad71e52d276ca2ccdb37849ffd97a5",
+            "linkedDocuments": [],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2026-11-05T02:11:55.127Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Captured 5 Nov 2026 by Claude (agent) at Daniel Alkurdi's request through the collector's headless Chromium fetcher sending the Policai identity (APH answers plain HTTP with a WAF 403). HTML-only bill home page; text is the page body without navigation.",
+              "pageContentHash": "770d93c309dd7ad88d615fd8a63883ceb01cff6b554abf261e6f6a8d5e18df0f",
+              "characterCount": 5793
+            },
+            "reviewedDate": {
+              "date": "2026-10-15",
+              "precision": "day",
+              "reviewedAt": "2026-11-05T22:01:48.258Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "Rechecked 5 Nov 2026: the bill home page Progress table shows 'Introduced and read a first time 15 Oct 2026' in the House of Representatives. Unchanged from the verified record."
+            }
+          }
+        },
+        {
+          "type": "scheduled_review",
+          "date": "2026-11-20",
+          "precision": "day",
+          "source": {
+            "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+            "finalUrl": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+            "title": "Online Safety Amendment (Digital Duty of Care) Bill 2026 – Parliament of Australia",
+            "retrievedAt": "2026-10-22T05:57:12.034Z",
+            "contentType": "text/html",
+            "contentHash": "ee4cd1fa2283818ac255e27ec0cd8b39eec6667da7c614d7138b8b85be232612",
+            "linkedDocuments": [],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2026-10-22T05:57:12.034Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture of the APH bill home page for r7553 with the Policai collector identity; APH refuses plain HTTP clients. Staged by Claude (agent) for Daniel Alkurdi as a re-verification of the hidden draft.",
+              "pageContentHash": "3bd30c6d8e60fe4dbda1daf776c976b0bab1990120cea1c801fc3cfbf3b272bf",
+              "characterCount": 4768
+            },
+            "reviewedDate": {
+              "date": "2026-11-20",
+              "precision": "day",
+              "reviewedAt": "2026-10-22T05:57:12.064Z",
+              "reviewedBy": "Claude (agent)",
+              "notes": "The captured bill home page notes \"Referred to Committee (15/10/2026): Senate Environment and Communications Legislation Committee; Report due 20/11/2026\"."
+            }
+          }
+        }
+      ],
+      "agencies": [
+        "Parliament of Australia",
+        "Department of Infrastructure, Transport, Regional Development, Communications and the Arts"
+      ],
+      "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+      "content": "The Online Safety Amendment (Digital Duty of Care) Bill 2026 was introduced and read a first time in the House of Representatives on 15 October 2026, and the second reading was moved that day. On 28 October 2026 the bill home page records that the second reading was agreed, that consideration in detail agreed 15 government amendments and 8 crossbench amendments, and that the third reading was agreed. Status remains proposed: the register has no separate before-Parliament status, and the bill is not an Act. The same page's Status field still reads \"Before Reps\" and it shows no Senate progress table. The page records referral on 15 October 2026 to the Senate Environment and Communications Legislation Committee, with a report due on 20 November 2026. That reporting date is stored as scheduled_review because the register has no committee-report date type. It is the committee's reporting date, not a statutory review of an Act. Divisions listed on the bill home page for 28 October 2026 include the question that the amendments moved by Ms Chaney be agreed to. The sheet linked from that page (Kate Chaney MP) proposes inserting paragraph 25E(1)(da), \"material or conduct that simulates emotional intimacy and encourages or fosters a child's dependence on it in place of human relationships\". The third-reading PDF was not readable in this capture, so that sentence is the circulated sheet, not a quotation from the text as agreed. As described in the approved 11–17 October 2026 signal, the bill covers services that generate material using AI (s 25B(1)(h)), requires yearly risk assessments, and in Schedule 3 would repeal the online-safety industry codes and standards 12 months after Royal Assent. Those codes remain in force on esafety-genai-industry-codes. An exposure draft was released for targeted consultation on 8 September 2026 (Minister for Communications). The Minister announced introduction on 15 October 2026. The department has a page on the digital duty of care.",
+      "aiSummary": "Proposed Online Safety Amendment (Digital Duty of Care) Bill 2026. The House agreed to the third reading on 28 October 2026, with amendments. It is not law. The Senate Environment and Communications Legislation Committee is still due to report on 20 November 2026.",
+      "tags": [
+        "digital duty of care",
+        "online safety",
+        "generative AI",
+        "bill",
+        "Parliament"
+      ],
+      "themes": [
+        "online-safety",
+        "generative-ai",
+        "risk-assurance",
+        "ai-governance"
+      ],
+      "createdAt": "2026-10-17T09:00:00.000Z",
+      "updatedAt": "2026-12-07T19:37:16.610Z",
+      "legislative": {
+        "kind": "bill",
+        "ref": {
+          "register": "aph",
+          "billId": "r7553"
+        },
+        "origin": "government",
+        "events": [
+          {
+            "date": "2026-10-15",
+            "precision": "day",
+            "event": {
+              "kind": "introduced",
+              "chamber": "lower"
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-10-15",
+            "precision": "day",
+            "event": {
+              "kind": "referred",
+              "committee": "Senate Environment and Communications Legislation Committee",
+              "inquiryUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/DigitalDutyofCare48P",
+              "reportDue": "2026-11-20"
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-10-28",
+            "precision": "day",
+            "event": {
+              "kind": "passed",
+              "chamber": "lower",
+              "withAmendments": true
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-11-20",
+            "precision": "day",
+            "event": {
+              "kind": "reported",
+              "committee": "Senate Environment and Communications Legislation Committee",
+              "reportUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/DigitalDutyofCare48P"
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-11-25",
+            "precision": "day",
+            "event": {
+              "kind": "passed",
+              "chamber": "upper",
+              "withAmendments": true
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          },
+          {
+            "date": "2026-12-02",
+            "precision": "day",
+            "event": {
+              "kind": "assented",
+              "actCitation": "Act No. 117 of 2026"
+            },
+            "source": {
+              "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+              "title": "Bill home page"
+            }
+          }
+        ]
+      }
+    },
+    "legislativeUpdate": {
+      "added": [
+        {
+          "date": "2026-11-20",
+          "precision": "day",
+          "event": {
+            "kind": "reported",
+            "committee": "Senate Environment and Communications Legislation Committee",
+            "reportUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/DigitalDutyofCare48P"
+          },
+          "source": {
+            "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+            "title": "Bill home page"
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "precision": "day",
+          "event": {
+            "kind": "passed",
+            "chamber": "upper",
+            "withAmendments": true
+          },
+          "source": {
+            "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+            "title": "Bill home page"
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "precision": "day",
+          "event": {
+            "kind": "assented",
+            "actCitation": "Act No. 117 of 2026"
+          },
+          "source": {
+            "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
+            "title": "Bill home page"
+          }
+        }
+      ],
+      "unrecognised": [
+        {
+          "chamber": "upper",
+          "stage": "Committee of the Whole debate",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    "updatedAt": "2026-12-07T19:37:16.610Z"
+  },
+  {
     "id": "source-review-follow-nsw-electoral-legislation-amendment-elections-act-2026-fe11bb4d93efa340",
     "sourceUrl": "https://www.parliament.nsw.gov.au/parliamentary-business/bills/bill-details?billId=18875",
     "title": "Electoral Legislation Amendment (Elections) Act 2026",
