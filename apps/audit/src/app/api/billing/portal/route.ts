@@ -1,13 +1,23 @@
 import { NextResponse } from 'next/server';
-import { errorResponse, isJsonRequest } from '@/lib/api';
+import { assertSameOrigin, errorResponse, isJsonRequest } from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { createBillingPortalSession } from '@/lib/billing';
+import { allowCheckoutRequest } from '@/lib/rate-limit';
 import { getCurrentSession } from '@/lib/session';
 
 export async function POST(request: Request) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'owner');
+
+    if (!(await allowCheckoutRequest(request, 'billing-portal', [`org:${session.activeOrg.id}`]))) {
+      return NextResponse.json(
+        { error: 'Too many billing portal requests. Wait a moment, then try again.' },
+        { status: 429, headers: { 'Retry-After': '60' } },
+      );
+    }
 
     const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
     if (!secretKey) {

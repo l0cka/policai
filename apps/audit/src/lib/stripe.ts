@@ -1,7 +1,14 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { PackScopeParams } from './catalog';
+import { ValidationError } from './errors';
 import { CHECKOUT_TERMS_MESSAGE } from './legal';
 import { PACK_PRODUCTS } from './pricing';
+
+export const STRIPE_CHECKOUT_SESSION_ID_RE = /^cs_(live|test)_[A-Za-z0-9]+$/;
+
+export function isValidCheckoutSessionId(sessionId: string): boolean {
+  return STRIPE_CHECKOUT_SESSION_ID_RE.test(sessionId);
+}
 
 export interface CreatePackCheckoutInput {
   secretKey: string;
@@ -30,6 +37,9 @@ export async function retrieveCheckoutSession(
   secretKey: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<RetrievedCheckoutSession> {
+  if (!isValidCheckoutSessionId(sessionId)) {
+    throw new ValidationError('Invalid checkout session identifier.');
+  }
   const response = await fetchImpl(
     `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
     {
@@ -42,7 +52,8 @@ export async function retrieveCheckoutSession(
   );
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
-    throw new Error(`Stripe session retrieval error (${response.status}): ${detail}`);
+    console.error(`Stripe session retrieval error (${response.status}): ${detail}`);
+    throw new Error('Unable to verify your checkout session with Stripe right now.');
   }
   const payload = (await response.json()) as {
     id?: string;
@@ -127,7 +138,8 @@ export async function createPackCheckoutSession(
 
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
-    throw new Error(`Stripe Checkout error (${response.status}): ${detail}`);
+    console.error(`Stripe Checkout error (${response.status}): ${detail}`);
+    throw new Error('Unable to start Stripe Checkout right now.');
   }
 
   const payload = (await response.json()) as { id?: string; url?: string };

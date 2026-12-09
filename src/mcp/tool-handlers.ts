@@ -1,4 +1,5 @@
-import { formatProposalCode } from "@/lib/approval-subject";
+import { createHash } from 'node:crypto';
+import { formatProposalCode, parseApprovalSubject } from "@/lib/approval-subject";
 import {
 	analyseSourceUrl,
 	auditMcpTool,
@@ -194,13 +195,23 @@ export async function handleReviewCourtRequirement(input: {
   notes?: string;
   revision?: CourtRequirementRevision;
 }) {
-  return audited('review_court_requirement', {}, () => {
-    const reviewer = input.reviewer?.trim();
-    if (!reviewer) throw new Error('A human reviewer identity is required');
+  return audited('review_court_requirement', {}, async () => {
+    const id = input.id.trim();
     const notes = input.notes?.trim();
     if (!notes) throw new Error('Review notes are required');
+    const subject = approvalSubject({
+      kind: 'court-requirement',
+      id,
+      actionHash: hashActionPayload({
+        id,
+        decision: input.decision,
+        notes,
+        revision: input.revision ?? null,
+      }),
+    });
+    const reviewer = await resolveVerifiedEditorialReviewer(subject, input.reviewer);
     return reviewCourtRequirement({
-      id: input.id,
+      id,
       decision: input.decision,
       reviewer,
       notes,
@@ -370,21 +381,70 @@ export async function handleRecordManualSourceReview(input: {
   notes?: string;
   evidence?: Omit<SourceEvidence, 'url'>;
 }) {
-  return audited('record_manual_source_review', {}, () => {
-    const reviewer = input.reviewer?.trim();
-    if (!reviewer) {
-      throw new Error(
-        'Manual source review requires the human reviewer identity',
-      );
-    }
+  return audited('record_manual_source_review', {}, async () => {
+    const sourceId = input.sourceId.trim();
+    const subject = approvalSubject({
+      kind: 'manual-source-review',
+      id: sourceId,
+      actionHash: hashActionPayload({
+        sourceId,
+        status: input.status,
+        notes: input.notes?.trim() ?? '',
+        evidence: input.evidence ?? null,
+      }),
+    });
+    const reviewer = await resolveVerifiedEditorialReviewer(subject, input.reviewer);
     return recordManualSourceReview({
-      sourceId: input.sourceId,
+      sourceId,
       status: input.status,
       actor: reviewer,
       notes: input.notes,
       ...(input.evidence ? { evidence: input.evidence } : {}),
     });
   });
+}
+
+function canonicalValue(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => canonicalValue(item));
+  }
+  if (value !== null && typeof value === 'object') {
+    const sorted: Record<string, unknown> = {};
+    for (const key of Object.keys(value as Record<string, unknown>).sort()) {
+      const entry = (value as Record<string, unknown>)[key];
+      if (entry !== undefined) {
+        sorted[key] = canonicalValue(entry);
+      }
+    }
+    return sorted;
+  }
+  return value;
+}
+
+function hashActionPayload(payload: unknown): string {
+  return createHash('sha256').update(JSON.stringify(canonicalValue(payload))).digest('hex');
+}
+
+async function resolveVerifiedEditorialReviewer(
+  subject: string,
+  fallbackReviewer?: string,
+): Promise<string> {
+  if (!parseApprovalSubject(subject)) {
+    throw new Error('Invalid editorial record identifier for approval subject');
+  }
+  const passkeys = await readEditorPasskeys();
+  if (passkeys.length > 0) {
+    const approval = await fetchEditorApproval(subject);
+    if (!approval) {
+      throw new Error(
+        `The editor has not approved this action with their passkey. Send them ${approvalPageUrl(subject)}`,
+      );
+    }
+    const verified = await verifyEditorApproval(approval, passkeys, subject);
+    if (!verified.ok) throw new Error(verified.error);
+    return verified.passkey.reviewer;
+  }
+  return requireSignalReviewer(fallbackReviewer);
 }
 
 function requireSignalReviewer(reviewer?: string) {
@@ -400,19 +460,24 @@ function requireSignalReviewer(reviewer?: string) {
   return name;
 }
 
-/**
- * Stamp a public register record verified after Daniel names that id in
- * Policai Signal. Requires the admin token and an allowlisted reviewer.
- */
 export async function handleVerifyRegisterRecord(input: {
   policyId: string;
   reviewer?: string;
   notes?: string;
 }) {
-  return audited('verify_register_record', {}, () => {
-    const reviewer = requireSignalReviewer(input.reviewer);
+  return audited('verify_register_record', {}, async () => {
+    const policyId = input.policyId.trim();
+    const subject = approvalSubject({
+      kind: 'verify-register',
+      id: policyId,
+      actionHash: hashActionPayload({
+        policyId,
+        notes: input.notes?.trim() ?? '',
+      }),
+    });
+    const reviewer = await resolveVerifiedEditorialReviewer(subject, input.reviewer);
     return verifyRegisterRecord({
-      policyId: input.policyId,
+      policyId,
       actor: reviewer,
       notes: input.notes,
     });

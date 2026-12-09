@@ -7,6 +7,7 @@ export interface RateLimitBinding {
 
 interface CloudflareEnv {
   RATE_LIMIT_AUTH?: RateLimitBinding;
+  RATE_LIMIT_CHECKOUT?: RateLimitBinding;
 }
 
 function readAuthLimiter(): RateLimitBinding | null {
@@ -14,6 +15,14 @@ function readAuthLimiter(): RateLimitBinding | null {
   if (!onWorkers) return null;
   const binding = (getCloudflareContext().env as CloudflareEnv).RATE_LIMIT_AUTH;
   if (!binding) throw new Error('RATE_LIMIT_AUTH binding is missing on Workers.');
+  return binding;
+}
+
+function readCheckoutLimiter(): RateLimitBinding | null {
+  const onWorkers = typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
+  if (!onWorkers) return null;
+  const binding = (getCloudflareContext().env as CloudflareEnv).RATE_LIMIT_CHECKOUT;
+  if (!binding) throw new Error('RATE_LIMIT_CHECKOUT binding is missing on Workers.');
   return binding;
 }
 
@@ -42,6 +51,21 @@ export async function allowSignInRequest(
   const keys = [`email:${normalisedEmail}`];
   const ip = request.headers.get('cf-connecting-ip')?.trim();
   if (ip) keys.push(clientKey(ip));
+  const results = await Promise.all(keys.map((key) => limiter.limit({ key })));
+  return results.every((result) => result.success);
+}
+
+export async function allowCheckoutRequest(
+  headersOrRequest: Request | Headers,
+  scope: string,
+  extraKeys: readonly string[] = [],
+  limiter: RateLimitBinding | null = readCheckoutLimiter(),
+): Promise<boolean> {
+  if (!limiter) return true;
+  const headers = headersOrRequest instanceof Request ? headersOrRequest.headers : headersOrRequest;
+  const keys = extraKeys.map((extra) => `checkout:${scope}:${extra}`);
+  const ip = headers.get('cf-connecting-ip')?.trim();
+  keys.push(ip ? `checkout:${scope}:${clientKey(ip)}` : `checkout:${scope}:anon`);
   const results = await Promise.all(keys.map((key) => limiter.limit({ key })));
   return results.every((result) => result.success);
 }

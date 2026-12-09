@@ -37,7 +37,7 @@ concurrency:
 jobs:
   open:
     name: open PR
-    runs-on: [self-hosted, linux, argus]
+    runs-on: ubuntu-latest
 
     steps:
       # Without the secret, github-script stops with "Input required and not

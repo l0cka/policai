@@ -6,7 +6,7 @@ import {
   parseCreateAiSystemInput,
 } from '@/lib/ai-systems-store';
 import { computeSystemDriftImpacts, summarizeAiSystems } from '@/lib/ai-systems-types';
-import { errorResponse, readJsonBody } from '@/lib/api';
+import { assertSameOrigin, errorResponse, readJsonBody } from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import type { AuditCatalog } from '@/lib/catalog';
 import { withDb, withDbTransaction } from '@/lib/db';
@@ -147,6 +147,8 @@ export async function POST(
   context: { params: Promise<{ assessmentId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
+
     const session = await getCurrentSession();
     assertOrgRole(session, 'contributor');
 

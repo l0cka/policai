@@ -267,6 +267,8 @@ describe('review-engine', () => {
     for (const q of queries) {
       expect(q.length).toBeLessThanOrEqual(300);
       expect(q.length).toBeGreaterThan(10);
+      expect(q).not.toContain('Automated credit underwriting models require');
+      expect(q).not.toContain('Vendor procurement questionnaires must disclose');
     }
   });
 

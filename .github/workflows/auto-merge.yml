@@ -28,7 +28,7 @@ jobs:
   arm:
     name: arm auto-merge
     if: ${{ github.event.pull_request.user.login == 'l0cka-bot' && github.event.pull_request.head.repo.full_name == github.repository }}
-    runs-on: [self-hosted, linux, argus]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Enable or disable auto-merge

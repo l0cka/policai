@@ -1,14 +1,24 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SessionContext } from '@/lib/auth';
 import type { DbQuery } from '@/lib/db';
+import type { RateLimitBinding } from '@/lib/rate-limit';
 
 const db = vi.hoisted(() => ({
   run: null as null | ((fn: (query: DbQuery) => unknown) => unknown),
+  checkoutLimiter: null as RateLimitBinding | null,
 }));
 
 vi.mock('@/lib/db', () => ({
   withDb: (fn: (query: DbQuery) => unknown) => db.run!(fn),
   withDbTransaction: (fn: (query: DbQuery) => unknown) => db.run!(fn),
+}));
+
+vi.mock('@opennextjs/cloudflare', () => ({
+  getCloudflareContext: () => ({
+    env: {
+      RATE_LIMIT_CHECKOUT: db.checkoutLimiter ?? undefined,
+    },
+  }),
 }));
 
 vi.mock('@/lib/session', () => {
@@ -17,7 +27,7 @@ vi.mock('@/lib/session', () => {
     name: 'Harbour Legal',
     slug: 'harbour-legal',
     abn: null,
-    stripeCustomerId: null,
+    stripeCustomerId: 'cus_test_1',
     stripeSubscriptionId: null,
     plan: 'team',
     planStatus: 'active',
@@ -43,10 +53,19 @@ const REVIEW = '77777777-7777-4777-8777-777777777777';
 const FINDING = '88888888-8888-4888-8888-888888888888';
 const SYSTEM = '99999999-9999-4999-8999-999999999999';
 
-function jsonRequest(path: string, body: string, method = 'POST') {
+function jsonRequest(
+  path: string,
+  body: string,
+  method = 'POST',
+  extraHeaders: Record<string, string> = {},
+) {
   return new Request(`https://audit.policai.org${path}`, {
     method,
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      origin: 'https://audit.policai.org',
+      ...extraHeaders,
+    },
     body,
   });
 }
@@ -138,6 +157,8 @@ describe('API error handling', () => {
 
   beforeEach(() => {
     process.env.STRIPE_SECRET_KEY = 'sk_test_example';
+    process.env.AUDIT_APP_ORIGIN = 'https://audit.policai.org';
+    db.checkoutLimiter = null;
     db.run = () => {
       throw new Error('database must not be reached');
     };
@@ -146,6 +167,7 @@ describe('API error handling', () => {
 
   afterEach(() => {
     consoleError.mockRestore();
+    vi.unstubAllGlobals();
   });
 
   it('answers malformed JSON with 400 on every JSON route without touching the database', async () => {
@@ -195,5 +217,150 @@ describe('API error handling', () => {
     );
     expect(archived.status).toBe(409);
     expect((await archived.json()).error).toMatch(/archived and read-only/);
+  });
+
+  it('rejects cross-origin and sibling-site mutations on cookie-authenticated routes with 403', async () => {
+    const logout = await import('./auth/logout/route');
+    const billingCheckout = await import('./billing/checkout/route');
+    const billingPortal = await import('./billing/portal/route');
+    const workspaces = await import('./workspaces/route');
+    const team = await import('./workspaces/team/route');
+    const alerts = await import('./workspaces/alerts/route');
+    const assessments = await import('./workspaces/assessments/route');
+    const systems = await import('./workspaces/assessments/[assessmentId]/systems/route');
+    const system = await import('./workspaces/assessments/[assessmentId]/systems/[systemId]/route');
+
+    const badHeadersList: Record<string, string>[] = [
+      { 'content-type': 'application/json', origin: 'https://policai.org' },
+      { 'content-type': 'application/json', origin: 'https://evil.example' },
+      {
+        'content-type': 'application/json',
+        origin: 'https://audit.policai.org',
+        'sec-fetch-site': 'same-site',
+      },
+      { 'content-type': 'application/json' },
+    ];
+
+    for (const headers of badHeadersList) {
+      const calls = [
+        logout.POST(new Request('https://audit.policai.org/api/auth/logout', { method: 'POST', headers })),
+        billingCheckout.POST(
+          new Request('https://audit.policai.org/api/billing/checkout', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ plan: 'team', interval: 'month' }),
+          }),
+        ),
+        billingPortal.POST(
+          new Request('https://audit.policai.org/api/billing/portal', { method: 'POST', headers }),
+        ),
+        workspaces.DELETE(
+          new Request('https://audit.policai.org/api/workspaces', {
+            method: 'DELETE',
+            headers,
+            body: JSON.stringify({ confirmName: 'Harbour Legal' }),
+          }),
+        ),
+        team.POST(
+          new Request('https://audit.policai.org/api/workspaces/team', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ email: 'a@b.example', role: 'viewer' }),
+          }),
+        ),
+        alerts.POST(
+          new Request('https://audit.policai.org/api/workspaces/alerts', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({}),
+          }),
+        ),
+        assessments.POST(
+          new Request('https://audit.policai.org/api/workspaces/assessments', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ title: 'Test Assessment' }),
+          }),
+        ),
+        systems.POST(
+          new Request(
+            `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT}/systems`,
+            {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({ name: 'Test AI', vendor: 'V', modelOrPlatform: 'M' }),
+            },
+          ),
+          params({ assessmentId: ASSESSMENT }),
+        ),
+        system.PATCH(
+          new Request(
+            `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT}/systems/${SYSTEM}`,
+            {
+              method: 'PATCH',
+              headers,
+              body: JSON.stringify({ deploymentStatus: 'retired' }),
+            },
+          ),
+          params({ assessmentId: ASSESSMENT, systemId: SYSTEM }),
+        ),
+        system.DELETE(
+          new Request(
+            `https://audit.policai.org/api/workspaces/assessments/${ASSESSMENT}/systems/${SYSTEM}`,
+            {
+              method: 'DELETE',
+              headers,
+            },
+          ),
+          params({ assessmentId: ASSESSMENT, systemId: SYSTEM }),
+        ),
+      ];
+      for (const res of await Promise.all(calls)) {
+        expect(res.status).toBe(403);
+      }
+    }
+  });
+
+  it('enforces RATE_LIMIT_CHECKOUT on pack checkout, billing checkout, and billing portal', async () => {
+    vi.stubGlobal('navigator', { userAgent: 'Cloudflare-Workers' });
+    db.checkoutLimiter = {
+      async limit() {
+        return { success: false };
+      },
+    };
+
+    const packCheckout = await import('./checkout/pack/route');
+    const billingCheckout = await import('./billing/checkout/route');
+    const billingPortal = await import('./billing/portal/route');
+
+    const responses = await Promise.all([
+      packCheckout.POST(
+        jsonRequest('/api/checkout/pack', JSON.stringify({ email: 'buyer@firm.com.au' }), 'POST', {
+          'cf-connecting-ip': '203.0.113.10',
+        }),
+      ),
+      billingCheckout.POST(
+        jsonRequest(
+          '/api/billing/checkout',
+          JSON.stringify({ plan: 'team', interval: 'month' }),
+          'POST',
+          { 'cf-connecting-ip': '203.0.113.10' },
+        ),
+      ),
+      billingPortal.POST(
+        new Request('https://audit.policai.org/api/billing/portal', {
+          method: 'POST',
+          headers: {
+            origin: 'https://audit.policai.org',
+            'cf-connecting-ip': '203.0.113.10',
+          },
+        }),
+      ),
+    ]);
+
+    for (const res of responses) {
+      expect(res.status).toBe(429);
+      expect(res.headers.get('Retry-After')).toBe('60');
+    }
   });
 });

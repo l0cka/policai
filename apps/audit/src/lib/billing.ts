@@ -11,6 +11,30 @@ import type { CheckoutSessionResult } from './stripe';
 export type PaidSubscriptionPlan = 'practitioner' | 'team';
 export type BillingInterval = 'month' | 'year';
 
+export const ENTITLED_STATUSES: ReadonlySet<string> = new Set(['active', 'trialing']);
+
+export function hasPaidEntitlement(org: {
+  plan: SubscriptionPlan;
+  planStatus?: string | null;
+}): boolean {
+  return org.plan !== 'free' && ENTITLED_STATUSES.has((org.planStatus ?? '').toLowerCase());
+}
+
+export function effectiveSubscriptionPlan(org: {
+  plan: SubscriptionPlan;
+  planStatus?: string | null;
+}): SubscriptionPlan {
+  return hasPaidEntitlement(org) ? org.plan : 'free';
+}
+
+export function effectiveSeatLimit(org: {
+  plan: SubscriptionPlan;
+  planStatus?: string | null;
+  seatLimit: number;
+}): number {
+  return hasPaidEntitlement(org) ? org.seatLimit : SUBSCRIPTION_PLANS.free.seatLimit;
+}
+
 export function isPaidSubscriptionPlan(value: unknown): value is PaidSubscriptionPlan {
   return value === 'practitioner' || value === 'team';
 }
@@ -86,7 +110,8 @@ export async function createSubscriptionCheckoutSession(input: {
 
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
-    throw new Error(`Stripe subscription checkout error (${response.status}): ${detail}`);
+    console.error(`Stripe subscription checkout error (${response.status}): ${detail}`);
+    throw new Error('Unable to start Stripe subscription checkout right now.');
   }
 
   const payload = (await response.json()) as { id?: string; url?: string };
@@ -118,7 +143,8 @@ export async function createBillingPortalSession(input: {
 
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
-    throw new Error(`Stripe billing portal error (${response.status}): ${detail}`);
+    console.error(`Stripe billing portal error (${response.status}): ${detail}`);
+    throw new Error('Unable to open the Stripe billing portal right now.');
   }
 
   const payload = (await response.json()) as { url?: string };
@@ -184,7 +210,8 @@ export async function createPackCreditPromoCode(input: {
   });
   if (!couponRes.ok) {
     const detail = await couponRes.text().catch(() => '');
-    throw new Error(`Stripe coupon error (${couponRes.status}): ${detail}`);
+    console.error(`Stripe coupon error (${couponRes.status}): ${detail}`);
+    throw new Error('Unable to create Stripe pack credit coupon right now.');
   }
   const coupon = (await couponRes.json()) as { id?: string };
   if (!coupon.id) throw new Error('Stripe coupon missing id');
@@ -205,7 +232,8 @@ export async function createPackCreditPromoCode(input: {
   });
   if (!promoRes.ok) {
     const detail = await promoRes.text().catch(() => '');
-    throw new Error(`Stripe promotion code error (${promoRes.status}): ${detail}`);
+    console.error(`Stripe promotion code error (${promoRes.status}): ${detail}`);
+    throw new Error('Unable to create Stripe pack credit promotion code right now.');
   }
   const promo = (await promoRes.json()) as { code?: string };
   if (!promo.code) throw new Error('Stripe promotion code missing code');
@@ -404,6 +432,9 @@ export async function applySubscriptionWebhookEvent(
   const metadata = (obj.metadata ?? {}) as Record<string, unknown>;
 
   if (event.type === 'checkout.session.completed' && obj.mode === 'subscription') {
+    if (obj.payment_status !== 'paid' && obj.payment_status !== 'no_payment_required') {
+      return { applied: false, orgId: null };
+    }
     const orgId = typeof metadata.org_id === 'string' ? metadata.org_id : null;
     if (!orgId) return { applied: false, orgId: null };
     const plan: SubscriptionPlan = isSubscriptionPlan(metadata.plan)
@@ -439,17 +470,18 @@ export async function applySubscriptionWebhookEvent(
     const rawStatus = typeof obj.status === 'string' ? obj.status : 'canceled';
     const isDeleted =
       event.type === 'customer.subscription.deleted' || rawStatus === 'canceled';
+    const isEntitled = !isDeleted && ENTITLED_STATUSES.has(rawStatus);
     const planFromMeta: SubscriptionPlan = isSubscriptionPlan(metadata.plan)
       ? metadata.plan
       : 'practitioner';
-    const nextPlan: SubscriptionPlan = isDeleted ? 'free' : planFromMeta;
+    const nextPlan: SubscriptionPlan = isEntitled ? planFromMeta : 'free';
     const nextStatus = isDeleted ? 'canceled' : rawStatus;
     const nextSeatLimit = SUBSCRIPTION_PLANS[nextPlan].seatLimit;
-    const nextInterval = isDeleted
-      ? null
-      : isBillingInterval(metadata.billing_interval)
+    const nextInterval = isEntitled
+      ? isBillingInterval(metadata.billing_interval)
         ? metadata.billing_interval
-        : null;
+        : null
+      : null;
 
     const orgIdFromMeta = typeof metadata.org_id === 'string' ? metadata.org_id : null;
     const updated = await query<{ id: string }>(

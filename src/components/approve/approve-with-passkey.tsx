@@ -21,8 +21,18 @@ async function challengeFor(subject: string): Promise<string> {
 }
 
 function describe(subject: ApprovalSubject) {
-  if (subject.kind === 'source-review')
+  if (subject.kind === 'source-review') {
     return { what: 'Publish source review', id: subject.id, code: formatProposalCode(subject.proposalHash) };
+  }
+  if (subject.kind === 'verify-register') {
+    return { what: 'Verify register record', id: subject.id, code: formatProposalCode(subject.actionHash) };
+  }
+  if (subject.kind === 'court-requirement') {
+    return { what: 'Review court requirement', id: subject.id, code: formatProposalCode(subject.actionHash) };
+  }
+  if (subject.kind === 'manual-source-review') {
+    return { what: 'Record manual source review', id: subject.id, code: formatProposalCode(subject.actionHash) };
+  }
   return {
     what: subject.kind === 'reconfirm' ? 'Re-confirm register batch' : 'Publish source review batch',
     id: subject.batchId,

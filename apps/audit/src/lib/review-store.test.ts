@@ -389,6 +389,99 @@ describe('review-store archived protection, review persistence, and gap routing'
     expect(writes).toEqual([]);
   });
 
+  it('rejects contributor routing when the linked obligation is in drift_review_required or auditor-attested', async () => {
+    for (const protectedStatus of [
+      'drift_review_required',
+      'evidence_recorded',
+      'not_applicable_documented',
+    ] as const) {
+      const writes: string[] = [];
+      const query = (async (sql: string) => {
+        if (/^\s*(INSERT|UPDATE|DELETE)/.test(sql)) {
+          writes.push(sql);
+        }
+        if (sql.includes('FROM document_review_findings f')) {
+          return {
+            rows: [
+              {
+                id: FINDING_ID,
+                org_id: ORG,
+                review_id: REVIEW_ID,
+                assessment_id: ASSESSMENT,
+                severity: 'attention_required',
+                disposition: 'open',
+                disposition_note: '',
+                source_kind: 'obligation',
+                title: SAMPLE_FINDING.title,
+                rationale: SAMPLE_FINDING.rationale,
+                matched_excerpt: SAMPLE_FINDING.matchedExcerpt,
+                paragraph_number: 1,
+                policy_id: SAMPLE_FINDING.policyId,
+                policy_title: SAMPLE_FINDING.policyTitle,
+                obligation_id: SAMPLE_FINDING.obligationId,
+                custom_rule_id: null,
+                source_quote: SAMPLE_FINDING.sourceQuote,
+                source_locator: SAMPLE_FINDING.sourceLocator,
+                source_url: SAMPLE_FINDING.sourceUrl,
+                source_content_hash: SAMPLE_FINDING.sourceContentHash,
+                suggested_action: SAMPLE_FINDING.suggestedAction,
+                linked_response_id: null,
+                updated_by: null,
+                created_at: '2026-12-04T01:00:00.000Z',
+                updated_at: '2026-12-04T01:00:00.000Z',
+                assessment_status: 'active',
+                document_name: 'draft.md',
+              },
+            ],
+            rowCount: 1,
+          };
+        }
+        if (sql.includes('FROM obligation_responses r')) {
+          return {
+            rows: [
+              {
+                id: RESPONSE_ID,
+                org_id: ORG,
+                assessment_id: ASSESSMENT,
+                policy_id: SAMPLE_FINDING.policyId,
+                obligation_id: SAMPLE_FINDING.obligationId,
+                readiness_status: protectedStatus,
+                control_ref: 'AI-01',
+                priority: 'medium',
+                remediation_plan: '',
+                owner_name: 'GC',
+                control_notes: '',
+                evidence_links: [],
+                due_date: null,
+                pinned_policy_revision_hash: 'r'.repeat(64),
+                pinned_source_content_hash: 'a'.repeat(64),
+                attested_by: USER,
+                attested_by_email: 'auditor@firm.com.au',
+                attested_at: '2026-12-04T00:00:00.000Z',
+                updated_at: '2026-12-04T01:00:00.000Z',
+              },
+            ],
+            rowCount: 1,
+          };
+        }
+        return { rows: [], rowCount: 0 };
+      }) as unknown as DbQuery;
+
+      await expect(
+        updateFindingDisposition(query, {
+          orgId: ORG,
+          assessmentId: ASSESSMENT,
+          reviewId: REVIEW_ID,
+          findingId: FINDING_ID,
+          actorUserId: USER,
+          actorRole: 'contributor',
+          disposition: 'routed_to_gap',
+        }),
+      ).rejects.toBeInstanceOf(AuthError);
+      expect(writes).toEqual([]);
+    }
+  });
+
   it('persists a document review with findings and routes an obligation finding to the Gap Register with an attestation event', async () => {
     const executedSql: string[] = [];
     let currentResponseStatus = 'not_assessed';
