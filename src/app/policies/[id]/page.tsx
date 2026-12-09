@@ -85,6 +85,10 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
     getChunksManifest(),
   ]);
   const hasIndexedChunks = chunksManifest.entries.some((entry) => entry.policyId === policy.id);
+  const supersededByPolicy =
+    policy.status === 'superseded' && policy.supersededBy
+      ? publicPolicies.find((candidate) => candidate.id === policy.supersededBy) ?? null
+      : null;
   const sourceReuse = policy.sourceUrl ? reuseForUrl(siteReuse, policy.sourceUrl) : undefined;
   const courtRequirements = policy.type === "practice_note" ? await getPublicCourtRequirements({ policyId: id }) : [];
   const policyScope = scopes.find((scope) => scope.policyId === policy.id);
@@ -105,9 +109,13 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
       <nav aria-label="Breadcrumb" className="z-20 flex min-h-12 flex-wrap items-center gap-1.5 border-b border-border bg-background px-4 text-[13px] text-muted-foreground sm:px-5 lg:sticky lg:top-0 lg:rounded-t-[10px]">
         <Link href="/" className="hover:text-primary">Register</Link>
         <span aria-hidden="true">/</span>
-        <span>{getJurisdictionName(policy.jurisdiction)}</span>
+        <Link href={`/?jurisdiction=${encodeURIComponent(policy.jurisdiction)}`} className="hover:text-primary">
+          {getJurisdictionName(policy.jurisdiction)}
+        </Link>
         <span aria-hidden="true">/</span>
-        <span className="text-foreground">{getPolicyTypeName(policy.type)}</span>
+        <Link href={`/?type=${encodeURIComponent(policy.type)}`} className="text-foreground hover:text-primary">
+          {getPolicyTypeName(policy.type)}
+        </Link>
       </nav>
 
       <PolicyDetailTabs
@@ -116,6 +124,7 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
         hasIndexedChunks={hasIndexedChunks}
         courtRequirements={courtRequirements.map(toShownRequirement)}
         sourceReuse={sourceReuse?.status === 'stated' ? sourceReuse : undefined}
+        supersededByPolicy={supersededByPolicy ? { id: supersededByPolicy.id, title: supersededByPolicy.title } : null}
         progress={policy.legislative ? <LegislativeProgress policy={{ ...policy, legislative: policy.legislative }} /> : null}
         related={
           <>

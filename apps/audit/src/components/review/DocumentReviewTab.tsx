@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import {
   IconAlertOctagon,
@@ -9,9 +10,11 @@ import {
   IconExternalLink,
   IconFileText,
   IconLock,
+  IconShield,
   IconX,
 } from '@/components/icons';
 import { formatAuditDate } from '@/components/packs/pack-explorer-helpers';
+import { AuditFeatureIcon, DocumentScanAnimation } from '@/components/visuals/AuditVisuals';
 import type { AuditCatalog } from '@/lib/catalog';
 import { SAMPLE_DRAFT_TEXT, SAMPLE_DRAFT_TITLE } from '@/lib/demo-review-fixture';
 import {
@@ -51,10 +54,13 @@ export interface DocumentReviewTabProps {
   scopedPolicyIds: readonly string[];
   initialReviews: readonly DocumentReviewRecord[];
   customRules: readonly OrgCustomRule[];
+  onReviewsChange?: (reviews: DocumentReviewRecord[]) => void;
   onRouteToGap?: (
     finding: DocumentReviewFindingRecord,
     updatedResponse?: ObligationResponseRecord | null,
   ) => void;
+  customRulesOpen?: boolean;
+  onToggleCustomRules?: () => void;
   initialSeverityFilter?: ReviewSeverityFilter;
 }
 
@@ -328,7 +334,10 @@ export function DocumentReviewTab({
   scopedPolicyIds,
   initialReviews,
   customRules,
+  onReviewsChange,
   onRouteToGap,
+  customRulesOpen = false,
+  onToggleCustomRules,
   initialSeverityFilter = 'all',
 }: DocumentReviewTabProps) {
   const [reviews, setReviews] = useState<DocumentReviewRecord[]>(() => [...initialReviews]);
@@ -355,7 +364,11 @@ export function DocumentReviewTab({
 
   useEffect(() => {
     setReviews([...initialReviews]);
-    setSelectedReviewId(initialReviews[0]?.id ?? null);
+    setSelectedReviewId((prev) =>
+      prev && initialReviews.some((item) => item.id === prev)
+        ? prev
+        : (initialReviews[0]?.id ?? null),
+    );
   }, [initialReviews]);
 
   const activeReview = useMemo(() => {
@@ -440,7 +453,9 @@ export function DocumentReviewTab({
         fileObject: selectedFile,
       });
 
-      setReviews((prev) => [created, ...prev]);
+      const nextReviews = [created, ...reviews];
+      setReviews(nextReviews);
+      onReviewsChange?.(nextReviews);
       setSelectedReviewId(created.id);
       setSeverityFilter('all');
       setDocumentTitle('');
@@ -480,9 +495,9 @@ export function DocumentReviewTab({
         rationaleNote,
       });
 
-      setReviews((prev) =>
-        applyFindingDispositionToReviews(prev, activeReview.id, result.finding),
-      );
+      const nextReviews = applyFindingDispositionToReviews(reviews, activeReview.id, result.finding);
+      setReviews(nextReviews);
+      onReviewsChange?.(nextReviews);
       if (disposition === 'routed_to_gap') {
         onRouteToGap?.(result.finding, result.updatedResponse);
       }
@@ -545,8 +560,13 @@ export function DocumentReviewTab({
       <section className="review-composer" aria-label="Submit document for review">
         <div className="review-composer-head">
           <div className="review-composer-copy">
-            <p className="page-eyebrow">Document &amp; AI system review</p>
-            <h2 className="section-title">Scan a policy, DPIA, RFP, or court draft</h2>
+            <div className="audit-feature-heading">
+              <AuditFeatureIcon kind="doc-review" />
+              <div>
+                <p className="page-eyebrow">Document &amp; AI system review</p>
+                <h2 className="section-title">Scan a policy, DPIA, RFP, or court draft</h2>
+              </div>
+            </div>
             <p className="review-meta-note">
               Checks draft paragraphs against {scopedPolicyIds.length || catalog.policies.length}{' '}
               scoped Australian instrument
@@ -555,15 +575,35 @@ export function DocumentReviewTab({
               {enabledCustomRuleCount === 1 ? '' : 's'}.
             </p>
           </div>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={handleLoadSampleDraft}
-            disabled={!canMutate || submitting}
-          >
-            <IconFileText size={14} />
-            <span>Load sample draft</span>
-          </button>
+          <div className="review-composer-actions">
+            {onToggleCustomRules ? (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                aria-expanded={customRulesOpen}
+                onClick={onToggleCustomRules}
+              >
+                <IconShield size={14} />
+                <span>
+                  Org custom rules ({enabledCustomRuleCount})
+                </span>
+              </button>
+            ) : mode === 'workspace' ? (
+              <Link href="/workspaces#custom-rules" className="btn btn-secondary btn-sm">
+                <IconShield size={14} />
+                <span>Manage org custom rules ({enabledCustomRuleCount})</span>
+              </Link>
+            ) : null}
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={handleLoadSampleDraft}
+              disabled={!canMutate || submitting}
+            >
+              <IconFileText size={14} />
+              <span>Load sample draft</span>
+            </button>
+          </div>
         </div>
 
         <form className="review-stack" onSubmit={handleSubmitReview}>
@@ -702,24 +742,35 @@ export function DocumentReviewTab({
         </section>
       ) : null}
 
-      {!activeReview ? (
-        <div className="review-empty-state" role="region" aria-label="Empty document reviews">
-          <IconFileText size={24} />
-          <h3 className="section-title">No document reviews recorded yet</h3>
-          <p>
-            Upload a .pdf, .docx, .md, or .txt draft or paste policy text above to surface source-grounded
-            findings across scoped Australian obligations and internal rules.
+      {submitting ? (
+        <div className="audit-scan-card" role="status" aria-live="polite">
+          <DocumentScanAnimation active />
+          <p className="audit-scan-status">
+            Matching draft paragraphs against verified Australian obligations and internal rules…
           </p>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={handleLoadSampleDraft}
-            disabled={!canMutate}
-          >
-            <IconFileText size={14} />
-            <span>Load sample draft</span>
-          </button>
         </div>
+      ) : null}
+
+      {!activeReview ? (
+        submitting ? null : (
+          <div className="review-empty-state" role="region" aria-label="Empty document reviews">
+            <DocumentScanAnimation />
+            <h3 className="section-title">No document reviews recorded yet</h3>
+            <p>
+              Upload a .pdf, .docx, .md, or .txt draft or paste policy text above to surface source-grounded
+              findings across scoped Australian obligations and internal rules.
+            </p>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={handleLoadSampleDraft}
+              disabled={!canMutate}
+            >
+              <IconFileText size={14} />
+              <span>Load sample draft</span>
+            </button>
+          </div>
+        )
       ) : (
         <>
           <div className="review-active-header">
@@ -904,6 +955,17 @@ export function DocumentReviewTab({
                               className="wb-source-inline-link"
                             >
                               <span>Primary source</span>
+                              <IconExternalLink size={13} />
+                            </a>
+                          ) : null}
+                          {finding.policyId && finding.sourceKind !== 'custom_rule' ? (
+                            <a
+                              href={`https://policai.org/policies/${encodeURIComponent(finding.policyId)}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="wb-source-inline-link"
+                            >
+                              <span>Verified record on policai.org</span>
                               <IconExternalLink size={13} />
                             </a>
                           ) : null}

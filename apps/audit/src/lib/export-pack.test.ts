@@ -257,4 +257,246 @@ describe('catalog selection and multi-format audit pack exporter', () => {
       expect(cell).not.toMatch(/^[=+\-@\t\r]/);
     }
   });
+
+  it('normalizes legacy where=, guide who= aliases, and sector=/theme= filters in parseScopeParams and selectPackScope', () => {
+    const extendedCatalog: AuditCatalog = {
+      ...SAMPLE_CATALOG,
+      policies: [
+        ...SAMPLE_CATALOG.policies,
+        {
+          id: 'apra-1',
+          title: 'APRA Prudential AI Guidance',
+          jurisdiction: 'federal',
+          type: 'guideline',
+          status: 'active',
+          themes: ['financial-sector', 'cyber-security'],
+          sourceUrl: 'https://www.apra.gov.au/ai',
+          revisionHash: 'f'.repeat(64),
+          sourceContentHash: 'e'.repeat(64),
+        },
+        {
+          id: 'nsw-gov-1',
+          title: 'NSW AI Assessment Framework',
+          jurisdiction: 'nsw',
+          type: 'framework',
+          status: 'active',
+          themes: ['public-sector'],
+          sourceUrl: 'https://www.digital.nsw.gov.au/ai',
+          revisionHash: 'g'.repeat(64),
+          sourceContentHash: 'h'.repeat(64),
+        },
+        {
+          id: 'vic-gov-1',
+          title: 'VIC Public Sector AI Guidance',
+          jurisdiction: 'vic',
+          type: 'guideline',
+          status: 'active',
+          themes: ['public-sector', 'cyber-security'],
+          sourceUrl: 'https://ovic.vic.gov.au/ai',
+          revisionHash: 'i'.repeat(64),
+          sourceContentHash: 'j'.repeat(64),
+        },
+      ],
+      ruleScopes: [
+        ...SAMPLE_CATALOG.ruleScopes,
+        {
+          policyId: 'apra-1',
+          kind: 'rule',
+          legalForce: 'expectation',
+          appliesTo: ['financial_services'],
+        },
+        {
+          policyId: 'nsw-gov-1',
+          kind: 'rule',
+          legalForce: 'government_mandatory',
+          appliesTo: ['state_entity'],
+        },
+        {
+          policyId: 'vic-gov-1',
+          kind: 'rule',
+          legalForce: 'expectation',
+          appliesTo: ['state_entity'],
+        },
+      ],
+    };
+
+    const privateScope = selectPackScope(
+      extendedCatalog,
+      parseScopeParams(new URLSearchParams('who=private')),
+    );
+    expect(privateScope.policies.map((p) => p.id)).toEqual(['privacy-1']);
+
+    const financialScope = selectPackScope(
+      extendedCatalog,
+      parseScopeParams(new URLSearchParams('who=financial')),
+    );
+    expect(financialScope.policies.map((p) => p.id)).toEqual(['apra-1']);
+
+    const govWhereScope = selectPackScope(
+      extendedCatalog,
+      parseScopeParams(new URLSearchParams('who=government&where=NSW')),
+    );
+    expect(govWhereScope.policies.map((p) => p.id)).toEqual(['nsw-gov-1']);
+
+    const combinedJurisdictions = parseScopeParams(
+      new URLSearchParams('j=nsw&where=vic,NSW'),
+    );
+    expect(combinedJurisdictions.jurisdictions).toEqual(['nsw', 'vic']);
+
+    const healthWhoParams = parseScopeParams(new URLSearchParams('who=health'));
+    expect(healthWhoParams.audiences).toEqual([]);
+    expect(healthWhoParams.themes).toEqual(['cyber-security', 'privacy-data']);
+    const healthScope = selectPackScope(extendedCatalog, healthWhoParams);
+    expect(healthScope.policies.map((p) => p.id)).toEqual(['privacy-1', 'apra-1', 'vic-gov-1']);
+
+    const sectorCyberScope = selectPackScope(
+      extendedCatalog,
+      parseScopeParams(new URLSearchParams('sector=health-cyber&j=vic')),
+    );
+    expect(sectorCyberScope.policies.map((p) => p.id)).toEqual(['privacy-1', 'apra-1', 'vic-gov-1']);
+
+    const directThemeScope = selectPackScope(
+      extendedCatalog,
+      parseScopeParams(new URLSearchParams('theme=cyber-security&j=nsw')),
+    );
+    expect(directThemeScope.policies.map((p) => p.id)).toEqual(['apra-1']);
+  });
+
+  it('includes AI Systems and Document Review findings summaries across Board Brief HTML, CSV, JSON, and Markdown exports', () => {
+    const doc = buildAuditPackDocument({
+      catalog: SAMPLE_CATALOG,
+      scope: { packKind: 'organisation_pack', audiences: [], jurisdictions: [], policyIds: [] },
+      packTitle: 'Harbour Legal FY2026 Readiness',
+      preparedFor: 'Harbour Legal Pty Ltd',
+      generatedAt: '2026-12-04T00:00:00.000Z',
+      responsesByObligationId: {
+        'court-1-001': {
+          readinessStatus: 'evidence_recorded',
+          ownerName: 'Head of Litigation',
+          controlRef: 'CTRL-AI-001',
+          priority: 'medium',
+          remediationPlan: '',
+          controlNotes: 'Citation SOP verified.',
+          evidenceLinks: [],
+          dueDate: null,
+          attestedByEmail: 'auditor@harbour.com.au',
+          attestedAt: '2026-12-03T00:00:00.000Z',
+        },
+      },
+      aiSystems: [
+        {
+          id: 'sys-1',
+          orgId: 'org-1',
+          assessmentId: 'ass-1',
+          name: 'Litigation Research Assistant',
+          vendor: 'LegalAI Corp',
+          modelOrPlatform: 'Private Enterprise LLM',
+          deploymentStatus: 'production',
+          riskTier: 'high',
+          ownerName: 'Head of Litigation',
+          ownerEmail: 'litigation@harbour.com.au',
+          dataClassification: 'court_restricted',
+          usesAdmApp17: true,
+          purposeSummary: 'Summarises discovery bundles under partner supervision.',
+          linkedObligationIds: ['court-1-001'],
+          linkedReviewIds: ['rev-1'],
+          lastReviewedAt: '2026-12-02',
+          createdAt: '2026-12-01T00:00:00.000Z',
+          updatedAt: '2026-12-02T00:00:00.000Z',
+        },
+      ],
+      documentReviews: [
+        {
+          id: 'rev-1',
+          orgId: 'org-1',
+          assessmentId: 'ass-1',
+          documentName: 'Draft Litigation GenAI Policy.pdf',
+          documentType: 'internal_policy',
+          sourceFormat: 'pdf',
+          documentHash: 'd'.repeat(64),
+          wordCount: 420,
+          paragraphCount: 9,
+          searchMode: 'hybrid',
+          summaryCounts: {
+            total: 1,
+            attentionRequired: 1,
+            reviewRecommended: 0,
+            addressedInDraft: 0,
+            open: 0,
+            routedToGap: 1,
+            dismissedWithNote: 0,
+          },
+          createdBy: 'u1',
+          createdByEmail: 'auditor@harbour.com.au',
+          createdAt: '2026-12-03T01:00:00.000Z',
+          findings: [
+            {
+              id: 'find-1',
+              orgId: 'org-1',
+              reviewId: 'rev-1',
+              assessmentId: 'ass-1',
+              severity: 'attention_required',
+              sourceKind: 'obligation',
+              title: 'Verify citations prior to court filing',
+              rationale: 'Draft omits mandatory human verification sign-off.',
+              matchedExcerpt: 'Staff may draft outlines using GenAI.',
+              paragraphNumber: 3,
+              policyId: 'court-1',
+              policyTitle: 'Supreme Court GenAI Practice Note',
+              obligationId: 'court-1-001',
+              customRuleId: null,
+              sourceQuote: 'Practitioners must verify all citations before filing.',
+              sourceLocator: 'para 12',
+              sourceUrl: 'https://supremecourt.nsw.gov.au/note.pdf',
+              sourceContentHash: 'a'.repeat(64),
+              suggestedAction: 'Add explicit human sign-off requirement before court filing.',
+              disposition: 'routed_to_gap',
+              dispositionNote: 'Tracked in litigation remediation plan.',
+              linkedResponseId: null,
+              updatedBy: 'u1',
+              createdAt: '2026-12-03T01:00:00.000Z',
+              updatedAt: '2026-12-03T02:00:00.000Z',
+            },
+          ],
+        },
+      ],
+    });
+
+    const execHtml = renderAuditPackHtml(doc, { view: 'executive', todayDate: '2026-12-04' });
+    expect(execHtml).toContain('AI Systems &amp; Vendor Inventory (1)');
+    expect(execHtml).toContain('Litigation Research Assistant');
+    expect(execHtml).toContain('APP 1.7 ADM');
+    expect(execHtml).toContain('Document Review Findings (1 review)');
+    expect(execHtml).toContain('Draft Litigation GenAI Policy.pdf');
+    expect(execHtml).toContain('Verify citations prior to court filing');
+
+    const execMd = renderAuditPackMarkdown(doc, { view: 'executive', todayDate: '2026-12-04' });
+    expect(execMd).toContain('## AI Systems & Vendor Inventory');
+    expect(execMd).toContain('Litigation Research Assistant');
+    expect(execMd).toContain('## Document Review Findings');
+    expect(execMd).toContain('Draft Litigation GenAI Policy.pdf');
+
+    const fullCsv = renderAuditPackCsv(doc, { view: 'full', todayDate: '2026-12-04' });
+    expect(fullCsv).toContain('linked_ai_systems,document_review_findings');
+    expect(fullCsv).toContain('AI_SYSTEM,Litigation Research Assistant');
+    expect(fullCsv).toContain('DOCUMENT_REVIEW,Draft Litigation GenAI Policy.pdf');
+
+    const execJson = JSON.parse(
+      renderAuditPackJson(doc, { view: 'executive', todayDate: '2026-12-04' }),
+    ) as {
+      aiSystemsSummary: { total: number; admApp17Count: number };
+      documentReviewsSummary: { reviewCount: number; attentionRequired: number; routedToGap: number };
+    };
+    expect(execJson.aiSystemsSummary.total).toBe(1);
+    expect(execJson.aiSystemsSummary.admApp17Count).toBe(1);
+    expect(execJson.documentReviewsSummary).toMatchObject({
+      reviewCount: 1,
+      attentionRequired: 1,
+      routedToGap: 1,
+    });
+
+    for (const rendered of [execHtml, execMd, fullCsv]) {
+      expect(rendered).not.toMatch(/\bNon-Compliant\b|\bCompliant\b/i);
+    }
+  });
 });

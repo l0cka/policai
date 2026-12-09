@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { listAssessmentAiSystems } from '@/lib/ai-systems-store';
 import { errorResponse } from '@/lib/api';
 import { assertOrgRole } from '@/lib/auth';
 import { withDb } from '@/lib/db';
@@ -11,6 +12,7 @@ import {
   renderAuditPackJson,
   renderAuditPackMarkdown,
 } from '@/lib/export-pack';
+import { listAssessmentReviews } from '@/lib/review-store';
 import { getCurrentSession } from '@/lib/session';
 import { getOrgAssessmentDetail } from '@/lib/workspace';
 
@@ -40,12 +42,30 @@ export async function GET(
     const view = rawView as ExportView;
 
     const { assessmentId } = await context.params;
-    const detail = await withDb((query) =>
-      getOrgAssessmentDetail(query, {
+    const { detail, aiSystems, reviews } = await withDb(async (query) => {
+      const assessmentDetail = await getOrgAssessmentDetail(query, {
         orgId: session.activeOrg.id,
         assessmentId,
-      }),
-    );
+      });
+      if (!assessmentDetail) {
+        return { detail: null, aiSystems: [], reviews: [] };
+      }
+      const [systems, assessmentReviews] = await Promise.all([
+        listAssessmentAiSystems(query, {
+          orgId: session.activeOrg.id,
+          assessmentId,
+        }),
+        listAssessmentReviews(query, {
+          orgId: session.activeOrg.id,
+          assessmentId,
+        }),
+      ]);
+      return {
+        detail: assessmentDetail,
+        aiSystems: systems,
+        reviews: assessmentReviews,
+      };
+    });
 
     if (!detail) {
       return NextResponse.json({ error: 'Assessment not found.' }, { status: 404 });
@@ -79,6 +99,8 @@ export async function GET(
       preparedFor: `${session.activeOrg.name} (${session.user.email})`,
       responsesByObligationId,
       driftEvents: detail.driftEvents,
+      aiSystems,
+      documentReviews: reviews,
     });
 
     const safeSlug = detail.assessment.title

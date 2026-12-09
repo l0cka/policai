@@ -229,7 +229,9 @@ export const POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES = [
 	"policy_superseded",
 ] as const satisfies readonly TimelineEventType[];
 
-export type AgencyLevel = "federal" | "state";
+export const AGENCY_LEVELS = ["federal", "state"] as const;
+
+export type AgencyLevel = (typeof AGENCY_LEVELS)[number];
 
 export const POLICY_DATE_TYPES = [
 	"published",

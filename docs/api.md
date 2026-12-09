@@ -39,8 +39,9 @@ Error responses use this form:
 | `GET` | `/api/policies/{id}/chunks` | Get licence-sanitized semantic clauses for one public policy (`?format=json\|jsonl\|md`). |
 | `GET` | `/api/search/clauses` | Search verified clauses by query, jurisdiction, type, legal force, clause kind, single `policyId`, or comma-separated `policyIds`. |
 | `GET` | `/api/chunks/manifest` | Get the public semantic chunk outline manifest. |
-| `GET` | `/llms.txt` | Machine-readable agent discovery index for public APIs and chunk exports. |
+| `GET` | `/llms.txt` | Machine-readable agent discovery index for public APIs and chunk exports, served from a one-hour public cache (`Cache-Control: public, max-age=3600`). |
 | `GET` | `/api/court-requirements` | Search reviewer-verified Australian court and tribunal AI requirements. |
+| `GET` | `/api/obligations` | Search verified and pending-review instrument obligations with source anchors. |
 | `GET` | `/api/rule-finder` | Filter reviewed register rules by audience and state/territory jurisdiction, grouped by legal force. |
 | `GET` | `/api/analysis` | List metadata for published analysis pieces (excluding raw Markdown bodies). |
 | `GET` | `/api/developments` | Search public policy developments. |
@@ -107,6 +108,7 @@ public `search_policies` tool all include `themes`. `/api/network` nodes carry
 | `status` | `detected` or `promoted`. |
 | `since` | An ISO 8601 date or timestamp. |
 | `limit` | An integer from 1 through 100. The default is 50. |
+| `offset` | An integer of 0 or more. The default is 0. |
 
 Example:
 
@@ -116,7 +118,7 @@ curl 'https://policai.org/api/developments?since=2026-08-01&limit=20'
 
 ### Agency and timeline filters
 
-`GET /api/agencies` accepts `level`, `jurisdiction`, and `commonwealth`. The `level` value is `federal` or `state`. The `commonwealth` value is `true` or `false`.
+`GET /api/agencies` accepts `level`, `jurisdiction`, and `commonwealth`. The `level` value is `federal` or `state`; the `commonwealth` value is `true` or `false`; an empty `level` or `commonwealth` counts as absent. An invalid value for any of these filters returns a `400` listing that filter's allowed values (for example `Invalid level. Allowed values: federal, state`) without echoing the submitted value back. `commonwealth=true` returns the Commonwealth agencies shortcut and cannot be combined with `level` or `jurisdiction`; combining them returns `400`.
 
 `GET /api/timeline` accepts `jurisdiction`.
 
@@ -140,6 +142,24 @@ Policai record URL. A record with no editorial review since publication says
 so explicitly. Records that are not public return the same JSON 404 as
 `GET /api/policies/{id}`.
 
+### Clause search and chunk export filters
+
+`GET /api/search/clauses` searches indexed primary-source clauses and returns verbatim text or bounded excerpts according to the publisher's licence tier, along with locators, AGLC4 citations, and SHA-256 hashes. It accepts:
+
+| Parameter | Values |
+| --- | --- |
+| `q` | Required search query (up to 300 characters; `query` is accepted as an alias). |
+| `jurisdiction` | A supported jurisdiction code. |
+| `type` | A Policai policy type. |
+| `legalForce` | A legal force key (`binding`, `government_mandatory`, `expectation`, `voluntary`, `proposed`). |
+| `clauseKind` | A clause kind key from `CLAUSE_KINDS` in `src/lib/chunks/types.ts`. |
+| `policyId` | Single register policy id (up to 200 characters). |
+| `policyIds` | Comma-separated register policy ids (up to 120 ids). |
+| `limit` | An integer from 1 through 30. The default is 12. |
+| `offset` | An integer of 0 or more. The default is 0. |
+
+`GET /api/policies/{id}/chunks` accepts `format=json` (default), `format=jsonl` (or `Accept: application/x-ndjson`), and `format=md` (or `Accept: text/markdown`).
+
 ### Court requirements filters
 
 `GET /api/court-requirements` returns reviewer-verified requirements extracted from Australian court and tribunal AI instruments, each carrying its actor, modality, source quote, pinpoint, and source hash. It accepts:
@@ -153,14 +173,23 @@ so explicitly. Records that are not public return the same JSON 404 as
 | `modality` | A supported modality from `COURT_REQUIREMENT_MODALITIES` in `src/types/index.ts`. |
 | `topic` | Topic filter string (up to 200 characters). |
 | `limit` | An integer from 1 through 100. The default is 50. |
+| `offset` | An integer of 0 or more. The default is 0. |
 
 ```bash
 curl 'https://policai.org/api/court-requirements?jurisdiction=nsw&limit=20'
 ```
 
+### Obligations filters
+
+`GET /api/obligations` returns verified and pending-review instrument obligations, each with its source anchor, review status, and the policy record it belongs to. Court obligations stay on `/api/court-requirements`. It accepts `policyId` and `q` (text filters up to 200 characters), `domain`, `jurisdiction`, `modality`, and `status` (`verified` or `pending_review`), plus `limit` (an integer from 1 through 200, default 50) and `offset` (an integer of 0 or more, default 0).
+
+```bash
+curl 'https://policai.org/api/obligations?status=verified&limit=20&offset=20'
+```
+
 ### Rule finder and analysis filters
 
-`GET /api/rule-finder` accepts `who` (comma-separated audience keys from `src/lib/rule-finder/scope.ts`) and `j` (comma-separated state or territory jurisdiction codes). It returns reviewed rules over verified public register records, grouped by legal force.
+`GET /api/rule-finder` accepts `who` (comma-separated audience keys from `src/lib/rule-finder/scope.ts`) and `j` (comma-separated state or territory jurisdiction codes). It returns reviewed rules over verified public register records, grouped by legal force. An unknown audience key or jurisdiction code returns a `400` listing that filter's allowed values (`Invalid audience. Allowed values: …` or `Invalid state or territory jurisdiction. Allowed values: …`) without echoing the submitted value back.
 
 ```bash
 curl 'https://policai.org/api/rule-finder?who=privacy_act_entity&j=nsw,vic'
@@ -201,7 +230,10 @@ All API endpoints have these controls:
 - A limit of 60 requests per minute for each IP address and route.
 - A `Retry-After` header on `429` responses.
 - Shared-cache freshness of five minutes, with stale responses permitted during refresh.
-- A `400` response for invalid filters.
+- A `400` response for invalid filters, with `Cache-Control: no-store` so a rejected request is never cached.
+- An unexpected internal failure returns a `500` with the same `{"error": "Internal server error", "success": false}` envelope and `Cache-Control: no-store`. The failure detail is logged server-side with a `[public-api:<route>]` scope, never returned to callers.
+- Free-text search filters (`search` on `/api/policies` and `/api/developments`, `q`/`search` on `/api/obligations` and `/api/search/clauses`, `search` on `/api/analysis` and `/api/court-requirements`) are trimmed before matching; a whitespace-only value is treated as no filter.
+- `/api/developments`, `/api/court-requirements`, `/api/obligations` and `/api/search/clauses` paginate with `limit` and `offset`: `data` holds the requested page, `total` is always the full match count, and an `offset` past the end returns an empty page. An out-of-range or non-integer `limit` or `offset` returns a `400` whose message names the bound: `Limit must be an integer from 1 to <max>.` or `Offset must be an integer of 0 or more.`
 
 Set `POLICAI_CORS_ORIGIN` on the server to restrict cross-origin access to one origin. The default permits all origins.
 
@@ -306,15 +338,23 @@ All tools are read-only and idempotent. Search and list tools return compact rec
 
 ## Browser WebMCP surface
 
-When a browser exposes `document.modelContext`, `src/components/webmcp-tools.tsx` registers five read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`):
+When a browser exposes `document.modelContext`, `src/components/webmcp-tools.tsx` registers six read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`):
 
 - `search_policies` (`GET /api/policies`)
 - `get_policy` (`GET /api/policies/{id}`)
 - `search_court_requirements` (`GET /api/court-requirements`)
 - `list_developments` (`GET /api/developments`)
 - `find_rules` (`GET /api/rule-finder`)
+- `search_clauses` (`GET /api/search/clauses`)
+
+`search_court_requirements`, `list_developments`, and `search_clauses` accept `offset` (an integer of 0 or more, default 0) and return `total` (the full match count), `offset`, and `count` (the page size) alongside their items, matching the pagination contract above.
 
 See [docs/research/webmcp.md](./research/webmcp.md) for scope and safety boundaries (including A2J's separate `FirstContactWebMcp` tool).
+
+## Policai suite surfaces
+
+- **Policai A2J (`https://a2j.policai.org`):** Public access-to-justice radar and weekly digest (`https://a2j.policai.org/this-week`), plus a public remote MCP endpoint at `https://a2j.policai.org/mcp`.
+- **Policai Audit (`https://audit.policai.org`):** Consumes `/data/audit-catalog.json` to build frozen, SHA-256-provenanced audit packs and private workspaces. Pre-scoped pack handoff URLs at `https://audit.policai.org/pack` accept canonical parameters: `pack=court`, `who=<comma-separated audience keys>`, `j=<comma-separated state/territory codes>`, `sector=<slug>` (such as `health-cyber`), and `policies=<comma-separated policy ids>`.
 
 ## Editorial boundary
 

@@ -13,6 +13,7 @@ import {
 import {
   checkPublicApiRequest,
   publicApiError,
+  publicApiInternalError,
   publicApiJson,
   publicApiOptions,
   publicApiText,
@@ -86,8 +87,7 @@ export async function GET(
       data: bundle,
     });
   } catch (error) {
-    console.error('Error serving policy chunks:', error);
-    return publicApiError('Failed to read policy chunks', 500);
+    return publicApiInternalError('policies/[id]/chunks', error);
   }
 }
 

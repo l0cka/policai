@@ -16,7 +16,9 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () 
         <Link
           key={item.href}
           href={item.href}
-          aria-current={isPathActive(pathname, item.matchPrefixes) ? 'page' : undefined}
+          aria-current={
+            isPathActive(pathname, item.matchPrefixes, item.excludePrefixes) ? 'page' : undefined
+          }
           className="nav-item"
           onClick={onNavigate}
         >

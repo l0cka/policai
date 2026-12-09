@@ -26,6 +26,7 @@ import {
   type WeeklyActivityItem,
 } from '@/lib/this-week';
 import { COLLECTION_STALE_MS } from '@/lib/collection-strip';
+import { A2J_URL } from '@/lib/site-nav';
 import { getJurisdictionName, getPolicyTypeName } from '@/types';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
 import { auDate, sydneyShortDate } from '@/lib/au-date';
@@ -283,7 +284,7 @@ export default async function ThisWeekPage() {
         ) : null}
       </PageIntro>
 
-      <section id="activity" className="scroll-mt-20">
+      <section id="activity" tabIndex={-1} className="scroll-mt-20">
         <SectionHead title="This week's activity" count={activity.length}>
           {window
             ? `Covering ${dateLabel(window.start)} – ${dateLabel(window.end)} (Sydney). `
@@ -362,7 +363,7 @@ export default async function ThisWeekPage() {
         </p>
       </section>
 
-      <section id="coming-up" className="scroll-mt-20">
+      <section id="coming-up" tabIndex={-1} className="scroll-mt-20">
         <SectionHead title="Coming up" count={upcoming.length}>
           From today, {dateLabel(now.getTime())} (Sydney): recorded deadlines and commencement
           dates for verified proposed, active or amended instruments. Month- and year-only dates
@@ -407,6 +408,29 @@ export default async function ThisWeekPage() {
           </div>
         )}
       </section>
+
+      <aside
+        aria-label="Companion weekly digest"
+        className="border-t border-[var(--rule-hair)] bg-[var(--chrome)]/50 px-4 py-4 sm:px-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 max-w-[72ch]">
+            <p className="text-[0.8125rem] font-medium text-foreground">
+              Looking for access to justice and legal aid updates this week?
+            </p>
+            <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
+              Policai A2J tracks Australian pro bono, legal assistance, and tech-justice developments in its companion weekly digest.
+            </p>
+          </div>
+          <a
+            href={`${A2J_URL}/this-week`}
+            rel="noopener noreferrer"
+            className={JUMP}
+          >
+            Open A2J This week →
+          </a>
+        </div>
+      </aside>
     </div>
   );
 }

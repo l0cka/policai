@@ -24,6 +24,11 @@ export function PolicyPreview({ policy, onClose }: { policy: RegisterPolicy; onC
       ref={pane}
       tabIndex={-1}
       aria-label="Record preview"
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape') return;
+        event.preventDefault();
+        onClose();
+      }}
       className="sticky top-14 flex max-h-[calc(100vh-4.5rem)] flex-col gap-4 overflow-y-auto p-5 outline-none"
     >
       <div className="flex items-center justify-between gap-3">

@@ -4,12 +4,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ExternalLink, FileSearch, RotateCcw, Search } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/labels';
 import type { ClauseSearchHit, ClauseSearchResponse } from '@/lib/chunks/search';
 import { CLAUSE_KINDS, type ClauseKind } from '@/lib/chunks/types';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { LEGAL_FORCES } from '@/lib/rule-finder/scope';
+import { A2J_URL, AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
 import {
   getJurisdictionName,
   getPolicyTypeName,
@@ -40,10 +43,45 @@ const EMPTY_FILTERS: SearchFilters = {
   clauseKind: '',
 };
 
+const LEGAL_FORCE_KEYS = new Set<string>(LEGAL_FORCES.map((force) => force.key));
+
+const SEARCH_FILTER_KEYS: (keyof SearchFilters)[] = [
+  'jurisdiction',
+  'legalForce',
+  'clauseKind',
+  'policyType',
+];
+
+const RECOVERY_LABELS: Record<keyof SearchFilters, string> = {
+  jurisdiction: 'Show all jurisdictions',
+  legalForce: 'Show all legal force',
+  clauseKind: 'Show all clause kinds',
+  policyType: 'Show all instrument types',
+};
+
+function parseFilters(params: URLSearchParams): SearchFilters {
+  const jurisdiction = params.get('jurisdiction') ?? '';
+  const policyType = params.get('type') ?? '';
+  const legalForce = params.get('legalForce') ?? '';
+  const clauseKind = params.get('clauseKind') ?? '';
+  return {
+    jurisdiction: JURISDICTIONS.some((value) => value === jurisdiction) ? jurisdiction : '',
+    policyType: POLICY_TYPES.some((value) => value === policyType) ? policyType : '',
+    legalForce: LEGAL_FORCE_KEYS.has(legalForce) ? legalForce : '',
+    clauseKind: CLAUSE_KINDS.some((value) => value === clauseKind) ? clauseKind : '',
+  };
+}
+
 function formatLegalForceLabel(value: string | null): string | null {
   if (!value) return null;
   const matched = LEGAL_FORCES.find((item) => item.key === value);
   return matched ? matched.label : value;
+}
+
+function formatClauseKindLabel(value: string): string {
+  return CLAUSE_KINDS.includes(value as ClauseKind)
+    ? getClauseKindLabel(value as ClauseKind)
+    : value;
 }
 
 function buildSearchParams(query: string, filters: SearchFilters): URLSearchParams {
@@ -54,6 +92,16 @@ function buildSearchParams(query: string, filters: SearchFilters): URLSearchPara
   if (filters.legalForce) params.set('legalForce', filters.legalForce);
   if (filters.clauseKind) params.set('clauseKind', filters.clauseKind);
   return params;
+}
+
+function writeSearchUrl(query: string, filters: SearchFilters) {
+  const params = buildSearchParams(query, filters);
+  const search = params.toString();
+  window.history.replaceState(
+    window.history.state,
+    '',
+    search ? `/search?${search}` : '/search',
+  );
 }
 
 export function ClauseSearch({
@@ -70,6 +118,8 @@ export function ClauseSearch({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useSearchShortcut(inputRef);
 
   const runSearch = useCallback(
     async (nextQuery: string, nextFilters: SearchFilters, syncUrl = true) => {
@@ -81,7 +131,7 @@ export function ClauseSearch({
         setError(null);
         setLoading(false);
         if (syncUrl && typeof window !== 'undefined') {
-          window.history.replaceState(null, '', '/search');
+          writeSearchUrl('', nextFilters);
         }
         return;
       }
@@ -96,8 +146,7 @@ export function ClauseSearch({
 
       const params = buildSearchParams(trimmed, nextFilters);
       if (syncUrl && typeof window !== 'undefined') {
-        const nextUrl = `/search?${params.toString()}`;
-        window.history.replaceState(null, '', nextUrl);
+        writeSearchUrl(trimmed, nextFilters);
       }
 
       try {
@@ -135,35 +184,38 @@ export function ClauseSearch({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const initialQ = params.get('q') ?? '';
-    const initialFilters: SearchFilters = {
-      jurisdiction: params.get('jurisdiction') ?? '',
-      policyType: params.get('type') ?? '',
-      legalForce: params.get('legalForce') ?? '',
-      clauseKind: params.get('clauseKind') ?? '',
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlQuery = params.get('q') ?? '';
+      const urlFilters = parseFilters(params);
+      setQuery(urlQuery);
+      setFilters(urlFilters);
+      if (urlQuery.trim()) {
+        void runSearch(urlQuery, urlFilters, false);
+      } else {
+        abortRef.current?.abort();
+        setResponse(null);
+        setSubmittedQuery('');
+        setError(null);
+        setLoading(false);
+        inputRef.current?.focus();
+      }
     };
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = (params.get('q') ?? '').trim();
+    const initialFilters = parseFilters(params);
     const hasInitial = Boolean(
-      initialQ.trim() ||
+      initialQuery ||
         initialFilters.jurisdiction ||
         initialFilters.policyType ||
         initialFilters.legalForce ||
         initialFilters.clauseKind,
     );
-    if (!hasInitial) {
-      return () => {
-        abortRef.current?.abort();
-      };
-    }
-    const frame = window.requestAnimationFrame(() => {
-      setQuery(initialQ);
-      setFilters(initialFilters);
-      if (initialQ.trim()) {
-        void runSearch(initialQ, initialFilters, false);
-      }
-    });
+    const frame = hasInitial ? window.requestAnimationFrame(syncFromUrl) : 0;
+    window.addEventListener('popstate', syncFromUrl);
     return () => {
-      window.cancelAnimationFrame(frame);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('popstate', syncFromUrl);
       abortRef.current?.abort();
     };
   }, [runSearch]);
@@ -171,12 +223,30 @@ export function ClauseSearch({
   const hasActiveFilters = Boolean(
     filters.jurisdiction || filters.policyType || filters.legalForce || filters.clauseKind,
   );
+  const stagedFilterLabels = [
+    filters.jurisdiction ? `Jurisdiction: ${getJurisdictionName(filters.jurisdiction)}` : null,
+    filters.legalForce ? `Legal force: ${formatLegalForceLabel(filters.legalForce)}` : null,
+    filters.clauseKind ? `Clause kind: ${formatClauseKindLabel(filters.clauseKind)}` : null,
+    filters.policyType ? `Instrument type: ${getPolicyTypeName(filters.policyType)}` : null,
+  ].filter((label): label is string => Boolean(label));
+  const uniquePolicyIds = response
+    ? [...new Set(response.results.map((hit) => hit.policyId))]
+    : [];
+  const auditPackHref =
+    uniquePolicyIds.length > 0
+      ? `${AUDIT_URL}/pack?policies=${uniquePolicyIds.map(encodeURIComponent).join(',')}`
+      : null;
+  const a2jSearchHref = submittedQuery
+    ? `${A2J_URL}/?q=${encodeURIComponent(submittedQuery)}#radar-feed`
+    : null;
 
   const handleFilterChange = (key: keyof SearchFilters, value: string) => {
     const nextFilters = { ...filters, [key]: value };
     setFilters(nextFilters);
     if (query.trim()) {
       void runSearch(query, nextFilters);
+    } else if (typeof window !== 'undefined') {
+      writeSearchUrl('', nextFilters);
     }
   };
 
@@ -184,6 +254,13 @@ export function ClauseSearch({
     setQuery('');
     setFilters(EMPTY_FILTERS);
     void runSearch('', EMPTY_FILTERS);
+  };
+
+  const handleRecover = (key: keyof SearchFilters) => {
+    const nextFilters = { ...filters, [key]: '' };
+    setFilters(nextFilters);
+    void runSearch(submittedQuery, nextFilters);
+    document.getElementById('clause-results')?.focus({ preventScroll: true });
   };
 
   return (
@@ -206,6 +283,7 @@ export function ClauseSearch({
             </label>
             <input
               id="clause-search-input"
+              ref={inputRef}
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -214,7 +292,7 @@ export function ClauseSearch({
               className="min-h-11 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="submit"
               disabled={loading}
@@ -231,6 +309,9 @@ export function ClauseSearch({
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset
               </button>
+            ) : null}
+            {submittedQuery || hasActiveFilters ? (
+              <CopyViewLinkButton className="min-h-11 border border-border bg-background px-3 text-sm text-muted-foreground hover:text-foreground" />
             ) : null}
           </div>
         </form>
@@ -323,8 +404,27 @@ export function ClauseSearch({
         </div>
       </section>
 
+      {hasActiveFilters && !submittedQuery && !loading ? (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/50 px-4 py-2.5 text-xs text-muted-foreground sm:px-5"
+        >
+          <span className="font-medium text-foreground">
+            Enter a search term to search with the selected filters:
+          </span>
+          {stagedFilterLabels.map((label) => (
+            <span
+              key={label}
+              className="rounded border border-border bg-background px-1.5 py-0.5 font-medium text-foreground"
+            >
+              {label}
+            </span>
+          ))}
+        </div>
+      ) : null}
+
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule-hair)] px-4 py-2.5 text-xs text-muted-foreground sm:px-5">
-        <p aria-live="polite">
+        <p id="clause-results" tabIndex={-1} aria-live="polite">
           {loading
             ? `Searching clauses for "${submittedQuery}"...`
             : response
@@ -332,6 +432,19 @@ export function ClauseSearch({
               : `${indexedPolicyCount} public register instruments searchable at clause level${manifestPolicyCount > 0 ? ` (${manifestPolicyCount} with deep full-document chunks)` : ''}.`}
         </p>
         <div className="flex flex-wrap items-center gap-3">
+          {AUDIT_CTA_ENABLED && auditPackHref ? (
+            <a
+              href={auditPackHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-7 items-center gap-1 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-primary transition-colors hover:bg-[var(--row-hover)] pointer-coarse:min-h-11"
+            >
+              {uniquePolicyIds.length === 1
+                ? 'Freeze this 1 instrument in an Audit Pack'
+                : `Freeze these ${uniquePolicyIds.length} instruments in an Audit Pack`}
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          ) : null}
           {response ? (
             <span className="inline-flex items-center rounded border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-foreground">
               {response.mode === 'hybrid' ? 'Hybrid semantic + lexical' : 'Pinpoint lexical'}
@@ -384,12 +497,46 @@ export function ClauseSearch({
       ) : null}
 
       {submittedQuery && !loading && response && response.results.length === 0 ? (
-        <div className="px-4 py-8 sm:px-5">
+        <div className="space-y-4 px-4 py-8 sm:px-5">
           <EmptyState
             icon={FileSearch}
             title="No matching clauses"
             description="Try broader wording or clear one of the jurisdiction, legal force, or clause kind filters."
           />
+          {hasActiveFilters ? (
+            <div
+              role="group"
+              aria-label="Recover clauses by removing a filter"
+              className="mx-auto flex max-w-xl flex-wrap items-center justify-center gap-2"
+            >
+              {SEARCH_FILTER_KEYS.filter((key) => filters[key]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => handleRecover(key)}
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
+                >
+                  {RECOVERY_LABELS[key]}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {a2jSearchHref ? (
+            <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)]/50 px-4 py-3 text-xs text-muted-foreground">
+              <p className="min-w-0 leading-5">
+                Looking for legal aid, pro bono, or access-to-justice developments for “{submittedQuery}”?
+              </p>
+              <a
+                href={a2jSearchHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+              >
+                Search Policai A2J
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -491,6 +638,23 @@ export function ClauseSearch({
             );
           })}
         </ol>
+      ) : null}
+
+      {submittedQuery && !loading && response && response.results.length > 0 && response.results.length <= 2 && a2jSearchHref ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/45 px-4 py-3 text-xs text-muted-foreground sm:px-5">
+          <p className="min-w-0 leading-5">
+            Few policy clauses matched “{submittedQuery}”. Looking for pro bono, legal aid, or access-to-justice coverage?
+          </p>
+          <a
+            href={a2jSearchHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Search Policai A2J
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+        </div>
       ) : null}
     </div>
   );

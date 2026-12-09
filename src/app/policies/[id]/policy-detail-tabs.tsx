@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type ReactNode } from 'react';
+import Link from 'next/link';
 import {
   ArrowRight,
   Check,
@@ -23,12 +24,17 @@ import {
   type ShownCourtRequirement,
 } from '@/types';
 import { CopyTextButton } from '@/components/copy-text-button';
+import { TabList, tabPanelId, type TabItem } from '@/components/tab-list';
+import { useCopyStatus } from '@/hooks/use-copy-status';
+import { useDismissDetailsOnOutsideClick } from '@/hooks/use-dismiss-details-on-outside-click';
 import { citeRecord } from '@/lib/cite';
 import { getClauseKindLabel, getReproductionTierLabel } from '@/lib/chunks/labels';
 import type { PolicyChunkBundle } from '@/lib/chunks/types';
+import { smoothScrollBehavior } from '@/lib/scroll';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { parseSourceUrl } from '@/lib/source-url';
 import { AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
+import { SITE_URL } from '@/lib/site-seo';
 import { reuseLabel, type SiteReuse } from '@/lib/watch-coverage/site-reuse';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatPolicyDate } from '@/lib/format-policy-date';
@@ -45,12 +51,53 @@ import { sydneyShortDate } from '@/lib/au-date';
 
 type TabId = 'overview' | 'requirements' | 'clauses' | 'content';
 
-const tabs: Array<{ id: TabId; label: string }> = [
+const tabs: Array<TabItem<TabId>> = [
   { id: 'overview', label: 'Overview' },
   { id: 'requirements', label: 'Key requirements' },
   { id: 'clauses', label: 'Clauses & sections' },
   { id: 'content', label: 'Full text' },
 ];
+
+const POLICY_TAB_STATE_EVENT = 'policy-tabs-state';
+const CLAUSE_ARRIVAL_FLASH_MS = 1600;
+
+function parsePolicyTab(params: URLSearchParams): TabId {
+  const tab = params.get('tab');
+  if (tab === 'requirements' || tab === 'clauses' || tab === 'content') return tab;
+  return 'overview';
+}
+
+function writePolicyTab(tab: TabId) {
+  const url = new URL(window.location.href);
+  if (tab === 'overview') url.searchParams.delete('tab');
+  else url.searchParams.set('tab', tab);
+  url.hash = '';
+  window.history.replaceState(window.history.state, '', url);
+  window.dispatchEvent(new Event(POLICY_TAB_STATE_EVENT));
+}
+
+function subscribePolicyTabState(onChange: () => void) {
+  window.addEventListener('popstate', onChange);
+  window.addEventListener('hashchange', onChange);
+  window.addEventListener(POLICY_TAB_STATE_EVENT, onChange);
+  return () => {
+    window.removeEventListener('popstate', onChange);
+    window.removeEventListener('hashchange', onChange);
+    window.removeEventListener(POLICY_TAB_STATE_EVENT, onChange);
+  };
+}
+
+const policyTabStateSnapshot = () => window.location.search + window.location.hash;
+const serverPolicyTabStateSnapshot = () => '';
+
+function decodeChunkSlug(hash: string): string | null {
+  if (!hash.startsWith('#chunk-')) return null;
+  try {
+    return decodeURIComponent(hash.slice('#chunk-'.length)) || null;
+  } catch {
+    return null;
+  }
+}
 
 function getRequirements(policy: Policy): string[] {
   const contentRequirements = (policy.content ?? '')
@@ -237,19 +284,15 @@ function SummaryText({ text }: { text: string }) {
 }
 
 function CopyLinkButton() {
-  const [copied, setCopied] = useState(false);
+  const { status, copy } = useCopyStatus();
   return (
     <button
       type="button"
-      onClick={async () => {
-        await navigator.clipboard.writeText(window.location.href);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      }}
+      onClick={() => copy(window.location.href)}
       className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
     >
-      {copied ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Link2 className="h-4 w-4" />}
-      {copied ? 'Copied' : 'Copy link'}
+      {status === 'copied' ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Link2 className="h-4 w-4" />}
+      {status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy link'}
     </button>
   );
 }
@@ -262,6 +305,7 @@ export function PolicyDetailTabs({
   related,
   courtRequirements = [],
   sourceReuse,
+  supersededByPolicy = null,
 }: {
   policy: Policy;
   chunkBundle?: PolicyChunkBundle;
@@ -270,9 +314,28 @@ export function PolicyDetailTabs({
   related?: ReactNode;
   courtRequirements?: ShownCourtRequirement[];
   sourceReuse?: Extract<SiteReuse, { status: 'stated' }>;
+  supersededByPolicy?: { id: string; title: string } | null;
 }) {
-  const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const urlState = useSyncExternalStore(
+    subscribePolicyTabState,
+    policyTabStateSnapshot,
+    serverPolicyTabStateSnapshot,
+  );
+  const activeTab = useMemo(() => {
+    const hashIndex = urlState.indexOf('#');
+    const slug = hashIndex < 0 ? null : decodeChunkSlug(urlState.slice(hashIndex));
+    if (slug !== null) return 'clauses';
+    return parsePolicyTab(new URLSearchParams(hashIndex < 0 ? urlState : urlState.slice(0, hashIndex)));
+  }, [urlState]);
+  const baseId = useId();
+  const moreMenuRef = useRef<HTMLDetailsElement>(null);
+  const developerMenuRef = useRef<HTMLDetailsElement>(null);
+  useDismissDetailsOnOutsideClick(moreMenuRef);
+  useDismissDetailsOnOutsideClick(developerMenuRef);
   const [highlightedAnchor, setHighlightedAnchor] = useState<string | null>(null);
+  const [pendingDeepLinkSlug, setPendingDeepLinkSlug] = useState<string | null>(null);
+  const [flashAnchor, setFlashAnchor] = useState<string | null>(null);
+  const flashTimerRef = useRef<number | null>(null);
   const [hydratedBundle, setHydratedBundle] = useState<PolicyChunkBundle | null>(null);
   const resolvedChunkBundle =
     hydratedBundle?.policyId === policy.id ? hydratedBundle : chunkBundle;
@@ -288,6 +351,10 @@ export function PolicyDetailTabs({
     ? parseSourceUrl(policy.sourceUrl).hostname.replace(/^www\./, '')
     : null;
   const priorBody = retainedPriorBody(policyPriorBodies, policy.id);
+  const auditPackHref =
+    policy.type === 'practice_note'
+      ? `${AUDIT_URL}/pack?pack=court&policies=${encodeURIComponent(policy.id)}`
+      : `${AUDIT_URL}/pack?policies=${encodeURIComponent(policy.id)}`;
 
   useEffect(() => {
     if (!hasIndexedChunks || chunkBundle?.origin === 'source_document') return;
@@ -309,19 +376,48 @@ export function PolicyDetailTabs({
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const activateFromHash = () => {
-      const hash = window.location.hash;
-      if (!hash.startsWith('#chunk-')) return;
-      const slug = decodeURIComponent(hash.slice('#chunk-'.length));
-      setActiveTab('clauses');
+      const slug = decodeChunkSlug(window.location.hash);
+      if (slug === null) return;
       setHighlightedAnchor(slug);
-      window.requestAnimationFrame(() => {
-        document.getElementById(`chunk-${slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+      setPendingDeepLinkSlug(slug);
     };
     activateFromHash();
     window.addEventListener('hashchange', activateFromHash);
     return () => window.removeEventListener('hashchange', activateFromHash);
   }, []);
+
+  useEffect(
+    () => () => {
+      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+    },
+    [],
+  );
+
+  const deepLinkActivatedSlug = useRef<string | null>(null);
+  const deepLinkTargetPresent =
+    pendingDeepLinkSlug !== null &&
+    highlightedAnchor === pendingDeepLinkSlug &&
+    (resolvedChunkBundle?.chunks ?? []).some((chunk) => chunk.anchorSlug === pendingDeepLinkSlug);
+
+  useEffect(() => {
+    if (!deepLinkTargetPresent || pendingDeepLinkSlug === null) return;
+    if (deepLinkActivatedSlug.current === pendingDeepLinkSlug) return;
+    const target = document.getElementById(`chunk-${pendingDeepLinkSlug}`);
+    if (!target) return;
+    const frame = window.requestAnimationFrame(() => {
+      if (deepLinkActivatedSlug.current === pendingDeepLinkSlug) return;
+      deepLinkActivatedSlug.current = pendingDeepLinkSlug;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: smoothScrollBehavior(), block: 'start' });
+      if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
+      setFlashAnchor(pendingDeepLinkSlug);
+      flashTimerRef.current = window.setTimeout(
+        () => setFlashAnchor(null),
+        CLAUSE_ARRIVAL_FLASH_MS,
+      );
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [deepLinkTargetPresent, pendingDeepLinkSlug, resolvedChunkBundle]);
 
   const downloadPolicy = () => {
     const blob = new Blob([JSON.stringify(policy, null, 2)], {
@@ -338,10 +434,28 @@ export function PolicyDetailTabs({
   return (
     <div>
       {(policy.status === 'superseded' || policy.status === 'closed') ? (
-        <div className="border-b border-border bg-[var(--status-proposed-bg)] px-4 py-2.5 text-[13px] text-[var(--status-proposed)] sm:px-5">
-          {policy.status === 'superseded'
-            ? 'This instrument has been superseded and is retained for the historical record.'
-            : 'This consultation or proposal is closed and no longer active.'}
+        <div
+          role="status"
+          className="border-b border-border bg-[var(--status-proposed-bg)] px-4 py-2.5 text-[13px] text-[var(--status-proposed)] sm:px-5"
+        >
+          {policy.status === 'superseded' ? (
+            supersededByPolicy ? (
+              <>
+                This instrument has been superseded by{' '}
+                <Link
+                  href={`/policies/${encodeURIComponent(supersededByPolicy.id)}`}
+                  className="font-medium underline underline-offset-4 hover:no-underline"
+                >
+                  {supersededByPolicy.title}
+                </Link>{' '}
+                and is retained for the historical record.
+              </>
+            ) : (
+              'This instrument has been superseded and is retained for the historical record.'
+            )
+          ) : (
+            'This consultation or proposal is closed and no longer active.'
+          )}
         </div>
       ) : null}
 
@@ -383,7 +497,19 @@ export function PolicyDetailTabs({
               </a>
             ) : null}
             <FollowControl follow={{ kind: 'policy', id: policy.id }} label={policy.title} short />
+            {AUDIT_CTA_ENABLED ? (
+              <a
+                href={auditPackHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] hover:text-primary pointer-coarse:min-h-11"
+              >
+                Track in Policai Audit
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
             <details
+              ref={moreMenuRef}
               className="relative"
               onKeyDown={(event) => {
                 if (event.key !== 'Escape') return;
@@ -408,31 +534,41 @@ export function PolicyDetailTabs({
                   <FileText className="h-4 w-4" />
                   Markdown with sources
                 </a>
-                <a
-                  href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
-                >
-                  <FileCode2 className="h-4 w-4" />
-                  Clauses (JSON)
-                </a>
-                <a
-                  href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
-                >
-                  <FileCode2 className="h-4 w-4" />
-                  Clauses (JSONL)
-                </a>
-                {AUDIT_CTA_ENABLED ? (
-                  <a
-                    href={`${AUDIT_URL}/pack?policies=${encodeURIComponent(policy.id)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 text-sm font-medium hover:bg-[var(--row-hover)] hover:text-primary"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    Include in Audit Pack
-                  </a>
-                ) : null}
+                <details className="mt-1 border-t border-[var(--rule-hair)] pt-1">
+                  <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground [&::-webkit-details-marker]:hidden">
+                    <span className="inline-flex items-center gap-2">
+                      <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      Developer &amp; RAG exports
+                    </span>
+                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  </summary>
+                  <div className="flex flex-col pb-1 pl-2">
+                    <a
+                      href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
+                      className="inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-primary"
+                    >
+                      Clauses (JSON)
+                    </a>
+                    <a
+                      href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
+                      className="inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-primary"
+                    >
+                      JSONL
+                    </a>
+                    <a
+                      href="/api/chunks/manifest"
+                      className="inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-primary"
+                    >
+                      Chunk manifest
+                    </a>
+                    <a
+                      href="/llms.txt"
+                      className="inline-flex min-h-9 items-center gap-2 rounded-[var(--radius-control)] px-3 text-xs font-medium text-muted-foreground hover:bg-[var(--row-hover)] hover:text-primary"
+                    >
+                      /llms.txt
+                    </a>
+                  </div>
+                </details>
               </div>
             </details>
           </div>
@@ -442,34 +578,38 @@ export function PolicyDetailTabs({
           {progress}
 
           <div className="no-scrollbar mt-6 overflow-x-auto border-b border-border">
-            <div className="flex min-w-max gap-6" role="tablist" aria-label="Policy sections">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={cn(
-                    '-mb-px min-h-12 border-b-2 px-1 text-sm font-medium transition-colors',
-                    activeTab === tab.id
-                      ? 'border-primary text-foreground'
-                      : 'border-transparent text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  {tab.label}
-                  {tab.id === 'clauses' && resolvedChunkBundle && resolvedChunkBundle.chunkCount > 0 ? (
-                    <span className="ml-1.5 rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular">
-                      {resolvedChunkBundle.chunkCount}
-                    </span>
-                  ) : null}
-                </button>
-              ))}
-            </div>
+            <TabList
+              baseId={baseId}
+              ariaLabel="Policy sections"
+              items={tabs}
+              activeId={activeTab}
+              onSelect={writePolicyTab}
+              className="flex min-w-max gap-6"
+              itemClassName={(selected) =>
+                cn(
+                  '-mb-px min-h-12 border-b-2 px-1 text-sm font-medium transition-colors',
+                  selected
+                    ? 'border-primary text-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground',
+                )
+              }
+              renderCount={(item) =>
+                item.id === 'clauses' && resolvedChunkBundle && resolvedChunkBundle.chunkCount > 0 ? (
+                  <span className="ml-1.5 rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular">
+                    {resolvedChunkBundle.chunkCount}
+                  </span>
+                ) : null
+              }
+            />
           </div>
 
           {activeTab === 'overview' ? (
-            <div className="py-6">
+            <div
+              className="py-6"
+              id={tabPanelId(baseId, activeTab)}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${activeTab}`}
+            >
               {showInlineVerbatim ? (
                 <section aria-labelledby="official-source-text-heading" className="min-w-0">
                   <h2 id="official-source-text-heading" className="section-title mb-3">
@@ -492,7 +632,7 @@ export function PolicyDetailTabs({
                   </p>
                   <button
                     type="button"
-                    onClick={() => setActiveTab('content')}
+                    onClick={() => writePolicyTab('content')}
                     className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"
                   >
                     Read full text <ArrowRight className="h-4 w-4" />
@@ -531,7 +671,7 @@ export function PolicyDetailTabs({
                   ))}
                 </ol>
                 {courtRequirements.length > 0 || requirements.length > 3 ? (
-                  <button type="button" onClick={() => setActiveTab('requirements')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">
+                  <button type="button" onClick={() => writePolicyTab('requirements')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">
                     View all requirements <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : null}
@@ -540,7 +680,12 @@ export function PolicyDetailTabs({
           ) : null}
 
           {activeTab === 'requirements' ? (
-            <div className="py-6">
+            <div
+              className="py-6"
+              id={tabPanelId(baseId, activeTab)}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${activeTab}`}
+            >
               <CourtRequirementsList title={policy.title} requirements={courtRequirements} />
               <h2 className="section-title">Editorial summary</h2>
               <ol className="mt-4 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
@@ -557,7 +702,12 @@ export function PolicyDetailTabs({
           ) : null}
 
           {activeTab === 'clauses' ? (
-            <div className="py-6">
+            <div
+              className="py-6"
+              id={tabPanelId(baseId, activeTab)}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${activeTab}`}
+            >
               {resolvedChunkBundle && resolvedChunkBundle.chunks.length > 0 ? (
                 <div className="space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-[var(--chrome)] px-4 py-3 text-xs text-muted-foreground">
@@ -576,28 +726,49 @@ export function PolicyDetailTabs({
                       </span>
                       <span>{resolvedChunkBundle.licenceLabel}</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <a
-                        href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
-                        className="font-medium text-primary hover:underline"
-                      >
-                        JSON
-                      </a>
-                      <span aria-hidden="true">·</span>
-                      <a
-                        href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
-                        className="font-medium text-primary hover:underline"
-                      >
-                        JSONL
-                      </a>
-                      <span aria-hidden="true">·</span>
-                      <a
-                        href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=md`}
-                        className="font-medium text-primary hover:underline"
-                      >
-                        Markdown
-                      </a>
-                    </div>
+                    <details ref={developerMenuRef} className="relative">
+                      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded border border-border bg-background px-2 py-1 font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+                        <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        Developer / RAG
+                        <ChevronDown className="h-3 w-3" aria-hidden="true" />
+                      </summary>
+                      <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <a
+                          href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=json`}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          JSON
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=jsonl`}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          JSONL
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href={`/api/policies/${encodeURIComponent(policy.id)}/chunks?format=md`}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          Markdown
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href="/api/chunks/manifest"
+                          className="font-medium text-primary hover:underline"
+                        >
+                          Chunk manifest
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a
+                          href="/llms.txt"
+                          className="font-medium text-primary hover:underline"
+                        >
+                          /llms.txt
+                        </a>
+                      </div>
+                    </details>
                   </div>
 
                   {resolvedChunkBundle.chunks.length > 1 ? (
@@ -628,6 +799,7 @@ export function PolicyDetailTabs({
                   <ol className="divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
                     {resolvedChunkBundle.chunks.map((chunk) => {
                       const pinpointCitation = `${baseCitation}, ${chunk.locator}`;
+                      const deepLinkUrl = `${SITE_URL}/policies/${policy.id}#chunk-${encodeURIComponent(chunk.anchorSlug)}`;
                       const isTargeted = highlightedAnchor === chunk.anchorSlug;
                       const bodyText =
                         chunk.reproductionTier === 'verbatim_full' && chunk.text
@@ -637,9 +809,13 @@ export function PolicyDetailTabs({
                         <li
                           key={chunk.id}
                           id={`chunk-${chunk.anchorSlug}`}
+                          tabIndex={-1}
                           className={cn(
-                            'scroll-mt-20 py-5 transition-colors',
-                            isTargeted && 'rounded-md bg-[var(--row-hover)]/70 px-3',
+                            'scroll-mt-20 border-l-[3px] py-5 transition-colors',
+                            isTargeted
+                              ? 'rounded-md border-l-primary bg-[var(--row-hover)]/70 px-3'
+                              : 'border-l-transparent',
+                            flashAnchor === chunk.anchorSlug && 'clause-arrival-flash',
                           )}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -659,6 +835,10 @@ export function PolicyDetailTabs({
                               >
                                 sha256:{chunk.chunkHash.slice(0, 10)}
                               </span>
+                              <CopyTextButton
+                                text={deepLinkUrl}
+                                label={`Copy link to ${chunk.locator}`}
+                              />
                               <CopyTextButton
                                 text={pinpointCitation}
                                 label={`Copy AGLC4 citation for ${chunk.locator}`}
@@ -711,7 +891,12 @@ export function PolicyDetailTabs({
           ) : null}
 
           {activeTab === 'content' ? (
-            <div className="py-6">
+            <div
+              className="py-6"
+              id={tabPanelId(baseId, activeTab)}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${activeTab}`}
+            >
               {verbatimSource ? (
                 <VerbatimOfficialText
                   document={verbatimSource}
@@ -823,22 +1008,18 @@ export function PolicyDetailTabs({
 }
 
 function CopyContentButton({ text, inline = false }: { text: string; inline?: boolean }) {
-  const [copied, setCopied] = useState(false);
+  const { status, copy } = useCopyStatus();
   return (
     <button
       type="button"
-      onClick={async () => {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      }}
+      onClick={() => copy(text)}
       className={cn(
         'inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-[var(--rule)] hover:text-foreground',
         inline ? 'min-h-8 shrink-0' : 'float-right ml-4 min-h-10',
       )}
     >
-      {copied ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Copy className="h-4 w-4" />}
-      {copied ? 'Copied' : 'Copy text'}
+      {status === 'copied' ? <Check className="h-4 w-4 text-[var(--trust)]" /> : <Copy className="h-4 w-4" />}
+      {status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : 'Copy text'}
     </button>
   );
 }

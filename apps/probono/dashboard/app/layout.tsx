@@ -7,7 +7,8 @@ import ThemeToggle from './theme-toggle';
 import BackToTop from './back-to-top';
 import FirstContactWebMcp from './first-contact-webmcp';
 import { getPool } from '../lib/db';
-import { getLastHealthyAt, getRadarSourceStats, headerStatus, type SourceHealthCounts } from '../lib/health-data';
+import { getLastHealthyAt, headerStatus, type SourceHealthCounts } from '../lib/health-data';
+import { getRadarSourceStats } from '../lib/radar-data';
 import './globals.css';
 import { auDate } from '../lib/au-date';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, pageMetadata, siteJsonLd } from '../lib/site-meta';
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 async function collectionStatus(): Promise<{ at: string | null; counts: SourceHealthCounts | null }> {
   try {
     const db = getPool();
-    const [at, counts] = await Promise.all([getLastHealthyAt(db), getRadarSourceStats(db)]);
+    const [at, counts] = await Promise.all([getLastHealthyAt(db), getRadarSourceStats()]);
     return { at, counts };
   } catch {
     return { at: null, counts: null };
@@ -63,7 +64,7 @@ const FOOTER_GROUPS: Array<{
     label: 'About',
     links: [
       ['https://policai.org/methodology', 'Methodology'],
-      ['https://github.com/l0cka/probono-radar', 'GitHub', 'external'],
+      ['https://github.com/l0cka/policai', 'GitHub', 'external'],
     ],
   },
 ];
@@ -88,6 +89,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-AU" className={inter.variable} suppressHydrationWarning>
       <head>
+        <link rel="alternate" type="application/atom+xml" title="Policai A2J — Recent signals" href="/feed.xml" />
         <script>{themeInitScript}</script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteJsonLd() }} />
       </head>
@@ -98,7 +100,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <Nav status={statusLink} />
         <div className="panel">
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <footer className="site-footer">
             <div className="footer-about">
               <p>

@@ -1,4 +1,4 @@
-import { daysUntil } from './deadline-data';
+import { daysUntil } from './deadline-days';
 import type { DeadlineCard } from './deadline-model';
 
 export const DUE_SOON_DAYS = 14;

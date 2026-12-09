@@ -105,7 +105,6 @@ beforeAll(() => {
   });
 });
 
-/** Serve the requirement text the page loads on demand. */
 function serveDetails(list: unknown[]) {
   const fetchMock = vi.fn(async () => Response.json({ requirements: list }));
   vi.stubGlobal('fetch', fetchMock);
@@ -135,6 +134,7 @@ describe('CourtsBrowser', () => {
     render(<CourtsBrowser policies={policies} />);
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(window.location.search).toBe('?sort=newest');
+    expect(document.activeElement).toBe(document.getElementById('filter-results'));
     expect(screen.getByText('2 of 2 instruments')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Clear filters' })).not.toBeInTheDocument();
   });
@@ -164,7 +164,7 @@ describe('CourtsBrowser', () => {
     render(<CourtsBrowser policies={policies} />);
     fireEvent.click(screen.getByRole('button', { name: /Guidelines for judicial officers/ }));
     const link = screen.getByRole('link', { name: 'View full record' });
-    link.addEventListener('click', event => event.preventDefault()); // jsdom cannot navigate; browser suite covers the real link.
+    link.addEventListener('click', event => event.preventDefault());
     fireEvent.click(link);
     expect(window.history.state.courtsScroll).toBe(650);
   });
@@ -244,6 +244,21 @@ describe('CourtsBrowser', () => {
     render(<CourtsBrowser policies={policies} requirements={requirements} />);
     fireEvent.click(screen.getByRole('button', { name: /Guidelines for judicial officers/ }));
     expect(await screen.findByText(/could not be loaded/)).toBeInTheDocument();
+  });
+  it('retries the requirement fetch from the error state and recovers the list', async () => {
+    let attempt = 0;
+    const fetchMock = vi.fn(async () => {
+      attempt += 1;
+      return attempt === 1 ? new Response('', { status: 500 }) : Response.json({ requirements: [requirements[0]] });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<CourtsBrowser policies={policies} requirements={requirements} />);
+    fireEvent.click(screen.getByRole('button', { name: /Guidelines for judicial officers/ }));
+    expect(await screen.findByText(/could not be loaded/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByText('Use generative AI to formulate reasons.')).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText(/could not be loaded/)).not.toBeInTheDocument();
   });
   it('shows material exceptions beside the lead rule, outside the quotation', async () => {
     const detailed = { ...requirements[0], exceptions: ['Only with prior leave and confidentiality safeguards.'] };
@@ -342,5 +357,90 @@ describe('CourtsBrowser', () => {
       '/policies/judicial-guidance',
     );
     expect(screen.getByText('Analysis citing this record')).toBeInTheDocument();
+  });
+
+  it('suggests recovery chips for each single-filter removal that regrows results, biggest first', async () => {
+    const recoveryFixtures = [
+      policy({ id: 'vic-judicial', title: 'Judicial officers: AI guidance', jurisdiction: 'vic', agency: 'Supreme Court of Victoria', tags: ['courts', 'judicial officers'], date: '2026-06-05' }),
+      policy({ id: 'vic-litigant', title: 'Assistance for unrepresented court users', jurisdiction: 'vic', agency: 'County Court of Victoria', tags: ['courts', 'access to justice'], date: '2026-06-01' }),
+      policy({ id: 'sa-litigant', title: 'Information for self-represented litigants', jurisdiction: 'sa', agency: 'Courts Administration Authority of South Australia', tags: ['courts', 'self-represented litigants'], date: '2025-05-01' }),
+      policy({ id: 'nsw-litigant', title: 'Help for self-represented people', jurisdiction: 'nsw', agency: 'NSW Civil and Administrative Tribunal', tags: ['courts', 'self-represented litigants'], date: '2026-03-03' }),
+    ];
+    window.history.replaceState({}, '', '/courts?q=guidance&jurisdiction=vic&audience=self-represented');
+    render(<CourtsBrowser policies={recoveryFixtures} />);
+    expect(await screen.findByText(/No items match "guidance"/)).toBeInTheDocument();
+    const group = screen.getByRole('group', { name: 'Recover instruments by removing a filter' });
+    const chips = Array.from(group.querySelectorAll('button'));
+    expect(chips.map((chip) => chip.textContent)).toEqual([
+      'Show all audiences (1 instrument)',
+      'Clear search (1 instrument)',
+    ]);
+    expect(screen.getByRole('button', { name: 'Clear filters' })).toBeInTheDocument();
+  });
+  it('clicking a recovery chip clears only that filter and shows the recovered instruments', async () => {
+    const recoveryFixtures = [
+      policy({ id: 'vic-judicial', title: 'Judicial officers: AI guidance', jurisdiction: 'vic', agency: 'Supreme Court of Victoria', tags: ['courts', 'judicial officers'], date: '2026-06-05' }),
+      policy({ id: 'vic-litigant', title: 'Assistance for unrepresented court users', jurisdiction: 'vic', agency: 'County Court of Victoria', tags: ['courts', 'access to justice'], date: '2026-06-01' }),
+      policy({ id: 'sa-litigant', title: 'Information for self-represented litigants', jurisdiction: 'sa', agency: 'Courts Administration Authority of South Australia', tags: ['courts', 'self-represented litigants'], date: '2025-05-01' }),
+      policy({ id: 'nsw-litigant', title: 'Help for self-represented people', jurisdiction: 'nsw', agency: 'NSW Civil and Administrative Tribunal', tags: ['courts', 'self-represented litigants'], date: '2026-03-03' }),
+    ];
+    window.history.replaceState({}, '', '/courts?q=guidance&jurisdiction=vic&audience=self-represented');
+    render(<CourtsBrowser policies={recoveryFixtures} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Show all audiences (1 instrument)' }));
+    expect(window.location.search).toBe('?q=guidance&jurisdiction=vic');
+    expect(document.activeElement).toBe(document.getElementById('filter-results'));
+    expect(screen.getByText('1 of 4 instruments')).toBeInTheDocument();
+    expect(screen.getByText('Judicial officers: AI guidance')).toBeInTheDocument();
+    expect(screen.queryByText('Information for self-represented litigants')).not.toBeInTheDocument();
+    expect(screen.queryByText('Help for self-represented people')).not.toBeInTheDocument();
+    expect(screen.queryByText('Assistance for unrepresented court users')).not.toBeInTheDocument();
+  });
+  it('keeps only the empty state when no single filter removal recovers an instrument', async () => {
+    const recoveryFixtures = [
+      policy({ id: 'vic-judicial', title: 'Judicial officers: AI guidelines', jurisdiction: 'vic', agency: 'Supreme Court of Victoria', tags: ['courts', 'judicial officers', 'guidelines'], date: '2026-06-05' }),
+      policy({ id: 'vic-litigant', title: 'Assistance for unrepresented court users', jurisdiction: 'vic', agency: 'County Court of Victoria', tags: ['courts', 'access to justice', 'guidance'], date: '2026-06-01' }),
+      policy({ id: 'sa-litigant', title: 'Information for self-represented litigants', jurisdiction: 'sa', agency: 'Courts Administration Authority of South Australia', tags: ['courts', 'self-represented litigants', 'guidance'], date: '2025-05-01' }),
+    ];
+    window.history.replaceState({}, '', '/courts?q=zzz&jurisdiction=sa&audience=judicial');
+    render(<CourtsBrowser policies={recoveryFixtures} />);
+    expect(await screen.findByText('No results found')).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Recover instruments by removing a filter' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Clear filters' })).toBeInTheDocument();
+  });
+  it('does not offer recovery chips with only one active filter', async () => {
+    window.history.replaceState({}, '', '/courts?q=zzz');
+    render(<CourtsBrowser policies={policies} />);
+    expect(await screen.findByText('No results found')).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Recover instruments by removing a filter' })).not.toBeInTheDocument();
+  });
+  it('passes active jurisdiction to Audit CTA, links per-court pack, and offers A2J resources for self-represented audience', () => {
+    render(<CourtsBrowser policies={policies} requirements={requirements} />);
+    expect(
+      screen.getByRole('link', { name: /Open Court AI Readiness Pack on Policai Audit/ }),
+    ).toHaveAttribute('href', 'https://audit.policai.org/pack?pack=court');
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Filter by jurisdiction' }), {
+      target: { value: 'vic' },
+    });
+    expect(
+      screen.getByRole('link', { name: /Open Court AI Readiness Pack on Policai Audit/ }),
+    ).toHaveAttribute('href', 'https://audit.policai.org/pack?pack=court&j=vic');
+
+    fireEvent.click(screen.getByRole('button', { name: /Guidelines for judicial officers/ }));
+    expect(screen.getByRole('link', { name: /Include in Court Audit Pack/ })).toHaveAttribute(
+      'href',
+      'https://audit.policai.org/pack?pack=court&policies=judicial-guidance',
+    );
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Filter by audience' }), {
+      target: { value: 'self-represented' },
+    });
+    expect(
+      screen.getByRole('link', { name: /Tech & justice radar on Policai A2J/ }),
+    ).toHaveAttribute('href', 'https://a2j.policai.org/?stream=tech_justice#radar-feed');
+    expect(screen.getByRole('link', { name: /A2J sector directory/ })).toHaveAttribute(
+      'href',
+      'https://a2j.policai.org/sector',
+    );
   });
 });

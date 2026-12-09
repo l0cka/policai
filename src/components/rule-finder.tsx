@@ -1,9 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Check, FileSearch, Search, X } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
+import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 import { getClauseKindLabel } from '@/lib/chunks/labels';
 import type { ClauseSearchHit } from '@/lib/chunks/search';
 import type { ClauseKind } from '@/lib/chunks/types';
@@ -17,6 +19,7 @@ import {
   QUESTIONS,
   STATE_JURISDICTIONS,
   suggestedUseCasesForAudiences,
+  suggestFinderRecoveries,
 } from '@/lib/rule-finder/questions';
 import {
   audienceLabel,
@@ -31,6 +34,37 @@ import { cn } from '@/lib/utils';
 import { getJurisdictionName, getPolicyStatusName, type Jurisdiction } from '@/types';
 
 type Picks = Record<string, number>;
+
+interface FinderPreset {
+  label: string;
+  detail: string;
+  audiences: readonly Audience[];
+  useAllStates?: boolean;
+}
+
+const PRACTITIONER_PRESETS: readonly FinderPreset[] = [
+  {
+    label: 'Law firm / litigation',
+    detail: 'Court rules + Privacy Act across Australia',
+    audiences: ['court_user', 'privacy_act_entity'],
+    useAllStates: true,
+  },
+  {
+    label: 'Private business >$3M',
+    detail: 'Privacy Act + online & AI services',
+    audiences: ['privacy_act_entity', 'online_service'],
+  },
+  {
+    label: 'Commonwealth agency',
+    detail: 'DTA policy, standards + Privacy Act',
+    audiences: ['commonwealth_entity', 'privacy_act_entity'],
+  },
+  {
+    label: 'Financial services',
+    detail: 'APRA, ASIC + Privacy Act',
+    audiences: ['financial_services', 'privacy_act_entity'],
+  },
+];
 
 interface ClauseMatchState {
   query: string;
@@ -66,7 +100,7 @@ function subscribeLocation(listener: () => void): () => void {
 }
 
 function replaceSearch(search: string) {
-  window.history.replaceState(null, '', search ? `?${search}` : window.location.pathname);
+  window.history.replaceState(window.history.state, '', search ? `?${search}` : window.location.pathname);
   for (const listener of locationListeners) listener();
 }
 
@@ -98,9 +132,37 @@ export function RuleFinder({
   const [jurisdictions, setJurisdictions] = useState<ReadonlySet<Jurisdiction>>(new Set());
   const search = useSyncExternalStore(subscribeLocation, () => window.location.search, () => '');
   const result = useMemo(() => decodeAnswers(search), [search]);
+  const mode = result ? 'results' : 'questions';
+  const previousMode = useRef<'questions' | 'results' | null>(null);
+
+  useEffect(() => {
+    const previous = previousMode.current;
+    previousMode.current = mode;
+    if (previous === null || previous === mode) return;
+    const heading = document.getElementById(
+      mode === 'results' ? 'finder-results' : 'finder-question',
+    );
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'nearest' });
+  }, [mode]);
 
   function finish(finalPicks: Picks) {
     replaceSearch(encodeAnswers(answersFrom(finalPicks, jurisdictions)));
+  }
+
+  function applyPreset(preset: FinderPreset) {
+    const presetJurisdictions =
+      jurisdictions.size > 0
+        ? jurisdictions
+        : preset.useAllStates
+          ? new Set<Jurisdiction>(STATE_JURISDICTIONS)
+          : new Set<Jurisdiction>();
+    replaceSearch(
+      encodeAnswers({
+        audiences: new Set<Audience>(preset.audiences),
+        jurisdictions: presetJurisdictions,
+      }),
+    );
   }
 
   function restart() {
@@ -119,6 +181,10 @@ export function RuleFinder({
         onUpdateUseCase={(useCase) =>
           replaceSearch(encodeAnswers({ ...result, useCase: useCase || undefined }))
         }
+        onRelax={(next) => {
+          replaceSearch(encodeAnswers(next));
+          document.getElementById('finder-results')?.focus({ preventScroll: true });
+        }}
         onRestart={restart}
       />
     );
@@ -133,6 +199,26 @@ export function RuleFinder({
       aria-labelledby="finder-question"
       className="max-w-2xl px-4 py-6 sm:px-5"
     >
+      <div className="mb-5 rounded-md border border-border bg-[var(--chrome)]/50 p-3.5">
+        <p className="text-xs font-medium text-foreground">Quick start by profile</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          Jump straight to matching rules for a common organisation type, or answer the questions below.
+        </p>
+        <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+          {PRACTITIONER_PRESETS.map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              onClick={() => applyPreset(preset)}
+              className="flex min-h-11 flex-col items-start justify-center rounded-md border border-border bg-card px-3 py-2 text-left transition-colors duration-[var(--dur-fast)] hover:border-primary/50 hover:bg-[var(--row-hover)]"
+            >
+              <span className="text-[0.8125rem] font-medium text-foreground">{preset.label}</span>
+              <span className="text-xs text-muted-foreground">{preset.detail}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="flex items-center gap-3">
         <p className="shrink-0 text-xs tabular-nums text-muted-foreground" aria-live="polite">
           Question {step + 1} of {QUESTIONS.length}
@@ -153,7 +239,7 @@ export function RuleFinder({
           ))}
         </div>
       </div>
-      <h2 id="finder-question" className="mt-5 text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
+      <h2 id="finder-question" tabIndex={-1} className="mt-5 text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
         {question.prompt}
       </h2>
       <p className="mt-1 text-[0.8125rem] leading-5 text-muted-foreground">{question.hint}</p>
@@ -220,15 +306,24 @@ export function RuleFinder({
         </div>
       )}
 
-      {step > 0 ? (
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        {step > 0 ? (
+          <button
+            type="button"
+            onClick={() => setStep(step - 1)}
+            className={quietButton}
+          >
+            Back
+          </button>
+        ) : null}
         <button
           type="button"
-          onClick={() => setStep(step - 1)}
-          className={cn(quietButton, 'mt-4')}
+          onClick={() => finish(picks)}
+          className={quietButton}
         >
-          Back
+          Skip to results
         </button>
-      ) : null}
+      </div>
     </section>
   );
 }
@@ -238,16 +333,22 @@ function FinderResults({
   policies,
   answers,
   onUpdateUseCase,
+  onRelax,
   onRestart,
 }: {
   scopes: readonly RuleScope[];
   policies: readonly FinderPolicy[];
   answers: FinderAnswers;
   onUpdateUseCase: (useCase: string) => void;
+  onRelax: (answers: FinderAnswers) => void;
   onRestart: () => void;
 }) {
   const groups = useMemo(() => findRules(scopes, policies, answers), [scopes, policies, answers]);
   const found = useMemo(() => groups.flatMap((group) => group.rules), [groups]);
+  const recoveries = useMemo(
+    () => (found.length === 0 ? suggestFinderRecoveries(scopes, policies, answers) : []),
+    [found.length, scopes, policies, answers],
+  );
   const matchedPolicyIds = useMemo(
     () => found.map(({ policy }) => policy.id).sort(),
     [found],
@@ -256,6 +357,8 @@ function FinderResults({
   const activeUseCase = answers.useCase?.trim() ?? '';
 
   const [draftUseCase, setDraftUseCase] = useState(activeUseCase);
+  const useCaseRef = useRef<HTMLInputElement>(null);
+  useSearchShortcut(useCaseRef);
   const [selectedKind, setSelectedKind] = useState<'all' | ClauseKind>('all');
   const [showAllHits, setShowAllHits] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
@@ -353,10 +456,16 @@ function FinderResults({
     return map;
   }, [visibleHits]);
 
-  const auditParams = encodeAnswers({
-    audiences: answers.audiences,
-    jurisdictions: answers.jurisdictions,
-  });
+  const auditParts: string[] = [];
+  const sortedAudiences = [...answers.audiences].sort();
+  if (sortedAudiences.length > 0) {
+    auditParts.push(`who=${sortedAudiences.map(encodeURIComponent).join(',')}`);
+  }
+  const selectedStates = STATE_JURISDICTIONS.filter((code) => answers.jurisdictions.has(code));
+  if (selectedStates.length > 0) {
+    auditParts.push(`j=${selectedStates.map(encodeURIComponent).join(',')}`);
+  }
+  const auditParams = auditParts.join('&');
 
   function applyUseCase(nextText: string) {
     const cleaned = nextText.trim().slice(0, 300);
@@ -379,7 +488,7 @@ function FinderResults({
     <section aria-labelledby="finder-results">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-[var(--rule-hair)] px-4 py-4 sm:px-5">
         <div className="min-w-0 max-w-[72ch]">
-          <h2 id="finder-results" className="text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
+          <h2 id="finder-results" tabIndex={-1} className="text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
             {found.length === 1 ? '1 rule names' : `${found.length} rules name`} organisations like yours
           </h2>
           <p className="mt-1 text-[0.8125rem] leading-5 text-muted-foreground">
@@ -421,6 +530,7 @@ function FinderResults({
               ) : null}
             </>
           ) : null}
+          <CopyViewLinkButton className={quietButton} />
           <button
             type="button"
             onClick={onRestart}
@@ -430,6 +540,39 @@ function FinderResults({
           </button>
         </div>
       </div>
+
+      {found.length === 0 ? (
+        <div className="border-b border-[var(--rule-hair)] bg-card/50 px-4 py-5 sm:px-5">
+          <p className="max-w-[72ch] text-[0.8125rem] leading-5 text-muted-foreground">
+            No reviewed rule in the register names your answers yet.
+          </p>
+          {recoveries.length > 0 ? (
+            <div
+              role="group"
+              aria-label="Recover rules by broadening your answers"
+              className="mt-3 flex flex-wrap items-center gap-2"
+            >
+              {recoveries.map((recovery) => (
+                <button
+                  key={recovery.id}
+                  type="button"
+                  onClick={() => onRelax(recovery.answers)}
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
+                >
+                  {recovery.label}{' '}
+                  <span className="tabular-nums text-muted-foreground">
+                    ({recovery.recovered} more {recovery.recovered === 1 ? 'rule' : 'rules'})
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              Broadening your answers would still find no reviewed rule. Start again with different answers.
+            </p>
+          )}
+        </div>
+      ) : null}
 
       {found.length > 0 ? (
         <section
@@ -474,6 +617,7 @@ function FinderResults({
                 className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
               />
               <input
+                ref={useCaseRef}
                 type="search"
                 aria-label="Describe your AI use case"
                 placeholder="e.g. customer chatbot, automated credit decisions, drafting affidavits…"
@@ -621,7 +765,7 @@ function FinderResults({
                             {getClauseKindLabel(hit.clauseKind)}
                           </span>
                           <Link
-                            href={`/policies/${hit.policyId}#clause-${hit.anchorSlug}`}
+                            href={`/policies/${hit.policyId}#chunk-${encodeURIComponent(hit.anchorSlug)}`}
                             className="text-[0.8125rem] font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
                           >
                             {hit.policyTitle}
@@ -636,7 +780,7 @@ function FinderResults({
                       </blockquote>
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                         <Link
-                          href={`/policies/${hit.policyId}#clause-${hit.anchorSlug}`}
+                          href={`/policies/${hit.policyId}#chunk-${encodeURIComponent(hit.anchorSlug)}`}
                           className="font-medium text-primary underline-offset-4 hover:underline"
                         >
                           Open clause
@@ -738,7 +882,7 @@ function FinderResults({
                                 {getClauseKindLabel(hit.clauseKind)}
                               </span>{' '}
                               <Link
-                                href={`/policies/${policy.id}#clause-${hit.anchorSlug}`}
+                                href={`/policies/${policy.id}#chunk-${encodeURIComponent(hit.anchorSlug)}`}
                                 className="font-medium text-primary underline underline-offset-4 hover:no-underline"
                               >
                                 {hit.locator}

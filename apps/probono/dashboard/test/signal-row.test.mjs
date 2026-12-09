@@ -46,11 +46,25 @@ describe('signal row', () => {
     assert.equal(text(render({ item: { ...item, stream: 'other' } }), 'item-stream'), 'Unclassified');
   });
 
+  it('renders an extracted closing-date badge and countdown when present', () => {
+    const html = render({
+      item: { ...item, closing_date: '2026-12-08' },
+      today: '2026-12-04',
+    });
+    assert.match(html, /class="item-closing due-soon">Closes 8 Dec · in 4 days<\/span>/);
+    const pastHtml = render({
+      item: { ...item, closing_date: '2026-12-01' },
+      today: '2026-12-04',
+    });
+    assert.doesNotMatch(pastHtml, /item-closing/);
+  });
+
   it('pages that list only opportunities pass markOpportunity={false}', async () => {
     const feed = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8');
     assert.match(feed, /<SignalRow[^>]*opportunity=\{row\.opportunity_open\}[^>]*markOpportunity=\{!opp\}/);
     const week = await readFile(new URL('../app/this-week/page.tsx', import.meta.url), 'utf8');
-    assert.match(week, /opportunities\.rows\.map\(\(item\) => <SignalRow[^>]*opportunity markOpportunity=\{false\}/);
+    assert.match(week, /closingSoon\.map\(\(item\) => <SignalRow[^>]*opportunity markOpportunity=\{false\}/);
+    assert.match(week, /ongoing\.map\(\(item\) => <SignalRow[^>]*opportunity markOpportunity=\{false\}/);
   });
 
   it('lays out one line in the mock-up column order when the list is wide, two lines otherwise', async () => {

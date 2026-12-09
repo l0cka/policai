@@ -71,6 +71,12 @@ describe('Editorial identity and navigation', () => {
       ['A2J', 'https://a2j.policai.org', null],
       ['Audit', 'https://audit.policai.org', null],
     ]);
+    expect(links.map((link) => link.getAttribute('title'))).toEqual([
+      'Register: Public AI rules register',
+      'A2J: Access to justice radar',
+      'Audit: Private audit packs & workspaces',
+    ]);
+    expect(within(sidebar).getByText('Public AI rules register')).toBeInTheDocument();
     const wordmark = within(sidebar).getByRole('link', { name: 'Policai home' });
     expect(wordmark.nextElementSibling).toBe(sites);
     for (const link of links) expect(link).toHaveClass('h-[30px]', 'pointer-coarse:h-11', 'rounded-md', 'font-medium');

@@ -7,8 +7,10 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type RefObject,
 } from 'react';
 import Link from 'next/link';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { StatusPill } from '@/components/policy-indicators';
 import { cn } from '@/lib/utils';
 import {
@@ -105,6 +107,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
   const buttons = useRef(new Map<string, HTMLButtonElement>());
   const mapRef = useRef<HTMLDivElement>(null);
   const drillRef = useRef<HTMLTableRowElement>(null);
+  const drillRegionRef = useRef<HTMLDivElement>(null);
 
   const table = coverageTable(data, state.axis);
   const { rows } = table;
@@ -119,7 +122,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
     setState(next);
     const query = serializeCoverageViewState(next).toString();
     window.history[mode === 'push' ? 'pushState' : 'replaceState'](
-      {},
+      window.history.state,
       '',
       `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
     );
@@ -130,6 +133,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
   useEffect(() => {
     if (!scrollToDrill.current) return;
     scrollToDrill.current = false;
+    drillRegionRef.current?.focus({ preventScroll: true });
     drillRef.current?.scrollIntoView({ block: 'nearest' });
   }, [state]);
 
@@ -247,12 +251,13 @@ export function CoverageMap({ data }: { data: CoverageData }) {
   const selectedRow = 'row' in selection ? selection.row : null;
   const selectedColumn = 'column' in selection ? selection.column : null;
   const rowNoun = state.axis === 'theme' ? 'Theme' : 'Type';
+  const hasUrlState = serializeCoverageViewState(state).toString() !== '';
 
   const drillRow =
     selection.kind === 'none' ? null : (
       <tr ref={drillRef} role="row" className="coverage-drill-row">
         <td role="cell" colSpan={COVERAGE_JURISDICTIONS.length + 2}>
-          <Drilldown data={data} rows={rows} selection={selection} axis={state.axis} onClear={clear} />
+          <Drilldown data={data} rows={rows} selection={selection} axis={state.axis} onClear={clear} regionRef={drillRegionRef} />
         </td>
       </tr>
     );
@@ -272,13 +277,16 @@ export function CoverageMap({ data }: { data: CoverageData }) {
             </button>
           ))}
         </div>
-        <div className="coverage-legend" aria-hidden="true">
-          <span>Records</span>
-          {COVERAGE_LEVELS.map(({ level, label }) => (
-            <span key={level} className="coverage-swatch" data-level={level}>
-              {label}
-            </span>
-          ))}
+        <div className="inline-flex items-center gap-3 text-[0.8125rem]">
+          <div className="coverage-legend" aria-hidden="true">
+            <span>Records</span>
+            {COVERAGE_LEVELS.map(({ level, label }) => (
+              <span key={level} className="coverage-swatch" data-level={level}>
+                {label}
+              </span>
+            ))}
+          </div>
+          {hasUrlState ? <CopyViewLinkButton className="h-8 px-2 pointer-coarse:h-11" /> : null}
         </div>
       </div>
 
@@ -453,16 +461,18 @@ function Drilldown({
   selection,
   axis,
   onClear,
+  regionRef,
 }: {
   data: CoverageData;
   rows: CoverageRow[];
   selection: CoverageSelection;
   axis: CoverageAxis;
   onClear: () => void;
+  regionRef: RefObject<HTMLDivElement | null>;
 }) {
   const { heading, count, groups } = summarise(rows, selection, axis);
   return (
-    <div id={DRILL_ID} role="region" aria-labelledby={DRILL_HEADING_ID} className="coverage-drill">
+    <div id={DRILL_ID} ref={regionRef} tabIndex={-1} role="region" aria-labelledby={DRILL_HEADING_ID} className="coverage-drill">
       <div className="coverage-drill-head">
         <h2 id={DRILL_HEADING_ID}>
           {heading} <span className="coverage-drill-count">{recordsLabel(count)}</span>

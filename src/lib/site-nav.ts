@@ -54,10 +54,14 @@ export const A2J_URL = 'https://a2j.policai.org';
 export const AUDIT_URL = 'https://audit.policai.org';
 export const AUDIT_CTA_ENABLED = process.env.NEXT_PUBLIC_POLICAI_AUDIT_LIVE !== 'false';
 
-export const POLICAI_SITES: readonly (NavLink & { current: boolean })[] = [
-  { href: 'https://policai.org', label: 'Register', current: true },
-  { href: A2J_URL, label: 'A2J', current: false },
-  ...(AUDIT_CTA_ENABLED ? [{ href: AUDIT_URL, label: 'Audit', current: false }] : []),
+type SiteLink = NavLink & { current: boolean; description: string };
+
+export const POLICAI_SITES: readonly SiteLink[] = [
+  { href: 'https://policai.org', label: 'Register', current: true, description: 'Public AI rules register' },
+  { href: A2J_URL, label: 'A2J', current: false, description: 'Access to justice radar' },
+  ...(AUDIT_CTA_ENABLED
+    ? [{ href: AUDIT_URL, label: 'Audit', current: false, description: 'Private audit packs & workspaces' }]
+    : []),
 ];
 
 function routeContains(pathname: string, href: string): boolean {
@@ -74,5 +78,8 @@ export function linkCurrent(href: string, pathname: string): 'page' | 'true' | u
 }
 
 export function groupForPage(pathname: string): NavGroup | null {
-  return [...NAV_GROUPS, ABOUT_GROUP].find((group) => group.links.some((link) => link.href === pathname)) ?? null;
+  const groups = [...NAV_GROUPS, ABOUT_GROUP];
+  const exact = groups.find((group) => group.links.some((link) => link.href === pathname));
+  if (exact) return exact;
+  return groups.find((group) => group.links.some((link) => Boolean(linkCurrent(link.href, pathname)))) ?? null;
 }

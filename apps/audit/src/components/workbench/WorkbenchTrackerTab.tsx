@@ -406,15 +406,33 @@ export function WorkbenchTrackerTab({
               onChange={(event) => onUpdateFilters({ search: event.target.value })}
               onKeyDown={(event) => {
                 if (event.key === 'Escape') {
-                  event.currentTarget.blur();
+                  if (filters.search !== '') {
+                    onUpdateFilters({ search: '' });
+                  } else {
+                    event.currentTarget.blur();
+                  }
                 }
               }}
               placeholder="Search title, actor, quote, locator, control ref, owner…"
               aria-label="Search obligations"
             />
-            <span className="wb-search-kbd" aria-hidden="true">
-              /
-            </span>
+            {filters.search !== '' ? (
+              <button
+                type="button"
+                className="wb-search-clear"
+                aria-label="Clear obligation search"
+                onClick={() => {
+                  onUpdateFilters({ search: '' });
+                  searchInputRef.current?.focus();
+                }}
+              >
+                <IconX size={14} />
+              </button>
+            ) : (
+              <span className="wb-search-kbd" aria-hidden="true">
+                /
+              </span>
+            )}
           </div>
 
           <select
@@ -570,7 +588,7 @@ export function WorkbenchTrackerTab({
               </button>
             ) : null}
           </div>
-          <p className="wb-filter-count tabular">
+          <p className="wb-filter-count tabular" aria-live="polite">
             Showing {filteredTrackerRows.length} of {trackerRows.length} obligations
           </p>
         </div>

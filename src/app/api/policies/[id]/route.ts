@@ -2,11 +2,11 @@ import { getPolicyById } from "@/lib/data-service";
 import {
   checkPublicApiRequest,
   publicApiError,
+  publicApiInternalError,
   publicApiJson,
   publicApiOptions,
 } from "@/lib/public-api";
 
-// GET - Retrieve a single policy by ID (read-only public API)
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
@@ -27,8 +27,7 @@ export async function GET(
       success: true,
     });
   } catch (error) {
-    console.error("Error reading policy:", error);
-    return publicApiError("Failed to read policy", 500);
+    return publicApiInternalError("policies/[id]", error);
   }
 }
 

@@ -67,6 +67,24 @@ its stream in words, so colour is never the only cue.
   page. From 1024px it keeps the about text, the data date and only the links
   the sidebar lacks (Methodology and GitHub): groups marked `inSidebar` in
   `app/layout.tsx` and the footer theme toggle are hidden.
+- **Scroll to top.** The fixed button in `app/back-to-top.tsx` appears after
+  300px of scroll. Activating it focuses `#main-content` (`tabIndex={-1}` on
+  `<main>` in `app/layout.tsx`) with `preventScroll: true` before scrolling to
+  the top, so keyboard and screen-reader focus stays on the page when the
+  button unmounts; the scroll is `auto` under `prefers-reduced-motion: reduce`
+  and `smooth` otherwise. The button carries `data-print-hidden`, which the
+  `@media print` block hides with the other chrome. `test/back-to-top.test.mjs`
+  pins all of it.
+- **Route errors.** `app/error.tsx` catches unexpected render errors in every
+  segment and renders a branded recovery screen inside the shell, replacing the
+  framework default. It reuses the page-bar idiom, wraps the bar and intro in
+  `role="alert"` so the swap is announced, and moves focus to the heading on
+  mount. Two recovery paths: a `Try again` button calling Next's `reset` prop,
+  which re-renders the failed segment (search and filters survive because they
+  live in the address bar), and a `Return to the feed` link. The thrown value is
+  deliberately never rendered: server errors arrive genericised with a digest
+  and client messages can leak internals. `test/error-boundary.test.mjs` pins
+  the alert region, both recovery paths, the heading focus and the no-leak rule.
 - **Titles and canonicals.** Titles read "Page · Policai A2J". The site answers
   on a2j.policai.org and on probono.policai.org from before the rename, so each
   page sets a canonical; `alternates.canonical: './'` resolves against
@@ -110,13 +128,28 @@ its stream in words, so colour is never the only cue.
   filtered or paginated views, there is no strip. The feed fetches every
   closing card once and gives the rail the first five.
 - **Deadlines.** Closing dates group by week (Monday to Sunday) under the
-  eight-week strip; each strip bar jumps to its week, and week headings clear
-  the sticky top bar. The sector calendar and recently closed lists use the
-  same row grammar without urgency colour, and keep the precision the source
-  gave ("Sep 2026", never an invented day).
+  eight-week strip; each strip bar jumps to its week, the week section takes
+  keyboard focus on arrival (`tabIndex={-1}` on every `#week-<date>` anchor),
+  and week headings clear the sticky top bar. The closing list is a
+  client-side layer (`app/closing-soon.tsx`) over the server-rendered rows:
+  a keyword search over title, kind and also-reported-by sources, a closing
+  window (all, 14 or 30 days) and a `Showing`-style `N of M` count in an
+  `aria-live="polite"` region, with one-click clearing when a filter is
+  active and a no-matches state. Without JavaScript the full list renders.
+  The sector calendar and recently closed lists use the same row grammar
+  without urgency colour, and keep the precision the source gave ("Sep 2026",
+  never an invented day).
 - **Sector.** The reference is file-backed and renders without Postgres in a
   local checkout; production still fails loudly if a configured database cannot
-  be queried. The directory is two-line rows that open in place.
+  be queried. The directory is two-line rows that open in place, and its search
+  (`?q=`), jurisdiction (`?j=`), kind (`?tier=`) and radar-only (`?monitored=1`)
+  filters own validated URL state (`lib/sector-directory-url.ts`): a filtered
+  directory is shareable and survives reload and Back/Forward, invalid parameter
+  values fall back to the unfiltered default, defaults stay out of the URL,
+  unrelated parameters are preserved, and the `Showing N of M` count sits in an
+  `aria-live="polite"` region. The search box keeps a local draft while typing,
+  so multi-word queries and trailing spaces are not swallowed by the trimmed URL
+  read; filtering itself uses the trimmed, deferred value.
 - **Diagram and map.** The diagram scrolls inside its own frame rather than
   shrinking, so its labels stay readable and the page never scrolls sideways.
   Its type sizes are viewBox units against a 1440-unit width, and the SVG keeps
@@ -131,11 +164,18 @@ its stream in words, so colour is never the only cue.
 
 - **Size.** Controls are 32 to 36px (`--control-height`) and grow to
   `--touch-target` (44px) on coarse pointers.
-- **Search inputs.** The feed and sector directory inputs share one rule for
-  border, `--radius-control`, background and minimum height. Each input's own
-  rule sets only its size and padding. Focus changes the border colour, and
-  keyboard focus adds the shared outline; the `:focus` rule sets no outline. No
-  input draws a `box-shadow` ring.
+- **Search inputs.** The feed, sector directory and deadlines closing inputs
+  share one rule for border, `--radius-control`, background and minimum
+  height. Each input's own rule sets only its size and padding. Focus changes
+  the border colour, and keyboard focus adds the shared outline; the `:focus`
+  rule sets no outline. No input draws a `box-shadow` ring.
+- **Search shortcuts.** Pressing `/` outside an editable element focuses the
+  feed, sector or deadlines search input without typing the slash; the
+  listener ignores modified keys, in-progress composition, editable targets
+  and open dialogs. The sector search and the deadlines closing search both
+  clear with Escape or their labelled clear button and return focus to the
+  input. These are progressive layers on the JavaScript-free form, directory
+  and deadline list.
 - **Selected state.** The selected sector tab, the pressed relationship chip
   and the checked theme option use `--selected-bg`, `--selected-fg` and
   `--selected-border`. A selected filter or navigation item uses a neutral

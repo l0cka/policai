@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseRegisterState, registerParams, selectRegisterPolicies, topThemes, toRegisterPolicy, updateRegisterState } from './policy-register';
+import { parseRegisterState, registerParams, selectRegisterPolicies, suggestFilterRelaxations, topThemes, toRegisterPolicy, updateRegisterState } from './policy-register';
 import { buildPolicy } from '@/test/factories';
 
 describe('register state', () => {
@@ -44,6 +44,61 @@ describe('register state', () => {
     expect(parseRegisterState(registerParams(state))).toEqual(state);
     expect(selectRegisterPolicies([bill, buildPolicy({ id: 'guideline' })], state).map(p => p.id)).toEqual(['bill']);
     expect(selectRegisterPolicies([bill], { ...state, stages: ['in_force'] })).toEqual([]);
+  });
+});
+
+describe('suggestFilterRelaxations', () => {
+  it('ranks single-filter recoveries by the records they bring back', () => {
+    const policies = [
+      buildPolicy({ id: 'fed', jurisdiction: 'federal', tags: ['assurance'] }),
+      buildPolicy({ id: 'nsw', jurisdiction: 'nsw', tags: ['assurance'] }),
+      buildPolicy({ id: 'qld', jurisdiction: 'qld', tags: ['risk'] }),
+    ];
+    const state = parseRegisterState(new URLSearchParams('q=assurance&jurisdiction=qld&type=framework'));
+    expect(selectRegisterPolicies(policies, state)).toEqual([]);
+    expect(suggestFilterRelaxations(policies, state)).toEqual([
+      { dimension: 'jurisdictions', label: 'Remove Queensland', count: 2, patch: { jurisdictions: [] } },
+      { dimension: 'search', label: 'Clear search', count: 1, patch: { search: '' } },
+    ]);
+    const relaxed = updateRegisterState(state, { jurisdictions: [] });
+    expect(selectRegisterPolicies(policies, relaxed).map(p => p.id)).toEqual(['nsw', 'fed']);
+  });
+  it('offers nothing when no single removal recovers a record', () => {
+    const policies = [buildPolicy({ id: 'fed', jurisdiction: 'federal', tags: ['assurance'] })];
+    const state = parseRegisterState(new URLSearchParams('q=nonexistent&jurisdiction=nsw'));
+    expect(suggestFilterRelaxations(policies, state)).toEqual([]);
+  });
+  it('recovers records when a stage filter is the blocker', () => {
+    const source = { url: 'https://www.aph.gov.au/bill' };
+    const bill = buildPolicy({
+      id: 'bill',
+      type: 'legislation',
+      legislative: {
+        kind: 'bill',
+        ref: { register: 'aph', billId: 's1471' },
+        origin: 'private_member',
+        events: [{ date: '2025-11-24', precision: 'day', event: { kind: 'introduced', chamber: 'upper' }, source }],
+      },
+    });
+    const state = parseRegisterState(new URLSearchParams('stage=in_force'));
+    expect(suggestFilterRelaxations([bill, buildPolicy({ id: 'guideline' })], state)).toEqual([
+      { dimension: 'stages', label: 'Remove In force', count: 2, patch: { stages: [] } },
+    ]);
+  });
+  it('caps the suggestions at four and keeps the order deterministic', () => {
+    const jurisdictions: ('federal' | 'nsw' | 'qld' | 'vic' | 'wa')[] = ['federal', 'nsw', 'qld', 'vic', 'wa'];
+    const policies = jurisdictions.map((jurisdiction, index) =>
+      buildPolicy({ id: `record-${index}`, jurisdiction, tags: ['assurance'], themes: ['risk-assurance'] }),
+    );
+    const state = parseRegisterState(new URLSearchParams('q=assurance&jurisdiction=qld&type=framework&status=active&theme=risk-assurance'));
+    const relaxations = suggestFilterRelaxations(policies, state);
+    expect(relaxations.map(({ dimension, count }) => ({ dimension, count }))).toEqual([
+      { dimension: 'jurisdictions', count: 5 },
+      { dimension: 'search', count: 1 },
+      { dimension: 'themes', count: 1 },
+      { dimension: 'types', count: 1 },
+    ]);
+    expect(suggestFilterRelaxations(policies, state)).toEqual(relaxations);
   });
 });
 

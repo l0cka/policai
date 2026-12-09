@@ -1,7 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState, type CSSProperties } from 'react';
+import {
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from 'react';
 import {
   IconArrowRight,
   IconCheck,
@@ -22,6 +28,7 @@ import { PageIntro } from '@/components/layout/PageIntro';
 import { AustraliaReadinessMap } from '@/components/viz/AustraliaReadinessMap';
 import { FacetBreakdownChart } from '@/components/viz/BreakdownCharts';
 import type { PackScopeParams } from '@/lib/catalog';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import type { AuditPackDocument } from '@/lib/export-pack';
 import { PACK_PRODUCTS } from '@/lib/pricing';
 import {
@@ -61,6 +68,8 @@ export interface PackExplorerProps {
   serverNowMs?: number;
 }
 
+const PACK_VIEW_MODES: readonly PackViewMode[] = ['obligations', 'instruments'];
+
 export function PackExplorer({
   token,
   document,
@@ -80,7 +89,9 @@ export function PackExplorer({
     viewMode: initialViewMode,
   });
   const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyFeedback, setCopyFeedback] = useState<{ id: string; ok: boolean } | null>(null);
+  const viewTabRefs = useRef(new Map<PackViewMode, HTMLButtonElement>());
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const encodedToken = encodeURIComponent(token);
   const product = PACK_PRODUCTS[packKind];
@@ -158,17 +169,51 @@ export function PackExplorer({
   const daysRemaining = computeDaysRemaining(expiresAt, referenceNowMs);
   const creditDaysRemaining = computeDaysRemaining(creditExpiresAt, referenceNowMs);
 
-  const handleCopy = async (id: string, text: string) => {
-    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedId(id);
-      window.setTimeout(() => {
-        setCopiedId((current) => (current === id ? null : current));
-      }, 2000);
-    } catch {
-      setCopiedId(null);
+  const isCopied = (id: string) => copyFeedback?.id === id && copyFeedback.ok;
+
+  const switchViewMode = (mode: PackViewMode) => {
+    setFilters((prev) => ({ ...prev, viewMode: mode }));
+    viewTabRefs.current.get(mode)?.focus();
+  };
+
+  const handleViewTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentMode: PackViewMode,
+  ) => {
+    const index = PACK_VIEW_MODES.indexOf(currentMode);
+    if (index < 0) return;
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      switchViewMode(PACK_VIEW_MODES[(index + 1) % PACK_VIEW_MODES.length]);
+      return;
     }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      switchViewMode(PACK_VIEW_MODES[(index - 1 + PACK_VIEW_MODES.length) % PACK_VIEW_MODES.length]);
+      return;
+    }
+    if (event.key === 'Home') {
+      event.preventDefault();
+      switchViewMode(PACK_VIEW_MODES[0]);
+      return;
+    }
+    if (event.key === 'End') {
+      event.preventDefault();
+      switchViewMode(PACK_VIEW_MODES[PACK_VIEW_MODES.length - 1]);
+    }
+  };
+
+  const clearSearchAndRefocus = () => {
+    setFilters((prev) => ({ ...prev, query: '' }));
+    searchInputRef.current?.focus();
+  };
+
+  const handleCopy = async (id: string, text: string) => {
+    const ok = await copyTextToClipboard(text);
+    setCopyFeedback({ id, ok });
+    window.setTimeout(() => {
+      setCopyFeedback((current) => (current?.id === id ? null : current));
+    }, 2000);
   };
 
   const toggleRow = (key: string) => {
@@ -204,6 +249,31 @@ export function PackExplorer({
       viewMode: 'obligations',
     });
   };
+
+  const upgradeRedirectParams = new URLSearchParams();
+  upgradeRedirectParams.set('upgrade', '1');
+  upgradeRedirectParams.set('pack', packKind === 'court_pack' ? 'court' : 'organisation');
+  if (document.scope.audiences.length > 0) {
+    upgradeRedirectParams.set('who', document.scope.audiences.join(','));
+  }
+  if (document.scope.jurisdictions.length > 0) {
+    upgradeRedirectParams.set('j', document.scope.jurisdictions.join(','));
+  }
+  if (document.scope.policyIds.length > 0) {
+    upgradeRedirectParams.set('policies', document.scope.policyIds.join(','));
+  }
+  if (document.scope.themes && document.scope.themes.length > 0) {
+    upgradeRedirectParams.set('theme', document.scope.themes.join(','));
+  }
+  if (document.packTitle) {
+    upgradeRedirectParams.set('title', document.packTitle);
+  }
+  const upgradeLoginParams = new URLSearchParams();
+  upgradeLoginParams.set('redirectTo', `/workspaces?${upgradeRedirectParams.toString()}`);
+  if (purchaserEmail) {
+    upgradeLoginParams.set('email', purchaserEmail);
+  }
+  const upgradeWorkspaceHref = `/login?${upgradeLoginParams.toString()}`;
 
   return (
     <div className="pack-explorer">
@@ -272,12 +342,25 @@ export function PackExplorer({
                 className="pack-copy-btn"
                 onClick={() => handleCopy('catalog-sha', document.catalogVersion)}
               >
-                {copiedId === 'catalog-sha' ? <IconCheck size={12} /> : <IconCopy size={12} />}
-                <span>{copiedId === 'catalog-sha' ? 'Copied SHA-256' : 'Copy SHA-256'}</span>
+                {isCopied('catalog-sha') ? <IconCheck size={12} /> : <IconCopy size={12} />}
+                <span>{isCopied('catalog-sha') ? 'Copied SHA-256' : 'Copy SHA-256'}</span>
               </button>
             </dd>
           </div>
         </dl>
+        <p
+          role="status"
+          aria-live="polite"
+          style={{
+            margin: 'var(--space-1) 0 0',
+            minHeight: '1.25em',
+            fontSize: 'var(--type-small)',
+            color:
+              copyFeedback && !copyFeedback.ok ? 'var(--alarm)' : 'var(--muted-foreground)',
+          }}
+        >
+          {copyFeedback ? (copyFeedback.ok ? 'Copied to clipboard' : 'Copy failed') : ''}
+        </p>
       </section>
 
       <div className="audit-banner" style={{ marginBlock: 0, display: 'flex', gap: '0.75rem' }}>
@@ -401,21 +484,39 @@ export function PackExplorer({
 
         <div className="pack-explorer-toolbar" data-print-hidden>
           <div className="pack-view-tabs">
-            <div className="pack-segmented" role="group" aria-label="Explorer view mode">
+            <div className="pack-segmented" role="tablist" aria-label="Explorer view mode">
               <button
                 type="button"
+                role="tab"
+                id="pack-tab-obligations"
+                aria-controls="pack-panel-obligations"
+                aria-selected={filters.viewMode === 'obligations'}
+                tabIndex={filters.viewMode === 'obligations' ? 0 : -1}
+                ref={(el) => {
+                  if (el) viewTabRefs.current.set('obligations', el);
+                  else viewTabRefs.current.delete('obligations');
+                }}
                 className="pack-segmented-btn"
-                aria-pressed={filters.viewMode === 'obligations'}
-                onClick={() => setFilters((prev) => ({ ...prev, viewMode: 'obligations' }))}
+                onClick={() => switchViewMode('obligations')}
+                onKeyDown={(event) => handleViewTabKeyDown(event, 'obligations')}
               >
                 <span>Structured obligations</span>
                 <span className="pack-pill-count">{structuredRows.length}</span>
               </button>
               <button
                 type="button"
+                role="tab"
+                id="pack-tab-instruments"
+                aria-controls="pack-panel-instruments"
+                aria-selected={filters.viewMode === 'instruments'}
+                tabIndex={filters.viewMode === 'instruments' ? 0 : -1}
+                ref={(el) => {
+                  if (el) viewTabRefs.current.set('instruments', el);
+                  else viewTabRefs.current.delete('instruments');
+                }}
                 className="pack-segmented-btn"
-                aria-pressed={filters.viewMode === 'instruments'}
-                onClick={() => setFilters((prev) => ({ ...prev, viewMode: 'instruments' }))}
+                onClick={() => switchViewMode('instruments')}
+                onKeyDown={(event) => handleViewTabKeyDown(event, 'instruments')}
               >
                 <span>All instruments in scope</span>
                 <span className="pack-pill-count">{instrumentRows.length}</span>
@@ -437,11 +538,20 @@ export function PackExplorer({
             <div className="pack-search-wrap">
               <IconSearch size={16} className="pack-search-icon" />
               <input
+                ref={searchInputRef}
                 type="search"
                 value={filters.query}
                 onChange={(event) =>
                   setFilters((prev) => ({ ...prev, query: event.target.value }))
                 }
+                onKeyDown={(event) => {
+                  if (event.key !== 'Escape') return;
+                  if (filters.query !== '') {
+                    setFilters((prev) => ({ ...prev, query: '' }));
+                  } else {
+                    event.currentTarget.blur();
+                  }
+                }}
                 placeholder="Search title, actor, action, verbatim quote, pinpoint, conditions, exceptions…"
                 aria-label="Search obligations and instruments"
                 className="input pack-search-input"
@@ -450,8 +560,8 @@ export function PackExplorer({
                 <button
                   type="button"
                   className="pack-search-clear"
-                  aria-label="Clear search query"
-                  onClick={() => setFilters((prev) => ({ ...prev, query: '' }))}
+                  aria-label="Clear pack search"
+                  onClick={clearSearchAndRefocus}
                 >
                   <IconX size={14} />
                 </button>
@@ -536,7 +646,7 @@ export function PackExplorer({
           </div>
 
           <div className="pack-filter-status">
-            <span className="tabular">
+            <span className="tabular" aria-live="polite">
               Showing{' '}
               <strong>
                 {filters.viewMode === 'obligations'
@@ -599,6 +709,11 @@ export function PackExplorer({
           </div>
         </div>
 
+        <div
+          role="tabpanel"
+          id={`pack-panel-${filters.viewMode}`}
+          aria-labelledby={`pack-tab-${filters.viewMode}`}
+        >
         {filters.viewMode === 'obligations' ? (
           filteredObligations.length === 0 ? (
             <div className="pack-empty-state">
@@ -710,13 +825,13 @@ export function PackExplorer({
                                 className="pack-copy-btn"
                                 onClick={() => handleCopy(`hash-${row.key}`, row.sourceContentHash)}
                               >
-                                {copiedId === `hash-${row.key}` ? (
+                                {isCopied(`hash-${row.key}`) ? (
                                   <IconCheck size={12} />
                                 ) : (
                                   <IconCopy size={12} />
                                 )}
                                 <span>
-                                  {copiedId === `hash-${row.key}` ? 'Copied' : 'Copy SHA-256'}
+                                  {isCopied(`hash-${row.key}`) ? 'Copied' : 'Copy SHA-256'}
                                 </span>
                               </button>
                             </div>
@@ -881,13 +996,13 @@ export function PackExplorer({
                                 handleCopy(`inst-hash-${row.policy.id}`, row.sourceContentHash)
                               }
                             >
-                              {copiedId === `inst-hash-${row.policy.id}` ? (
+                              {isCopied(`inst-hash-${row.policy.id}`) ? (
                                 <IconCheck size={12} />
                               ) : (
                                 <IconCopy size={12} />
                               )}
                               <span>
-                                {copiedId === `inst-hash-${row.policy.id}`
+                                {isCopied(`inst-hash-${row.policy.id}`)
                                   ? 'Copied'
                                   : 'Copy SHA-256'}
                               </span>
@@ -963,6 +1078,7 @@ export function PackExplorer({
             })}
           </div>
         )}
+        </div>
       </section>
 
       <section
@@ -1022,8 +1138,8 @@ export function PackExplorer({
                   className="pack-copy-btn"
                   onClick={() => handleCopy('promo-code', creditPromoCode)}
                 >
-                  {copiedId === 'promo-code' ? <IconCheck size={12} /> : <IconCopy size={12} />}
-                  <span>{copiedId === 'promo-code' ? 'Copied' : 'Copy code'}</span>
+                  {isCopied('promo-code') ? <IconCheck size={12} /> : <IconCopy size={12} />}
+                  <span>{isCopied('promo-code') ? 'Copied' : 'Copy code'}</span>
                 </button>
               </div>
               <p className="field-hint">
@@ -1042,7 +1158,7 @@ export function PackExplorer({
             </>
           )}
 
-          <Link href="/login?redirectTo=%2Fworkspaces%3Fupgrade%3D1" className="btn">
+          <Link href={upgradeWorkspaceHref} className="btn">
             <span>Upgrade to a workspace</span>
             <IconArrowRight size={16} />
           </Link>

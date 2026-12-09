@@ -52,6 +52,7 @@ export function scopedFeedPaths(
 
 export interface FollowFeed extends ScopedFeedPaths {
 	label: string;
+	home: string;
 }
 
 export function feedForFollow(follow: Follow): FollowFeed | null {
@@ -60,7 +61,32 @@ export function feedForFollow(follow: Follow): FollowFeed | null {
 		follow.kind === 'jurisdiction'
 			? `${getJurisdictionName(follow.id)} developments`
 			: `${getThemeLabel(follow.id)} records`;
-	return { label, ...scopedFeedPaths(follow.kind, follow.id) };
+	const home =
+		follow.kind === 'jurisdiction'
+			? `/developments?jurisdiction=${follow.id}`
+			: `/coverage?theme=${follow.id}`;
+	return { label, home, ...scopedFeedPaths(follow.kind, follow.id) };
+}
+
+export function buildFollowsOpml(
+	feeds: readonly FollowFeed[],
+	origin: string,
+): string {
+	const outlines = feeds
+		.map((feed) => {
+			const label = escapeXml(feed.label);
+			return `    <outline text="${label}" title="${label}" type="rss" xmlUrl="${escapeXml(`${origin}${feed.atom}`)}" htmlUrl="${escapeXml(`${origin}${feed.home}`)}"/>`;
+		})
+		.join('\n');
+	return `<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Policai followed feeds</title>
+  </head>
+  <body>
+${outlines ? `${outlines}\n` : ''}  </body>
+</opml>
+`;
 }
 
 function isoDate(value: Date | string): string {

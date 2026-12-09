@@ -478,6 +478,12 @@ time,
   text-decoration: none;
 }
 
+.site-switcher-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
 .site-switcher {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -485,6 +491,13 @@ time,
   padding: 2px;
   border-radius: 8px;
   background: var(--border);
+}
+
+.site-switcher-caption {
+  padding-inline: 0.25rem;
+  font-size: var(--type-small);
+  line-height: 1.35;
+  color: var(--muted-foreground);
 }
 
 .site-switcher-item {
@@ -1551,6 +1564,30 @@ time,
 .ws-upgrade-form {
   display: grid;
   gap: var(--space-3);
+}
+
+.ws-billing-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.home-matrix-wrap {
+  padding-top: var(--space-8);
+}
+
+.matrix-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.pricing-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .legal-document {

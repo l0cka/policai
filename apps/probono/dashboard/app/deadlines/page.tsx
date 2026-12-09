@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '../../lib/site-meta';
-import { DeadlineList, DeadlineTimeline, DeadlineWeekStrip } from '../deadlines';
-import { getDeadlineView } from '../../lib/deadline-data';
+import { DeadlineList, DeadlineWeekStrip } from '../deadlines';
+import { ClosingSoon } from '../closing-soon';
+import { getDeadlineView, sydneyToday } from '../../lib/deadline-data';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = pageMetadata({
@@ -13,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function DeadlinesPage() {
   const { closing: upcoming, calendar: milestones, closed: passed } = await getDeadlineView(30);
+  const today = sydneyToday();
 
   return (
     <>
@@ -20,6 +22,9 @@ export default async function DeadlinesPage() {
         <div className="page-bar-title">
           <h1>Deadlines</h1>
           <span className="page-count">{upcoming.length} closing · {milestones.length} in the calendar</span>
+        </div>
+        <div className="page-bar-actions">
+          <a href="/deadlines.ics" className="button">Subscribe (.ics)</a>
         </div>
       </header>
       <p className="page-intro">
@@ -32,7 +37,7 @@ export default async function DeadlinesPage() {
           Closing soon
           {upcoming.length ? <span className="list-count">{upcoming.length}</span> : null}
         </h2>
-        <DeadlineTimeline rows={upcoming} />
+        <ClosingSoon rows={upcoming} today={today} />
       </section>
 
       {milestones.length > 0 ? (

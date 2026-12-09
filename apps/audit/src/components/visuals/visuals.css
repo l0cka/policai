@@ -1,0 +1,223 @@
+.audit-visual-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 960px) {
+  .audit-visual-band {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+    align-items: stretch;
+  }
+}
+
+.audit-visual-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+  min-width: 0;
+}
+
+.audit-visual-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.audit-visual-eyebrow {
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.audit-visual-title {
+  font-size: var(--type-meta);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.audit-visual-meta {
+  font-size: var(--type-small);
+  color: var(--muted-foreground);
+}
+
+.audit-editorial-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--rule-hair);
+  border-radius: var(--radius-surface);
+  background: var(--chrome);
+  aspect-ratio: 16 / 9;
+}
+
+.audit-showcase-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.audit-showcase-img--dark {
+  display: none;
+}
+
+:root[data-theme='dark'] .audit-showcase-img--light {
+  display: none;
+}
+
+:root[data-theme='dark'] .audit-showcase-img--dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .audit-showcase-img--light {
+    display: none;
+  }
+
+  :root:not([data-theme='light']) .audit-showcase-img--dark {
+    display: block;
+  }
+}
+
+.audit-visual-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--type-small);
+  color: var(--muted-foreground);
+}
+
+.audit-visual-foot a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.audit-visual-foot a:hover {
+  text-decoration: underline;
+}
+
+.audit-diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.audit-feature-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.audit-feature-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--chrome);
+  color: var(--foreground);
+}
+
+.audit-feature-icon {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+}
+
+.audit-scan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+  text-align: center;
+}
+
+.audit-scan-wrap {
+  width: 100%;
+  max-width: 27rem;
+}
+
+.audit-scan-status {
+  font-size: var(--type-meta);
+  font-weight: 500;
+  color: var(--primary);
+}
+
+@keyframes auditFlowDash {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes auditPulseRing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.15;
+  }
+}
+
+@keyframes auditScanBeam {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(84px);
+  }
+}
+
+.audit-flow-line {
+  stroke-dasharray: 5 4;
+  animation: auditFlowDash 2.2s linear infinite;
+}
+
+.audit-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: auditPulseRing 2.6s ease-in-out infinite;
+}
+
+.audit-scan-beam {
+  animation: auditScanBeam 3.2s var(--ease-out-quint) infinite;
+}
+
+.audit-scan-beam--active {
+  animation-duration: 1.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audit-flow-line,
+  .audit-pulse-ring,
+  .audit-scan-beam {
+    animation: none;
+  }
+}

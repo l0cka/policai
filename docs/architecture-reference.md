@@ -76,6 +76,8 @@ src/
 │   ├── feeds/                    # Per-jurisdiction and per-theme Atom + JSON Feed 1.1 routes
 │   ├── data/                     # Filtered public JSON projections (policies, developments, timeline, agencies, audit-catalog)
 │   ├── not-found.tsx             # Site 404 with onward links
+│   ├── error.tsx                 # Route error boundary with retry (see ui-reference.md)
+│   ├── global-error.tsx          # Root-layout error boundary, self-contained document (see ui-reference.md)
 │   ├── agencies/                 # Temporary 307 to apsaitracker.app (owner's permission; force-dynamic
 │   │                             #   so no CDN caches it). To withdraw, restore notFound()
 │   ├── policies/[id]/            # Policy detail (server) + client tabs
@@ -146,8 +148,8 @@ docs/                             # collector.md + docs index
    records change-certainty for a known instrument, not classifier confidence,
    and these detections are equally editor-gated. `/data/developments.json`
    filters dismissed entries. Public feed entries render `id={development.id}`,
-   so `/developments#<id>` reveals the entry past the other tab and filters;
-   dismissed rows never reach the browser.
+   so `/developments#<id>` reveals the entry past the other tab and filters and
+   moves focus to the revealed row; dismissed rows never reach the browser.
    [editorial-policy.md](./editorial-policy.md) allows those fragment links.
 3. **Editorial directories** (`data/timeline.json`, `data/agencies.json`,
    `data/commonwealth-agencies.json`): may contain records awaiting review and
@@ -196,8 +198,9 @@ docs/                             # collector.md + docs index
    report, funding program) carries a note. `review` is `draft` until an editor
    approves it on a decision card, then `reviewed` with `reviewedBy`. Only
    reviewed rules reach `/rule-finder`, which returns 404 while there are none.
-   `validate:data` errors on an unknown record or a proposed record not marked
-   proposed, and warns with a count of unscoped records. The finder reports
+   `validate:data` errors on an unknown record, a review date in the future
+   (Australia/Sydney), or a proposed record not marked proposed, and warns with
+   a count of unscoped records. The finder reports
    what an instrument says about whom it covers; it never says whether a reader
    complies.
 7. **Freshness**: register source fingerprints are checked with

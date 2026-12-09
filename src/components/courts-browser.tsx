@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, useMemo, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useSyncExternalStore, useMemo, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { CourtRequirementsList } from "./court-requirements-list";
 import { ExternalLink } from "lucide-react";
@@ -17,7 +17,7 @@ import {
 } from "@/types";
 import { auDate } from "@/lib/au-date";
 import { formatPolicyDate } from "@/lib/format-policy-date";
-import { AUDIT_CTA_ENABLED, AUDIT_URL } from "@/lib/site-nav";
+import { A2J_URL, AUDIT_CTA_ENABLED, AUDIT_URL } from "@/lib/site-nav";
 import { jurisdictionAccent } from "@/lib/jurisdiction-accent";
 import type { CourtAnalysisLink } from "@/lib/court-cross-links";
 import type { RelatedInstrument } from "@/lib/related-policies";
@@ -28,7 +28,6 @@ import { MetricStrip, PageIntro } from "@/components/layout";
 import { NoResultsState } from "@/components/ui/empty-state";
 import { FilterBar, FilterSearch, FilterSelect } from "@/components/filter-bar";
 
-/** Group practice notes by jurisdiction, ordered with federal first. */
 const JURISDICTION_ORDER: Jurisdiction[] = [
 	"federal",
 	"nsw",
@@ -41,7 +40,6 @@ const JURISDICTION_ORDER: Jurisdiction[] = [
 	"nt",
 ];
 
-/** A practice note as the courts page sends it: full text, no source evidence. */
 export type CourtPolicy = Omit<Policy, "verification"> & {
 	verification: Pick<Policy["verification"], "status" | "checkedAt">;
 };
@@ -72,14 +70,94 @@ function matchesAudience(note: CourtNote, audience: AudienceFilter, requirements
 	if (audience === "all") return true;
 	const tags = note.tags.map((tag) => tag.toLowerCase());
 	if (AUDIENCE_TAGS[audience].some((tag) => tags.includes(tag))) return true;
-	// Use the published actor field, not incidental mentions in quotations.
-	// Mixed audiences remain eligible for each applicable audience.
 	const actorPatterns = {
 		profession: /\b(?:legal practitioners?|practitioners?|lawyers?|legal representatives?|professional representatives?)\b/i,
 		judicial: /\b(?:judicial officers?|judges?|judiciary)\b/i,
 		"self-represented": /\b(?:self[- ]represented|unrepresented|litigants in person|non[- ]lawyers)\b/i,
 	};
 	return requirements.some(({ actor }) => actorPatterns[audience].test(actor.replace(/\bnon[- ]lawyers?\b/gi, audience === "profession" ? "" : "$&")));
+}
+
+type CourtFilterKey = "q" | "jurisdiction" | "audience";
+
+interface CourtFilterState {
+	q: string;
+	jurisdiction: Jurisdiction | "all";
+	audience: AudienceFilter;
+}
+
+interface CourtFilterContext {
+	requirementsByPolicy: Map<string, CourtRequirementActor[]>;
+	detailsByPolicy: Map<string, ShownCourtRequirement[]>;
+}
+
+interface CourtRecovery {
+	key: CourtFilterKey;
+	label: string;
+	count: number;
+}
+
+const COURT_FILTER_KEYS: CourtFilterKey[] = ["q", "jurisdiction", "audience"];
+
+const COURT_RECOVERY_LABELS: Record<CourtFilterKey, string> = {
+	q: "Clear search",
+	jurisdiction: "Show all jurisdictions",
+	audience: "Show all audiences",
+};
+
+const COURT_RECOVERY_STABILITY: Record<CourtFilterKey, number> = {
+	audience: 0,
+	jurisdiction: 1,
+	q: 2,
+};
+
+function courtNoteMatchesFilters(note: CourtNote, filters: CourtFilterState, context: CourtFilterContext): boolean {
+	if (filters.jurisdiction !== "all" && note.jurisdiction !== filters.jurisdiction) return false;
+	if (!matchesAudience(note, filters.audience, context.requirementsByPolicy.get(note.id))) return false;
+	const query = filters.q.trim().toLowerCase();
+	if (!query) return true;
+	return [
+		note.title,
+		note.courtName,
+		JURISDICTION_NAMES[note.jurisdiction],
+		note.description,
+		note.aiSummary,
+		...note.tags,
+		...(context.requirementsByPolicy.get(note.id) ?? []).map(({ actor }) => actor),
+		...(context.detailsByPolicy.get(note.id) ?? []).flatMap((requirement) => [
+			requirement.action, requirement.source.quote, requirement.source.locator,
+			...requirement.conditions, ...requirement.exceptions, ...requirement.topics,
+		]),
+	]
+		.filter(Boolean)
+		.join(" ")
+		.toLowerCase()
+		.includes(query);
+}
+
+function relaxCourtFilters(filters: CourtFilterState, key: CourtFilterKey): CourtFilterState {
+	if (key === "q") return { ...filters, q: "" };
+	if (key === "jurisdiction") return { ...filters, jurisdiction: "all" };
+	return { ...filters, audience: "all" };
+}
+
+function suggestCourtRecoveries(notes: readonly CourtNote[], filters: CourtFilterState, context: CourtFilterContext): CourtRecovery[] {
+	const activeKeys = COURT_FILTER_KEYS.filter((key) =>
+		key === "q" ? filters.q.trim() !== "" : filters[key] !== "all",
+	);
+	if (activeKeys.length < 2) return [];
+	const candidates: CourtRecovery[] = [];
+	for (const key of activeKeys) {
+		const count = notes
+			.filter((note) => courtNoteMatchesFilters(note, relaxCourtFilters(filters, key), context))
+			.length;
+		if (count > 0) candidates.push({ key, label: COURT_RECOVERY_LABELS[key], count });
+	}
+	return candidates.sort(
+		(a, b) =>
+			b.count - a.count ||
+			COURT_RECOVERY_STABILITY[a.key] - COURT_RECOVERY_STABILITY[b.key],
+	);
 }
 
 function instrumentLabel(note: CourtNote): string {
@@ -114,7 +192,6 @@ function subscribeToCourtUrl(onChange: () => void) {
 const courtUrlSnapshot = () => window.location.search;
 const serverCourtUrlSnapshot = () => "";
 
-/** Prerendered by `app/courts/requirements.json/route.ts`; fetched once, on first need. */
 export const COURT_REQUIREMENT_DETAILS_URL = "/courts/requirements.json";
 type DetailsStatus = "idle" | "loading" | "ready" | "error";
 
@@ -125,8 +202,6 @@ function updateCourtUrl(values: Record<string, string | null>) {
 		if (value && !isDefault) url.searchParams.set(key, value);
 		else url.searchParams.delete(key);
 	}
-	// Replace this research state without a history entry per keystroke.
-	// Preserve Next's history metadata so Back retains its scroll restoration.
 	window.history.replaceState(window.history.state, "", url);
 	window.dispatchEvent(new Event("courts-state"));
 }
@@ -139,7 +214,6 @@ export function CourtsBrowser({
 	analysis = null,
 }: {
 	policies: CourtPolicy[];
-	/** Who each verified requirement binds; the text loads when a note opens or a search starts. */
 	requirements?: CourtRequirementActor[];
 	analysesByPolicy?: Record<string, CourtAnalysisLink[]>;
 	relatedByPolicy?: Record<string, RelatedInstrument[]>;
@@ -157,8 +231,6 @@ export function CourtsBrowser({
 		}
 		const container = containerRef.current;
 		if (!container) return;
-		// App Router can mount this tree while its Activity is still hidden.
-		// Wait for a real layout, rather than scrolling a viewport-height page.
 		const restore = () => {
 			if (!container.getClientRects().length || restoredScroll.current || document.documentElement.scrollHeight < window.innerHeight + top) return;
 			window.scrollTo({ top, behavior: "instant" });
@@ -183,14 +255,21 @@ export function CourtsBrowser({
 	const needsDetails = expandedId !== null || search.trim() !== "";
 	const [details, setDetails] = useState<{ status: DetailsStatus; requirements: ShownCourtRequirement[] }>({ status: "idle", requirements: [] });
 	const detailsRequested = useRef(false);
-	useEffect(() => {
-		if (!needsDetails || detailsRequested.current) return;
+	const loadDetails = useCallback(() => {
 		detailsRequested.current = true;
+		setDetails({ status: "loading", requirements: [] });
 		fetch(COURT_REQUIREMENT_DETAILS_URL)
 			.then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
 			.then((body: { requirements: ShownCourtRequirement[] }) => setDetails({ status: "ready", requirements: body.requirements }))
-			.catch(() => setDetails({ status: "error", requirements: [] }));
-	}, [needsDetails]);
+			.catch(() => {
+				detailsRequested.current = false;
+				setDetails({ status: "error", requirements: [] });
+			});
+	}, []);
+	useEffect(() => {
+		if (!needsDetails || detailsRequested.current) return;
+		loadDetails();
+	}, [needsDetails, loadDetails]);
 
 	const practiceNotes: CourtNote[] = useMemo(() => {
 		return policies
@@ -217,30 +296,19 @@ export function CourtsBrowser({
 	}, [details.requirements]);
 
 	const filteredNotes = useMemo(() => {
-		const query = search.trim().toLowerCase();
-		return practiceNotes.filter((note) => {
-			if (jurisdiction !== "all" && note.jurisdiction !== jurisdiction) return false;
-			if (!matchesAudience(note, audience, requirementsByPolicy.get(note.id))) return false;
-			if (!query) return true;
-			return [
-				note.title,
-				note.courtName,
-				JURISDICTION_NAMES[note.jurisdiction],
-				note.description,
-				note.aiSummary,
-				...note.tags,
-				...(requirementsByPolicy.get(note.id) ?? []).map(({ actor }) => actor),
-				...(detailsByPolicy.get(note.id) ?? []).flatMap((requirement) => [
-					requirement.action, requirement.source.quote, requirement.source.locator,
-					...requirement.conditions, ...requirement.exceptions, ...requirement.topics,
-				]),
-			]
-				.filter(Boolean)
-				.join(" ")
-				.toLowerCase()
-				.includes(query);
-		});
+		const filters: CourtFilterState = { q: search, jurisdiction, audience };
+		const context: CourtFilterContext = { requirementsByPolicy, detailsByPolicy };
+		return practiceNotes.filter((note) => courtNoteMatchesFilters(note, filters, context));
 	}, [audience, jurisdiction, practiceNotes, search, requirementsByPolicy, detailsByPolicy]);
+
+	const recoveries = useMemo(() => {
+		if (filteredNotes.length > 0) return [];
+		return suggestCourtRecoveries(
+			practiceNotes,
+			{ q: search, jurisdiction, audience },
+			{ requirementsByPolicy, detailsByPolicy },
+		);
+	}, [filteredNotes.length, practiceNotes, search, jurisdiction, audience, requirementsByPolicy, detailsByPolicy]);
 
 	const grouped = useMemo(() => {
 		const map = new Map<Jurisdiction, CourtNote[]>();
@@ -277,8 +345,21 @@ export function CourtsBrowser({
 				notes: grouped.get(item)!,
 			}));
 
+	const courtPackHref =
+		jurisdiction !== "all"
+			? `${AUDIT_URL}/pack?pack=court&j=${encodeURIComponent(jurisdiction)}`
+			: `${AUDIT_URL}/pack?pack=court`;
+
 	function clearFilters() {
 		updateCourtUrl({ q: null, jurisdiction: null, audience: null, expanded: null });
+		document.getElementById("filter-results")?.focus({ preventScroll: true });
+	}
+
+	function relaxFilter(key: CourtFilterKey) {
+		if (key === "q") updateCourtUrl({ q: null });
+		else if (key === "jurisdiction") updateCourtUrl({ jurisdiction: "all" });
+		else updateCourtUrl({ audience: "all" });
+		document.getElementById("filter-results")?.focus({ preventScroll: true });
 	}
 
 	return (
@@ -298,7 +379,7 @@ export function CourtsBrowser({
 							<p className="mt-1">
 								Need a timestamped, SHA-256-provenanced court compliance pack for a matter or firm audit?{" "}
 								<a
-									href={`${AUDIT_URL}/pack?pack=court`}
+									href={courtPackHref}
 									rel="noopener noreferrer"
 									className="text-primary underline underline-offset-4 hover:text-foreground"
 								>
@@ -342,8 +423,62 @@ export function CourtsBrowser({
 				</FilterSelect>
 			</FilterBar>
 
+			{audience === "self-represented" ? (
+				<aside
+					aria-label="Access to justice resources"
+					className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/50 px-4 py-3 text-xs text-muted-foreground sm:px-5"
+				>
+					<p className="min-w-0 max-w-[72ch] leading-5">
+						Looking for legal aid, community legal centres, or technology access-to-justice updates for self-represented people?
+					</p>
+					<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+						<a
+							href={`${A2J_URL}/?stream=tech_justice#radar-feed`}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+						>
+							Tech &amp; justice radar on Policai A2J
+							<ExternalLink aria-hidden="true" className="h-3 w-3" />
+						</a>
+						<a
+							href={`${A2J_URL}/sector`}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline"
+						>
+							A2J sector directory
+							<ExternalLink aria-hidden="true" className="h-3 w-3" />
+						</a>
+					</div>
+				</aside>
+			) : null}
+
 			{filteredNotes.length === 0 && !coverageGap ? (
-				<NoResultsState query={search.trim() || undefined} className="border-t-0" />
+				<>
+					<NoResultsState query={search.trim() || undefined} className="border-t-0" />
+					{recoveries.length > 0 ? (
+						<div
+							role="group"
+							aria-label="Recover instruments by removing a filter"
+							className="flex flex-wrap items-center justify-center gap-2 border-x border-b border-[var(--rule-hair)] bg-card/50 px-6 py-5"
+						>
+							{recoveries.map((recovery) => (
+								<button
+									key={recovery.key}
+									type="button"
+									onClick={() => relaxFilter(recovery.key)}
+									className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
+								>
+									{recovery.label}{' '}
+									<span className="text-muted-foreground tabular-nums">
+										({recovery.count} {recovery.count === 1 ? "instrument" : "instruments"})
+									</span>
+								</button>
+							))}
+						</div>
+					) : null}
+				</>
 			) : sections.map((section) => {
 				const sectionJurisdiction = section.id === "newest" ? null : section.id as Jurisdiction;
 				return (
@@ -420,6 +555,17 @@ export function CourtsBrowser({
 													>
 														View full record
 													</Link>
+													{AUDIT_CTA_ENABLED ? (
+														<a
+															href={`${AUDIT_URL}/pack?pack=court&policies=${encodeURIComponent(note.id)}`}
+															target="_blank"
+															rel="noopener noreferrer"
+															className="inline-flex items-center gap-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
+														>
+															Include in Court Audit Pack
+															<ExternalLink aria-hidden="true" className="h-3 w-3" />
+														</a>
+													) : null}
 												</div>
 
 												{note.verification.checkedAt && (
@@ -427,9 +573,20 @@ export function CourtsBrowser({
 												)}
 												{noteRequirementCount > 0 && details.status !== "ready" ? (
 													<p className="text-xs text-muted-foreground" role="status">
-														{details.status === "error"
-															? "The verified requirements could not be loaded. They are on the full record."
-															: `Loading ${noteRequirementCount} verified requirements…`}
+														{details.status === "error" ? (
+															<>
+																The verified requirements could not be loaded. They are on the full record.{" "}
+																<button
+																	type="button"
+																	onClick={loadDetails}
+																	className="font-medium text-primary underline-offset-4 hover:underline"
+																>
+																	Try again
+																</button>
+															</>
+														) : (
+															`Loading ${noteRequirementCount} verified requirements…`
+														)}
 													</p>
 												) : (
 													<CourtRequirementsList title={note.title} requirements={detailsByPolicy.get(note.id) ?? []} />

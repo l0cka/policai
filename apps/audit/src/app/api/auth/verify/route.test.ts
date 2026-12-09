@@ -49,6 +49,7 @@ describe('/api/auth/verify non-consuming GET and same-origin POST', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toContain('text/html');
     expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(res.headers.get('referrer-policy')).toBe('same-origin');
     expect(res.headers.get('x-frame-options')).toBe('DENY');
     expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
     expect(res.headers.get('set-cookie')).toBeNull();
@@ -72,6 +73,15 @@ describe('/api/auth/verify non-consuming GET and same-origin POST', () => {
       },
       {
         'content-type': 'application/x-www-form-urlencoded',
+        'sec-fetch-site': 'cross-site',
+      },
+      {
+        'content-type': 'application/x-www-form-urlencoded',
+        origin: 'null',
+      },
+      {
+        'content-type': 'application/x-www-form-urlencoded',
+        origin: 'null',
         'sec-fetch-site': 'cross-site',
       },
       { 'content-type': 'application/x-www-form-urlencoded' },
@@ -126,6 +136,53 @@ describe('/api/auth/verify non-consuming GET and same-origin POST', () => {
         headers: {
           'content-type': 'application/x-www-form-urlencoded',
           origin: 'https://audit.policai.org',
+          'sec-fetch-site': 'same-origin',
+        },
+        body: new URLSearchParams({ token: VALID_TOKEN }).toString(),
+      }),
+    );
+
+    expect(res.status).toBe(303);
+    expect(res.headers.get('location')).toBe('https://audit.policai.org/workspaces');
+    expect(res.headers.get('set-cookie')).toContain('policai_audit_session=');
+  });
+
+  it('accepts a same-origin POST when a browser sends Origin: null with Sec-Fetch-Site: same-origin', async () => {
+    state.dbRun = (fn) =>
+      fn((async (sql: string) => {
+        if (sql.includes('UPDATE magic_link_tokens')) {
+          return {
+            rows: [
+              {
+                email: 'gc@harbour.com.au',
+                org_name: 'Harbour Legal',
+                redirect_to: '/workspaces',
+              },
+            ],
+            rowCount: 1,
+          };
+        }
+        if (sql.includes('INSERT INTO users')) {
+          return {
+            rows: [{ id: 'user-1', email: 'gc@harbour.com.au', display_name: null }],
+            rowCount: 1,
+          };
+        }
+        if (sql.includes('FROM org_invitations')) {
+          return { rows: [], rowCount: 0 };
+        }
+        if (sql.includes('FROM memberships')) {
+          return { rows: [{ org_id: 'org-1' }], rowCount: 1 };
+        }
+        return { rows: [], rowCount: 1 };
+      }) as unknown as DbQuery);
+
+    const res = await POST(
+      new Request('https://audit.policai.org/api/auth/verify', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/x-www-form-urlencoded',
+          origin: 'null',
           'sec-fetch-site': 'same-origin',
         },
         body: new URLSearchParams({ token: VALID_TOKEN }).toString(),

@@ -9,7 +9,7 @@
     "prebuild": "mkdir -p public/maplibre && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/maplibre/",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --import ./test/helpers/register-ts-resolver.mjs --test test/*.test.mjs",
-    "build:cloudflare": "npm run prebuild && opennextjs-cloudflare build",
+    "build:cloudflare": "opennextjs-cloudflare build",
     "preview:cloudflare": "npm run build:cloudflare && opennextjs-cloudflare preview"
   },
   "dependencies": {

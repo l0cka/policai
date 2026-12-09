@@ -5,6 +5,7 @@ import type { Development, Policy } from '@/types';
 import type { DatedEntry } from '@/lib/legislation/overview';
 import {
   buildWeeklyActivityStream,
+  collectionAnchor,
   deadlinesDueSoon,
   isUrgentCountdown,
   precisionDateTime,
@@ -79,6 +80,27 @@ function policy(overrides: Partial<Policy> & { id: string }): Policy {
     ...overrides,
   } as Policy;
 }
+
+describe('collectionAnchor', () => {
+  it('prefers the last usable run over the last collection attempt', () => {
+    expect(
+      collectionAnchor({
+        lastUsableAt: '2026-09-20T19:33:45.000Z',
+        lastCollectedAt: '2026-09-19T00:00:00.000Z',
+      }),
+    ).toBe('2026-09-20T19:33:45.000Z');
+  });
+
+  it('falls back to the last collection attempt when no run is usable', () => {
+    expect(
+      collectionAnchor({ lastUsableAt: null, lastCollectedAt: '2026-09-19T00:00:00.000Z' }),
+    ).toBe('2026-09-19T00:00:00.000Z');
+  });
+
+  it('returns null when neither timestamp exists so callers stay render-pure', () => {
+    expect(collectionAnchor({ lastUsableAt: null, lastCollectedAt: null })).toBeNull();
+  });
+});
 
 describe('weekWindowEndingAt', () => {
   it('derives a 7-day window ending at the collection anchor', () => {
@@ -160,6 +182,16 @@ describe('selectWeeklyDevelopments', () => {
     ]);
   });
 
+  it('includes developments detected exactly at the window end', () => {
+    const itemsAtEnd = [development({ id: 'at-end', detectedAt: ANCHOR })];
+    expect(selectWeeklyDevelopments(itemsAtEnd, window).map((i) => i.id)).toEqual(['at-end']);
+  });
+
+  it('excludes developments with an unparseable detection time', () => {
+    const items = [development({ id: 'invalid-time', detectedAt: 'not-a-date' })];
+    expect(selectWeeklyDevelopments(items, window)).toEqual([]);
+  });
+
   it('does not mutate the input order', () => {
     const machineStrong = development({ id: 'a', relevanceScore: 0.65 });
     const directChange = development({ id: 'b', relevanceScore: 1 });
@@ -184,6 +216,17 @@ describe('selectWeeklyArticles', () => {
       'end-day',
       'mid-week',
       'start-day',
+    ]);
+  });
+
+  it('breaks ties on the same publication day alphabetically by slug', () => {
+    const items = [
+      article({ slug: 'zeta-note', publishedAt: '2026-09-18' }),
+      article({ slug: 'alpha-note', publishedAt: '2026-09-18' }),
+    ];
+    expect(selectWeeklyArticles(items, window).map((item) => item.slug)).toEqual([
+      'alpha-note',
+      'zeta-note',
     ]);
   });
 });
@@ -218,6 +261,77 @@ describe('buildWeeklyActivityStream', () => {
       'article:note-1',
     ]);
   });
+
+  it('orders same-day items legislation first, then articles, then developments', () => {
+    const stage: DatedEntry = {
+      record: policy({ id: 'bill' }) as DatedEntry['record'],
+      date: '2026-09-19',
+      precision: 'day',
+      label: 'Introduced',
+      sourceUrl: 'https://www.aph.gov.au/bill',
+    };
+    const stream = buildWeeklyActivityStream({
+      articles: [article({ slug: 'note', publishedAt: '2026-09-19' })],
+      developments: [development({ id: 'dev', detectedAt: '2026-09-18T20:00:00.000Z' })],
+      stages: [stage],
+      window,
+    });
+    expect(stream.map((item) => item.id)).toEqual([
+      'legislation:bill:2026-09-19:Introduced',
+      'article:note',
+      'development:dev',
+    ]);
+  });
+
+  it('places a detection late in the UTC day on the following Sydney day', () => {
+    const stage: DatedEntry = {
+      record: policy({ id: 'bill' }) as DatedEntry['record'],
+      date: '2026-09-19',
+      precision: 'day',
+      label: 'Introduced',
+      sourceUrl: 'https://www.aph.gov.au/bill',
+    };
+    const stream = buildWeeklyActivityStream({
+      articles: [article({ slug: 'note', publishedAt: '2026-09-20' })],
+      developments: [development({ id: 'dev', detectedAt: '2026-09-19T23:00:00.000Z' })],
+      stages: [stage],
+      window,
+    });
+    expect(stream.map((item) => item.id)).toEqual([
+      'article:note',
+      'development:dev',
+      'legislation:bill:2026-09-19:Introduced',
+    ]);
+  });
+
+  it('orders same-day same-kind items by id and ranks higher development scores first', () => {
+    const stream = buildWeeklyActivityStream({
+      articles: [
+        article({ slug: 'zeta', publishedAt: '2026-09-18' }),
+        article({ slug: 'alpha', publishedAt: '2026-09-18' }),
+      ],
+      developments: [
+        development({
+          id: 'dev-low',
+          detectedAt: '2026-09-18T12:00:00.000Z',
+          relevanceScore: 0.2,
+        }),
+        development({
+          id: 'dev-high',
+          detectedAt: '2026-09-18T12:00:00.000Z',
+          relevanceScore: 0.9,
+        }),
+      ],
+      stages: [],
+      window,
+    });
+    expect(stream.map((item) => item.id)).toEqual([
+      'article:alpha',
+      'article:zeta',
+      'development:dev-high',
+      'development:dev-low',
+    ]);
+  });
 });
 
 describe('selectRecentActivityFallback', () => {
@@ -248,6 +362,41 @@ describe('selectRecentActivityFallback', () => {
       'article:prior-note',
       'development:old-dev',
     ]);
+  });
+
+  it('defaults to the five newest prior items', () => {
+    const result = selectRecentActivityFallback({
+      articles: [
+        article({ slug: 'a1', publishedAt: '2026-09-01' }),
+        article({ slug: 'a2', publishedAt: '2026-09-02' }),
+        article({ slug: 'a3', publishedAt: '2026-09-03' }),
+      ],
+      developments: [
+        development({ id: 'd1', detectedAt: before(20) }),
+        development({ id: 'd2', detectedAt: before(19) }),
+        development({ id: 'd3', detectedAt: before(18) }),
+        development({ id: 'd4', detectedAt: before(17) }),
+      ],
+      window,
+    });
+    expect(result.map((item) => item.id)).toEqual([
+      'article:a3',
+      'article:a2',
+      'article:a1',
+      'development:d4',
+      'development:d3',
+    ]);
+  });
+
+  it('excludes articles and developments that fall on the window start itself', () => {
+    const result = selectRecentActivityFallback({
+      articles: [article({ slug: 'start-day', publishedAt: '2026-09-14' })],
+      developments: [
+        development({ id: 'at-start', detectedAt: new Date(window.start).toISOString() }),
+      ],
+      window,
+    });
+    expect(result).toEqual([]);
   });
 });
 

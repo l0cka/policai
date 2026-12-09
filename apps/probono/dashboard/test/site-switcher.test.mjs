@@ -16,6 +16,10 @@ describe('site switcher', () => {
     ]);
     assert.match(nav, /\['https:\/\/a2j\.policai\.org', 'A2J', 'current'\]/);
     assert.match(nav, /aria-current=\{current \? 'true' : undefined\}/);
+    assert.match(nav, /Register: 'Public AI rules register'/);
+    assert.match(nav, /A2J: 'Access to justice radar'/);
+    assert.match(nav, /Audit: 'Private audit packs & workspaces'/);
+    assert.match(nav, /title=\{SITE_DESCRIPTORS\[label\]\}/);
   });
 
   it('sits under the wordmark in the sidebar and at the top of the phone menu', async () => {

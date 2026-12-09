@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
+import { smoothScrollBehavior } from '@/lib/scroll';
 import { Button } from './button';
 
 export function BackToTop() {
@@ -9,14 +10,10 @@ export function BackToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 300);
     };
 
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', toggleVisibility);
@@ -24,9 +21,10 @@ export function BackToTop() {
   }, []);
 
   const scrollToTop = () => {
+    document.getElementById('main-content')?.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: smoothScrollBehavior(),
     });
   };
 

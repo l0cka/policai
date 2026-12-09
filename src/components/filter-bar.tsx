@@ -1,5 +1,9 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useRef, type ReactNode } from 'react';
 import { ChevronDown, Search, X } from 'lucide-react';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
+import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 
 const CONTROL =
   'h-8 rounded-md border border-border bg-card text-[0.8125rem] text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] focus:border-primary pointer-coarse:h-11';
@@ -29,9 +33,10 @@ export function FilterBar({
     >
       {children}
       <div className="flex min-h-8 items-center gap-3 text-[0.8125rem] text-muted-foreground sm:ml-auto">
-        <p className="tabular-nums" aria-live="polite">
+        <p id="filter-results" tabIndex={-1} className="tabular-nums" aria-live="polite">
           {shown} of {total} {noun}
         </p>
+        {active ? <CopyViewLinkButton className="h-8 px-2 pointer-coarse:h-11" /> : null}
         {active ? (
           <button
             type="button"
@@ -57,18 +62,49 @@ export function FilterSearch({
   value: string;
   onChange: (value: string) => void;
 }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  useSearchShortcut(inputRef);
   return (
-    <label className="relative w-full sm:w-64">
-      <span className="sr-only">{label}</span>
-      <Search aria-hidden="true" className={`${ICON} left-2.5`} />
-      <input
-        type="search"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        className={`${CONTROL} w-full pl-8 pr-2.5`}
-      />
-    </label>
+    <div className="relative w-full sm:w-64">
+      <label>
+        <span className="sr-only">{label}</span>
+        <Search aria-hidden="true" className={`${ICON} left-2.5`} />
+        <input
+          ref={inputRef}
+          type="search"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== 'Escape' || !value) return;
+            event.preventDefault();
+            event.stopPropagation();
+            onChange('');
+          }}
+          placeholder={placeholder}
+          className={`${CONTROL} w-full pl-8 ${value ? 'pr-9' : 'pr-2.5 sm:pr-8'}`}
+        />
+      </label>
+      {value ? (
+        <button
+          type="button"
+          aria-label="Clear search"
+          onClick={() => {
+            onChange('');
+            inputRef.current?.focus();
+          }}
+          className="absolute right-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+        >
+          <X aria-hidden="true" className="h-3.5 w-3.5" />
+        </button>
+      ) : (
+        <kbd
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-border px-1 font-sans text-[11px] leading-4 text-muted-foreground sm:block"
+        >
+          /
+        </kbd>
+      )}
+    </div>
   );
 }
 

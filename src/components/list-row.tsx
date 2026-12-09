@@ -150,6 +150,7 @@ export function ListRow({
   return (
     <article
       id={id}
+      tabIndex={id ? -1 : undefined}
       className={cn(
         'group/row scroll-mt-20 border-b border-[var(--rule-hair)] transition-colors duration-[var(--dur-fast)]',
         expanded ? 'bg-[var(--row-hover)]' : 'hover:bg-[var(--row-hover)]',

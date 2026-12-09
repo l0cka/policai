@@ -56,7 +56,9 @@ export default async function SectorPage() {
               <dd>{monitoringAvailable ? monitored : '—'}</dd>
             </div>
             <div className="stat">
-              <dt>NAJP 2025–30</dt>
+              <dt title="National Access to Justice Partnership 2025–30">
+                <abbr title="National Access to Justice Partnership">NAJP</abbr> 2025–30
+              </dt>
               <dd>$3.9b</dd>
             </div>
           </dl>

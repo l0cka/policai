@@ -64,6 +64,9 @@ export interface CorpusCloudflareBindings {
 }
 
 export async function getCorpusBindings(): Promise<CorpusCloudflareBindings> {
+  if (process.env.NEXT_PHASE === 'phase-production-build') {
+    return {};
+  }
   try {
     const { env } = await getCloudflareContext({ async: true });
     const record = env as Record<string, unknown>;

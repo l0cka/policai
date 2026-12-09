@@ -596,7 +596,7 @@
   color: var(--foreground);
 }
 
-.pack-segmented-btn[aria-pressed='true'] {
+.pack-segmented-btn[aria-selected='true'] {
   background: var(--card);
   color: var(--foreground);
 }

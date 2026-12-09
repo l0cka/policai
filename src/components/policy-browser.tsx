@@ -10,16 +10,20 @@ import {
 } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, List, Search, Table2 } from 'lucide-react';
+import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { FollowControl } from '@/components/follow-control';
 import { FilterSelect } from '@/components/filter-bar';
 import { FilterControls, type FilterGroup } from '@/components/filter-sidebar';
 import { PolicyPreview } from '@/components/policy-preview';
 import { PolicyTable } from '@/components/policy-table';
 import { LEGISLATIVE_STAGE_NAMES } from '@/lib/legislation/overview';
-import { registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
+import { REGISTER_PAGE_SIZE, registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, suggestFilterRelaxations, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
 import { getThemeLabel, type ThemeId } from '@/lib/themes';
+import { useDismissDetailsOnOutsideClick } from '@/hooks/use-dismiss-details-on-outside-click';
 import { useRegisterState } from '@/hooks/use-register-state';
+import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 import { formatPolicyDate } from '@/lib/format-policy-date';
+import { smoothScrollBehavior } from '@/lib/scroll';
 import { upcomingDateCountdown, type DeadlinesDueSoon, type UpcomingPolicyDate } from '@/lib/this-week';
 import {
   JURISDICTION_NAMES,
@@ -117,19 +121,26 @@ export function PolicyBrowser({
   const setViewMode = (viewMode: PolicyViewMode) => updateState({ viewMode });
   const deferredState = useDeferredValue(state);
   const searchRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    const handleSearchShortcut = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        searchRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', handleSearchShortcut);
-    return () => window.removeEventListener('keydown', handleSearchShortcut);
-  }, []);
+  useSearchShortcut(searchRef);
+  const filterMenusRef = useRef<HTMLDivElement>(null);
+  useDismissDetailsOnOutsideClick(filterMenusRef);
 
   const filteredPolicies = useMemo(() => selectRegisterPolicies(policies, deferredState), [policies, deferredState]);
+  const totalPages = Math.ceil(filteredPolicies.length / REGISTER_PAGE_SIZE);
+  useEffect(() => {
+    if (deferredState !== state) return;
+    const lastPage = Math.max(1, totalPages);
+    if (page > lastPage) updateState({ page: lastPage });
+  }, [state, deferredState, page, totalPages, updateState]);
+  const relaxations = useMemo(() => {
+    if (filteredPolicies.length > 0) return [];
+    const activeFilters =
+      deferredState.jurisdictions.length + deferredState.types.length +
+      deferredState.statuses.length + deferredState.stages.length + deferredState.themes.length;
+    const hasSearch = deferredState.search.trim().length > 0;
+    if (activeFilters < 2 && !(hasSearch && activeFilters >= 1)) return [];
+    return suggestFilterRelaxations(policies, deferredState);
+  }, [policies, deferredState, filteredPolicies.length]);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const previewed = filteredPolicies.find((policy) => policy.id === previewId) ?? null;
   const closePreview = () => {
@@ -227,7 +238,7 @@ export function PolicyBrowser({
     event.preventDefault();
     document
       .getElementById('policy-register')
-      ?.scrollIntoView({ behavior: 'smooth' });
+      ?.scrollIntoView({ behavior: smoothScrollBehavior() });
   };
 
   const control =
@@ -287,8 +298,26 @@ export function PolicyBrowser({
           <ViewToggle value={viewMode} onChange={setViewMode} />
         </div>
       </header>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/45 px-4 py-2 text-xs text-muted-foreground sm:px-5">
+        <p className="min-w-0">
+          Verified Australian federal, state, territory and court AI instruments.
+        </p>
+        <nav aria-label="Quick start" className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Link href="/rule-finder" className="font-medium text-primary underline-offset-4 hover:underline">
+            Find your rules
+          </Link>
+          <span aria-hidden="true" className="text-[var(--rule)]">·</span>
+          <Link href="/guides" className="font-medium text-primary underline-offset-4 hover:underline">
+            Sector guides
+          </Link>
+          <span aria-hidden="true" className="text-[var(--rule)]">·</span>
+          <Link href="/search" className="font-medium text-primary underline-offset-4 hover:underline">
+            Search clauses
+          </Link>
+        </nav>
+      </div>
       <div className="flex flex-wrap items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5">
-        <div role="group" aria-label="Register filters" className="relative flex flex-wrap items-center gap-2">
+        <div ref={filterMenusRef} role="group" aria-label="Register filters" className="relative flex flex-wrap items-center gap-2">
           {filterGroups.map((group) => {
             const selectedCount = group.selectedValues.length;
             return (
@@ -329,7 +358,10 @@ export function PolicyBrowser({
                   key={`${group.id}-${option.value}`}
                   type="button"
                   aria-label={`Remove filter: ${option.label}`}
-                  onClick={() => group.onToggle(option.value)}
+                  onClick={() => {
+                    group.onToggle(option.value);
+                    document.getElementById('register-results')?.focus({ preventScroll: true });
+                  }}
                   className={chip}
                 >
                   {option.label}
@@ -342,7 +374,10 @@ export function PolicyBrowser({
               key={theme}
               type="button"
               aria-label={`Remove filter: ${getThemeLabel(theme)}`}
-              onClick={() => updateState({ themes: themes.filter((item) => item !== theme) })}
+              onClick={() => {
+                updateState({ themes: themes.filter((item) => item !== theme) });
+                document.getElementById('register-results')?.focus({ preventScroll: true });
+              }}
               className={chip}
             >
               {getThemeLabel(theme)}
@@ -359,18 +394,44 @@ export function PolicyBrowser({
             <FollowControl follow={{ kind: 'theme', id: themes[0] }} label={getThemeLabel(themes[0])} />
           ) : null}
           {hasActiveFilters || search ? (
-          <button
-            type="button"
-            onClick={resetSearch}
-            className="min-h-7 px-1 text-xs font-medium text-primary underline-offset-4 hover:underline pointer-coarse:min-h-11"
-          >
-            Clear search and filters
-          </button>
+            <>
+              <CopyViewLinkButton className="min-h-7 px-2 text-xs pointer-coarse:min-h-11" />
+              <button
+                type="button"
+                onClick={resetSearch}
+                className="min-h-7 px-1 text-xs font-medium text-primary underline-offset-4 hover:underline pointer-coarse:min-h-11"
+              >
+                Clear search and filters
+              </button>
+            </>
           ) : null}
       </div>
       <div className={cn(viewMode === 'list' && 'xl:grid xl:grid-cols-[minmax(0,1fr)_380px]')}>
         <section id="policy-register" aria-labelledby="policy-register-heading" className="min-w-0 scroll-mt-20">
           <h2 id="policy-register-heading" className="sr-only">Policy register</h2>
+          {viewMode === 'list' && filteredPolicies.length > 0 ? (
+            <div
+              aria-label="Status key"
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/30 px-4 py-1.5 text-[11px] text-muted-foreground sm:px-5"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full border-2 border-[var(--status-active)] bg-[var(--status-active)]" />
+                Active
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full border-2 border-[var(--status-amended)] bg-[var(--status-amended)]" />
+                Amended
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full border-2 border-dashed border-[var(--status-proposed)]" />
+                Proposed or upcoming
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full border-2 border-[var(--status-repealed)]" />
+                Superseded or closed
+              </span>
+            </div>
+          ) : null}
           <PolicyTable
             policies={filteredPolicies}
             viewMode={viewMode}
@@ -382,6 +443,9 @@ export function PolicyBrowser({
             onSort={handleSort}
             previewId={previewed?.id ?? null}
             onPreview={(id) => setPreviewId((current) => (current === id ? null : id))}
+            searchQuery={search.trim()}
+            relaxations={relaxations}
+            onRelax={updateState}
           />
         </section>
         <aside

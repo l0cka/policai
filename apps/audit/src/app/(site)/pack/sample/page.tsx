@@ -7,8 +7,10 @@ import {
   IconFileText,
   IconShield,
 } from '@/components/icons';
+import { BetaPreviewBanner } from '@/components/beta/BetaPreviewBanner';
 import { PageIntro } from '@/components/layout/PageIntro';
 import { PrintSampleButton } from '@/components/packs/PrintSampleButton';
+import { getBetaAccessState } from '@/lib/beta-session';
 import { fetchAuditCatalog, selectPackScope } from '@/lib/catalog';
 import { NON_LEGAL_ADVICE_NOTICE } from '@/lib/export-pack';
 import {
@@ -30,6 +32,7 @@ const SAMPLE_INSTRUMENT_LIMIT = 4;
 const SAMPLE_OBLIGATION_LIMIT = 10;
 
 export default async function SampleBoardPackPage() {
+  const betaState = await getBetaAccessState();
   let catalog = null;
   try {
     catalog = await fetchAuditCatalog();
@@ -65,6 +68,9 @@ export default async function SampleBoardPackPage() {
 
   return (
     <div className="sample-pack-page">
+      {betaState.betaLocked ? (
+        <BetaPreviewBanner context="This redacted board brief preview is open to inspect during private beta. Paid pack generation opens at launch or with a beta code." />
+      ) : null}
       <PageIntro
         eyebrow="Sample deliverable · Redacted live preview"
         title="Sample Executive Board Brief"
@@ -72,10 +78,17 @@ export default async function SampleBoardPackPage() {
         actions={
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             <PrintSampleButton />
-            <Link href="/pack" className="btn">
-              <span>Configure Full Pack</span>
-              <IconArrowRight size={16} />
-            </Link>
+            {betaState.betaLocked ? (
+              <Link href="/#beta-access" className="btn">
+                <span>Unlock beta access</span>
+                <IconArrowRight size={16} />
+              </Link>
+            ) : (
+              <Link href="/pack" className="btn">
+                <span>Configure Full Pack</span>
+                <IconArrowRight size={16} />
+              </Link>
+            )}
           </div>
         }
       />
@@ -219,14 +232,20 @@ export default async function SampleBoardPackPage() {
 
       <section className="pricing-enterprise-card" aria-labelledby="sample-cta-heading">
         <div>
-          <p className="page-eyebrow">Ready to generate your tailored pack?</p>
+          <p className="page-eyebrow">
+            {betaState.betaLocked ? 'Private beta · Early access' : 'Ready to generate your tailored pack?'}
+          </p>
           <h2 id="sample-cta-heading" className="record-title">
             Unlock every instrument, CSV/JSON/Markdown export, and 90-day hosted Web Explorer
           </h2>
           <ul className="offering-features" style={{ marginTop: '0.75rem' }}>
             <li>
               <IconCheck size={15} />
-              <span>Instant delivery after Stripe Checkout — no sales call required</span>
+              <span>
+                {betaState.betaLocked
+                  ? 'Full tailored packs and standing workspaces open to invited beta organisations today'
+                  : 'Instant delivery after Stripe Checkout — no sales call required'}
+              </span>
             </li>
             <li>
               <IconCheck size={15} />
@@ -235,16 +254,36 @@ export default async function SampleBoardPackPage() {
           </ul>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-          <Link href="/pack" className="btn">
-            <span>Organisation Pack ($495)</span>
-            <IconArrowRight size={16} />
-          </Link>
-          <Link href="/pack?pack=court" className="btn btn-secondary">
-            Court Pack ($249)
-          </Link>
-          <Link href="/pricing" className="btn btn-ghost">
-            Compare all plans
-          </Link>
+          {betaState.betaLocked ? (
+            <>
+              <Link href="/#beta-access" className="btn">
+                <span>Enter beta access code</span>
+                <IconArrowRight size={16} />
+              </Link>
+              <a
+                href="mailto:audit@policai.org?subject=Policai%20Audit%20Private%20Beta%20Access"
+                className="btn btn-secondary"
+              >
+                Request early access
+              </a>
+              <Link href="/demo" className="btn btn-ghost">
+                Explore sample workspace
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link href="/pack" className="btn">
+                <span>Organisation Pack ($495)</span>
+                <IconArrowRight size={16} />
+              </Link>
+              <Link href="/pack?pack=court" className="btn btn-secondary">
+                Court Pack ($249)
+              </Link>
+              <Link href="/pricing" className="btn btn-ghost">
+                Compare all plans
+              </Link>
+            </>
+          )}
         </div>
       </section>
     </div>

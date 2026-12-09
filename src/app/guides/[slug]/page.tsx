@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { GUIDE_SPOT_IMAGES, SectorIcon } from '@/components/guides/SectorIcon';
 import { MetricStrip, PageIntro } from '@/components/layout';
 import { StatusPill } from '@/components/policy-indicators';
 import { formatPolicyDate } from '@/lib/format-policy-date';
@@ -203,7 +205,7 @@ export default async function GuideDetailPage({ params }: Params) {
           <div className="guide-detail-main">
             <section className="guide-section" aria-labelledby="executive-summary">
               <div className="guide-section-header">
-                <h2 id="executive-summary" className="guide-section-heading">
+                <h2 id="executive-summary" tabIndex={-1} className="guide-section-heading">
                   Executive summary
                 </h2>
                 <p className="guide-section-meta">Audience: {guide.audience}</p>
@@ -217,7 +219,7 @@ export default async function GuideDetailPage({ params }: Params) {
 
             <section className="guide-section" aria-labelledby="primary-instruments">
               <div className="guide-section-header">
-                <h2 id="primary-instruments" className="guide-section-heading">
+                <h2 id="primary-instruments" tabIndex={-1} className="guide-section-heading">
                   Live key primary instruments
                 </h2>
                 <p className="guide-section-meta">
@@ -295,7 +297,7 @@ export default async function GuideDetailPage({ params }: Params) {
 
             <section className="guide-section" aria-labelledby="primary-obligations">
               <div className="guide-section-header">
-                <h2 id="primary-obligations" className="guide-section-heading">
+                <h2 id="primary-obligations" tabIndex={-1} className="guide-section-heading">
                   Primary-sourced obligations
                 </h2>
                 <p className="guide-section-meta">
@@ -399,7 +401,7 @@ export default async function GuideDetailPage({ params }: Params) {
 
             <section className="guide-section" aria-labelledby="readiness-checklist">
               <div className="guide-section-header">
-                <h2 id="readiness-checklist" className="guide-section-heading">
+                <h2 id="readiness-checklist" tabIndex={-1} className="guide-section-heading">
                   Practical readiness checklist
                 </h2>
                 <p className="guide-section-meta">
@@ -420,7 +422,7 @@ export default async function GuideDetailPage({ params }: Params) {
 
             <section className="guide-section" aria-labelledby="guide-faqs">
               <div className="guide-section-header">
-                <h2 id="guide-faqs" className="guide-section-heading">
+                <h2 id="guide-faqs" tabIndex={-1} className="guide-section-heading">
                   Common readiness questions
                 </h2>
               </div>
@@ -436,6 +438,22 @@ export default async function GuideDetailPage({ params }: Params) {
           </div>
 
           <aside className="guide-detail-aside" aria-label="Guide actions and navigation">
+            <figure className="guide-aside-spot">
+              <div className="guide-aside-spot-frame">
+                <Image
+                  src={GUIDE_SPOT_IMAGES[guide.slug].src}
+                  alt={GUIDE_SPOT_IMAGES[guide.slug].alt}
+                  width={440}
+                  height={328}
+                  unoptimized
+                />
+              </div>
+              <figcaption className="guide-aside-spot-caption">
+                <SectorIcon slug={guide.slug} size={18} className="guide-sector-icon" />
+                <span>{guide.sectorLabel}</span>
+              </figcaption>
+            </figure>
+
             {guide.auditCta ? (
               <section className="guide-cta-card" aria-labelledby="guide-audit-cta">
                 <span className="guide-eyebrow">Policai Audit</span>

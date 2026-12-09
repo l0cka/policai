@@ -17,15 +17,29 @@ const SITES: Array<[href: string, label: string, current?: 'current']> = [
   ['https://audit.policai.org', 'Audit'],
 ];
 
+const SITE_DESCRIPTORS: Record<string, string> = {
+  Register: 'Public AI rules register',
+  A2J: 'Access to justice radar',
+  Audit: 'Private audit packs & workspaces',
+};
+
 function SiteSwitcher() {
   return (
-    <nav className="site-switcher" aria-label="Policai sites">
-      {SITES.map(([href, label, current]) => (
-        <a key={href} href={href} aria-current={current ? 'true' : undefined}>
-          {label}
-        </a>
-      ))}
-    </nav>
+    <div className="site-switcher-wrap">
+      <nav className="site-switcher" aria-label="Policai sites">
+        {SITES.map(([href, label, current]) => (
+          <a
+            key={href}
+            href={href}
+            title={SITE_DESCRIPTORS[label]}
+            aria-current={current ? 'true' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <p className="site-switcher-caption">{SITE_DESCRIPTORS.A2J}</p>
+    </div>
   );
 }
 

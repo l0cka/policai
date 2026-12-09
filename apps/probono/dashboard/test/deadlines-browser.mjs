@@ -53,6 +53,7 @@ try {
   const target = await jump.getAttribute('href');
   await jump.click();
   await page.waitForFunction((h) => location.hash === h, target);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), target.slice(1), 'the jumped-to week section takes focus');
   const headerBottom = await page.locator('.topbar').evaluate((el) => el.getBoundingClientRect().bottom);
   const headingTop = await page.locator(`${target} > h3`).evaluate((el) => el.getBoundingClientRect().top);
   assert(headingTop >= headerBottom, `week heading clears the sticky header after a strip jump (${headingTop} < ${headerBottom})`);

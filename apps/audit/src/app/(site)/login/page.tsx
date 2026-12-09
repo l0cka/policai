@@ -17,8 +17,26 @@ const ERROR_MESSAGES: Record<string, string> = {
     'That sign-in link has already been used or expired. Request a fresh link below.',
   rate_limited: 'Too many sign-in requests for this address. Wait a while, then request a new link.',
   email_unavailable:
-    'Email sign-in delivery is temporarily unavailable. Contact audit@policai.org for immediate workspace access or explore the Live Demo.',
+    'Email sign-in delivery is temporarily unavailable. Contact audit@policai.org for immediate workspace access or explore the Sample workspace.',
+  beta_not_invited:
+    'This email address is not on the private beta invite list yet. Contact audit@policai.org to request beta access.',
 };
+
+function resolveLoginRedirect(params: Record<string, string | string[] | undefined>): string {
+  const rawRedirect = typeof params.redirectTo === 'string' ? params.redirectTo : '';
+  const basePath = sanitizeRedirectPath(rawRedirect || '/workspaces');
+  const rawPlan = typeof params.plan === 'string' ? params.plan.trim().toLowerCase() : '';
+  const rawInterval = typeof params.interval === 'string' ? params.interval.trim().toLowerCase() : '';
+  if (!rawPlan && !rawInterval) return basePath;
+  const parsed = new URL(basePath, 'https://audit.policai.org');
+  if (rawPlan && !parsed.searchParams.has('plan')) {
+    parsed.searchParams.set('plan', rawPlan);
+  }
+  if (rawInterval && !parsed.searchParams.has('interval')) {
+    parsed.searchParams.set('interval', rawInterval);
+  }
+  return `${parsed.pathname}${parsed.search}`;
+}
 
 export default async function LoginPage({
   searchParams,
@@ -29,8 +47,7 @@ export default async function LoginPage({
   const sent = params.sent === '1';
   const email = typeof params.email === 'string' ? params.email : '';
   const errorKey = typeof params.error === 'string' ? params.error : '';
-  const rawRedirect = typeof params.redirectTo === 'string' ? params.redirectTo : '';
-  const redirectTo = sanitizeRedirectPath(rawRedirect || '/workspaces');
+  const redirectTo = resolveLoginRedirect(params);
   const errorMessage = errorKey
     ? (ERROR_MESSAGES[errorKey] ?? 'Unable to complete sign-in. Request a new link below.')
     : null;
@@ -109,7 +126,7 @@ export default async function LoginPage({
           <p>
             Want to inspect the workbench first?{' '}
             <Link href="/demo">
-              Explore the interactive demo
+              Open the Sample workspace
             </Link>{' '}
             or{' '}
             <Link href="/pack">

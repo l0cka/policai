@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { countdown } from '../lib/deadline-data';
+import { countdown } from '../lib/deadline-days';
 import { formatDeadlineDate } from '../lib/deadline-model';
 import { DUE_SOON_DAYS, type DueSoon } from '../lib/due-soon';
 import { ArrowRight } from './icons';

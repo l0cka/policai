@@ -1,7 +1,31 @@
-import { render, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FOLLOWS_STORAGE_KEY, type Follow } from '@/lib/follows';
 import { FollowingFeeds, FollowingList, type FollowingPolicy } from './follow-control';
+
+const clickedAnchors: HTMLAnchorElement[] = [];
+let capturedBlob: Blob | null = null;
+const createObjectURL = vi.fn((blob: Blob) => {
+  capturedBlob = blob;
+  return 'blob:policai-following.opml';
+});
+const revokeObjectURL = vi.fn();
+
+Object.defineProperty(URL, 'createObjectURL', {
+  value: createObjectURL,
+  configurable: true,
+  writable: true,
+});
+Object.defineProperty(URL, 'revokeObjectURL', {
+  value: revokeObjectURL,
+  configurable: true,
+  writable: true,
+});
+vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+  this: HTMLAnchorElement,
+) {
+  clickedAnchors.push(this);
+});
 
 const POLICIES: FollowingPolicy[] = [
   { id: 'vic-record', title: 'Victorian guidance', jurisdiction: 'vic', themes: ['privacy-data'], type: 'guideline' },
@@ -16,6 +40,11 @@ function renderWithFollows(follows: Follow[]) {
     </>,
   );
 }
+
+beforeEach(() => {
+  clickedAnchors.length = 0;
+  capturedBlob = null;
+});
 
 afterEach(() => {
   localStorage.clear();
@@ -56,6 +85,10 @@ describe('FollowingFeeds', () => {
     renderWithFollows([{ kind: 'policy', id: 'vic-record' }]);
 
     expect(screen.getByRole('link', { name: 'Victorian guidance' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Export followed records to Audit Pack' })).toHaveAttribute(
+      'href',
+      'https://audit.policai.org/pack?policies=vic-record',
+    );
     expect(screen.queryByRole('region', { name: 'Feeds for what you follow' })).toBeNull();
   });
 
@@ -68,5 +101,31 @@ describe('FollowingFeeds', () => {
       'href',
       '/?jurisdiction=federal',
     );
+  });
+
+  it('hides the OPML download while fewer than two feeds are followed', () => {
+    renderWithFollows([{ kind: 'jurisdiction', id: 'nt' }]);
+
+    expect(screen.queryByRole('button', { name: 'Download OPML' })).toBeNull();
+  });
+
+  it('downloads every followed feed as one OPML file when two or more are followed', async () => {
+    renderWithFollows([
+      { kind: 'jurisdiction', id: 'vic' },
+      { kind: 'theme', id: 'privacy-data' },
+    ]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Download OPML' }));
+
+    expect(clickedAnchors).toHaveLength(1);
+    const [anchor] = clickedAnchors;
+    expect(anchor?.download).toBe('policai-following.opml');
+    expect(anchor?.href).toContain('blob:');
+    expect(capturedBlob?.type).toBe('application/xml;charset=utf-8');
+    const xml = await capturedBlob?.text();
+    expect(xml).toContain('<opml version="2.0">');
+    expect(xml).toContain(`${window.location.origin}/feeds/jurisdiction/vic/feed.xml`);
+    expect(xml).toContain(`${window.location.origin}/feeds/theme/privacy-data/feed.xml`);
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:policai-following.opml');
   });
 });

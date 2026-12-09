@@ -1,5 +1,5 @@
 import { auDate } from '@/lib/au-date';
-import { formatPolicyDate } from '@/lib/format-policy-date';
+import { formatPolicyDate, parseCalendarDateForDisplay } from '@/lib/format-policy-date';
 import { SITE_URL } from '@/lib/site-seo';
 import {
   getPrimaryPolicyDate,
@@ -77,21 +77,76 @@ const CITE: Record<CitationPattern, (record: CitableRecord) => string> = {
   document: documentCitation,
 };
 
-function permalink(record: CitableRecord): string {
-  const verified = record.lastReviewedAt
-    ? `, verified ${auDate(new Date(record.lastReviewedAt), {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'Australia/Sydney',
-      })}`
-    : '';
-  return `${record.title.trim()} <${SITE_URL}/policies/${record.id}> (as recorded by Policai${verified})`;
+function recordUrl(record: CitableRecord): string {
+  return `${SITE_URL}/policies/${record.id}`;
 }
 
-export function citeRecord(record: CitableRecord): { citation: string; permalink: string } {
+function verifiedDate(record: CitableRecord): string | undefined {
+  if (!record.lastReviewedAt) return undefined;
+  return auDate(new Date(record.lastReviewedAt), {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Australia/Sydney',
+  });
+}
+
+function permalink(record: CitableRecord): string {
+  const verified = verifiedDate(record);
+  return `${record.title.trim()} <${recordUrl(record)}> (as recorded by Policai${
+    verified ? `, verified ${verified}` : ''
+  })`;
+}
+
+function escapeMarkdownLabel(title: string): string {
+  return title.replace(/[[\]]/g, '\\$&');
+}
+
+function markdownLink(record: CitableRecord): string {
+  const verified = verifiedDate(record);
+  return `[${escapeMarkdownLabel(record.title.trim())}](${recordUrl(record)})${
+    verified ? ` (verified ${verified})` : ''
+  }`;
+}
+
+function escapeBibtex(value: string): string {
+  return value.replace(/[\\{}%&_#$]/g, (character) =>
+    character === '\\' ? '\\textbackslash{}' : `\\${character}`,
+  );
+}
+
+function bibtexKey(id: string): string {
+  const slug = id.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  return slug || 'record';
+}
+
+function bibtexEntry(record: CitableRecord): string {
+  const year = parseCalendarDateForDisplay(getPrimaryPolicyDate(record).date).getFullYear();
+  const verified = verifiedDate(record);
+  const fields = [
+    record.agencies.length
+      ? `  author = {${record.agencies.map(escapeBibtex).join(' and ')}}`
+      : '  howpublished = {Policai register record}',
+    `  title = {${escapeBibtex(record.title.trim())}}`,
+    `  year = {${year}}`,
+  ];
+  if (record.sourceUrl) fields.push(`  url = {${record.sourceUrl}}`);
+  fields.push(
+    `  note = {Policai record: ${recordUrl(record)}${verified ? `, verified ${verified}` : ''}}`,
+  );
+  return `@misc{policai_${bibtexKey(record.id)},\n${fields.join(',\n')}\n}`;
+}
+
+export function citeRecord(record: CitableRecord): {
+  citation: string;
+  permalink: string;
+  markdown: string;
+  bibtex: string;
+} {
   return {
     citation: CITE[CITATION_PATTERNS[record.type]](record),
     permalink: permalink(record),
+    markdown: markdownLink(record),
+    bibtex: bibtexEntry(record),
   };
 }

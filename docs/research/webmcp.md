@@ -6,13 +6,18 @@ WebMCP is a Web Machine Learning Community Group draft (not a W3C Standard or on
 
 ### Policai (`src/components/webmcp-tools.tsx`)
 
-When `document.modelContext` is available, `WebMcpTools` registers **five** read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`, `additionalProperties: false`), validating every input at the callback boundary and unregistering via `AbortController` on unmount:
+`WebMcpTools` is a root-layout island that keeps the tool definitions out of every page's shared JavaScript: it dynamically imports the registry (`src/components/webmcp-tool-registry.ts`) only after feature detection finds `document.modelContext`, so browsers without WebMCP never fetch or evaluate the tool code.
+
+When `document.modelContext` is available, the registry provides **six** read-only browser tools backed by the public JSON API (`readOnlyHint: true`, `untrustedContentHint: true`, `additionalProperties: false`), validating every input at the callback boundary and unregistering via `AbortController` on unmount:
 
 - `search_policies` → `GET /api/policies` (`search`, `jurisdiction`, `type`, `status`, `limit` 1–50 default 20)
 - `get_policy` → `GET /api/policies/{id}` (`id`)
-- `search_court_requirements` → `GET /api/court-requirements` (`search`, `jurisdiction`, `policyId`, `actor`, `modality`, `topic`, `limit` 1–100 default 50)
-- `list_developments` → `GET /api/developments` (`search`, `jurisdiction`, `status`, `since`, `limit` 1–100 default 20; states that radar detections may need editorial review and returns each item's verification status)
+- `search_court_requirements` → `GET /api/court-requirements` (`search`, `jurisdiction`, `policyId`, `actor`, `modality`, `topic`, `limit` 1–100 default 50, `offset` 0 or more default 0)
+- `list_developments` → `GET /api/developments` (`search`, `jurisdiction`, `status`, `since`, `limit` 1–100 default 20, `offset` 0 or more default 0; states that radar detections may need editorial review and returns each item's verification status)
 - `find_rules` → `GET /api/rule-finder` (`audiences`, `jurisdictions`, grouped by legal force)
+- `search_clauses` → `GET /api/search/clauses` (`query`, `jurisdiction`, `type`, `legalForce`, `clauseKind`, `policyId`, `limit` 1–30 default 10, `offset` 0 or more default 0)
+
+The three paginated tools return `total` (the full match count), `offset`, and `count` (the page size) alongside their items, matching the public API's pagination contract.
 
 ### Policai A2J (`apps/probono/dashboard/app/first-contact-webmcp.tsx`)
 

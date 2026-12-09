@@ -43,7 +43,7 @@ export function formatFoundRulesMarkdown<P extends FinderPolicy>(
       const clauses = matchedClauses?.get(policy.id) ?? [];
       for (const clause of clauses) {
         lines.push(
-          `  - Matched ${getClauseKindLabel(clause.clauseKind).toLowerCase()} ([${clause.locator}](${origin}/policies/${policy.id}#clause-${clause.anchorSlug})): "${clause.excerpt}"`,
+          `  - Matched ${getClauseKindLabel(clause.clauseKind).toLowerCase()} ([${clause.locator}](${origin}/policies/${policy.id}#chunk-${encodeURIComponent(clause.anchorSlug)})): "${clause.excerpt}"`,
         );
       }
     }

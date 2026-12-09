@@ -51,11 +51,13 @@ export function parseSessionScope(metadata: Record<string, unknown>): PackScopeP
   const packKind = isPackKind(metadata.pack_kind)
     ? metadata.pack_kind
     : 'organisation_pack';
+  const themes = splitMetadata(metadata.themes);
   return {
     packKind,
     audiences: splitMetadata(metadata.audiences),
     jurisdictions: splitMetadata(metadata.jurisdictions),
     policyIds: splitMetadata(metadata.policy_ids),
+    ...(themes.length > 0 ? { themes } : {}),
   };
 }
 

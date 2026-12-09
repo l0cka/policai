@@ -3,8 +3,6 @@ import { getPool } from './db';
 import { withCleanTitles } from './display-title';
 import { buildDeadlineView, type DeadlineCard, type DeadlineItem, type DeadlineView } from './deadline-model';
 
-export type { DeadlineCard, DeadlineView } from './deadline-model';
-
 /*
  * Kind as SQL, for the feed's open-opportunity filter. Mirrors effectiveKind in
  * deadline-model.ts: openings, launches, meetings and events are milestones
@@ -59,29 +57,6 @@ export const OPEN_OPPORTUNITY_SQL = `
 export function sydneyToday(): string {
   return sydneyCalendarDate(new Date());
 }
-
-export function daysUntil(date: string, today: string): number {
-  const [y, m, d] = date.split('-').map(Number);
-  const [ty, tm, td] = today.split('-').map(Number);
-  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 86_400_000);
-}
-
-export function countdown(days: number): string {
-  if (days === 0) return 'today';
-  if (days === 1) return 'in 1 day';
-  if (days < 14) return `in ${days} days`;
-  if (days < 70) return `in ${Math.round(days / 7)} weeks`;
-  const months = Math.max(2, Math.round(days / 30.44));
-  return `in ${months} months`;
-}
-
-export function urgency(days: number): string {
-  if (days <= 7) return 'due-soon';
-  if (days <= 30) return 'due-near';
-  return 'due-later';
-}
-
-export const safeHref = (u: string) => (/^https?:\/\//i.test(u) ? u : undefined);
 
 /*
  * Every relevant item carrying a date that could still show on the page: in

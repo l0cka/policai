@@ -109,7 +109,7 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20">
+    <section id={id} aria-labelledby={`${id}-heading`} tabIndex={-1} className="scroll-mt-20">
       <div className="flex min-h-9 flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-2 sm:px-5">
         <h2 id={`${id}-heading`} className="flex items-baseline gap-2 text-[0.8125rem] font-medium text-foreground">
           {title}{' '}

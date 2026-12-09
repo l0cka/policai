@@ -209,13 +209,16 @@ jobs:
             -e POSTGRES_DB=probono_ci_test \
             -p "$publish" \
             postgres:16-alpine
+          # Probe over TCP, not the unix socket. The image's entrypoint first
+          # runs a socket-only server to create the database, then restarts
+          # it, so a socket probe can pass and the next one see the restart.
           for _ in $(seq 1 30); do
-            if docker exec "$name" pg_isready -U probono_ci -d probono_ci_test >/dev/null 2>&1; then
+            if docker exec "$name" pg_isready -h 127.0.0.1 -U probono_ci -d probono_ci_test >/dev/null 2>&1; then
               break
             fi
             sleep 2
           done
-          docker exec "$name" pg_isready -U probono_ci -d probono_ci_test
+          docker exec "$name" pg_isready -h 127.0.0.1 -U probono_ci -d probono_ci_test
           port="$(docker inspect --format '{{(index (index .NetworkSettings.Ports "5432/tcp") 0).HostPort}}' "$name")"
           test -n "$port"
           echo "port=$port" >> "$GITHUB_OUTPUT"

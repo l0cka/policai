@@ -1,5 +1,10 @@
 import Link from 'next/link';
+import { BetaComingSoonView } from '@/components/beta/BetaComingSoonView';
 import { PageBar } from '@/components/layout/PageBar';
+import { PackVsWorkspaceMatrix } from '@/components/pricing/PackVsWorkspaceMatrix';
+import { AuditEditorialShowcase, ProvenanceDriftDiagram } from '@/components/visuals/AuditVisuals';
+import { sanitizeBetaRedirectPath } from '@/lib/beta-gate';
+import { getBetaAccessState } from '@/lib/beta-session';
 import { fetchAuditCatalog, type AuditCatalog } from '@/lib/catalog';
 import { PACK_PRODUCTS, SUBSCRIPTION_PLANS } from '@/lib/pricing';
 import { buildSamplePreview, type SamplePreviewStatus } from '@/lib/sample-preview';
@@ -74,7 +79,16 @@ const PLANS = [
   },
 ] as const;
 
-export default async function AuditHomePage() {
+export default async function AuditHomePage({
+  searchParams,
+}: {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const [betaState, params] = await Promise.all([
+    getBetaAccessState(),
+    searchParams ?? Promise.resolve<Record<string, string | string[] | undefined>>({}),
+  ]);
+
   let catalog: AuditCatalog | null = null;
   try {
     catalog = await fetchAuditCatalog();
@@ -84,6 +98,22 @@ export default async function AuditHomePage() {
 
   const summary = catalogSummary(catalog);
   const preview = buildSamplePreview(catalog);
+
+  if (betaState.betaLocked) {
+    const betaRequired = params.beta === 'required';
+    const rawNext = Array.isArray(params.next) ? params.next[0] : params.next;
+    const rawError = Array.isArray(params.betaError) ? params.betaError[0] : params.betaError;
+    return (
+      <BetaComingSoonView
+        summary={summary}
+        preview={preview}
+        betaRequired={betaRequired}
+        nextPath={sanitizeBetaRedirectPath(rawNext)}
+        betaError={rawError ?? null}
+      />
+    );
+  }
+
   const tiles = [
     { label: 'Evidence recorded', value: preview.evidenceRecorded, tone: 'evidence' },
     { label: 'Open gaps', value: preview.gapIdentified, tone: 'gap' },
@@ -154,6 +184,11 @@ export default async function AuditHomePage() {
         </section>
       </section>
 
+      <section className="audit-visual-band" aria-label="Evidence pack and provenance workflow">
+        <AuditEditorialShowcase />
+        <ProvenanceDriftDiagram />
+      </section>
+
       <section className="home-plans" aria-labelledby="home-plans-title">
         <h2 id="home-plans-title" className="home-plans-title">
           Three ways to use it
@@ -182,6 +217,10 @@ export default async function AuditHomePage() {
         </ul>
         <p className="home-plans-note">Prices in Australian dollars. No GST is charged: Tideflow Pty Ltd is not registered for GST.</p>
       </section>
+
+      <div className="home-matrix-wrap">
+        <PackVsWorkspaceMatrix headingId="home-pack-vs-workspace-heading" showActions={false} />
+      </div>
     </div>
   );
 }

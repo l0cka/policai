@@ -24,6 +24,7 @@ import {
   getJurisdictionShortLabel,
   getLegalForceLabel,
   getModalityLabel,
+  getThemeLabel,
   JURISDICTIONS,
   NON_UNIVERSAL_AUDIENCES,
 } from '@/lib/taxonomy';
@@ -52,6 +53,7 @@ export function PackScopeBuilder({
   const [jurisdictions, setJurisdictions] = useState<string[]>(initialScope.jurisdictions);
   const [audiences, setAudiences] = useState<string[]>(initialScope.audiences);
   const [pinnedPolicyIds, setPinnedPolicyIds] = useState<string[]>(initialScope.policyIds);
+  const [themes, setThemes] = useState<string[]>(initialScope.themes ?? []);
   const [focusedJurisdiction, setFocusedJurisdiction] = useState<string | null>(
     initialScope.jurisdictions.length === 1 ? initialScope.jurisdictions[0] : null,
   );
@@ -65,8 +67,9 @@ export function PackScopeBuilder({
       jurisdictions: packKind === 'organisation_pack' ? jurisdictions : [],
       audiences: packKind === 'organisation_pack' ? audiences : [],
       policyIds: pinnedPolicyIds,
+      ...(packKind === 'organisation_pack' && themes.length > 0 ? { themes } : {}),
     }),
-    [packKind, jurisdictions, audiences, pinnedPolicyIds],
+    [packKind, jurisdictions, audiences, pinnedPolicyIds, themes],
   );
 
   const checkoutPreview = useMemo(() => {
@@ -116,12 +119,13 @@ export function PackScopeBuilder({
       audiences: packKind === 'organisation_pack' ? audiences : [],
       jurisdictions: [],
       policyIds: [],
+      ...(packKind === 'organisation_pack' && themes.length > 0 ? { themes } : {}),
     });
     for (const jur of JURISDICTIONS) {
       counts[jur.key] = baseScope.coverage.byJurisdiction[jur.key]?.policyCount ?? 0;
     }
     return counts;
-  }, [catalog, packKind, audiences]);
+  }, [catalog, packKind, audiences, themes]);
 
   const sampleObligations = useMemo(() => {
     if (!displayedPreview) return [];
@@ -287,12 +291,45 @@ export function PackScopeBuilder({
             </div>
           ) : null}
 
+          {packKind === 'organisation_pack' && themes.length > 0 ? (
+            <div className="audit-banner" style={{ marginBlock: 0 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 'var(--space-3)',
+                }}
+              >
+                <span>
+                  Sector / theme filter active:{' '}
+                  <strong>{themes.map(getThemeLabel).join(', ')}</strong>.
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => setThemes([])}
+                >
+                  <IconX size={14} />
+                  <span>Clear theme filter</span>
+                </button>
+              </div>
+            </div>
+          ) : null}
+
           <section className="pack-section" aria-labelledby="scope-jurisdictions-heading">
             <div className="pack-section-head">
               <div>
-                <p className="page-eyebrow">Step 2: jurisdiction footprint</p>
+                <p className="page-eyebrow">
+                  {packKind === 'court_pack'
+                    ? 'Step 2: preview filter — Court Pack includes all 9 Australian jurisdictions'
+                    : 'Step 2: jurisdiction footprint'}
+                </p>
                 <h2 id="scope-jurisdictions-heading" className="section-title">
-                  Australian jurisdictions
+                  {packKind === 'court_pack'
+                    ? 'Preview filter — Court Pack includes all 9 Australian jurisdictions'
+                    : 'Australian jurisdictions'}
                 </h2>
               </div>
               {jurisdictions.length > 0 ? (
@@ -305,7 +342,7 @@ export function PackScopeBuilder({
                     setPinnedPolicyIds([]);
                   }}
                 >
-                  All Australia
+                  {packKind === 'court_pack' ? 'Show all 9 in preview' : 'All Australia'}
                 </button>
               ) : (
                 <span className="label">All 9 jurisdictions active</span>
@@ -606,12 +643,23 @@ export function PackScopeBuilder({
               </div>
               <div className="pack-checkout-summary-row">
                 <dt>Jurisdictions</dt>
-                <dd>{scopeJurisdictionSummary}</dd>
+                <dd>
+                  {scopeJurisdictionSummary}
+                  {packKind === 'court_pack' && jurisdictions.length > 0
+                    ? ` (previewing ${jurisdictions.map(getJurisdictionShortLabel).join(', ')})`
+                    : ''}
+                </dd>
               </div>
               <div className="pack-checkout-summary-row">
                 <dt>Audiences</dt>
                 <dd>{scopeAudienceSummary}</dd>
               </div>
+              {packKind === 'organisation_pack' && themes.length > 0 ? (
+                <div className="pack-checkout-summary-row">
+                  <dt>Sector / themes</dt>
+                  <dd>{themes.map(getThemeLabel).join(', ')}</dd>
+                </div>
+              ) : null}
               <div className="pack-checkout-summary-row">
                 <dt>Deliverables</dt>
                 <dd>Web Explorer + HTML/PDF, CSV, MD, JSON</dd>
@@ -629,6 +677,11 @@ export function PackScopeBuilder({
                 type="hidden"
                 name="j"
                 value={packKind === 'organisation_pack' ? jurisdictions.join(',') : ''}
+              />
+              <input
+                type="hidden"
+                name="themes"
+                value={packKind === 'organisation_pack' ? themes.join(',') : ''}
               />
               <input type="hidden" name="policies" value={pinnedPolicyIds.join(',')} />
 

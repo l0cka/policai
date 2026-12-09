@@ -25,7 +25,10 @@ export function approvalChallenge(subject: string): string {
 export async function readEditorPasskeys(
   root = process.cwd(),
 ): Promise<EditorPasskey[]> {
-  return readJsonFile<EditorPasskey[]>(path.join(root, EDITOR_PASSKEYS_PATH), []);
+  return readJsonFile<EditorPasskey[]>(
+    path.join(/*turbopackIgnore: true*/ root, EDITOR_PASSKEYS_PATH),
+    [],
+  );
 }
 
 export type ApprovalVerification =

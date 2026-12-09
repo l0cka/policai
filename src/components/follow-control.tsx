@@ -14,7 +14,8 @@ import {
   type Follow,
   type FollowablePolicy,
 } from '@/lib/follows';
-import { feedForFollow } from '@/lib/feeds';
+import { buildFollowsOpml, feedForFollow, type FollowFeed } from '@/lib/feeds';
+import { AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
 import { getThemeLabel } from '@/lib/themes';
 import { getJurisdictionName, getPolicyTypeName, type Jurisdiction, type PolicyType } from '@/types';
 
@@ -25,7 +26,6 @@ export function FollowControl({
 }: {
   follow: Follow;
   label: string;
-  /** Show only Follow or Following; the accessible name still names the item. */
   short?: boolean;
 }) {
   const follows = useSyncExternalStore(subscribeFollows, readFollows, emptyFollows);
@@ -72,6 +72,18 @@ function useClientReady(): boolean {
   return useSyncExternalStore(subscribeNoop, () => true, () => false);
 }
 
+function downloadFollowsOpml(feeds: readonly FollowFeed[]): void {
+  const blob = new Blob([buildFollowsOpml(feeds, window.location.origin)], {
+    type: 'application/xml;charset=utf-8',
+  });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'policai-following.opml';
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
+
 export function FollowingFeeds() {
   const ready = useClientReady();
   const follows = useSyncExternalStore(subscribeFollows, readFollows, emptyFollows);
@@ -89,6 +101,15 @@ export function FollowingFeeds() {
           lists new developments, including machine detections marked Needs review. A theme feed lists new
           and updated register records.
         </p>
+        {feeds.length >= 2 ? (
+          <button
+            type="button"
+            onClick={() => downloadFollowsOpml(feeds)}
+            className="inline-flex h-8 self-center items-center rounded-md border border-border bg-card px-2.5 text-[0.8125rem] font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
+          >
+            Download OPML
+          </button>
+        ) : null}
       </div>
       <ul>
         {feeds.map((feed) => (
@@ -155,15 +176,31 @@ export function FollowingList({ policies }: { policies: readonly FollowingPolicy
     );
   }
 
+  const auditPackHref = `${AUDIT_URL}/pack?policies=${matches
+    .map((policy) => encodeURIComponent(policy.id))
+    .join(',')}`;
+
   return (
     <section aria-labelledby="followed-records">
-      <h2
-        id="followed-records"
-        className="flex h-9 items-center gap-2 border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-[0.8125rem] font-medium text-foreground sm:px-5"
-      >
-        Followed records{' '}
-        <span className="font-normal tabular-nums text-muted-foreground">{matches.length}</span>
-      </h2>
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-1.5 sm:px-5">
+        <h2
+          id="followed-records"
+          className="flex items-center gap-2 text-[0.8125rem] font-medium text-foreground"
+        >
+          Followed records{' '}
+          <span className="font-normal tabular-nums text-muted-foreground">{matches.length}</span>
+        </h2>
+        {AUDIT_CTA_ENABLED ? (
+          <a
+            href={auditPackHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-7 items-center rounded-md border border-border bg-card px-2.5 text-xs font-medium text-primary transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11"
+          >
+            Export followed records to Audit Pack
+          </a>
+        ) : null}
+      </div>
       <ul>
         {matches.map((policy) => (
           <li

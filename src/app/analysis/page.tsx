@@ -1,14 +1,18 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { AnalysisTypeFilter, AnalysisTypeNav } from '@/components/analysis-type-filter';
+import {
+  AnalysisTypeFilter,
+  AnalysisTypeNav,
+  type AnalysisTypeCounts,
+} from '@/components/analysis-type-filter';
 import { PageIntro } from '@/components/layout';
 import {
   ArticleDate,
   ArticleThumbnail,
   Byline,
 } from '@/components/analysis';
-import { ARTICLE_TYPE_NAMES } from '@/types';
+import { ARTICLE_TYPE_NAMES, ARTICLE_TYPES } from '@/types';
 import { getArticles } from '@/lib/data-service';
 import { pageAlternates, pageSocialMeta } from '@/lib/site-seo';
 
@@ -31,7 +35,10 @@ export const metadata: Metadata = {
 
 export default async function AnalysisPage() {
   const articles = await getArticles();
-  const publishedTypes = [...new Set(articles.map((article) => article.type))];
+  const typeCounts = ARTICLE_TYPES.reduce<AnalysisTypeCounts>((counts, type) => {
+    counts[type] = articles.filter((article) => article.type === type).length;
+    return counts;
+  }, {});
 
   return (
     <div>
@@ -42,7 +49,7 @@ export default async function AnalysisPage() {
       />
 
       <Suspense fallback={<AnalysisTypeNav />}>
-        <AnalysisTypeFilter publishedTypes={publishedTypes} />
+        <AnalysisTypeFilter typeCounts={typeCounts} totalCount={articles.length} />
       </Suspense>
 
       {articles.length > 0 ? (

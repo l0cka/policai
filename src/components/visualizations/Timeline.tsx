@@ -9,6 +9,7 @@ import { ListRow, RowDot, SourceLink, reviewLabel } from '@/components/list-row'
 import { precisionDateTime } from '@/lib/this-week';
 import { getJurisdictionName, type Jurisdiction, type TimelineEvent as FullTimelineEvent, type TimelineEventType } from '@/types';
 import type { StatusOnly } from '@/lib/client-records';
+import type { TimelineFilterKey, TimelineRecovery } from '@/lib/timeline-filters';
 
 
 type TimelineEvent = StatusOnly<FullTimelineEvent>;
@@ -17,6 +18,8 @@ interface TimelineProps {
   events: TimelineEvent[];
   selectedJurisdiction?: Jurisdiction | null;
   onEventClick?: (event: TimelineEvent) => void;
+  relaxations?: TimelineRecovery[];
+  onRelax?: (key: TimelineFilterKey) => void;
 }
 
 export const EVENT_TYPE_CONFIG: Record<TimelineEventType, { label: string; tone: string; dot: string }> = {
@@ -28,7 +31,13 @@ export const EVENT_TYPE_CONFIG: Record<TimelineEventType, { label: string; tone:
   milestone: { label: 'Milestone', tone: 'bg-accent text-primary', dot: 'border-2 border-primary' },
 };
 
-export function Timeline({ events, selectedJurisdiction, onEventClick }: TimelineProps) {
+export function Timeline({
+  events,
+  selectedJurisdiction,
+  onEventClick,
+  relaxations = [],
+  onRelax,
+}: TimelineProps) {
   const eventsByYear = useMemo(() => {
     const filtered = selectedJurisdiction
       ? events.filter((e) => e.jurisdiction === selectedJurisdiction)
@@ -55,6 +64,27 @@ export function Timeline({ events, selectedJurisdiction, onEventClick }: Timelin
       <div className="border-b border-[var(--rule-hair)] px-4 py-12 text-center sm:px-5">
         <p className="text-sm font-medium">No matching events</p>
         <p className="mt-1 text-[0.8125rem] text-muted-foreground">Try a broader search or jurisdiction.</p>
+        {relaxations.length > 0 && onRelax ? (
+          <div
+            role="group"
+            aria-label="Recover events by removing a filter"
+            className="mt-4 flex flex-wrap items-center justify-center gap-2"
+          >
+            {relaxations.map(({ key, label, count }) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => onRelax(key)}
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-primary/35 bg-secondary px-3 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11"
+              >
+                {label}{' '}
+                <span className="text-muted-foreground tabular-nums">
+                  ({count} {count === 1 ? 'event' : 'events'})
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
     );
   }

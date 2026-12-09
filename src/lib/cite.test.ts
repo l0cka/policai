@@ -131,4 +131,105 @@ describe('citeRecord', () => {
       'Sample Instrument <https://policai.org/policies/sample-record> (as recorded by Policai)',
     );
   });
+
+  it('links the record as Markdown with the verification date', () => {
+    expect(citeRecord(record()).markdown).toBe(
+      '[Sample Instrument](https://policai.org/policies/sample-record) (verified 7 November 2026)',
+    );
+  });
+
+  it('escapes brackets in a Markdown link label', () => {
+    expect(citeRecord(record({ title: 'AI [Draft] Guide' })).markdown).toBe(
+      '[AI \\[Draft\\] Guide](https://policai.org/policies/sample-record) (verified 7 November 2026)',
+    );
+  });
+
+  it('gives a bare Markdown link when the record has no verification date', () => {
+    expect(citeRecord(record({ lastReviewedAt: undefined })).markdown).toBe(
+      '[Sample Instrument](https://policai.org/policies/sample-record)',
+    );
+  });
+
+  it('builds a BibTeX entry from the record fields', () => {
+    expect(citeRecord(record()).bibtex).toBe(
+      [
+        '@misc{policai_sample_record,',
+        '  author = {Digital Transformation Agency},',
+        '  title = {Sample Instrument},',
+        '  year = {2024},',
+        '  url = {https://www.digital.gov.au/sample},',
+        '  note = {Policai record: https://policai.org/policies/sample-record, verified 7 November 2026}',
+        '}',
+      ].join('\n'),
+    );
+  });
+
+  it('separates every agency in the BibTeX author field', () => {
+    expect(citeRecord(record({ agencies: ['A', 'B', 'C', 'D'] })).bibtex).toContain(
+      '  author = {A and B and C and D},',
+    );
+  });
+
+  it('falls back to howpublished when the record names no agency', () => {
+    expect(citeRecord(record({ agencies: [] })).bibtex).toContain(
+      '  howpublished = {Policai register record},',
+    );
+    expect(citeRecord(record({ agencies: [] })).bibtex).not.toContain('author =');
+  });
+
+  it('leaves the BibTeX url out when the record has none', () => {
+    expect(citeRecord(record({ sourceUrl: '' })).bibtex).not.toContain('url =');
+  });
+
+  it.each([
+    ['2024-05-01', '2024'],
+    ['2024', '2024'],
+  ])('reads the BibTeX year %s as %s', (date, year) => {
+    expect(
+      citeRecord(record({ dates: [{ type: 'published', date, precision: 'day', primary: true }] })).bibtex,
+    ).toContain(`  year = {${year}},`);
+  });
+
+  it('takes the BibTeX year from the primary date, not the verification date', () => {
+    expect(
+      citeRecord(
+        record({ dates: [{ type: 'commenced', date: '2019-07-01', precision: 'day', primary: true }] }),
+      ).bibtex,
+    ).toContain('  year = {2019},');
+  });
+
+  it('escapes BibTeX specials in the title', () => {
+    expect(citeRecord(record({ title: 'AI & Safety 100% {draft}' })).bibtex).toContain(
+      '  title = {AI \\& Safety 100\\% \\{draft\\}},',
+    );
+  });
+
+  it('escapes a backslash in the BibTeX title without re-escaping its own output', () => {
+    expect(citeRecord(record({ title: 'A\\B' })).bibtex).toContain(
+      '  title = {A\\textbackslash{}B},',
+    );
+  });
+
+  it('leaves forward slashes unescaped in BibTeX titles and agencies', () => {
+    const output = citeRecord(
+      record({
+        title: 'AI/ML Governance 2025/26',
+        agencies: ['Office of AI/ML'],
+      }),
+    ).bibtex;
+    expect(output).toContain('  author = {Office of AI/ML},');
+    expect(output).toContain('  title = {AI/ML Governance 2025/26},');
+  });
+
+  it('sanitises the record id into the BibTeX citation key', () => {
+    expect(citeRecord(record({ id: 'Some Weird ID!!' })).bibtex).toContain(
+      '@misc{policai_Some_Weird_ID,',
+    );
+  });
+
+  it('claims no verification date in the BibTeX note for a record that has none', () => {
+    expect(citeRecord(record({ lastReviewedAt: undefined })).bibtex).toContain(
+      '  note = {Policai record: https://policai.org/policies/sample-record}',
+    );
+  });
 });

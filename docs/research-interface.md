@@ -16,7 +16,8 @@ canonical records, approves detections, runs a collector or changes schema.
   default snapshot; the client restores the query during hydration.
 - `src/components/policy-browser.tsx` composes controls and supplies the selected
   rows, sort and page. Changing search, a filter or sort resets the page; changing
-  the responsive view does not.
+  the responsive view does not. A `page` in the address beyond the result range is
+  corrected to the last available page, and dropped when nothing matches.
 - `src/components/policy-table.tsx` renders the controlled result view. It no
   longer owns a second sort/page state or requires remounting to reset results.
 - `src/components/policy-indicators.tsx` owns shared source, status and
@@ -27,6 +28,22 @@ URL fields are `q`, `jurisdiction`, `type`, `status`, `sort`, `view` and `page`.
 Filter lists are comma-separated. Default values are omitted. The free-text
 query `all` is literal text, not a filter sentinel. Existing unrelated URL fields
 and Next.js history state are preserved.
+
+When a combined view returns zero records, `suggestFilterRelaxations` proposes
+up to four one-click recoveries: clearing the search or removing a whole filter
+dimension, each labelled with the record count it would bring back. A dimension
+is suggested only when its removal actually recovers records, ranked by that
+count, so a filter that removes every row is never offered as the fix. Chips
+appear only when at least two filters are active or a search combines with at
+least one filter; a single search alone returning nothing shows no chip. Each
+chip applies its own patch through the shared URL state, so recovery stays
+shareable and Back works, and moves focus to the persistent results count
+(`#register-results`) so keyboard users keep their place when the chip
+unmounts. "Reset the register" remains below the chips. The filter bar's
+`Remove filter:` chips — one per selected filter option and theme — unmount on
+click too; each applies the removal through the same URL state and then moves
+focus to `#register-results`, so removing one filter while others remain never
+strands focus on the document body.
 
 ## A2J radar
 

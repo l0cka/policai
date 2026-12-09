@@ -1,13 +1,5 @@
 'use client';
 
-/*
- * The interactive sector map: MapLibre GL over OpenFreeMap vector tiles, so
- * the map carries real street-level detail at depth, with the ABS state
- * boundaries, the organisation pins and their labels drawn as overlays.
- * Clustering replaces any artificial offsetting of co-located organisations:
- * a cluster badge expands as the zoom separates its members.
- */
-
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -18,13 +10,6 @@ declare global {
   }
 }
 
-/*
- * MapLibre's worker must load from a plain served file: the copy webpack
- * bundles into the Next chunk graph crashes silently on startup, leaving the
- * map wedged before its first frame (workers received messages, never
- * replied). predev/prebuild copy the worker and its shared chunk into
- * public/maplibre/.
- */
 maplibregl.setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
 
 export type MapOrg = {
@@ -50,7 +35,6 @@ const AUSTRALIA_BOUNDS: [[number, number], [number, number]] = [
   [154, -9],
 ];
 
-/* Anchor points for the jurisdiction labels shown at country zoom. */
 const STATE_LABEL_POINTS: Record<string, [number, number]> = {
   NSW: [147.0, -32.4],
   VIC: [143.9, -36.8],
@@ -62,7 +46,7 @@ const STATE_LABEL_POINTS: Record<string, [number, number]> = {
   ACT: [149.0, -35.5],
 };
 
-const CATEGORIES = ['legal_aid', 'clc', 'wls', 'atsils', 'fvpls'] as const;
+const CATEGORIES = ['legal_aid', 'clc', 'wls', 'atsils', 'fvpls', 'clearinghouse'] as const;
 const FALLBACK_CATEGORY = 'clc';
 
 function themeNow(): 'light' | 'dark' {
@@ -71,10 +55,6 @@ function themeNow(): 'light' | 'dark' {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-/*
- * Map camera animations are skipped entirely when the reader asks for
- * reduced motion; read once per map lifetime, matching how the theme is read.
- */
 function reducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -137,17 +117,11 @@ export default function SectorMapView({
   const bboxesRef = useRef<Record<string, [number, number, number, number]>>({});
   const stateMarkersRef = useRef<Record<string, maplibregl.Marker>>({});
 
-  // Callback and data props are read through refs so map event handlers and
-  // the style rebuild never need re-registration.
   const propsRef = useRef({ orgs, stateCounts, selectedName, jurisdiction, onSelectOrgAction, onSelectJurisdictionAction });
   propsRef.current = { orgs, stateCounts, selectedName, jurisdiction, onSelectOrgAction, onSelectJurisdictionAction };
 
   const fitPadding = () => ({ top: 40, left: 40, bottom: 96, right: 40 });
 
-  // Deferred init: a map created while the tab is hidden or the container is
-  // off-screen can wedge before its first frame (animation frames are paused
-  // in background tabs), so creation waits until the container is actually
-  // visible in a visible document.
   const [canInit, setCanInit] = useState(false);
 
   useEffect(() => {
@@ -315,8 +289,6 @@ export default function SectorMapView({
       map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) });
     });
 
-    // One click handler; the topmost relevant feature wins, so selecting an
-    // organisation never also reselects the state beneath it.
     map.on('click', (event: maplibregl.MapMouseEvent) => {
       const features = map.queryRenderedFeatures(event.point, {
         layers: ['org-circles', 'org-clusters', 'state-fills'],
@@ -357,10 +329,6 @@ export default function SectorMapView({
       });
     }
 
-    // Jurisdiction code + count labels are HTML markers so they render in the
-    // site's monospace face; they hide once the map is close. They are real
-    // buttons: the same action exists as the Australia/state zoom buttons in
-    // the explorer panel, but a button keeps the marker itself reachable.
     for (const [code, point] of Object.entries(STATE_LABEL_POINTS)) {
       const el = document.createElement('button');
       el.className = 'sector-maplibre-state-label';
@@ -391,7 +359,6 @@ export default function SectorMapView({
       })
       .catch(() => {});
 
-    // Re-add every overlay when the site theme changes the base style.
     const applyTheme = () => {
       readyRef.current = false;
       map.setStyle(STYLE_URLS[themeNow()]);
@@ -401,7 +368,6 @@ export default function SectorMapView({
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     media.addEventListener('change', applyTheme);
 
-    // Returning from a background tab, nudge the render loop back to life.
     const onVisible = () => {
       if (document.visibilityState === 'visible') {
         map.resize();
@@ -422,7 +388,6 @@ export default function SectorMapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canInit]);
 
-  // Data + selection updates.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !readyRef.current) return;

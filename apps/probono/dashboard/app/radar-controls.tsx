@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { STREAMS, radarHref, type RadarState, type radarPage } from '../lib/radar-state';
-import { ArrowRight, Flag, Search } from './icons';
+import { STREAMS, isRegisterCrosslinkQuery, radarHref, type RadarState, type radarPage } from '../lib/radar-state';
+import { ArrowRight, ArrowUpRight, Flag, Search } from './icons';
+import { RadarSearchInput } from './radar-search-input';
 
 const SEARCH_COPY = {
   landing: { id: 'hero-search', form: 'Search the radar', label: 'Search the radar', button: 'Search the radar' },
@@ -16,7 +17,7 @@ export function RadarSearch({ state, research }: { state: RadarState; research: 
       {state.filtered ? <input type="hidden" name="filtered" value="1" /> : null}
       <label htmlFor={copy.id} className="sr-only">{copy.label}</label>
       <Search />
-      <input key={state.q ?? ''} id={copy.id} type="search" name="q" maxLength={300} placeholder="Search signals or sources" defaultValue={state.q ?? ''} />
+      <RadarSearchInput key={state.q ?? ''} id={copy.id} defaultValue={state.q ?? ''} />
       <button type="submit" className="button">{copy.button}</button>
     </form>
   );
@@ -36,11 +37,17 @@ export function RadarFilters({ state }: { state: RadarState }) {
         ))}
         <span className="filters-sep" aria-hidden="true" />
         <Link href={radarHref(state, { opp: state.opp ? undefined : '1' })} className={state.opp ? 'active' : ''} aria-current={state.opp ? 'true' : undefined}><Flag /> Opportunities</Link>
-        <Link href={radarHref(state, { filtered: state.filtered ? undefined : '1' })} className={state.filtered ? 'active' : ''} aria-current={state.filtered ? 'true' : undefined} title="Items the enrichment agent screened out as not radar material">Screened out<span className="sr-only"> — items the enrichment agent screened out as not radar material</span></Link>
       </nav>
       {filtered ? <div className="radar-context">
         <p>{state.filtered ? 'Screened-out items' : 'Relevant signals'}{state.stream ? ` · ${STREAMS[state.stream]}` : ''}{state.opp ? ' · Open opportunities' : ''}{state.q ? ` · “${state.q}”` : ''}</p>
-        <Link href="/#radar-feed">Clear search and filters</Link>
+        <div className="radar-context-actions">
+          {state.q && isRegisterCrosslinkQuery(state.q) ? (
+            <a href={`https://policai.org/search?q=${encodeURIComponent(state.q)}`}>
+              Search “{state.q}” in Policai AI Register <ArrowUpRight />
+            </a>
+          ) : null}
+          <Link href="/#radar-feed">Clear search and filters</Link>
+        </div>
       </div> : null}
     </div>
   );

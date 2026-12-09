@@ -4,7 +4,9 @@ import { CLAUSE_KINDS, type ClauseKind } from '@/lib/chunks/types';
 import {
   checkPublicApiRequest,
   enumParam,
+  paginationParams,
   publicApiError,
+  publicApiInternalError,
   publicApiJson,
 } from '@/lib/public-api';
 import { LEGAL_FORCES } from '@/lib/rule-finder/scope';
@@ -113,8 +115,9 @@ export async function GET(request: Request) {
   const policyIds = parsePolicyIdsList(searchParams.get('policyIds'));
   if (policyIds.error) return policyIds.error;
 
-  const limit = parseLimit(searchParams.get('limit'));
-  if (limit.error) return limit.error;
+  const pagination = paginationParams(searchParams, 12, 30);
+  if (pagination.error) return pagination.error;
+  const { limit, offset } = pagination;
 
   try {
     const outcome = await searchPolicyClauses({
@@ -125,7 +128,8 @@ export async function GET(request: Request) {
       clauseKind: clauseKind.value as ClauseKind | undefined,
       policyId,
       policyIds: policyIds.value,
-      limit: limit.value,
+      limit,
+      offset,
     });
     return publicApiJson({
       success: true,
@@ -134,8 +138,7 @@ export async function GET(request: Request) {
       data: outcome.results,
     });
   } catch (error) {
-    console.error('Error searching policy clauses:', error);
-    return publicApiError('Clause search failed', 500);
+    return publicApiInternalError('search/clauses', error);
   }
 }
 

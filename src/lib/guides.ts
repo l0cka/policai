@@ -199,7 +199,7 @@ const GUIDE_BLUEPRINTS: readonly GuideBlueprint[] = [
     registerBoundaryNote:
       'This guide maps active primary-source instruments and verified procedural requirements in the Policai register. It is register intelligence and readiness mapping, not legal advice; confirm the current text directly with the relevant court registry before filing.',
     packPath: '/pack?pack=court',
-    demoPath: '/demo',
+    demoPath: '/demo?preset=court-ai-rules',
     packLabel: 'Build a Court AI Audit Pack',
     demoLabel: 'Explore the Audit sample workspace',
     ctaHeading: 'Freeze a Court AI Audit Pack with SHA-256 provenance',
@@ -267,8 +267,8 @@ const GUIDE_BLUEPRINTS: readonly GuideBlueprint[] = [
     ],
     registerBoundaryNote:
       'This guide provides primary-source register intelligence and readiness mapping for Australian privacy and automated decision-making instruments. It is not legal advice; obtain qualified Australian legal advice on APP entity applicability and commencement timing.',
-    packPath: '/pack?who=private',
-    demoPath: '/demo?tab=review',
+    packPath: '/pack?who=privacy_act_entity',
+    demoPath: '/demo?preset=privacy-adm-app-1-7&tab=review',
     packLabel: 'Build a Private Sector & Privacy Audit Pack',
     demoLabel: 'Review AI policies in the Audit demo',
     ctaHeading: 'Map your privacy policy against APP 1.7–1.9 obligations',
@@ -345,8 +345,8 @@ const GUIDE_BLUEPRINTS: readonly GuideBlueprint[] = [
     ],
     registerBoundaryNote:
       'This guide maps active primary-source financial sector and national AI governance instruments tracked in the Policai register. It is register intelligence and readiness mapping, not legal advice, financial advice, or prudential advice.',
-    packPath: '/pack?who=financial',
-    demoPath: '/demo',
+    packPath: '/pack?who=financial_services',
+    demoPath: '/demo?preset=financial-services-ai',
     packLabel: 'Build a Financial Services Audit Pack',
     demoLabel: 'Explore the Audit sample workspace',
     ctaHeading: 'Prepare board-ready financial services AI governance packs',
@@ -424,8 +424,8 @@ const GUIDE_BLUEPRINTS: readonly GuideBlueprint[] = [
     ],
     registerBoundaryNote:
       'This guide compiles active public-sector AI instruments verified in the Policai register for governance and procurement readiness mapping. It is not legal advice or official departmental advice; confirm agency-specific circulars and exemptions with the administering department.',
-    packPath: '/pack?who=government',
-    demoPath: '/demo',
+    packPath: '/pack?who=commonwealth_entity,state_entity',
+    demoPath: '/demo?preset=government-ai-frameworks',
     packLabel: 'Build a Government AI Audit Pack',
     demoLabel: 'Explore the Audit sample workspace',
     ctaHeading: 'Generate a cross-jurisdictional Government AI Audit Pack',
@@ -496,8 +496,8 @@ const GUIDE_BLUEPRINTS: readonly GuideBlueprint[] = [
     ],
     registerBoundaryNote:
       'This guide maps active ASD/ACSC AI cyber security guidelines and national AI adoption standards currently verified in the Policai register, paired with healthcare/TGA readiness prompts. It is register intelligence and readiness mapping, not legal advice or clinical or regulatory advice; check TGA medical device guidance directly for SaMD classifications.',
-    packPath: '/pack?who=health',
-    demoPath: '/demo?tab=review',
+    packPath: '/pack?sector=health-cyber',
+    demoPath: '/demo?preset=health-and-cyber-ai&tab=review',
     packLabel: 'Build a Health & Cyber AI Audit Pack',
     demoLabel: 'Test policy review in the Audit demo',
     ctaHeading: 'Audit your AI security & health-sector readiness controls',

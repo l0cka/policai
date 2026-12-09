@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { DemoWorkspaceShell } from '@/components/workbench/DemoWorkspaceShell';
 import { parseInitialTab } from '@/components/workbench/workbench-tabs';
+import { getBetaAccessState } from '@/lib/beta-session';
 import { buildDemoAiSystems } from '@/lib/demo-ai-systems-fixture';
+import { resolveDemoScope } from '@/lib/demo-presets';
 import { buildDemoReviewData } from '@/lib/demo-review-fixture';
 import {
   DEMO_ACTOR_EMAIL,
@@ -22,8 +24,18 @@ export default async function DemoWorkspacePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const [params, detail] = await Promise.all([searchParams, loadDemoAssessmentDetail()]);
-  const initialTab = parseInitialTab(params.tab);
+  const [betaState, params, detail] = await Promise.all([
+    getBetaAccessState(),
+    searchParams,
+    loadDemoAssessmentDetail(),
+  ]);
+  const scopeResolution = resolveDemoScope(params, detail.catalog);
+  const explicitTab = Array.isArray(params.tab) ? params.tab[0] : params.tab;
+  const initialTab = explicitTab
+    ? parseInitialTab(explicitTab)
+    : scopeResolution.autoSwitchToTracker
+      ? 'tracker'
+      : 'overview';
   const demoReviewData = buildDemoReviewData(detail.catalog);
   const demoAiSystems = buildDemoAiSystems(
     detail,
@@ -37,9 +49,11 @@ export default async function DemoWorkspacePage({
       actorEmail={DEMO_ACTOR_EMAIL}
       initialDetail={detail}
       initialTab={initialTab}
+      scopeResolution={scopeResolution}
       initialReviews={demoReviewData.reviews}
       initialCustomRules={demoReviewData.customRules}
       initialAiSystems={demoAiSystems}
+      betaLocked={betaState.betaLocked}
     />
   );
 }

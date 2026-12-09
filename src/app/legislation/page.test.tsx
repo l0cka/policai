@@ -63,6 +63,19 @@ it('shows bills before Parliament, upcoming dates and recently made instruments'
   expect(screen.getByRole('link', { name: '1 law made' })).toHaveAttribute('href', '#laws');
 });
 
+it('lands keyboard focus on every in-page jump target', async () => {
+  render(await LegislationPage());
+  const nav = screen.getByRole('navigation', { name: 'On this page' });
+  const links = nav.querySelectorAll('a[href^="#"]');
+  expect(links).toHaveLength(4);
+  for (const link of links) {
+    expect(document.querySelector(link.getAttribute('href') ?? '')).toHaveAttribute(
+      'tabindex',
+      '-1',
+    );
+  }
+});
+
 it('says plainly when a section is empty', async () => {
   vi.mocked(getPolicies).mockResolvedValue([]);
   render(await LegislationPage());

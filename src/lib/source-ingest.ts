@@ -350,7 +350,7 @@ export async function readCapturedDocument(
 		const resolvedPath = await openedFilePath(filePath, handle.fd, details);
 		const allowedRoots = await Promise.all(
 			[resolve(tmpdir()), resolve("/tmp"), resolve(homedir(), "Downloads")].map(
-				async (root) => realpath(root).catch(() => root),
+				async (root) => realpath(/*turbopackIgnore: true*/ root).catch(() => root),
 			),
 		);
 		if (!allowedRoots.some((root) => capturePathIsWithin(root, resolvedPath))) {
