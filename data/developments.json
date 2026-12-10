@@ -1,5 +1,38 @@
 [
   {
+    "id": "dev-new-ai-transparency-rule-gives-australians-great-va9ax9",
+    "title": "New AI transparency rule gives Australians greater control over their data",
+    "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+    "sourceId": "oaic-media",
+    "sourceName": "OAIC — media centre",
+    "jurisdiction": "federal",
+    "publishedAt": "2026-12-10",
+    "publishedAtPrecision": "day",
+    "detectedAt": "2026-12-10T19:31:20.344Z",
+    "summary": "New AI transparency rule gives Australians greater control over their data Published: 10 December 2026 Starting today the Privacy Act will require regulated entities to disclose the use of computer systems to make decisions that significantly affect the rights and interests of Australians.From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies, must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on indiv",
+    "relevanceScore": 0.65,
+    "classification": "ai",
+    "assessment": {
+      "method": "ai",
+      "promptVersion": "clef-noul-v5",
+      "assessedAt": "2026-12-10T19:31:20.344Z"
+    },
+    "verification": {
+      "status": "needs_review",
+      "source": {
+        "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+        "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+        "retrievedAt": "2026-12-10T19:31:20.344Z",
+        "contentType": "text/html",
+        "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
+        "title": "New AI transparency rule gives Australians greater control over their data",
+        "publishedAt": "2026-12-10",
+        "publishedAtPrecision": "day"
+      }
+    },
+    "status": "detected"
+  },
+  {
     "id": "dev-ai-smoke-detection-cameras-focus-on-south-west-b-2ruk55",
     "title": "AI smoke detection cameras focus on South West bushfire season",
     "url": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/AI-smoke-detection-cameras-focus-on-South-West-bushfire-season-20261206",

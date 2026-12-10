@@ -1,5 +1,103 @@
 [
   {
+    "id": "source-review-dev-new-ai-transparency-rule-gives-australians-great-va9ax9",
+    "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+    "title": "New AI transparency rule gives Australians greater control over their data",
+    "entryKind": "policy",
+    "status": "pending_review",
+    "discoveredAt": "2026-12-10T19:31:20.344Z",
+    "createdBy": "collector",
+    "notes": "Detected by the collector from OAIC — media centre (score 0.65, ai).",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 0.65,
+      "suggestedType": null,
+      "suggestedJurisdiction": "federal",
+      "summary": "New AI transparency rule gives Australians greater control over their data Published: 10 December 2026 Starting today the Privacy Act will require regulated entities to disclose the use of computer systems to make decisions that significantly affect the rights and interests of Australians.From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies, must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on indiv",
+      "tags": [],
+      "agencies": []
+    },
+    "sourceEvidence": {
+      "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "retrievedAt": "2026-12-10T19:31:20.344Z",
+      "contentType": "text/html",
+      "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
+      "title": "New AI transparency rule gives Australians greater control over their data",
+      "publishedAt": "2026-12-10",
+      "publishedAtPrecision": "day"
+    },
+    "proposedRecord": {
+      "id": "new-ai-transparency-rule-gives-australians-greater-control-o",
+      "title": "New AI transparency rule gives Australians greater control over their data",
+      "description": "New AI transparency rule gives Australians greater control over their data Published: 10 December 2026 Starting today the Privacy Act will require regulated entities to disclose the use of computer systems to make decisions that significantly affect the rights and interests of Australians.From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies, must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on indiv",
+      "jurisdiction": "federal",
+      "type": "guideline",
+      "status": "active",
+      "effectiveDate": "2026-12-10",
+      "dates": [
+        {
+          "type": "published",
+          "date": "2026-12-10",
+          "precision": "day",
+          "primary": true,
+          "source": {
+            "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+            "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+            "retrievedAt": "2026-12-10T19:31:20.344Z",
+            "contentType": "text/html",
+            "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
+            "title": "New AI transparency rule gives Australians greater control over their data",
+            "publishedAt": "2026-12-10",
+            "publishedAtPrecision": "day"
+          }
+        }
+      ],
+      "agencies": [],
+      "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "content": "New AI transparency rule gives Australians greater control over their data Published: 10 December 2026 Starting today the Privacy Act will require regulated entities to disclose the use of computer systems to make decisions that significantly affect the rights and interests of Australians.From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies, must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on indiv",
+      "aiSummary": "New AI transparency rule gives Australians greater control over their data Published: 10 December 2026 Starting today the Privacy Act will require regulated entities to disclose the use of computer systems to make decisions that significantly affect the rights and interests of Australians.From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies, must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on indiv",
+      "tags": [],
+      "themes": [],
+      "createdAt": "2026-12-10T19:31:20.344Z",
+      "updatedAt": "2026-12-10T19:31:20.344Z"
+    },
+    "linkedDevelopment": {
+      "id": "dev-new-ai-transparency-rule-gives-australians-great-va9ax9",
+      "title": "New AI transparency rule gives Australians greater control over their data",
+      "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "sourceId": "oaic-media",
+      "sourceName": "OAIC — media centre",
+      "jurisdiction": "federal",
+      "publishedAt": "2026-12-10",
+      "publishedAtPrecision": "day",
+      "detectedAt": "2026-12-10T19:31:20.344Z",
+      "summary": "New AI transparency rule gives Australians greater control over their data Published: 10 December 2026 Starting today the Privacy Act will require regulated entities to disclose the use of computer systems to make decisions that significantly affect the rights and interests of Australians.From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies, must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on indiv",
+      "relevanceScore": 0.65,
+      "classification": "ai",
+      "assessment": {
+        "method": "ai",
+        "promptVersion": "clef-noul-v5",
+        "assessedAt": "2026-12-10T19:31:20.344Z"
+      },
+      "verification": {
+        "status": "needs_review",
+        "source": {
+          "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+          "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+          "retrievedAt": "2026-12-10T19:31:20.344Z",
+          "contentType": "text/html",
+          "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
+          "title": "New AI transparency rule gives Australians greater control over their data",
+          "publishedAt": "2026-12-10",
+          "publishedAtPrecision": "day"
+        }
+      },
+      "status": "detected"
+    },
+    "updatedAt": "2026-12-10T19:31:20.344Z"
+  },
+  {
     "id": "source-review-follow-federal-online-safety-amendment-digital-duty-of-care-bill-2026-faf29aaf6adea404",
     "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
     "title": "Online Safety Amendment (Digital Duty of Care) Bill 2026",
