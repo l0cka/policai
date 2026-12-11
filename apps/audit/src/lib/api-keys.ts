@@ -20,6 +20,7 @@ import {
   type OrgApiUsageSummary,
 } from './api-keys-types';
 import { AuthError, hasMinimumRole, type OrgRole } from './auth';
+import { effectiveSubscriptionPlan } from './billing';
 import { withDb, type DbQuery } from './db';
 import { ConflictError, QuotaExceededError, ValidationError } from './errors';
 import type { SubscriptionPlan } from './pricing';
@@ -56,6 +57,7 @@ export interface CreateOrgApiKeyInput {
   actorEmail?: string | null;
   actorRole: OrgRole;
   plan: SubscriptionPlan;
+  planStatus?: string | null;
   name: string;
   role: unknown;
   scopes: unknown;
@@ -313,18 +315,23 @@ export async function getOrgApiUsageSummary(
   input: {
     orgId: string;
     plan: SubscriptionPlan;
+    planStatus?: string | null;
     nowMs?: number;
   },
 ): Promise<OrgApiUsageSummary> {
   const nowMs = input.nowMs ?? Date.now();
   const { periodStart, periodEnd } = getCurrentBillingMonthWindow(nowMs);
-  const quota = API_PLAN_QUOTAS[input.plan];
+  const effectivePlan = effectiveSubscriptionPlan({
+    plan: input.plan,
+    planStatus: input.planStatus,
+  });
+  const quota = API_PLAN_QUOTAS[effectivePlan];
 
   if (!isUuid(input.orgId)) {
     return {
       periodStart,
       periodEnd,
-      plan: input.plan,
+      plan: effectivePlan,
       quota,
       activeKeys: 0,
       monthlyCallsUsed: 0,
@@ -364,7 +371,7 @@ export async function getOrgApiUsageSummary(
     return {
       periodStart,
       periodEnd,
-      plan: input.plan,
+      plan: effectivePlan,
       quota,
       activeKeys: Number(keyCountRes.rows[0]?.count ?? 0),
       monthlyCallsUsed: Number(usageRow?.total_calls ?? 0),
@@ -377,7 +384,7 @@ export async function getOrgApiUsageSummary(
       return {
         periodStart,
         periodEnd,
-        plan: input.plan,
+        plan: effectivePlan,
         quota,
         activeKeys: 0,
         monthlyCallsUsed: 0,
@@ -525,11 +532,15 @@ export async function createOrgApiKey(
   const scopes = validateApiKeyScopes(role, input.scopes);
   const expiresAt = validateExpiresAt(input.expiresAt, nowMs);
 
-  const quota = API_PLAN_QUOTAS[input.plan];
+  const effectivePlan = effectiveSubscriptionPlan({
+    plan: input.plan,
+    planStatus: input.planStatus,
+  });
+  const quota = API_PLAN_QUOTAS[effectivePlan];
   if (quota.maxKeys === 0) {
     throw new QuotaExceededError(
-      `Your ${input.plan} plan does not include API keys. Upgrade to Practitioner, Team, or Enterprise at ${API_UPGRADE_URL}.`,
-      { metric: 'api_keys', limit: 0, used: 0, plan: input.plan },
+      `Your ${effectivePlan} plan does not include API keys. Upgrade to Practitioner, Team, or Enterprise at ${API_UPGRADE_URL}.`,
+      { metric: 'api_keys', limit: 0, used: 0, plan: effectivePlan },
     );
   }
 
@@ -546,8 +557,8 @@ export async function createOrgApiKey(
       const activeCount = Number(countRes.rows[0]?.count ?? 0);
       if (activeCount >= quota.maxKeys) {
         throw new QuotaExceededError(
-          `Your ${input.plan} plan allows up to ${quota.maxKeys} active API ${quota.maxKeys === 1 ? 'key' : 'keys'}. Revoke an existing key or upgrade your workspace plan at ${API_UPGRADE_URL}.`,
-          { metric: 'api_keys', limit: quota.maxKeys, used: activeCount, plan: input.plan },
+          `Your ${effectivePlan} plan allows up to ${quota.maxKeys} active API ${quota.maxKeys === 1 ? 'key' : 'keys'}. Revoke an existing key or upgrade your workspace plan at ${API_UPGRADE_URL}.`,
+          { metric: 'api_keys', limit: quota.maxKeys, used: activeCount, plan: effectivePlan },
         );
       }
     }
@@ -666,7 +677,11 @@ export async function resolveBearerApiKey(
     throw new AuthError(403, HUMAN_ATTESTATION_GUARDRAIL_MESSAGE);
   }
 
-  const planTier: SubscriptionPlan = isSubscriptionPlanTier(row.plan) ? row.plan : 'free';
+  const rawPlan: SubscriptionPlan = isSubscriptionPlanTier(row.plan) ? row.plan : 'free';
+  const planTier = effectiveSubscriptionPlan({
+    plan: rawPlan,
+    planStatus: row.plan_status,
+  });
   const scopes = Array.isArray(row.scopes)
     ? row.scopes.filter((scope): scope is ApiKeyScope => isApiKeyScope(scope))
     : [];

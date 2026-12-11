@@ -23,6 +23,7 @@ export default async function WorkspaceApiKeysPage() {
       getOrgApiUsageSummary(query, {
         orgId: session.activeOrg.id,
         plan: session.activeOrg.plan,
+        planStatus: session.activeOrg.planStatus,
       }),
     ]);
     return {

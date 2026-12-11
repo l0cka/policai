@@ -23,7 +23,11 @@ const ORG_ID = '11111111-1111-4111-8111-111111111111';
 const USER_ID = '22222222-2222-4222-8222-222222222222';
 const KEY_ID = '33333333-3333-4333-8333-333333333333';
 
-function makeSession(role: OrgRole, plan: 'free' | 'team' = 'team'): SessionContext {
+function makeSession(
+  role: OrgRole,
+  plan: 'free' | 'team' = 'team',
+  planStatus = 'active',
+): SessionContext {
   const org: SessionContext['activeOrg'] = {
     id: ORG_ID,
     name: 'Harbour Legal',
@@ -32,7 +36,7 @@ function makeSession(role: OrgRole, plan: 'free' | 'team' = 'team'): SessionCont
     stripeCustomerId: null,
     stripeSubscriptionId: null,
     plan,
-    planStatus: 'active',
+    planStatus,
     billingInterval: 'month',
     seatLimit: 10,
     role,
@@ -46,8 +50,11 @@ function makeSession(role: OrgRole, plan: 'free' | 'team' = 'team'): SessionCont
   };
 }
 
+const SAME_ORIGIN = 'https://audit.policai.org';
+
 describe('/api/workspaces/api-keys management routes', () => {
   beforeEach(() => {
+    process.env.AUDIT_APP_ORIGIN = SAME_ORIGIN;
     state.session = makeSession('auditor');
     state.dbRun = () => {
       throw new Error('database must not be reached');
@@ -69,7 +76,7 @@ describe('/api/workspaces/api-keys management routes', () => {
       const postRes = await createKey(
         new Request('https://audit.policai.org/api/workspaces/api-keys', {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          headers: { 'content-type': 'application/json', origin: SAME_ORIGIN },
           body: JSON.stringify({
             name: 'Blocked Key',
             role: 'viewer',
@@ -82,11 +89,64 @@ describe('/api/workspaces/api-keys management routes', () => {
       const delRes = await deleteKey(
         new Request(`https://audit.policai.org/api/workspaces/api-keys/${KEY_ID}`, {
           method: 'DELETE',
+          headers: { origin: SAME_ORIGIN },
         }),
         { params: Promise.resolve({ keyId: KEY_ID }) },
       );
       expect(delRes.status).toBe(403);
     }
+  });
+
+  it('rejects cross-origin POST/DELETE, non-JSON Content-Type, and unentitled subscriptions', async () => {
+    const crossPost = await createKey(
+      new Request('https://audit.policai.org/api/workspaces/api-keys', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', origin: 'https://evil.example' },
+        body: JSON.stringify({
+          name: 'Cross Origin Key',
+          role: 'viewer',
+          scopes: ['read:assessments'],
+        }),
+      }),
+    );
+    expect(crossPost.status).toBe(403);
+
+    const crossDel = await deleteKey(
+      new Request(`https://audit.policai.org/api/workspaces/api-keys/${KEY_ID}`, {
+        method: 'DELETE',
+        headers: { origin: 'https://evil.example' },
+      }),
+      { params: Promise.resolve({ keyId: KEY_ID }) },
+    );
+    expect(crossDel.status).toBe(403);
+
+    const textPost = await createKey(
+      new Request('https://audit.policai.org/api/workspaces/api-keys', {
+        method: 'POST',
+        headers: { 'content-type': 'text/plain', origin: SAME_ORIGIN },
+        body: JSON.stringify({
+          name: 'Text Content-Type Key',
+          role: 'viewer',
+          scopes: ['read:assessments'],
+        }),
+      }),
+    );
+    expect(textPost.status).toBe(400);
+
+    state.session = makeSession('owner', 'team', 'past_due');
+    state.dbRun = (fn) => fn((async () => ({ rows: [], rowCount: 0 })) as unknown as DbQuery);
+    const delinquentRes = await createKey(
+      new Request('https://audit.policai.org/api/workspaces/api-keys', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', origin: SAME_ORIGIN },
+        body: JSON.stringify({
+          name: 'Past Due Key',
+          role: 'viewer',
+          scopes: ['read:assessments'],
+        }),
+      }),
+    );
+    expect(delinquentRes.status).toBe(429);
   });
 
   it('creates a key returning plaintext once, rejects auditor/owner roles, and revokes keys', async () => {
@@ -124,7 +184,7 @@ describe('/api/workspaces/api-keys management routes', () => {
     const forbiddenRole = await createKey(
       new Request('https://audit.policai.org/api/workspaces/api-keys', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', origin: SAME_ORIGIN },
         body: JSON.stringify({
           name: 'Attempted Auditor Key',
           role: 'auditor',
@@ -138,7 +198,7 @@ describe('/api/workspaces/api-keys management routes', () => {
     const createdRes = await createKey(
       new Request('https://audit.policai.org/api/workspaces/api-keys', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', origin: SAME_ORIGIN },
         body: JSON.stringify({
           name: 'MCP Automation Key',
           role: 'contributor',
@@ -155,6 +215,7 @@ describe('/api/workspaces/api-keys management routes', () => {
     const revokedRes = await deleteKey(
       new Request(`https://audit.policai.org/api/workspaces/api-keys/${KEY_ID}`, {
         method: 'DELETE',
+        headers: { origin: SAME_ORIGIN },
       }),
       { params: Promise.resolve({ keyId: KEY_ID }) },
     );

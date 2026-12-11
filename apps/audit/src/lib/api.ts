@@ -56,10 +56,13 @@ export function assertSameOrigin(request: Request): void {
 }
 
 export function isJsonRequest(request: Request): boolean {
-  return (request.headers.get('content-type') ?? '').includes('application/json');
+  return (request.headers.get('content-type') ?? '').toLowerCase().includes('application/json');
 }
 
 export async function readJsonBody(request: Request): Promise<Record<string, unknown>> {
+  if (!isJsonRequest(request)) {
+    throw new ValidationError(INVALID_JSON_MESSAGE);
+  }
   let parsed: unknown;
   try {
     parsed = await request.json();

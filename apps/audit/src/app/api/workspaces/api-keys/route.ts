@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { errorResponse, readJsonBody } from '@/lib/api';
+import { assertSameOrigin, errorResponse, readJsonBody } from '@/lib/api';
 import {
   checkAuditApiRateLimit,
   createOrgApiKey,
@@ -24,6 +24,7 @@ export async function GET(request: Request) {
         getOrgApiUsageSummary(query, {
           orgId: session.activeOrg.id,
           plan: session.activeOrg.plan,
+          planStatus: session.activeOrg.planStatus,
         }),
       ]);
       return {
@@ -43,6 +44,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    assertSameOrigin(request);
     const session = await getCurrentSession();
     assertOrgRole(session, 'auditor');
 
@@ -57,6 +59,7 @@ export async function POST(request: Request) {
         actorEmail: session.user.email,
         actorRole: session.role,
         plan: session.activeOrg.plan,
+        planStatus: session.activeOrg.planStatus,
         name: typeof body.name === 'string' ? body.name : '',
         role: body.role,
         scopes: body.scopes,
