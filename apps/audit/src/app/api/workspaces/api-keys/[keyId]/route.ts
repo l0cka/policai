@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { errorResponse } from '@/lib/api';
+import { assertSameOrigin, errorResponse } from '@/lib/api';
 import { checkAuditApiRateLimit, revokeOrgApiKey } from '@/lib/api-keys';
 import { assertOrgRole } from '@/lib/auth';
 import { withDbTransaction } from '@/lib/db';
@@ -10,6 +10,7 @@ export async function DELETE(
   context: { params: Promise<{ keyId: string }> },
 ) {
   try {
+    assertSameOrigin(request);
     const session = await getCurrentSession();
     assertOrgRole(session, 'auditor');
 

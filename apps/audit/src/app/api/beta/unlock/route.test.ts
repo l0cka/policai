@@ -15,10 +15,10 @@ afterEach(() => {
   else process.env.AUDIT_BETA_ACCESS_CODE = ORIGINAL_ENV.AUDIT_BETA_ACCESS_CODE;
 });
 
-function jsonPost(path: string, body: unknown) {
+function jsonPost(path: string, body: unknown, origin = 'https://audit.policai.org') {
   return new Request(`https://audit.policai.org${path}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', origin },
     body: JSON.stringify(body),
   });
 }
@@ -56,6 +56,10 @@ describe('beta unlock and lock routes', () => {
     const locked = await lockPost(jsonPost('/api/beta/lock', {}));
     expect(locked.status).toBe(200);
     expect(locked.headers.get('set-cookie')).toContain('Max-Age=0');
+
+    const crossLock = await lockPost(jsonPost('/api/beta/lock', {}, 'https://evil.example'));
+    expect(crossLock.status).toBe(403);
+    expect(crossLock.headers.get('set-cookie')).toBeNull();
   });
 
   it('returns 400 on malformed JSON bodies', async () => {

@@ -47,6 +47,8 @@ export async function POST(request: Request) {
       return NextResponse.redirect(limitedUrl, 303);
     };
     const normalizedEmail = normalizeEmail(email);
+    if (!(await allowSignInRequest(request, normalizedEmail))) return rateLimited();
+
     if (!isBetaEmailAllowed(normalizedEmail)) {
       if (json) {
         return NextResponse.json({ error: BETA_INVITE_MESSAGE }, { status: 403 });
@@ -56,8 +58,6 @@ export async function POST(request: Request) {
       blockedUrl.searchParams.set('email', normalizedEmail);
       return NextResponse.redirect(blockedUrl, 303);
     }
-
-    if (!(await allowSignInRequest(request, normalizedEmail))) return rateLimited();
 
     const issued = await withDbTransaction((query) =>
       createMagicLink(query, { email, orgName, redirectTo }),

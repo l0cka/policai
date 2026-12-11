@@ -169,6 +169,7 @@ describe('api-keys core service', () => {
       actorEmail: 'auditor@harbour.example',
       actorRole: 'auditor',
       plan: 'team',
+      planStatus: 'active',
       name: 'CI Agent Key',
       role: 'contributor',
       scopes: ['read:assessments', 'write:reviews'],
@@ -260,10 +261,75 @@ describe('api-keys core service', () => {
         actorUserId: USER_ID,
         actorRole: 'owner',
         plan: 'practitioner',
+        planStatus: 'active',
         name: 'Third Key',
         role: 'viewer',
         scopes: ['read:assessments'],
       }),
+    ).rejects.toThrow(QuotaExceededError);
+  });
+
+  it('downgrades delinquent or unentitled subscriptions to free quotas across key creation, usage, and Bearer auth', async () => {
+    const query: DbQuery = (async (sql: string) => {
+      if (sql.includes('FROM api_keys k')) {
+        return {
+          rows: [
+            {
+              id: KEY_ID,
+              org_id: ORG_ID,
+              org_name: 'Harbour Legal',
+              created_by: USER_ID,
+              name: 'CI Agent Key',
+              key_prefix: `${API_KEY_PREFIX}12345678`,
+              key_hash: await hashApiKey(`${API_KEY_PREFIX}${'a'.repeat(48)}`),
+              role: 'viewer',
+              scopes: ['read:assessments'],
+              expires_at: null,
+              revoked_at: null,
+              plan: 'team',
+              plan_status: 'past_due',
+            },
+          ],
+          rowCount: 1,
+        };
+      }
+      return { rows: [], rowCount: 0 };
+    }) as unknown as DbQuery;
+
+    await expect(
+      createOrgApiKey(query, {
+        orgId: ORG_ID,
+        actorUserId: USER_ID,
+        actorRole: 'owner',
+        plan: 'team',
+        planStatus: 'past_due',
+        name: 'Delinquent Key',
+        role: 'viewer',
+        scopes: ['read:assessments'],
+      }),
+    ).rejects.toThrow(QuotaExceededError);
+
+    const summary = await getOrgApiUsageSummary(query, {
+      orgId: ORG_ID,
+      plan: 'team',
+      planStatus: 'canceled',
+    });
+    expect(summary.plan).toBe('free');
+    expect(summary.quota.maxKeys).toBe(0);
+    expect(summary.quota.monthlyCalls).toBe(0);
+
+    const resolved = await resolveBearerApiKey(query, `${API_KEY_PREFIX}${'a'.repeat(48)}`);
+    expect(resolved?.planTier).toBe('free');
+    expect(resolved?.planStatus).toBe('past_due');
+
+    await expect(
+      authenticateBearerRequest(
+        new Request('https://audit.policai.org/api/v1/assessments', {
+          headers: { Authorization: `Bearer ${API_KEY_PREFIX}${'a'.repeat(48)}` },
+        }),
+        'read:assessments',
+        { query },
+      ),
     ).rejects.toThrow(QuotaExceededError);
   });
 
@@ -280,6 +346,7 @@ describe('api-keys core service', () => {
     const summary = await getOrgApiUsageSummary(missingTableQuery, {
       orgId: ORG_ID,
       plan: 'team',
+      planStatus: 'active',
     });
     expect(summary.migrationPending).toBe(true);
     expect(summary.monthlyCallsUsed).toBe(0);
@@ -308,6 +375,7 @@ describe('api-keys core service', () => {
         actorUserId: USER_ID,
         actorRole: 'owner',
         plan: 'team',
+        planStatus: 'active',
         name: 'First Key',
         role: 'viewer',
         scopes: ['read:assessments'],
