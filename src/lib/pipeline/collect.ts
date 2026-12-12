@@ -1323,6 +1323,8 @@ async function readDocumentSource(
   trackedTimelineEventsByUrl: ReadonlyMap<string, TimelineEvent>,
   reviews: readonly SourceReview[],
   replayedReviewIds: ReadonlySet<string>,
+  knownPublishedUrls: ReadonlySet<string>,
+  log: (message: string) => void,
 ): Promise<DocumentReading> {
   let discovered: Candidate[] = [];
   let directDocument: DocumentReading['directDocument'] = null;
@@ -1565,14 +1567,32 @@ async function readDocumentSource(
       lastChangedAt: nowIso,
       changeCount,
     };
-    discovered = [{
+    const changed: Candidate = {
       title: directDocument.title,
       url: canonicalizeSourceUrl(source.url),
       text: directDocument.text.slice(0, 600),
       dateHint: directDocument.publishedAt,
       dateHintPrecision: directDocument.publishedAtPrecision,
       changeFingerprint: `${contentHash}:${changeCount}`,
-    }];
+    };
+    // An index page keeps listing documents already on the register, so its
+    // text scores as AI-relevant whenever any unrelated row changes. The
+    // change is news only if it links a document the register lacks.
+    const linked = sourceRetrieval.evidence.linkedDocuments ?? [];
+    if (
+      linked.length > 0 &&
+      linked.every((doc) =>
+        knownPublishedUrls.has(sourceUrlIdentity(doc.finalUrl ?? doc.url)),
+      )
+    ) {
+      markPending(state, changed, source, nowIso);
+      markCandidateComplete(state, changed, 'dismissed', nowIso);
+      log(
+        `[collect] ${source.id}: page changed but links only recorded documents; dismissed`,
+      );
+    } else {
+      discovered = [changed];
+    }
   }
   return {
     discovered,
@@ -2053,6 +2073,8 @@ async function collectSource(
           trackedTimelineEventsByUrl,
           sourceReviews,
           replayedReviewIds,
+          knownPublishedUrls,
+          log,
         );
         retractedReviewIds.push(...reading.retractedReviewIds);
         discovered = reading.discovered;

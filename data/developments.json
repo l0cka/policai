@@ -1,45 +1,5 @@
 [
   {
-    "id": "dev-circulars-to-practitioners-supreme-court-of-tasm-1gncxgx",
-    "title": "Circulars to Practitioners - Supreme Court of Tasmania",
-    "url": "https://www.supremecourt.tas.gov.au/publications/circulars-to-practitioners",
-    "sourceId": "tas-sc-circulars",
-    "sourceName": "Tasmanian Supreme Court — circulars to practitioners",
-    "jurisdiction": "tas",
-    "detectedAt": "2026-12-12T19:32:17.242Z",
-    "summary": "[Document 1: Circulars to Practitioners - Supreme Court of Tasmania]\n🔊 Listen Circulars to Practitioners NumberTitleDateSubject 18 of 2026Prescribed Rates of Interest from 1 January 20279 December 2026Annual 17 of 2026Non-Compliant Filing9 December 2026Practice and Procedure 16 of 2026Opening of the Legal Year 20271 December 2026Annual 15 of 2026Court Recess1 December 2026Practice and Procedure 14 of 2026AI Guidelines for Court Users21 October 2026Practice and Procedure 13 of 2026Writs of execution21 October 2026Civil 12 of 2026Changes to the Opening of the Legal Year Service19 October 2026An",
-    "relevanceScore": 0.65,
-    "classification": "ai",
-    "assessment": {
-      "method": "ai",
-      "promptVersion": "clef-noul-v5",
-      "assessedAt": "2026-12-12T19:32:17.242Z"
-    },
-    "verification": {
-      "status": "needs_review",
-      "source": {
-        "url": "https://www.supremecourt.tas.gov.au/publications/circulars-to-practitioners",
-        "finalUrl": "https://www.supremecourt.tas.gov.au/publications/circulars-to-practitioners",
-        "retrievedAt": "2026-12-12T19:32:17.242Z",
-        "contentType": "text/html",
-        "contentHash": "fca2e0312d34a4e4120afe9716382cd9d0194604637fd61a93c6854f2ec9ef33",
-        "linkedDocuments": [
-          {
-            "url": "https://supremecourt-tas-gov-au.assets.ionatahosting.net/uploads/2026/10/No-14-of-2026-AI-Guidelines-for-Court-Users.pdf",
-            "finalUrl": "https://supremecourt-tas-gov-au.assets.ionatahosting.net/uploads/2026/10/No-14-of-2026-AI-Guidelines-for-Court-Users.pdf",
-            "retrievedAt": "2026-12-12T19:32:17.242Z",
-            "contentType": "application/pdf",
-            "contentHash": "8d4b2d5d6d616db124bbd9587ed34615cdc0147f0db31e63d709976efa19f4b7",
-            "etag": "\"ac5df42bda8587c2b0d83d4c856b6f93\"",
-            "lastModified": "Mon, 26 Oct 2026 06:02:14 GMT"
-          }
-        ],
-        "title": "Circulars to Practitioners - Supreme Court of Tasmania"
-      }
-    },
-    "status": "detected"
-  },
-  {
     "id": "dev-new-ai-transparency-rule-gives-australians-great-va9ax9",
     "title": "New AI transparency rule gives Australians greater control over their data",
     "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",

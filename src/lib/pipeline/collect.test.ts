@@ -1417,6 +1417,65 @@ describe('collect', () => {
     ).toBe(3);
   });
 
+  it('dismisses an index change that links only recorded documents, and reads one that links a new document', async () => {
+    const recordedPdf = 'https://www.example.gov.au/files/ai-guidelines.pdf';
+    const newPdf = 'https://www.example.gov.au/files/ai-practice-note.pdf';
+    const stream = 'BT /F1 12 Tf 10 50 Td (AI guidance text) Tj ET';
+    const pdf = {
+      body: [
+        '%PDF-1.4',
+        '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+        '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
+        '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 300 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj',
+        `4 0 obj << /Length ${stream.length} >>\nstream\n${stream}\nendstream endobj`,
+        '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
+        'trailer << /Root 1 0 R >>',
+        '%%EOF',
+      ].join('\n'),
+      contentType: 'application/pdf',
+    };
+    const index = (rows: string) =>
+      `<html><body><main><h1>Circulars</h1><ul>${rows}<li><a href="/files/ai-guidelines.pdf">AI Guidelines for Court Users</a></li></ul></main></body></html>`;
+    const read = (state: WatchState, rows: string, day: string) =>
+      collect({
+        sources: [DOCUMENT_SOURCE],
+        state,
+        existingDevelopments: [],
+        trackedUrls: [recordedPdf],
+        fetchImpl: fakeFetch({
+          [DOCUMENT_SOURCE.url]: index(rows),
+          [recordedPdf]: pdf,
+          [newPdf]: pdf,
+        }),
+        now: () => new Date(`2026-07-${day}T00:00:00.000Z`),
+      });
+
+    const baseline = await read(emptyWatchState(), '', '01');
+    const unrelated = await read(
+      baseline.state,
+      '<li><a href="/files/interest-rates.pdf">Prescribed rates of interest</a></li>',
+      '08',
+    );
+
+    expect(unrelated.errors).toEqual([]);
+    expect(unrelated.developments).toEqual([]);
+    expect(unrelated.reviewCandidates).toEqual([]);
+    expect(
+      Object.values(unrelated.state.seen).map((entry) => entry.status),
+    ).toEqual(['dismissed']);
+
+    const newDocument = await read(
+      unrelated.state,
+      '<li><a href="/files/ai-practice-note.pdf">AI practice note</a></li>',
+      '15',
+    );
+
+    expect(newDocument.meta.collector.sourceResults[0]).toMatchObject({
+      candidateCount: 1,
+      newCandidateCount: 1,
+    });
+  });
+
   it('stages a targeted review and withholds the policy when a document source is a verification alias', async () => {
     const canonicalUrl = 'https://www.example.gov.au/policies/ai-governance-current';
     const trackedPolicy = buildPolicy({
