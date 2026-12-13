@@ -1577,13 +1577,17 @@ async function readDocumentSource(
     };
     // An index page keeps listing documents already on the register, so its
     // text scores as AI-relevant whenever any unrelated row changes. The
-    // change is news only if it links a document the register lacks.
-    const linked = sourceRetrieval.evidence.linkedDocuments ?? [];
+    // change is news only if it links a document the register lacks,
+    // whether or not the fetch could read that document.
+    const linkedUrls = [
+      ...(sourceRetrieval.evidence.linkedDocuments ?? []).map(
+        (doc) => doc.finalUrl ?? doc.url,
+      ),
+      ...(sourceRetrieval.skippedLinked ?? []).map((doc) => doc.url),
+    ];
     if (
-      linked.length > 0 &&
-      linked.every((doc) =>
-        knownPublishedUrls.has(sourceUrlIdentity(doc.finalUrl ?? doc.url)),
-      )
+      linkedUrls.length > 0 &&
+      linkedUrls.every((url) => knownPublishedUrls.has(sourceUrlIdentity(url)))
     ) {
       markPending(state, changed, source, nowIso);
       markCandidateComplete(state, changed, 'dismissed', nowIso);
