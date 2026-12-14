@@ -1,5 +1,38 @@
 [
   {
+    "id": "dev-statement-of-expectations-to-guide-responsible-d-jutvae",
+    "title": "Statement of Expectations to guide responsible data centre growth",
+    "url": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/Statement-of-Expectations-to-guide-responsible-data-centre-growth--20261214",
+    "sourceId": "wa-media-statements",
+    "sourceName": "WA Government — media statements",
+    "jurisdiction": "wa",
+    "publishedAt": "2026-12-14",
+    "publishedAtPrecision": "day",
+    "detectedAt": "2026-12-14T19:31:20.078Z",
+    "summary": "Personalise your viewing experience You can now switch between dark and light mode on WA.gov.au. Simply select the moon or sun icon beside the search icon. × Placeholder text Hide this bar Close menu Return to previous menu Translate Content Language selection Language * English * Afrikaans * Albanian * Amharic * Arabic * Armenian * Azerbaijani * Basque * Belarusian * Bengali * Bosnian * Bulgarian * Catalan * Chichewa * Chinese (Simplified) * Chinese (Traditional) * Corsican * Croatian * Czech * Danish * Dutch * Esperanto * Estonian * Ewe * Filipino * Finnish * French * Frisian * Galician * Ge",
+    "relevanceScore": 0.55,
+    "classification": "ai",
+    "assessment": {
+      "method": "ai",
+      "promptVersion": "clef-noul-v5",
+      "assessedAt": "2026-12-14T19:31:20.078Z"
+    },
+    "verification": {
+      "status": "needs_review",
+      "source": {
+        "url": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/Statement-of-Expectations-to-guide-responsible-data-centre-growth--20261214",
+        "finalUrl": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/Statement-of-Expectations-to-guide-responsible-data-centre-growth--20261214",
+        "retrievedAt": "2026-12-14T19:31:20.078Z",
+        "contentType": "text/plain",
+        "contentHash": "636abd4b1e81dc70200d00dbd6edd843db1b51e2aac21cf65939f1347e908898",
+        "title": "Statement of Expectations to guide responsible data centre growth",
+        "publishedAt": "2026-12-14",
+        "publishedAtPrecision": "day"
+      }
+    },
+    "status": "detected"
+  },
+  {
     "id": "dev-circulars-to-practitioners-supreme-court-of-tasm-1gncxgx",
     "title": "Circulars to Practitioners - Supreme Court of Tasmania",
     "url": "https://www.supremecourt.tas.gov.au/publications/circulars-to-practitioners",
