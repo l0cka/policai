@@ -6,6 +6,7 @@ import {
   RobotsDisallowedError,
   SourceFetchError,
 } from './fetch';
+import { extractRetrievedDocument } from './content';
 import type { Admission, HostGate } from './host-gate';
 import {
   isBrowserFallbackFutile,
@@ -425,6 +426,39 @@ describe('retrievalLadder index path', () => {
 });
 
 describe('retrievalLadder page path', () => {
+  it('reads a Firecrawl page from its main landmark, not the site chrome', async () => {
+    // wa.gov.au: Firecrawl's main-content filter kept the theme banner and
+    // the translate menu in its Markdown, and they became the summary.
+    const chrome =
+      'Personalise your viewing experience You can now switch between dark and light mode on WA.gov.au. Translate Content Language selection Language * English * Afrikaans * Albanian';
+    const statement =
+      'Four AI-enabled smoke detection cameras will watch South West forests this bushfire season.';
+    const pageUrl = 'https://www.example.gov.au/news/ai-smoke-detection';
+    scrapeWithFirecrawl.mockResolvedValue({
+      ok: true,
+      markdown: `${chrome}\n\n# AI smoke detection cameras\n\n${statement}`,
+      rawHtml: `<html><body><header><p>${chrome}</p></header><main><h1>AI smoke detection cameras</h1><p>${statement}</p></main></body></html>`,
+      title: 'AI smoke detection cameras',
+      finalUrl: pageUrl,
+    });
+    const ladder = retrievalLadder({
+      source: { ...HTML_SOURCE, fetchStrategy: 'browser' },
+      now: NOW,
+      gate: spyGate().gate,
+      fetchImpl: fakeFetch({}),
+      browserFetchImpl: fakeFetch({}),
+      log: vi.fn(),
+    });
+
+    const document = await extractRetrievedDocument(
+      await ladder.page(pageUrl),
+      pageUrl,
+      'AI smoke detection cameras',
+    );
+
+    expect(document.text).toBe(`AI smoke detection cameras ${statement}`);
+  });
+
   it('admits candidate pages with the gate default budget policy', async () => {
     const { gate, admit } = spyGate();
     const log = vi.fn();
