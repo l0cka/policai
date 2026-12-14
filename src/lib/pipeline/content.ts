@@ -1,5 +1,6 @@
 import {
   extractDocumentCandidate,
+  extractMainLandmarkText,
   extractSemanticDocumentText,
 } from './extract';
 import { inflateRawSync } from 'node:zlib';
@@ -460,13 +461,17 @@ async function extractSingleRetrievedDocument(
     url,
     fallbackTitle,
   );
-  // Firecrawl hands pages over as Markdown, served as text/plain. Read it
-  // as Markdown, so skip links, link targets and heading rules never reach
-  // the classifier or a staged summary.
+  // Firecrawl hands pages over as Markdown, served as text/plain, with the
+  // rendered page beside it. Its main-content filter can keep site chrome
+  // (wa.gov.au's theme banner and translate menu), so read the rendered
+  // page's main landmark. Without one, read the Markdown, so skip links,
+  // link targets and heading rules never reach the classifier or a summary.
   const isMarkdown = contentType === 'text/plain' && !hasHtmlMarkup;
   const text = (
     isMarkdown
-      ? plainTextFromMarkdown(retrieved.body)
+      ? (retrieved.renderedHtml &&
+          extractMainLandmarkText(retrieved.renderedHtml)) ||
+        plainTextFromMarkdown(retrieved.body)
       : extractSemanticDocumentText(retrieved.body)
   ).slice(0, MAX_EXTRACTED_CHARACTERS);
   if (text.length < MIN_READABLE_HTML_CHARACTERS) {

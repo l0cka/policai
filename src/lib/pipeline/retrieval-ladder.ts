@@ -85,12 +85,15 @@ export function retrievalLadder({
         ? { ok: false as const, reason: 'identity_scope' }
         : await scrapeWithFirecrawl(url, { identity: 'declared', gate });
       if (firecrawled.ok) {
-        const page = await retrievedSourceFromFirecrawl(
-          firecrawled.markdown,
-          url,
-          firecrawled.finalUrl,
-          () => now,
-        );
+        const page = {
+          ...(await retrievedSourceFromFirecrawl(
+            firecrawled.markdown,
+            url,
+            firecrawled.finalUrl,
+            () => now,
+          )),
+          renderedHtml: firecrawled.rawHtml,
+        };
         try {
           return await foldLinkedDocuments(page, firecrawled.rawHtml, url, {
             fetchImpl,
