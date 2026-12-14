@@ -437,7 +437,7 @@ describe('retrievalLadder page path', () => {
     scrapeWithFirecrawl.mockResolvedValue({
       ok: true,
       markdown: `${chrome}\n\n# AI smoke detection cameras\n\n${statement}`,
-      rawHtml: `<html><body><header><p>${chrome}</p></header><main><h1>AI smoke detection cameras</h1><p>${statement}</p></main></body></html>`,
+      rawHtml: `<html><body><header><p>${chrome}</p></header><main>\n<h1>AI smoke detection cameras</h1>\n<p>${statement}</p>\n</main></body></html>`,
       title: 'AI smoke detection cameras',
       finalUrl: pageUrl,
     });

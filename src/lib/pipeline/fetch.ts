@@ -175,6 +175,11 @@ async function withinRetrievalDeadline<T>(
 
 export interface RetrievedSource {
   body: string;
+  /**
+   * The rendered page when `body` is a Markdown rendering of it (Firecrawl).
+   * Extraction reads its main landmark, which the Markdown cannot mark.
+   */
+  renderedHtml?: string;
   /** Original response bytes, retained for binary document extraction. */
   bytes?: Uint8Array;
   /**

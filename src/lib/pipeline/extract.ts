@@ -464,11 +464,26 @@ export function extractDocumentCandidate(
 
 export function extractSemanticDocumentText(html: string): string {
   const $ = cheerio.load(html);
-  let container = $('main').first();
-  if (container.length === 0) container = $('[role="main"]').first();
+  let container = mainLandmark($);
   if (container.length === 0) container = $('article').first();
   if (container.length === 0) container = $('body').first();
   if (container.is('body')) container.children('header').remove();
+  return readableText(container);
+}
+
+/** The text of the page's main landmark, or null when it has none. */
+export function extractMainLandmarkText(html: string): string | null {
+  const $ = cheerio.load(html);
+  const container = mainLandmark($);
+  return container.length === 0 ? null : readableText(container);
+}
+
+function mainLandmark($: cheerio.CheerioAPI) {
+  const main = $('main').first();
+  return main.length > 0 ? main : $('[role="main"]').first();
+}
+
+function readableText(container: ReturnType<cheerio.CheerioAPI>): string {
   container
     .find('nav, footer, aside, script, style, noscript, svg')
     .remove();
