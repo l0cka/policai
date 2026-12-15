@@ -166,6 +166,7 @@ export function retrievalLadder({
                   ? extractFromBillList(source.billList, retrieval.body, source.url)
                   : extractFromHtml(retrieval.body, source.url, {
                       titlePattern: source.bodyRelevance?.titlePattern,
+                      emptyStatePattern: source.emptyStatePattern,
                     });
     return { retrieval, extracted };
   };
@@ -194,8 +195,9 @@ export function retrievalLadder({
     );
     const extracted = extractFromHtml(retrieval.body, source.url, {
       titlePattern: source.bodyRelevance?.titlePattern,
+      emptyStatePattern: source.emptyStatePattern,
     });
-    if (extracted.itemCount === 0) {
+    if (extracted.itemCount === 0 && !extracted.feedValid) {
       log(
         `[collect] ${source.id}: empty Firecrawl index, retrying with the browser retriever`,
       );

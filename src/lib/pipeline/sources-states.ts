@@ -100,8 +100,9 @@ export const STATE_AND_TERRITORY_WATCH_SOURCES: WatchSource[] = [
     enabled: true,
     automation: 'automatic',
     fetchStrategy: 'browser',
+    emptyStatePattern: /There are currently no records to display\b/i,
     notes:
-      'Acts and statutory rules lodged in the current week, rendered as a Ripple data table. Checked 2026-09-23: 7 entries extracted; 1 of 6 dry runs returned the table before it rendered, so an occasional empty-index failure is expected. The first state legislation register watched; NSW and SA registers refuse automated clients.',
+      'Acts and statutory rules lodged in the current week, rendered as a Ripple data table. Checked 2026-09-23: 7 entries extracted; quiet recess weeks render an explicit empty-results notice rather than rows, so emptyStatePattern accepts that rendered state while unrendered shells still retry and fail.',
   },
   {
     id: 'vic-parliament-bills',

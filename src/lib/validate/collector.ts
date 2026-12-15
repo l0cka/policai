@@ -235,6 +235,7 @@ const MANUAL_BECAUSE = [
   'bot_blocked',
   'robots_disallowed',
   'not_found',
+  'host_unavailable',
 ] as const;
 
 function validateAutomation(
