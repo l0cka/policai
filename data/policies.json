@@ -11491,7 +11491,7 @@
   {
     "id": "australian-ai-standards-frontier-safety-obligations-2026",
     "title": "Mandatory frontier AI safety and security protections (Australian AI Standards)",
-    "description": "Announced on 10 November 2026: the Government will legislate mandatory safety and security protections for frontier AI companies operating in Australia, through Australian AI Standards legislation, enforced by a proposed AI safety regulator. Details of the legislation are not yet published.",
+    "description": "Announced on 10 November 2026: the Government will legislate mandatory safety and security protections for frontier AI companies operating in Australia, through Australian AI Standards legislation, enforced by a proposed AI safety regulator. On 14 December 2026 the Prime Minister said the Government will legislate the standards next year (2027). Details of the legislation are not yet published.",
     "jurisdiction": "federal",
     "type": "policy",
     "status": "proposed",
@@ -11518,8 +11518,8 @@
       "Australian AI Safety Institute"
     ],
     "sourceUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
-    "content": "On 10 November 2026 the Prime Minister, the Deputy Prime Minister, the Minister for Home Affairs and Cyber Security and the Minister for Industry and Innovation announced that the Government will legislate mandatory artificial intelligence safety and security protections for all frontier AI companies that wish to operate in Australia, through Australian AI Standards legislation (https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections). The release says the protections would be enforced by a new targeted regulator for AI safety, working with the Australian AI Safety Institute, and that the regulator would be able to enforce significant penalties. It says companies will be required to: maintain security controls across all stages of development and deployment; identify and manage serious risks associated with their models; allow independent evaluation of their models; provide mandatory notification of incidents to the Australian Government rapidly; maintain and publish safety and security frameworks; and respond to updated standards and rules as technologies change. The release says these protections align with interim report recommendations from the Joint Select Committee on Artificial Intelligence, and that further details of the legislation will become available in due course. No bill, exposure draft or commencement date is published on this page. This is a separate announcement from the same day's release of the rapid review recommendations (pmc-rapid-review-ai-driven-cyber-incident-2026). It is not the 15 July 2026 announcement of Australian AI Standards for large AI data centres and the Office of AI (timeline event tl-2026-07-15-australian-ai-standards-office-of-ai), and there is no existing register record for the Australian AI Standards legislation to attach it to.",
-    "aiSummary": "Proposed Australian AI Standards legislation would impose six mandatory safety and security obligations on frontier AI companies, enforced by a new AI safety regulator working with the Australian AI Safety Institute. Announced 10 November 2026; legislative text not yet published.",
+    "content": "On 10 November 2026 the Prime Minister, the Deputy Prime Minister, the Minister for Home Affairs and Cyber Security and the Minister for Industry and Innovation announced that the Government will legislate mandatory artificial intelligence safety and security protections for all frontier AI companies that wish to operate in Australia, through Australian AI Standards legislation (https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections). The release says the protections would be enforced by a new targeted regulator for AI safety, working with the Australian AI Safety Institute, and that the regulator would be able to enforce significant penalties. It says companies will be required to: maintain security controls across all stages of development and deployment; identify and manage serious risks associated with their models; allow independent evaluation of their models; provide mandatory notification of incidents to the Australian Government rapidly; maintain and publish safety and security frameworks; and respond to updated standards and rules as technologies change. The release says these protections align with interim report recommendations from the Joint Select Committee on Artificial Intelligence, and that further details of the legislation will become available in due course. No bill, exposure draft or commencement date is published on this page. At a press conference in Miami on 14 December 2026, after meeting the chief executives of Anthropic, OpenAI and Google, the Prime Minister said the Government has \"already released our Safety and Security Standards and will be legislating Australian standards next year\", and that he wants to engage the companies on that legislation (https://www.pm.gov.au/media/press-conference-miami-usa). The transcript gives no bill, exposure draft or introduction date. This is a separate announcement from the same day's release of the rapid review recommendations (pmc-rapid-review-ai-driven-cyber-incident-2026). It is not the 15 July 2026 announcement of Australian AI Standards for large AI data centres and the Office of AI (timeline event tl-2026-07-15-australian-ai-standards-office-of-ai), and there is no existing register record for the Australian AI Standards legislation to attach it to.",
+    "aiSummary": "Proposed Australian AI Standards legislation would impose six mandatory safety and security obligations on frontier AI companies, enforced by a new AI safety regulator working with the Australian AI Safety Institute. Announced 10 November 2026; on 14 December 2026 the Prime Minister said legislation will come next year. Legislative text not yet published.",
     "tags": [
       "Australian AI Standards",
       "frontier AI",
@@ -11535,7 +11535,7 @@
       "risk-assurance"
     ],
     "createdAt": "2026-11-10T05:20:00.000Z",
-    "updatedAt": "2026-11-10T05:20:00.000Z",
+    "updatedAt": "2026-12-15T05:40:00.000Z",
     "verification": {
       "status": "needs_review",
       "source": {
@@ -11545,7 +11545,7 @@
         "publishedAt": "2026-11-10",
         "publishedAtPrecision": "day"
       },
-      "notes": "Unverified editorial draft from the Policai Signal handoff of 10 November 2026 (Inky Quill). The Prime Minister's media release is dated Tuesday 10 November 2026 and states the Government will legislate these protections, with details in due course. No source fingerprint, no checkedAt, no checkedBy and no lastReviewedAt. Not marked verified. Staged for Daniel Alkurdi's approval."
+      "notes": "Unverified editorial draft from the Policai Signal handoff of 10 November 2026 (Inky Quill). The Prime Minister's media release is dated Tuesday 10 November 2026 and states the Government will legislate these protections, with details in due course. No source fingerprint, no checkedAt, no checkedBy and no lastReviewedAt. Not marked verified. Staged for Daniel Alkurdi's approval. Updated 15 December 2026 (Inky Quill, signal watch) with the Prime Minister's 14 December 2026 Miami press conference transcript (https://www.pm.gov.au/media/press-conference-miami-usa) saying the standards will be legislated next year. Still unverified; staged for Daniel Alkurdi's approval."
     }
   },
   {
