@@ -1575,7 +1575,7 @@ a fingerprint baseline.
   tracking (which drops it from the denominator) rather than excluding it
   from the count. `automation` is then a decision record, never a bare flag:
   `{ mode: 'manual', because, decision, since, decidedBy, evidence }`, where `because` is `identity_refused`, `bot_blocked`,
-  `robots_disallowed` or `not_found`, and `decision` is `manual` or
+  `robots_disallowed`, `not_found` or `host_unavailable`, and `decision` is `manual` or
   `await_allowlist` (only where an allow-list request has a written reply).
   `validate:data` rejects an incomplete record. The record carries no review
   cadence of its own: how often an editor must check a manual source by hand
@@ -1657,8 +1657,8 @@ a fingerprint baseline.
   homepage, login, and soft-error links do not make a source healthy; inspect
   the source markup and add a durable extraction rule if its real entries are
   not recognised.
-- **A valid feed returns zero items** — a structurally valid RSS/Atom feed may
-  be legitimately empty. Sources whose official index is expected to retain
+- **A valid feed or rolling listing returns zero items** — a structurally valid RSS/Atom feed (including RSS 1.0 RDF feeds using `dc:date`) may
+  be legitimately empty. HTML indexes that legitimately display an explicit empty-results notice during quiet periods (such as `vic-legislation-whats-new` during parliamentary recess) may set `emptyStatePattern` so that rendered notice counts as a valid empty index while unrendered shells still retry and fail. Sources whose official index is expected to retain
   current entries set `minimumItemCount`; a zero-item response for those
   sources is degraded coverage, not a successful fresh check.
 - **Nothing new detected** — expected on most days; the feed only grows when monitored pages change. Check `watch-state.json` to confirm URLs are being seen.

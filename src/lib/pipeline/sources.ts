@@ -34,7 +34,8 @@ export type ManualBecause =
   | 'identity_refused'
   | 'bot_blocked'
   | 'robots_disallowed'
-  | 'not_found';
+  | 'not_found'
+  | 'host_unavailable';
 
 /**
  * A reviewed decision to track a source by hand. Only a merged change to
@@ -94,6 +95,7 @@ export interface WatchSource {
    * entries and zero items therefore indicates a broken or degraded feed.
    */
   minimumItemCount?: number;
+  emptyStatePattern?: RegExp;
   /**
    * For feeds and indexes whose item titles do not reliably carry the signal
    * (Hansard debate titles name the bill; AFP publications are mostly not AI).
@@ -724,10 +726,60 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'html-index',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: {
+      mode: 'manual',
+      because: 'host_unavailable',
+      decision: 'manual',
+      since: '2026-12-15',
+      decidedBy: 'Daniel',
+      evidence:
+        'www.ipaustralia.gov.au serves an incomplete TLS certificate chain (leaf cert CN=ipaustralia.gov.au without its DigiCert Global G2 TLS RSA SHA256 2020 CA1 intermediate), causing net::ERR_CERT_AUTHORITY_INVALID in headless Chromium and OpenSSL verify error 21 across 29 consecutive checks since 2026-11-18 (#829). Tracked by hand until the host fixes its certificate chain.',
+    },
     fetchStrategy: 'browser',
     notes:
       'Intellectual property practice at the AI interface — AI-assisted inventions, examination practice and copyright signals.',
+  },
+  {
+    id: 'dcceew-news',
+    name: 'Department of Climate Change, Energy, the Environment and Water — news and publications',
+    bodyId: 'dcceew',
+    jurisdiction: 'federal',
+    category: 'government',
+    url: 'https://www.dcceew.gov.au/about/news',
+    kind: 'html-index',
+    schedule: 'weekly',
+    enabled: true,
+    automation: {
+      mode: 'manual',
+      because: 'robots_disallowed',
+      decision: 'manual',
+      since: '2026-12-15',
+      decidedBy: 'Daniel',
+      evidence:
+        'https://www.dcceew.gov.au/robots.txt disallows /about/news, /about/news/all* and /about/publications for User-agent: * (verified 2026-12-15 UTC; collector failing with robots_disallowed across 13 consecutive checks since 2026-12-04, #982). Tracked by hand.',
+    },
+    admittedAt: '2026-12-04',
+  },
+  {
+    id: 'australian-defence-force-financial-rss',
+    name: 'Australian Defence Force Financial Services Consumer Centre — RSS',
+    bodyId: 'australian-defence-force-financial',
+    jurisdiction: 'federal',
+    category: 'government',
+    url: 'https://adfconsumer.gov.au/feed',
+    kind: 'rss',
+    schedule: 'weekly',
+    enabled: true,
+    automation: {
+      mode: 'manual',
+      because: 'not_found',
+      decision: 'manual',
+      since: '2026-12-15',
+      decidedBy: 'Daniel',
+      evidence:
+        'https://adfconsumer.gov.au/ permanently 301-redirects to https://www.defence.gov.au/adf-members-families/personal-finances/adffscc/, and /feed redirects through .../adffscc/feed to the HTML landing page https://www.defence.gov.au/adf-members-families/ with no RSS feed remaining (verified 2026-12-15 UTC; failing across 6 consecutive checks since 2026-12-10, #1029). Tracked by hand.',
+    },
+    admittedAt: '2026-12-04',
   },
   {
     id: 'fwc-news',

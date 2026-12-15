@@ -26,7 +26,6 @@
       "accc-rss",
       "apra-rss",
       "acma-media",
-      "ipa-news",
       "ahrc-media",
       "wa-sc-practice-directions",
       "sa-courts-news",
@@ -51,16 +50,11 @@
       "sa-parliament-bills",
       "qld-ministerial-statements",
       "wa-media-statements",
-      "australian-defence-force-financial-rss",
-      "dcceew-news",
       "reserve-bank-of-australia-news"
     ],
     "lastRunErrors": [
-      "ipa-news: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.ipaustralia.gov.au/about-us/news-and-community/news\nCall log:\n  - navigating to \"https://www.ipaustralia.gov.au/about-us/news-and-community/news\", waiting until \"load\"\n",
       "vic-legislation-whats-new: Source returned no usable index or feed items",
       "qld-parliament-bills: HTTP 503 at https://www.parliament.qld.gov.au/Work-of-the-Assembly/Bills-and-Legislation/Bills-before-the-House",
-      "australian-defence-force-financial-rss: Source returned no usable index or feed items",
-      "dcceew-news: https://www.dcceew.gov.au/about/news is disallowed by robots.txt for Policai",
       "reserve-bank-of-australia-news: Source URL must be HTTPS on an allow-listed official host",
       "ipa-news: unchecked (last checked 34 days ago; limit 10 days, weekly)",
       "senate-ai-data-centres: unchecked (last checked 11 days ago; limit 10 days, weekly)",
@@ -71,13 +65,13 @@
       "reserve-bank-of-australia-news: unchecked (never checked; limit 10 days, weekly)"
     ],
     "health": "degraded",
-    "dueSourceCount": 48,
+    "dueSourceCount": 45,
     "successfulSourceCount": 42,
-    "failedSourceCount": 6,
+    "failedSourceCount": 3,
     "skippedSourceCount": 162,
-    "successRate": 0.875,
-    "automaticSourceCount": 210,
-    "manualSourceCount": 8,
+    "successRate": 0.933,
+    "automaticSourceCount": 207,
+    "manualSourceCount": 11,
     "sourceResults": [
       {
         "sourceId": "pm-media",
@@ -418,19 +412,6 @@
         "itemCount": null,
         "candidateCount": 0,
         "newCandidateCount": 0
-      },
-      {
-        "sourceId": "ipa-news",
-        "status": "error",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-15T19:31:54.914Z",
-        "durationMs": 6078,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0,
-        "error": "ipa-news: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://www.ipaustralia.gov.au/about-us/news-and-community/news\nCall log:\n  - navigating to \"https://www.ipaustralia.gov.au/about-us/news-and-community/news\", waiting until \"load\"\n",
-        "failureClass": "host_unavailable",
-        "failedUrl": "https://www.ipaustralia.gov.au/about-us/news-and-community/news"
       },
       {
         "sourceId": "fwc-news",
@@ -1039,19 +1020,6 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "australian-defence-force-financial-rss",
-        "status": "error",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-15T19:31:54.914Z",
-        "durationMs": 18755,
-        "itemCount": 0,
-        "candidateCount": 0,
-        "newCandidateCount": 0,
-        "error": "australian-defence-force-financial-rss: Source returned no usable index or feed items",
-        "failureClass": "empty",
-        "failedUrl": "https://adfconsumer.gov.au/feed"
-      },
-      {
         "sourceId": "australian-digital-health-agency-news",
         "status": "skipped",
         "coverageEligible": false,
@@ -1370,19 +1338,6 @@
         "itemCount": null,
         "candidateCount": 0,
         "newCandidateCount": 0
-      },
-      {
-        "sourceId": "dcceew-news",
-        "status": "error",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-15T19:31:54.914Z",
-        "durationMs": 666,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0,
-        "error": "dcceew-news: https://www.dcceew.gov.au/about/news is disallowed by robots.txt for Policai",
-        "failureClass": "robots_disallowed",
-        "failedUrl": "https://www.dcceew.gov.au/about/news"
       },
       {
         "sourceId": "dfat-rss",

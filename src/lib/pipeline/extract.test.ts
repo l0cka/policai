@@ -678,4 +678,48 @@ describe('extractFromRss with a title pattern', () => {
       'STATEMENTS BY MEMBERS : Artificial Intelligence',
     ]);
   });
+
+  it('parses RSS 1.0 RDF feeds using dc:date', () => {
+    const rdfXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://purl.org/rss/1.0/">
+  <channel rdf:about="https://www.rba.gov.au/rss/rss-cb-media-releases.xml">
+    <title>Reserve Bank of Australia | Media Releases</title>
+  </channel>
+  <item rdf:about="https://www.rba.gov.au/media-releases/2026/mr-26-99.html">
+    <title>RBA Guidance on Artificial Intelligence in Payments</title>
+    <link>https://www.rba.gov.au/media-releases/2026/mr-26-99.html</link>
+    <description>Media release on AI governance in Australian payments infrastructure.</description>
+    <dc:date>2026-12-10T15:45+10:00</dc:date>
+  </item>
+</rdf:RDF>`;
+    const result = extractFromRss(rdfXml, 'https://www.rba.gov.au/rss/rss-cb-media-releases.xml');
+    expect(result.feedValid).toBe(true);
+    expect(result.itemCount).toBe(1);
+    expect(result.candidates).toEqual([
+      {
+        url: 'https://www.rba.gov.au/media-releases/2026/mr-26-99.html',
+        title: 'RBA Guidance on Artificial Intelligence in Payments',
+        text: 'Media release on AI governance in Australian payments infrastructure.',
+        dateHint: '2026-12-10',
+        dateHintPrecision: 'day',
+      },
+    ]);
+  });
+});
+
+describe('extractFromHtml with emptyStatePattern', () => {
+  const URL = 'https://www.legislation.vic.gov.au/whats-new';
+  const PATTERN = /There are currently no records to display\b/i;
+
+  it('marks a rendered empty listing as valid when emptyStatePattern matches', () => {
+    const html = '<main><h1>What’s New</h1><p>There are currently no records to display. Please check again later.</p></main>';
+    const result = extractFromHtml(html, URL, { emptyStatePattern: PATTERN });
+    expect(result).toEqual({ itemCount: 0, candidates: [], feedValid: true });
+  });
+
+  it('leaves feedValid unset when an empty page does not match emptyStatePattern', () => {
+    const html = '<main><h1>What’s New</h1><div class="loading"></div></main>';
+    const result = extractFromHtml(html, URL, { emptyStatePattern: PATTERN });
+    expect(result).toEqual({ itemCount: 0, candidates: [] });
+  });
 });

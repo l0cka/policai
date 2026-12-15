@@ -190,7 +190,11 @@ export function extractCandidatesFromHtml(
 export function extractFromHtml(
   html: string,
   baseUrl: string,
-  options: { maxCandidates?: number; titlePattern?: RegExp } = {},
+  options: {
+    maxCandidates?: number;
+    titlePattern?: RegExp;
+    emptyStatePattern?: RegExp;
+  } = {},
 ): ExtractionResult {
   const maxCandidates = options.maxCandidates ?? DEFAULT_MAX_CANDIDATES;
   const $ = cheerio.load(html);
@@ -324,6 +328,10 @@ export function extractFromHtml(
   });
 
   const deduped = dedupeByUrl(items);
+  const emptyStateValid =
+    deduped.length === 0 &&
+    options.emptyStatePattern !== undefined &&
+    options.emptyStatePattern.test(scope.text());
   return {
     itemCount: deduped.length,
     candidates: deduped
@@ -333,6 +341,7 @@ export function extractFromHtml(
           : isRelevantScrapedCandidate(candidate),
       )
       .slice(0, maxCandidates),
+    ...(emptyStateValid ? { feedValid: true } : {}),
   };
 }
 
@@ -382,7 +391,8 @@ export function extractFromRss(
     const sourceDate =
       parseSourceDate(item.find('pubDate').first().text()) ??
       parseSourceDate(item.find('published').first().text()) ??
-      parseSourceDate(item.find('updated').first().text());
+      parseSourceDate(item.find('updated').first().text()) ??
+      parseSourceDate(item.find('dc\\:date').first().text());
 
     const description = item
       .find('description, summary')
