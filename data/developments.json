@@ -1,5 +1,73 @@
 [
   {
+    "id": "dev-updated-joint-guidance-on-careful-adoption-of-ag-19yndpv",
+    "title": "Updated joint guidance on careful adoption of agentic AI services",
+    "url": "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services?ref=search",
+    "sourceId": "cyber-news",
+    "sourceName": "Australian Cyber Security Centre — news",
+    "jurisdiction": "federal",
+    "publishedAt": "2026-12-11",
+    "publishedAtPrecision": "day",
+    "detectedAt": "2026-12-16T19:31:48.681Z",
+    "summary": "Listen full_coverage News Updated joint guidance on careful adoption of agentic AI services Published 11 Dec 2026 Last reviewed 11 Dec 2026 | print Print page Print page email Email or share link chevron_right Print or share chevron_right Print page As organisations increasingly adopt agentic AI, it is important to understand how AI agents can move beyond their intended operating environment when appropriate safeguards are not in place. Developed jointly with international cyber security partners, the updated Careful adoption of Agentic AI services publication provides practical guidance to he",
+    "relevanceScore": 0.65,
+    "classification": "heuristic",
+    "assessment": {
+      "method": "heuristic",
+      "promptVersion": "keyword-rules-v1",
+      "assessedAt": "2026-12-16T19:31:48.681Z"
+    },
+    "verification": {
+      "status": "needs_review",
+      "source": {
+        "url": "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services?ref=search",
+        "finalUrl": "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services?ref=search",
+        "retrievedAt": "2026-12-16T19:31:48.681Z",
+        "contentType": "text/html",
+        "contentHash": "5a6408bb5ca5b3ede5548e92e827b476614a3e10ffcfe9f7fd152003f53270df",
+        "etag": "\"1797449564\"",
+        "lastModified": "Wed, 16 Dec 2026 19:32:44 GMT",
+        "title": "Updated joint guidance on careful adoption of agentic AI services",
+        "publishedAt": "2026-12-11",
+        "publishedAtPrecision": "day"
+      }
+    },
+    "status": "detected"
+  },
+  {
+    "id": "dev-industry-esafety-report-shows-gaps-persist-in-ho-klyxu8",
+    "title": "Industry eSafety Report shows gaps persist in how Big Tech tackles child sexual abuse A new eSafety report shows major tech companies continue to fall short when it comes to tackling child sexual abuse material, including AI-generated material, livestreamed child sexual abuse and the online grooming and sexual extortion of children. 16/12/26",
+    "url": "https://www.esafety.gov.au/newsroom/media-releases/esafety-report-shows-gaps-persist-in-how-big-tech-tackles-child-sexual-abuse",
+    "sourceId": "esafety-media",
+    "sourceName": "eSafety Commissioner — media releases",
+    "jurisdiction": "federal",
+    "publishedAt": "2026-12-16",
+    "publishedAtPrecision": "day",
+    "detectedAt": "2026-12-16T19:31:48.681Z",
+    "summary": "Media releases 16/12/26 eSafety Report shows gaps persist in how Big Tech tackles child sexual abuse Share Share Share to Facebook External link Share to X External link 16/12/26 A new eSafety report shows major tech companies continue to fall short when it comes to tackling child sexual exploitations and abuse material (CSEA), including AI-generated material, livestreamed child sexual abuse and the online grooming and sexual extortion of children. The findings are contained in eSafety's fourth and final periodic transparency report published under the Basic Online Safety Expectations (BOSE)[e",
+    "relevanceScore": 0.55,
+    "classification": "heuristic",
+    "assessment": {
+      "method": "heuristic",
+      "promptVersion": "keyword-rules-v1",
+      "assessedAt": "2026-12-16T19:31:48.681Z"
+    },
+    "verification": {
+      "status": "needs_review",
+      "source": {
+        "url": "https://www.esafety.gov.au/newsroom/media-releases/esafety-report-shows-gaps-persist-in-how-big-tech-tackles-child-sexual-abuse",
+        "finalUrl": "https://www.esafety.gov.au/newsroom/media-releases/esafety-report-shows-gaps-persist-in-how-big-tech-tackles-child-sexual-abuse",
+        "retrievedAt": "2026-12-16T19:31:48.681Z",
+        "contentType": "text/plain",
+        "contentHash": "6a2b5f89e2961d3337055f3c7d852a5f9aa4dc4a206ef992db092df0063a7408",
+        "title": "Industry eSafety Report shows gaps persist in how Big Tech tackles child sexual abuse A new eSafety report shows major tech companies continue to fall short when it comes to tackling child sexual abuse material, including AI-generated material, livestreamed child sexual abuse and the online grooming and sexual extortion of children. 16/12/26",
+        "publishedAt": "2026-12-16",
+        "publishedAtPrecision": "day"
+      }
+    },
+    "status": "detected"
+  },
+  {
     "id": "dev-statement-of-expectations-to-guide-responsible-d-jutvae",
     "title": "Statement of Expectations to guide responsible data centre growth",
     "url": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/Statement-of-Expectations-to-guide-responsible-data-centre-growth--20261214",
