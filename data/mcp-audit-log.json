@@ -1,5 +1,19 @@
 [
   {
+    "id": "mcp-audit-ebff7812-5548-4c34-b95d-bbe484c152a2",
+    "createdAt": "2026-12-16T00:22:19.216Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-c3b9811c-5b81-4898-b4e6-6e83d3fd5b10",
+    "createdAt": "2026-12-16T00:22:15.758Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-ae090ea3-b779-4a8d-a134-55b5a0b2d281",
     "createdAt": "2026-12-03T21:47:17.084Z",
     "actor": "local-mcp-admin",
@@ -3669,20 +3683,5 @@
     "sourceUrl": "https://www.act.gov.au/open/act-government-artificial-intelligence-policy",
     "status": "error",
     "errorSummary": "The source changed since the collector staged this ordered review; run collection again to create the next source transition"
-  },
-  {
-    "id": "mcp-audit-6bf5e834-50ba-4d0e-85bc-577f3a8c9a6f",
-    "createdAt": "2026-07-20T12:49:12.133Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "HTTP 403"
-  },
-  {
-    "id": "mcp-audit-13e018e3-1e02-4232-a1f0-c30521342e75",
-    "createdAt": "2026-07-20T12:48:44.338Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
   }
 ]
