@@ -1,5 +1,207 @@
 [
   {
+    "id": "ato-draft-fact-sheet-using-ai-tax-affairs-2026",
+    "title": "Using artificial intelligence in your tax affairs (Draft Fact Sheet)",
+    "description": "Australian Taxation Office draft fact sheet published on 25 November 2026 explaining how existing taxation law obligations apply when taxpayers or advisers use AI, including generative and agentic AI, in managing tax affairs. Open for public comment until 15 January 2027 (Advice under development item 4296).",
+    "jurisdiction": "federal",
+    "type": "guideline",
+    "status": "proposed",
+    "agencies": [
+      "Australian Taxation Office"
+    ],
+    "sourceUrl": "https://www.ato.gov.au/law/view/document?DocID=AFS%2Fusing-ai-in-tax-affairs%2F00001",
+    "content": "Published on 25 November 2026 for public comment until 15 January 2027 (Advice under development item 4296), this ATO draft fact sheet sets out the Commissioner’s preliminary position on using AI (using the OECD definition, spanning machine learning, generative AI and agentic AI) in tax affairs. It states that no new AI-specific obligations are created: taxpayers remain responsible for true, accurate and complete lodgments, must independently verify AI outputs and citations against authoritative tax law sources rather than another AI tool, must never fabricate records or enter Tax File Numbers into publicly accessible AI tools, and may be asked in appropriate circumstances to explain whether and how AI was used. False or misleading statements from unchecked AI outputs remain subject to administrative penalties, and large volumes of unverified AI-generated material may delay processing.",
+    "aiSummary": "Draft ATO fact sheet confirming that taxpayers remain legally responsible and liable for penalties when using generative or agentic AI in tax affairs, requiring independent verification against primary tax law, prohibiting TFNs in public AI tools, and noting the ATO may ask how AI was used. Public comment closes 15 January 2027.",
+    "tags": [
+      "taxation",
+      "draft fact sheet",
+      "consultation",
+      "generative AI",
+      "agentic AI",
+      "verification",
+      "ATO"
+    ],
+    "themes": [
+      "generative-ai",
+      "agentic-ai",
+      "human-oversight",
+      "privacy-data",
+      "transparency-disclosure"
+    ],
+    "createdAt": "2026-12-15T20:26:33.513Z",
+    "updatedAt": "2026-12-16T00:22:17.811Z",
+    "effectiveDate": "2026-11-25",
+    "dates": [
+      {
+        "type": "published",
+        "date": "2026-11-25",
+        "precision": "day",
+        "primary": true,
+        "source": {
+          "url": "https://www.ato.gov.au/law/view/document?DocID=AFS%2Fusing-ai-in-tax-affairs%2F00001",
+          "finalUrl": "https://www.ato.gov.au/law/view/document?DocID=AFS%2Fusing-ai-in-tax-affairs%2F00001",
+          "retrievedAt": "2026-12-16T00:22:17.177Z",
+          "contentType": "text/html",
+          "contentHash": "3df4de6c907ec44ce32f2b7e831661ac6f9528320f539c1319a3aa03eec0bb6e",
+          "linkedDocuments": [
+            {
+              "url": "https://www.ato.gov.au/law/view/pdf/adhoc-sgml/afs-ai-tax-affairs.pdf",
+              "finalUrl": "https://www.ato.gov.au/law/view/pdf/adhoc-sgml/afs-ai-tax-affairs.pdf",
+              "retrievedAt": "2026-12-16T00:22:17.811Z",
+              "contentType": "application/pdf",
+              "contentHash": "fc4699aaa73aac180ed21b4bf65a0380597f967d7781bf92634a6d252aee4293",
+              "lastModified": "Tue, 15 Dec 2026 00:09:02 GMT"
+            }
+          ],
+          "title": "DRAFT Fact sheet - General",
+          "reviewedDate": {
+            "date": "2026-11-25",
+            "precision": "day",
+            "reviewedAt": "2026-12-16T00:22:17.811Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "ATO Legal Database HTML page states publication date 25 November 2026 and public comment due date 15 January 2027."
+          }
+        }
+      },
+      {
+        "type": "consultation_closed",
+        "date": "2027-01-15",
+        "precision": "day",
+        "source": {
+          "url": "https://www.ato.gov.au/law/view/document?DocID=AFS%2Fusing-ai-in-tax-affairs%2F00001",
+          "finalUrl": "https://www.ato.gov.au/law/view/document?DocID=AFS%2Fusing-ai-in-tax-affairs%2F00001",
+          "retrievedAt": "2026-12-15T20:26:34.268Z",
+          "contentType": "text/html",
+          "contentHash": "3df4de6c907ec44ce32f2b7e831661ac6f9528320f539c1319a3aa03eec0bb6e",
+          "title": "Using artificial intelligence in your tax affairs (Draft Fact Sheet)",
+          "reviewedDate": {
+            "date": "2027-01-15",
+            "precision": "day",
+            "reviewedAt": "2026-12-15T23:13:29.045Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "ATO Legal Database draft fact sheet section Your comments states due date 15 January 2027."
+          }
+        }
+      }
+    ],
+    "lastReviewedAt": "2026-12-16T00:22:17.811Z",
+    "verification": {
+      "status": "verified",
+      "source": {
+        "url": "https://www.ato.gov.au/law/view/document?DocID=AFS%2Fusing-ai-in-tax-affairs%2F00001",
+        "finalUrl": "https://www.ato.gov.au/law/view/document?DocID=AFS%2Fusing-ai-in-tax-affairs%2F00001",
+        "retrievedAt": "2026-12-16T00:22:17.177Z",
+        "contentType": "text/html",
+        "contentHash": "3df4de6c907ec44ce32f2b7e831661ac6f9528320f539c1319a3aa03eec0bb6e",
+        "linkedDocuments": [
+          {
+            "url": "https://www.ato.gov.au/law/view/pdf/adhoc-sgml/afs-ai-tax-affairs.pdf",
+            "finalUrl": "https://www.ato.gov.au/law/view/pdf/adhoc-sgml/afs-ai-tax-affairs.pdf",
+            "retrievedAt": "2026-12-16T00:22:17.811Z",
+            "contentType": "application/pdf",
+            "contentHash": "fc4699aaa73aac180ed21b4bf65a0380597f967d7781bf92634a6d252aee4293",
+            "lastModified": "Tue, 15 Dec 2026 00:09:02 GMT"
+          }
+        ],
+        "title": "DRAFT Fact sheet - General",
+        "reviewedDate": {
+          "date": "2026-11-25",
+          "precision": "day",
+          "reviewedAt": "2026-12-16T00:22:17.811Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "ATO Legal Database HTML page states publication date 25 November 2026 and public comment due date 15 January 2027."
+        }
+      },
+      "checkedAt": "2026-12-16T00:22:17.811Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (proposal e775 f7b1 248d f9d5). Proposed by issue-triage. Prepared for passkey approval (#1015) with verified publication date 2026-11-25 and consultation close date 2027-01-15 from the official ATO Legal Database draft fact sheet (Advice under development item 4296)."
+    }
+  },
+  {
+    "id": "health-ai-use-grants-procurement-guidance-2026",
+    "title": "Guidance for Artificial Intelligence Use in Grants and Procurement",
+    "description": "Department of Health, Disability and Ageing guidance setting expectations for safe, responsible and ethical use of AI by grant applicants, grantees, tenderers and suppliers across grant and procurement lifecycles, aligned with Australia’s AI Ethics Principles and DISR’s Guidance for AI Adoption. Dated November 2026 and published on 1 December 2026.",
+    "jurisdiction": "federal",
+    "type": "guideline",
+    "status": "active",
+    "agencies": [
+      "Department of Health, Disability and Ageing"
+    ],
+    "sourceUrl": "https://www.health.gov.au/sites/default/files/2026-12/guidance-for-artificial-intelligence-use-in-grants-and-procurement.pdf",
+    "content": "The Department of Health, Disability and Ageing published Guidance for Artificial Intelligence Use in Grants and Procurement (dated November 2026; PDF published 1 December 2026; publication page https://www.health.gov.au/resources/publications/guidance-for-artificial-intelligence-use-in-grants-and-procurement). It applies to service providers (grant applicants, grantees, tenderers and suppliers) across proposal preparation, service delivery, data management, reporting and acquittals. Without altering legal or contractual obligations, it expects providers to remain accountable for AI-assisted outputs, maintain human oversight, embed Australia’s AI Ethics Principles (as updated December 2025), identify and mitigate medium- or high-risk AI use, engage early with contract or funding arrangement managers, and escalate AI incidents.",
+    "aiSummary": "Federal Health, Disability and Ageing guidance setting expectations for grant applicants, grantees, tenderers and suppliers to keep human oversight, document and manage AI risks, embed Australia’s AI Ethics Principles, and engage funding or contract managers early on medium- or high-risk AI use.",
+    "tags": [
+      "grants",
+      "procurement",
+      "service providers",
+      "AI Ethics Principles",
+      "health",
+      "disability",
+      "aged care"
+    ],
+    "themes": [
+      "procurement-supply",
+      "ai-governance",
+      "responsible-ai",
+      "risk-assurance",
+      "public-sector"
+    ],
+    "createdAt": "2026-12-15T20:26:33.513Z",
+    "updatedAt": "2026-12-16T00:22:15.239Z",
+    "effectiveDate": "2026-12-01",
+    "dates": [
+      {
+        "type": "published",
+        "date": "2026-12-01",
+        "precision": "day",
+        "primary": true,
+        "source": {
+          "url": "https://www.health.gov.au/sites/default/files/2026-12/guidance-for-artificial-intelligence-use-in-grants-and-procurement.pdf",
+          "finalUrl": "https://www.health.gov.au/sites/default/files/2026-12/guidance-for-artificial-intelligence-use-in-grants-and-procurement.pdf",
+          "retrievedAt": "2026-12-16T00:22:15.238Z",
+          "contentType": "application/pdf",
+          "contentHash": "2d39000c14ee4438a3d1d7cecfba1ccfe17a35f194439e28c4abaf2b4ba660c5",
+          "etag": "\"6b0e651a-5f2bb\"",
+          "lastModified": "Tue, 01 Dec 2026 06:11:38 GMT",
+          "title": "Guidance for Artiificial Intelligence Use in Grants and Procurement",
+          "reviewedDate": {
+            "date": "2026-12-01",
+            "precision": "day",
+            "reviewedAt": "2026-12-16T00:22:15.239Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "Official PDF HTTP Last-Modified header is Tue, 01 Dec 2026 06:11:38 GMT; publication page dated 1 December 2026 (PDF cover dated November 2026)."
+          }
+        }
+      }
+    ],
+    "lastReviewedAt": "2026-12-16T00:22:15.239Z",
+    "verification": {
+      "status": "verified",
+      "source": {
+        "url": "https://www.health.gov.au/sites/default/files/2026-12/guidance-for-artificial-intelligence-use-in-grants-and-procurement.pdf",
+        "finalUrl": "https://www.health.gov.au/sites/default/files/2026-12/guidance-for-artificial-intelligence-use-in-grants-and-procurement.pdf",
+        "retrievedAt": "2026-12-16T00:22:15.238Z",
+        "contentType": "application/pdf",
+        "contentHash": "2d39000c14ee4438a3d1d7cecfba1ccfe17a35f194439e28c4abaf2b4ba660c5",
+        "etag": "\"6b0e651a-5f2bb\"",
+        "lastModified": "Tue, 01 Dec 2026 06:11:38 GMT",
+        "title": "Guidance for Artiificial Intelligence Use in Grants and Procurement",
+        "reviewedDate": {
+          "date": "2026-12-01",
+          "precision": "day",
+          "reviewedAt": "2026-12-16T00:22:15.239Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "Official PDF HTTP Last-Modified header is Tue, 01 Dec 2026 06:11:38 GMT; publication page dated 1 December 2026 (PDF cover dated November 2026)."
+        }
+      },
+      "checkedAt": "2026-12-16T00:22:15.239Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (proposal 31a6 bfe9 191c f397). Proposed by issue-triage. Prepared for passkey approval (#836) with verified publication date 2026-12-01 from HTTP Last-Modified header (Tue, 01 Dec 2026 06:11:38 GMT) on the official Department of Health, Disability and Ageing PDF (cover dated November 2026)."
+    }
+  },
+  {
     "id": "inaugural-ai-review-committee-sets-out-expert-advice-on-publ",
     "title": "Inaugural AI Review Committee sets out expert advice on public sector AI use",
     "description": "Digital Transformation Agency announcement of 7 October 2026 confirming that the Australian Government's AI Review Committee agreed its terms of reference to provide expert, non-binding pre-deployment advice on selected APS AI use cases, review agency responses to serious AI incidents, and deliver initial advice to the Attorney-General's Department and Services Australia.",
