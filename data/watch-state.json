@@ -6793,16 +6793,72 @@
         "text": "Latest Search Yesterday at 02:30 PM Major Milestone Achieved on Kuranda Range Road A major recovery milestone for Far North Queenslan... Yesterday at 01:30 PM Statement from the Attorney-General I have instructed the Office of the Director of Pu... Yesterday at 12:00 PM Health Workforce Plan to deliver health workforce Queenslanders need The Crisafulli Government is delivering health ser... Yesterday at 11:00 AM Queensland tourism hits $45.9 billion as international spending surges The Crisafulli Government is delivering on its Des... Tue 15 Dec 26 at 01:30 PM Brookfield Showgrounds upgrades d",
         "changeFingerprint": "9a55730128f9fc245fe0ba77a6afed01b931e4e35a95dd6c4f903416abcaca30:121"
       }
+    },
+    "https://www.aph.gov.au/Parliamentary_Business/Committees/House/Current_Inquiries#policai-change=c98046310e7df42a111b098282f7b3b06110b97af0c2ba9035fca9ff327c6b15:26": {
+      "firstSeenAt": "2026-12-17T19:33:50.004Z",
+      "sourceId": "house-new-inquiries",
+      "status": "dismissed",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-17T19:33:50.004Z",
+      "processedAt": "2026-12-17T19:33:50.004Z",
+      "candidate": {
+        "title": "Current House Inquiries",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/House/Current_Inquiries",
+        "text": "Current House Inquiries In this section Bills and LegislationTabled documentsChamber documentsHansardSenate estimatesCommitteesLodge my submissionSenate CommitteesHouse of Representatives CommitteesAppropriations and AdministrationClimate Change, Energy, Environment and WaterCommunications, the Arts and SportCyber Security for Small to Medium Sized Businesses and OrganisationsEconomicsEducationEmployment, Workplace Relations, Skills and TrainingHealth, Aged Care and DisabilityIndustry, Innovation and SciencePetitionsPrimary IndustriesPrivileges and Members' InterestsProcedurePublicationsRegion",
+        "changeFingerprint": "c98046310e7df42a111b098282f7b3b06110b97af0c2ba9035fca9ff327c6b15:26"
+      }
+    },
+    "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Current_Inquiries#policai-change=68ccb72906059b75eac385a4202b17f586cc9905eeb3c703264accd2523f0b5d:56": {
+      "firstSeenAt": "2026-12-17T19:33:50.004Z",
+      "sourceId": "joint-new-inquiries",
+      "status": "dismissed",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-17T19:33:50.004Z",
+      "processedAt": "2026-12-17T19:33:50.004Z",
+      "candidate": {
+        "title": "Current Joint Inquiries",
+        "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Current_Inquiries",
+        "text": "Current Joint Inquiries In this section Bills and LegislationTabled documentsChamber documentsHansardSenate estimatesCommitteesLodge my submissionSenate CommitteesHouse of Representatives CommitteesJoint CommitteesAboriginal and Torres Strait Islander AffairsArtificial IntelligenceBroadcasting of Parliamentary ProceedingsCentenary of Parliament in CanberraCorporations and Financial ServicesDefenceElectoral MattersForeign Affairs and TradeHuman RightsMigrationImplementation of the National Redress Scheme (Standing)Intelligence and SecurityLaw EnforcementNational Anti-Corruption CommissionParlia",
+        "changeFingerprint": "68ccb72906059b75eac385a4202b17f586cc9905eeb3c703264accd2523f0b5d:56"
+      }
+    },
+    "https://statements.qld.gov.au/#policai-change=610c9e2a8e3470bf8712029c326d5c10f8294cd5b3bd2eefd372fd9e1f9134fd:122": {
+      "firstSeenAt": "2026-12-17T19:33:50.004Z",
+      "sourceId": "qld-ministerial-statements",
+      "status": "dismissed",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-17T19:33:50.004Z",
+      "processedAt": "2026-12-17T19:33:50.004Z",
+      "candidate": {
+        "title": "Media Statements",
+        "url": "https://statements.qld.gov.au/",
+        "text": "Latest Search Yesterday at 03:45 PM Queensland’s first female Solicitor-General appointed The Crisafulli Government has announced the appoin... Yesterday at 03:00 PM Regional career opportunities backed for resources sector The Crisafulli Government is backing targeted trai... Yesterday at 01:15 PM Five-year funding deal delivered for Mackay’s George Street Neighbourhood Centre The Crisafulli Government is delivering certainty ... Yesterday at 12:30 PM Raine Island Recovery Project a resounding success An estimated six million additional green turtle h... Yesterday at 11:45 AM Cutting-edge Que",
+        "changeFingerprint": "610c9e2a8e3470bf8712029c326d5c10f8294cd5b3bd2eefd372fd9e1f9134fd:122"
+      }
+    },
+    "https://statements.qld.gov.au/#policai-change=cd59a152d3a86219aea51990478f2ef1d057a4e38ee61d2caf4505113e5990dc:123": {
+      "firstSeenAt": "2026-12-18T19:31:28.131Z",
+      "sourceId": "qld-ministerial-statements",
+      "status": "dismissed",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-18T19:31:28.131Z",
+      "processedAt": "2026-12-18T19:31:28.131Z",
+      "candidate": {
+        "title": "Media Statements",
+        "url": "https://statements.qld.gov.au/",
+        "text": "Latest Search Yesterday at 03:02 PM Red tape reduction to help build homes sooner The Crisafulli Government has slashed further red ... Yesterday at 02:30 PM New Queensland Mine Rehabilitation Commissioner appointed The Crisafulli Government has appointed Paul Smith... Yesterday at 02:30 PM Queensland's first home-based perinatal mental health support service to open in Cairns The Crisafulli Government has delivered the Queens... Yesterday at 02:30 PM 8,700 new homes fast tracked across Ipswich The Crisafulli Government is continuing to unlock ... Yesterday at 01:15 PM Securing Birdsville’s wa",
+        "changeFingerprint": "cd59a152d3a86219aea51990478f2ef1d057a4e38ee61d2caf4505113e5990dc:123"
+      }
     }
   },
   "lastCheckedBySource": {
-    "apra-rss": "2026-12-16T19:31:48.681Z",
+    "apra-rss": "2026-12-18T19:31:28.131Z",
     "csiro-news": "2026-12-13T19:33:17.257Z",
-    "oaic-media": "2026-12-16T19:31:48.681Z",
-    "accc-rss": "2026-12-16T19:31:48.681Z",
+    "oaic-media": "2026-12-18T19:31:28.131Z",
+    "accc-rss": "2026-12-18T19:31:28.131Z",
     "asic-newsroom": "2026-12-13T19:33:17.257Z",
     "pc-media": "2026-12-13T19:33:17.257Z",
-    "nsw-sc-practice-notes": "2026-12-16T19:31:48.681Z",
+    "nsw-sc-practice-notes": "2026-12-18T19:31:28.131Z",
     "vic-sc-practice-notes": "2026-12-13T19:33:17.257Z",
     "nsw-digital-ai": "2026-12-13T19:33:17.257Z",
     "vic-ai": "2026-12-16T19:31:48.681Z",
@@ -6811,52 +6867,52 @@
     "sa-office-for-ai": "2026-07-18T20:12:16.563Z",
     "treasury-publications": "2026-11-11T19:34:38.995Z",
     "qld-courts-news": "2026-12-13T19:33:17.257Z",
-    "pm-media": "2026-12-16T19:31:48.681Z",
-    "pmc-office-ai": "2026-12-16T19:31:48.681Z",
-    "industry-ai-publications": "2026-12-16T19:31:48.681Z",
-    "industry-ministers-media": "2026-12-16T19:31:48.681Z",
-    "dta-media": "2026-12-16T19:31:48.681Z",
-    "digital-gov-ai": "2026-12-16T19:31:48.681Z",
-    "disr-news": "2026-12-16T19:31:48.681Z",
+    "pm-media": "2026-12-18T19:31:28.131Z",
+    "pmc-office-ai": "2026-12-18T19:31:28.131Z",
+    "industry-ai-publications": "2026-12-18T19:31:28.131Z",
+    "industry-ministers-media": "2026-12-18T19:31:28.131Z",
+    "dta-media": "2026-12-18T19:31:28.131Z",
+    "digital-gov-ai": "2026-12-18T19:31:28.131Z",
+    "disr-news": "2026-12-18T19:31:28.131Z",
     "naic-news": "2026-12-16T19:31:48.681Z",
     "finance-news": "2026-12-13T19:33:17.257Z",
-    "agd-ministers-media": "2026-12-16T19:31:48.681Z",
+    "agd-ministers-media": "2026-12-18T19:31:28.131Z",
     "cyber-news": "2026-12-16T19:31:48.681Z",
-    "apsc-latest-news": "2026-12-16T19:31:48.681Z",
+    "apsc-latest-news": "2026-12-18T19:31:28.131Z",
     "anao-performance-audits": "2026-12-13T19:33:17.257Z",
     "senate-ai-data-centres": "2026-12-03T23:44:58.959Z",
-    "senate-new-inquiries": "2026-12-16T19:31:48.681Z",
-    "senate-reports": "2026-12-16T19:31:48.681Z",
-    "house-new-inquiries": "2026-12-16T19:31:48.681Z",
-    "joint-new-inquiries": "2026-12-16T19:31:48.681Z",
+    "senate-new-inquiries": "2026-12-18T19:31:28.131Z",
+    "senate-reports": "2026-12-18T19:31:28.131Z",
+    "house-new-inquiries": "2026-12-18T19:31:28.131Z",
+    "joint-new-inquiries": "2026-12-18T19:31:28.131Z",
     "aph-bills-digests": "2026-10-17T19:33:37.076Z",
-    "legislation-whats-new": "2026-12-16T19:31:48.681Z",
+    "legislation-whats-new": "2026-12-18T19:31:28.131Z",
     "agd-consultations": "2026-12-13T19:33:17.257Z",
     "industry-consultations": "2026-12-13T19:33:17.257Z",
     "treasury-consultations": "2026-12-13T19:33:17.257Z",
     "aemc-media": "2026-12-13T19:33:17.257Z",
-    "acma-media": "2026-12-16T19:31:48.681Z",
+    "acma-media": "2026-12-18T19:31:28.131Z",
     "tga-media": "2026-12-13T19:33:17.257Z",
     "fwc-news": "2026-12-13T19:33:17.257Z",
     "teqsa-news": "2026-12-16T19:31:48.681Z",
     "aec-media": "2026-12-13T19:33:17.257Z",
     "esafety-media": "2026-12-16T19:31:48.681Z",
-    "ahrc-media": "2026-12-16T19:31:48.681Z",
+    "ahrc-media": "2026-12-18T19:31:28.131Z",
     "fedcourt-practice-notes": "2026-12-13T19:33:17.257Z",
-    "nsw-media-releases": "2026-12-16T19:31:48.681Z",
+    "nsw-media-releases": "2026-12-18T19:31:28.131Z",
     "ovic-news": "2026-12-13T19:33:17.257Z",
-    "qld-ministerial-statements": "2026-12-16T19:31:48.681Z",
+    "qld-ministerial-statements": "2026-12-18T19:31:28.131Z",
     "tas-dpac-policies": "2026-12-16T19:31:48.681Z",
     "act-ai-policy": "2026-12-13T19:33:17.257Z",
     "nt-ai-assurance": "2026-12-13T19:33:17.257Z",
     "ipa-news": "2026-11-11T19:34:38.995Z",
-    "wa-media-statements": "2026-12-16T19:31:48.681Z",
+    "wa-media-statements": "2026-12-18T19:31:28.131Z",
     "ovic-privacy-resources": "2026-12-13T19:33:17.257Z",
     "ovic-enterprise-generative-ai": "2026-12-16T19:31:48.681Z",
     "ovic-public-generative-ai": "2026-12-16T19:31:48.681Z",
     "art-practice-directions": "2026-12-16T19:31:48.681Z",
     "wa-sc-practice-directions": "2026-12-15T19:31:54.914Z",
-    "sa-courts-news": "2026-12-16T19:31:48.681Z",
+    "sa-courts-news": "2026-12-18T19:31:28.131Z",
     "act-sc-practice-directions": "2026-12-13T19:33:17.257Z",
     "tas-sc-practice-directions": "2026-12-13T19:33:17.257Z",
     "nt-sc-practice-directions": "2026-12-13T19:33:17.257Z",
@@ -6865,29 +6921,29 @@
     "ncat-procedural-directions": "2026-12-13T19:33:17.257Z",
     "qcat-practice-directions": "2026-12-13T19:33:17.257Z",
     "ntcat-procedural-directions": "2026-12-13T19:33:17.257Z",
-    "nsw-gazette-recent": "2026-12-16T19:31:48.681Z",
-    "vcat-rss": "2026-12-16T19:31:48.681Z",
+    "nsw-gazette-recent": "2026-12-18T19:31:28.131Z",
+    "vcat-rss": "2026-12-18T19:31:28.131Z",
     "vcat-pnvcat11-generative-ai": "2026-12-13T19:33:17.257Z",
-    "vic-legislation-whats-new": "2026-12-16T19:31:48.681Z",
-    "qld-legislation-new": "2026-12-16T19:31:48.681Z",
-    "tas-legislation-statutory-rules": "2026-12-16T19:31:48.681Z",
-    "tas-legislation-acts": "2026-12-16T19:31:48.681Z",
-    "wa-legislation-as-made": "2026-12-16T19:31:48.681Z",
-    "wa-legislation-as-passed": "2026-12-16T19:31:48.681Z",
-    "pmc-rapid-review-ai-cyber": "2026-12-16T19:31:48.681Z",
-    "nsw-dcs-media-releases": "2026-12-16T19:31:48.681Z",
-    "vic-parliament-bills": "2026-12-16T19:31:48.681Z",
-    "nsw-parliament-bills": "2026-12-16T19:31:48.681Z",
-    "wa-parliament-bills": "2026-12-16T19:31:48.681Z",
+    "vic-legislation-whats-new": "2026-12-18T19:31:28.131Z",
+    "qld-legislation-new": "2026-12-18T19:31:28.131Z",
+    "tas-legislation-statutory-rules": "2026-12-18T19:31:28.131Z",
+    "tas-legislation-acts": "2026-12-18T19:31:28.131Z",
+    "wa-legislation-as-made": "2026-12-18T19:31:28.131Z",
+    "wa-legislation-as-passed": "2026-12-18T19:31:28.131Z",
+    "pmc-rapid-review-ai-cyber": "2026-12-18T19:31:28.131Z",
+    "nsw-dcs-media-releases": "2026-12-18T19:31:28.131Z",
+    "vic-parliament-bills": "2026-12-18T19:31:28.131Z",
+    "nsw-parliament-bills": "2026-12-18T19:31:28.131Z",
+    "wa-parliament-bills": "2026-12-18T19:31:28.131Z",
     "qld-parliament-bills": "2026-12-10T19:31:20.344Z",
-    "nt-assembly-bills": "2026-12-16T19:31:48.681Z",
-    "act-legislation-whats-new": "2026-12-16T19:31:48.681Z",
-    "tas-parliament-bills": "2026-12-16T19:31:48.681Z",
-    "sa-parliament-bills": "2026-12-16T19:31:48.681Z",
-    "track:federal-ai-kill-switch-and-data-centre-control-bill-2026": "2026-12-16T19:42:08.565Z",
+    "nt-assembly-bills": "2026-12-18T19:31:28.131Z",
+    "act-legislation-whats-new": "2026-12-18T19:31:28.131Z",
+    "tas-parliament-bills": "2026-12-18T19:31:28.131Z",
+    "sa-parliament-bills": "2026-12-18T19:31:28.131Z",
+    "track:federal-ai-kill-switch-and-data-centre-control-bill-2026": "2026-12-18T19:34:52.908Z",
     "track:federal-online-safety-basic-online-safety-expectations-determination-2022": "2026-12-14T19:35:04.988Z",
-    "track:federal-online-safety-other-legislation-amendment-my-face-my-rights-bill-2025": "2026-12-16T19:42:08.565Z",
-    "track:federal-online-safety-amendment-digital-duty-of-care-bill-2026": "2026-12-16T19:42:08.565Z",
+    "track:federal-online-safety-other-legislation-amendment-my-face-my-rights-bill-2025": "2026-12-18T19:34:52.908Z",
+    "track:federal-online-safety-amendment-digital-duty-of-care-bill-2026": "2026-12-18T19:34:52.908Z",
     "track:asic-market-integrity-rules-ai-trading-2026": "2026-12-14T19:35:04.988Z",
     "track:nsw-electoral-legislation-amendment-elections-act-2026": "2026-12-12T19:36:41.709Z",
     "track:federal-online-safety-relevant-electronic-services-industry-standard-2024": "2026-12-12T19:36:41.709Z",
@@ -6940,10 +6996,10 @@
     "energy-gov-au-rss": "2026-12-16T19:31:48.681Z",
     "export-finance-australia-news": "2026-12-16T19:31:48.681Z",
     "food-standards-australia-new-zealand-rss": "2026-12-16T19:31:48.681Z",
-    "future-fund-management-agency-news": "2026-12-11T19:31:26.121Z",
+    "future-fund-management-agency-news": "2026-12-17T19:33:50.004Z",
     "hcourt-rss": "2026-12-16T19:31:48.681Z",
     "inspector-general-of-biosecurity-news": "2026-12-16T19:31:48.681Z",
-    "inspector-general-of-taxation-rss": "2026-12-11T19:31:26.121Z",
+    "inspector-general-of-taxation-rss": "2026-12-17T19:33:50.004Z",
     "joint-council-on-closing-the-gap-rss": "2026-12-16T19:31:48.681Z",
     "murray-darling-basin-authority-news": "2026-12-16T19:31:48.681Z",
     "naa-rss": "2026-12-16T19:31:48.681Z",
@@ -6989,7 +7045,7 @@
     "vic-auditor-general-office-rss": "2026-12-16T19:31:48.681Z",
     "vic-law-reform-commission-rss": "2026-12-16T19:31:48.681Z",
     "qld-crime-and-corruption-commission-news": "2026-12-16T19:31:48.681Z",
-    "qld-ombudsman-news": "2026-12-11T19:31:26.121Z",
+    "qld-ombudsman-news": "2026-12-17T19:33:50.004Z",
     "wa-corruption-and-crime-commission-rss": "2026-12-16T19:31:48.681Z",
     "wa-office-of-the-auditor-general-news": "2026-12-16T19:31:48.681Z",
     "wa-oic-media-releases": "2026-12-16T19:31:48.681Z",
@@ -6998,7 +7054,7 @@
     "wa-electoral-commission-rss": "2026-12-16T19:31:48.681Z",
     "wa-industrial-relations-commission-news": "2026-12-16T19:31:48.681Z",
     "sa-electoral-commission-rss": "2026-12-16T19:31:48.681Z",
-    "sa-essential-services-commission-news": "2026-12-11T19:31:26.121Z",
+    "sa-essential-services-commission-news": "2026-12-17T19:33:50.004Z",
     "sa-parliament-news": "2026-12-16T19:31:48.681Z",
     "sa-safework-news": "2026-12-16T19:31:48.681Z",
     "sa-employment-tribunal-rss": "2026-12-16T19:31:48.681Z",
@@ -7006,25 +7062,25 @@
     "tas-audit-office-news": "2026-12-16T19:31:48.681Z",
     "act-human-rights-commission-news": "2026-12-16T19:31:48.681Z",
     "nt-local-court-rss": "2026-12-16T19:31:48.681Z",
-    "asbestos-and-silica-safety-and-eradication-rss": "2026-12-11T19:31:26.121Z",
-    "australian-institute-of-aboriginal-news": "2026-12-11T19:31:26.121Z",
-    "aic-rss": "2026-12-11T19:31:26.121Z",
-    "australian-institute-of-health-and-welfare-news": "2026-12-11T19:31:26.121Z",
-    "australian-skills-quality-authority-rss": "2026-12-11T19:31:26.121Z",
-    "jobs-and-skills-australia-rss": "2026-12-11T19:31:26.121Z",
-    "swa-rss": "2026-12-11T19:31:26.121Z",
-    "workplace-gender-equality-agency-news": "2026-12-11T19:31:26.121Z",
-    "qld-audit-office-rss": "2026-12-11T19:31:26.121Z",
-    "sa-audit-office-news": "2026-12-11T19:31:26.121Z",
-    "tas-department-of-health-rss": "2026-12-11T19:31:26.121Z",
-    "track:data-centre-safeguards-bill-2026-54-of-2026": "2026-12-16T19:42:08.565Z",
+    "asbestos-and-silica-safety-and-eradication-rss": "2026-12-17T19:33:50.004Z",
+    "australian-institute-of-aboriginal-news": "2026-12-17T19:33:50.004Z",
+    "aic-rss": "2026-12-17T19:33:50.004Z",
+    "australian-institute-of-health-and-welfare-news": "2026-12-17T19:33:50.004Z",
+    "australian-skills-quality-authority-rss": "2026-12-17T19:33:50.004Z",
+    "jobs-and-skills-australia-rss": "2026-12-17T19:33:50.004Z",
+    "swa-rss": "2026-12-17T19:33:50.004Z",
+    "workplace-gender-equality-agency-news": "2026-12-17T19:33:50.004Z",
+    "qld-audit-office-rss": "2026-12-17T19:33:50.004Z",
+    "sa-audit-office-news": "2026-12-17T19:33:50.004Z",
+    "tas-department-of-health-rss": "2026-12-17T19:33:50.004Z",
+    "track:data-centre-safeguards-bill-2026-54-of-2026": "2026-12-18T19:34:52.908Z",
     "reserve-bank-of-australia-news": "2026-12-16T19:31:48.681Z"
   },
   "sourceSnapshots": {
     "pmc-office-ai": {
       "contentHash": "1f5ba674e734c8a86681a4f468ca15cad426df0c3958069d6a216be17d553bcf",
       "firstCheckedAt": "2026-07-20T12:19:40.243Z",
-      "lastCheckedAt": "2026-12-16T19:31:48.681Z",
+      "lastCheckedAt": "2026-12-18T19:31:28.131Z",
       "changeCount": 2,
       "lastChangedAt": "2026-11-13T19:33:34.590Z"
     },
@@ -7083,11 +7139,11 @@
       "lastChangedAt": "2026-10-23T03:06:54.019Z"
     },
     "qld-ministerial-statements": {
-      "contentHash": "9a55730128f9fc245fe0ba77a6afed01b931e4e35a95dd6c4f903416abcaca30",
+      "contentHash": "cd59a152d3a86219aea51990478f2ef1d057a4e38ee61d2caf4505113e5990dc",
       "firstCheckedAt": "2026-07-20T12:19:40.243Z",
-      "lastCheckedAt": "2026-12-16T19:31:48.681Z",
-      "changeCount": 121,
-      "lastChangedAt": "2026-12-16T19:31:48.681Z"
+      "lastCheckedAt": "2026-12-18T19:31:28.131Z",
+      "changeCount": 123,
+      "lastChangedAt": "2026-12-18T19:31:28.131Z"
     },
     "act-ai-policy": {
       "contentHash": "3fc3bd0769e87afe9f2b1c5ea34cb9ef978a12daf229ad4d2e4b025962335bfb",
@@ -7141,7 +7197,7 @@
     "nsw-sc-practice-notes": {
       "contentHash": "1746f510782d9da18db5d3de31b195441ec184f2b2c4f270013523496e3cc4c6",
       "firstCheckedAt": "2026-07-29T20:30:22.291Z",
-      "lastCheckedAt": "2026-12-16T19:31:48.681Z",
+      "lastCheckedAt": "2026-12-18T19:31:28.131Z",
       "lastChangedAt": "2026-09-14T19:33:56.948Z",
       "changeCount": 2
     },
@@ -7174,18 +7230,18 @@
       "changeCount": 3
     },
     "house-new-inquiries": {
-      "contentHash": "3ac23a54cf410e268582f37304ccf755a05cf33b58cb80582d869d4448f9d247",
+      "contentHash": "c98046310e7df42a111b098282f7b3b06110b97af0c2ba9035fca9ff327c6b15",
       "firstCheckedAt": "2026-08-07T04:32:08.175Z",
-      "lastCheckedAt": "2026-12-16T19:31:48.681Z",
-      "changeCount": 25,
-      "lastChangedAt": "2026-12-16T19:31:48.681Z"
+      "lastCheckedAt": "2026-12-18T19:31:28.131Z",
+      "changeCount": 26,
+      "lastChangedAt": "2026-12-17T19:33:50.004Z"
     },
     "joint-new-inquiries": {
-      "contentHash": "81821668eed17691b4d62c5cd7c4b65a31927de37ebb47c9db4e7fc3acad1d54",
+      "contentHash": "68ccb72906059b75eac385a4202b17f586cc9905eeb3c703264accd2523f0b5d",
       "firstCheckedAt": "2026-08-07T04:32:08.175Z",
-      "lastCheckedAt": "2026-12-16T19:31:48.681Z",
-      "changeCount": 55,
-      "lastChangedAt": "2026-12-16T19:31:48.681Z"
+      "lastCheckedAt": "2026-12-18T19:31:28.131Z",
+      "changeCount": 56,
+      "lastChangedAt": "2026-12-17T19:33:50.004Z"
     },
     "art-practice-directions": {
       "contentHash": "0c020e96caac21897794345d0c02b308e3aff14307e069580d13c17153f7c51b",
@@ -7243,7 +7299,7 @@
     "nsw-gazette-recent": {
       "contentHash": "4b79fdf86ffbba4591cea002de8747c695dccadf830f2551e0c9dcdaef9a785d",
       "firstCheckedAt": "2026-09-24T19:32:58.402Z",
-      "lastCheckedAt": "2026-12-16T19:31:48.681Z",
+      "lastCheckedAt": "2026-12-18T19:31:28.131Z",
       "changeCount": 1,
       "lastChangedAt": "2026-10-28T19:33:27.761Z"
     },
@@ -7276,7 +7332,7 @@
   },
   "hosts": {
     "www.pm.gov.au": {
-      "seenAt": "2026-12-16T19:31:48.859Z",
+      "seenAt": "2026-12-18T19:31:28.282Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -7341,7 +7397,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-15T19:31:55.106Z",
+        "fetchedAt": "2026-12-17T19:33:50.460Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -7350,7 +7406,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.pmc.gov.au": {
-      "seenAt": "2026-12-16T19:31:55.976Z",
+      "seenAt": "2026-12-18T19:31:35.744Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -7415,7 +7471,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-15T19:31:57.283Z",
+        "fetchedAt": "2026-12-17T19:33:52.373Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -7620,7 +7676,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.aph.gov.au": {
-      "seenAt": "2026-12-16T19:33:14.922Z",
+      "seenAt": "2026-12-18T19:32:15.038Z",
       "robots": {
         "allow": [
           "/",
@@ -7638,7 +7694,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:32:51.936Z",
+        "fetchedAt": "2026-12-17T19:34:35.878Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -7647,13 +7703,13 @@
       "robotsUnreachableRuns": 0
     },
     "api.prod.legislation.gov.au": {
-      "seenAt": "2026-12-16T19:33:23.495Z",
+      "seenAt": "2026-12-18T19:33:09.013Z",
       "robots": {
         "allow": [],
         "disallow": [],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:33:15.434Z",
+        "fetchedAt": "2026-12-17T19:34:49.595Z",
         "status": "absent"
       },
       "backoffUntil": null,
@@ -7786,7 +7842,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.oaic.gov.au": {
-      "seenAt": "2026-12-16T19:33:37.516Z",
+      "seenAt": "2026-12-18T19:33:09.537Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -7807,7 +7863,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:33:35.604Z",
+        "fetchedAt": "2026-12-17T19:34:57.748Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -7816,7 +7872,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.apra.gov.au": {
-      "seenAt": "2026-12-16T19:33:42.363Z",
+      "seenAt": "2026-12-18T19:33:10.047Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -7881,7 +7937,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:33:40.454Z",
+        "fetchedAt": "2026-12-17T19:35:02.488Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -8210,7 +8266,7 @@
       "robotsUnreachableRuns": 0
     },
     "humanrights.gov.au": {
-      "seenAt": "2026-12-16T19:34:17.718Z",
+      "seenAt": "2026-12-18T19:33:25.800Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -8228,7 +8284,7 @@
         "sitemaps": [
           "https://humanrights.gov.au/sitemap.xml"
         ],
-        "fetchedAt": "2026-12-16T19:34:06.765Z",
+        "fetchedAt": "2026-12-17T19:35:14.256Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -8397,7 +8453,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.courts.sa.gov.au": {
-      "seenAt": "2026-12-16T19:34:41.554Z",
+      "seenAt": "2026-12-18T19:33:36.437Z",
       "robots": {
         "allow": [
           "/wp-admin/admin-ajax.php"
@@ -8423,7 +8479,7 @@
         "sitemaps": [
           "https://www.courts.sa.gov.au/sitemap_index.xml"
         ],
-        "fetchedAt": "2026-12-16T19:34:28.936Z",
+        "fetchedAt": "2026-12-17T19:35:26.749Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -8652,7 +8708,7 @@
       "robotsUnreachableRuns": 0
     },
     "supremecourt.nsw.gov.au": {
-      "seenAt": "2026-12-16T19:34:43.644Z",
+      "seenAt": "2026-12-18T19:33:36.664Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -8664,7 +8720,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:34:41.712Z",
+        "fetchedAt": "2026-12-17T19:35:39.313Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -8673,13 +8729,13 @@
       "robotsUnreachableRuns": 0
     },
     "gazette.nsw.gov.au": {
-      "seenAt": "2026-12-16T19:34:45.828Z",
+      "seenAt": "2026-12-18T19:33:36.909Z",
       "robots": {
         "allow": [],
         "disallow": [],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:34:43.848Z",
+        "fetchedAt": "2026-12-17T19:35:41.508Z",
         "status": "absent"
       },
       "backoffUntil": null,
@@ -8763,7 +8819,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.vcat.vic.gov.au": {
-      "seenAt": "2026-12-16T19:34:47.875Z",
+      "seenAt": "2026-12-18T19:33:37.052Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -8827,7 +8883,7 @@
         "sitemaps": [
           "https://www.vcat.vic.gov.au/sitemap.xml"
         ],
-        "fetchedAt": "2026-12-16T19:34:45.938Z",
+        "fetchedAt": "2026-12-17T19:35:43.743Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -8866,7 +8922,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.nsw.gov.au": {
-      "seenAt": "2026-12-16T19:34:53.652Z",
+      "seenAt": "2026-12-18T19:33:40.130Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -8949,7 +9005,7 @@
         "sitemaps": [
           "https://www.nsw.gov.au/sitemap.xml"
         ],
-        "fetchedAt": "2026-12-16T19:34:47.994Z",
+        "fetchedAt": "2026-12-17T19:35:45.792Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -8958,7 +9014,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.legislation.vic.gov.au": {
-      "seenAt": "2026-12-16T19:35:01.416Z",
+      "seenAt": "2026-12-18T19:33:45.034Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -8982,7 +9038,7 @@
         "sitemaps": [
           "https://www.legislation.vic.gov.au/sitemap.xml"
         ],
-        "fetchedAt": "2026-12-16T19:34:53.826Z",
+        "fetchedAt": "2026-12-17T19:35:51.390Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -8991,7 +9047,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.legislation.qld.gov.au": {
-      "seenAt": "2026-12-16T19:35:03.461Z",
+      "seenAt": "2026-12-18T19:33:45.239Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -9022,7 +9078,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:35:01.576Z",
+        "fetchedAt": "2026-12-17T19:35:58.177Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9031,7 +9087,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.legislation.tas.gov.au": {
-      "seenAt": "2026-12-16T19:35:07.528Z",
+      "seenAt": "2026-12-18T19:33:47.305Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -9039,7 +9095,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:35:03.742Z",
+        "fetchedAt": "2026-12-17T19:36:00.383Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9048,13 +9104,13 @@
       "robotsUnreachableRuns": 0
     },
     "www.legislation.wa.gov.au": {
-      "seenAt": "2026-12-16T19:35:12.408Z",
+      "seenAt": "2026-12-18T19:33:50.093Z",
       "robots": {
         "allow": [],
         "disallow": [],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:35:07.794Z",
+        "fetchedAt": "2026-12-17T19:36:04.621Z",
         "status": "absent"
       },
       "backoffUntil": null,
@@ -9063,7 +9119,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.parliament.nsw.gov.au": {
-      "seenAt": "2026-12-16T19:35:20.031Z",
+      "seenAt": "2026-12-18T19:33:55.808Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -9084,7 +9140,7 @@
         "sitemaps": [
           "https://www.parliament.nsw.gov.au/sitemap.xml"
         ],
-        "fetchedAt": "2026-12-16T19:35:13.903Z",
+        "fetchedAt": "2026-12-17T19:36:14.643Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9093,7 +9149,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.parliament.wa.gov.au": {
-      "seenAt": "2026-12-16T19:35:27.414Z",
+      "seenAt": "2026-12-18T19:34:00.033Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -9108,7 +9164,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:35:21.564Z",
+        "fetchedAt": "2026-12-17T19:36:22.079Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9117,7 +9173,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.parliament.qld.gov.au": {
-      "seenAt": "2026-12-16T19:35:45.712Z",
+      "seenAt": "2026-12-18T19:34:17.624Z",
       "robots": {
         "allow": [],
         "disallow": [],
@@ -9129,16 +9185,16 @@
       "backoffUntil": null,
       "backoffStatus": null,
       "backoffCount": 0,
-      "robotsUnreachableRuns": 6
+      "robotsUnreachableRuns": 8
     },
     "legislation.nt.gov.au": {
-      "seenAt": "2026-12-16T19:35:47.944Z",
+      "seenAt": "2026-12-18T19:34:17.910Z",
       "robots": {
         "allow": [],
         "disallow": [],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:35:46.641Z",
+        "fetchedAt": "2026-12-17T19:36:44.821Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9147,7 +9203,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.legislation.act.gov.au": {
-      "seenAt": "2026-12-16T19:36:13.927Z",
+      "seenAt": "2026-12-18T19:34:43.905Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -9168,10 +9224,10 @@
       "backoffUntil": null,
       "backoffStatus": null,
       "backoffCount": 0,
-      "robotsUnreachableRuns": 8
+      "robotsUnreachableRuns": 10
     },
     "www.parliament.tas.gov.au": {
-      "seenAt": "2026-12-16T19:36:15.999Z",
+      "seenAt": "2026-12-18T19:34:44.080Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -9191,7 +9247,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:36:14.200Z",
+        "fetchedAt": "2026-12-17T19:37:12.201Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9200,13 +9256,13 @@
       "robotsUnreachableRuns": 0
     },
     "prod-internet-salt-functionapp.azurewebsites.net": {
-      "seenAt": "2026-12-16T19:36:18.316Z",
+      "seenAt": "2026-12-18T19:34:44.597Z",
       "robots": {
         "allow": [],
         "disallow": [],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:36:16.463Z",
+        "fetchedAt": "2026-12-17T19:37:14.209Z",
         "status": "absent"
       },
       "backoffUntil": null,
@@ -9358,13 +9414,13 @@
       "robotsUnreachableRuns": 0
     },
     "statements.qld.gov.au": {
-      "seenAt": "2026-12-16T19:36:45.142Z",
+      "seenAt": "2026-12-18T19:34:47.370Z",
       "robots": {
         "allow": [],
         "disallow": [],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:36:39.584Z",
+        "fetchedAt": "2026-12-17T19:37:16.581Z",
         "status": "absent"
       },
       "backoffUntil": null,
@@ -9373,7 +9429,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.wa.gov.au": {
-      "seenAt": "2026-12-16T19:41:20.342Z",
+      "seenAt": "2026-12-18T19:34:48.714Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -9436,7 +9492,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:36:45.488Z",
+        "fetchedAt": "2026-12-17T19:37:21.227Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9675,7 +9731,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.industry.gov.au": {
-      "seenAt": "2026-12-16T19:32:32.915Z",
+      "seenAt": "2026-12-18T19:31:57.947Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -9728,7 +9784,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:32:30.342Z",
+        "fetchedAt": "2026-12-17T19:33:59.978Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9737,7 +9793,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.minister.industry.gov.au": {
-      "seenAt": "2026-12-16T19:32:21.547Z",
+      "seenAt": "2026-12-18T19:31:50.306Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -9788,7 +9844,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-15T19:32:20.973Z",
+        "fetchedAt": "2026-12-17T19:34:15.815Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9797,7 +9853,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.dta.gov.au": {
-      "seenAt": "2026-12-16T19:32:23.076Z",
+      "seenAt": "2026-12-18T19:31:51.077Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -9846,7 +9902,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-15T19:32:24.106Z",
+        "fetchedAt": "2026-12-17T19:34:18.887Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9855,7 +9911,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.digital.gov.au": {
-      "seenAt": "2026-12-16T19:32:29.618Z",
+      "seenAt": "2026-12-18T19:31:56.997Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -9909,7 +9965,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-15T19:32:26.363Z",
+        "fetchedAt": "2026-12-17T19:34:21.108Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -9975,7 +10031,7 @@
       "robotsUnreachableRuns": 0
     },
     "ministers.ag.gov.au": {
-      "seenAt": "2026-12-16T19:32:40.525Z",
+      "seenAt": "2026-12-18T19:31:58.695Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -10034,7 +10090,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:32:38.054Z",
+        "fetchedAt": "2026-12-17T19:34:29.614Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -10111,7 +10167,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.apsc.gov.au": {
-      "seenAt": "2026-12-16T19:32:50.956Z",
+      "seenAt": "2026-12-18T19:32:00.148Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -10159,7 +10215,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:32:47.808Z",
+        "fetchedAt": "2026-12-17T19:34:32.303Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -10197,7 +10253,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.accc.gov.au": {
-      "seenAt": "2026-12-16T19:33:40.343Z",
+      "seenAt": "2026-12-18T19:33:09.959Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -10248,7 +10304,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:33:38.420Z",
+        "fetchedAt": "2026-12-17T19:35:00.508Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -10257,7 +10313,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.acma.gov.au": {
-      "seenAt": "2026-12-16T19:33:56.240Z",
+      "seenAt": "2026-12-18T19:33:15.055Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -10320,7 +10376,7 @@
         "sitemaps": [
           "https://acma.gov.au/sitemap.xml"
         ],
-        "fetchedAt": "2026-12-16T19:33:43.007Z",
+        "fetchedAt": "2026-12-17T19:35:04.863Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -10590,7 +10646,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.asbestossafety.gov.au": {
-      "seenAt": "2026-12-11T19:35:30.662Z",
+      "seenAt": "2026-12-17T19:37:26.564Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -10638,7 +10694,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:35:28.845Z",
+        "fetchedAt": "2026-12-17T19:37:25.142Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -11232,7 +11288,7 @@
       "robotsUnreachableRuns": 0
     },
     "aiatsis.gov.au": {
-      "seenAt": "2026-12-11T19:35:52.568Z",
+      "seenAt": "2026-12-17T19:37:29.013Z",
       "robots": {
         "allow": [
           "/",
@@ -11298,7 +11354,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:35:50.151Z",
+        "fetchedAt": "2026-12-17T19:37:26.753Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -11307,7 +11363,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.aic.gov.au": {
-      "seenAt": "2026-12-11T19:35:54.672Z",
+      "seenAt": "2026-12-17T19:37:31.149Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -11355,7 +11411,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:35:52.839Z",
+        "fetchedAt": "2026-12-17T19:37:29.363Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -11364,7 +11420,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.aihw.gov.au": {
-      "seenAt": "2026-12-11T19:35:56.937Z",
+      "seenAt": "2026-12-17T19:37:33.329Z",
       "robots": {
         "allow": [],
         "disallow": [],
@@ -11372,7 +11428,7 @@
         "sitemaps": [
           "https://www.aihw.gov.au/sitemap.xml"
         ],
-        "fetchedAt": "2026-12-11T19:35:54.764Z",
+        "fetchedAt": "2026-12-17T19:37:31.541Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -12220,7 +12276,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.asqa.gov.au": {
-      "seenAt": "2026-12-11T19:35:59.702Z",
+      "seenAt": "2026-12-17T19:37:36.260Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -12268,7 +12324,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:35:57.182Z",
+        "fetchedAt": "2026-12-17T19:37:33.925Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -13690,7 +13746,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.futurefund.gov.au": {
-      "seenAt": "2026-12-11T19:36:01.025Z",
+      "seenAt": "2026-12-17T19:37:39.146Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -13709,7 +13765,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-10T19:36:33.437Z",
+        "fetchedAt": "2026-12-17T19:37:36.512Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -13832,7 +13888,7 @@
       "robotsUnreachableRuns": 0
     },
     "taxombudsman.gov.au": {
-      "seenAt": "2026-12-11T19:36:11.199Z",
+      "seenAt": "2026-12-17T19:37:51.723Z",
       "robots": {
         "allow": [
           "/wp-admin/admin-ajax.php"
@@ -13845,7 +13901,7 @@
           "https://taxombudsman.gov.au/sitemap.xml",
           "https://taxombudsman.gov.au/sitemap.rss"
         ],
-        "fetchedAt": "2026-12-10T19:36:39.928Z",
+        "fetchedAt": "2026-12-17T19:37:39.342Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -13854,7 +13910,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.jobsandskills.gov.au": {
-      "seenAt": "2026-12-11T19:36:13.266Z",
+      "seenAt": "2026-12-17T19:37:53.786Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -13910,7 +13966,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:36:11.361Z",
+        "fetchedAt": "2026-12-17T19:37:52.474Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -14637,13 +14693,13 @@
       "robotsUnreachableRuns": 0
     },
     "www.auasb.gov.au": {
-      "seenAt": "2026-12-16T19:39:35.173Z",
+      "seenAt": "2026-12-18T19:34:50.835Z",
       "robots": {
         "allow": [],
         "disallow": [],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-16T19:39:33.760Z",
+        "fetchedAt": "2026-12-18T19:34:49.510Z",
         "status": "absent"
       },
       "backoffUntil": null,
@@ -15082,7 +15138,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.safeworkaustralia.gov.au": {
-      "seenAt": "2026-12-11T19:36:17.468Z",
+      "seenAt": "2026-12-17T19:37:56.856Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -15130,7 +15186,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:36:15.679Z",
+        "fetchedAt": "2026-12-17T19:37:55.705Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -15462,7 +15518,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.wgea.gov.au": {
-      "seenAt": "2026-12-11T19:36:19.484Z",
+      "seenAt": "2026-12-17T19:37:58.874Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -15522,7 +15578,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:36:18.007Z",
+        "fetchedAt": "2026-12-17T19:37:57.767Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -16419,7 +16475,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.qao.qld.gov.au": {
-      "seenAt": "2026-12-11T19:36:21.644Z",
+      "seenAt": "2026-12-17T19:38:01.040Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -16484,7 +16540,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:36:19.758Z",
+        "fetchedAt": "2026-12-17T19:37:59.138Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -16493,7 +16549,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.ombudsman.qld.gov.au": {
-      "seenAt": "2026-12-11T19:36:24.342Z",
+      "seenAt": "2026-12-17T19:38:03.996Z",
       "robots": {
         "allow": [],
         "disallow": [
@@ -16510,7 +16566,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:36:21.824Z",
+        "fetchedAt": "2026-12-17T19:38:01.156Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -16790,7 +16846,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.audit.sa.gov.au": {
-      "seenAt": "2026-12-11T19:36:26.628Z",
+      "seenAt": "2026-12-17T19:38:06.260Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -16855,7 +16911,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:36:24.682Z",
+        "fetchedAt": "2026-12-17T19:38:04.366Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -16883,15 +16939,20 @@
       "robotsUnreachableRuns": 0
     },
     "www.escosa.sa.gov.au": {
-      "seenAt": "2026-12-11T19:36:27.609Z",
+      "seenAt": "2026-12-17T19:38:09.251Z",
       "robots": {
         "allow": [
           "/"
         ],
-        "disallow": [],
+        "disallow": [
+          "/library/",
+          "/publications/",
+          "/projects/",
+          "/WebServices/"
+        ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-10T19:40:00.258Z",
+        "fetchedAt": "2026-12-17T19:38:06.780Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -16991,7 +17052,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.health.tas.gov.au": {
-      "seenAt": "2026-12-11T19:36:30.215Z",
+      "seenAt": "2026-12-17T19:38:11.878Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -17056,7 +17117,7 @@
         ],
         "crawlDelaySec": null,
         "sitemaps": [],
-        "fetchedAt": "2026-12-11T19:36:27.803Z",
+        "fetchedAt": "2026-12-17T19:38:09.404Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -17372,7 +17433,7 @@
       "robotsUnreachableRuns": 0
     },
     "www.era.gov.au": {
-      "seenAt": "2026-12-16T19:39:37.260Z",
+      "seenAt": "2026-12-18T19:34:52.888Z",
       "robots": {
         "allow": [
           "/core/*.css$",
@@ -17425,7 +17486,7 @@
         "sitemaps": [
           "https://era.gov.au/sitemap.xml"
         ],
-        "fetchedAt": "2026-12-16T19:39:35.277Z",
+        "fetchedAt": "2026-12-18T19:34:50.867Z",
         "status": "parsed"
       },
       "backoffUntil": null,
@@ -17436,19 +17497,19 @@
   },
   "sourceHealth": {
     "pm-media": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "pmc-office-ai": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "pmc-rapid-review-ai-cyber": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17484,37 +17545,37 @@
       "lastFailureClass": null
     },
     "senate-ai-data-centres": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "senate-new-inquiries": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "senate-reports": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "house-new-inquiries": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "joint-new-inquiries": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "legislation-whats-new": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17544,13 +17605,13 @@
       "lastFailureClass": null
     },
     "oaic-media": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "apra-rss": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17598,7 +17659,7 @@
       "lastFailureClass": null
     },
     "ahrc-media": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17640,7 +17701,7 @@
       "lastFailureClass": null
     },
     "sa-courts-news": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17670,13 +17731,13 @@
       "lastFailureClass": null
     },
     "nsw-sc-practice-notes": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "nsw-gazette-recent": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17694,7 +17755,7 @@
       "lastFailureClass": null
     },
     "vcat-rss": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17712,67 +17773,67 @@
       "lastFailureClass": null
     },
     "nsw-media-releases": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "nsw-dcs-media-releases": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "vic-legislation-whats-new": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "vic-parliament-bills": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "qld-legislation-new": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "tas-legislation-statutory-rules": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "tas-legislation-acts": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "wa-legislation-as-made": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "wa-legislation-as-passed": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "nsw-parliament-bills": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "wa-parliament-bills": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17780,29 +17841,29 @@
     "qld-parliament-bills": {
       "lastSuccessAt": "2026-12-10T19:31:20.344Z",
       "firstFailureAt": "2026-12-11T19:31:26.121Z",
-      "consecutiveFailures": 6,
+      "consecutiveFailures": 8,
       "lastFailureClass": "host_unavailable"
     },
     "nt-assembly-bills": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "act-legislation-whats-new": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "tas-parliament-bills": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "sa-parliament-bills": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17844,13 +17905,13 @@
       "lastFailureClass": null
     },
     "qld-ministerial-statements": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "wa-media-statements": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17874,7 +17935,7 @@
       "lastFailureClass": null
     },
     "track:federal-ai-kill-switch-and-data-centre-control-bill-2026": {
-      "lastSuccessAt": "2026-12-16T19:42:08.565Z",
+      "lastSuccessAt": "2026-12-18T19:34:52.908Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17904,13 +17965,13 @@
       "lastFailureClass": null
     },
     "track:federal-online-safety-other-legislation-amendment-my-face-my-rights-bill-2025": {
-      "lastSuccessAt": "2026-12-16T19:42:08.565Z",
+      "lastSuccessAt": "2026-12-18T19:34:52.908Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "track:federal-online-safety-amendment-digital-duty-of-care-bill-2026": {
-      "lastSuccessAt": "2026-12-16T19:42:08.565Z",
+      "lastSuccessAt": "2026-12-18T19:34:52.908Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17940,37 +18001,37 @@
       "lastFailureClass": null
     },
     "industry-ai-publications": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "industry-ministers-media": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "dta-media": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "digital-gov-ai": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "disr-news": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "agd-ministers-media": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17982,7 +18043,7 @@
       "lastFailureClass": null
     },
     "apsc-latest-news": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -17994,13 +18055,13 @@
       "lastFailureClass": null
     },
     "accc-rss": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "acma-media": {
-      "lastSuccessAt": "2026-12-16T19:31:48.681Z",
+      "lastSuccessAt": "2026-12-18T19:31:28.131Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18024,7 +18085,7 @@
       "lastFailureClass": null
     },
     "asbestos-and-silica-safety-and-eradication-rss": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18090,19 +18151,19 @@
       "lastFailureClass": null
     },
     "australian-institute-of-aboriginal-news": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "aic-rss": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "australian-institute-of-health-and-welfare-news": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18168,7 +18229,7 @@
       "lastFailureClass": null
     },
     "australian-skills-quality-authority-rss": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18312,7 +18373,7 @@
       "lastFailureClass": null
     },
     "future-fund-management-agency-news": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18330,13 +18391,13 @@
       "lastFailureClass": null
     },
     "inspector-general-of-taxation-rss": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "jobs-and-skills-australia-rss": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18416,7 +18477,7 @@
     "office-of-the-auditing-and-assurance-news": {
       "lastSuccessAt": "2026-12-10T19:31:20.344Z",
       "firstFailureAt": "2026-12-16T19:31:48.681Z",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 3,
       "lastFailureClass": "other"
     },
     "office-of-the-registrar-of-aboriginal-rss": {
@@ -18468,7 +18529,7 @@
       "lastFailureClass": null
     },
     "swa-rss": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18522,7 +18583,7 @@
       "lastFailureClass": null
     },
     "workplace-gender-equality-agency-news": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18630,13 +18691,13 @@
       "lastFailureClass": null
     },
     "qld-audit-office-rss": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
     },
     "qld-ombudsman-news": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18684,7 +18745,7 @@
       "lastFailureClass": null
     },
     "sa-audit-office-news": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18696,7 +18757,7 @@
       "lastFailureClass": null
     },
     "sa-essential-services-commission-news": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18726,7 +18787,7 @@
       "lastFailureClass": null
     },
     "tas-department-of-health-rss": {
-      "lastSuccessAt": "2026-12-11T19:31:26.121Z",
+      "lastSuccessAt": "2026-12-17T19:33:50.004Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
@@ -18750,7 +18811,7 @@
       "lastFailureClass": null
     },
     "track:data-centre-safeguards-bill-2026-54-of-2026": {
-      "lastSuccessAt": "2026-12-16T19:42:08.565Z",
+      "lastSuccessAt": "2026-12-18T19:34:52.908Z",
       "firstFailureAt": null,
       "consecutiveFailures": 0,
       "lastFailureClass": null
