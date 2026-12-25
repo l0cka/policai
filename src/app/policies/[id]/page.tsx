@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { getArticles, getPolicyById, getPolicies, getRuleScopes, getSiteReuse } from '@/lib/data-service';
 import { getChunkReuseOverrides, getChunksManifest, getPublicPolicyChunkBundle } from '@/lib/chunks/store';
 import { reuseForUrl } from '@/lib/watch-coverage/site-reuse';
+import { getCourtAnswers } from '@/lib/court-answers';
 import { getPublicCourtRequirements, toShownRequirement } from '@/lib/court-requirements';
+import { CourtAnswersPanel } from '@/components/court-answers-panel';
 import { CiteThisRecord } from '@/components/related/cite-this-record';
 import { CitedInAnalysis } from '@/components/related/cited-in-analysis';
 import { KeepTrack } from '@/components/related/keep-track';
@@ -91,6 +93,9 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
       : null;
   const sourceReuse = policy.sourceUrl ? reuseForUrl(siteReuse, policy.sourceUrl) : undefined;
   const courtRequirements = policy.type === "practice_note" ? await getPublicCourtRequirements({ policyId: id }) : [];
+  const courtAnswers = policy.type === 'practice_note'
+    ? (await getCourtAnswers()).find((answers) => answers.policyId === policy.id)
+    : undefined;
   const policyScope = scopes.find((scope) => scope.policyId === policy.id);
   const chunkBundle = await getPublicPolicyChunkBundle({
     policy,
@@ -125,6 +130,7 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
         courtRequirements={courtRequirements.map(toShownRequirement)}
         sourceReuse={sourceReuse?.status === 'stated' ? sourceReuse : undefined}
         supersededByPolicy={supersededByPolicy ? { id: supersededByPolicy.id, title: supersededByPolicy.title } : null}
+        answers={courtAnswers ? <CourtAnswersPanel answers={courtAnswers} citation={citeRecord(policy).permalink} /> : null}
         progress={policy.legislative ? <LegislativeProgress policy={{ ...policy, legislative: policy.legislative }} /> : null}
         related={
           <>

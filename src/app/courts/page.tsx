@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { CourtsAnalysis } from '@/components/courts-analysis';
+import { CourtAnswersComparison } from '@/components/court-answers-comparison';
 import { CourtsBrowser } from '@/components/courts-browser';
 import { datesWithoutSources } from '@/lib/client-records';
+import { getCourtAnswers, toComparisonRow } from '@/lib/court-answers';
 import { getPublicCourtRequirements } from '@/lib/court-requirements';
 import {
   analysesByCourtPolicy,
@@ -15,7 +17,7 @@ export const revalidate = 3600;
 
 const COURTS_TITLE = 'Court and tribunal AI guidance';
 const COURTS_DESCRIPTION =
-  'Verified Australian court and tribunal practice notes, directions and guidance on using AI in proceedings, for lawyers, litigants and court officers.';
+  'Compare what Australian courts and tribunals ask when you use AI: disclosure, affidavits, confidential material and checking, with the wording behind each answer.';
 
 export const metadata: Metadata = {
   title: COURTS_TITLE,
@@ -29,11 +31,12 @@ export const metadata: Metadata = {
 };
 
 export default async function CourtsPage() {
-  const [policies, publicPolicies, requirements, articles] = await Promise.all([
+  const [policies, publicPolicies, requirements, articles, courtAnswers] = await Promise.all([
     getPolicies({ type: 'practice_note' }),
     getPolicies(),
     getPublicCourtRequirements(),
     getArticles(),
+    getCourtAnswers(),
   ]);
   const courtIds = new Set(policies.map((policy) => policy.id));
   const courtAnalyses = courtFocusedAnalyses(articles, courtIds);
@@ -50,6 +53,7 @@ export default async function CourtsPage() {
       requirements={requirements.map(({ id, policyId, actor }) => ({ id, policyId, actor }))}
       analysesByPolicy={analysesByPolicy}
       relatedByPolicy={relatedByPolicy}
+      comparison={<CourtAnswersComparison rows={courtAnswers.map(toComparisonRow)} />}
       analysis={<CourtsAnalysis articles={courtAnalyses} />}
     />
   );

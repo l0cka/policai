@@ -1,0 +1,1015 @@
+[
+  {
+    "policyId": "federal-court-gpn-ai",
+    "court": "Federal Court",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "asked",
+        "answer": "If the Court requires it, and always for some evidence",
+        "basis": [
+          "federal-court-gpn-ai-05",
+          "federal-court-gpn-ai-15"
+        ],
+        "basisHash": "43e126f324d32634"
+      },
+      "evidence": {
+        "group": "care",
+        "answer": "With care: it must reflect the person's own recollection",
+        "basis": [
+          "federal-court-gpn-ai-13"
+        ],
+        "basisHash": "f9660d68b4426fcd"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Restricted information, unless its obligations allow it",
+        "basis": [
+          "federal-court-gpn-ai-19",
+          "federal-court-gpn-ai-20"
+        ],
+        "basisHash": "0e11372272ef87df"
+      },
+      "check": {
+        "group": "responsible",
+        "answer": "The person responsible for the document",
+        "basis": [
+          "federal-court-gpn-ai-10"
+        ],
+        "basisHash": "2b0ee788f455382f"
+      }
+    },
+    "seeAlso": [
+      {
+        "policyId": "federal-court-gpn-lip-ai",
+        "note": "For people without a lawyer"
+      }
+    ]
+  },
+  {
+    "policyId": "family-court-ai-practice-direction",
+    "court": "Federal Circuit and Family Court",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "asked",
+        "answer": "Not unless asked, but this does not cover expert witnesses",
+        "basis": [
+          "family-court-ai-practice-direction-22",
+          "family-court-ai-practice-direction-23"
+        ],
+        "basisHash": "69b520f1ceac7b09"
+      },
+      "evidence": {
+        "group": "care",
+        "answer": "With caution: it must be the witness's own words",
+        "basis": [
+          "family-court-ai-practice-direction-18",
+          "family-court-ai-practice-direction-19"
+        ],
+        "basisHash": "c0cf47b38c8f826b"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Court-ordered and suppressed material, unless the platform is closed",
+        "basis": [
+          "family-court-ai-practice-direction-37",
+          "family-court-ai-practice-direction-36"
+        ],
+        "basisHash": "61e78b3214c67e29"
+      },
+      "check": {
+        "group": "person",
+        "answer": "You, and not only with an AI tool",
+        "basis": [
+          "family-court-ai-practice-direction-11",
+          "family-court-ai-practice-direction-16"
+        ],
+        "basisHash": "062dd486ab1e4966"
+      }
+    }
+  },
+  {
+    "policyId": "art-generative-ai-practice-direction",
+    "court": "Administrative Review Tribunal",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "asked",
+        "answer": "If the Tribunal requires it, and always for some evidence",
+        "basis": [
+          "art-generative-ai-practice-direction-10",
+          "art-generative-ai-practice-direction-27"
+        ],
+        "basisHash": "118b228f2672979a"
+      },
+      "evidence": {
+        "group": "care",
+        "answer": "With care: it must reflect the person's own recollection",
+        "basis": [
+          "art-generative-ai-practice-direction-24",
+          "art-generative-ai-practice-direction-25"
+        ],
+        "basisHash": "1a5ac3da12e0158d"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Confidential, private or privileged information, without safeguards",
+        "basis": [
+          "art-generative-ai-practice-direction-38",
+          "art-generative-ai-practice-direction-39"
+        ],
+        "basisHash": "bf5e50f2bfb09461"
+      },
+      "check": {
+        "group": "person",
+        "answer": "You, and not only with the same AI tool",
+        "basis": [
+          "art-generative-ai-practice-direction-11",
+          "art-generative-ai-practice-direction-13"
+        ],
+        "basisHash": "5faa23fc63ecf7f3"
+      }
+    }
+  },
+  {
+    "policyId": "fwc-genai-guidance-note",
+    "court": "Fair Work Commission",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "yes",
+        "answer": "Yes, and say that you checked the document",
+        "basis": [
+          "fwc-genai-guidance-note-001",
+          "fwc-genai-guidance-note-003"
+        ],
+        "basisHash": "594d3c75d4f53d2e"
+      },
+      "evidence": {
+        "group": "no",
+        "answer": "Not for the factual content",
+        "basis": [
+          "fwc-genai-guidance-note-007",
+          "fwc-genai-guidance-note-006"
+        ],
+        "basisHash": "4ee09113854b73d9"
+      },
+      "keepOut": {
+        "group": "public",
+        "answer": "Personal and confidential information, in public tools",
+        "basis": [
+          "fwc-genai-guidance-note-008",
+          "fwc-genai-guidance-note-009"
+        ],
+        "basisHash": "3efc2a1540732c50"
+      },
+      "check": {
+        "group": "person",
+        "answer": "You, and a person must do the checking",
+        "basis": [
+          "fwc-genai-guidance-note-002",
+          "fwc-genai-guidance-note-004"
+        ],
+        "basisHash": "692be2820c78b1ef"
+      }
+    }
+  },
+  {
+    "policyId": "nsw-supreme-court-sc-gen-23",
+    "court": "Supreme Court of New South Wales",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "documents",
+        "answer": "Affidavits and statements must say AI was not used",
+        "basis": [
+          "nsw-supreme-court-sc-gen-23-008",
+          "nsw-supreme-court-sc-gen-23-015"
+        ],
+        "basisHash": "c29547a41eda54d6"
+      },
+      "evidence": {
+        "group": "no",
+        "answer": "No, not for the content",
+        "basis": [
+          "nsw-supreme-court-sc-gen-23-005"
+        ],
+        "basisHash": "6af69764220fba19"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Restricted court material, unless the platform is controlled",
+        "basis": [
+          "nsw-supreme-court-sc-gen-23-003"
+        ],
+        "basisHash": "05a0faa71128c6c2"
+      },
+      "check": {
+        "group": "person",
+        "answer": "The author, and not only with an AI tool",
+        "basis": [
+          "nsw-supreme-court-sc-gen-23-010",
+          "nsw-supreme-court-sc-gen-23-011"
+        ],
+        "basisHash": "7ea0eec13e9a1cb4"
+      }
+    }
+  },
+  {
+    "policyId": "nsw-district-court-genai-practice-note",
+    "court": "District Court of New South Wales",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "documents",
+        "answer": "Affidavits and statements must say AI was not used",
+        "basis": [
+          "nsw-district-court-genai-practice-note-009",
+          "nsw-district-court-genai-practice-note-016"
+        ],
+        "basisHash": "c29547a41eda54d6"
+      },
+      "evidence": {
+        "group": "no",
+        "answer": "No, not for the content",
+        "basis": [
+          "nsw-district-court-genai-practice-note-006"
+        ],
+        "basisHash": "6af69764220fba19"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Restricted court material, unless the platform is controlled",
+        "basis": [
+          "nsw-district-court-genai-practice-note-004"
+        ],
+        "basisHash": "05a0faa71128c6c2"
+      },
+      "check": {
+        "group": "person",
+        "answer": "The author, and not only with an AI tool",
+        "basis": [
+          "nsw-district-court-genai-practice-note-011",
+          "nsw-district-court-genai-practice-note-012"
+        ],
+        "basisHash": "7ea0eec13e9a1cb4"
+      }
+    }
+  },
+  {
+    "policyId": "nsw-local-court-practice-note-genai",
+    "court": "Local Court of New South Wales",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "follows": {
+      "policyId": "nsw-supreme-court-sc-gen-23",
+      "basis": [
+        "nsw-local-court-practice-note-genai-001"
+      ],
+      "basisHash": "139c2603fa7e0751"
+    }
+  },
+  {
+    "policyId": "nsw-lec-practice-note-genai",
+    "court": "Land and Environment Court of New South Wales",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "documents",
+        "answer": "Affidavits and statements must say AI was not used",
+        "basis": [
+          "nsw-lec-practice-note-genai-008",
+          "nsw-lec-practice-note-genai-015"
+        ],
+        "basisHash": "665a191ed57baec3"
+      },
+      "evidence": {
+        "group": "no",
+        "answer": "No, not for the content",
+        "basis": [
+          "nsw-lec-practice-note-genai-005"
+        ],
+        "basisHash": "6af69764220fba19"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Restricted court material, unless the platform is controlled",
+        "basis": [
+          "nsw-lec-practice-note-genai-003"
+        ],
+        "basisHash": "05a0faa71128c6c2"
+      },
+      "check": {
+        "group": "person",
+        "answer": "The author, and not only with an AI tool",
+        "basis": [
+          "nsw-lec-practice-note-genai-010",
+          "nsw-lec-practice-note-genai-011"
+        ],
+        "basisHash": "204c98a2be31ea35"
+      }
+    }
+  },
+  {
+    "policyId": "nsw-irc-practice-note-33-genai",
+    "court": "Industrial Relations Commission of New South Wales",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "documents",
+        "answer": "Affidavits and statements must say AI was not used",
+        "basis": [
+          "nsw-irc-practice-note-33-genai-008",
+          "nsw-irc-practice-note-33-genai-015"
+        ],
+        "basisHash": "2869c1be12b7aa0f"
+      },
+      "evidence": {
+        "group": "no",
+        "answer": "No, not for the content",
+        "basis": [
+          "nsw-irc-practice-note-33-genai-005"
+        ],
+        "basisHash": "6af69764220fba19"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Restricted court material, unless the platform is controlled",
+        "basis": [
+          "nsw-irc-practice-note-33-genai-003"
+        ],
+        "basisHash": "e62f511f01457325"
+      },
+      "check": {
+        "group": "person",
+        "answer": "The author, and not only with an AI tool",
+        "basis": [
+          "nsw-irc-practice-note-33-genai-010",
+          "nsw-irc-practice-note-33-genai-011"
+        ],
+        "basisHash": "4d375286b8ce3f38"
+      }
+    }
+  },
+  {
+    "policyId": "nsw-ncat-procedural-direction-7-genai",
+    "court": "NCAT",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "documents",
+        "answer": "Experts should, in the report",
+        "basis": [
+          "nsw-ncat-procedural-direction-7-genai-015"
+        ],
+        "basisHash": "5cb150b70488cd10"
+      },
+      "evidence": {
+        "group": "no",
+        "answer": "No, not for the content",
+        "basis": [
+          "nsw-ncat-procedural-direction-7-genai-006"
+        ],
+        "basisHash": "44fedf943458bbc2"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Restricted Tribunal material, unless the platform is controlled",
+        "basis": [
+          "nsw-ncat-procedural-direction-7-genai-003"
+        ],
+        "basisHash": "dd641d69357c1432"
+      },
+      "check": {
+        "group": "person",
+        "answer": "The party or representative, and not only with an AI tool",
+        "basis": [
+          "nsw-ncat-procedural-direction-7-genai-010",
+          "nsw-ncat-procedural-direction-7-genai-011"
+        ],
+        "basisHash": "57573d216d362e0a"
+      }
+    }
+  },
+  {
+    "policyId": "nsw-pic-procedural-direction-pic13-genai",
+    "court": "Personal Injury Commission of New South Wales",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "documents",
+        "answer": "Written statements must say AI was not used",
+        "basis": [
+          "nsw-pic-procedural-direction-pic13-genai-009",
+          "nsw-pic-procedural-direction-pic13-genai-016"
+        ],
+        "basisHash": "f09d0a9fa3780719"
+      },
+      "evidence": {
+        "group": "no",
+        "answer": "No, not for the content",
+        "basis": [
+          "nsw-pic-procedural-direction-pic13-genai-006"
+        ],
+        "basisHash": "d4322973edecc87a"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Restricted Commission material, unless the platform is controlled",
+        "basis": [
+          "nsw-pic-procedural-direction-pic13-genai-004"
+        ],
+        "basisHash": "3eb5184a2ad235d1"
+      },
+      "check": {
+        "group": "person",
+        "answer": "The author, and not with an AI tool",
+        "basis": [
+          "nsw-pic-procedural-direction-pic13-genai-012",
+          "nsw-pic-procedural-direction-pic13-genai-013"
+        ],
+        "basisHash": "916634cfbc5bc12b"
+      }
+    }
+  },
+  {
+    "policyId": "vic-supreme-court-sc-gen-25",
+    "court": "Supreme Court of Victoria",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "asked",
+        "answer": "Be ready to identify the parts AI produced",
+        "basis": [
+          "vic-supreme-court-sc-gen-25-026",
+          "vic-supreme-court-sc-gen-25-025"
+        ],
+        "basisHash": "23f9e1429e3b737a"
+      },
+      "evidence": {
+        "group": "care",
+        "answer": "With particular caution, in the person's own words",
+        "basis": [
+          "vic-supreme-court-sc-gen-25-013",
+          "vic-supreme-court-sc-gen-25-014"
+        ],
+        "basisHash": "94aece84e89249be"
+      },
+      "keepOut": {
+        "group": "public",
+        "answer": "Confidential or sensitive information, in public tools",
+        "basis": [
+          "vic-supreme-court-sc-gen-25-010"
+        ],
+        "basisHash": "560b64b2cea40346"
+      },
+      "check": {
+        "group": "person",
+        "answer": "You, and not by asking an AI tool",
+        "basis": [
+          "vic-supreme-court-sc-gen-25-017",
+          "vic-supreme-court-sc-gen-25-023"
+        ],
+        "basisHash": "a6b0048f3e294226"
+      }
+    }
+  },
+  {
+    "policyId": "vic-county-court-pnccv-1-2026",
+    "court": "County Court of Victoria",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "asked",
+        "answer": "Be ready to identify the parts AI produced",
+        "basis": [
+          "vic-county-court-pnccv-1-2026-022",
+          "vic-county-court-pnccv-1-2026-021"
+        ],
+        "basisHash": "23f9e1429e3b737a"
+      },
+      "evidence": {
+        "group": "care",
+        "answer": "With particular caution, in the person's own words",
+        "basis": [
+          "vic-county-court-pnccv-1-2026-014",
+          "vic-county-court-pnccv-1-2026-015"
+        ],
+        "basisHash": "94aece84e89249be"
+      },
+      "keepOut": {
+        "group": "public",
+        "answer": "Confidential or sensitive information, in public tools",
+        "basis": [
+          "vic-county-court-pnccv-1-2026-011"
+        ],
+        "basisHash": "819e63fe9a9e9fd6"
+      },
+      "check": {
+        "group": "person",
+        "answer": "You, and not by asking an AI tool",
+        "basis": [
+          "vic-county-court-pnccv-1-2026-018",
+          "vic-county-court-pnccv-1-2026-020"
+        ],
+        "basisHash": "0bc11da007aeaf38"
+      }
+    }
+  },
+  {
+    "policyId": "vic-vcat-pnvcat-11-genai",
+    "court": "VCAT",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "yes",
+        "answer": "Parties should, and expert report authors must",
+        "basis": [
+          "vic-vcat-pnvcat-11-genai-011",
+          "vic-vcat-pnvcat-11-genai-012",
+          "vic-vcat-pnvcat-11-genai-018"
+        ],
+        "basisHash": "c11792a6b52c2f4d"
+      },
+      "evidence": {
+        "group": "care",
+        "answer": "With care: the author should check it is what the witness knows",
+        "basis": [
+          "vic-vcat-pnvcat-11-genai-015"
+        ],
+        "basisHash": "80d08c9ead51d05d"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Confidential, personal and restricted material",
+        "basis": [
+          "vic-vcat-pnvcat-11-genai-009",
+          "vic-vcat-pnvcat-11-genai-008"
+        ],
+        "basisHash": "2ff5b4bb5c4618bd"
+      },
+      "check": {
+        "group": "person",
+        "answer": "The author, and not with an AI tool",
+        "basis": [
+          "vic-vcat-pnvcat-11-genai-014",
+          "vic-vcat-pnvcat-11-genai-016"
+        ],
+        "basisHash": "a5609a17a45803fb"
+      }
+    }
+  },
+  {
+    "policyId": "qld-supreme-court-ai-practice-direction",
+    "court": "Supreme Court of Queensland",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "evidence": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "keepOut": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "check": {
+        "group": "responsible",
+        "answer": "A named person is responsible, and lawyers must verify references",
+        "basis": [
+          "qld-supreme-court-ai-practice-direction-001",
+          "qld-supreme-court-ai-practice-direction-004",
+          "qld-supreme-court-ai-practice-direction-008"
+        ],
+        "basisHash": "073bb82aff25c633"
+      }
+    },
+    "seeAlso": [
+      {
+        "policyId": "qld-supreme-court-practice-direction-14-2024-expert-evidence",
+        "note": "Expert reports in criminal proceedings must disclose AI use"
+      },
+      {
+        "policyId": "qld-courts-genai-guidelines-non-lawyers",
+        "note": "For people without a lawyer"
+      }
+    ]
+  },
+  {
+    "policyId": "qld-district-court-practice-direction-12-2025",
+    "court": "District Court of Queensland",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "evidence": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "keepOut": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "check": {
+        "group": "responsible",
+        "answer": "A named person is responsible, and lawyers must verify references",
+        "basis": [
+          "qld-district-court-practice-direction-12-2025-001",
+          "qld-district-court-practice-direction-12-2025-004",
+          "qld-district-court-practice-direction-12-2025-008"
+        ],
+        "basisHash": "7110352d69932f8e"
+      }
+    },
+    "seeAlso": [
+      {
+        "policyId": "qld-courts-genai-guidelines-non-lawyers",
+        "note": "For people without a lawyer"
+      }
+    ]
+  },
+  {
+    "policyId": "qld-land-court-practice-direction-4-2025",
+    "court": "Land Court of Queensland",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "evidence": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "keepOut": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "check": {
+        "group": "responsible",
+        "answer": "A named person is responsible, and lawyers must verify references",
+        "basis": [
+          "qld-land-court-practice-direction-4-2025-001",
+          "qld-land-court-practice-direction-4-2025-004",
+          "qld-land-court-practice-direction-4-2025-008"
+        ],
+        "basisHash": "a98dd32f45327482"
+      }
+    },
+    "seeAlso": [
+      {
+        "policyId": "qld-courts-genai-guidelines-non-lawyers",
+        "note": "For people without a lawyer"
+      }
+    ]
+  },
+  {
+    "policyId": "qld-planning-environment-court-practice-direction-7-2025",
+    "court": "Planning and Environment Court of Queensland",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "evidence": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "keepOut": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "check": {
+        "group": "responsible",
+        "answer": "A named person is responsible, and lawyers must verify references",
+        "basis": [
+          "qld-planning-environment-court-practice-direction-7-2025-001",
+          "qld-planning-environment-court-practice-direction-7-2025-004",
+          "qld-planning-environment-court-practice-direction-7-2025-008"
+        ],
+        "basisHash": "7110352d69932f8e"
+      }
+    },
+    "seeAlso": [
+      {
+        "policyId": "qld-courts-genai-guidelines-non-lawyers",
+        "note": "For people without a lawyer"
+      }
+    ]
+  },
+  {
+    "policyId": "qld-qcat-practice-direction-10-2025",
+    "court": "QCAT",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "evidence": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "keepOut": {
+        "group": "none",
+        "answer": "Nothing recorded for this direction",
+        "basis": []
+      },
+      "check": {
+        "group": "responsible",
+        "answer": "A named person is responsible, and lawyers must verify references",
+        "basis": [
+          "qld-qcat-practice-direction-10-2025-001",
+          "qld-qcat-practice-direction-10-2025-004",
+          "qld-qcat-practice-direction-10-2025-008"
+        ],
+        "basisHash": "6980f97782d3627e"
+      }
+    },
+    "seeAlso": [
+      {
+        "policyId": "qld-courts-genai-guidelines-non-lawyers",
+        "note": "For people without a lawyer"
+      }
+    ]
+  },
+  {
+    "policyId": "wa-supreme-court-genai-guidelines",
+    "court": "Supreme Court of Western Australia",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "asked",
+        "answer": "When directed, or where necessary or appropriate",
+        "basis": [
+          "wa-supreme-court-genai-guidelines-011"
+        ],
+        "basisHash": "af3e4b2b75be4cca"
+      },
+      "evidence": {
+        "group": "care",
+        "answer": "With caution, in the witness's own words",
+        "basis": [
+          "wa-supreme-court-genai-guidelines-008"
+        ],
+        "basisHash": "310e187400a18b4f"
+      },
+      "keepOut": {
+        "group": "public",
+        "answer": "Confidential, suppressed or privileged information, in public or unsecured tools",
+        "basis": [
+          "wa-supreme-court-genai-guidelines-007"
+        ],
+        "basisHash": "1b759bf6ed99685a"
+      },
+      "check": {
+        "group": "person",
+        "answer": "A human who takes responsibility for the document",
+        "basis": [
+          "wa-supreme-court-genai-guidelines-004"
+        ],
+        "basisHash": "b120998124c56e2f"
+      }
+    }
+  },
+  {
+    "policyId": "sa-courts-genai-guidelines",
+    "court": "South Australian courts",
+    "review": {
+      "status": "draft",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "asked",
+        "answer": "No statement needed, but be ready to answer if a judicial officer asks",
+        "basis": [
+          "sa-courts-genai-guidelines-022",
+          "sa-courts-genai-guidelines-023"
+        ],
+        "basisHash": "b00588347fbc389c"
+      },
+      "evidence": {
+        "group": "care",
+        "answer": "Lawyers with care; people without a lawyer should rarely draft the content with it",
+        "basis": [
+          "sa-courts-genai-guidelines-031",
+          "sa-courts-genai-guidelines-035"
+        ],
+        "basisHash": "46571e45499b15e9"
+      },
+      "keepOut": {
+        "group": "restricted",
+        "answer": "Restricted documents, unless you are satisfied the system is closed",
+        "basis": [
+          "sa-courts-genai-guidelines-015",
+          "sa-courts-genai-guidelines-024"
+        ],
+        "basisHash": "a4daa39174c6b921"
+      },
+      "check": {
+        "group": "responsible",
+        "answer": "The lawyer or party who relies on the document",
+        "basis": [
+          "sa-courts-genai-guidelines-014",
+          "sa-courts-genai-guidelines-021"
+        ],
+        "basisHash": "01a4dce3f3889db3"
+      }
+    },
+    "seeAlso": [
+      {
+        "policyId": "sa-courts-gen-ai-self-represented-info",
+        "note": "For people without a lawyer"
+      }
+    ]
+  },
+  {
+    "policyId": "tas-supreme-court-ai-guidelines-2026",
+    "court": "Supreme Court of Tasmania",
+    "review": {
+      "status": "reviewed",
+      "draftedBy": "Claude (agent)",
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
+    },
+    "answers": {
+      "tell": {
+        "group": "asked",
+        "answer": "If asked, but no certificate is required",
+        "basis": [
+          "tas-sc-ai-guidelines-2026-4-4-disclose-if-asked",
+          "tas-sc-ai-guidelines-2026-4-4-no-certificate"
+        ],
+        "basisHash": "4ab03f154ca9c92b"
+      },
+      "evidence": {
+        "group": "care",
+        "answer": "With particular caution",
+        "basis": [
+          "tas-sc-ai-guidelines-2026-3-5-evidence"
+        ],
+        "basisHash": "117c293e1d001324"
+      },
+      "keepOut": {
+        "group": "public",
+        "answer": "Confidential, privileged or private information, unless the tool is closed",
+        "basis": [
+          "tas-sc-ai-guidelines-2026-3-8-closed-tool"
+        ],
+        "basisHash": "0681e7a8d00633f5"
+      },
+      "check": {
+        "group": "person",
+        "answer": "A person, not only an AI tool",
+        "basis": [
+          "tas-sc-ai-guidelines-2026-4-1-verify",
+          "tas-sc-ai-guidelines-2026-4-3-person-check"
+        ],
+        "basisHash": "b51d77bf0d72f1ae"
+      }
+    }
+  }
+]

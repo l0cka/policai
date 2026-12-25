@@ -203,6 +203,16 @@ docs/                             # collector.md + docs index
    a count of unscoped records. The finder reports
    what an instrument says about whom it covers; it never says whether a reader
    complies.
+   **Court answers** (`data/court-answers.json`, resolved by
+   `src/lib/court-answers.ts`): short editorial answers to four set questions
+   for each court instrument, shown on its record and compared on `/courts`.
+   Each answer names the court requirements it rests on in `basis`, and
+   `basisHash` fingerprints their quotes. `review` is `draft` until an editor
+   checks the entry, then `reviewed` with `reviewedBy`; drafts are never shown.
+   A reviewed answer is still withheld as "Awaiting review" while any
+   requirement behind it is not public or its quote has changed.
+   `follows` covers a court that adopts another court's instrument. A `none`
+   answer says the register records nothing on that question.
 7. **Freshness**: register source fingerprints are checked with
    `npm run audit:register`; changed content marks a record stale until
    editorial re-verification. Separately, a record whose manual verification is

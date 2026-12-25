@@ -301,6 +301,7 @@ export function PolicyDetailTabs({
   policy,
   chunkBundle,
   hasIndexedChunks = false,
+  answers,
   progress,
   related,
   courtRequirements = [],
@@ -310,6 +311,7 @@ export function PolicyDetailTabs({
   policy: Policy;
   chunkBundle?: PolicyChunkBundle;
   hasIndexedChunks?: boolean;
+  answers?: ReactNode;
   progress?: ReactNode;
   related?: ReactNode;
   courtRequirements?: ShownCourtRequirement[];
@@ -483,6 +485,8 @@ export function PolicyDetailTabs({
           <p className="mt-3 text-base leading-7 text-muted-foreground">
             {policy.description}
           </p>
+
+          {answers}
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
             {policy.sourceUrl ? (
