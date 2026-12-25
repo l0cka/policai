@@ -87,11 +87,11 @@ function ComparisonRow({ row, question, details, onOpen }: {
         if (event.currentTarget.open) onOpen();
       }}
     >
-      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1rem] items-center gap-x-4 gap-y-0.5 px-4 py-2.5 text-[0.8125rem] leading-5 hover:bg-[var(--row-hover)] sm:px-5 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,13rem)_1rem] [&::-webkit-details-marker]:hidden">
+      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1rem] items-center gap-x-4 gap-y-0.5 px-4 py-2.5 text-[0.8125rem] leading-5 hover:bg-[var(--row-hover)] sm:px-5 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,17rem)_1rem] [&::-webkit-details-marker]:hidden">
         <span className="font-medium text-foreground">{row.court}</span>{' '}
         <span className="col-start-1 text-foreground lg:col-start-2">{answer}</span>{' '}
-        <span className="col-start-1 truncate text-xs text-muted-foreground lg:col-start-3 lg:text-right">
-          {row.follows ? `Follows the ${row.follows}` : locator}
+        <span className="col-start-1 text-xs text-muted-foreground lg:col-start-3 lg:text-right">
+          {row.follows ? `Follows the ${row.follows}` : locator?.split(/; | \(/)[0]}
         </span>
         <ChevronDown
           aria-hidden="true"
@@ -165,7 +165,7 @@ export function CourtAnswersComparison({ rows }: { rows: CourtComparisonRow[] })
         items={QUESTION_TABS}
         activeId={active}
         onSelect={ask}
-        className="grid gap-2 px-4 pb-3 sm:grid-cols-2 sm:px-5 xl:grid-cols-4"
+        className="grid grid-cols-2 gap-2 px-4 pb-3 sm:px-5 xl:grid-cols-4"
         itemClassName={(selected) =>
           cn(
             'min-h-11 rounded-md border px-3 py-2 text-left text-[0.8125rem] font-medium leading-5 transition-colors duration-[var(--dur-fast)]',
