@@ -63,7 +63,7 @@ Keep docs HADS-aligned (see [docs/README.md](./docs/README.md)). Load the releva
 | Trust tiers, 90-day freshness, batch reconfirmation, source/date/summary rules, publication gates | [docs/trust-model.md](./docs/trust-model.md) |
 | Editorial voice, article formats, figure/image editorial limits, citations, notices, corrections/withdrawals | [docs/editorial-policy.md](./docs/editorial-policy.md) |
 | Daily collector operations, politeness (`HostGate`), Signal, review workflow, adding sources | [docs/collector.md](./docs/collector.md) |
-| Where scheduled collection runs on Argus | [docs/collector-argus.md](./docs/collector-argus.md) |
+| Where scheduled collection runs, and how to switch it | [docs/collector-argus.md](./docs/collector-argus.md) |
 | Cloudflare Workers (`policai`, `a2j`, `policai-audit`), Worker secrets, Argus dispatcher lane routing & recovery | [docs/hosting-argus.md](./docs/hosting-argus.md) |
 | Public read API endpoints, filters, response formats, MCP tools | [docs/api.md](./docs/api.md) |
 | Suggested citation patterns on `/policies/[id]` | [docs/citations.md](./docs/citations.md) |

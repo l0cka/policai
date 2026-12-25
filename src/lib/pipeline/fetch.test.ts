@@ -926,6 +926,33 @@ describe('retrieveSource', () => {
     ).not.toThrow();
   });
 
+  it('reports an address with no route instead of ending the run', async () => {
+    let answeredAtOnce = true;
+    const requestImpl = vi.fn((_url, requestOptions) => {
+      const request = Object.assign(new EventEmitter(), {
+        setTimeout: vi.fn(),
+        destroy: vi.fn(),
+      });
+      let answered = false;
+      requestOptions.lookup('example.gov.au', {}, () => {
+        answered = true;
+        request.emit('error', Object.assign(new Error('connect ENETUNREACH'), { code: 'ENETUNREACH' }));
+      });
+      answeredAtOnce = answered;
+      return request;
+    });
+
+    await expect(
+      retrieveSourceOverHttp1('https://example.gov.au/policy', {
+        now: () => new Date('2026-12-25T00:00:00.000Z'),
+        timeoutMs: 1_000,
+        resolveHost: async () => ['2606:4700:4700::1111'],
+        requestImpl: requestImpl as unknown as typeof import('node:https').get,
+      }),
+    ).rejects.toThrow('ENETUNREACH');
+    expect(answeredAtOnce).toBe(false);
+  });
+
   it('tries each validated DNS address within the shared deadline', async () => {
     const pinnedAddresses: string[] = [];
     const addressFamilies: number[] = [];
