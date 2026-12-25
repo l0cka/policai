@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useSyncExternalStore, useMemo, useEffect, useRef, useState, type ReactNode } from "react";
+import { useSyncExternalStore, useMemo, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { CourtRequirementsList } from "./court-requirements-list";
 import { ExternalLink } from "lucide-react";
@@ -27,6 +27,7 @@ import { precisionDateTime } from "@/lib/this-week";
 import { MetricStrip, PageIntro } from "@/components/layout";
 import { NoResultsState } from "@/components/ui/empty-state";
 import { FilterBar, FilterSearch, FilterSelect } from "@/components/filter-bar";
+import { useCourtRequirementDetails } from "@/hooks/use-court-requirement-details";
 
 const JURISDICTION_ORDER: Jurisdiction[] = [
 	"federal",
@@ -192,9 +193,6 @@ function subscribeToCourtUrl(onChange: () => void) {
 const courtUrlSnapshot = () => window.location.search;
 const serverCourtUrlSnapshot = () => "";
 
-export const COURT_REQUIREMENT_DETAILS_URL = "/courts/requirements.json";
-type DetailsStatus = "idle" | "loading" | "ready" | "error";
-
 function updateCourtUrl(values: Record<string, string | null>) {
 	const url = new URL(window.location.href);
 	for (const [key, value] of Object.entries(values)) {
@@ -211,12 +209,14 @@ export function CourtsBrowser({
 	requirements = [],
 	analysesByPolicy = {},
 	relatedByPolicy = {},
+	comparison = null,
 	analysis = null,
 }: {
 	policies: CourtPolicy[];
 	requirements?: CourtRequirementActor[];
 	analysesByPolicy?: Record<string, CourtAnalysisLink[]>;
 	relatedByPolicy?: Record<string, RelatedInstrument[]>;
+	comparison?: ReactNode;
 	analysis?: ReactNode;
 }) {
 	const queryString = useSyncExternalStore(subscribeToCourtUrl, courtUrlSnapshot, serverCourtUrlSnapshot);
@@ -253,23 +253,7 @@ export function CourtsBrowser({
 	const sortMode: SortMode = params.get("sort") === "newest" ? "newest" : "jurisdiction";
 
 	const needsDetails = expandedId !== null || search.trim() !== "";
-	const [details, setDetails] = useState<{ status: DetailsStatus; requirements: ShownCourtRequirement[] }>({ status: "idle", requirements: [] });
-	const detailsRequested = useRef(false);
-	const loadDetails = useCallback(() => {
-		detailsRequested.current = true;
-		setDetails({ status: "loading", requirements: [] });
-		fetch(COURT_REQUIREMENT_DETAILS_URL)
-			.then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
-			.then((body: { requirements: ShownCourtRequirement[] }) => setDetails({ status: "ready", requirements: body.requirements }))
-			.catch(() => {
-				detailsRequested.current = false;
-				setDetails({ status: "error", requirements: [] });
-			});
-	}, []);
-	useEffect(() => {
-		if (!needsDetails || detailsRequested.current) return;
-		loadDetails();
-	}, [needsDetails, loadDetails]);
+	const { status: detailsStatus, requirements: detailRequirements, load: loadDetails } = useCourtRequirementDetails(needsDetails);
 
 	const practiceNotes: CourtNote[] = useMemo(() => {
 		return policies
@@ -287,13 +271,13 @@ export function CourtsBrowser({
 	}, [requirements]);
 	const detailsByPolicy = useMemo(() => {
 		const grouped = new Map<string, ShownCourtRequirement[]>();
-		for (const requirement of details.requirements) {
+		for (const requirement of detailRequirements) {
 			const existing = grouped.get(requirement.policyId) ?? [];
 			existing.push(requirement);
 			grouped.set(requirement.policyId, existing);
 		}
 		return grouped;
-	}, [details.requirements]);
+	}, [detailRequirements]);
 
 	const filteredNotes = useMemo(() => {
 		const filters: CourtFilterState = { q: search, jurisdiction, audience };
@@ -390,6 +374,8 @@ export function CourtsBrowser({
 					</>
 				}
 			/>
+
+			{comparison}
 
 			<FilterBar
 				label="Find court guidance"
@@ -571,9 +557,9 @@ export function CourtsBrowser({
 												{note.verification.checkedAt && (
 													<p className="text-xs leading-5 text-muted-foreground">Record source checked: {auDate(new Date(note.verification.checkedAt), { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Sydney" })}. Collection freshness is not a new editorial review of this record. Always check the official source.</p>
 												)}
-												{noteRequirementCount > 0 && details.status !== "ready" ? (
+												{noteRequirementCount > 0 && detailsStatus !== "ready" ? (
 													<p className="text-xs text-muted-foreground" role="status">
-														{details.status === "error" ? (
+														{detailsStatus === "error" ? (
 															<>
 																The verified requirements could not be loaded. They are on the full record.{" "}
 																<button

@@ -111,7 +111,7 @@ function calendarDate(value: unknown, label: string): string {
   return value;
 }
 
-function parseReview(raw: unknown, label: string): ScopeReview {
+export function parseReview(raw: unknown, label: string): ScopeReview {
   if (!isRecord(raw)) throw new Error(`${label}: review must be an object`);
   if (!nonEmpty(raw.draftedBy)) throw new Error(`${label}: review needs draftedBy`);
   const draftedAt = calendarDate(raw.draftedAt, `${label}: review.draftedAt`);

@@ -61,6 +61,7 @@ import {
 } from '@/lib/validate/verification';
 
 export type { ValidationReport } from '@/lib/validate/primitives';
+export { validateCourtAnswers } from '@/lib/validate/court-answers';
 export { validateCourtRequirements } from '@/lib/validate/court-requirements';
 export {
   articleCitationReport,
