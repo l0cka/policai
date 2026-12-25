@@ -1,7 +1,7 @@
 ---
 type: instrument_note
-title: "The July AI consumer safety priorities set five workstreams, and the Digital Duty of Care is the one now law"
-summary: On 20 July 2026 six ministers issued a joint release setting out five AI safety priorities, covering a Digital Duty of Care, privacy reform, AI safety in the workplace, consumer law and automated decision-making in federal agencies. The Digital Duty of Care has since become law, the privacy reform has reached an exposure draft and the workplace priority has produced a draft guide. The release sets no timetable for any of the five.
+title: "The July AI consumer safety priorities set five workstreams, and only the Digital Duty of Care has been legislated"
+summary: On 20 July 2026 six ministers issued a joint release setting out five AI safety priorities, covering a Digital Duty of Care, privacy reform, AI safety in the workplace, consumer law and automated decision-making in federal agencies. The Digital Duty of Care has since become law and starts on 2 December 2027, the privacy reform has reached an exposure draft and the workplace priority has produced a draft guide. The release sets no timetable for any of the five.
 status: published
 publishedAt: 2026-12-21
 cites:
@@ -52,7 +52,7 @@ The release names AI companies as the target of the Digital Duty of Care, and co
 
 In Policai's analysis, three of the five priorities have since produced a public step, of three different kinds.
 
-The [Online Safety Amendment (Digital Duty of Care) Act 2026](/policies/federal-online-safety-amendment-digital-duty-of-care-bill-2026) received Royal Assent on 2 December 2026 ([Act as made](https://www.legislation.gov.au/C2026A00117/asmade)). The Minister for Communications said the duty covers online services "such as games, apps, social media platforms and AI chatbots" ([media release](https://minister.infrastructure.gov.au/wells/media-release/australias-digital-duty-care-becomes-law)).
+The [Online Safety Amendment (Digital Duty of Care) Act 2026](/policies/federal-online-safety-amendment-digital-duty-of-care-bill-2026) received Royal Assent on 2 December 2026, and the duty starts on 2 December 2027 ([Act, s 2](https://www.legislation.gov.au/C2026A00117/asmade)). The Minister for Communications said the duty covers online services "such as games, apps, social media platforms and AI chatbots" ([media release](https://minister.infrastructure.gov.au/wells/media-release/australias-digital-duty-care-becomes-law)).
 
 The privacy priority reached consultation. The Attorney-General's Department consulted on an exposure draft Privacy Amendment (Personal Data Protection) Bill 2026 from 31 August to 18 September 2026, and says the Bill "remains subject to further consideration by government" ([consultation page](https://consultations.ag.gov.au/rights-and-protections/privacy-reform); [record](/policies/agd-privacy-reform-exposure-draft-2026)).
 
