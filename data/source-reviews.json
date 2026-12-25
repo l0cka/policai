@@ -1,72 +1,5 @@
 [
   {
-    "id": "source-review-inky-2026-12-23-sa-royal-commission-ai-use-policy",
-    "sourceUrl": "https://www.royalcommissionai.sa.gov.au/_resources/documents/Policy-Responsible-Use-of-Artificial-Intelligence.pdf",
-    "title": "Responsible Use of Artificial Intelligence Policy (Royal Commission into Artificial Intelligence, South Australia)",
-    "entryKind": "policy",
-    "status": "pending_review",
-    "discoveredAt": "2026-12-22T21:26:23.000Z",
-    "createdBy": "inky-quill",
-    "notes": "Signal watch 23 December 2026 (Inky Quill). New instrument, not in the register: the South Australian Royal Commission into Artificial Intelligence's own policy on how it uses AI. The Commission's news item dated 22 December 2026 (https://www.royalcommissionai.sa.gov.au/news/new-ai-tool-to-discover-submissions) says \"The Commission has this week published its AI policy\"; the PDF was created 21 December 2026 (PDF metadata). No exact publication day is stated, so the proposed record carries no day-precision publication date; supply one at approval only if a source gives it. The publications page (https://www.royalcommissionai.sa.gov.au/publications) lists it under \"Policy\". Distinct from the Commission's Scoping Paper record (sa-ai-royal-commission-scoping-paper-2026). Staged as pending review for Daniel Alkurdi's approval; not marked verified.",
-    "analysis": {
-      "isRelevant": true,
-      "relevanceScore": 0.8,
-      "suggestedType": "policy",
-      "suggestedJurisdiction": "sa",
-      "summary": "Mandatory internal policy on how the SA Royal Commission into Artificial Intelligence uses AI: a Royal Commission AI Governance Group of the three Commissioners and the Head of the Commission, a Responsible AI Officer, an accountable use case owner, a use case register shared with the Office for AI every six months, approved systems only, and no final decisions without human oversight.",
-      "tags": [
-        "South Australia",
-        "royal commission",
-        "public sector AI use",
-        "AI governance"
-      ],
-      "agencies": [
-        "Royal Commission into Artificial Intelligence (South Australia)"
-      ]
-    },
-    "sourceEvidence": {
-      "url": "https://www.royalcommissionai.sa.gov.au/_resources/documents/Policy-Responsible-Use-of-Artificial-Intelligence.pdf",
-      "finalUrl": "https://www.royalcommissionai.sa.gov.au/_resources/documents/Policy-Responsible-Use-of-Artificial-Intelligence.pdf",
-      "retrievedAt": "2026-12-22T21:26:23.000Z",
-      "contentType": "application/pdf",
-      "contentHash": "d4e09ea3f00a8154dfefe978e78f9b7d298790b54d5d6d08d0db6d74cb561e37",
-      "title": "Responsible Use of Artificial Intelligence Policy"
-    },
-    "proposedRecord": {
-      "id": "sa-royal-commission-ai-responsible-use-policy-2026",
-      "title": "Responsible Use of Artificial Intelligence Policy (SA Royal Commission into Artificial Intelligence)",
-      "description": "Policy of the South Australian Royal Commission into Artificial Intelligence setting out how the Commission itself will use AI responsibly, safely and effectively. Compliance is stated to be mandatory. Published in the week of 21 December 2026, per the Commission's 22 December 2026 news item.",
-      "jurisdiction": "sa",
-      "type": "policy",
-      "status": "active",
-      "agencies": [
-        "Royal Commission into Artificial Intelligence (South Australia)",
-        "Department of the Premier and Cabinet (South Australia)"
-      ],
-      "sourceUrl": "https://www.royalcommissionai.sa.gov.au/_resources/documents/Policy-Responsible-Use-of-Artificial-Intelligence.pdf",
-      "content": "The Royal Commission into Artificial Intelligence (South Australia) published its Responsible Use of Artificial Intelligence Policy, listed on its publications page (https://www.royalcommissionai.sa.gov.au/publications). Its news item of 22 December 2026 says the Commission \"has this week published its AI policy, which sets out how the Royal Commission will be using AI responsibly, safely, and effectively to support its functions\" (https://www.royalcommissionai.sa.gov.au/news/new-ai-tool-to-discover-submissions); the PDF file was created on 21 December 2026. The policy says compliance \"is mandatory\" and applies to Commission secretariat staff (excluding Commissioners), contractors and third parties, and to all AI use cases across the AI lifecycle. It sets up a Royal Commission AI Governance Group, comprising the three Commissioners and the Head of the Commission, to set strategic direction and risk appetite and hold final authority on approval of AI systems and tools. The Head of Digital and Business Technology in the Department of the Premier and Cabinet's Business Services and ICT team is the appointed Responsible AI Officer, and the Head of the Commission is the Accountable Use Case Owner for all approved use cases. AI oversight is supported through the existing DPC AI Governance Group. The policy adopts the AI principles in the Office of AI Artificial Intelligence Ethics Policy. Staff may use only explicitly approved AI systems, must complete mandatory Office for AI training, and may enter only Official and Official: Sensitive information into approved AI systems. AI must not be used to \"make final decisions on advice, recommendations, policy, financial, regulatory, or service settings without appropriate human oversight and review\". Use cases are recorded in an internal AI use case register maintained by DPC, which the Responsible AI Officer shares with the Office for Artificial Intelligence every six months. The same 22 December news item announced Mosaic, an AI-assisted tool for exploring more than 240 submissions to the Scoping Paper, and says Mosaic does not represent the views or findings of the Commission.",
-      "aiSummary": "Internal AI-use policy of South Australia's Royal Commission into Artificial Intelligence, published in the week of 21 December 2026. It makes responsible-use rules mandatory for secretariat staff, puts approval with a governance group of the Commissioners and Head of the Commission, requires approved systems and human oversight of final decisions, and records use cases in a register shared with the Office for AI.",
-      "tags": [
-        "South Australia",
-        "royal commission",
-        "AI policy",
-        "public sector",
-        "AI use case register",
-        "human oversight"
-      ],
-      "themes": [
-        "ai-governance",
-        "public-sector",
-        "responsible-ai",
-        "human-oversight",
-        "risk-assurance"
-      ],
-      "createdAt": "2026-12-22T21:26:23.000Z",
-      "updatedAt": "2026-12-22T21:26:23.000Z"
-    },
-    "updatedAt": "2026-12-22T21:26:23.000Z"
-  },
-  {
     "id": "source-review-dev-updated-joint-guidance-on-careful-adoption-of-ag-19yndpv",
     "sourceUrl": "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services?ref=search",
     "title": "Updated joint guidance on careful adoption of agentic AI services",
@@ -169,6 +102,73 @@
       "status": "detected"
     },
     "updatedAt": "2026-12-16T19:31:48.681Z"
+  },
+  {
+    "id": "source-review-inky-2026-12-23-sa-royal-commission-ai-use-policy",
+    "sourceUrl": "https://www.royalcommissionai.sa.gov.au/_resources/documents/Policy-Responsible-Use-of-Artificial-Intelligence.pdf",
+    "title": "Responsible Use of Artificial Intelligence Policy (Royal Commission into Artificial Intelligence, South Australia)",
+    "entryKind": "policy",
+    "status": "pending_review",
+    "discoveredAt": "2026-12-22T21:26:23.000Z",
+    "createdBy": "inky-quill",
+    "notes": "Signal watch 23 December 2026 (Inky Quill). New instrument, not in the register: the South Australian Royal Commission into Artificial Intelligence's own policy on how it uses AI. The Commission's news item dated 22 December 2026 (https://www.royalcommissionai.sa.gov.au/news/new-ai-tool-to-discover-submissions) says \"The Commission has this week published its AI policy\"; the PDF was created 21 December 2026 (PDF metadata). No exact publication day is stated, so the proposed record carries no day-precision publication date; supply one at approval only if a source gives it. The publications page (https://www.royalcommissionai.sa.gov.au/publications) lists it under \"Policy\". Distinct from the Commission's Scoping Paper record (sa-ai-royal-commission-scoping-paper-2026). Staged as pending review for Daniel Alkurdi's approval; not marked verified.",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 0.8,
+      "suggestedType": "policy",
+      "suggestedJurisdiction": "sa",
+      "summary": "Mandatory internal policy on how the SA Royal Commission into Artificial Intelligence uses AI: a Royal Commission AI Governance Group of the three Commissioners and the Head of the Commission, a Responsible AI Officer, an accountable use case owner, a use case register shared with the Office for AI every six months, approved systems only, and no final decisions without human oversight.",
+      "tags": [
+        "South Australia",
+        "royal commission",
+        "public sector AI use",
+        "AI governance"
+      ],
+      "agencies": [
+        "Royal Commission into Artificial Intelligence (South Australia)"
+      ]
+    },
+    "sourceEvidence": {
+      "url": "https://www.royalcommissionai.sa.gov.au/_resources/documents/Policy-Responsible-Use-of-Artificial-Intelligence.pdf",
+      "finalUrl": "https://www.royalcommissionai.sa.gov.au/_resources/documents/Policy-Responsible-Use-of-Artificial-Intelligence.pdf",
+      "retrievedAt": "2026-12-22T21:26:23.000Z",
+      "contentType": "application/pdf",
+      "contentHash": "d4e09ea3f00a8154dfefe978e78f9b7d298790b54d5d6d08d0db6d74cb561e37",
+      "title": "Responsible Use of Artificial Intelligence Policy"
+    },
+    "proposedRecord": {
+      "id": "sa-royal-commission-ai-responsible-use-policy-2026",
+      "title": "Responsible Use of Artificial Intelligence Policy (SA Royal Commission into Artificial Intelligence)",
+      "description": "Policy of the South Australian Royal Commission into Artificial Intelligence setting out how the Commission itself will use AI responsibly, safely and effectively. Compliance is stated to be mandatory. Published in the week of 21 December 2026, per the Commission's 22 December 2026 news item.",
+      "jurisdiction": "sa",
+      "type": "policy",
+      "status": "active",
+      "agencies": [
+        "Royal Commission into Artificial Intelligence (South Australia)",
+        "Department of the Premier and Cabinet (South Australia)"
+      ],
+      "sourceUrl": "https://www.royalcommissionai.sa.gov.au/_resources/documents/Policy-Responsible-Use-of-Artificial-Intelligence.pdf",
+      "content": "The Royal Commission into Artificial Intelligence (South Australia) published its Responsible Use of Artificial Intelligence Policy, listed on its publications page (https://www.royalcommissionai.sa.gov.au/publications). Its news item of 22 December 2026 says the Commission \"has this week published its AI policy, which sets out how the Royal Commission will be using AI responsibly, safely, and effectively to support its functions\" (https://www.royalcommissionai.sa.gov.au/news/new-ai-tool-to-discover-submissions); the PDF file was created on 21 December 2026. The policy says compliance \"is mandatory\" and applies to Commission secretariat staff (excluding Commissioners), contractors and third parties, and to all AI use cases across the AI lifecycle. It sets up a Royal Commission AI Governance Group, comprising the three Commissioners and the Head of the Commission, to set strategic direction and risk appetite and hold final authority on approval of AI systems and tools. The Head of Digital and Business Technology in the Department of the Premier and Cabinet's Business Services and ICT team is the appointed Responsible AI Officer, and the Head of the Commission is the Accountable Use Case Owner for all approved use cases. AI oversight is supported through the existing DPC AI Governance Group. The policy adopts the AI principles in the Office of AI Artificial Intelligence Ethics Policy. Staff may use only explicitly approved AI systems, must complete mandatory Office for AI training, and may enter only Official and Official: Sensitive information into approved AI systems. AI must not be used to \"make final decisions on advice, recommendations, policy, financial, regulatory, or service settings without appropriate human oversight and review\". Use cases are recorded in an internal AI use case register maintained by DPC, which the Responsible AI Officer shares with the Office for Artificial Intelligence every six months. The same 22 December news item announced Mosaic, an AI-assisted tool for exploring more than 240 submissions to the Scoping Paper, and says Mosaic does not represent the views or findings of the Commission.",
+      "aiSummary": "Internal AI-use policy of South Australia's Royal Commission into Artificial Intelligence, published in the week of 21 December 2026. It makes responsible-use rules mandatory for secretariat staff, puts approval with a governance group of the Commissioners and Head of the Commission, requires approved systems and human oversight of final decisions, and records use cases in a register shared with the Office for AI.",
+      "tags": [
+        "South Australia",
+        "royal commission",
+        "AI policy",
+        "public sector",
+        "AI use case register",
+        "human oversight"
+      ],
+      "themes": [
+        "ai-governance",
+        "public-sector",
+        "responsible-ai",
+        "human-oversight",
+        "risk-assurance"
+      ],
+      "createdAt": "2026-12-22T21:26:23.000Z",
+      "updatedAt": "2026-12-22T21:26:23.000Z"
+    },
+    "updatedAt": "2026-12-22T21:26:23.000Z"
   },
   {
     "id": "source-review-dev-industry-esafety-report-shows-gaps-persist-in-ho-klyxu8",
