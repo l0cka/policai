@@ -6,6 +6,7 @@ import {
   COURT_ANSWER_GAP_TEXT,
   COURT_QUESTIONS,
   COURT_QUESTION_IDS,
+  readableQuote,
   type CourtAnswers,
   type ShownCourtAnswer,
 } from '@/lib/court-questions';
@@ -14,7 +15,7 @@ const LINK = 'font-medium text-primary underline underline-offset-4 hover:no-und
 
 function citedWording(answer: ShownCourtAnswer, citation: string, source?: string): string {
   const quotes = answer.basis.map(
-    (requirement) => `“${requirement.source.quote}” (${source ? `${source}, ` : ''}${requirement.source.locator})`,
+    (requirement) => `“${readableQuote(requirement.source.quote)}” (${source ? `${source}, ` : ''}${requirement.source.locator})`,
   );
   return [...quotes, citation].join('\n\n');
 }

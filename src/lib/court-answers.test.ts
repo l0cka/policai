@@ -6,7 +6,7 @@ import {
   toComparisonRow,
   type CourtAnswersRecord,
 } from '@/lib/court-answers';
-import { COURT_QUESTION_IDS } from '@/lib/court-questions';
+import { COURT_QUESTION_IDS, readableQuote } from '@/lib/court-questions';
 import { getPublicCourtRequirements } from '@/lib/court-requirements';
 import { getPolicies } from '@/lib/data-service';
 
@@ -119,5 +119,14 @@ describe('court answers', () => {
     const row = toComparisonRow((await allAnswers()).find(({ policyId }) => policyId === COUNTY)!);
     expect(row.answers.tell.basisIds).toContain(`${COUNTY}-022`);
     expect(JSON.stringify(row)).not.toContain('Court users must be prepared');
+  });
+});
+
+describe('readableQuote', () => {
+  it('drops extraction Markdown and keeps every word', () => {
+    expect(readableQuote('used: > (a) to summarise; > > (b) their _own_ words, see [AustLII](https://www.austlii.edu.au/) .')).toBe(
+      'used: (a) to summarise; (b) their own words, see AustLII .',
+    );
+    expect(readableQuote('keeps snake_case_name')).toBe('keeps snake_case_name');
   });
 });

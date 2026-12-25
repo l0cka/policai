@@ -69,6 +69,17 @@ export const COURT_ANSWER_GAP_TEXT: Record<CourtAnswerGap, string> = {
     'The requirements behind this answer have not finished review, so it is withheld. Check the official source.',
 };
 
+/**
+ * A recorded quote without the Markdown its extraction left behind: quote
+ * markers, emphasis and link targets. The words themselves are never changed.
+ */
+export function readableQuote(quote: string): string {
+  return quote
+    .replace(/(^|\s)(?:>\s+)+/g, '$1')
+    .replace(/\[([^\]]+)\]\(https?:[^)\s]*\)/g, '$1')
+    .replace(/(^|[\s(“‘])_([^_]+)_(?=$|[\s.,;:)”’])/g, '$1$2');
+}
+
 export interface ShownCourtAnswer {
   group: string;
   answer: string;

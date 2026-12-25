@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import type { CourtAnswerTone } from '@/lib/court-questions';
+import { readableQuote, type CourtAnswerTone } from '@/lib/court-questions';
 import type { ShownCourtRequirement } from '@/types';
 
 const TONE_DOTS: Record<CourtAnswerTone, string> = {
@@ -28,7 +28,7 @@ export function CourtAnswerWording({ requirements }: { requirements: ShownCourtR
           key={requirement.id}
           className="border-l-2 border-border pl-3 text-[0.8125rem] leading-6 text-foreground"
         >
-          “{requirement.source.quote}”
+          “{readableQuote(requirement.source.quote)}”
           <cite className="mt-1 block text-xs not-italic leading-5 text-muted-foreground">
             {requirement.source.locator} · Applies to: {requirement.actor}
           </cite>
