@@ -3,9 +3,11 @@
     "policyId": "federal-court-gpn-ai",
     "court": "Federal Court",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -54,9 +56,11 @@
     "policyId": "family-court-ai-practice-direction",
     "court": "Federal Circuit and Family Court",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -101,9 +105,11 @@
     "policyId": "art-generative-ai-practice-direction",
     "court": "Administrative Review Tribunal",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -148,9 +154,11 @@
     "policyId": "fwc-genai-guidance-note",
     "court": "Fair Work Commission",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -195,9 +203,11 @@
     "policyId": "nsw-supreme-court-sc-gen-23",
     "court": "Supreme Court of New South Wales",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -240,9 +250,11 @@
     "policyId": "nsw-district-court-genai-practice-note",
     "court": "District Court of New South Wales",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -285,9 +297,11 @@
     "policyId": "nsw-local-court-practice-note-genai",
     "court": "Local Court of New South Wales",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "follows": {
       "policyId": "nsw-supreme-court-sc-gen-23",
@@ -301,9 +315,11 @@
     "policyId": "nsw-lec-practice-note-genai",
     "court": "Land and Environment Court of New South Wales",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -346,9 +362,11 @@
     "policyId": "nsw-irc-practice-note-33-genai",
     "court": "Industrial Relations Commission of New South Wales",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -391,9 +409,11 @@
     "policyId": "nsw-ncat-procedural-direction-7-genai",
     "court": "NCAT",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -435,9 +455,11 @@
     "policyId": "nsw-pic-procedural-direction-pic13-genai",
     "court": "Personal Injury Commission of New South Wales",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -480,9 +502,11 @@
     "policyId": "vic-supreme-court-sc-gen-25",
     "court": "Supreme Court of Victoria",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -526,9 +550,11 @@
     "policyId": "vic-county-court-pnccv-1-2026",
     "court": "County Court of Victoria",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -572,9 +598,11 @@
     "policyId": "vic-vcat-pnvcat-11-genai",
     "court": "VCAT",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -619,9 +647,11 @@
     "policyId": "qld-supreme-court-ai-practice-direction",
     "court": "Supreme Court of Queensland",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -665,9 +695,11 @@
     "policyId": "qld-district-court-practice-direction-12-2025",
     "court": "District Court of Queensland",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -707,9 +739,11 @@
     "policyId": "qld-land-court-practice-direction-4-2025",
     "court": "Land Court of Queensland",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -749,9 +783,11 @@
     "policyId": "qld-planning-environment-court-practice-direction-7-2025",
     "court": "Planning and Environment Court of Queensland",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -791,9 +827,11 @@
     "policyId": "qld-qcat-practice-direction-10-2025",
     "court": "QCAT",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -833,9 +871,11 @@
     "policyId": "wa-supreme-court-genai-guidelines",
     "court": "Supreme Court of Western Australia",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {
@@ -929,9 +969,11 @@
     "policyId": "tas-supreme-court-ai-guidelines-2026",
     "court": "Supreme Court of Tasmania",
     "review": {
-      "status": "draft",
+      "status": "reviewed",
       "draftedBy": "Claude (agent)",
-      "draftedAt": "2026-12-26"
+      "draftedAt": "2026-12-26",
+      "reviewedBy": "Daniel Alkurdi",
+      "reviewedAt": "2026-12-26"
     },
     "answers": {
       "tell": {

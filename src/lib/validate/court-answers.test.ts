@@ -49,7 +49,7 @@ describe('validateCourtAnswers', () => {
 
   it('requires a reviewer on a reviewed entry', () => {
     const report = edited((records) => {
-      Object.assign(records[0].review, { status: 'reviewed' });
+      Object.assign(records[0].review, { status: 'reviewed', reviewedBy: '' });
     });
     expect(report.errors.join()).toContain('needs reviewedBy');
   });
