@@ -1,0 +1,185 @@
+name: Collection
+
+# The daily collection run on a GitHub-hosted runner (docs/collector-github.md).
+# ops/collector/home.json on main names the one place that publishes. While it
+# says `argus` the schedule does nothing here, and a manual run is a test read
+# that publishes nothing. Once it says `github`, the run opens the collection PR
+# and the Argus timer collects nothing.
+#
+# Two jobs on purpose. `collect` opens untrusted pages, so it holds no secret
+# and a read-only token. `publish` holds the credentials, runs no repository
+# code and accepts only the four collector output files.
+on:
+  schedule:
+    - cron: '37 19 * * *' # 06:37 AEDT, 05:37 AEST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collection
+  cancel-in-progress: false
+
+jobs:
+  home:
+    name: where collection runs
+    runs-on: ubuntu-latest
+    outputs:
+      home: ${{ steps.home.outputs.home }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: ops/collector/home.json
+          sparse-checkout-cone-mode: false
+      - id: home
+        run: echo "home=$(jq -er .home ops/collector/home.json)" >> "$GITHUB_OUTPUT"
+
+  collect:
+    name: collect
+    needs: home
+    if: ${{ github.event_name == 'workflow_dispatch' || needs.home.outputs.home == 'github' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+      exit: ${{ steps.collect.outputs.exit }}
+    env:
+      POLICAI_COLLECTOR_HOME: github
+      POLICAI_COLLECTOR_STATE: ${{ github.workspace }}/.collector-state
+      # statements.qld.gov.au omits this public intermediate from its chain.
+      NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/ops/collector/geotrust-tls-rsa-ca-g1.pem
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install the browser
+        # Ubuntu blocks the user namespaces that Chromium's sandbox needs. The
+        # collector always runs with that sandbox on, so allow them on this
+        # throwaway machine instead.
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          npx playwright-core install --with-deps chromium
+      - name: Restore the collector's memory
+        id: base
+        run: |
+          set -euo pipefail
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          printf '/.collector-state/\n/.collector-output/\n' >> .git/info/exclude
+          # Branch names carry the run's UTC start, so the last by name is newest.
+          newest="$(git ls-remote origin 'refs/heads/automation/collection-*' | awk '{print $2}' | sort | tail -n 1)"
+          if [ -n "$newest" ]; then
+            git fetch --no-tags --depth 1 origin "$newest"
+            npx tsx scripts/collector-state.ts --out="$POLICAI_COLLECTOR_STATE" --ref=FETCH_HEAD
+          else
+            npx tsx scripts/collector-state.ts --out="$POLICAI_COLLECTOR_STATE"
+          fi
+      - name: Collect
+        id: collect
+        run: |
+          set -uo pipefail
+          code=0
+          timeout 3500 npm run collect 2>&1 | tee collect.log || code=$?
+          mkdir -p .collector-output && mv collect.log .collector-output/
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          # 1 is a run whose coverage was poor: its output is still valid.
+          [ "$code" -le 1 ]
+      - name: Check the output
+        run: |
+          set -euo pipefail
+          allowed="$(printf '%s\n' data/developments.json data/source-reviews.json data/watch-state.json public/data/meta.json)"
+          changed="$(git status --porcelain=v1 --untracked-files=all | cut -c4-)"
+          unexpected="$(comm -23 <(sort <<<"$changed") <(sort <<<"$allowed") | sed '/^$/d')"
+          if [ -n "$unexpected" ]; then
+            echo "::error::The run changed files outside the collector's four outputs: $unexpected"
+            exit 1
+          fi
+          npm run validate:data
+          cp data/developments.json data/source-reviews.json data/watch-state.json public/data/meta.json .collector-output/
+      - name: Summarise
+        if: ${{ !cancelled() }}
+        run: grep -E '^(  ! |  \+ |\[collect\] [0-9]+ new developments)' .collector-output/collect.log >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !cancelled() }}
+        with:
+          name: collection
+          path: .collector-output/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    name: open the collection PR
+    needs: [home, collect]
+    if: ${{ needs.home.outputs.home == 'github' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ needs.collect.outputs.base }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: collection
+          path: ${{ runner.temp }}/collection
+      - name: Push the branch and open the PR as l0cka-bot
+        env:
+          BOT_TOKEN: ${{ secrets.POLICAI_BOT_TOKEN }}
+          PUSHED: ${{ runner.temp }}/collection
+          COLLECT_EXIT: ${{ needs.collect.outputs.exit }}
+        run: |
+          set -euo pipefail
+          for target in data/developments.json data/source-reviews.json data/watch-state.json public/data/meta.json; do
+            source="$PUSHED/$(basename "$target")"
+            [ -f "$source" ] && [ ! -L "$source" ] && jq empty "$source"
+            cat "$source" > "$target"
+          done
+          git add -- data/developments.json data/source-reviews.json data/watch-state.json public/data/meta.json
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          branch="automation/collection-$(date -u +%Y%m%dT%H%M%SZ)-$(openssl rand -hex 4)"
+          today="$(date -u +%F)"
+          git switch -c "$branch"
+          git -c user.name='policai-collector[bot]' -c user.email='policai-collector[bot]@users.noreply.github.com' \
+            commit -m "chore(data): daily collection $today"
+          git push origin "HEAD:refs/heads/$branch"
+          export GH_TOKEN="$BOT_TOKEN"
+          url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+            --title "chore(data): collection $today" \
+            --body "Collector exit: $COLLECT_EXIT. Structural validation passed; curated register unchanged. Coverage may be incomplete: see public/data/meta.json. Detections show as needs review; editorial approval is per item. Merges once the maintainer approves it and the required checks pass.")"
+          # This PR carries every finding main lacks, so older ones are redundant.
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,headRefName \
+            --jq ".[] | select((.headRefName | startswith(\"automation/collection-\")) and .headRefName != \"$branch\") | .number" |
+            while read -r number; do
+              gh pr close "$number" --repo "$GITHUB_REPOSITORY" --comment "Superseded by $url, which replays every finding main lacks."
+            done
+
+  alert:
+    name: alert on failure
+    needs: [home, collect, publish]
+    if: ${{ always() && needs.home.outputs.home == 'github' && (needs.collect.result != 'success' || needs.publish.result == 'failure' || needs.collect.outputs.exit != '0') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the collector-failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh label create collector-failure --description 'Automated alert from the collector' --color D93F0B 2>/dev/null || true
+          body="The collection run on GitHub failed or had poor coverage: $RUN_URL"
+          number="$(gh issue list --label collector-failure --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then gh issue comment "$number" --body "$body"
+          else gh issue create --title 'Policai collection is failing' --label collector-failure --body "$body"; fi
+          exit 1
