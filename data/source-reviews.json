@@ -1,5 +1,104 @@
 [
   {
+    "id": "source-review-dev-using-ai-in-recruitment-13vuhqb",
+    "sourceUrl": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+    "title": "Using AI in Recruitment",
+    "entryKind": "policy",
+    "status": "pending_review",
+    "discoveredAt": "2026-12-24T19:34:46.370Z",
+    "createdBy": "collector",
+    "notes": "Detected by the collector from Commonwealth Director of Public Prosecutions — RSS (score 0.65, ai).",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 0.65,
+      "suggestedType": null,
+      "suggestedJurisdiction": "federal",
+      "summary": "[Document 1: Using AI in Recruitment]\nUsing AI in Recruitment Purpose This guideline describes how you can use AI tools when applying for a role at the Office of the Director of Public Prosecutions (CDPP) as well as information on how the CDPP may use AI when recruiting. It covers the recruitment process - from writing your application, to interviews and assessments. The guideline aims to help you use Al in a way that supports your application and maintains fairness and transparency in recruitment while maintaining your integrity as a candidate. The CDPP may review these guidelines over time t",
+      "tags": [],
+      "agencies": []
+    },
+    "sourceEvidence": {
+      "url": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+      "finalUrl": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+      "retrievedAt": "2026-12-24T19:34:46.370Z",
+      "contentType": "text/html",
+      "contentHash": "5a64aea5039203300dafa4f704e71bba7d791f2b3a53a8acf5a6266be4ed1857",
+      "etag": "\"1798080012\"",
+      "lastModified": "Thu, 24 Dec 2026 02:40:12 GMT",
+      "linkedDocuments": [
+        {
+          "url": "https://www.apsc.gov.au/sites/default/files/2026-04/Principles%20for%20candidate%20use%20of%20AI%20in%20recruitment_accessible.pdf",
+          "finalUrl": "https://www.apsc.gov.au/sites/default/files/2026-04/Principles%20for%20candidate%20use%20of%20AI%20in%20recruitment_accessible.pdf",
+          "retrievedAt": "2026-12-24T19:34:46.370Z",
+          "contentType": "application/pdf",
+          "contentHash": "f83b1f2642a6c80a62cd3cb1642ddccb192fa2ebc60622378265710e5cba4514",
+          "etag": "\"69f147c5-47e1f\"",
+          "lastModified": "Tue, 28 Apr 2026 23:50:29 GMT"
+        }
+      ],
+      "title": "Using AI in Recruitment"
+    },
+    "proposedRecord": {
+      "id": "using-ai-in-recruitment",
+      "title": "Using AI in Recruitment",
+      "description": "[Document 1: Using AI in Recruitment]\nUsing AI in Recruitment Purpose This guideline describes how you can use AI tools when applying for a role at the Office of the Director of Public Prosecutions (CDPP) as well as information on how the CDPP may use AI when recruiting. It covers the recruitment process - from writing your application, to interviews and assessments. The guideline aims to help you use Al in a way that supports your application and maintains fairness and transparency in recruitment while maintaining your integrity as a candidate. The CDPP may review these guidelines over time t",
+      "jurisdiction": "federal",
+      "type": "guideline",
+      "status": "active",
+      "agencies": [],
+      "sourceUrl": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+      "content": "[Document 1: Using AI in Recruitment]\nUsing AI in Recruitment Purpose This guideline describes how you can use AI tools when applying for a role at the Office of the Director of Public Prosecutions (CDPP) as well as information on how the CDPP may use AI when recruiting. It covers the recruitment process - from writing your application, to interviews and assessments. The guideline aims to help you use Al in a way that supports your application and maintains fairness and transparency in recruitment while maintaining your integrity as a candidate. The CDPP may review these guidelines over time t",
+      "aiSummary": "[Document 1: Using AI in Recruitment]\nUsing AI in Recruitment Purpose This guideline describes how you can use AI tools when applying for a role at the Office of the Director of Public Prosecutions (CDPP) as well as information on how the CDPP may use AI when recruiting. It covers the recruitment process - from writing your application, to interviews and assessments. The guideline aims to help you use Al in a way that supports your application and maintains fairness and transparency in recruitment while maintaining your integrity as a candidate. The CDPP may review these guidelines over time t",
+      "tags": [],
+      "themes": [],
+      "createdAt": "2026-12-24T19:34:46.370Z",
+      "updatedAt": "2026-12-24T19:34:46.370Z"
+    },
+    "linkedDevelopment": {
+      "id": "dev-using-ai-in-recruitment-13vuhqb",
+      "title": "Using AI in Recruitment",
+      "url": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+      "sourceId": "cdpp-rss",
+      "sourceName": "Commonwealth Director of Public Prosecutions — RSS",
+      "jurisdiction": "federal",
+      "detectedAt": "2026-12-24T19:34:46.370Z",
+      "summary": "[Document 1: Using AI in Recruitment]\nUsing AI in Recruitment Purpose This guideline describes how you can use AI tools when applying for a role at the Office of the Director of Public Prosecutions (CDPP) as well as information on how the CDPP may use AI when recruiting. It covers the recruitment process - from writing your application, to interviews and assessments. The guideline aims to help you use Al in a way that supports your application and maintains fairness and transparency in recruitment while maintaining your integrity as a candidate. The CDPP may review these guidelines over time t",
+      "relevanceScore": 0.65,
+      "classification": "ai",
+      "assessment": {
+        "method": "ai",
+        "promptVersion": "clef-noul-v5",
+        "assessedAt": "2026-12-24T19:34:46.370Z"
+      },
+      "verification": {
+        "status": "needs_review",
+        "source": {
+          "url": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+          "finalUrl": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+          "retrievedAt": "2026-12-24T19:34:46.370Z",
+          "contentType": "text/html",
+          "contentHash": "5a64aea5039203300dafa4f704e71bba7d791f2b3a53a8acf5a6266be4ed1857",
+          "etag": "\"1798080012\"",
+          "lastModified": "Thu, 24 Dec 2026 02:40:12 GMT",
+          "linkedDocuments": [
+            {
+              "url": "https://www.apsc.gov.au/sites/default/files/2026-04/Principles%20for%20candidate%20use%20of%20AI%20in%20recruitment_accessible.pdf",
+              "finalUrl": "https://www.apsc.gov.au/sites/default/files/2026-04/Principles%20for%20candidate%20use%20of%20AI%20in%20recruitment_accessible.pdf",
+              "retrievedAt": "2026-12-24T19:34:46.370Z",
+              "contentType": "application/pdf",
+              "contentHash": "f83b1f2642a6c80a62cd3cb1642ddccb192fa2ebc60622378265710e5cba4514",
+              "etag": "\"69f147c5-47e1f\"",
+              "lastModified": "Tue, 28 Apr 2026 23:50:29 GMT"
+            }
+          ],
+          "title": "Using AI in Recruitment"
+        }
+      },
+      "status": "detected"
+    },
+    "updatedAt": "2026-12-24T19:34:46.370Z"
+  },
+  {
     "id": "source-review-dev-updated-joint-guidance-on-careful-adoption-of-ag-19yndpv",
     "sourceUrl": "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services?ref=search",
     "title": "Updated joint guidance on careful adoption of agentic AI services",
@@ -45223,5 +45322,102 @@
       "status": "detected"
     },
     "updatedAt": "2026-12-12T19:32:17.242Z"
+  },
+  {
+    "id": "source-review-dev-afp-launches-its-artificial-intelligence-strateg-1943dmd",
+    "sourceUrl": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
+    "title": "AFP launches its Artificial Intelligence Strategy 2026-28",
+    "entryKind": "timeline_event",
+    "targetTimelineEventId": "tl-2026-09-afp-ai-strategy-2026-28-launched",
+    "targetTimelineRevisionHash": "3602584c7ade9678f6b560676112b49b301c8cd32be04b1c0e36671c42c4c5d3",
+    "sourceVersionSequence": 1,
+    "status": "pending_review",
+    "discoveredAt": "2026-12-19T19:33:25.856Z",
+    "createdBy": "collector",
+    "notes": "The official source content for \"AFP launches its Artificial Intelligence Strategy 2026-28\" changed. Editorial re-verification is required before the timeline event can be treated as current. Re-verify the existing timeline event before treating it as current. Detected by Australian Federal Police — AI transparency statement (heuristic assessment).",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 1,
+      "suggestedType": null,
+      "suggestedJurisdiction": "federal",
+      "summary": "The official source content for \"AFP launches its Artificial Intelligence Strategy 2026-28\" changed. Editorial re-verification is required before the timeline event can be treated as current.",
+      "tags": [],
+      "agencies": []
+    },
+    "sourceEvidence": {
+      "url": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
+      "finalUrl": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
+      "retrievedAt": "2026-12-19T19:33:25.856Z",
+      "contentType": "text/html",
+      "contentHash": "6a7c36639132a0d77aeb12f42763bc0a252d96d1a01069caecffad0692cb412f",
+      "etag": "W/\"1797709049\"",
+      "lastModified": "Sat, 19 Dec 2026 19:37:29 GMT",
+      "linkedDocuments": [
+        {
+          "url": "https://www.afp.gov.au/sites/default/files/2026-10/AI-Transparency-Statement.pdf",
+          "finalUrl": "https://www.afp.gov.au/sites/default/files/2026-10/AI-Transparency-Statement.pdf",
+          "retrievedAt": "2026-12-19T19:33:25.856Z",
+          "contentType": "application/pdf",
+          "contentHash": "e895b1c97d11e051e7466127e5d0a9d00b5ff1bc33aea9d21dd202d07dac1acd",
+          "etag": "\"6ae1696d-32dd8\"",
+          "lastModified": "Wed, 28 Oct 2026 03:18:05 GMT"
+        }
+      ],
+      "title": "AFP launches its Artificial Intelligence Strategy 2026-28"
+    },
+    "proposedRecord": {
+      "id": "tl-2026-09-afp-ai-strategy-2026-28-launched",
+      "date": "2026-09-01",
+      "datePrecision": "month",
+      "title": "AFP launches its Artificial Intelligence Strategy 2026-28",
+      "description": "The Australian Federal Police launched its Artificial Intelligence Strategy 2026-28 in September 2026, according to its AI Transparency Statement. The strategy sets a direction for human-led, responsible use of AI and rests on four pillars: People, Process, Technology and Partnerships. Strategy: https://www.afp.gov.au/news-centre/publications/artificial-intelligence-strategy-2026-28",
+      "type": "announcement",
+      "jurisdiction": "federal",
+      "relatedPolicyId": "afp-ai-strategy-2026-28",
+      "sourceUrl": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement"
+    },
+    "linkedDevelopment": {
+      "id": "dev-afp-launches-its-artificial-intelligence-strateg-1943dmd",
+      "title": "AFP launches its Artificial Intelligence Strategy 2026-28",
+      "url": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
+      "sourceId": "afp-ai-transparency-statement",
+      "sourceName": "Australian Federal Police — AI transparency statement",
+      "jurisdiction": "federal",
+      "detectedAt": "2026-12-19T19:33:25.856Z",
+      "summary": "The official source content for \"AFP launches its Artificial Intelligence Strategy 2026-28\" changed. Editorial re-verification is required before the timeline event can be treated as current.",
+      "relevanceScore": 1,
+      "classification": "heuristic",
+      "assessment": {
+        "method": "heuristic",
+        "promptVersion": "source-hash-change-v1",
+        "assessedAt": "2026-12-19T19:33:25.856Z"
+      },
+      "verification": {
+        "status": "needs_review",
+        "source": {
+          "url": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
+          "finalUrl": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
+          "retrievedAt": "2026-12-19T19:33:25.856Z",
+          "contentType": "text/html",
+          "contentHash": "6a7c36639132a0d77aeb12f42763bc0a252d96d1a01069caecffad0692cb412f",
+          "etag": "W/\"1797709049\"",
+          "lastModified": "Sat, 19 Dec 2026 19:37:29 GMT",
+          "linkedDocuments": [
+            {
+              "url": "https://www.afp.gov.au/sites/default/files/2026-10/AI-Transparency-Statement.pdf",
+              "finalUrl": "https://www.afp.gov.au/sites/default/files/2026-10/AI-Transparency-Statement.pdf",
+              "retrievedAt": "2026-12-19T19:33:25.856Z",
+              "contentType": "application/pdf",
+              "contentHash": "e895b1c97d11e051e7466127e5d0a9d00b5ff1bc33aea9d21dd202d07dac1acd",
+              "etag": "\"6ae1696d-32dd8\"",
+              "lastModified": "Wed, 28 Oct 2026 03:18:05 GMT"
+            }
+          ],
+          "title": "AFP launches its Artificial Intelligence Strategy 2026-28"
+        }
+      },
+      "status": "detected"
+    },
+    "updatedAt": "2026-12-19T19:33:25.856Z"
   }
 ]
