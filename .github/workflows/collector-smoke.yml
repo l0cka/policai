@@ -1,0 +1,42 @@
+name: Collector smoke
+on:
+  push:
+    branches: [claude/collector-smoke]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          npx playwright-core install --with-deps chromium 2>&1 | tail -3
+      - name: Browser opens our own site with its sandbox on
+        run: |
+          cat > scripts/smoke.ts <<'TS'
+          import { chromium } from 'playwright-core';
+          import { chromiumLaunchOptions } from '../src/lib/pipeline/browser-fetch';
+          (async () => {
+            const b = await chromium.launch(chromiumLaunchOptions() as never);
+            const p = await b.newPage();
+            const r = await p.goto('https://policai.org/');
+            console.log('browser', b.version(), r?.status(), await p.title());
+            await b.close();
+          })().catch((e) => { console.error(e); process.exit(1); });
+          TS
+          npx tsx scripts/smoke.ts
+      - name: Public intermediate certificate
+        run: |
+          curl -fsS -o g.crt http://cacerts.digicert.com/GeoTrustTLSRSACAG1.crt
+          openssl x509 -inform DER -in g.crt -out g.pem || cp g.crt g.pem
+          openssl verify -CApath /etc/ssl/certs g.pem
+          openssl x509 -in g.pem -noout -subject -issuer -enddate -fingerprint -sha256
+          cat g.pem
