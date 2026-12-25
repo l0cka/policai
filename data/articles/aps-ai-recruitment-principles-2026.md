@@ -28,7 +28,7 @@ image:
   licenceCheckedAt: "2026-12-22"
 ---
 
-The Australian Public Service Commission (APSC) published its [AI in recruitment](/policies/ai-in-recruitment) page on 20 April 2026 ([APSC page](https://www.apsc.gov.au/working-aps/hr-practitioners/recruitment-aps/ai-recruitment)). The page links principles for agency use of AI in recruitment, principles for candidate use, and a guide for managing candidate use ([APSC page](https://www.apsc.gov.au/working-aps/hr-practitioners/recruitment-aps/ai-recruitment)). Agencies were expected to implement the agency principles by 1 June 2026 ([APSC page](https://www.apsc.gov.au/working-aps/hr-practitioners/recruitment-aps/ai-recruitment)).
+The Australian Public Service Commission (APSC) published its [AI in recruitment](/policies/ai-in-recruitment) page in April 2026 ([APSC page](https://www.apsc.gov.au/working-aps/hr-practitioners/recruitment-aps/ai-recruitment)). The page links principles for agency use of AI in recruitment, principles for candidate use, and a guide for managing candidate use ([APSC page](https://www.apsc.gov.au/working-aps/hr-practitioners/recruitment-aps/ai-recruitment)). Agencies were expected to implement the agency principles by 1 June 2026 ([APSC page](https://www.apsc.gov.au/working-aps/hr-practitioners/recruitment-aps/ai-recruitment)).
 
 ## What it says
 
