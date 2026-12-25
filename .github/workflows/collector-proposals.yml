@@ -27,7 +27,7 @@ concurrency:
 jobs:
   proposals:
     name: collector proposals
-    runs-on: [self-hosted, linux, argus]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository

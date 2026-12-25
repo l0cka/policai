@@ -1075,14 +1075,11 @@ data file fails the check. A path that neither side has reads as empty.
 - The job has `contents: read`, no secrets and no persisted credentials, and
   never checks out or runs pull request files. It has no fork condition: a
   skipped required job reports success, so it runs for fork pull requests too.
-- The job runs on a GitHub-hosted runner (`ubuntu-latest`). The Argus pool runs every job slot as one Unix
-  user with one shared, writable home directory, and `pull-request-checks.yml`
-  runs pull request code there. A pull request job running at the same time
-  could overwrite this job's checkout, its `node_modules` or the Git
-  configuration it reads, and so decide its own verdict. A GitHub-hosted
-  runner is a new virtual machine for each job that no pull request code
-  reaches. Do not move this job to the Argus pool unless it gets a runner
-  user and home that pull request jobs cannot write.
+- The job runs on a GitHub-hosted runner (`ubuntu-latest`), which is a new
+  virtual machine for each job that no pull request code reaches. Do not move
+  it to a runner that also runs `pull-request-checks.yml`: pull request code
+  there could overwrite this job's checkout, its `node_modules` or the Git
+  configuration it reads, and so decide its own verdict.
 - A change to the validators takes effect for the check only after it merges.
   A pull request that changes a validator and relies on the new rule for its
   own data fails `signed-records`; land the validator change first.

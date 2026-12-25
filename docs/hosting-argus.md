@@ -2,9 +2,9 @@
 
 policai.org, a2j.policai.org, and audit.policai.org are served from Cloudflare
 Workers named `policai`, `a2j`, and `policai-audit`, built with OpenNext. The
-Pro Bono database and its jobs, the collector and the CI runners stay on the
-maintainer's host, Argus; Policai Audit stores its data in Neon Postgres
-(Sydney) via Hyperdrive. The operational runbook (server topology, units,
+Pro Bono database, its jobs and the collector stay on the maintainer's host,
+Argus. CI runs on GitHub-hosted runners. Policai Audit stores its data in Neon
+Postgres (Sydney) via Hyperdrive. The operational runbook (server topology, units,
 cutover and rollback procedure) is kept privately by the maintainer.
 
 ## policai.org on Workers

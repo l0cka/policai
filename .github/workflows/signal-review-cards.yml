@@ -13,7 +13,7 @@ permissions:
 jobs:
   cards:
     name: pending source review cards
-    runs-on: [self-hosted, linux, argus]
+    runs-on: ubuntu-latest
     permissions:
       contents: read
 
