@@ -3,14 +3,14 @@ type: instrument_note
 title: "The government says frontier AI safety protections will be legislated next year, with no bill yet"
 summary: On 10 November 2026 the government announced that mandatory safety and security protections for frontier AI companies will be legislated through Australian AI Standards legislation and enforced by a proposed new AI safety regulator. On 14 December 2026 the Prime Minister said the government will be legislating Australian standards next year. The announcements name no bill, exposure draft or introduction date.
 status: published
-publishedAt: 2026-12-19
+publishedAt: 2026-12-26
 cites:
   - national-ai-plan-2025
   - pmc-ai-infrastructure-consultation-2026
 sources:
   - https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections
   - https://www.pm.gov.au/media/press-conference-miami-usa
-  - https://www.pm.gov.au/media/press-conference-miami-usa-0
+  - https://www.pm.gov.au/media/meeting-national-cabinet-22-december-2026
   - https://www.pm.gov.au/media/ai-australias-interests
   - https://www.industry.gov.au/publications/national-ai-plan
   - https://www.pmc.gov.au/domestic-policy/office-ai/getting-it-right-building-ai-infrastructure-works-australia
@@ -58,4 +58,4 @@ In Policai's analysis, the 14 December statement gives the frontier protections 
 
 In Policai's analysis, the frontier protections sit inside a wider standards bill. The Office of AI's consultation described Australia's AI standards as "a national framework for the development of AI models and the infrastructure that enables it", to be developed with the states and territories and then legislated ([consultation](https://www.pmc.gov.au/domestic-policy/office-ai/getting-it-right-building-ai-infrastructure-works-australia)). Until a bill or exposure draft is published, companies cannot tell how "frontier" will be defined or what the penalties will be.
 
-In Policai's analysis, the [National AI Plan](/policies/national-ai-plan-2025) set a goal to "keep Australians safe with legislative and regulatory frameworks that mitigate AI harms" ([National AI Plan](https://www.industry.gov.au/publications/national-ai-plan)). The Rapid Review [recommendations](https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/rapid-review-australian-government-arrangements-ai-driven-cyber-incident-recommendations) ask the government only to consider "mandatory, time-bound AI safety reporting" (recommendation 3). The six protections go further, but remain a commitment to legislate. On 15 December the Prime Minister also said he would convene a virtual National Cabinet meeting the following week to discuss artificial intelligence and cyber security ([transcript](https://www.pm.gov.au/media/press-conference-miami-usa-0)).
+In Policai's analysis, the [National AI Plan](/policies/national-ai-plan-2025) set a goal to "keep Australians safe with legislative and regulatory frameworks that mitigate AI harms" ([National AI Plan](https://www.industry.gov.au/publications/national-ai-plan)). The Rapid Review [recommendations](https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/rapid-review-australian-government-arrangements-ai-driven-cyber-incident-recommendations) ask the government only to consider "mandatory, time-bound AI safety reporting" (recommendation 3). The six protections go further, but remain a commitment to legislate. National Cabinet met on 22 December 2026. Its statement records an update on the need for AI guardrails, but does not mention the standards legislation ([National Cabinet statement](https://www.pm.gov.au/media/meeting-national-cabinet-22-december-2026)).
