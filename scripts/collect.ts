@@ -121,7 +121,9 @@ async function main() {
 
   const scoreRelevance = await createOptionalClefScorer();
 
-  let sources = getAutomaticSources();
+  // Already read by the first half of the test read.
+  const done = new Set('pm-media pmc-office-ai pmc-rapid-review-ai-cyber industry-ai-publications industry-ministers-media dta-media digital-gov-ai disr-news naic-news finance-news agd-ministers-media csiro-news'.split(' '));
+  let sources = getAutomaticSources().filter((source) => !done.has(source.id));
   if (options.sourceId?.startsWith(FOLLOW_SOURCE_PREFIX)) {
     sources = [];
     console.log(

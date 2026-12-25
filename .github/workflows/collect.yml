@@ -10,9 +10,8 @@ name: Collection
 # and a read-only token. `publish` holds the credentials, runs no repository
 # code and accepts only the four collector output files.
 on:
-  schedule:
-    - cron: '37 19 * * *' # 06:37 AEDT, 05:37 AEST
-  workflow_dispatch:
+  push:
+    branches: [claude/collector-test-read-2]
 
 permissions:
   contents: read
@@ -30,7 +29,6 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: main
           persist-credentials: false
           sparse-checkout: ops/collector/home.json
           sparse-checkout-cone-mode: false
@@ -40,7 +38,7 @@ jobs:
   collect:
     name: collect
     needs: home
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.home.outputs.home == 'github' }}
+    if: ${{ github.event_name == 'push' || needs.home.outputs.home == 'github' }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     outputs:
@@ -84,6 +82,11 @@ jobs:
           else
             npx tsx scripts/collector-state.ts --out="$POLICAI_COLLECTOR_STATE"
           fi
+      - name: Make every source due once
+        run: |
+          old="$(date -u -d '8 days ago' +%Y-%m-%dT%H:%M:%S.000Z)"
+          jq --arg old "$old" '.lastCheckedBySource |= map_values($old)' "$POLICAI_COLLECTOR_STATE/watch-state.json" > ../ws.tmp
+          mv ../ws.tmp "$POLICAI_COLLECTOR_STATE/watch-state.json"
       - name: Collect
         id: collect
         run: |
@@ -110,6 +113,9 @@ jobs:
           fi
           npm run validate:data
           cp data/developments.json data/source-reviews.json data/watch-state.json public/data/meta.json .collector-output/
+      - name: Per-source results
+        if: ${{ !cancelled() }}
+        run: jq -r '.collector.sourceResults[] | ["SRC", .sourceId, .status, (.failureClass // "-"), (.itemCount // 0), (.durationMs // 0), (.failedUrl // "-"), (.error // "-")] | @tsv' public/data/meta.json
       - name: Summarise
         if: ${{ !cancelled() }}
         run: grep -E '^(  ! |  \+ |\[collect\] [0-9]+ new developments)' .collector-output/collect.log >> "$GITHUB_STEP_SUMMARY" || true
