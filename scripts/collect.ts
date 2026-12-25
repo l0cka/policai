@@ -16,6 +16,7 @@ import {
 } from '../src/lib/pipeline/clef-classify';
 import { runCollection } from './collect-run';
 import { FOLLOW_SOURCE_PREFIX } from '../src/lib/legislation/follow';
+import { collectorHomeRefusal } from '../src/lib/pipeline/collector-home';
 
 interface CliOptions {
   dryRun: boolean;
@@ -111,6 +112,12 @@ async function main() {
     return;
   }
   const { options } = command;
+
+  const refusal = collectorHomeRefusal(process.cwd(), process.env);
+  if (refusal) {
+    console.log(`[collect] ${refusal}`);
+    return;
+  }
 
   const scoreRelevance = await createOptionalClefScorer();
 

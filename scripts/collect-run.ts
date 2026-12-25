@@ -119,7 +119,7 @@ export interface Outbox {
   sourceReviews: SourceReview[];
 }
 
-function notOn<T extends { id: string }>(main: readonly T[], items: readonly T[]): T[] {
+export function notOn<T extends { id: string }>(main: readonly T[], items: readonly T[]): T[] {
   const ids = new Set(main.map((item) => item.id));
   return [...new Map(items.filter((item) => !ids.has(item.id)).map((item) => [item.id, item])).values()];
 }
