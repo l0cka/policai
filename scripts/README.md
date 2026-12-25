@@ -295,6 +295,9 @@ Flags). For the other scripts here, the header comment lists the flags.
   (`src/app/design-tokens.css`, `apps/probono/dashboard/app/design-tokens.css`,
   and `apps/audit/src/app/design-tokens.css`). Add `--check` to fail on drift
   instead of writing.
+- `collector-state.ts` rebuilds the collector's watch state and outbox from the
+  newest collection branch, for a run that starts on a clean machine
+  (`.github/workflows/collect.yml`).
 - `collector-proposals.ts` (`npm run collector:proposals`) lists automatic
   sources that failed three runs in a row as proposals to move them to manual.
   It moves nothing.

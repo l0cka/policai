@@ -1091,8 +1091,11 @@ export async function retrieveSourceOverHttp1(
       parsed,
       {
         family: isIP(pinnedAddress),
+        // Answer on a later tick, as a real lookup does. Answered at once, an
+        // address with no route (IPv6 on a GitHub runner) fails before the
+        // request listens for errors, and the uncaught error ends the run.
         lookup: (_hostname, _lookupOptions, callback) => {
-          callback(null, pinnedAddress, isIP(pinnedAddress));
+          process.nextTick(callback, null, pinnedAddress, isIP(pinnedAddress));
         },
         headers: {
           'User-Agent': COLLECTOR_USER_AGENT,
