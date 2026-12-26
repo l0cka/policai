@@ -84,10 +84,10 @@ export default async function MethodologyPage() {
                 Automated radar item
               </dt>
               <dd className="text-muted-foreground">
-                A lead detected on an official source. Keyword rules, or a
-                language model running on our own server, decide whether it
-                is about AI policy. No page text is sent to an outside AI
-                service.
+                A lead detected on an official source. Keyword rules decide
+                whether it is about AI policy. Until late December 2026 a
+                language model running on our own server did this too. No page
+                text is sent to an outside AI service.
                 Machine confidence is capped at 0.65 in every stored and
                 displayed figure, so a radar item never reads
                 as more certain than an editor&apos;s review, and it remains

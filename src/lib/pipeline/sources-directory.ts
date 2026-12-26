@@ -1,4 +1,5 @@
 import type { WatchSource } from './sources';
+import { REFUSED_FROM_GITHUB } from './refused-from-github';
 
 export const DIRECTORY_WATCH_SOURCES: WatchSource[] = [
   {
@@ -167,7 +168,7 @@ export const DIRECTORY_WATCH_SOURCES: WatchSource[] = [
     kind: "html-index",
     schedule: "weekly",
     enabled: true,
-    automation: "automatic",
+    automation: REFUSED_FROM_GITHUB,
     admittedAt: "2026-12-04",
   },
   {
@@ -193,7 +194,7 @@ export const DIRECTORY_WATCH_SOURCES: WatchSource[] = [
     kind: "html-index",
     schedule: "weekly",
     enabled: true,
-    automation: "automatic",
+    automation: REFUSED_FROM_GITHUB,
     admittedAt: "2026-12-04",
   },
   {
@@ -986,7 +987,7 @@ export const DIRECTORY_WATCH_SOURCES: WatchSource[] = [
     kind: "html-index",
     schedule: "weekly",
     enabled: true,
-    automation: "automatic",
+    automation: REFUSED_FROM_GITHUB,
     admittedAt: "2026-12-04",
   },
   {
@@ -1103,7 +1104,7 @@ export const DIRECTORY_WATCH_SOURCES: WatchSource[] = [
     kind: "rss",
     schedule: "weekly",
     enabled: true,
-    automation: "automatic",
+    automation: REFUSED_FROM_GITHUB,
     admittedAt: "2026-12-04",
   },
   {
@@ -1194,7 +1195,7 @@ export const DIRECTORY_WATCH_SOURCES: WatchSource[] = [
     kind: "rss",
     schedule: "weekly",
     enabled: true,
-    automation: "automatic",
+    automation: REFUSED_FROM_GITHUB,
     admittedAt: "2026-12-04",
   },
   {
@@ -1220,7 +1221,7 @@ export const DIRECTORY_WATCH_SOURCES: WatchSource[] = [
     kind: "rss",
     schedule: "weekly",
     enabled: true,
-    automation: "automatic",
+    automation: REFUSED_FROM_GITHUB,
     admittedAt: "2026-12-04",
   },
   {
@@ -1389,7 +1390,7 @@ export const DIRECTORY_WATCH_SOURCES: WatchSource[] = [
     kind: "rss",
     schedule: "weekly",
     enabled: true,
-    automation: "automatic",
+    automation: REFUSED_FROM_GITHUB,
     admittedAt: "2026-12-04",
   },
   {
@@ -1558,7 +1559,7 @@ export const DIRECTORY_WATCH_SOURCES: WatchSource[] = [
     kind: "html-index",
     schedule: "weekly",
     enabled: true,
-    automation: "automatic",
+    automation: REFUSED_FROM_GITHUB,
     admittedAt: "2026-12-04",
   },
   {

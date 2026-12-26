@@ -606,8 +606,8 @@ describe('collect', () => {
       itemCount: 2,
       candidateCount: 2,
     });
-    expect(result.meta.collector.automaticSourceCount).toBe(207);
-    expect(result.meta.collector.manualSourceCount).toBe(11);
+    expect(result.meta.collector.automaticSourceCount).toBe(182);
+    expect(result.meta.collector.manualSourceCount).toBe(36);
     expect(result.errors).toEqual([]);
   });
 

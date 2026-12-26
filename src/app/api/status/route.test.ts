@@ -233,7 +233,7 @@ describe("/api/status", () => {
 		});
 		getDevelopments.mockResolvedValue([]);
 		getSourceCheckTimes.mockResolvedValue({
-			"act-ai-policy": "2000-01-01T00:00:00.000Z",
+			"nsw-digital-ai": "2000-01-01T00:00:00.000Z",
 		});
 
 		const body = await (await GET()).json();

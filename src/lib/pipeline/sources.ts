@@ -3,6 +3,7 @@ import { frlAiInstrumentSearch } from '@/lib/legislation/frl-search';
 import type { BillListId } from '@/lib/legislation/state-bill-lists';
 import { hostOf, type Host } from './host';
 import type { SourceIdentityException } from './identity';
+import { REFUSED_FROM_GITHUB } from './refused-from-github';
 import { STATE_AND_TERRITORY_WATCH_SOURCES } from './sources-states';
 import { DIRECTORY_WATCH_SOURCES } from './sources-directory';
 
@@ -341,7 +342,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'html-index',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
   },
   {
     id: 'cyber-news',
@@ -644,7 +645,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'html-index',
     schedule: 'daily',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     notes: 'The OAIC RSS feed omits item links, so scrape the index instead.',
   },
   {
@@ -657,7 +658,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'rss',
     schedule: 'daily',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
   },
   {
     id: 'apra-rss',
@@ -864,7 +865,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'html-index',
     schedule: 'daily',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     fetchStrategy: 'browser',
     notes: 'The host rejects plain HTTP clients.',
   },
@@ -894,7 +895,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     fetchStrategy: 'browser',
     notes:
       'Practice notes including generative-AI usage directions; the directory markup exposes no extractable entries, so the page is watched for content changes. The host rejects plain HTTP clients.',
@@ -924,7 +925,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     fetchStrategy: 'browser',
     notes:
       'NSW Civil and Administrative Tribunal directions index. Its entries are PDF links the index extractor cannot read, so the page is watched for content changes. Checked 2026-09-23.',
@@ -939,7 +940,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     fetchStrategy: 'browser',
     notes:
       'Queensland Civil and Administrative Tribunal practice directions, watched for content changes. Checked 2026-09-23. VCAT practice notes link more than eight documents and cannot be watched this way; SACAT and ACAT listing URLs are unverified. NTCAT procedural directions are now watched directly (ntcat-procedural-directions).',
@@ -982,7 +983,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     notes:
       'Practice directions index, watched for content changes. Plain HTTP verified 2026-08-08.',
   },
@@ -1024,7 +1025,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     fetchStrategy: 'browser',
     notes:
       'Practice directions index, watched for content changes. The host returns 403 to plain HTTP clients, so retrieval goes through the browser path.',
@@ -1053,7 +1054,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     notes:
       'Practice notes including the generative-AI practice note; the directory markup exposes no extractable entries, so the page is watched for content changes.',
   },
@@ -1081,7 +1082,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'html-index',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
   },
   {
     id: 'qld-courts-news',
@@ -1093,7 +1094,7 @@ export const WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     notes:
       'Court announcements including AI practice directions; the news index markup exposes no extractable entries, so the page is watched for content changes.',
   },
