@@ -25,16 +25,12 @@
       "joint-new-inquiries",
       "legislation-whats-new",
       "homeaffairs-media-releases",
-      "oaic-media",
-      "accc-rss",
       "apra-rss",
       "acma-media",
       "teqsa-news",
       "esafety-media",
-      "ahrc-media",
       "art-practice-directions",
       "sa-courts-news",
-      "nsw-sc-practice-notes",
       "nsw-gazette-recent",
       "vcat-rss",
       "nsw-media-releases",
@@ -46,19 +42,16 @@
       "tas-legislation-acts",
       "wa-legislation-as-made",
       "wa-legislation-as-passed",
-      "nsw-parliament-bills",
       "wa-parliament-bills",
       "qld-parliament-bills",
       "nt-assembly-bills",
       "act-legislation-whats-new",
-      "tas-parliament-bills",
       "sa-parliament-bills",
       "vic-ai",
       "ovic-enterprise-generative-ai",
       "ovic-public-generative-ai",
       "qld-ministerial-statements",
       "wa-media-statements",
-      "tas-dpac-policies",
       "aged-care-quality-and-safety-commission-rss",
       "aircraft-noise-ombudsman-rss",
       "australian-building-codes-board-news",
@@ -125,7 +118,6 @@
       "repatriation-medical-authority-news",
       "reserve-bank-of-australia-news",
       "raaf-rss",
-      "accc-scamwatch-news",
       "sport-integrity-australia-rss",
       "sydney-harbour-federation-trust-news",
       "takeovers-panel-news",
@@ -133,16 +125,13 @@
       "torres-strait-regional-authority-rss",
       "tourism-research-committee-news",
       "transport-certification-australia-limited-news",
-      "young-endeavour-youth-scheme-rss",
       "nsw-audit-office-news",
       "nsw-ipc-rss",
       "nsw-department-of-planning-housing-rss",
       "nsw-electoral-commission-news",
       "nsw-energy-rss",
       "nsw-transport-rss",
-      "vic-childrens-court-rss",
       "vic-consumer-affairs-news",
-      "vic-coroners-court-rss",
       "vic-department-of-justice-and-community-safety-rss",
       "vic-essential-services-commission-rss",
       "vic-health-complaints-commissioner-rss",
@@ -153,7 +142,6 @@
       "wa-corruption-and-crime-commission-rss",
       "wa-office-of-the-auditor-general-news",
       "wa-oic-media-releases",
-      "wa-ombudsman-rss",
       "wa-department-of-health-news",
       "wa-electoral-commission-rss",
       "wa-industrial-relations-commission-news",
@@ -163,7 +151,6 @@
       "sa-employment-tribunal-rss",
       "tas-department-for-education-children-rss",
       "tas-audit-office-news",
-      "act-human-rights-commission-news",
       "nt-local-court-rss"
     ],
     "lastRunErrors": [
@@ -173,13 +160,13 @@
       "qld-parliament-bills: unchecked (last checked 6 days ago; limit 3 days, daily)"
     ],
     "health": "degraded",
-    "dueSourceCount": 159,
-    "successfulSourceCount": 157,
+    "dueSourceCount": 146,
+    "successfulSourceCount": 144,
     "failedSourceCount": 2,
-    "skippedSourceCount": 48,
-    "successRate": 0.987,
-    "automaticSourceCount": 207,
-    "manualSourceCount": 11,
+    "skippedSourceCount": 36,
+    "successRate": 0.986,
+    "automaticSourceCount": 182,
+    "manualSourceCount": 36,
     "sourceResults": [
       {
         "sourceId": "pm-media",
@@ -288,16 +275,6 @@
         "checkedAt": "2026-12-16T19:31:48.681Z",
         "durationMs": 3150,
         "itemCount": 12,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "csiro-news",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 0,
-        "itemCount": null,
         "candidateCount": 0,
         "newCandidateCount": 0
       },
@@ -462,26 +439,6 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "oaic-media",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 2841,
-        "itemCount": 1,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "accc-rss",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 2038,
-        "itemCount": 0,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "apra-rss",
         "status": "success",
         "coverageEligible": true,
@@ -572,31 +529,11 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "ahrc-media",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 11268,
-        "itemCount": 24,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "fcfcoa-practice-directions",
         "status": "skipped",
         "coverageEligible": false,
         "checkedAt": "2026-12-16T19:31:48.681Z",
         "durationMs": 0,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "fedcourt-practice-notes",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 1,
         "itemCount": null,
         "candidateCount": 0,
         "newCandidateCount": 0
@@ -610,26 +547,6 @@
         "itemCount": 1,
         "candidateCount": 1,
         "newCandidateCount": 1
-      },
-      {
-        "sourceId": "ncat-procedural-directions",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 0,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "qcat-practice-directions",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 1,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0
       },
       {
         "sourceId": "wa-sc-practice-directions",
@@ -649,16 +566,6 @@
         "durationMs": 12916,
         "itemCount": 10,
         "candidateCount": 2,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "act-sc-practice-directions",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 0,
-        "itemCount": null,
-        "candidateCount": 0,
         "newCandidateCount": 0
       },
       {
@@ -682,16 +589,6 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "nt-sc-practice-directions",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 0,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "ntcat-procedural-directions",
         "status": "skipped",
         "coverageEligible": false,
@@ -702,42 +599,12 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "nsw-sc-practice-notes",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 2159,
-        "itemCount": 1,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "nsw-gazette-recent",
         "status": "success",
         "coverageEligible": true,
         "checkedAt": "2026-12-16T19:31:48.681Z",
         "durationMs": 2101,
         "itemCount": 1,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "vic-sc-practice-notes",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 0,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "qld-courts-news",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 0,
-        "itemCount": null,
         "candidateCount": 0,
         "newCandidateCount": 0
       },
@@ -862,16 +729,6 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "nsw-parliament-bills",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 7806,
-        "itemCount": 556,
-        "candidateCount": 1,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "wa-parliament-bills",
         "status": "success",
         "coverageEligible": true,
@@ -912,16 +769,6 @@
         "durationMs": 25944,
         "itemCount": 33,
         "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "tas-parliament-bills",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 2178,
-        "itemCount": 43,
-        "candidateCount": 1,
         "newCandidateCount": 0
       },
       {
@@ -1018,36 +865,6 @@
         "durationMs": 3657,
         "itemCount": 20,
         "candidateCount": 1,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "tas-dpac-policies",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 11936,
-        "itemCount": 1,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "act-ai-policy",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 0,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "nt-ai-assurance",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 0,
-        "itemCount": null,
-        "candidateCount": 0,
         "newCandidateCount": 0
       },
       {
@@ -1171,27 +988,7 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "australian-institute-of-aboriginal-news",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 1,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "aic-rss",
-        "status": "skipped",
-        "coverageEligible": false,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 0,
-        "itemCount": null,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "australian-institute-of-health-and-welfare-news",
         "status": "skipped",
         "coverageEligible": false,
         "checkedAt": "2026-12-16T19:31:48.681Z",
@@ -1804,16 +1601,6 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "accc-scamwatch-news",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 2247,
-        "itemCount": 10,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "sport-integrity-australia-rss",
         "status": "success",
         "coverageEligible": true,
@@ -1894,16 +1681,6 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "young-endeavour-youth-scheme-rss",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 3875,
-        "itemCount": 10,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "nsw-audit-office-news",
         "status": "success",
         "coverageEligible": true,
@@ -1964,31 +1741,11 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "vic-childrens-court-rss",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 2027,
-        "itemCount": 10,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "vic-consumer-affairs-news",
         "status": "success",
         "coverageEligible": true,
         "checkedAt": "2026-12-16T19:31:48.681Z",
         "durationMs": 2553,
-        "itemCount": 10,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "vic-coroners-court-rss",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 2250,
         "itemCount": 10,
         "candidateCount": 0,
         "newCandidateCount": 0
@@ -2114,16 +1871,6 @@
         "newCandidateCount": 0
       },
       {
-        "sourceId": "wa-ombudsman-rss",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 14064,
-        "itemCount": 10,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
         "sourceId": "wa-department-of-health-news",
         "status": "success",
         "coverageEligible": true,
@@ -2240,16 +1987,6 @@
         "checkedAt": "2026-12-16T19:31:48.681Z",
         "durationMs": 4336,
         "itemCount": 3,
-        "candidateCount": 0,
-        "newCandidateCount": 0
-      },
-      {
-        "sourceId": "act-human-rights-commission-news",
-        "status": "success",
-        "coverageEligible": true,
-        "checkedAt": "2026-12-16T19:31:48.681Z",
-        "durationMs": 4940,
-        "itemCount": 193,
         "candidateCount": 0,
         "newCandidateCount": 0
       },

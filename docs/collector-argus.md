@@ -10,9 +10,11 @@ are documented in [collector.md](./collector.md).
 | `argus` | Collects at 19:30 UTC and opens the collection PR | The schedule does nothing. A manual run is a test read that publishes nothing |
 | `github` | The timer fires, resets to main, reads `home` and stops before any request | Collects at 19:37 UTC and opens the collection PR |
 
-Changing `home` in a PR is the whole switch, in either direction. It needs no
+Changing `home` in a PR switches where collection runs. It needs no
 access to Argus: each Argus run starts from freshly fetched main, so the
 catch-up run after a power cut also sees the new value and collects nothing.
+When going back to Argus, also set the sources marked `REFUSED_FROM_GITHUB` to
+`automatic`: they answered Argus and refused GitHub.
 
 Each run opens a ready collection PR that merges once the maintainer approves
 it and the required checks pass. Merging deploys. An unmerged, closed or stale
@@ -25,6 +27,8 @@ queue.
 
 [`collect.yml`](../.github/workflows/collect.yml) runs on GitHub-hosted runners.
 
+- **Start time.** GitHub can start a scheduled run hours late. The one due at
+  19:37 UTC on 25 December 2026 started at 23:31 UTC.
 - **Two jobs.** `collect` opens untrusted pages, so it has a read-only token
   and no secret. `publish` pushes the branch and opens the PR with
   `POLICAI_BOT_TOKEN`. It runs no repository code and takes only the four

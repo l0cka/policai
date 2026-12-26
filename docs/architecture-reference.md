@@ -21,7 +21,7 @@ build time `scripts/bundle-data.mjs` writes `data/` and `public/data/` to
 module and registers on `globalThis[Symbol.for("policai.bundledFiles")]`.
 Workers Builds redeploys on every push to `main` that changes files outside
 `apps/probono/` and `apps/audit/`, so a data commit is public once its build
-finishes. Collection runs daily on Argus and opens a collection PR that merges
+finishes. Collection runs daily on GitHub Actions and opens a collection PR that merges
 once the maintainer approves it and checks pass. There is no runtime database,
 no auth, and no admin dashboard.
 
@@ -47,7 +47,7 @@ no auth, and no admin dashboard.
 - **Testing:** Vitest (+ Testing Library)
 - **Hosting:** Cloudflare Workers through OpenNext (`npm run build:cloudflare`,
   `wrangler.jsonc`)
-- **Automation:** a daily scheduled collector run on Argus
+- **Automation:** a daily scheduled collector run on GitHub Actions ([collector-argus.md](./collector-argus.md))
 
 **Collector identity:** The collector identifies itself as
 `Policai/1.0 (+policai.org)` on every retrieval path. A refusal of that

@@ -53,7 +53,7 @@ beforeEach(() => {
     buildPolicy({ id: 'p', jurisdiction: 'act' }),
   ]);
   vi.mocked(getSourceCheckTimes).mockResolvedValue({
-    'act-ai-policy': '2026-07-20T12:19:40.243Z',
+    'nsw-digital-ai': '2026-07-20T12:19:40.243Z',
   });
   vi.mocked(getSourceHealth).mockResolvedValue({});
   vi.mocked(getBodies).mockResolvedValue([]);
@@ -71,7 +71,7 @@ it('flags a source whose last completed check is stale even when the run is heal
   expect(
     screen.getByRole('heading', { level: 1, name: 'Source status' }),
   ).toBeInTheDocument();
-  const row = screen.getByText('act-ai-policy').closest('tr');
+  const row = screen.getByText('nsw-digital-ai').closest('tr');
   expect(row).toHaveTextContent('Overdue');
   expect(row).toHaveTextContent('64 days');
 });

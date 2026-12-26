@@ -1,6 +1,7 @@
 import { saBillSearch } from '@/lib/legislation/sa-salt';
 import { vicBillSearch } from '@/lib/legislation/vic-bills';
 import type { WatchSource } from './sources';
+import { REFUSED_FROM_GITHUB } from './refused-from-github';
 
 export const STATE_AND_TERRITORY_WATCH_SOURCES: WatchSource[] = [
   {
@@ -200,7 +201,7 @@ export const STATE_AND_TERRITORY_WATCH_SOURCES: WatchSource[] = [
     billList: 'nsw',
     schedule: 'daily',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     fetchStrategy: 'browser',
     admittedAt: '2026-10-22',
     notes:
@@ -281,7 +282,7 @@ export const STATE_AND_TERRITORY_WATCH_SOURCES: WatchSource[] = [
     kind: 'html-index',
     schedule: 'daily',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     admittedAt: '2026-10-22',
     notes:
       'Bills before either House, listed alphabetically without dates, so a new bill is one not seen before. Each bill page carries a stage table for both Houses, which the follow watch reads (src/lib/legislation/tas-progress.ts). Probed from Argus 2026-10-22: plain HTTP 200 under the declared identity, robots allows it, 37 bills extracted.',
@@ -469,7 +470,7 @@ export const STATE_AND_TERRITORY_WATCH_SOURCES: WatchSource[] = [
     kind: 'html-index',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     fetchStrategy: 'browser',
     notes: 'The host rejects plain HTTP clients.',
   },
@@ -483,7 +484,7 @@ export const STATE_AND_TERRITORY_WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     fetchStrategy: 'browser',
     notes: 'The host rejects plain HTTP clients.',
   },
@@ -497,7 +498,7 @@ export const STATE_AND_TERRITORY_WATCH_SOURCES: WatchSource[] = [
     kind: 'document',
     schedule: 'weekly',
     enabled: true,
-    automation: 'automatic',
+    automation: REFUSED_FROM_GITHUB,
     fetchStrategy: 'browser',
     notes: 'Returns 403 to non-browser user agents.',
   },

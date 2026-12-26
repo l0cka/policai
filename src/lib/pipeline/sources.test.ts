@@ -5,6 +5,7 @@ import { isAllowedSourceHost, sourceIdentityUrls, sourceUrlsEqual } from '@/lib/
 import { buildManualDecision } from '@/test/factories';
 import type { Policy } from '@/types';
 import { WATCH_SOURCES, getAutomaticSources, refusedHosts } from './sources';
+import { REFUSED_FROM_GITHUB } from './refused-from-github';
 import { DIRECTORY_WATCH_SOURCES } from './sources-directory';
 
 const STATE_LEGISLATION_SOURCES: Record<string, string> = {
@@ -114,6 +115,13 @@ describe('WATCH_SOURCES', () => {
     expect(refusedHosts([broken]).size).toBe(0);
   });
 
+  it('requests no host that refused the collector from GitHub', () => {
+    const refused = WATCH_SOURCES.filter((source) => source.automation === REFUSED_FROM_GITHUB);
+    expect(refused).toHaveLength(25);
+    const hosts = new Set(refused.map((source) => new URL(source.url).hostname));
+    expect(getAutomaticSources().filter((source) => hosts.has(new URL(source.url).hostname))).toEqual([]);
+  });
+
   it('lets no source retrieve without the declared identity', () => {
     expect(
       WATCH_SOURCES.filter((source) => source.identityException).map((source) => source.id),
@@ -129,7 +137,7 @@ describe('WATCH_SOURCES', () => {
     for (const source of DIRECTORY_WATCH_SOURCES) {
       expect(source.admittedAt, source.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(source.schedule, source.id).toBe('weekly');
-      expect(source.automation, source.id).toBe('automatic');
+      expect(['automatic', REFUSED_FROM_GITHUB], source.id).toContain(source.automation);
       expect(source.enabled, source.id).toBe(true);
       const hosts = bodyHosts.get(source.bodyId);
       expect(hosts, `${source.id} body ${source.bodyId}`).toBeDefined();
