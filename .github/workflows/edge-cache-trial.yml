@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
+          # Second run, about 45 minutes after the first
           url=https://policai-cache-trial-syd.launchpad-preview.workers.dev/run
           curl -sS --max-time 60 "$url?from=1&site=1" | tr '[' '\n' | sed 's/","/\n/g'
           echo
