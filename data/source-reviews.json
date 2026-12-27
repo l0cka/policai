@@ -1373,12 +1373,12 @@
   {
     "id": "source-review-6334ef14-79d6-4f33-a379-95e5ba0df50b",
     "sourceUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
-    "title": "Online Safety Amendment (Digital Duty of Care) Bill 2026",
+    "title": "Online Safety Amendment (Digital Duty of Care) Act 2026",
     "entryKind": "policy",
     "targetPolicyId": "federal-online-safety-amendment-digital-duty-of-care-bill-2026",
     "targetPolicyBaseRevisionHash": "2c8d13365dc8f27ff8859496b741394b38a221f2e764460114c27894f79abb29",
     "targetPolicyPreviousSourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2026-12-27T05:08:51.807Z",
     "createdBy": "local-mcp-admin",
     "notes": "Enactment: the Federal Register records the Online Safety Amendment (Digital Duty of Care) Act 2026 as Act No. 117 of 2026 (C2026A00117), assented to 2 December 2026. This review moves the record's source from the APH bill home page to the as-made Act text (as for the Privacy and Deepfake Acts), adds the committee report (20 Nov 2026) and Senate passage (25 Nov 2026) stages read by the follow watch, Royal Assent, and partial commencement on 3 December 2026 (Schedules 1 and 4), and sets 2 December 2027 for Schedules 2 and 3 (s 2 table). Prepared by Claude (agent) for Daniel Alkurdi. Re-read and re-captured on 27 December 2026 because the 3 December capture had passed the 7-day limit; the proposed record is unchanged.",
@@ -1416,6 +1416,13 @@
         "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 117 of 2026 (C2026A00117), rendered with the Policai collector identity, including the document frame. Re-staged by Claude (agent) for Daniel Alkurdi because the 3 December 2026 capture had expired.",
         "pageContentHash": "4fe55d84320029fcaa79a1963ce4b194ee6a517b1938b7316a6e7fe1830f4408",
         "characterCount": 133890
+      },
+      "reviewedDate": {
+        "date": "2026-12-03",
+        "precision": "day",
+        "reviewedAt": "2026-12-27T05:38:34.356Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The captured as-made text records that Act No. 117 of 2026 was assented to on 2 December 2026. Its s 2 commencement table starts Schedule 1 and Schedule 4 the day after Royal Assent (3 December 2026) and Schedules 2 and 3 on 2 December 2027."
       }
     },
     "proposedRecord": {
@@ -1433,7 +1440,28 @@
           "precision": "day",
           "source": {
             "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
-            "title": "Act as made (C2026A00117)"
+            "finalUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+            "title": "Online Safety Amendment (Digital Duty of Care) Act 2026 - Federal Register of Legislation",
+            "retrievedAt": "2026-12-27T05:08:26.982Z",
+            "contentType": "text/html",
+            "contentHash": "f5e01d5d15969d97b67c606e3e9c15c41ecec9236795ac52c3bd15b0e455b5fe",
+            "linkedDocuments": [],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2026-12-27T05:08:26.982Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 117 of 2026 (C2026A00117), rendered with the Policai collector identity, including the document frame. Re-staged by Claude (agent) for Daniel Alkurdi because the 3 December 2026 capture had expired.",
+              "pageContentHash": "4fe55d84320029fcaa79a1963ce4b194ee6a517b1938b7316a6e7fe1830f4408",
+              "characterCount": 133890
+            },
+            "reviewedDate": {
+              "date": "2026-12-02",
+              "precision": "day",
+              "reviewedAt": "2026-12-27T05:08:51.856Z",
+              "reviewedBy": "Claude (agent)",
+              "notes": "The captured as-made text records \"[Assented to 2 December 2026]\" for Act No. 117 of 2026."
+            }
           }
         },
         {
@@ -1443,7 +1471,28 @@
           "primary": true,
           "source": {
             "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
-            "title": "Act as made (C2026A00117)"
+            "finalUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+            "title": "Online Safety Amendment (Digital Duty of Care) Act 2026 - Federal Register of Legislation",
+            "retrievedAt": "2026-12-27T05:08:26.982Z",
+            "contentType": "text/html",
+            "contentHash": "f5e01d5d15969d97b67c606e3e9c15c41ecec9236795ac52c3bd15b0e455b5fe",
+            "linkedDocuments": [],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2026-12-27T05:08:26.982Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 117 of 2026 (C2026A00117), rendered with the Policai collector identity, including the document frame. Re-staged by Claude (agent) for Daniel Alkurdi because the 3 December 2026 capture had expired.",
+              "pageContentHash": "4fe55d84320029fcaa79a1963ce4b194ee6a517b1938b7316a6e7fe1830f4408",
+              "characterCount": 133890
+            },
+            "reviewedDate": {
+              "date": "2026-12-03",
+              "precision": "day",
+              "reviewedAt": "2026-12-27T05:38:34.356Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The captured as-made text records that Act No. 117 of 2026 was assented to on 2 December 2026. Its s 2 commencement table starts Schedule 1 and Schedule 4 the day after Royal Assent (3 December 2026) and Schedules 2 and 3 on 2 December 2027."
+            }
           }
         },
         {
@@ -1452,7 +1501,28 @@
           "precision": "day",
           "source": {
             "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
-            "title": "Act as made (C2026A00117)"
+            "finalUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+            "title": "Online Safety Amendment (Digital Duty of Care) Act 2026 - Federal Register of Legislation",
+            "retrievedAt": "2026-12-27T05:08:26.982Z",
+            "contentType": "text/html",
+            "contentHash": "f5e01d5d15969d97b67c606e3e9c15c41ecec9236795ac52c3bd15b0e455b5fe",
+            "linkedDocuments": [],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2026-12-27T05:08:26.982Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 117 of 2026 (C2026A00117), rendered with the Policai collector identity, including the document frame. Re-staged by Claude (agent) for Daniel Alkurdi because the 3 December 2026 capture had expired.",
+              "pageContentHash": "4fe55d84320029fcaa79a1963ce4b194ee6a517b1938b7316a6e7fe1830f4408",
+              "characterCount": 133890
+            },
+            "reviewedDate": {
+              "date": "2027-12-02",
+              "precision": "day",
+              "reviewedAt": "2026-12-27T05:08:51.856Z",
+              "reviewedBy": "Claude (agent)",
+              "notes": "The captured s 2 commencement table (item 3) starts Schedules 2 and 3 the day after the end of the 12 months beginning on the day of Royal Assent, with Column 3 reading 2 December 2027."
+            }
           }
         }
       ],
@@ -1581,9 +1651,43 @@
             }
           }
         ]
+      },
+      "updatedAt": "2026-12-27T05:38:34.356Z",
+      "lastReviewedAt": "2026-12-27T05:38:34.356Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+          "finalUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+          "title": "Online Safety Amendment (Digital Duty of Care) Act 2026 - Federal Register of Legislation",
+          "retrievedAt": "2026-12-27T05:08:26.982Z",
+          "contentType": "text/html",
+          "contentHash": "f5e01d5d15969d97b67c606e3e9c15c41ecec9236795ac52c3bd15b0e455b5fe",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2026-12-27T05:08:26.982Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 117 of 2026 (C2026A00117), rendered with the Policai collector identity, including the document frame. Re-staged by Claude (agent) for Daniel Alkurdi because the 3 December 2026 capture had expired.",
+            "pageContentHash": "4fe55d84320029fcaa79a1963ce4b194ee6a517b1938b7316a6e7fe1830f4408",
+            "characterCount": 133890
+          },
+          "reviewedDate": {
+            "date": "2026-12-03",
+            "precision": "day",
+            "reviewedAt": "2026-12-27T05:38:34.356Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The captured as-made text records that Act No. 117 of 2026 was assented to on 2 December 2026. Its s 2 commencement table starts Schedule 1 and Schedule 4 the day after Royal Assent (3 December 2026) and Schedules 2 and 3 on 2 December 2027."
+          }
+        },
+        "checkedAt": "2026-12-27T05:38:34.356Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (proposal 8171 022b 03e2 f308). Proposed by Claude (agent), at the request of Daniel Alkurdi. Royal Assent 2 December 2026 (Act No. 117 of 2026, C2026A00117), re-read on 27 December 2026 from the as-made text on the Federal Register. Committee report (20 Nov 2026) and Senate passage (25 Nov 2026) are the stages the APH follow watch read on 7 Dec 2026 (withdrawn review source-review-follow-...-faf29aaf6adea404); APH is not reachable from the cloud, so they are carried over, not re-read. Commencement from s 2: Schedules 1 and 4 on 3 December 2026, Schedules 2 and 3 on 2 December 2027. Penalties from ss 26C and 27B(1)."
       }
     },
-    "updatedAt": "2026-12-27T05:08:51.871Z",
+    "updatedAt": "2026-12-27T05:38:34.515Z",
     "proposal": {
       "proposedBy": "Claude (agent), at the request of Daniel Alkurdi",
       "proposedRecord": {
@@ -1821,7 +1925,28 @@
       },
       "notes": "Royal Assent 2 December 2026 (Act No. 117 of 2026, C2026A00117), re-read on 27 December 2026 from the as-made text on the Federal Register. Committee report (20 Nov 2026) and Senate passage (25 Nov 2026) are the stages the APH follow watch read on 7 Dec 2026 (withdrawn review source-review-follow-...-faf29aaf6adea404); APH is not reachable from the cloud, so they are carried over, not re-read. Commencement from s 2: Schedules 1 and 4 on 3 December 2026, Schedules 2 and 3 on 2 December 2027. Penalties from ss 26C and 27B(1).",
       "proposedAt": "2026-12-27T05:08:51.871Z"
-    }
+    },
+    "targetPolicyRevisionHash": "2c8d13365dc8f27ff8859496b741394b38a221f2e764460114c27894f79abb29",
+    "reviewedAt": "2026-12-27T05:38:34.356Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (proposal 8171 022b 03e2 f308). Proposed by Claude (agent), at the request of Daniel Alkurdi. Royal Assent 2 December 2026 (Act No. 117 of 2026, C2026A00117), re-read on 27 December 2026 from the as-made text on the Federal Register. Committee report (20 Nov 2026) and Senate passage (25 Nov 2026) are the stages the APH follow watch read on 7 Dec 2026 (withdrawn review source-review-follow-...-faf29aaf6adea404); APH is not reachable from the cloud, so they are carried over, not re-read. Commencement from s 2: Schedules 1 and 4 on 3 December 2026, Schedules 2 and 3 on 2 December 2027. Penalties from ss 26C and 27B(1).",
+    "decision": {
+      "proposalHash": "8171022b03e2f30842d37a41ff67067d2a849be7b2b0a11ad0db816a9dbd030a",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2026-12-27T05:38:01.748Z",
+      "approval": {
+        "subject": "source-review:source-review-6334ef14-79d6-4f33-a379-95e5ba0df50b:8171022b03e2f30842d37a41ff67067d2a849be7b2b0a11ad0db816a9dbd030a",
+        "receivedAt": "2026-12-27T05:38:01.748Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiLWxDOUZwRWRzUDcweUZ5U2haMUdELVhWRl9VSnhES1Zvak5KT0pWbE9kMCIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIGxXxciETosi74n9OfkZta_OXo_CVbeQRPbiF60qfVuTAiEAu-3rFdoW7kXAs9uokxskxychSrsX-cIJb0n0PsrXAhQ",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      }
+    },
+    "publishedAt": "2026-12-27T05:38:34.498Z"
   },
   {
     "id": "source-review-c278eb69-c2c9-4488-bce4-c3d926b08d53",

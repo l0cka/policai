@@ -1143,8 +1143,10 @@ export function validateSourceReviews(
           errors.push(`${label}: invalid target policy source replacement`);
         }
       } else if (!sourceUrlsEqual(targetPolicy.sourceUrl, review.sourceUrl)) {
+        // Published and withdrawn reviews of the old page stay as history once
+        // a published replacement moves the record's source.
         const supersededByPublishedSourceReplacement =
-          review.status === 'published' &&
+          (review.status === 'published' || review.status === 'rejected') &&
           reviews.some(
             (candidate) =>
               candidate.id !== review.id &&

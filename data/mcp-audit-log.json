@@ -1,5 +1,12 @@
 [
   {
+    "id": "mcp-audit-60260447-6ee5-466e-873e-5776807a184c",
+    "createdAt": "2026-12-27T05:38:34.571Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-45cbdfa6-174c-452b-8d7b-aedfbb9f4bbb",
     "createdAt": "2026-12-27T05:08:51.898Z",
     "actor": "local-mcp-admin",
@@ -3673,13 +3680,6 @@
     "createdAt": "2026-07-20T12:50:42.435Z",
     "actor": "local-mcp-admin",
     "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-825e7669-b8fe-47b4-8f73-3143ed08f19e",
-    "createdAt": "2026-07-20T12:50:39.383Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
     "status": "success"
   }
 ]
