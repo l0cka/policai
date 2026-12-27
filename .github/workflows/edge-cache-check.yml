@@ -1,0 +1,79 @@
+name: Edge cache check
+
+# Measures whether slow first loads on policai.org come from Cloudflare's edge
+# cache. Loads each page four times from a GitHub-hosted runner and records
+# cf-cache-status with the time to first byte: a first visit, two repeats
+# straight after, and one more ten minutes later to see whether the copy stays.
+# It only reads public pages. Runners are mostly in the US, so compare misses
+# with hits rather than reading the times as what an Australian reader sees.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/edge-cache-check.yml
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  measure:
+    name: edge cache check
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Load each page cold, warm and ten minutes later
+        env:
+          SITE: https://policai.org
+        run: |
+          set -euo pipefail
+          agent='policai-edge-cache-check'
+
+          # The slowest pages on the dashboard, then an even sample of the sitemap.
+          curl -fsS -A "$agent" "$SITE/sitemap.xml" \
+            | grep -o '<loc>[^<]*</loc>' | sed "s/<[^>]*>//g; s#^$SITE##" | sed '/^$/d' > sitemap.txt
+          step=$(( $(wc -l < sitemap.txt) / 27 + 1 ))
+          {
+            echo /policies/nsw-supreme-court-sc-gen-23
+            echo /policies/australian-framework-generative-ai-in-schools
+            echo /courts
+            awk -v n="$step" 'NR % n == 0' sitemap.txt
+          } | awk '!seen[$0]++' > pages.txt
+
+          # wait_ms is the time from the end of the TLS handshake to the first
+          # byte, so it leaves out the network setup a new visitor also pays.
+          echo 'round,path,status,cache,age,colo,wait_ms,ttfb_ms,total_ms,bytes' > results.csv
+          load() {
+            local round=$1 path=$2 times cache age colo
+            times=$(curl -sS -o /dev/null -D headers.txt -A "$agent" --compressed --max-time 30 \
+              -w '%{http_code} %{time_appconnect} %{time_starttransfer} %{time_total} %{size_download}' "$SITE$path") || true
+            header() { tr -d '\r' < headers.txt | awk -F': ' -v h="$1" 'tolower($1) == h { print $2 }' | tail -1; }
+            cache=$(header cf-cache-status); age=$(header age); colo=$(header cf-ray); colo=${colo##*-}
+            awk -v r="$round" -v p="$path" -v c="${cache:-none}" -v a="${age:-}" -v o="$colo" '{
+              printf "%s,%s,%s,%s,%s,%s,%.0f,%.0f,%.0f,%s\n", r, p, $1, c, a, o, ($3-$2)*1000, $3*1000, $4*1000, $5
+            }' <<< "$times" >> results.csv
+          }
+
+          while read -r page; do
+            for round in first repeat1 repeat2; do load "$round" "$page"; done
+          done < pages.txt
+          sleep 600
+          while read -r page; do load later "$page"; done < pages.txt
+
+          # Median and slowest wait for each round and cache status.
+          {
+            echo 'round,cache,loads,median_wait_ms,max_wait_ms'
+            tail -n +2 results.csv | sort -t, -k1,1 -k4,4 -k7,7n | awk -F, '
+              function flush() { if (n) printf "%s,%d,%d,%d\n", key, n, (v[int((n+1)/2)] + v[int(n/2)+1]) / 2, v[n] }
+              { k = $1 "," $4; if (k != key) { flush(); key = k; n = 0 } v[++n] = $7 }
+              END { flush() }'
+          } > summary.csv
+
+          cat summary.csv results.csv
+          table() { awk -F, 'NR == 1 { print "|" $0 "|"; h = $0; gsub(/[^,]+/, "---", h); print "|" h "|"; next } { print "|" $0 "|" }' "$1" | tr ',' '|'; }
+          { echo '## Summary'; table summary.csv; echo; echo '## Every load'; table results.csv; } >> "$GITHUB_STEP_SUMMARY"
