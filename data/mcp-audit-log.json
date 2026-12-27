@@ -1,5 +1,20 @@
 [
   {
+    "id": "mcp-audit-45cbdfa6-174c-452b-8d7b-aedfbb9f4bbb",
+    "createdAt": "2026-12-27T05:08:51.898Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-a8e9e109-9d4c-4d42-ad9c-a25140e2f93e",
+    "createdAt": "2026-12-27T05:08:51.854Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.gov.au/C2026A00117/asmade/text",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-ebff7812-5548-4c34-b95d-bbe484c152a2",
     "createdAt": "2026-12-16T00:22:19.216Z",
     "actor": "local-mcp-admin",
@@ -3666,22 +3681,5 @@
     "actor": "local-mcp-admin",
     "toolName": "approve_staged_source",
     "status": "success"
-  },
-  {
-    "id": "mcp-audit-25389e60-cb13-4983-a577-212952bde6b7",
-    "createdAt": "2026-07-20T12:50:35.909Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.apsc.gov.au/working-aps/hr-practitioners/recruitment-aps/ai-recruitment",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-ab735cef-1f8c-4cc7-8a00-272f0c959807",
-    "createdAt": "2026-07-20T12:50:02.430Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.act.gov.au/open/act-government-artificial-intelligence-policy",
-    "status": "error",
-    "errorSummary": "The source changed since the collector staged this ordered review; run collection again to create the next source transition"
   }
 ]
