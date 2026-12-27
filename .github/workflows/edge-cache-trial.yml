@@ -1,0 +1,56 @@
+name: Edge cache trial (temporary)
+
+# Temporary: compares two throwaway Workers, one with Workers Cache on, and is
+# removed before this PR merges. "seed" loads every page once from one place;
+# each probe then loads its own four pages from wherever its runner is.
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/edge-cache-trial.yml
+
+permissions: {}
+
+jobs:
+  seed:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - &load
+        name: Load pages
+        shell: bash
+        env:
+          FROM: ${{ matrix.from || 1 }}
+          TO: ${{ matrix.to || 20 }}
+        run: |
+          for page in $(seq "$FROM" "$TO"); do
+            for round in first repeat1 repeat2; do
+              for mode in off on; do
+                t=$(curl -sS -o /dev/null -D h.txt --compressed --max-time 30 -A policai-edge-cache-check \
+                  -w '%{http_code} %{time_appconnect} %{time_starttransfer} %{size_download}' \
+                  "https://policai-cache-trial-$mode.launchpad-preview.workers.dev/p$page")
+                h() { tr -d '\r' < h.txt | awk -F': ' -v k="$1" 'tolower($1)==k{print $2}' | tail -1; }
+                ray=$(h cf-ray)
+                echo "$t" | awk -v m="$mode" -v r="$round" -v p="$page" -v c="$(h cf-cache-status)" -v a="$(h age)" -v o="${ray##*-}" \
+                  '{printf "ROW,%s,%s,p%s,%s,%s,%s,%s,%.0f,%s\n",m,r,p,$1,c,a,o,($3-$2)*1000,$4}'
+              done
+            done
+          done
+          cat h.txt
+  probe:
+    needs: seed
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, from: 1, to: 4 }
+          - { os: ubuntu-24.04-arm, from: 5, to: 8 }
+          - { os: macos-latest, from: 9, to: 12 }
+          - { os: windows-latest, from: 13, to: 16 }
+          - { os: ubuntu-latest, from: 17, to: 20 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - *load
