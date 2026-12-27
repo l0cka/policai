@@ -818,7 +818,7 @@ describe('validateSourceReviews', () => {
     );
   });
 
-  it('retains a published historical review after a later review migrates the canonical source', () => {
+  it('retains published and withdrawn historical reviews after a later review migrates the canonical source', () => {
     const previousSourceUrl = 'https://example.gov.au/policy-v1';
     const replacementSourceUrl = 'https://example.gov.au/policy-v2';
     const previousPolicy = buildPolicy({
@@ -861,6 +861,22 @@ describe('validateSourceReviews', () => {
         },
         {
           ...common,
+          id: 'source-review-withdrawn-original-source',
+          status: 'rejected',
+          sourceUrl: previousSourceUrl,
+          sourceEvidence: { url: previousSourceUrl },
+          proposedRecord: previousPolicy,
+        },
+        {
+          ...common,
+          id: 'source-review-pending-original-source',
+          status: 'pending_review',
+          sourceUrl: previousSourceUrl,
+          sourceEvidence: { url: previousSourceUrl },
+          proposedRecord: previousPolicy,
+        },
+        {
+          ...common,
           id: 'source-review-published-source-migration',
           sourceUrl: replacementSourceUrl,
           targetPolicyPreviousSourceUrl: previousSourceUrl,
@@ -873,6 +889,12 @@ describe('validateSourceReviews', () => {
 
     expect(report.errors).not.toContain(
       'source-review-published-original-source: sourceUrl does not match the target policy source',
+    );
+    expect(report.errors).not.toContain(
+      'source-review-withdrawn-original-source: sourceUrl does not match the target policy source',
+    );
+    expect(report.errors).toContain(
+      'source-review-pending-original-source: sourceUrl does not match the target policy source',
     );
   });
 
