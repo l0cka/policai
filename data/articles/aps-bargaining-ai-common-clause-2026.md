@@ -15,17 +15,16 @@ sources:
   - https://www.digital.gov.au/sites/default/files/documents/2026-10/Policy%20for%20the%20responsible%20use%20of%20AI%20in%20government%202_1_1.pdf
 image:
   src: "/images/articles/aps-bargaining-ai-common-clause-2026/lead.jpg"
-  alt: "The entrance area of the Office of National Intelligence in Barton, Canberra: a black sign on a concrete wall, security cameras on poles above a paved plaza, and a woman walking away from the camera."
+  alt: "A blurred hand typing on a black keyboard, with a black computer mouse in focus on a grey office desk."
   width: 2048
-  height: 1618
-  title: "Office of National Intelligence entrance, Barton, ACT, January 2024"
-  creator: "MatthewDalhousie"
-  creatorUrl: "https://commons.wikimedia.org/wiki/User:MatthewDalhousie"
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Office_of_National_Intelligence_entrance,_Barton,_ACT,_January_2024.jpg"
+  height: 1357
+  title: "hands-desk-office-working"
+  creator: "www.Pixel.la Free Stock Photos"
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Hands-desk-office-working_(24326654535).jpg"
   licence: "CC0-1.0"
   licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
   modifications: "resized"
-  licenceCheckedAt: "2026-12-18"
+  licenceCheckedAt: "2026-12-03"
 ---
 
 On 17 December 2026 the Australian Public Service Commission (APSC) issued version 1 of its Provisional Statement of Common Conditions for the current round of APS enterprise bargaining ([Provisional Statement](https://www.apsc.gov.au/sites/default/files/2026-12/Provisional%20APS%20Bargaining%20Statement%20of%20Common%20Conditions.pdf)).
