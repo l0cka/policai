@@ -64,6 +64,24 @@ are in `wrangler.jsonc`; `scheduled` in `worker.mjs` POSTs the Workers Builds
 deploy hook "Daily rebuild (Sydney midnight)", whose URL is the Worker secret
 `DEPLOY_HOOK_URL`.
 
+### Keeping pages cached in Sydney
+
+Cloudflare caches the static pages separately in each location, and a page
+nobody there has opened lately, or since the last deploy, is not in it. The
+first reader in Sydney then waited 206 to 276 ms for the server instead of
+about 10 ms (measured 27 Dec 2026). Workers Cache did not help in the same
+test, and zone Cache Rules do not cover what a Worker serves.
+
+The Worker `policai-edge-warmer` (`ops/edge-warmer/`) loads every page in the
+sitemap from Sydney every 15 minutes. It has no route or workers.dev URL. Each
+run logs its hits, misses and locations to Workers Logs, and fails if a page
+does. A deploy can still leave pages uncached until the next run.
+
+Its Workers Builds project deploys `ops/edge-warmer` on pushes to `main` that
+change that folder. To stop it, delete the Worker; the site does not depend on
+it. `.github/workflows/edge-cache-check.yml` measures hits and misses from a
+GitHub-hosted runner, which is usually in the US.
+
 Signal reads `POLICAI_SIGNAL_TOKEN` and `POLICAI_SIGNAL_GITHUB_TOKEN` from
 Worker secrets, set with `wrangler secret put` or in the dashboard.
 

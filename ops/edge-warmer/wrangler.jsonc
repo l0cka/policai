@@ -1,0 +1,17 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "policai-edge-warmer",
+	"main": "worker.mjs",
+	"compatibility_date": "2026-10-01",
+	// Without this flag a fetch of policai.org could skip the public front door,
+	// and so the cache this Worker exists to fill.
+	"compatibility_flags": ["global_fetch_strictly_public"],
+	// Runs fetch() in the Cloudflare location nearest AWS Sydney.
+	"placement": { "region": "aws:ap-southeast-2" },
+	"services": [{ "binding": "SELF", "service": "policai-edge-warmer" }],
+	// Often enough that a deploy, which starts every page cold, is covered soon.
+	"triggers": { "crons": ["*/15 * * * *"] },
+	"observability": { "enabled": true },
+	"workers_dev": false,
+	"preview_urls": false
+}
