@@ -116,7 +116,8 @@
         "publishedAtPrecision": "day"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "News item about guidance that is already a register record; refreshing that record to the updated version is a separate decision for the editor. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "dev-industry-esafety-report-shows-gaps-persist-in-ho-klyxu8",
@@ -149,7 +150,8 @@
         "publishedAtPrecision": "day"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Media release about a report in which AI is only one part; not an AI instrument. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "dev-statement-of-expectations-to-guide-responsible-d-jutvae",
@@ -222,7 +224,8 @@
         "title": "Circulars to Practitioners - Supreme Court of Tasmania"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Index page of practitioner circulars; circular 14 is already a register record. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "dev-new-ai-transparency-rule-gives-australians-great-va9ax9",
@@ -255,7 +258,8 @@
         "publishedAtPrecision": "day"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Redrafted as a timeline event for 10 December 2026, because the Act and the OAIC guidance already have register records."
   },
   {
     "id": "dev-ai-smoke-detection-cameras-focus-on-south-west-b-2ruk55",
@@ -424,7 +428,7 @@
     },
     "status": "dismissed",
     "relatedPolicyId": "asd-open-weight-ai-opportunities-risks-2026",
-    "dismissalReason": "ACSC news announcement for two open-weight AI publications already verified and tracked in the register (asd-open-weight-ai-opportunities-risks-2026 and asd-open-weight-ai-secure-operation-2026), with no newer substantive change."
+    "dismissalReason": "News item; both papers it announces are already register records. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "dev-australia-singapore-cooperation-on-artificial-in-s05ma2",
@@ -683,7 +687,7 @@
       }
     },
     "status": "dismissed",
-    "dismissalReason": "Generic ACT Supreme Court practice directions index page containing unrelated non-AI practice directions, not a discrete AI policy development."
+    "dismissalReason": "Index page, not an instrument; its saved text does not mention AI. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "dev-latest-news-ylua6y",
@@ -911,7 +915,7 @@
       }
     },
     "status": "dismissed",
-    "dismissalReason": "Duplicate detection of the generic Queensland Courts newsroom index page (same URL as dev-latest-news-ylua6y) listing unrelated non-AI court news."
+    "dismissalReason": "News index page, not an instrument; its saved text does not mention AI. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "dev-administrative-guideline-for-the-safe-and-respon-gmhnpg",
