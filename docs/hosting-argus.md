@@ -109,13 +109,48 @@ pushes to `main`. Its routes for `a2j.policai.org/*`
 and `probono.policai.org/*` are in `apps/probono/dashboard/wrangler.jsonc`;
 `middleware.ts` redirects the old probono name.
 
-The Worker reads a Neon copy of the Pro Bono database through Hyperdrive. The
-Postgres on Argus stays the database of record: ingest, enrichment, deadline
-checks and backups write there, and the guarded `cli.py worker neon-sync`
-(`probono-neon-sync.timer`, hourly at :45) replaces the Neon copy when the
-data changed. The site can lag Argus by up to an hour. There is no rollback
-to Argus: the dashboard container there is retired, and the host dispatcher
-no longer builds it.
+The Worker reads the Pro Bono database on Neon through Hyperdrive. There is no
+rollback to Argus: the dashboard container there is retired, and the host
+dispatcher no longer builds it.
+
+### a2j-pipeline
+
+The Worker `a2j-pipeline` (`apps/probono/worker/wrangler.jsonc`, entry
+`src/cloud/worker.ts`) writes that database. It has no public address and runs
+on cron, in UTC:
+
+| Cron | Job |
+| --- | --- |
+| `0 20 * * *` | Ingest: read every active source (6 am Sydney, 7 am in daylight saving) |
+| `20 */4 * * *` | Enrich: classify up to 40 new items with Inkling 2 Small on Workers AI |
+| `45 20 * * *` | Verify: check stored deadlines against their pages, no model |
+| `5 21 * * *` | Back up: every table as gzipped JSON in the R2 bucket `a2j-backups`, kept 35 days |
+
+Each run logs one JSON line, and a failed run shows as a failed cron event in
+the Cloudflare dashboard. `https://a2j.policai.org/api/status` shows each
+source's health.
+
+Listing and article pages are read with a plain request first. If the site
+refuses it, the read ends there. Otherwise Browser Run renders the page, since
+many of these sites build it in the browser. Every request carries
+`Policai/1.0 (+policai.org)`.
+
+Its Workers Builds project deploys on pushes to `main` that change
+`apps/probono/worker/` or `apps/probono/RUNBOOK.md`, the enrichment prompt.
+
+**The live tables are in the schema `a2j`, not `public`.** The retired
+`probono-neon-sync.timer` on Argus drops and rebuilds `public`, which would
+delete the Worker's writes. The Worker's first run renames `public` to `a2j`,
+creates an empty `public`, and sets the database role's `search_path` to
+`a2j, public`, so unqualified queries from both Workers reach the live tables
+(`src/cloud/schema.ts`). Apply schema changes and `db/migrations/` files in the
+Neon SQL editor; unqualified names resolve the same way there.
+
+To go back to Argus, delete the Worker's cron triggers, then run
+`DROP SCHEMA public CASCADE; ALTER SCHEMA a2j RENAME TO public;` and
+`ALTER ROLE neondb_owner IN DATABASE neondb RESET search_path;` in Neon. The
+next Argus sync then replaces the data with the Argus copy, so anything the
+Worker wrote is lost unless it is copied back first.
 
 ## audit.policai.org on Workers
 

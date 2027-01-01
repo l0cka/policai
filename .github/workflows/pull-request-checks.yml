@@ -216,6 +216,9 @@ jobs:
       - name: Typecheck worker
         if: ${{ env.AFFECTED == 'true' }}
         run: npm run typecheck
+      - name: Bundle the a2j-pipeline Worker
+        if: ${{ env.AFFECTED == 'true' }}
+        run: npx --yes wrangler@4.171.0 deploy --dry-run
       - name: Initialize disposable test database
         if: ${{ env.AFFECTED == 'true' }}
         env:

@@ -19,10 +19,7 @@
  */
 
 import { scrapeViaFirecrawl } from './firecrawl-client.js';
-import { publicFetch, readCapped } from './public-fetch.js';
-
-const UA =
-  'Mozilla/5.0 (compatible; ProBonoRadar/1.0; +https://a2j.policai.org) title-resolver';
+import { COLLECTOR_USER_AGENT, publicFetch, readCapped } from './public-fetch.js';
 
 // The head is all we need. Sites that put megabytes of inline script before
 // </head> are the reason this is a cap and not a whole-body read.
@@ -315,7 +312,7 @@ async function fetchPageTitleDirect(url: string): Promise<string | null> {
   try {
     const res = await publicFetch(url, {
       signal: controller.signal,
-      headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml' },
+      headers: { 'user-agent': COLLECTOR_USER_AGENT, accept: 'text/html,application/xhtml+xml' },
     });
     if (!res.ok) return null;
     const type = res.headers.get('content-type') ?? '';
