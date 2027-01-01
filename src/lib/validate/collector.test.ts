@@ -114,6 +114,20 @@ describe('validateWatchState seen', () => {
     ]);
   });
 
+  it('reports a malformed entry or candidate URL instead of throwing', () => {
+    expect(
+      validateWatchState(
+        stateWith({
+          [INDEX]: null as never,
+          [CANDIDATE]: seenEntry({ status: 'pending', candidate: candidate({ url: 'nope' }) }),
+        }),
+      ).errors,
+    ).toEqual([
+      `watchState:${INDEX}: must be an object`,
+      `watchState:${CANDIDATE}: invalid candidate URL`,
+    ]);
+  });
+
   it('accepts zero attempts', () => {
     expect(validateWatchState(stateWith({ [CANDIDATE]: seenEntry({ attempts: 0 }) })).errors).toEqual([]);
   });
@@ -395,6 +409,12 @@ describe('validateSourceMonitoring', () => {
 
   it('accepts a complete review of a manual source', () => {
     expect(run([review()])).toEqual({ errors: [], warnings: [] });
+  });
+
+  it('reports a review that is not an object instead of throwing', () => {
+    expect(errorsOf([null as never])).toEqual([
+      'sourceMonitoring: manualReviews[0] must be an object',
+    ]);
   });
 
   it('reports a duplicate review once', () => {

@@ -1,5 +1,4 @@
 import {
-  COLLECTION_HEALTH_STATUSES,
   DATE_PRECISIONS,
   DEADLINE_DATE_TYPES,
   DEVELOPMENT_STATUSES,
@@ -9,9 +8,7 @@ import {
   POLICY_TYPES,
   SOURCE_REVIEW_ENTRY_KINDS,
   SOURCE_REVIEW_STATUSES,
-  SOURCE_RUN_STATUSES,
   TIMELINE_EVENT_TYPES,
-  type CollectionMeta,
   type Development,
   type Policy,
   type PolicyDate,
@@ -20,8 +17,6 @@ import {
   type TimelineEvent,
 } from '@/types';
 import { summaryRepeatsDescription } from '@/lib/policy-summary';
-import { isHostKey } from '@/lib/pipeline/host-gate';
-import { isFailureClass, publicFailureUrl } from '@/lib/pipeline/failure';
 import { followTargets } from '@/lib/legislation/follow';
 import { legislativeErrors } from '@/lib/legislation/model';
 import {
@@ -59,6 +54,7 @@ import {
 } from '@/lib/validate/verification';
 
 export type { ValidationReport } from '@/lib/validate/primitives';
+export { validateCollectionMeta } from '@/lib/validate/collection-meta';
 export { validateCourtAnswers } from '@/lib/validate/court-answers';
 export { validateCourtRequirements } from '@/lib/validate/court-requirements';
 export {
@@ -823,154 +819,6 @@ export function validateDevelopments(
     warnings.push(...verificationReport.warnings);
   });
 
-  return { errors, warnings };
-}
-
-export function validateCollectionMeta(meta: CollectionMeta): ValidationReport {
-  const errors: string[] = [];
-  const warnings: string[] = [];
-  const collector = meta.collector;
-
-  if (meta.lastCollectedAt && !isTimestampString(meta.lastCollectedAt))
-    errors.push('meta: invalid lastCollectedAt');
-  if (meta.lastHealthyAt && !isTimestampString(meta.lastHealthyAt))
-    errors.push('meta: invalid lastHealthyAt');
-  if (meta.lastUsableAt && !isTimestampString(meta.lastUsableAt))
-    errors.push('meta: invalid lastUsableAt');
-  if (meta.lastReviewedAt && !isTimestampString(meta.lastReviewedAt))
-    errors.push('meta: invalid lastReviewedAt');
-  const runOrder = [
-    ['lastHealthyAt', meta.lastHealthyAt],
-    ['lastUsableAt', meta.lastUsableAt],
-    ['lastCollectedAt', meta.lastCollectedAt],
-  ] as const;
-  runOrder.forEach(([earlierName, earlier], index) => {
-    for (const [laterName, later] of runOrder.slice(index + 1)) {
-      if (
-        isTimestampString(earlier) &&
-        isTimestampString(later) &&
-        Date.parse(earlier) > Date.parse(later)
-      )
-        errors.push(`meta: ${earlierName} is after ${laterName}`);
-    }
-  });
-  if (!isOneOf(COLLECTION_HEALTH_STATUSES, collector.health))
-    errors.push('meta: invalid collector health');
-  if (
-    typeof collector.successRate !== 'number' ||
-    collector.successRate < 0 ||
-    collector.successRate > 1
-  ) {
-    errors.push('meta: collector successRate must be between 0 and 1');
-  }
-  for (const field of ['automaticSourceCount', 'manualSourceCount'] as const) {
-    if (!Number.isInteger(collector[field]) || collector[field] < 0) {
-      errors.push(`meta: collector ${field} must be a non-negative integer`);
-    }
-  }
-  if (
-    collector.robotsUnverified !== undefined &&
-    !(
-      Array.isArray(collector.robotsUnverified) &&
-      collector.robotsUnverified.every((host) => typeof host === 'string' && isHostKey(host))
-    )
-  )
-    errors.push('meta: invalid collector robotsUnverified');
-
-  const coverageResults = collector.sourceResults.filter(
-    (result) => result.coverageEligible !== false,
-  );
-  const successCount = coverageResults.filter(
-    (result) => result.status === 'success',
-  ).length;
-  const failureCount = coverageResults.filter(
-    (result) => result.status === 'error',
-  ).length;
-  const skippedCount = collector.sourceResults.filter(
-    (result) => result.status === 'skipped',
-  ).length;
-  if (collector.dueSourceCount !== successCount + failureCount)
-    errors.push('meta: dueSourceCount does not match source results');
-  if (collector.successfulSourceCount !== successCount)
-    errors.push('meta: successfulSourceCount does not match source results');
-  if (collector.failedSourceCount !== failureCount)
-    errors.push('meta: failedSourceCount does not match source results');
-  if (collector.skippedSourceCount !== skippedCount)
-    errors.push('meta: skippedSourceCount does not match source results');
-
-  collector.sourceResults.forEach((result, index) => {
-    const label = `meta:sourceResults[${index}]`;
-    if (!isNonEmptyString(result.sourceId))
-      errors.push(`${label}: missing sourceId`);
-    if (!isOneOf(SOURCE_RUN_STATUSES, result.status))
-      errors.push(`${label}: invalid status`);
-    if (
-      result.coverageEligible !== undefined &&
-      typeof result.coverageEligible !== 'boolean'
-    ) {
-      errors.push(`${label}: invalid coverageEligible`);
-    }
-    if (!isTimestampString(result.checkedAt))
-      errors.push(`${label}: invalid checkedAt`);
-    if (!Number.isFinite(result.durationMs) || result.durationMs < 0)
-      errors.push(`${label}: invalid durationMs`);
-    if (
-      result.itemCount !== null &&
-      (!Number.isInteger(result.itemCount) || result.itemCount < 0)
-    ) {
-      errors.push(`${label}: invalid itemCount`);
-    }
-    if (!Number.isInteger(result.candidateCount) || result.candidateCount < 0)
-      errors.push(`${label}: invalid candidateCount`);
-    if (
-      !Number.isInteger(result.newCandidateCount) ||
-      result.newCandidateCount < 0
-    )
-      errors.push(`${label}: invalid newCandidateCount`);
-    if (result.status === 'error' && !isNonEmptyString(result.error))
-      errors.push(`${label}: failed result requires an error`);
-    if (result.failureClass !== undefined && !isFailureClass(result.failureClass))
-      errors.push(`${label}: invalid failureClass`);
-    if (
-      result.failedUrl !== undefined &&
-      !(isNonEmptyString(result.failedUrl) && publicFailureUrl(result.failedUrl) === result.failedUrl)
-    )
-      errors.push(`${label}: invalid failedUrl`);
-    if (
-      result.status !== 'error' &&
-      (result.failureClass !== undefined || result.failedUrl !== undefined)
-    )
-      errors.push(`${label}: failure fields require a failed result`);
-    else if ((result.failureClass === undefined) !== (result.failedUrl === undefined))
-      errors.push(`${label}: failureClass and failedUrl must appear together`);
-    if (result.skippedLinked !== undefined) {
-      if (!Array.isArray(result.skippedLinked) || result.skippedLinked.length === 0)
-        errors.push(`${label}: skippedLinked must be a non-empty array`);
-      else
-        result.skippedLinked.forEach((skipped, index) => {
-          if (
-            !isNonEmptyString(skipped?.url) ||
-            !skipped.url.startsWith('https://') ||
-            publicFailureUrl(skipped.url) !== skipped.url
-          )
-            errors.push(`${label}: skippedLinked[${index}] has an invalid url`);
-          if (skipped?.because === 'decided_block') {
-            if (!isNonEmptyString(skipped.decidedBy))
-              errors.push(`${label}: skippedLinked[${index}] requires decidedBy`);
-          } else if (
-            skipped?.because !== 'robots_disallowed' &&
-            skipped?.because !== 'no_document_bytes'
-          )
-            errors.push(`${label}: skippedLinked[${index}] has an invalid because`);
-        });
-    }
-  });
-
-  if (collector.health !== 'healthy') {
-    warnings.push(
-      `meta: latest collection health is ${collector.health} (${collector.successfulSourceCount}/${collector.dueSourceCount} due sources successful)`,
-    );
-  }
   return { errors, warnings };
 }
 
