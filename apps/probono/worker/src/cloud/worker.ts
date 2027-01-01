@@ -1,4 +1,6 @@
 import pg from 'pg';
+import redfern from '../../../db/migrations/2026-10-19-retire-redfern-legal-centre.sql';
+import clcnswMenu from '../../../db/migrations/2027-01-02-clcnsw-menu-pages.sql';
 import runbook from '../../../RUNBOOK.md';
 import schema from '../../enrichment-item.schema.json' with { type: 'json' };
 import { exitCode, ingestAll } from '../fetch-all.js';
@@ -6,12 +8,19 @@ import { replaceScraper } from '../lib/firecrawl-client.js';
 import { backup } from './backup.js';
 import type { Env } from './bindings.js';
 import { enrichPass } from './enrich.js';
+import { applyMigrations, type Migration } from './migrations.js';
 import { ensureSchema } from './schema.js';
 import { browserScraper } from './scrape.js';
 import { verifyPass } from './verify.js';
 
 /* A Worker may hold six connections open at once, the database's included. */
 const INGEST_CONCURRENCY = 4;
+
+// Add a new file from db/migrations/ here; the next run applies it.
+const MIGRATIONS: Migration[] = [
+  { name: '2026-10-19-retire-redfern-legal-centre', sql: redfern },
+  { name: '2027-01-02-clcnsw-menu-pages', sql: clcnswMenu },
+];
 
 type Report = { ok: boolean; [key: string]: unknown };
 type Job = (pool: pg.Pool, env: Env) => Promise<Report>;
@@ -68,6 +77,7 @@ const worker = {
     pool.on('error', (err) => console.warn(`[db] idle connection closed: ${err.message}`));
     try {
       await ensureSchema(pool);
+      await applyMigrations(pool, MIGRATIONS);
       const report = await JOBS[name](pool, env);
       console.log(JSON.stringify({ job: name, ...report }));
       return Response.json(report, { status: report.ok ? 200 : 500 });

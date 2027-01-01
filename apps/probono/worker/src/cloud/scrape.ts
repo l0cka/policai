@@ -87,7 +87,9 @@ export function browserScraper(browser: Browser, retryDelayMs = RETRY_DELAY_MS) 
     }
     return {
       markdown: options.formats.includes('markdown')
-        ? htmlToMarkdown(html, finalUrl, { mainOnly: options.onlyMainContent })
+        // Main content by default, as Firecrawl has it: a listing's menu links
+        // can match its item pattern.
+        ? htmlToMarkdown(html, finalUrl, { mainOnly: options.onlyMainContent ?? true })
         : undefined,
       rawHtml: options.formats.includes('rawHtml') ? html : undefined,
       metadata: { sourceURL: url, url: finalUrl },

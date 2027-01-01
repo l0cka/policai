@@ -54,8 +54,8 @@ go with this:
   through directly to `worker.mjs`, which strips the prefix.
 
 The routes for `policai.org/*` and `www.policai.org/*` are in
-`wrangler.jsonc`. The workers.dev URL is off, so the Signal write API
-answers only on policai.org. There is no rollback to Argus: the Policai server
+`wrangler.jsonc`. The workers.dev URL is off, so the approval write
+API answers only on policai.org. There is no rollback to Argus: the Policai server
 there is retired, and the host dispatcher no longer builds it.
 
 The Worker also rebuilds `main` every night at 00:05 Sydney time, so pages
@@ -82,18 +82,15 @@ change that folder. To stop it, delete the Worker; the site does not depend on
 it. `.github/workflows/edge-cache-check.yml` measures hits and misses from a
 GitHub-hosted runner, which is usually in the US.
 
-Signal reads `POLICAI_SIGNAL_TOKEN` and `POLICAI_SIGNAL_GITHUB_TOKEN` from
-Worker secrets, set with `wrangler secret put` or in the dashboard.
-
-`POLICAI_SIGNAL_GITHUB_TOKEN` is a fine-grained personal access token of the `l0cka-bot`
-account (so the maintainer can approve the PRs Signal opens), limited
-to `l0cka/policai`, with an expiry, and with only these repository
-permissions:
+`/api/approvals` reads the Worker secret `POLICAI_SIGNAL_GITHUB_TOKEN`, set with
+`wrangler secret put` or in the dashboard. The name is left over from the retired
+Signal API. It is a fine-grained personal access token of the `l0cka-bot`
+account, limited to `l0cka/policai`, with an expiry. It needs only these
+repository permissions:
 
 | Permission | Access | Used by |
 | --- | --- | --- |
-| Contents | Read and write | Signal reads `main` and commits to `signal/*` branches (`src/lib/signal-git-persist.ts`); `/api/approvals` appends to the `editor-approvals` branch (`src/lib/approval-mailbox.ts`) |
-| Pull requests | Read and write | Signal opens or finds the PR for its branch |
+| Contents | Read and write | `/api/approvals` appends to the `editor-approvals` branch (`src/lib/approval-mailbox.ts`) |
 | Metadata | Read | Required by GitHub for every fine-grained token |
 
 It needs no Actions, Workflows, Administration or Secrets access, and no
@@ -136,15 +133,20 @@ many of these sites build it in the browser. Every request carries
 `Policai/1.0 (+policai.org)`.
 
 Its Workers Builds project deploys on pushes to `main` that change
-`apps/probono/worker/` or `apps/probono/RUNBOOK.md`, the enrichment prompt.
+`apps/probono/worker/`, `apps/probono/db/migrations/` or
+`apps/probono/RUNBOOK.md`, the enrichment prompt.
 
 **The live tables are in the schema `a2j`, not `public`.** The retired
 `probono-neon-sync.timer` on Argus drops and rebuilds `public`, which would
 delete the Worker's writes. The Worker's first run renames `public` to `a2j`,
 creates an empty `public`, and sets the database role's `search_path` to
 `a2j, public`, so unqualified queries from both Workers reach the live tables
-(`src/cloud/schema.ts`). Apply schema changes and `db/migrations/` files in the
-Neon SQL editor; unqualified names resolve the same way there.
+(`src/cloud/schema.ts`).
+
+To change the live data or schema, add an idempotent file to
+`apps/probono/db/migrations/` and list it in `MIGRATIONS` in
+`src/cloud/worker.ts`. The next run applies it once and records it in the table
+`pipeline_migrations`.
 
 To go back to Argus, delete the Worker's cron triggers, then run
 `DROP SCHEMA public CASCADE; ALTER SCHEMA a2j RENAME TO public;` and

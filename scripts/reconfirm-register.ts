@@ -23,7 +23,6 @@ import { createRegisterAuditGate } from '../src/lib/register-audit';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const LEDGER_FILE = path.join(DATA_DIR, 'reconfirmations.json');
-const FRAMEWORK_FILE = path.join(DATA_DIR, 'dta-ai-policy-framework.json');
 
 type StoredRecord = ReviewableRecord & { sourceUrl?: string; url?: string; status?: string };
 
@@ -38,10 +37,7 @@ const STORES: Record<
   policy: {
     file: path.join(DATA_DIR, 'policies.json'),
     sourceUrl: (record) => record.sourceUrl!,
-    excludeIds: async () => {
-      const framework = await readJsonFile<{ relatedPolicyId?: string } | null>(FRAMEWORK_FILE, null);
-      return new Set(framework?.relatedPolicyId ? [framework.relatedPolicyId] : []);
-    },
+    excludeIds: async () => new Set(),
   },
   timeline: {
     file: path.join(DATA_DIR, 'timeline.json'),

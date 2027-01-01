@@ -73,6 +73,13 @@ describe('browserScraper', () => {
     expect(b.quickAction.mock.calls.map(([, o]) => o.userAgent)).toEqual(Array(2).fill('Policai/1.0 (+policai.org)'));
   });
 
+  it('leaves the site menu out of a listing', async () => {
+    page('');
+    const html = '<nav><a href="/news/about-our-centre">About our centre</a></nav><a href="/news/real-story">A real story</a>';
+    const { markdown } = await browserScraper(browser(rendered(html)), 0)(BASE, { formats: ['markdown'] });
+    expect(extractListingLinks(markdown!, BASE, '/news/.+').map((i) => i.title)).toEqual(['A real story']);
+  });
+
   it('falls back to the plain page when the browser fails twice', async () => {
     page('<p>plain</p>');
     const b = browser(new Response('{}', { status: 429 }), new Response('{}', { status: 429 }));
