@@ -4,6 +4,7 @@ import pg from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { backup } from '../src/cloud/backup.js';
 import { enrichPass } from '../src/cloud/enrich.js';
+import { applyMigrations } from '../src/cloud/migrations.js';
 import { ensureSchema } from '../src/cloud/schema.js';
 
 const describeWithDatabase = process.env.DATABASE_URL ? describe : describe.skip;
@@ -60,6 +61,28 @@ describeWithDatabase('cloud pipeline (integration)', () => {
     const { rows } = await pool.query(`INSERT INTO items (source_id, url, canonical_url, title, excerpt)
       VALUES (2, 'https://terms.test/1', 'https://terms.test/1', 'No excerpt', 'text') RETURNING id, excerpt`);
     expect(rows[0]).toEqual({ id: 2, excerpt: null });
+  });
+
+  it('applies a migration once and records nothing when it fails', async () => {
+    const count = { name: 'count', sql: `BEGIN; UPDATE sources SET item_link_pattern = coalesce(item_link_pattern, '') || 'x' WHERE id = 1; COMMIT;` };
+    const broken = { name: 'broken', sql: 'BEGIN; UPDATE nowhere SET x = 1; COMMIT;' };
+    expect(await applyMigrations(pool, [count])).toEqual(['count']);
+    await expect(applyMigrations(pool, [count, broken])).rejects.toThrow('nowhere');
+    const { rows } = await pool.query(`SELECT item_link_pattern, (SELECT array_agg(name) FROM pipeline_migrations) AS names FROM sources WHERE id = 1`);
+    expect(rows[0]).toEqual({ item_link_pattern: 'x', names: ['count'] });
+  });
+
+  it('the menu clean-up touches only that run of that source', async () => {
+    await pool.query(`INSERT INTO sources (name, url, fetch_method) VALUES ('CLCNSW', 'https://www.clcnsw.org.au/news', 'firecrawl')`);
+    await pool.query(`INSERT INTO items (source_id, url, canonical_url, title, opportunity, created_at)
+      SELECT id, 'https://c.test/' || n, 'https://c.test/' || n, 'n' || n, true, t::timestamptz FROM sources,
+        (VALUES (1, '2026-12-01T00:00Z'), (2, '2027-01-01T20:01Z')) v(n, t) WHERE name = 'CLCNSW'`);
+    await pool.query(readFileSync(new URL('../../db/migrations/2027-01-02-clcnsw-menu-pages.sql', import.meta.url), 'utf8'));
+    const { rows } = await pool.query(`SELECT title, relevant, opportunity FROM items WHERE url LIKE 'https://c.test/%' ORDER BY title`);
+    expect(rows).toEqual([
+      { title: 'n1', relevant: true, opportunity: true },
+      { title: 'n2', relevant: false, opportunity: false },
+    ]);
   });
 
   describe('enrichPass', () => {
@@ -120,7 +143,7 @@ describeWithDatabase('cloud pipeline (integration)', () => {
     const remove = vi.fn().mockResolvedValue(undefined);
     const list = async () => ({ objects: [{ key: 'daily/2026-11-20.json.gz' }, { key: 'daily/2026-12-31.json.gz' }] });
     const counts = await backup(pool, { put, list, delete: remove }, new Date('2027-01-02T21:05:00Z'));
-    expect(counts).toMatchObject({ sources: 2, items: 5 });
+    expect(counts).toMatchObject({ sources: 3, items: 5 });
     const [key, body] = put.mock.calls[0] as [string, ArrayBuffer];
     expect(key).toBe('daily/2027-01-02.json.gz');
     const saved = JSON.parse(gunzipSync(Buffer.from(body)).toString()) as { tables: { items: object[] } };
