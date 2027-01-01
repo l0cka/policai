@@ -12,15 +12,26 @@ import {
  * Building blocks for the record schemas. Each field carries the message an
  * editor sees when it is wrong, and a field reports one problem at most.
  */
-export function field<T>(accepts: (value: unknown) => boolean, message: string) {
-  return z.custom<T>(accepts, { message });
+export function field<T>(accepts: (value: unknown) => boolean, message: Message) {
+  return z.custom<T>(accepts, {
+    error: typeof message === 'string' ? message : ({ input }) => message(input),
+  });
 }
+
+type Message = string | ((value: unknown) => string);
+
+/** A message that ends with the rejected value, as in `invalid type "law"`. */
+export const quoting = (message: string) => (value: unknown) => `${message} "${value}"`;
 
 export const text = (message: string) => field<string>(isNonEmptyString, message);
 
-export const timestamp = (message: string) => field<string>(isTimestampString, message);
+export const timestamp = (message: Message) => field<string>(isTimestampString, message);
 
-export const calendarDate = (message: string) => field<string>(isCalendarDateString, message);
+export const calendarDate = (message: Message) => field<string>(isCalendarDateString, message);
+
+/** Text of at least 20 characters, so that a note says something. */
+export const notes = (message: string) =>
+  field<string>((value) => isNonEmptyString(value) && value.trim().length >= 20, message);
 
 /** A whole number, zero or more. */
 export const count = (message: string) =>
@@ -29,7 +40,7 @@ export const count = (message: string) =>
 export const sha256 = (message: string) =>
   field<string>((value) => typeof value === 'string' && SHA256.test(value), message);
 
-export const oneOf = <const T extends string>(values: readonly T[], message: string) =>
+export const oneOf = <const T extends string>(values: readonly T[], message: Message) =>
   field<T>((value) => isOneOf(values, value), message);
 
 export const textList = (message: string) =>

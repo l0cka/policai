@@ -32,6 +32,7 @@ import {
   calendarDate,
   count,
   field,
+  notes,
   oneOf,
   record,
   schemaErrors,
@@ -271,10 +272,7 @@ const manualReview = record(
     status: oneOf(MANUAL_SOURCE_REVIEW_STATUSES, 'invalid status'),
     reviewedAt: timestamp('invalid reviewedAt'),
     reviewedBy: text('reviewedBy is required'),
-    notes: field(
-      (value) => isNonEmptyString(value) && value.trim().length >= 20,
-      'substantive inspection notes of at least 20 characters are required',
-    ),
+    notes: notes('substantive inspection notes of at least 20 characters are required'),
     evidence: record(
       {
         url: text('source evidence URL is required'),

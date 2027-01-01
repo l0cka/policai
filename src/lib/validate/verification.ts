@@ -15,14 +15,24 @@ import {
 import { VERIFICATION_CLOCK_SKEW_TOLERANCE_MS } from '@/lib/verification';
 import {
   SHA256,
-  isCalendarDateString,
   isNonEmptyString,
-  isOneOf,
   isRecord,
   isTimestampString,
   occursAfter,
   type ValidationReport,
 } from './primitives';
+import {
+  calendarDate,
+  field,
+  notes,
+  oneOf,
+  quoting,
+  record,
+  schemaErrors,
+  sha256,
+  text,
+  timestamp,
+} from './schema';
 
 export function validateCanonicalSourceUrl(
   label: string,
@@ -36,268 +46,162 @@ export function validateCanonicalSourceUrl(
   } catch {}
 }
 
-export function validateManualExtractionEvidence(
-  label: string,
-  source: SourceEvidence | undefined,
-  errors: string[],
-): void {
-  const extraction = source?.manualExtraction;
-  if (!extraction) return;
-  if (!isOneOf(MANUAL_EXTRACTION_METHODS, extraction.method)) {
-    errors.push(`${label}: invalid manual extraction method`);
+const characterCount = (max: number, message: string) =>
+  field<number>(
+    (value) => Number.isInteger(value) && Number(value) >= 20 && Number(value) <= max,
+    message,
+  );
+
+const manualExtraction = record(
+  {
+    method: oneOf(MANUAL_EXTRACTION_METHODS, 'invalid manual extraction method'),
+    extractedAt: timestamp('invalid manual extraction timestamp'),
+    extractedBy: text('manual extraction requires an editor'),
+    notes: text('manual extraction requires notes'),
+    textHash: sha256('manual extraction textHash must be SHA-256'),
+    characterCount: characterCount(
+      Infinity,
+      'manual extraction characterCount must be at least 20',
+    ),
+  },
+  'manual extraction must be an object',
+);
+
+const browserCapture = record(
+  {
+    method: oneOf(['browser'], 'invalid browser capture method'),
+    capturedAt: timestamp('invalid browser capture timestamp'),
+    capturedBy: text('browser capture requires a reviewer'),
+    notes: notes('browser capture requires substantive notes'),
+    pageContentHash: sha256('browser capture pageContentHash must be SHA-256'),
+    characterCount: characterCount(
+      500_000,
+      'browser capture characterCount must be between 20 and 500000',
+    ),
+  },
+  'browser capture must be an object',
+);
+
+const reviewedDate = record(
+  {
+    date: calendarDate('reviewed date must be an exact calendar date'),
+    precision: oneOf(DATE_PRECISIONS, 'invalid reviewed date precision'),
+    reviewedAt: timestamp('invalid reviewed date timestamp'),
+    reviewedBy: text('reviewed date requires an editor'),
+    notes: notes('reviewed date requires substantive notes'),
+  },
+  'reviewed date must be an object',
+);
+
+/** How the source text and its date were read, where a person read them. */
+export function readingEvidenceErrors(label: string, source: SourceEvidence | undefined): string[] {
+  const errors: string[] = [];
+  if (source?.manualExtraction) {
+    errors.push(...schemaErrors(manualExtraction, source.manualExtraction, label));
+    if (!source.contentHash)
+      errors.push(`${label}: manual extraction requires a source contentHash`);
   }
-  if (!isTimestampString(extraction.extractedAt)) {
-    errors.push(`${label}: invalid manual extraction timestamp`);
+  if (source?.browserCapture) {
+    errors.push(...schemaErrors(browserCapture, source.browserCapture, label));
+    if (!source.contentHash)
+      errors.push(`${label}: browser capture requires a source contentHash`);
+    if (source.retrievedAt && source.browserCapture.capturedAt !== source.retrievedAt)
+      errors.push(`${label}: browser capture timestamp must match source retrieval`);
   }
-  if (!isNonEmptyString(extraction.extractedBy)) {
-    errors.push(`${label}: manual extraction requires an editor`);
+  if (source?.reviewedDate) {
+    errors.push(...schemaErrors(reviewedDate, source.reviewedDate, label));
+    if (!source.contentHash)
+      errors.push(`${label}: reviewed date requires a source contentHash`);
+    if (occursAfter(source.retrievedAt, source.reviewedDate.reviewedAt))
+      errors.push(`${label}: reviewed date cannot predate source retrieval`);
   }
-  if (!isNonEmptyString(extraction.notes)) {
-    errors.push(`${label}: manual extraction requires notes`);
-  }
-  if (!SHA256.test(extraction.textHash)) {
-    errors.push(`${label}: manual extraction textHash must be SHA-256`);
-  }
-  if (
-    !Number.isInteger(extraction.characterCount) ||
-    extraction.characterCount < 20
-  ) {
-    errors.push(
-      `${label}: manual extraction characterCount must be at least 20`,
-    );
-  }
-  if (!source?.contentHash) {
-    errors.push(`${label}: manual extraction requires a source contentHash`);
-  }
+  return errors;
 }
 
-export function validateBrowserCaptureEvidence(
-  label: string,
-  source: SourceEvidence | undefined,
-  errors: string[],
-): void {
-  const capture = source?.browserCapture;
-  if (!capture) return;
-  if (capture.method !== 'browser') {
-    errors.push(`${label}: invalid browser capture method`);
-  }
-  if (!isTimestampString(capture.capturedAt)) {
-    errors.push(`${label}: invalid browser capture timestamp`);
-  }
-  if (!isNonEmptyString(capture.capturedBy)) {
-    errors.push(`${label}: browser capture requires a reviewer`);
-  }
-  if (
-    !isNonEmptyString(capture.notes) ||
-    capture.notes.trim().length < 20
-  ) {
-    errors.push(`${label}: browser capture requires substantive notes`);
-  }
-  if (!SHA256.test(capture.pageContentHash)) {
-    errors.push(`${label}: browser capture pageContentHash must be SHA-256`);
-  }
-  if (
-    !Number.isInteger(capture.characterCount) ||
-    capture.characterCount < 20 ||
-    capture.characterCount > 500_000
-  ) {
-    errors.push(
-      `${label}: browser capture characterCount must be between 20 and 500000`,
-    );
-  }
-  if (!source?.contentHash) {
-    errors.push(`${label}: browser capture requires a source contentHash`);
-  }
-  if (
-    source?.retrievedAt &&
-    capture.capturedAt !== source.retrievedAt
-  ) {
-    errors.push(
-      `${label}: browser capture timestamp must match source retrieval`,
-    );
-  }
+const publicHttpsUrl = (message: string) =>
+  field<string>((value) => typeof value === 'string' && isSafePublicHttpsUrl(value), message);
+
+const linkedDocument = record(
+  {
+    url: publicHttpsUrl('URL must be public HTTPS'),
+    finalUrl: publicHttpsUrl('final URL must be public HTTPS').optional(),
+    contentHash: sha256('contentHash must be SHA-256'),
+    retrievedAt: timestamp('invalid retrievedAt').optional(),
+  },
+  'document evidence must be an object',
+);
+
+function linkedDocumentErrors(label: string, source: SourceEvidence): string[] {
+  if (!Array.isArray(source.linkedDocuments)) return [`${label}: linkedDocuments must be an array`];
+  const errors: string[] = [];
+  if (!source.contentHash)
+    errors.push(`${label}: linkedDocuments require a composite verification contentHash`);
+  const linkedUrls = new Set<string>();
+  source.linkedDocuments.forEach((document, index) => {
+    const documentLabel = `${label}: linkedDocuments[${index}]`;
+    errors.push(...schemaErrors(linkedDocument, document, documentLabel));
+    if (!isRecord(document)) return;
+    const { url, finalUrl } = document;
+    if (isNonEmptyString(url) && isSafePublicHttpsUrl(url)) {
+      const identity = sourceUrlIdentity(url);
+      if (linkedUrls.has(identity)) errors.push(`${documentLabel}: duplicate URL`);
+      else validateCanonicalSourceUrl(documentLabel, url, errors);
+      linkedUrls.add(identity);
+    }
+    if (isNonEmptyString(finalUrl) && isSafePublicHttpsUrl(finalUrl))
+      validateCanonicalSourceUrl(`${documentLabel}: final URL`, finalUrl, errors);
+  });
+  return errors;
 }
 
-export function validateReviewedDateEvidence(
-  label: string,
-  source: SourceEvidence | undefined,
-  errors: string[],
-): void {
-  const reviewedDate = source?.reviewedDate;
-  if (!reviewedDate) return;
-  if (!isCalendarDateString(reviewedDate.date)) {
-    errors.push(`${label}: reviewed date must be an exact calendar date`);
-  }
-  if (!isOneOf(DATE_PRECISIONS, reviewedDate.precision)) {
-    errors.push(`${label}: invalid reviewed date precision`);
-  }
-  if (!isTimestampString(reviewedDate.reviewedAt)) {
-    errors.push(`${label}: invalid reviewed date timestamp`);
-  }
-  if (!isNonEmptyString(reviewedDate.reviewedBy)) {
-    errors.push(`${label}: reviewed date requires an editor`);
-  }
-  if (
-    !isNonEmptyString(reviewedDate.notes) ||
-    reviewedDate.notes.trim().length < 20
-  ) {
-    errors.push(`${label}: reviewed date requires substantive notes`);
-  }
-  if (!source?.contentHash) {
-    errors.push(`${label}: reviewed date requires a source contentHash`);
-  }
-  if (occursAfter(source?.retrievedAt, reviewedDate.reviewedAt)) {
-    errors.push(`${label}: reviewed date cannot predate source retrieval`);
-  }
-}
+const recordVerification = record(
+  {
+    status: oneOf(VERIFICATION_STATUSES, 'invalid verification status'),
+    source: record(
+      {
+        url: text('verification source URL is required'),
+        finalUrl: field(
+          (value) => typeof value === 'string' && isAllowedSourceHost(value),
+          'verification final URL is not an allowed host',
+        ).optional(),
+        contentHash: sha256('verification contentHash must be SHA-256').optional(),
+        retrievedAt: timestamp(quoting('invalid verification retrievedAt')).optional(),
+        publishedAt: calendarDate(quoting('invalid verification publishedAt')).optional(),
+        publishedAtPrecision: oneOf(DATE_PRECISIONS, 'invalid source publishedAtPrecision').optional(),
+      },
+      'verification source URL is required',
+    ),
+    checkedAt: timestamp(quoting('invalid verification checkedAt')).optional(),
+    lastSourceAuditAt: timestamp(quoting('invalid verification lastSourceAuditAt')).optional(),
+  },
+  'missing verification metadata',
+);
 
 export function validateVerification(
   label: string,
   canonicalUrl: string,
   verification: RecordVerification | undefined,
 ): ValidationReport {
-  const errors: string[] = [];
-  const warnings: string[] = [];
+  const errors = schemaErrors(recordVerification, verification, label);
+  if (!isRecord(verification)) return { errors, warnings: [] };
 
-  if (!isRecord(verification)) {
-    return {
-      errors: [`${label}: missing verification metadata`],
-      warnings,
-    };
-  }
   const source = isRecord(verification.source)
     ? (verification.source as unknown as SourceEvidence)
     : undefined;
-  if (!isOneOf(VERIFICATION_STATUSES, verification.status)) {
-    errors.push(`${label}: invalid verification status`);
-  }
-  if (!source || !isNonEmptyString(source.url)) {
-    errors.push(`${label}: verification source URL is required`);
-  } else {
+  if (isNonEmptyString(source?.url)) {
     validateCanonicalSourceUrl(`${label}: verification source`, source.url, errors);
-    if (!sourceUrlsEqual(source.url, canonicalUrl)) {
+    if (!sourceUrlsEqual(source.url, canonicalUrl))
       errors.push(`${label}: verification source URL must match canonical URL`);
-    }
-    if (!isAllowedSourceHost(source.url)) {
+    if (!isAllowedSourceHost(source.url))
       errors.push(`${label}: verification source is not an allowed host`);
-    }
   }
-  if (
-    source?.finalUrl &&
-    !isAllowedSourceHost(source.finalUrl)
-  ) {
-    errors.push(`${label}: verification final URL is not an allowed host`);
-  } else if (source?.finalUrl) {
-    validateCanonicalSourceUrl(
-      `${label}: verification final source`,
-      source.finalUrl,
-      errors,
-    );
-  }
-  if (
-    source?.contentHash &&
-    !SHA256.test(source.contentHash)
-  ) {
-    errors.push(`${label}: verification contentHash must be SHA-256`);
-  }
-  validateManualExtractionEvidence(
-    `${label}: verification source`,
-    source,
-    errors,
-  );
-  validateBrowserCaptureEvidence(
-    `${label}: verification source`,
-    source,
-    errors,
-  );
-  validateReviewedDateEvidence(
-    `${label}: verification source`,
-    source,
-    errors,
-  );
-  if (source?.linkedDocuments !== undefined) {
-    if (!Array.isArray(source.linkedDocuments)) {
-      errors.push(`${label}: linkedDocuments must be an array`);
-    } else {
-      if (!source.contentHash) {
-        errors.push(
-          `${label}: linkedDocuments require a composite verification contentHash`,
-        );
-      }
-      const linkedUrls = new Set<string>();
-      source.linkedDocuments.forEach((document, index) => {
-        const documentLabel = `${label}: linkedDocuments[${index}]`;
-        if (!isRecord(document)) {
-          errors.push(`${documentLabel}: document evidence must be an object`);
-          return;
-        }
-        if (!isSafePublicHttpsUrl(String(document.url ?? ''))) {
-          errors.push(`${documentLabel}: URL must be public HTTPS`);
-        } else if (linkedUrls.has(sourceUrlIdentity(String(document.url)))) {
-          errors.push(`${documentLabel}: duplicate URL`);
-        } else {
-          linkedUrls.add(sourceUrlIdentity(String(document.url)));
-          validateCanonicalSourceUrl(
-            documentLabel,
-            String(document.url),
-            errors,
-          );
-        }
-        if (
-          document.finalUrl &&
-          !isSafePublicHttpsUrl(String(document.finalUrl))
-        ) {
-          errors.push(`${documentLabel}: final URL must be public HTTPS`);
-        } else if (document.finalUrl) {
-          validateCanonicalSourceUrl(
-            `${documentLabel}: final URL`,
-            String(document.finalUrl),
-            errors,
-          );
-        }
-        if (!SHA256.test(String(document.contentHash ?? ''))) {
-          errors.push(`${documentLabel}: contentHash must be SHA-256`);
-        }
-        if (
-          document.retrievedAt &&
-          !isTimestampString(document.retrievedAt)
-        ) {
-          errors.push(`${documentLabel}: invalid retrievedAt`);
-        }
-      });
-    }
-  }
-  for (const [field, value] of [
-    ['retrievedAt', source?.retrievedAt],
-    ['checkedAt', verification.checkedAt],
-    ['lastSourceAuditAt', verification.lastSourceAuditAt],
-  ] as const) {
-    if (value && !isTimestampString(value)) {
-      errors.push(`${label}: invalid verification ${field} "${value}"`);
-    }
-  }
-  if (source?.publishedAt && !isCalendarDateString(source.publishedAt)) {
-    errors.push(
-      `${label}: invalid verification publishedAt "${source.publishedAt}"`,
-    );
-  }
-  if (
-    source?.publishedAtPrecision &&
-    !isOneOf(
-      DATE_PRECISIONS,
-      source.publishedAtPrecision,
-    )
-  ) {
-    errors.push(`${label}: invalid source publishedAtPrecision`);
-  }
-  if (
-    source?.publishedAtPrecision &&
-    !source.publishedAt
-  ) {
-    errors.push(
-      `${label}: source publishedAtPrecision requires publishedAt`,
-    );
-  }
+  if (isNonEmptyString(source?.finalUrl) && isAllowedSourceHost(source.finalUrl))
+    validateCanonicalSourceUrl(`${label}: verification final source`, source.finalUrl, errors);
+  errors.push(...readingEvidenceErrors(`${label}: verification source`, source));
+  if (source && source.linkedDocuments !== undefined)
+    errors.push(...linkedDocumentErrors(label, source));
+  if (source?.publishedAtPrecision && !source.publishedAt)
+    errors.push(`${label}: source publishedAtPrecision requires publishedAt`);
 
   if (verification.status === 'verified') {
     if (!SHA256.test(source?.contentHash ?? '')) {
@@ -342,5 +246,5 @@ export function validateVerification(
     }
   }
 
-  return { errors, warnings };
+  return { errors, warnings: [] };
 }
