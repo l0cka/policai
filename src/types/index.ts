@@ -229,10 +229,6 @@ export const POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES = [
 	"policy_superseded",
 ] as const satisfies readonly TimelineEventType[];
 
-export const AGENCY_LEVELS = ["federal", "state"] as const;
-
-export type AgencyLevel = (typeof AGENCY_LEVELS)[number];
-
 export const POLICY_DATE_TYPES = [
 	"published",
 	"issued",
@@ -304,27 +300,6 @@ export interface Policy {
 	lastReviewedAt?: string;
 	/** Lifecycle of a bill, Act or legislative instrument; drives `status`. */
 	legislative?: Legislative;
-}
-
-export interface Agency {
-	id: string;
-	/** The body in `data/bodies.json` this directory record describes. */
-	bodyId: string;
-	name: string;
-	acronym: string;
-	level: AgencyLevel;
-	jurisdiction: Jurisdiction;
-	aiTransparencyStatement?: string;
-	aiUsageDisclosure?: string;
-	website: string;
-	policies?: string[];
-	transparencyStatementUrl?: string;
-	lastUpdated?: string;
-	hasPublishedStatement?: boolean;
-	accountableOfficial?: string;
-	contactEmail?: string;
-	auditFindings?: string;
-	verification: RecordVerification;
 }
 
 export interface TimelineEvent {

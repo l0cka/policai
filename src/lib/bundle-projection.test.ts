@@ -4,9 +4,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { projectForWorker } from '../../scripts/bundle-projection.mjs';
 import {
-  getAgencies,
   getCollectionMeta,
-  getCommonwealthAgencies,
   getDevelopments,
   getPolicies,
   getSourceCheckTimes,
@@ -30,8 +28,6 @@ async function publicReads() {
     policies: await getPolicies(undefined, { now }),
     timeline: await getTimelineEvents(undefined, { now }),
     developments: await getDevelopments(undefined, { now }),
-    agencies: await getAgencies(undefined, { now }),
-    commonwealthAgencies: await getCommonwealthAgencies({ now }),
     checkTimes: await getSourceCheckTimes(),
     health: await getSourceHealth(),
     meta: await getCollectionMeta(),

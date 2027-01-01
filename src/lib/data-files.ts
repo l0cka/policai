@@ -2,11 +2,8 @@ import path from "node:path";
 
 export const DATA_FILES = Object.freeze({
 	policies: "data/policies.json",
-	agencies: "data/agencies.json",
-	commonwealthAgencies: "data/commonwealth-agencies.json",
 	timeline: "data/timeline.json",
 	developments: "data/developments.json",
-	policyFramework: "data/dta-ai-policy-framework.json",
 	bodies: "data/bodies.json",
 	siteReuse: "data/site-reuse.json",
 	ruleScope: "data/rule-scope.json",

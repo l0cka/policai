@@ -47,27 +47,19 @@ Error responses use this form:
 | `GET` | `/api/developments` | Search public policy developments. |
 | `GET` | `/api/timeline` | List public timeline events. |
 | `GET` | `/api/legislation` | List public bills, Acts and instruments with their lifecycle events and stage. |
-| `GET` | `/api/agencies` | List public agency records. |
-| `GET` | `/api/network` | Get policy nodes and shared-theme edges. Stable; no site page uses it since `/network` became the coverage map. |
 | `GET` | `/api/status` | Get collection health and freshness data. |
-| `GET` | `/api/signal/reviews/{id}` | Signal dry-run for one staged review (Bearer `POLICAI_SIGNAL_TOKEN`). |
-| `POST` | `/api/signal/reviews` | Signal dismiss with attestation (same token). Signal cannot approve. |
 | `POST` | `/api/approvals` | Editor passkey signature from `/approve`. Stored only if it verifies against `data/editor-passkeys.json`. |
 
-`POST /api/signal/reviews` (Bearer-tokenized Signal dismiss) and
-`POST /api/approvals` (WebAuthn passkey-verified editor approval) are the only
-public-site write routes. Neither is part of the anonymous public read API. See
-[collector.md](./collector.md#policai-signal-grok-bot).
+`POST /api/approvals` (WebAuthn passkey-verified editor approval) is the only
+public-site write route. It is not part of the anonymous public read API.
 
 ### Static JSON projections
 
 In addition to `/api/*`, prerendered read-only JSON routes expose public
 projections of the register and related datasets:
 
-- `/data/policies.json`, `/data/developments.json`, `/data/timeline.json`,
-  `/data/agencies.json`, `/data/commonwealth-agencies.json`, and
-  `/data/dta-ai-policy-framework.json` — filtered public projections matching
-  the site's verification rules.
+- `/data/policies.json`, `/data/developments.json` and `/data/timeline.json` —
+  filtered public projections matching the site's verification rules.
 - `/data/audit-catalog.json` — force-static projection combining verified
   policies, reviewed rule scopes, verified court requirements, and obligations
   (consumed by `audit.policai.org`).
@@ -94,8 +86,7 @@ curl 'https://policai.org/api/policies?jurisdiction=federal&type=framework&searc
 Each policy record has `themes`, 1 to 5 keys from the controlled list in
 `src/lib/themes.ts` (for example `courts-tribunals`), and `tags`, free-form
 keywords. `/data/policies.json`, `/api/policies`, `/api/policies/{id}` and the
-public `search_policies` tool all include `themes`. `/api/network` nodes carry
-`themes`; an edge's `sharedThemes` lists the shared themes' labels.
+public `search_policies` tool all include `themes`.
 
 ### Development filters
 
@@ -116,9 +107,7 @@ Example:
 curl 'https://policai.org/api/developments?since=2026-08-01&limit=20'
 ```
 
-### Agency and timeline filters
-
-`GET /api/agencies` accepts `level`, `jurisdiction`, and `commonwealth`. The `level` value is `federal` or `state`; the `commonwealth` value is `true` or `false`; an empty `level` or `commonwealth` counts as absent. An invalid value for any of these filters returns a `400` listing that filter's allowed values (for example `Invalid level. Allowed values: federal, state`) without echoing the submitted value back. `commonwealth=true` returns the Commonwealth agencies shortcut and cannot be combined with `level` or `jurisdiction`; combining them returns `400`.
+### Timeline filters
 
 `GET /api/timeline` accepts `jurisdiction`.
 
@@ -331,7 +320,6 @@ Use the command, arguments, and repository path in your MCP client configuration
 | `search_court_requirements` | Search reviewer-verified court requirements with source anchors. |
 | `search_developments` | Search compact development summaries. |
 | `list_timeline` | List compact timeline events. |
-| `list_agencies` | List compact agency records. |
 | `get_status` | Get collection health and freshness data. |
 
 All tools are read-only and idempotent. Search and list tools return compact records to reduce agent context use.

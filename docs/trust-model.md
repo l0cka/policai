@@ -172,24 +172,17 @@ URL, publication date, and assessment provenance with the approved editorial
 record. A machine-generated summary cannot become verified merely because the
 lead status changed.
 
-The policy register, editorial timeline, and agency files live outside
+The policy register and editorial timeline live outside
 `public/`. Their open JSON routes use the same public data-service projection
 as the rendered site, so direct asset access cannot bypass verification or
 changed-source withholding.
 
-The developments feed and derived framework visualization also live outside
-`public/`. Dismissed developments are omitted from the public route, and the
-framework page/artifact is unavailable whenever its related policy is withheld
-or no longer verified. The framework's own verification must cover the current
-policy revision; re-verifying the policy does not automatically bless an older
-derived artifact. While withheld, the framework page returns an explicit
-re-verification notice rather than advertising a broken route or stale map.
+The developments feed also lives outside
+`public/`. Dismissed developments are omitted from the public route.
 Public developments retain a register relationship only while that policy is
 itself publicly visible, preventing a promoted lead from linking to a withheld
 record. A formerly verified development is also projected as stale while its
-related policy is withheld for re-verification. Agency policy associations are
-likewise exposed only for verified
-agencies and currently public policies. A public superseded policy also loses
+related policy is withheld for re-verification. A public superseded policy also loses
 its `supersededBy` reference while the successor is withheld, so the public
 projection never emits a dangling relationship to a non-public record.
 

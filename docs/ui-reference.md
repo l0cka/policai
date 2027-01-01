@@ -203,8 +203,7 @@ directions.
 there nothing?" as a table of themes (rows) by jurisdiction (columns). The
 nav calls it Coverage map, a view of the Register
 (`src/lib/site-nav.ts`). `/network` and any query string on it
-redirect there with a 308 (`next.config.ts`). `/api/network` is unchanged
-and still serves `buildNetworkData` nodes and edges.
+redirect there with a 308 (`next.config.ts`).
 
 - **Data:** `buildCoverageData(policies, THEMES)` in `src/lib/coverage-data.ts`
   is pure. It counts the public register read (`getPolicies()`: verified,

@@ -54,9 +54,7 @@ The boundaries are deliberately strict:
 |---|---|---|
 | `data/policies.json` | Editorial register | Explicitly approved; public route applies verification and update-review filters |
 | `data/developments.json` | Automated radar + editorial annotations | Public route hides dismissed items and leads linked to terminal rejected reviews; verified legacy announcements are projected from the editorial chronology |
-| `data/dta-ai-policy-framework.json` | Editorial visualization artifact | Public page/route requires its related policy to remain publicly verified |
 | `data/timeline.json` | Editorial chronology | May await review; the public policy timeline emits only verified register-linked lifecycle events |
-| `data/agencies.json`, `data/commonwealth-agencies.json` | Editorial directory | Public route removes unverified claims and narrative |
 | `public/data/meta.json` | Collector/editorial operations | Records coverage and health, not just timestamps |
 | `data/source-reviews.json` | Review workflow | Drafts only; never displayed as canonical facts |
 | `data/watch-state.json` | Collector | Retry and source snapshot state |
@@ -110,15 +108,6 @@ The boundaries are deliberately strict:
   serialised. Every write checks the lease just before the rename, so an
   owner whose lock was reclaimed cannot finish a multi-file transaction under
   a newer owner.
-- `src/lib/data-overlay.ts` (`runWithDataOverlay`) redirects file-store I/O
-  under a repository root to a request-scoped overlay held in
-  `AsyncLocalStorage`. Reads come from a caller-supplied `load` (cached per
-  path) or earlier overlay writes; writes stay in memory and a write outside
-  the root throws. `withDataMutationLock` runs without the lock file there,
-  because the overlay is private to the request. The result lists the files
-  whose final content differs from the loaded base, keeping the base file's
-  trailing newline. Signal POST uses it to compute a decision against a
-  GitHub snapshot (see `docs/collector.md`, Policai Signal).
 - `src/lib/validate-data.ts` enforces cross-file canonical invariants.
 - `src/lib/pipeline/` owns source retrieval, extraction, assessment, collection
   health, and review-proposal creation.
@@ -196,10 +185,6 @@ The boundaries are deliberately strict:
   included. `/this-week` is prerendered and rebuilt nightly (`docs/this-week.md`).
   `/coverage` is prerendered,
   and its map reads the selection from the query string after hydration.
-  Derived framework artifacts must also pass their own verification gate as
-  well as the related policy's gate. Their editorial check must be at least as
-  recent as the policy's current verification, and source hashes must match
-  whenever both are available.
 - `src/lib/source-ingest.ts` and `src/mcp/` own the local controlled editorial
   workflow. Publication writes the canonical record while the active review
   still withholds it, then makes the review terminal as the public transaction

@@ -13,10 +13,8 @@ import {
   summarizeRecordFreshness,
 } from "@/lib/coverage-report";
 import {
-  getAgencies,
   getArticles,
   getCollectionMeta,
-  getCommonwealthAgencies,
   getDevelopments,
   getPolicies,
   getPolicyById,
@@ -273,42 +271,6 @@ export async function callPublicMcpTool(
               : {}),
             sourceUrl: event.sourceUrl,
             verificationStatus: event.verification.status,
-          })),
-        },
-      };
-    }
-
-    case "list_agencies": {
-      const parsed = parseToolArgs(PUBLIC_TOOL_SCHEMAS.list_agencies, args);
-      if (!parsed.ok) return parsed;
-      const input = parsed.data;
-      const agencies =
-        input.commonwealth === true
-          ? await getCommonwealthAgencies()
-          : await getAgencies({
-              level: input.level,
-              jurisdiction: input.jurisdiction,
-            });
-      const limit = input.limit ?? 50;
-      const sliced = agencies.slice(0, limit);
-      return {
-        ok: true,
-        data: {
-          notice: PUBLIC_REGISTER_NOTICE,
-          total: agencies.length,
-          count: sliced.length,
-          agencies: sliced.map((agency) => ({
-            id: agency.id,
-            name: agency.name,
-            acronym: agency.acronym,
-            level: agency.level,
-            jurisdiction: agency.jurisdiction,
-            website: agency.website,
-            sourceUrl: agency.transparencyStatementUrl ?? agency.website,
-            hasPublishedStatement: agency.hasPublishedStatement,
-            transparencyStatementUrl: agency.transparencyStatementUrl,
-            lastUpdated: agency.lastUpdated,
-            verificationStatus: agency.verification.status,
           })),
         },
       };

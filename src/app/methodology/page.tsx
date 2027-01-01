@@ -328,22 +328,8 @@ export default async function MethodologyPage() {
                 className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/timeline
-              </a>
-              ,{' '}
-              <a
-                href="/api/agencies"
-                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
-              >
-                /api/agencies
-              </a>
-              ,{' '}
-              <a
-                href="/api/network"
-                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
-              >
-                /api/network
-              </a>
-              , and static projections including{' '}
+              </a>{' '}
+              and static projections including{' '}
               <a
                 href="/data/audit-catalog.json"
                 className="text-xs text-primary underline underline-offset-4 hover:no-underline"

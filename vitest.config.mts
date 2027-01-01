@@ -14,7 +14,7 @@ export default defineConfig({
       reporter: ['text', 'html'],
       include: [
         'src/lib/{data-service,file-store,rate-limit,utils}.ts',
-        'src/app/api/{agencies,status,timeline}/route.ts',
+        'src/app/api/{status,timeline}/route.ts',
         'src/app/api/policies/**/*.ts',
       ],
       exclude: [

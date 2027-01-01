@@ -37,7 +37,6 @@ import { getPolicies } from '../src/lib/data-service';
 import {
   countUnsubstantiatedSecondaryDates,
   mergeReports,
-  validateAgencies,
   validateArticles,
   validateCollectionMeta,
   validateCourtAnswers,
@@ -46,7 +45,6 @@ import {
   validateDevelopments,
   validatePolicies,
   validatePolicyThemes,
-  validatePolicyFrameworkArtifact,
   validateSourceReviews,
   validateSourceMonitoring,
   validateThemeCoverage,
@@ -67,7 +65,6 @@ import {
 } from '../src/lib/pipeline/collect';
 import { WATCH_SOURCES } from '../src/lib/pipeline/sources';
 import type {
-  Agency,
   CollectionMeta,
   CourtRequirement,
   Development,
@@ -146,10 +143,7 @@ async function publicationBase(): Promise<SignedRecordState | null> {
 async function main() {
   const [
     policies,
-    agencies,
-    commonwealthAgencies,
     timeline,
-    policyFramework,
     developments,
     meta,
     sourceReviews,
@@ -170,18 +164,9 @@ async function main() {
         path.join(STATE_DIR, 'policies.json'),
         [],
       ),
-      readJsonFile<Agency[]>(path.join(STATE_DIR, 'agencies.json'), []),
-      readJsonFile<Agency[]>(
-        path.join(STATE_DIR, 'commonwealth-agencies.json'),
-        [],
-      ),
       readJsonFile<TimelineEvent[]>(
         path.join(STATE_DIR, 'timeline.json'),
         [],
-      ),
-      readJsonFile<Record<string, unknown>>(
-        path.join(STATE_DIR, 'dta-ai-policy-framework.json'),
-        {},
       ),
       readJsonFile<Development[]>(
         path.join(STATE_DIR, 'developments.json'),
@@ -276,11 +261,8 @@ async function main() {
     validateCourtRequirements(courtRequirements, policies),
     validateCourtAnswers(courtAnswers, courtRequirements, policies),
     validateObligations(obligations, policies),
-    validateAgencies(agencies, 'agencies'),
-    validateAgencies(commonwealthAgencies, 'commonwealth-agencies'),
     validateTimeline(timeline, policyIds),
     validateLegislativeTimelineOverlap(policies, timeline),
-    validatePolicyFrameworkArtifact(policyFramework, policies),
     validateDevelopments(developments, policyIds, timelineEventIds),
     validateCollectionMeta(meta),
     validateSourceReviews(sourceReviews, {
@@ -290,10 +272,7 @@ async function main() {
     validateSourceMonitoring(sourceMonitoring, WATCH_SOURCES),
     validateWatchState(watchState),
     validateWatchSources(WATCH_SOURCES),
-    validateBodies(bodies, WATCH_SOURCES, {
-      agencies,
-      'commonwealth-agencies': commonwealthAgencies,
-    }),
+    validateBodies(bodies, WATCH_SOURCES),
     validateSiteReuse(siteReuse, bodies),
     validateRuleScopes(ruleScopes, policies),
     validateChunkReuseOverrides(chunkReuseOverrides, policies),
@@ -375,7 +354,7 @@ async function main() {
   }
 
   console.log(
-    `validate-data: ${policies.length} policies, ${agencies.length}+${commonwealthAgencies.length} agencies, ` +
+    `validate-data: ${policies.length} policies, ` +
       `${timeline.length} timeline events, ${developments.length} developments, ` +
       `${courtRequirements.length} court requirements, ` +
       `${sourceReviews.length} source reviews, ${sourceMonitoring.manualReviews.length} manual source checks, ` +

@@ -1,6 +1,6 @@
 import { createHostGate, type Admission, type HostGate, type Observation } from '@/lib/pipeline/host-gate'
 import type { ManualDecision } from '@/lib/pipeline/sources'
-import type { Agency, Policy, TimelineEvent } from '@/types'
+import type { Policy, TimelineEvent } from '@/types'
 
 export function buildPolicy(overrides: Partial<Policy> = {}): Policy {
   const effectiveDate = overrides.effectiveDate ?? '2025-01-01'
@@ -49,31 +49,6 @@ export function buildPolicy(overrides: Partial<Policy> = {}): Policy {
       method: 'manual',
       source: {
         url: 'https://example.gov.au/policies/national-ai-ethics-framework',
-        contentHash: 'a'.repeat(64),
-      },
-    },
-    ...overrides,
-  }
-}
-
-export function buildAgency(overrides: Partial<Agency> = {}): Agency {
-  const website = overrides.website ?? 'https://example.gov.au/industry'
-  return {
-    id: 'agency-1',
-    bodyId: 'disr',
-    name: 'Department of Industry',
-    acronym: 'DISR',
-    level: 'federal',
-    jurisdiction: 'federal',
-    website,
-    hasPublishedStatement: true,
-    verification: {
-      status: 'verified',
-      checkedAt: '2026-07-10T00:00:00.000Z',
-      checkedBy: 'test-reviewer',
-      method: 'manual',
-      source: {
-        url: overrides.transparencyStatementUrl ?? website,
         contentHash: 'a'.repeat(64),
       },
     },

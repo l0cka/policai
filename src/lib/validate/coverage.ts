@@ -3,7 +3,7 @@ import type { WatchSource } from '@/lib/pipeline/sources';
 import { parseRuleScopes, ruleScopeCoverage } from '@/lib/rule-finder/scope';
 import { parseBodies, type Body } from '@/lib/watch-coverage/bodies';
 import { parseSiteReuse, siteReuseCoverage } from '@/lib/watch-coverage/site-reuse';
-import { JURISDICTIONS, type Agency, type Policy } from '@/types';
+import { JURISDICTIONS, type Policy } from '@/types';
 import type { ValidationReport } from './primitives';
 
 export function validateSiteReuse(raw: unknown, bodiesRaw: unknown): ValidationReport {
@@ -28,7 +28,6 @@ export function validateRuleScopes(raw: unknown, policies: readonly Policy[]): V
 export function validateBodies(
   raw: unknown,
   sources: readonly WatchSource[],
-  directories: Readonly<Record<string, readonly Agency[]>>,
 ): ValidationReport {
   const errors: string[] = [];
   let bodies: Body[];
@@ -65,14 +64,6 @@ export function validateBodies(
 
   for (const source of sources) {
     resolve(`watchSources:${source.id}`, source.bodyId, source.jurisdiction, source.url);
-  }
-  for (const [file, records] of Object.entries(directories)) {
-    for (const record of records) {
-      const label = `${file}:${record.id}`;
-      const body = resolve(label, record.bodyId, record.jurisdiction, record.website);
-      if (body && record.name !== body.name && !record.name.startsWith(`${body.name} - `))
-        errors.push(`${label}: name "${record.name}" differs from body ${body.id} ("${body.name}")`);
-    }
   }
   return { errors, warnings: [] };
 }

@@ -207,11 +207,8 @@ full review instead. `--exclude` leaves out records another piece of work is
 already re-verifying. `--dry-run` audits and prints the batches and writes
 nothing.
 
-Two groups of records are never batched. The policy named by
-`relatedPolicyId` in `data/dta-ai-policy-framework.json` is re-verified
-together with the framework artifact, because the artifact must not predate
-its policy's verification. A dismissed development is not public, so it has
-nothing to renew.
+A dismissed development is never batched: it is not public, so it has nothing
+to renew.
 
 `approve` needs no network beyond the approvals mailbox. It reads the kind
 from the batch and renews its records only if every fingerprint still matches
@@ -299,9 +296,6 @@ Flags). For the other scripts here, the header comment lists the flags.
 - `survey-site-reuse.ts` (`npm run survey:site-reuse -- --out=<file>`) finds
   each host's copyright or licence statements as evidence for
   `data/site-reuse.json`. It never writes that file.
-- `signal-source-reviews.ts` (`npm run signal:reviews`) prints cards for
-  pending source reviews. Its `apply` mode is the laptop recovery path when
-  the Signal HTTPS API is down (`docs/collector.md`, Policai Signal).
 - `add-article-image.ts` (`npm run add:article-image -- <image-url> <slug>`)
   downloads and optimises a lead image for an article and prints the
   frontmatter stub to fill in.
