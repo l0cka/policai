@@ -15,7 +15,7 @@ Thanks for your interest in contributing to Policai! This guide covers the basic
    ```bash
    npm install
    ```
-4. Optionally copy `.env.example` if you are configuring local MCP, Firecrawl, or Signal settings (the site and collector run with no environment variables):
+4. Optionally copy `.env.example` if you are configuring local MCP or Firecrawl settings (the site and collector run with no environment variables):
    ```bash
    cp .env.example .env.local
    ```
@@ -92,12 +92,11 @@ files to edit.
 ## Environment Variables
 
 The site and collector run with no environment variables. The local editorial
-MCP and the Signal recovery CLI use these optional settings:
+MCP uses this optional setting:
 
 | Variable | Required | Purpose |
 |----------|----------|---------|
 | `POLICAI_MCP_WRITE` | For MCP ingest | `1` registers the local MCP source-ingest write tools |
-| `POLICAI_MCP_ADMIN_TOKEN` | For recovery apply | Authorises `npm run signal:reviews` recovery apply |
 
 ## License
 

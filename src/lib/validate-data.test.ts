@@ -1,13 +1,12 @@
 /* @vitest-environment node */
 
 import { describe, expect, it } from 'vitest';
-import { buildAgency, buildManualDecision, buildPolicy, buildTimelineEvent } from '@/test/factories';
+import { buildManualDecision, buildPolicy, buildTimelineEvent } from '@/test/factories';
 import {
   countUnsubstantiatedSecondaryDates,
   validateCollectionMeta,
   validateDevelopments,
   validateLegislativeTimelineOverlap,
-  validatePolicyFrameworkArtifact,
   validatePolicies,
   validateSourceMonitoring,
   validateSourceReviews,
@@ -1286,122 +1285,6 @@ describe('validateSourceMonitoring', () => {
   });
 });
 
-describe('validatePolicyFrameworkArtifact', () => {
-  it('binds framework verification to the related policy revision', () => {
-    const policy = buildPolicy({
-      id: 'framework-policy',
-      verification: {
-        ...buildPolicy().verification,
-        checkedAt: '2026-07-15T00:00:00.000Z',
-        source: {
-          url: 'https://example.gov.au/policies/national-ai-ethics-framework',
-          contentHash: 'a'.repeat(64),
-        },
-      },
-    });
-    const report = validatePolicyFrameworkArtifact(
-      {
-        id: 'framework',
-        title: policy.title,
-        version: '2.0',
-        authority: 'Example authority',
-        sourceUrl: policy.sourceUrl,
-        effectiveDate: policy.effectiveDate,
-        lastUpdated: '2026-07-01',
-        pillars: [{}],
-        policyAims: [{}],
-        inScopeCriteria: [
-          {
-            id: 'affected-people',
-            description: 'Affects people.',
-            applicableTo: 'everyone',
-          },
-        ],
-        riskAreas: [null],
-        useClassification: {
-          sourceUrl: '',
-          requiredIn: [],
-          usagePatterns: [],
-          domains: [
-            { id: 'health', title: 'Health', description: 'Health care.', examples: 'Triage.' },
-            { id: 'health', title: 'Health again' },
-          ],
-        },
-        relatedPolicyId: policy.id,
-        verification: {
-          status: 'verified',
-          checkedAt: '2026-07-10T00:00:00.000Z',
-          checkedBy: 'editor',
-          method: 'manual',
-          source: {
-            url: policy.sourceUrl,
-            contentHash: 'b'.repeat(64),
-          },
-        },
-      },
-      [policy],
-    );
-
-    expect(report.errors).toEqual(
-      expect.arrayContaining([
-        expect.stringContaining('must not predate'),
-        expect.stringContaining('contentHash must match'),
-        expect.stringContaining('pillars[0].principles'),
-        expect.stringContaining('pillars[0].requirements'),
-        expect.stringContaining('policyAims[0].outcomes'),
-        expect.stringContaining('inScopeCriteria[0].applicableTo'),
-        expect.stringContaining('riskAreas must be a non-empty string array'),
-        expect.stringContaining('useClassification.sourceUrl'),
-        expect.stringContaining('useClassification.requiredIn'),
-        expect.stringContaining('useClassification.usagePatterns must be a non-empty array'),
-        expect.stringContaining('useClassification.domains[1].id must be unique'),
-        expect.stringContaining('useClassification.domains[1].description'),
-        expect.stringContaining('useClassification.domains[1].examples'),
-      ]),
-    );
-  });
-
-  it('requires the use classification from a government source', () => {
-    const policy = buildPolicy({ id: 'framework-policy' });
-    const artifact = {
-      id: 'framework',
-      title: policy.title,
-      version: '2.1',
-      authority: 'Example authority',
-      sourceUrl: policy.sourceUrl,
-      effectiveDate: policy.effectiveDate,
-      lastUpdated: '2026-07-01',
-      relatedPolicyId: policy.id,
-    };
-
-    expect(validatePolicyFrameworkArtifact(artifact, [policy]).errors).toContainEqual(
-      expect.stringContaining('useClassification must be an object'),
-    );
-    expect(
-      validatePolicyFrameworkArtifact(
-        {
-          ...artifact,
-          useClassification: { sourceUrl: 'https://example.com/appendix-d' },
-        },
-        [policy],
-      ).errors,
-    ).toContainEqual(
-      expect.stringContaining('useClassification.sourceUrl not an allowed https government host'),
-    );
-    expect(
-      validatePolicyFrameworkArtifact(
-        {
-          ...artifact,
-          useClassification: { sourceUrl: 'https://www.digital.gov.au/ai/appendix-d/' },
-        },
-        [policy],
-      ).errors,
-    ).toContainEqual(
-      expect.stringContaining('useClassification.sourceUrl: URL must use the canonical source representation'),
-    );
-  });
-});
-
 describe('validateDevelopments', () => {
   it('flags invalid scores and statuses', () => {
     const report = validateDevelopments([
@@ -1744,45 +1627,26 @@ describe('validateBodies', () => {
     enabled: true,
     automation: 'automatic',
   };
-  const agency = buildAgency({
-    id: 'diser',
-    bodyId: 'disr',
-    name: 'Department of Industry, Science and Resources',
-    website: 'https://www.industry.gov.au/',
-  });
-
   it('rejects a scope decision on a date that does not exist', () => {
     const rolled = bodies.map((body) =>
       body.id === 'disr' ? { ...body, scope: { ...body.scope, decidedAt: '2026-02-30' } } : body,
     );
-    expect(validateBodies(rolled, [source], {}).errors).toEqual([
+    expect(validateBodies(rolled, [source]).errors).toEqual([
       'bodies:disr: scope decidedAt must be YYYY-MM-DD',
     ]);
   });
 
-  it('accepts sources and directory records that resolve to their body', () => {
-    const subUnit = buildAgency({
-      id: 'disr-ai-unit',
-      bodyId: 'disr',
-      name: 'Department of Industry, Science and Resources - AI unit',
-      website: 'https://www.industry.gov.au/ai',
-    });
-    expect(validateBodies(bodies, [source], { agencies: [agency, subUnit] }).errors).toEqual([]);
-  });
-
-  it('fails an unknown body, a foreign host and a name mismatch', () => {
+  it('fails an unknown body and a foreign host', () => {
     const report = validateBodies(
       bodies,
       [
         { ...source, id: 'orphan', bodyId: 'nope' },
         { ...source, id: 'foreign', url: 'https://www.finance.gov.au/news' },
       ],
-      { agencies: [{ ...agency, name: 'Department of Industry' }] },
     );
     expect(report.errors).toEqual([
       'watchSources:orphan: unknown bodyId nope',
       "watchSources:foreign: host www.finance.gov.au is not one of body disr's hosts",
-      'agencies:diser: name "Department of Industry" differs from body disr ("Department of Industry, Science and Resources")',
     ]);
   });
 
@@ -1790,7 +1654,6 @@ describe('validateBodies', () => {
     const report = validateBodies(
       bodies.filter((body) => body.jurisdiction !== 'nt'),
       [{ ...source, jurisdiction: 'nsw' }],
-      {},
     );
     expect(report.errors).toEqual([
       'bodies: no tier A body for nt',
@@ -1800,7 +1663,7 @@ describe('validateBodies', () => {
 
   it('reports a malformed bodies file instead of throwing', () => {
     expect(
-      validateBodies([{ ...bodies[0], tier: 'D' }], [], {}).errors,
+      validateBodies([{ ...bodies[0], tier: 'D' }], []).errors,
     ).toEqual(['bodies:nsw-gov: invalid tier']);
   });
 });

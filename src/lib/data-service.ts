@@ -46,7 +46,6 @@ import {
 	type CitationState,
 } from "@/lib/articles";
 import {
-	type Agency,
 	type ArticleType,
 	type CollectionMeta,
 	type DatePrecision,
@@ -258,52 +257,6 @@ async function getWithheldTimelineEventIds(
 		}
 	}
 	return withheld;
-}
-
-function toPublicAgencies(
-	agencies: Agency[],
-	now: Date,
-	publicPolicyIds: Set<string>,
-): Agency[] {
-	return agencies.map((agency) => {
-		const verification = projectVerificationForPublic(
-			agency.verification,
-			now,
-		);
-		const isVerified = verification.status === "verified";
-		const policies = isVerified
-			? agency.policies?.filter((id) => publicPolicyIds.has(id))
-			: undefined;
-		return {
-			id: agency.id,
-			bodyId: agency.bodyId,
-			name: agency.name,
-			acronym: agency.acronym,
-			level: agency.level,
-			jurisdiction: agency.jurisdiction,
-			aiTransparencyStatement: isVerified
-				? agency.aiTransparencyStatement
-				: undefined,
-			aiUsageDisclosure: isVerified
-				? agency.aiUsageDisclosure
-				: undefined,
-			website: agency.website,
-			policies: policies?.length ? policies : undefined,
-			transparencyStatementUrl: isVerified
-				? agency.transparencyStatementUrl
-				: undefined,
-			lastUpdated: isVerified ? agency.lastUpdated : undefined,
-			hasPublishedStatement: isVerified
-				? agency.hasPublishedStatement
-				: undefined,
-			accountableOfficial: isVerified
-				? agency.accountableOfficial
-				: undefined,
-			contactEmail: isVerified ? agency.contactEmail : undefined,
-			auditFindings: isVerified ? agency.auditFindings : undefined,
-			verification,
-		};
-	});
 }
 
 // ---------------------------------------------------------------------------
@@ -567,56 +520,6 @@ export async function sourceUrlExists(
 			review.status !== "rejected" &&
 			!isRelatedPolicyReview(review, options.relatedPolicyId),
 	);
-}
-
-// ---------------------------------------------------------------------------
-// Agency operations
-// ---------------------------------------------------------------------------
-
-export async function getAgencies(
-	filters?: {
-		level?: string;
-		jurisdiction?: string;
-	},
-	options: DataServiceOptions = {},
-): Promise<Agency[]> {
-	const access = options.access ?? "public";
-	const now = options.now ?? new Date();
-
-	let agencies = await readJsonFile<Agency[]>(dataFile("agencies"), []);
-	if (filters?.level) {
-		agencies = agencies.filter((a) => a.level === filters.level);
-	}
-	if (filters?.jurisdiction) {
-		agencies = agencies.filter((a) => a.jurisdiction === filters.jurisdiction);
-	}
-	const sorted = agencies.sort((a, b) => a.name.localeCompare(b.name));
-	if (access === "admin") return sorted;
-	const publicPolicyIds = sorted.some((agency) => agency.policies?.length)
-		? new Set(
-				(await getPolicies(undefined, { now })).map(
-					(policy) => policy.id,
-				),
-			)
-		: new Set<string>();
-	return toPublicAgencies(sorted, now, publicPolicyIds);
-}
-
-export async function getCommonwealthAgencies(
-	options: DataServiceOptions = {},
-): Promise<Agency[]> {
-	const access = options.access ?? "public";
-	const now = options.now ?? new Date();
-	const agencies = await readJsonFile<Agency[]>(dataFile("commonwealthAgencies"), []);
-	if (access === "admin") return agencies;
-	const publicPolicyIds = agencies.some((agency) => agency.policies?.length)
-		? new Set(
-				(await getPolicies(undefined, { now })).map(
-					(policy) => policy.id,
-				),
-			)
-		: new Set<string>();
-	return toPublicAgencies(agencies, now, publicPolicyIds);
 }
 
 // ---------------------------------------------------------------------------
@@ -1114,58 +1017,6 @@ export async function upsertDevelopment(
 	}
 	await writeJsonFile(dataFile("developments"), developments);
 	return normalized;
-}
-
-export async function getPolicyFrameworkArtifact(
-	options: DataServiceOptions = {},
-): Promise<Record<string, unknown> | null> {
-	const artifact = await readJsonFile<Record<string, unknown>>(
-		dataFile("policyFramework"),
-		{},
-	);
-	if (options.access === "admin") return artifact;
-	const relatedPolicyId = artifact.relatedPolicyId;
-	if (typeof relatedPolicyId !== "string") return null;
-	const relatedPolicy = await getPolicyById(relatedPolicyId, {
-		now: options.now,
-	});
-	if (!relatedPolicy) return null;
-	const artifactVerification =
-		artifact.verification as RecordVerification | undefined;
-	if (
-		!artifactVerification ||
-		!isPubliclyEstablished(
-			artifactVerification,
-			options.now ?? new Date(),
-		)
-	) {
-		return null;
-	}
-	const artifactCheckedAt = new Date(
-		artifactVerification.checkedAt ?? "",
-	).getTime();
-	const policyCheckedAt = new Date(
-		relatedPolicy.verification.checkedAt ?? "",
-	).getTime();
-	if (
-		!Number.isFinite(artifactCheckedAt) ||
-		!Number.isFinite(policyCheckedAt) ||
-		artifactCheckedAt < policyCheckedAt
-	) {
-		return null;
-	}
-	const artifactHash = artifactVerification.source.contentHash;
-	const policyHash = relatedPolicy.verification.source.contentHash;
-	if (artifactHash && policyHash && artifactHash !== policyHash) {
-		return null;
-	}
-	return {
-		...artifact,
-		verification: projectVerificationForPublic(
-			artifactVerification,
-			options.now ?? new Date(),
-		),
-	};
 }
 
 export interface ArticleCitation {

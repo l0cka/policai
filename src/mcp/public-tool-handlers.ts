@@ -7,7 +7,6 @@ import type {
   LegalForce,
 } from "@/lib/rule-finder/scope";
 import type {
-  Agency,
   ApiCourtRequirement,
   ArticleType,
   CourtRequirementModality,
@@ -316,43 +315,6 @@ export async function handleListTimeline(
         : {}),
       sourceUrl: event.sourceUrl,
       verificationStatus: event.verification.status,
-    })),
-  };
-}
-
-export async function handleListAgencies(
-  input: {
-    level?: string;
-    jurisdiction?: string;
-    commonwealth?: boolean;
-    limit?: number;
-  },
-  options: PublicClientOptions = {},
-) {
-  const response = await requestApi<ApiListResponse<Agency>>(
-    "/api/agencies",
-    {
-      level: input.level,
-      jurisdiction: input.jurisdiction,
-      commonwealth: input.commonwealth,
-    },
-    options,
-  );
-  const limit = input.limit ?? 50;
-  return {
-    total: response.total,
-    count: Math.min(response.data.length, limit),
-    agencies: response.data.slice(0, limit).map((agency) => ({
-      id: agency.id,
-      name: agency.name,
-      acronym: agency.acronym,
-      level: agency.level,
-      jurisdiction: agency.jurisdiction,
-      website: agency.website,
-      hasPublishedStatement: agency.hasPublishedStatement,
-      transparencyStatementUrl: agency.transparencyStatementUrl,
-      lastUpdated: agency.lastUpdated,
-      verificationStatus: agency.verification.status,
     })),
   };
 }

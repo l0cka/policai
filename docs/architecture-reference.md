@@ -81,16 +81,16 @@ src/
 │   │                             #   so no CDN caches it). To withdraw, restore notFound()
 │   ├── policies/[id]/            # Policy detail (server) + client tabs
 │   └── api/                      # Public read API + authenticated write routes:
-│                                 #   policies, policies/[id], policies/[id]/markdown, agencies,
-│                                 #   timeline, network, status, developments, legislation,
+│                                 #   policies, policies/[id], policies/[id]/markdown,
+│                                 #   timeline, status, developments, legislation,
 │                                 #   court-requirements, rule-finder, analysis,
-│                                 #   signal/reviews (Bearer token), approvals (passkey signed)
+│                                 #   approvals (passkey signed)
 ├── components/                   # UI, layout, visualisation, and browser WebMCP components
 ├── lib/
 │   ├── data-service.ts           # File-backed reads/writes over the repo JSON
 │   ├── file-store.ts             # JSON I/O; reads the build-time bundle on Workers, disk elsewhere
 │   ├── validate-data.ts          # Data schema enforcement (used by CI + collector)
-│   ├── validate/                 # Modular validators (articles, collector, court-requirements, coverage, dta-framework, obligations, primitives, verification)
+│   ├── validate/                 # Modular validators (articles, collector, court-requirements, coverage, obligations, primitives, verification)
 │   ├── obligations.ts            # Audit catalog projection builder (/data/audit-catalog.json)
 │   ├── legislation/              # Lifecycle model, parliamentary progress, and FRL/state bill parsers
 │   ├── rule-finder/              # Rule-scope parsing, questions, and exports
@@ -150,12 +150,9 @@ docs/                             # collector.md + docs index
    so `/developments#<id>` reveals the entry past the other tab and filters and
    moves focus to the revealed row; dismissed rows never reach the browser.
    [editorial-policy.md](./editorial-policy.md) allows those fragment links.
-3. **Editorial directories** (`data/timeline.json`, `data/agencies.json`,
-   `data/commonwealth-agencies.json`): may contain records awaiting review and
-   are never served statically; `/data/*.json` route handlers apply public
-   verification filters.
-   The DTA framework artifact is also editorial and is withheld whenever its
-   related register policy is withheld.
+3. **Editorial timeline** (`data/timeline.json`): may contain records awaiting
+   review and is never served statically; its `/data/timeline.json` route
+   handler applies public verification filters.
 4. **Collector** (`src/lib/pipeline/collect.ts`): a pure orchestrator. It
    fetches sources, extracts candidates, diffs them against
    `data/watch-state.json`, classifies them, and returns developments, review
@@ -254,7 +251,7 @@ it, `THEMES` and the theme helpers from `@/lib/themes`.
   `data/policies.json` in the same PR. `tags` stay free-form keywords for
   search, `keywords` metadata, related records and the courts view; they are
   not themes. `/coverage` charts records by `themes` and jurisdiction, and
-  `/api/network` connects records that share `themes`.
+  policy pages link related records that share `themes`.
 - **PolicyDate:** `Policy.dates[]` entries, `type` (`POLICY_DATE_TYPES`),
   calendar `date`, required `precision` (`day | month | year`; month/year dates
   anchor on the first day and never render a day), optional `primary` and
@@ -306,13 +303,10 @@ tokens from `design/tokens.css` (the `StatusPill` in
 None are required to run the site or collector. Optional (see `.env.example`):
 
 ```bash
-POLICAI_SIGNAL_TOKEN=          # HTTPS /api/signal/* Bearer token (Grok Bot product path)
-POLICAI_SIGNAL_GITHUB_TOKEN=   # Worker secret; Signal POST and /api/approvals commit changed files through GitHub
-POLICAI_SIGNAL_COMMIT_TARGET=  # pr (default) | main for Signal persistence
-POLICAI_SIGNAL_GITHUB_REPO=    # optional owner/repo for Signal persistence (default: l0cka/policai)
-POLICAI_SIGNAL_REVIEWERS=      # allowlist for Signal dismiss actions (default: Daniel Alkurdi,Daniel)
+POLICAI_SIGNAL_GITHUB_TOKEN=   # Worker secret; /api/approvals stores signed approvals on GitHub with it
+POLICAI_SIGNAL_GITHUB_REPO=    # optional owner/repo for stored approvals (default: l0cka/policai)
+POLICAI_SIGNAL_REVIEWERS=      # reviewers the MCP write tools accept while no passkey is registered (default: Daniel Alkurdi,Daniel)
 POLICAI_MCP_WRITE=             # 1 = npm run mcp registers its write tools; unset, the server is read-only
-POLICAI_MCP_ADMIN_TOKEN=       # signal:reviews recovery apply only (laptop recovery; not the bot path)
 AUDIT_REGISTER_TIMEOUT_MS=     # per-attempt timeout in ms for audit-register.ts (default: 45000)
 AUDIT_REGISTER_ATTEMPTS=       # attempts for audit-register.ts (default: 2)
 AUDIT_REGISTER_RETRY_DELAY_MS= # retry backoff in ms for audit-register.ts (default: 1000)

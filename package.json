@@ -33,7 +33,6 @@
     "report:data-quality": "tsx scripts/report-data-quality.ts",
     "discover:sources": "tsx scripts/discover-sources.ts",
     "survey:site-reuse": "tsx scripts/survey-site-reuse.ts",
-    "signal:reviews": "tsx scripts/signal-source-reviews.ts",
     "mcp": "tsx src/mcp/server.ts",
     "mcp:public": "tsx src/mcp/public-server.ts",
     "test": "vitest run",

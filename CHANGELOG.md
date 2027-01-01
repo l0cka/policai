@@ -7,6 +7,13 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed
+
+- Removed `/api/agencies`, `/api/network`, `/data/agencies.json`,
+  `/data/commonwealth-agencies.json`, `/data/dta-ai-policy-framework.json` and the
+  public MCP tool `list_agencies`.
+- Removed the Signal dismiss API (`/api/signal/reviews`) and its review card workflow.
+
 ## [0.2.0] - 2026-08-26
 
 ### Added

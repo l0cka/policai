@@ -38,7 +38,7 @@ import {
 import {
   isSignalReviewer,
   signalReviewers,
-} from '@/lib/signal-source-reviews';
+} from '@/lib/signal-reviewers';
 import {
   MAX_THEMES_PER_RECORD,
   MIN_RECORDS_PER_THEME,

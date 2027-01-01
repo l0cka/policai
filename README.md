@@ -34,9 +34,7 @@ Product surface:
 - `data/developments.json` — the automated radar feed, combined at read time
   with verified legacy announcements from the editorial chronology
 - `public/data/meta.json` — public collection health metadata
-- `data/dta-ai-policy-framework.json` — editorial visualization artifact gated by its related policy
-- `data/timeline.json`, `agencies.json`, `commonwealth-agencies.json` —
-  editorial datasets whose public JSON routes apply verification filters
+- `data/timeline.json` — editorial dataset whose public JSON route applies verification filters
 - `data/watch-state.json` — retryable candidate and source-snapshot state
 - `data/source-reviews.json` — detections staged for curated review
 - `data/source-monitoring.json` — the manual-source review ledger

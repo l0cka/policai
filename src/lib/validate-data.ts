@@ -1,5 +1,4 @@
 import {
-  AGENCY_LEVELS,
   COLLECTION_HEALTH_STATUSES,
   DATE_PRECISIONS,
   DEADLINE_DATE_TYPES,
@@ -12,7 +11,6 @@ import {
   SOURCE_REVIEW_STATUSES,
   SOURCE_RUN_STATUSES,
   TIMELINE_EVENT_TYPES,
-  type Agency,
   type CollectionMeta,
   type Development,
   type Policy,
@@ -73,7 +71,6 @@ export {
   validateWatchSources,
   validateWatchState,
 } from '@/lib/validate/collector';
-export { validatePolicyFrameworkArtifact } from '@/lib/validate/dta-framework';
 export { validateBodies, validateRuleScopes, validateSiteReuse } from './validate/coverage';
 export { validateObligations } from './validate/obligations';
 export {
@@ -573,54 +570,6 @@ export function validateThemeCoverage(
       );
     }
   }
-  return { errors, warnings };
-}
-
-export function validateAgencies(
-  agencies: Agency[],
-  fileLabel: string,
-): ValidationReport {
-  const errors: string[] = [];
-  const warnings: string[] = [];
-  const ids = new Set<string>();
-  let unverifiedCount = 0;
-
-  agencies.forEach((agency, index) => {
-    const label = `${fileLabel}:${agency.id || index}`;
-    if (!isNonEmptyString(agency.id)) errors.push(`${label}: missing id`);
-    else if (ids.has(agency.id)) errors.push(`${label}: duplicate id`);
-    else ids.add(agency.id);
-
-    if (!isNonEmptyString(agency.name)) errors.push(`${label}: missing name`);
-    if (!isOneOf(JURISDICTIONS, agency.jurisdiction))
-      errors.push(`${label}: invalid jurisdiction "${agency.jurisdiction}"`);
-    if (!isOneOf(AGENCY_LEVELS, agency.level))
-      errors.push(`${label}: invalid level "${agency.level}"`);
-    if (typeof agency.hasPublishedStatement !== 'boolean')
-      errors.push(`${label}: hasPublishedStatement must be boolean`);
-    if (!isAllowedSourceHost(agency.website))
-      errors.push(`${label}: website is not an allowed official source`);
-
-    const evidenceUrl =
-      agency.transparencyStatementUrl || agency.website;
-    const verificationReport = validateVerification(
-      label,
-      evidenceUrl,
-      agency.verification,
-    );
-    errors.push(...verificationReport.errors);
-    warnings.push(...verificationReport.warnings);
-    if (agency.verification?.status !== 'verified') {
-      unverifiedCount++;
-    }
-  });
-
-  if (unverifiedCount > 0) {
-    warnings.push(
-      `${fileLabel}: ${unverifiedCount} agency records await editorial review; unverified narrative is withheld from public reads`,
-    );
-  }
-
   return { errors, warnings };
 }
 

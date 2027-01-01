@@ -12,10 +12,7 @@ import { canonicalizeSourceUrl, parseSourceUrl } from "../src/lib/source-url";
 import type { WatchState } from "../src/lib/pipeline/collect";
 
 const DATA_FILES = [
-	"agencies.json",
-	"commonwealth-agencies.json",
 	"developments.json",
-	"dta-ai-policy-framework.json",
 	"policies.json",
 	"source-monitoring.json",
 	"source-reviews.json",

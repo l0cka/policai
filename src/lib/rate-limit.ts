@@ -38,8 +38,6 @@ export interface RateLimitConfig {
 /** Every bucket. wrangler.jsonc declares one binding per entry, same numbers. */
 export const RATE_LIMITS = {
   publicApi: { bucket: 'public-api', binding: 'RATE_LIMIT_PUBLIC_API', limit: 60, windowSeconds: 60 },
-  signalReviews: { bucket: 'signal-reviews', binding: 'RATE_LIMIT_SIGNAL_REVIEWS', limit: 20, windowSeconds: 60 },
-  signalReview: { bucket: 'signal-review', binding: 'RATE_LIMIT_SIGNAL_REVIEW', limit: 30, windowSeconds: 60 },
   approvals: { bucket: 'approvals', binding: 'RATE_LIMIT_APPROVALS', limit: 10, windowSeconds: 60 },
 } as const satisfies Record<string, RateLimitConfig>;
 

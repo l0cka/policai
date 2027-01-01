@@ -276,8 +276,8 @@ recorded the platform. Once the snapshot holds the current fingerprint the
 platform counts only through the last-resort candidates, as above, for
 snapshots and current-scheme verified hashes; a record whose verified hash
 is still #244 stages one review until re-approval.
-Stored-to-stored comparisons (two staged reviews of one transition, the DTA
-artifact or a court requirement against its policy) compare hashes as before
+Stored-to-stored comparisons (two staged reviews of one transition, or a
+court requirement against its policy) compare hashes as before
 and still need both sides re-verified together. `transitionForDocumentHash`
 in the pending-candidate loop compares the fresh current fingerprint with the
 latest staged transition and never accepts an earlier-scheme match: it runs
@@ -960,8 +960,8 @@ The mailbox (`src/lib/approval-mailbox.ts`) holds only signed approvals, so
 its integrity comes from the signatures, not from who wrote the branch.
 GitHub refuses a request without a `User-Agent` and Workers `fetch` sends
 none, so every request carries the collector identity. The mailbox and the
-decisions on `main` are read through `src/lib/github-file.ts`, the reader
-Signal also uses: the contents API, then the blob API for a file over 1 MB.
+decisions on `main` are read through `src/lib/github-file.ts`, which
+uses the contents API, then the blob API for a file over 1 MB.
 
 Each append drops the approvals that `main` has already consumed, so the
 file stays small. An approval is consumed when `data/source-reviews.json` on
@@ -1039,7 +1039,7 @@ data file fails the check. A path that neither side has reads as empty.
   revision and verification rules behind them, `data/editor-passkeys.json`, and `tsconfig.json`, `package.json` and
   `package-lock.json`, which decide what the base install and `tsx` load. It
   does not cover every module the script loads. The rest of the import closure
-  (`file-store.ts` and its lock, overlay and bundle helpers,
+  (`file-store.ts` and its lock and bundle helpers,
   `register-audit.ts`, `coverage-report.ts`, `source-url.ts`, `utils.ts`,
   `src/types/index.ts`, `calendar-date.ts`, `scraper-filter.ts`, and the
   `pipeline/` and `legislation/` modules they import) is ordinary collector and site code;
@@ -1091,8 +1091,8 @@ or `data/developments.json`) and appends the batches to
 `data/reconfirmations.json`. It prints each batch's approve link and every
 record that needs a full review instead. A source that changed, went missing,
 refused the collector, or was verified from a browser capture that a plain
-read cannot compare is never batched. Dismissed developments and the DTA
-framework's policy are never batched either.
+read cannot compare is never batched. Dismissed developments are never batched
+either.
 
 `propose` and `npm run audit:register` read sources through the HostGate
 (`createRegisterAuditGate` in `src/lib/register-audit.ts`): robots.txt, a
@@ -1185,179 +1185,6 @@ or response with no stages counts as a failure in the source health ledger, so
 a format change cannot pass silently. A run without a browser skips the APH
 watches but still runs the Federal Register ones. Run one watch with
 `npm run collect -- --source=track:<policyId>`.
-
-### Policai Signal (Grok Bot)
-
-**Policai Signal** is Daniel’s Grok Bot
-(`fa9b5c47-349a-438e-acfc-75055f2d6b8f`). It is another AI agent, so it
-cannot approve anything. It alerts Daniel to pending reviews, previews them,
-and dismisses new-source leads Daniel rejects. Approval happens only with
-Daniel's passkey on policai.org (see above). Product path:
-**HTTPS on policai.org**. The bot can reach HTTPS with a masked env secret; it
-has **no** Argus SSH, **will not** run a TTY CLI, and **cannot** merge PRs.
-
-#### Bot-facing HTTPS API
-
-Base: `https://policai.org`. Auth header on every Signal call:
-
-```http
-Authorization: Bearer $POLICAI_SIGNAL_TOKEN
-```
-
-Bot env (masked prompt; never paste into chat): **`POLICAI_SIGNAL_TOKEN`**.
-
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/signal/reviews/<reviewId>` | Dry-run / current state for one review |
-| `POST` | `/api/signal/reviews` | Apply `dismiss` |
-
-**Dry-run (harmless first test):**
-
-```bash
-curl -sS -H "Authorization: Bearer $POLICAI_SIGNAL_TOKEN" \
-  "https://policai.org/api/signal/reviews/<reviewId>"
-```
-
-Returns `{ success, dryRun, review, approve, dismiss }`. No write.
-`approve` is always `{ allowed: false, reason }`, and the reason says that
-Daniel approves with his passkey on policai.org.
-`dismiss.blockers` explains why a review cannot be dismissed.
-
-**Apply:**
-
-```bash
-curl -sS -X POST "https://policai.org/api/signal/reviews" \
-  -H "Authorization: Bearer $POLICAI_SIGNAL_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "reviewId": "<id>",
-    "action": "dismiss",
-    "reviewer": "Daniel Alkurdi",
-    "attestation": {
-      "replyText": "<Dan reply verbatim>",
-      "chatMessageId": "<message id>",
-      "cardId": "<id>",
-      "decidedAt": "2026-10-19T05:00:00.000Z"
-    }
-  }'
-```
-
-`action` must be `dismiss`, which runs `rejectStagedSource`. `approve`
-returns `approve_not_allowed` (403) and changes nothing. Reviewer must be
-allowlisted (`POLICAI_SIGNAL_REVIEWERS`, default `Daniel Alkurdi` and
-`Daniel`). `attestation.cardId` must equal `reviewId`.
-
-Attestation is stored in the review's rejection reason as:
-
-```text
-Daniel Alkurdi (Signal): <reply verbatim>
-chatMessageId: …
-cardId: …
-decided: <Australia/Sydney> (<ISO>)
-relayed by Policai Signal
-```
-
-It must not claim TTY typing.
-
-**Idempotent:** dismiss on an already `rejected` review returns
-`noop: true` and the current state.
-
-**Errors (bot returns these to Dan):**
-
-| `code` | When |
-| --- | --- |
-| `unauthorized` | Missing/wrong Bearer token |
-| `signal_token_unconfigured` | Worker missing the `POLICAI_SIGNAL_TOKEN` secret |
-| `not_found` | Unknown review id |
-| `approve_not_allowed` (403) | `action` was `approve`; Daniel approves with his passkey instead |
-| `invalid_action` / `invalid_request` (400) | Unknown action, or missing fields |
-| `dismiss_blocked` / `tracked_record_dismiss` | Tracked-record and approved reviews cannot be dismissed |
-| `reviewer_not_allowlisted` | Reviewer not in allowlist |
-| `invalid_attestation` | Missing reply / message id / card id |
-| `github_token_unconfigured` (503) | Worker missing the `POLICAI_SIGNAL_GITHUB_TOKEN` secret; nothing ran |
-| `github_unavailable` (502) | `main` could not be resolved on GitHub |
-| `main_moved` (409) | `main` target only: `main` moved after the read; retry |
-| `github_persist_failed` (502) | Commit, branch or PR creation failed; nothing merged |
-
-Rate limit: 20 POST / 30 GET per client IP per minute on `/api/signal/*`. The
-client is Cloudflare's `cf-connecting-ip`, never `X-Forwarded-For`, and every
-review id shares the one GET budget.
-
-**Persistence:** Git is the database. Signal POST runs on the `policai`
-Worker, which has no writable project filesystem, so it commits through the
-GitHub API instead. The route works in
-`src/app/api/signal/reviews/route.ts` with `src/lib/signal-git-persist.ts` and
-`src/lib/data-overlay.ts`:
-
-1. It resolves GitHub `main` to one base commit with
-   `POLICAI_SIGNAL_GITHUB_TOKEN` (repository `POLICAI_SIGNAL_GITHUB_REPO`,
-   default `l0cka/policai`).
-2. It runs the dismissal inside `runWithDataOverlay`. Every data read comes
-   from the file at that commit (contents API, blob API for files over
-   1 MB). Writes stay in memory, and no lock file is taken.
-3. If the decision is a noop or changes no file, it returns
-   `persistence.skipped` and commits nothing.
-4. Otherwise it commits only the changed files on top of the base commit's
-   tree. A collector commit to `main` since the last deploy is kept, because
-   the decision read `main`, not the deployed copy.
-
-Targets:
-
-- `pr` (default): branch `signal/<action>-<reviewId>`. If an open PR already
-  has that head, the response returns that PR with `persistence.existing: true`
-  and no new commit. It does not compare the decision or the base, so a retry
-  after `main` moved, or with a different attestation, does not save the new
-  decision until Dan merges or closes the open PR. A leftover branch with no
-  open PR is force-updated. Dan merges; the bot never merges.
-- `main` (`POLICAI_SIGNAL_COMMIT_TARGET=main`): fast-forward `main` without
-  force. If `main` moved after the read, the request fails with `main_moved`
-  and nothing is written. Send the same request again to decide against the
-  new `main`.
-
-`persistence` reports `target`, `branch`, `commitSha`, `prUrl`, `htmlUrl`,
-`baseSha` and the committed `files`. The site shows the decision only after
-the PR merges (or the `main` push lands) and Workers Builds deploys it.
-
-Worker requirements: the `POLICAI_SIGNAL_GITHUB_TOKEN` secret must be set on
-the `policai` Worker, or POST returns `github_token_unconfigured` (503) before
-any decision runs. `wrangler.jsonc` turns off the workers.dev URL, so
-`/api/signal/*` answers only on policai.org.
-
-#### Pending cards (read-only)
-
-The bot reads pending rows from:
-
-`https://raw.githubusercontent.com/l0cka/policai/main/data/source-reviews.json`
-
-`npm run signal:reviews` reprints the same cards locally. Empty queue:
-`No pending source reviews.` `formatPendingSourceReviewCards` in
-`src/lib/signal-source-reviews.ts` is pure. Keep `pending_review` rows; order
-by `discoveredAt` descending, then `id` in `en-AU`. Each card:
-
-```text
-id: <id, one line>
-title: <title, one line>
-url: <sourceUrl>
-jurisdiction: <display name>
-change: <one line, from the target id and entry kind>
-summary: <analysis.summary, one line, at most 160 characters, ellipsis if cut>
-relevance: <analysis.relevanceScore>
-discovered: <discoveredAt in Australia/Sydney>
-retrieved: <sourceEvidence.retrievedAt in Australia/Sydney, or "not recorded">
-```
-
-Omit `jurisdiction` when the staged record has none and
-`analysis.suggestedJurisdiction` is empty. Display names are Federal, New
-South Wales, Victoria, Queensland, Western Australia, South Australia,
-Tasmania, Australian Capital Territory, and Northern Territory. Dates use
-`en-AU` with `timeZone: "Australia/Sydney"`. Footer: `1 pending source
-review.` or `N pending source reviews.`
-
-`.github/workflows/signal-review-cards.yml` is manual read-only reprint.
-
-**Recovery only (not bot):** `npm run signal:reviews -- apply` can dismiss
-or verify on a laptop when HTTPS is down. It cannot approve or publish. The
-bot must not be told to SSH to Argus or run `signal:reviews apply`.
 
 One-off publication scripts must also enter through `stageSourceUrl()` or the
 controlled `stageSourceCapture()` fallback rather than constructing a review

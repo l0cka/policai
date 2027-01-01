@@ -1,7 +1,6 @@
 /* @vitest-environment node */
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GET as agencies } from "@/app/api/agencies/route";
 import { GET as courtRequirements } from "@/app/api/court-requirements/route";
 import { GET as developments } from "@/app/api/developments/route";
 import { GET as legislation } from "@/app/api/legislation/route";
@@ -20,7 +19,6 @@ const JURISDICTION_MESSAGE =
 type Get = (request: Request) => Promise<Response>;
 
 const routes: Record<string, Get> = {
-  agencies,
   "court-requirements": courtRequirements,
   developments,
   legislation,
@@ -29,7 +27,6 @@ const routes: Record<string, Get> = {
 };
 
 const rejected: [string, string, string][] = [
-  ["agencies", "jurisdiction=nz", JURISDICTION_MESSAGE],
   ["developments", "jurisdiction=nz", JURISDICTION_MESSAGE],
   [
     "developments",
