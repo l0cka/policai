@@ -129,10 +129,6 @@ export function isSubscriptionPlanTier(value: unknown): value is SubscriptionPla
   );
 }
 
-export function getPlanApiQuota(plan: SubscriptionPlan): ApiPlanQuota {
-  return API_PLAN_QUOTAS[plan];
-}
-
 export function assertApiKeyRole(value: unknown): ApiKeyRole {
   if (value === 'auditor' || value === 'owner') {
     throw new ValidationError(HUMAN_ATTESTATION_GUARDRAIL_MESSAGE);

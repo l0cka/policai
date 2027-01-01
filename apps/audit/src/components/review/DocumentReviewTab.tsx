@@ -1087,4 +1087,3 @@ export function DocumentReviewTab({
   );
 }
 
-export { REVIEW_SEVERITIES };
