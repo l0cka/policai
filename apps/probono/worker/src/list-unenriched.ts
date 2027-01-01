@@ -1,3 +1,4 @@
+import type { Pool } from 'pg';
 import { closePool, getPool } from './lib/db.js';
 import { fetchItemPage, type PageText } from './lib/page-text.js';
 import { mapWithConcurrency } from './lib/page-title.js';
@@ -31,8 +32,7 @@ export async function withPages(
   }));
 }
 
-async function main() {
-  const pool = getPool();
+export async function listUnenriched(pool: Pool): Promise<UnenrichedItem[]> {
   const { rows } = await pool.query<UnenrichedItem>(
     `SELECT i.id, i.title, i.url, i.excerpt, i.published_at, s.name AS source_name, s.stream_hint
      FROM items i JOIN sources s ON s.id = i.source_id
@@ -40,6 +40,11 @@ async function main() {
      ORDER BY i.created_at DESC
      LIMIT 40`,
   );
+  return rows;
+}
+
+async function main() {
+  const rows = await listUnenriched(getPool());
   await closePool();
   console.log(JSON.stringify(await withPages(rows), null, 2));
 }

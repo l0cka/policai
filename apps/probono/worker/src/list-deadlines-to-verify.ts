@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import type { Pool } from 'pg';
 import { closePool, getPool } from './lib/db.js';
 import { selectItemsToVerify, type VerifyCandidate } from './lib/deadline-verify.js';
 
@@ -21,8 +22,8 @@ export const CANDIDATES_SQL = `
         AND d->>'date' >= to_char((now() AT TIME ZONE 'Australia/Sydney') - interval '30 days', 'YYYY-MM-DD'))
   ORDER BY i.id`;
 
-export async function listDeadlinesToVerify(limit: number) {
-  const { rows } = await getPool().query<VerifyCandidate>(CANDIDATES_SQL);
+export async function listDeadlinesToVerify(limit: number, pool: Pool = getPool()) {
+  const { rows } = await pool.query<VerifyCandidate>(CANDIDATES_SQL);
   return selectItemsToVerify(rows, new Date(), { limit });
 }
 

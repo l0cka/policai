@@ -1,6 +1,6 @@
 import { decodeEntities } from './page-title.js';
 import { scrapeViaFirecrawl } from './firecrawl-client.js';
-import { publicFetch, readCapped } from './public-fetch.js';
+import { COLLECTOR_USER_AGENT, publicFetch, readCapped } from './public-fetch.js';
 
 /*
  * The source page as plain text, for the deadline verifier. Firecrawl first
@@ -9,7 +9,6 @@ import { publicFetch, readCapped } from './public-fetch.js';
  * extension wording in a footer or a long middle still counts.
  */
 
-const UA = 'Mozilla/5.0 (compatible; ProBonoRadar/1.0; +https://a2j.policai.org) deadline-verifier';
 const MAX_BYTES = 1024 * 1024;
 
 export type PageText = { text: string; via: 'firecrawl' | 'direct' };
@@ -77,7 +76,7 @@ export async function fetchDirect(url: string, timeoutMs = 20_000): Promise<stri
   try {
     const res = await publicFetch(url, {
       signal: AbortSignal.timeout(timeoutMs),
-      headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml' },
+      headers: { 'user-agent': COLLECTOR_USER_AGENT, accept: 'text/html,application/xhtml+xml' },
     });
     if (!res.ok) return null;
     const type = res.headers.get('content-type') ?? '';

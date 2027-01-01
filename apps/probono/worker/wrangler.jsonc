@@ -1,0 +1,30 @@
+{
+	"$schema": "../../../node_modules/wrangler/config-schema.json",
+	"name": "a2j-pipeline",
+	"main": "src/cloud/worker.ts",
+	"compatibility_date": "2026-10-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	// The enrichment prompt is apps/probono/RUNBOOK.md, bundled as text.
+	"rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+	// Runs fetch() in the Cloudflare location nearest the database in AWS Sydney.
+	"placement": { "region": "aws:ap-southeast-2" },
+	"services": [{ "binding": "SELF", "service": "a2j-pipeline" }],
+	// The same pooled Neon connection the a2j site reads through.
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "45660d5757304238ab83360f8fa5c7ea",
+			"localConnectionString": "postgres://radar:radar@127.0.0.1:5433/radar"
+		}
+	],
+	"ai": { "binding": "AI" },
+	"browser": { "binding": "BROWSER" },
+	"r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "a2j-backups" }],
+	// UTC. Sydney is 10 or 11 hours ahead, so ingest runs at 6 or 7 am.
+	// src/cloud/worker.ts maps each expression to its job.
+	"triggers": { "crons": ["0 20 * * *", "20 */4 * * *", "45 20 * * *", "5 21 * * *"] },
+	"limits": { "cpu_ms": 300000 },
+	"observability": { "enabled": true },
+	"workers_dev": false,
+	"preview_urls": false
+}

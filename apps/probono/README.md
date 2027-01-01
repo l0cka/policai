@@ -2,7 +2,9 @@
 
 Monitors the Australian Pro Bono sector with a Postgres-backed dashboard
 (`https://a2j.policai.org`) and scheduled ingestion, deterministic deadline
-verification, and local Ollama (`inkling-2-mini:latest`) enrichment workers.
+verification and model enrichment. All of it runs on Cloudflare: the `a2j`
+Worker serves the site and the `a2j-pipeline` Worker (`worker/src/cloud/`) runs
+the jobs. See [docs/hosting-argus.md](../../docs/hosting-argus.md#a2j-pipeline).
 Digest delivery is approval-gated; preserve the digest service and timer masks.
 
 ## Source, package and data boundaries
@@ -67,9 +69,8 @@ Apply schema/seed:
 
 ## Production boundary (Argus)
 
-The public dashboard runs on the Cloudflare Worker `a2j`, reading an hourly
-Neon copy of this database (see [docs/hosting-argus.md](../../docs/hosting-argus.md)).
-Everything below, the database included, stays on Argus.
+The Argus jobs described below are replaced by the `a2j-pipeline` Worker. Their
+timers and code stay until the Worker has run cleanly, then go.
 
 ### Request budgets
 
