@@ -1,8 +1,6 @@
 import { isRelevantScrapedCandidate } from '@/lib/scraper-filter';
 import { parseSourceUrl } from '@/lib/source-url';
 
-export const RELEVANCE_RULESET_VERSION = 'keyword-rules-v1';
-
 export const GOVERNANCE_TITLE_KEYWORDS = [
   'policy',
   'framework',

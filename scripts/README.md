@@ -79,34 +79,7 @@ diagnostic attempt against every source. The command rejects HTTP 200 bot
 challenges and exits non-zero when fewer than 80% of selected sources are
 usable or a critical source fails.
 
-The audit retrieves as the collector does: under the declared Policai
-identity, unless the source carries a time-boxed identity exception that is
-still live. A result for a source with such an exception reports its state in
-`identityException` and `identityNote`.
-
-## e24-report.ts
-
-Lists what the last collection run did with the 16 E24 sources (#162), offline.
-It reads `public/data/meta.json` `collector.sourceResults` and, optionally, the
-run log, and prints one line per source: critical flag, outcome, refusal kind,
-`identityException` marker and the first line of the error. A second section
-lists other sources whose failure matches a refusal pattern (`wa-ai-policy`
-reaches `www.finance.gov.au` through a linked PDF).
-
-```bash
-npm run report:e24
-npm run report:e24 -- --log=<run evidence dir>/collect.log
-npm run report:e24 -- --meta=<path> --json
-```
-
-Outcomes: `refused`, `failed`, `success`, `not-due` (a weekly source that was
-skipped), `manual` (now tracked by hand) and `not-run` (absent from the run).
-A failure is `refused` when its error, or a candidate failure for that source in
-the log, contains `ERR_HTTP2_PROTOCOL_ERROR`, `ERR_CONNECTION_RESET`/`ECONNRESET`
-or `HTTP 403`. The label is a pattern match for editorial review, not proof that
-the host refused the identity. Candidate failures appear in `meta.json` only as
-a count, so pass the log to see their errors. The source list is pinned in
-`src/lib/pipeline/e24-report.ts`, independent of the `identityException` field.
+The audit retrieves under the declared Policai identity, as the collector does.
 
 ## audit-register.ts
 
@@ -283,8 +256,8 @@ maintenance and migration command.
 `discover-sources.ts` and `report-watch-coverage.ts` take `--help` (see
 Flags). For the other scripts here, the header comment lists the flags.
 
-- `bundle-data.mjs` writes `data/` and `public/data/` into
-  `.open-next/bundled-files.txt` (outside `.open-next/assets/`) for the
+- `bundle-data.mjs` writes what the Worker reads of `data/` and `public/data/`
+  (`bundle-projection.mjs`) into `.open-next/bundled-files.txt` (outside `.open-next/assets/`) for the
   Cloudflare Workers build, where `worker.mjs` imports it as a Wrangler `Text`
   module. Only `npm run build:cloudflare` runs it.
 - `static-pages.mjs` copies build-time prerendered HTML into

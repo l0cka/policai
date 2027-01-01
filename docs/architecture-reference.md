@@ -51,8 +51,7 @@ no auth, and no admin dashboard.
 
 **Collector identity:** The collector identifies itself as
 `Policai/1.0 (+policai.org)` on every retrieval path. A refusal of that
-identity is a block we respect: the source moves to manual tracking. No source
-carries an identity exception. Granting one needs Daniel's approval.
+identity is a block we respect: the source moves to manual tracking.
 
 ## Project Structure
 

@@ -10,11 +10,6 @@ import {
 } from '../src/lib/pipeline/browser-fetch';
 import { retrieveSource } from '../src/lib/pipeline/fetch';
 import {
-  identityAuthorityFor,
-  resolveSourceIdentity,
-  type IdentityExceptionState,
-} from '../src/lib/pipeline/identity';
-import {
   getAutomaticSources,
   getManualSources,
   getSourceById,
@@ -42,8 +37,6 @@ interface SourceAuditResult {
   contentType?: string;
   contentHash?: string;
   error?: string;
-  identityException?: Exclude<IdentityExceptionState, 'none'>;
-  identityNote?: string;
 }
 
 async function mapWithConcurrency<T, R>(
@@ -85,14 +78,8 @@ async function createOptionalBrowserFetch(): Promise<BrowserFetch | null> {
 async function auditSource(
   source: WatchSource,
   browserFetchImpl: typeof fetch | undefined,
-  now: Date,
 ): Promise<SourceAuditResult> {
   const startedAt = Date.now();
-  const { state, note } = resolveSourceIdentity(source, now);
-  const identityFields =
-    state === 'none' || note === null
-      ? {}
-      : { identityException: state, identityNote: note };
   try {
     const attempt = async (
       fetchImpl: typeof fetch | undefined,
@@ -103,7 +90,6 @@ async function auditSource(
         timeoutMs,
         fetchImpl,
         hashLinkedDocuments: source.kind === 'document',
-        identityAuthority: identityAuthorityFor(source),
       });
       let extraction: {
         itemCount: number;
@@ -172,7 +158,6 @@ async function auditSource(
       finalUrl: retrieved.evidence.finalUrl,
       contentType: retrieved.evidence.contentType,
       contentHash: retrieved.evidence.contentHash,
-      ...identityFields,
     };
   } catch (error) {
     return {
@@ -187,7 +172,6 @@ async function auditSource(
       itemCount: null,
       candidateCount: 0,
       error: error instanceof Error ? error.message : String(error),
-      ...identityFields,
     };
   }
 }
@@ -207,11 +191,10 @@ async function main() {
   }
 
   const browserFetch = await createOptionalBrowserFetch();
-  const now = new Date();
   let results: SourceAuditResult[];
   try {
     results = await mapWithConcurrency(sources, 4, (source) =>
-      auditSource(source, browserFetch?.fetchImpl, now),
+      auditSource(source, browserFetch?.fetchImpl),
     );
   } finally {
     await browserFetch?.close();
@@ -244,8 +227,7 @@ async function main() {
       const detail = result.ok
         ? `${result.itemCount} items, ${result.candidateCount} AI-policy candidates, ${result.durationMs}ms`
         : result.error;
-      const identityNote = result.identityNote ? ` [${result.identityNote}]` : '';
-      console.log(`${outcome} ${result.sourceId}: ${detail}${identityNote}`);
+      console.log(`${outcome} ${result.sourceId}: ${detail}`);
     }
     console.log(
       `audit-sources: ${successes}/${results.length} sources reachable (${Math.round(

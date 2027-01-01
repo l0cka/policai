@@ -68,7 +68,10 @@ The boundaries are deliberately strict:
   On Cloudflare Workers there is no project filesystem, so
   `npm run build:cloudflare` ends with `scripts/bundle-data.mjs`, which writes
   `data/` and `public/data/` to `.open-next/bundled-files.txt` outside
-  `.open-next/assets/`. `wrangler.jsonc` loads that file as a Wrangler `Text`
+  `.open-next/assets/`. `scripts/bundle-projection.mjs` minifies the JSON and
+  drops what the Worker never reads: the MCP audit log, the approval ledgers,
+  the collector's retry memory and the working notes of closed reviews. A
+  Worker read of a new file or field needs a change there. `wrangler.jsonc` loads that file as a Wrangler `Text`
   module (`rules`), and `worker.mjs` imports it once and registers it on
   `globalThis[Symbol.for("policai.bundledFiles")]`. On Workers, `readJsonFile`
   in `src/lib/file-store.ts` and `src/lib/articles.ts` read through

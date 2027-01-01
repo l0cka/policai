@@ -29,7 +29,6 @@
     "eval:clauses": "tsx scripts/eval-clause-search.ts",
     "add:article-image": "tsx scripts/add-article-image.ts",
     "check:freshness": "tsx scripts/check-freshness.ts",
-    "report:e24": "tsx scripts/e24-report.ts",
     "report:watch-coverage": "tsx scripts/report-watch-coverage.ts",
     "report:data-quality": "tsx scripts/report-data-quality.ts",
     "discover:sources": "tsx scripts/discover-sources.ts",

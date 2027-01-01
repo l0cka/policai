@@ -1,10 +1,7 @@
 /* @vitest-environment node */
 
 import { describe, expect, it } from 'vitest';
-import {
-  analyseContentRelevance,
-  RELEVANCE_RULESET_VERSION,
-} from './analysis';
+import { analyseContentRelevance } from './analysis';
 
 describe('deterministic source analysis', () => {
   it('identifies an AI governance document without a provider', async () => {
@@ -14,7 +11,6 @@ describe('deterministic source analysis', () => {
       'Generative AI assurance guidelines',
     );
 
-    expect(RELEVANCE_RULESET_VERSION).toBe('keyword-rules-v1');
     expect(result).toMatchObject({
       isRelevant: true,
       relevanceScore: 0.65,

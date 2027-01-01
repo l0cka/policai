@@ -1,7 +1,9 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
-    "scripts/*.{ts,mjs}",
+    "scripts/{compare-classifier,replay-signed-record-check}.ts",
+    "scripts/{sync-design-tokens,sync-legal-content}.mjs",
+    "scripts/verify-*.mjs",
     "open-next.config.ts"
   ],
   "project": [

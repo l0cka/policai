@@ -11,11 +11,11 @@ This repository contains three independent applications. This file covers the ro
 ## Safety invariants and approval gates
 
 - **Register and editorial gates:** `data/policies.json` changes only through explicit editorial approval (human or MCP-assisted); the collector never writes it (`ops/collector/policai-collect.sh` fails if it changes). `validate:data` fails any PR that changes what readers see of a published policy, timeline event or development unless a passkey-signed decision covers it (`src/lib/signed-record-changes.ts`). Every policy needs a verified official `sourceUrl`, 1–5 themes from `src/lib/themes.ts`, and accurate dates (never invent precision). Mark replaced instruments `superseded` (+ `supersededBy`) and dead consultations `closed`; never delete history.
-- **Collector identity:** Always `Policai/1.0 (+policai.org)` on every retrieval path (`src/lib/pipeline/identity.ts`, through one `HostGate`). Refusal of that identity is a block we respect (move source to manual tracking); no source carries an identity exception without Daniel's approval. Retired cloud classifier env vars (`USE_CLAUDE_CLASSIFIER`, `CLASSIFIER_BASE_URL`, `CLASSIFIER_API_KEY`) make the host wrapper refuse to run.
+- **Collector identity:** Always `Policai/1.0 (+policai.org)` on every retrieval path (`src/lib/pipeline/identity.ts`, through one `HostGate`). Refusal of that identity is a block we respect (move source to manual tracking); no source can opt out. Retired cloud classifier env vars (`USE_CLAUDE_CLASSIFIER`, `CLASSIFIER_BASE_URL`, `CLASSIFIER_API_KEY`) make the host wrapper refuse to run.
 - **Shared design tokens:** Edit `design/tokens.css` only, then run `node scripts/sync-design-tokens.mjs`; never edit `src/app/design-tokens.css`, `apps/probono/dashboard/app/design-tokens.css`, or `apps/audit/src/app/design-tokens.css`.
 - **Client-boundary rule:** A server module (without `'use client'`) imports only components from a `'use client'` module; put shared values in a plain module (`src/app/client-boundary.test.ts`; prevents React #418 in `<head>`).
 - **Articles and images:** Frontmatter is YAML-only (`parseFrontmatter`); every body link appears in `cites` or `sources`; allowed Creative Commons licences only (no NC/ND, no Unsplash/Pexels); never delete, re-date, or revert a published or withdrawn piece.
-- **Approval gates:** Identity exceptions, editorial policy changes, theme vocabulary changes, deployments, and merges require maintainer approval (`l0cka`).
+- **Approval gates:** Any change to the collector's identity, editorial policy changes, theme vocabulary changes, deployments, and merges require maintainer approval (`l0cka`).
 
 ## Commands
 
