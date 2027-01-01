@@ -21,7 +21,6 @@ import {
   sourceUrlsEqual,
 } from '@/lib/source-url';
 import {
-  SHA256,
   isCalendarDateString,
   isNonEmptyString,
   isOneOf,
@@ -29,135 +28,137 @@ import {
   isTimestampString,
   type ValidationReport,
 } from './primitives';
+import {
+  calendarDate,
+  count,
+  field,
+  oneOf,
+  record,
+  schemaErrors,
+  sha256,
+  text,
+  timestamp,
+} from './schema';
 import { validateCanonicalSourceUrl } from './verification';
+
+const seenEntry = record(
+  {
+    firstSeenAt: timestamp('invalid firstSeenAt'),
+    status: oneOf(
+      ['pending', 'awaiting_review', 'approved', 'processed', 'dismissed', 'failed'],
+      'invalid status',
+    ).optional(),
+    attempts: count('invalid attempts').optional(),
+    candidate: record(
+      { url: field((value) => typeof value === 'string' && URL.canParse(value), 'invalid candidate URL') },
+      'invalid candidate',
+    ).optional(),
+  },
+  'must be an object',
+);
+
+const hostRecord = record(
+  {
+    seenAt: timestamp('invalid seenAt'),
+    robots: record(
+      {
+        fetchedAt: timestamp('invalid robots.fetchedAt'),
+        status: oneOf(['parsed', 'absent', 'unreachable'], 'invalid robots.status'),
+        allow: field(isRobotsRuleList, 'invalid robots.allow'),
+        disallow: field(isRobotsRuleList, 'invalid robots.disallow'),
+        crawlDelaySec: field(
+          (value) => Number.isFinite(value) && Number(value) >= 0,
+          'invalid robots.crawlDelaySec',
+        ).nullable(),
+        sitemaps: field(isStoredSitemapList, 'invalid robots.sitemaps'),
+      },
+      'invalid robots',
+    ).nullable(),
+    backoffUntil: timestamp('invalid backoffUntil').nullable(),
+    backoffStatus: field((value) => value === 429 || value === 503, 'invalid backoffStatus').nullable(),
+    backoffCount: count('invalid backoffCount'),
+    robotsUnreachableRuns: count('invalid robotsUnreachableRuns'),
+  },
+  'must be an object',
+);
+
+const healthRecord = record(
+  {
+    lastSuccessAt: timestamp('invalid lastSuccessAt').nullable(),
+    consecutiveFailures: count('invalid consecutiveFailures'),
+  },
+  'must be an object',
+);
+
+const sourceSnapshot = record(
+  {
+    contentHash: sha256('invalid contentHash'),
+    firstCheckedAt: timestamp('invalid firstCheckedAt'),
+    lastCheckedAt: timestamp('invalid lastCheckedAt'),
+    changeCount: count('invalid changeCount').optional(),
+  },
+  'must be an object',
+);
 
 export function validateWatchState(state: WatchState): ValidationReport {
   const errors: string[] = [];
-  const warnings: string[] = [];
 
   for (const [url, entry] of Object.entries(state.seen)) {
     const label = `watchState:${url}`;
     if (!isAllowedSourceHost(url))
       errors.push(`${label}: URL is not an allowed official source`);
-    if (!isTimestampString(entry.firstSeenAt))
-      errors.push(`${label}: invalid firstSeenAt`);
-    if (
-      entry.status &&
-      !isOneOf(
-        [
-          'pending',
-          'awaiting_review',
-          'approved',
-          'processed',
-          'dismissed',
-          'failed',
-        ],
-        entry.status,
-      )
-    )
-      errors.push(`${label}: invalid status`);
-    if (
-      (entry.status === 'pending' ||
-        entry.status === 'awaiting_review' ||
-        entry.status === 'approved') &&
-      !entry.candidate
-    )
+    errors.push(...schemaErrors(seenEntry, entry, label));
+    if (!isRecord(entry)) continue;
+    if (isOneOf(['pending', 'awaiting_review', 'approved'], entry.status) && !entry.candidate)
       errors.push(`${label}: unresolved entry requires candidate details`);
     if (entry.status === 'failed' && !isNonEmptyString(entry.lastError))
       errors.push(`${label}: failed entry requires lastError`);
-    if (entry.attempts !== undefined && (!Number.isInteger(entry.attempts) || entry.attempts < 0))
-      errors.push(`${label}: invalid attempts`);
-    if (entry.candidate) {
-      validateCanonicalSourceUrl(
-        `${label}: candidate URL`,
-        entry.candidate.url,
-        errors,
-      );
-      const expectedKey = parseSourceUrl(
-        canonicalizeSourceUrl(entry.candidate.url),
-      );
-      if (entry.candidate.changeFingerprint) {
-        expectedKey.hash = `policai-change=${entry.candidate.changeFingerprint}`;
-      }
-      if (expectedKey.toString() !== url) {
+    if (URL.canParse(entry.candidate?.url ?? '')) {
+      const { url: candidateUrl, changeFingerprint } = entry.candidate!;
+      validateCanonicalSourceUrl(`${label}: candidate URL`, candidateUrl, errors);
+      const expectedKey = parseSourceUrl(canonicalizeSourceUrl(candidateUrl));
+      if (changeFingerprint) expectedKey.hash = `policai-change=${changeFingerprint}`;
+      if (expectedKey.toString() !== url)
         errors.push(`${label}: state key must match the canonical candidate URL`);
-      }
     }
   }
 
-  for (const [sourceId, checkedAt] of Object.entries(
-    state.lastCheckedBySource,
-  )) {
+  for (const [sourceId, checkedAt] of Object.entries(state.lastCheckedBySource)) {
     if (!isNonEmptyString(sourceId) || !isTimestampString(checkedAt))
       errors.push(`watchState:lastCheckedBySource:${sourceId}: invalid value`);
   }
 
-  for (const [host, record] of Object.entries(state.hosts ?? {})) {
+  for (const [host, stored] of Object.entries(state.hosts ?? {})) {
     const label = `watchState:hosts:${host}`;
     if (!isHostKey(host)) errors.push(`${label}: invalid host`);
-    if (!isTimestampString(record.seenAt)) errors.push(`${label}: invalid seenAt`);
-    const robots = record.robots;
-    if (robots !== null) {
-      if (!isTimestampString(robots.fetchedAt)) errors.push(`${label}: invalid robots.fetchedAt`);
-      if (!isOneOf(['parsed', 'absent', 'unreachable'], robots.status))
-        errors.push(`${label}: invalid robots.status`);
-      for (const field of ['allow', 'disallow'] as const) {
-        if (!isRobotsRuleList(robots[field])) errors.push(`${label}: invalid robots.${field}`);
-      }
-      if (
-        robots.crawlDelaySec !== null &&
-        !(typeof robots.crawlDelaySec === 'number' && Number.isFinite(robots.crawlDelaySec) && robots.crawlDelaySec >= 0)
-      )
-        errors.push(`${label}: invalid robots.crawlDelaySec`);
-      if (!isStoredSitemapList(robots.sitemaps)) errors.push(`${label}: invalid robots.sitemaps`);
-    }
-    if (record.backoffUntil !== null && !isTimestampString(record.backoffUntil))
-      errors.push(`${label}: invalid backoffUntil`);
-    if (record.backoffStatus !== null && record.backoffStatus !== 429 && record.backoffStatus !== 503)
-      errors.push(`${label}: invalid backoffStatus`);
-    if (!Number.isInteger(record.backoffCount) || record.backoffCount < 0)
-      errors.push(`${label}: invalid backoffCount`);
-    if (!Number.isInteger(record.robotsUnreachableRuns) || record.robotsUnreachableRuns < 0)
-      errors.push(`${label}: invalid robotsUnreachableRuns`);
+    errors.push(...schemaErrors(hostRecord, stored, label));
   }
 
-  for (const [sourceId, record] of Object.entries(state.sourceHealth ?? {})) {
+  for (const [sourceId, health] of Object.entries(state.sourceHealth ?? {})) {
     const label = `watchState:sourceHealth:${sourceId}`;
     if (!isNonEmptyString(sourceId)) errors.push(`${label}: empty source id`);
-    if (record.lastSuccessAt !== null && !isTimestampString(record.lastSuccessAt))
-      errors.push(`${label}: invalid lastSuccessAt`);
-    if (!Number.isInteger(record.consecutiveFailures) || record.consecutiveFailures < 0)
-      errors.push(`${label}: invalid consecutiveFailures`);
-    const failing = record.consecutiveFailures > 0;
-    if (failing ? !isTimestampString(record.firstFailureAt) : record.firstFailureAt !== null)
+    errors.push(...schemaErrors(healthRecord, health, label));
+    if (!isRecord(health)) continue;
+    const failing = health.consecutiveFailures > 0;
+    if (failing ? !isTimestampString(health.firstFailureAt) : health.firstFailureAt !== null)
       errors.push(`${label}: firstFailureAt must be set exactly while failing`);
-    if (failing ? !isFailureClass(record.lastFailureClass) : record.lastFailureClass !== null)
+    if (failing ? !isFailureClass(health.lastFailureClass) : health.lastFailureClass !== null)
       errors.push(`${label}: lastFailureClass must be set exactly while failing`);
     if (
       failing &&
-      isTimestampString(record.lastSuccessAt) &&
-      isTimestampString(record.firstFailureAt) &&
-      Date.parse(record.lastSuccessAt) >= Date.parse(record.firstFailureAt)
+      isTimestampString(health.lastSuccessAt) &&
+      isTimestampString(health.firstFailureAt) &&
+      Date.parse(health.lastSuccessAt) >= Date.parse(health.firstFailureAt)
     )
       errors.push(`${label}: lastSuccessAt must precede firstFailureAt`);
   }
 
-  for (const [sourceId, snapshot] of Object.entries(state.sourceSnapshots)) {
-    if (!SHA256.test(snapshot.contentHash))
-      errors.push(`watchState:sourceSnapshots:${sourceId}: invalid contentHash`);
-    if (!isTimestampString(snapshot.firstCheckedAt))
-      errors.push(`watchState:sourceSnapshots:${sourceId}: invalid firstCheckedAt`);
-    if (!isTimestampString(snapshot.lastCheckedAt))
-      errors.push(`watchState:sourceSnapshots:${sourceId}: invalid lastCheckedAt`);
-    if (
-      snapshot.changeCount !== undefined &&
-      (!Number.isInteger(snapshot.changeCount) || snapshot.changeCount < 0)
-    ) {
-      errors.push(`watchState:sourceSnapshots:${sourceId}: invalid changeCount`);
-    }
-  }
+  for (const [sourceId, snapshot] of Object.entries(state.sourceSnapshots))
+    errors.push(
+      ...schemaErrors(sourceSnapshot, snapshot, `watchState:sourceSnapshots:${sourceId}`),
+    );
 
-  return { errors, warnings };
+  return { errors, warnings: [] };
 }
 
 export function validateWatchSources(
@@ -265,130 +266,85 @@ function validateAutomation(
     errors.push(`${label}: manual decision needs evidence of at least 20 characters`);
 }
 
+const manualReview = record(
+  {
+    status: oneOf(MANUAL_SOURCE_REVIEW_STATUSES, 'invalid status'),
+    reviewedAt: timestamp('invalid reviewedAt'),
+    reviewedBy: text('reviewedBy is required'),
+    notes: field(
+      (value) => isNonEmptyString(value) && value.trim().length >= 20,
+      'substantive inspection notes of at least 20 characters are required',
+    ),
+    evidence: record(
+      {
+        url: text('source evidence URL is required'),
+        finalUrl: field(
+          (value) => typeof value === 'string' && isAllowedSourceHost(value),
+          'evidence final URL must be an allowed source',
+        ).optional(),
+        retrievedAt: timestamp('invalid evidence retrievedAt').optional(),
+        contentHash: sha256('evidence contentHash must be SHA-256').optional(),
+        publishedAt: calendarDate('invalid evidence publishedAt').optional(),
+        publishedAtPrecision: oneOf(DATE_PRECISIONS, 'invalid evidence date precision').optional(),
+        title: text('evidence title cannot be blank').optional(),
+        publisher: text('evidence publisher cannot be blank').optional(),
+        contentType: text('evidence contentType cannot be blank').optional(),
+      },
+      'source evidence URL is required',
+    ),
+  },
+  'must be an object',
+);
+
 export function validateSourceMonitoring(
   monitoring: SourceMonitoringState,
   sources: WatchSource[],
   now: Date = new Date(),
 ): ValidationReport {
   const errors: string[] = [];
-  const warnings: string[] = [];
   const sourceById = new Map(sources.map((source) => [source.id, source]));
   const seen = new Set<string>();
 
-  if (!Array.isArray(monitoring.manualReviews)) {
-    return {
-      errors: ['sourceMonitoring: manualReviews must be an array'],
-      warnings,
-    };
-  }
+  if (!Array.isArray(monitoring.manualReviews))
+    return { errors: ['sourceMonitoring: manualReviews must be an array'], warnings: [] };
 
-  for (const review of monitoring.manualReviews) {
+  monitoring.manualReviews.forEach((review, index) => {
+    if (!isRecord(review)) {
+      errors.push(`sourceMonitoring: manualReviews[${index}] must be an object`);
+      return;
+    }
     const label = `sourceMonitoring:${review.sourceId}`;
     if (seen.has(review.sourceId)) {
       errors.push(`${label}: duplicate manual source review`);
-      continue;
+      return;
     }
     seen.add(review.sourceId);
     const source = sourceById.get(review.sourceId);
-    if (!source) {
-      errors.push(`${label}: unknown source id`);
-    } else if (source.automation === 'automatic') {
+    if (!source) errors.push(`${label}: unknown source id`);
+    else if (source.automation === 'automatic')
       errors.push(`${label}: source is not configured for manual review`);
-    }
-    if (!isOneOf(MANUAL_SOURCE_REVIEW_STATUSES, review.status))
-      errors.push(`${label}: invalid status`);
-    if (!isTimestampString(review.reviewedAt))
-      errors.push(`${label}: invalid reviewedAt`);
-    else if (
-      new Date(review.reviewedAt).getTime() >
-      now.getTime() + VERIFICATION_CLOCK_SKEW_TOLERANCE_MS
-    ) {
+
+    errors.push(...schemaErrors(manualReview, review, label));
+    if (
+      isTimestampString(review.reviewedAt) &&
+      Date.parse(review.reviewedAt) > now.getTime() + VERIFICATION_CLOCK_SKEW_TOLERANCE_MS
+    )
       errors.push(`${label}: reviewedAt cannot be in the future`);
+
+    const { url, finalUrl, publishedAt, publishedAtPrecision } = review.evidence ?? {};
+    if (isNonEmptyString(url)) {
+      if (source && !sourceUrlsEqual(url, source.url))
+        errors.push(`${label}: evidence URL must match the source catalogue`);
+      validateCanonicalSourceUrl(`${label}: evidence URL`, url, errors);
     }
-    if (!isNonEmptyString(review.reviewedBy))
-      errors.push(`${label}: reviewedBy is required`);
-    if (!isNonEmptyString(review.notes) || review.notes.trim().length < 20) {
-      errors.push(
-        `${label}: substantive inspection notes of at least 20 characters are required`,
-      );
-    }
-    if (!review.evidence || !isNonEmptyString(review.evidence.url)) {
-      errors.push(`${label}: source evidence URL is required`);
-    }
-    if (
-      review.evidence?.url &&
-      source &&
-      !sourceUrlsEqual(review.evidence.url, source.url)
-    ) {
-      errors.push(`${label}: evidence URL must match the source catalogue`);
-    }
-    if (review.evidence?.url) {
-      validateCanonicalSourceUrl(
-        `${label}: evidence URL`,
-        review.evidence.url,
-        errors,
-      );
-    }
-    if (review.evidence?.finalUrl) {
-      if (!isAllowedSourceHost(review.evidence.finalUrl)) {
-        errors.push(`${label}: evidence final URL must be an allowed source`);
-      } else {
-        validateCanonicalSourceUrl(
-          `${label}: evidence final URL`,
-          review.evidence.finalUrl,
-          errors,
-        );
-      }
-    }
-    if (
-      review.evidence?.retrievedAt &&
-      !isTimestampString(review.evidence.retrievedAt)
-    ) {
-      errors.push(`${label}: invalid evidence retrievedAt`);
-    }
-    if (
-      review.evidence?.contentHash &&
-      !SHA256.test(review.evidence.contentHash)
-    ) {
-      errors.push(`${label}: evidence contentHash must be SHA-256`);
-    }
-    if (
-      review.evidence?.publishedAt &&
-      !isCalendarDateString(review.evidence.publishedAt)
-    ) {
-      errors.push(`${label}: invalid evidence publishedAt`);
-    }
-    if (
-      review.evidence?.publishedAtPrecision &&
-      !isOneOf(DATE_PRECISIONS, review.evidence.publishedAtPrecision)
-    ) {
-      errors.push(`${label}: invalid evidence date precision`);
-    }
-    if (
-      review.evidence?.publishedAtPrecision &&
-      !review.evidence.publishedAt
-    ) {
+    if (isNonEmptyString(finalUrl) && isAllowedSourceHost(finalUrl))
+      validateCanonicalSourceUrl(`${label}: evidence final URL`, finalUrl, errors);
+    if (publishedAtPrecision && !publishedAt)
       errors.push(`${label}: evidence date precision requires publishedAt`);
-    }
-    for (const field of ['title', 'publisher', 'contentType'] as const) {
-      if (
-        review.evidence?.[field] !== undefined &&
-        !isNonEmptyString(review.evidence[field])
-      ) {
-        errors.push(`${label}: evidence ${field} cannot be blank`);
-      }
-    }
-  }
+  });
 
-  for (const source of sources.filter(
-    (candidate) => candidate.enabled && candidate.automation !== 'automatic',
-  )) {
-    if (!seen.has(source.id)) {
-      warnings.push(
-        `sourceMonitoring:${source.id}: no manual source review has been recorded`,
-      );
-    }
-  }
-
+  const warnings = sources
+    .filter((source) => source.enabled && source.automation !== 'automatic' && !seen.has(source.id))
+    .map((source) => `sourceMonitoring:${source.id}: no manual source review has been recorded`);
   return { errors, warnings };
 }

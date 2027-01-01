@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   SHA256,
+  isCalendarDateString,
   isNonEmptyString,
   isOneOf,
   isRecord,
@@ -11,13 +12,19 @@ import {
  * Building blocks for the record schemas. Each field carries the message an
  * editor sees when it is wrong, and a field reports one problem at most.
  */
-function field<T>(accepts: (value: unknown) => boolean, message: string) {
+export function field<T>(accepts: (value: unknown) => boolean, message: string) {
   return z.custom<T>(accepts, { message });
 }
 
 export const text = (message: string) => field<string>(isNonEmptyString, message);
 
 export const timestamp = (message: string) => field<string>(isTimestampString, message);
+
+export const calendarDate = (message: string) => field<string>(isCalendarDateString, message);
+
+/** A whole number, zero or more. */
+export const count = (message: string) =>
+  field<number>((value) => Number.isInteger(value) && Number(value) >= 0, message);
 
 export const sha256 = (message: string) =>
   field<string>((value) => typeof value === 'string' && SHA256.test(value), message);

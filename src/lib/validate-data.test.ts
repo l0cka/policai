@@ -1801,23 +1801,23 @@ describe('validateCollectionMeta failure classes', () => {
     ['nope', 'meta:sourceResults[0]: skippedLinked must be a non-empty array'],
     [
       [{ url: 'https://www.finance.gov.au/a.pdf?token=abc', because: 'decided_block', decidedBy: 'finance-news' }],
-      'meta:sourceResults[0]: skippedLinked[0] has an invalid url',
+      'meta:sourceResults[0]: skippedLinked[0]: invalid url',
     ],
     [
       [{ url: 'http://www.finance.gov.au/a.pdf', because: 'decided_block', decidedBy: 'finance-news' }],
-      'meta:sourceResults[0]: skippedLinked[0] has an invalid url',
+      'meta:sourceResults[0]: skippedLinked[0]: invalid url',
     ],
     [
       [{ url: '', because: 'decided_block', decidedBy: 'finance-news' }],
-      'meta:sourceResults[0]: skippedLinked[0] has an invalid url',
+      'meta:sourceResults[0]: skippedLinked[0]: invalid url',
     ],
     [
       [{ url: 'https://www.finance.gov.au/a.pdf', because: 'decided_block', decidedBy: ' ' }],
-      'meta:sourceResults[0]: skippedLinked[0] requires decidedBy',
+      'meta:sourceResults[0]: skippedLinked[0]: requires decidedBy',
     ],
     [
       [{ url: 'https://www.finance.gov.au/a.pdf', decidedBy: 'finance-news' }],
-      'meta:sourceResults[0]: skippedLinked[0] has an invalid because',
+      'meta:sourceResults[0]: skippedLinked[0]: invalid because',
     ],
   ])('rejects malformed skippedLinked case %#', (skippedLinked, error) => {
     expect(
@@ -1851,6 +1851,12 @@ describe('validateCollectionMeta robotsUnverified', () => {
         ...(robotsUnverified === undefined ? {} : { robotsUnverified }),
       },
     }) as CollectionMeta;
+
+  it('reports a missing collector instead of throwing', () => {
+    expect(validateCollectionMeta({ ...meta(), collector: undefined } as never).errors).toEqual([
+      'meta: missing collector',
+    ]);
+  });
 
   it('accepts meta without the key and a list of host keys', () => {
     expect(validateCollectionMeta(meta()).errors).toEqual([]);
