@@ -90,7 +90,7 @@ src/
 │   ├── data-service.ts           # File-backed reads/writes over the repo JSON
 │   ├── file-store.ts             # JSON I/O; reads the build-time bundle on Workers, disk elsewhere
 │   ├── validate-data.ts          # Data schema enforcement (used by CI + collector)
-│   ├── validate/                 # Modular validators (articles, collector, court-requirements, coverage, obligations, primitives, verification)
+│   ├── validate/                 # Modular validators (articles, collector, court-requirements, coverage, extracted-requirement, obligations, primitives, schema, verification)
 │   ├── obligations.ts            # Audit catalog projection builder (/data/audit-catalog.json)
 │   ├── legislation/              # Lifecycle model, parliamentary progress, and FRL/state bill parsers
 │   ├── rule-finder/              # Rule-scope parsing, questions, and exports

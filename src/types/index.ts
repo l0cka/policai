@@ -6,6 +6,7 @@ import type { Dated, Legislative, LegislativeEvent } from "@/lib/legislation/mod
 import type { ThemeId } from "@/lib/themes";
 import type { EditorApproval } from "@/lib/approval-subject";
 import type { SourceReviewBatchRef } from "@/lib/source-review-batch";
+import type { CourtRequirement } from "@/lib/validate/court-requirements";
 
 export const JURISDICTIONS = [
 	"federal",
@@ -162,33 +163,7 @@ export const COURT_REQUIREMENT_STATUSES = [
 export type CourtRequirementStatus =
 	(typeof COURT_REQUIREMENT_STATUSES)[number];
 
-export interface CourtRequirement {
-	id: string;
-	policyId: string;
-	actor: string;
-	modality: CourtRequirementModality;
-	action: string;
-	conditions: string[];
-	exceptions: string[];
-	topics: string[];
-	source: {
-		url: string;
-		contentHash: string;
-		locator: string;
-		quote: string;
-	};
-	extraction: {
-		method: "ai" | "manual";
-		extractedAt: string;
-		extractedBy: string;
-	};
-	verification: {
-		status: CourtRequirementStatus;
-		reviewedAt?: string;
-		reviewedBy?: string;
-		notes?: string;
-	};
-}
+export type { CourtRequirement };
 
 /** What a page shows of a requirement; provenance stays on the server. */
 export type ShownCourtRequirement = Pick<

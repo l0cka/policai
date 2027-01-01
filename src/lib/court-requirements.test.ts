@@ -103,6 +103,27 @@ describe('court requirements', () => {
       ]),
     );
   });
+
+  it('reports each malformed field once instead of throwing', () => {
+    const policy = buildPolicy({ id: 'court-policy', type: 'practice_note', sourceUrl });
+    const source = { ...pendingRequirement().source, url: undefined };
+    const report = validateCourtRequirements(
+      [
+        { ...pendingRequirement(), modality: 'shall', topics: [''], source },
+        { ...pendingRequirement({ id: 'requirement-2' }), verification: { status: 'maybe' } },
+        null,
+      ],
+      [policy],
+    );
+
+    expect(report.errors).toEqual([
+      'requirement-1: topics must contain non-empty strings',
+      'requirement-1: source URL must be an allowed official host',
+      'requirement-1: invalid modality',
+      'requirement-2: invalid verification status',
+      'court-requirements[2]: requirement must be an object',
+    ]);
+  });
 });
 
 describe('getPublicCourtRequirements', () => {
