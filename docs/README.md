@@ -15,7 +15,6 @@ This directory holds the project-facing documentation that should stay in sync w
 - [Hosting](./hosting-argus.md) — all three sites on Cloudflare Workers (`policai.org`, `a2j.policai.org`, `audit.policai.org`) and the Pro Bono deploy path on Argus; the operational runbook is private.
 - [Amalgamation record](./amalgamation.md) — how Pro Bono Radar was imported and cut over (completed 23 September 2026).
 - [Collector hosting](./collector-argus.md) — where scheduled collection runs; retrieval and classification behaviour is in collector.md.
-- [Authoritative refactor tracker](./refactor-authoritative-policai.md) — baseline findings, workstreams, and completion gates.
 - [Citing a record](./citations.md) — the suggested citation on `/policies/[id]`: its patterns per policy type, what is approximate, and how to check it.
 - [This week](./this-week.md) — how `/this-week` picks its window and items on both sites.
 - [Research interface](./research-interface.md) — register and A2J interface architecture and their shared boundaries.
@@ -26,13 +25,10 @@ This directory holds the project-facing documentation that should stay in sync w
 
 ## Historical and Archived Design Docs
 
-Kept for historical reference; do not treat these as active specs:
+Kept for historical reference; do not treat these as active specs. Older concept
+images, UI reviews and finished trackers are in Git history only.
 
-- [UI review (23 Sep 2026)](./2026-09-23-ui-review.md) — point-in-time visual audit prior to the editorial-index overhaul.
 - [Recommendations (22 Sep 2026)](./recommendations-2026-09-22.md) — archived product and editorial recommendations snapshot.
-- [UI redesign concept 01](./design/policai-ui-redesign-concept-01.md) — superseded early concept mockups replaced by the shipped editorial-index system.
-- [Network relationship explorer concept](./design/policai-network-concept-02.md) — retired design for the old `/network` force graph, replaced by the coverage map (#302).
-- [Policai Audit UI/UX review (12 Aug 2026)](./design/audit/2026-08-12-ui-ux.md) — historical pre-v2 design review notes for `apps/audit`.
 
 ## Canonical Sources
 
