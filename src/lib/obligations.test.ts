@@ -250,8 +250,8 @@ describe('obligations and audit catalog', () => {
       expect.arrayContaining([
         expect.stringContaining('policyId must match a policy record'),
         expect.stringContaining('source contentHash must be SHA-256'),
-        expect.stringContaining('reviewedAt is required once decided'),
-        expect.stringContaining('reviewedBy is required once decided'),
+        expect.stringContaining('needs a review timestamp'),
+        expect.stringContaining('needs a reviewer identity'),
       ]),
     );
   });

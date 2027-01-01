@@ -3,6 +3,7 @@ import { policyRevisionHash, revisionHash } from '@/lib/policy-revision';
 import type { RuleScope } from '@/lib/rule-finder/scope';
 import { sourceUrlsEqual } from '@/lib/source-url';
 import type { ThemeId } from '@/lib/themes';
+import type { InstrumentObligation } from '@/lib/validate/obligations';
 import {
   COURT_REQUIREMENT_MODALITIES,
   type CourtRequirement,
@@ -29,42 +30,7 @@ export const OBLIGATION_MODALITIES = [
 
 export type ObligationModality = (typeof OBLIGATION_MODALITIES)[number];
 
-export const OBLIGATION_STATUSES = [
-  'pending_review',
-  'verified',
-  'rejected',
-] as const;
-
-export type ObligationStatus = (typeof OBLIGATION_STATUSES)[number];
-
-export interface InstrumentObligation {
-  id: string;
-  policyId: string;
-  domain: ObligationDomain;
-  actor: string;
-  modality: ObligationModality;
-  action: string;
-  conditions: string[];
-  exceptions: string[];
-  topics: string[];
-  source: {
-    url: string;
-    contentHash: string;
-    locator: string;
-    quote: string;
-  };
-  extraction: {
-    method: 'ai' | 'manual';
-    extractedAt: string;
-    extractedBy: string;
-  };
-  verification: {
-    status: ObligationStatus;
-    reviewedAt?: string;
-    reviewedBy?: string;
-    notes?: string;
-  };
-}
+export type { InstrumentObligation };
 
 export interface PublicObligation {
   id: string;
