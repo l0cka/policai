@@ -1668,6 +1668,15 @@ describe('validateBodies', () => {
   });
 });
 
+describe('validateDevelopments malformed records', () => {
+  it('reports a null record and a null url instead of throwing', () => {
+    const { errors } = validateDevelopments([null, { id: 'broken', url: null }] as never);
+    expect(errors).toContain('developments[0]: development must be an object');
+    expect(errors).toContain('broken: missing url');
+    expect(errors).toContain('broken: missing assessment provenance');
+  });
+});
+
 describe('validateCollectionMeta failure classes', () => {
   const row = (overrides: Partial<SourceRunResult>): SourceRunResult => ({
     sourceId: 'source-a',
