@@ -2,7 +2,6 @@ import type { Jurisdiction } from '@/types';
 import { frlAiInstrumentSearch } from '@/lib/legislation/frl-search';
 import type { BillListId } from '@/lib/legislation/state-bill-lists';
 import { hostOf, type Host } from './host';
-import type { SourceIdentityException } from './identity';
 import { REFUSED_FROM_GITHUB } from './refused-from-github';
 import { STATE_AND_TERRITORY_WATCH_SOURCES } from './sources-states';
 import { DIRECTORY_WATCH_SOURCES } from './sources-directory';
@@ -81,14 +80,6 @@ export interface WatchSource {
   fetchStrategy?: SourceFetchStrategy;
   /** For a 'bill-list' source: which state bill list reader parses it (`@/lib/legislation/state-bill-lists`). */
   billList?: BillListId;
-  /**
-   * Time-boxed permission to retrieve without the declared Policai identity
-   * (see `./identity`). Expires at the START of `until` (Australia/Sydney).
-   * Only the exact source origin is exempt; candidates use the scoped browser,
-   * never Firecrawl while this field remains. A refusal after expiry is a
-   * normal source failure.
-   */
-  identityException?: SourceIdentityException;
   /**
    * Minimum number of usable entries expected from an index/feed response.
    * A structurally valid RSS/Atom feed may otherwise be legitimately empty.

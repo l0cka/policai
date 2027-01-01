@@ -12,7 +12,6 @@ import {
 import { hostOf } from '@/lib/pipeline/host';
 import { refusedHosts, type WatchSource } from '@/lib/pipeline/sources';
 import { isFailureClass } from '@/lib/pipeline/failure';
-import { identityExceptionState } from '@/lib/pipeline/identity';
 import { VERIFICATION_CLOCK_SKEW_TOLERANCE_MS } from '@/lib/verification';
 import {
   canonicalizeSourceUrl,
@@ -208,11 +207,6 @@ export function validateWatchSources(
       source.kind === 'document'
     ) {
       errors.push(`${label}: document sources cannot set minimumItemCount`);
-    }
-    if (identityExceptionState(source, now) === 'expired') {
-      warnings.push(
-        `${label}: identity exception expired on ${source.identityException?.until}; the collector now presents its declared identity, so remove the exception or move the source to manual tracking`,
-      );
     }
   });
 

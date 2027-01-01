@@ -79,34 +79,7 @@ diagnostic attempt against every source. The command rejects HTTP 200 bot
 challenges and exits non-zero when fewer than 80% of selected sources are
 usable or a critical source fails.
 
-The audit retrieves as the collector does: under the declared Policai
-identity, unless the source carries a time-boxed identity exception that is
-still live. A result for a source with such an exception reports its state in
-`identityException` and `identityNote`.
-
-## e24-report.ts
-
-Lists what the last collection run did with the 16 E24 sources (#162), offline.
-It reads `public/data/meta.json` `collector.sourceResults` and, optionally, the
-run log, and prints one line per source: critical flag, outcome, refusal kind,
-`identityException` marker and the first line of the error. A second section
-lists other sources whose failure matches a refusal pattern (`wa-ai-policy`
-reaches `www.finance.gov.au` through a linked PDF).
-
-```bash
-npm run report:e24
-npm run report:e24 -- --log=<run evidence dir>/collect.log
-npm run report:e24 -- --meta=<path> --json
-```
-
-Outcomes: `refused`, `failed`, `success`, `not-due` (a weekly source that was
-skipped), `manual` (now tracked by hand) and `not-run` (absent from the run).
-A failure is `refused` when its error, or a candidate failure for that source in
-the log, contains `ERR_HTTP2_PROTOCOL_ERROR`, `ERR_CONNECTION_RESET`/`ECONNRESET`
-or `HTTP 403`. The label is a pattern match for editorial review, not proof that
-the host refused the identity. Candidate failures appear in `meta.json` only as
-a count, so pass the log to see their errors. The source list is pinned in
-`src/lib/pipeline/e24-report.ts`, independent of the `identityException` field.
+The audit retrieves under the declared Policai identity, as the collector does.
 
 ## audit-register.ts
 
@@ -283,8 +256,8 @@ maintenance and migration command.
 `discover-sources.ts` and `report-watch-coverage.ts` take `--help` (see
 Flags). For the other scripts here, the header comment lists the flags.
 
-- `bundle-data.mjs` writes `data/` and `public/data/` into
-  `.open-next/bundled-files.txt` (outside `.open-next/assets/`) for the
+- `bundle-data.mjs` writes what the Worker reads of `data/` and `public/data/`
+  (`bundle-projection.mjs`) into `.open-next/bundled-files.txt` (outside `.open-next/assets/`) for the
   Cloudflare Workers build, where `worker.mjs` imports it as a Wrangler `Text`
   module. Only `npm run build:cloudflare` runs it.
 - `static-pages.mjs` copies build-time prerendered HTML into
@@ -352,48 +325,11 @@ external evidence directory (`POLICAI_EVIDENCE_DIR` or `EVIDENCE_DIR`):
 - `verify-this-week.mjs` — checks `/this-week` on both Policai and A2J across
   themes, viewports, and axe-core checks (`FIXTURE_WEEKLY=1`).
 
-## Dated migrations and reconciliations
+## One-off scripts
 
-Scripts whose names include a date are retained as an audit trail for material
-data corrections. They are idempotent but are not routine operational
-entrypoints.
-
-`mark-register-source-audits-2026-07-16.ts` annotates the automated retrievals
-from the 16 July register audit as `lastSourceAuditAt`, keeps them distinct from
-the earlier editorial `checkedAt`, and marks first-time post-review fingerprints
-stale until an editor compares the fingerprinted source version.
-
-`codemod-label-tokens.mjs` rewrites the hand-written mono label recipe in
-`src/**/*.tsx` class strings to the `.label` and `.label-caps` classes from
-`src/app/globals.css`. It works on one string literal at a time, so a recipe
-split across several strings is not rewritten.
-
-| Class string contains | Becomes | Rendered change |
-| --- | --- | --- |
-| `font-mono`, an 11px size, `uppercase` and 0.08em tracking | `label` | none |
-| the same with 0.12em tracking | `label-caps` | none |
-| the same with 0.1em tracking | `label-caps` | tracking 1.1px to 1.32px |
-| the same with 0.14em tracking | `label-caps` | tracking 1.54px to 1.32px |
-| any other raw 11px size | the size as `var(--type-label)` | none at a 16px root |
-
-An 11px size is the raw pixel utility or the `--type-label` utility. Every
-other class in the string is kept. 0.1em maps to `label-caps` because five of
-its six uses were table headers, which A2J sets at 0.12em. Labels at 10px, and
-`text-xs` labels with `tracking-wider`, are not label recipes and stay as
-written. `--type-label` is 0.6875rem, so a rewritten label follows the
-reader's root font size where the pixel value did not.
-
-`--check` writes nothing and exits 1 when a class string would change. Both
-modes exit 1 when a raw 11px size is left outside a class string.
-`--manifest=<file>` writes every edit (file, line, category, before, after) as
-JSON. A second run changes nothing. The script builds the class names it
-searches for from parts, because Tailwind scans `scripts/` and would otherwise
-emit the utilities the codemod removes.
-
-```bash
-node scripts/codemod-label-tokens.mjs
-node scripts/codemod-label-tokens.mjs --check
-```
+A migration or data correction that has run is deleted in a later cleanup; Git
+history keeps it. The dated July and August 2026 corrections are in the
+history before January 2027.
 
 ## Related Docs
 

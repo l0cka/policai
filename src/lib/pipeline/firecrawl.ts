@@ -9,7 +9,7 @@ import {
   SourceFetchError,
 } from './fetch';
 import type { HostGate } from './host-gate';
-import { type CollectorIdentity, firecrawlRequestHeaders } from './identity';
+import { firecrawlRequestHeaders } from './identity';
 
 /**
  * Client for the self-hosted Firecrawl stack on the collection host.
@@ -33,8 +33,6 @@ export interface FirecrawlOptions {
   timeoutMs?: number;
   maxResponseBytes?: number;
   resolveHost?: (hostname: string) => Promise<string[]>;
-  /** Identity Firecrawl presents to the source; defaults to 'declared'. */
-  identity?: CollectorIdentity;
   gate?: HostGate;
 }
 
@@ -49,7 +47,6 @@ export type FirecrawlResult =
   | {
       ok: false;
       reason:
-        | 'identity_scope'
         | 'timeout'
         | 'unavailable'
         | 'http_error'
@@ -68,13 +65,6 @@ export async function scrapeWithFirecrawl(
   url: string,
   options: FirecrawlOptions = {},
 ): Promise<FirecrawlResult> {
-  if (options.identity === 'exempt') {
-    return {
-      ok: false,
-      reason: 'identity_scope',
-      detail: 'Firecrawl cannot enforce a per-hop identity exception; use the scoped browser',
-    };
-  }
   await admitThroughGate(options.gate, url);
   try {
     await assertSafeSourceUrl(

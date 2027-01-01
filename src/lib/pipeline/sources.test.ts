@@ -122,12 +122,6 @@ describe('WATCH_SOURCES', () => {
     expect(getAutomaticSources().filter((source) => hosts.has(new URL(source.url).hostname))).toEqual([]);
   });
 
-  it('lets no source retrieve without the declared identity', () => {
-    expect(
-      WATCH_SOURCES.filter((source) => source.identityException).map((source) => source.id),
-    ).toEqual([]);
-  });
-
   it('admits every directory watch source with an admission date, weekly schedule, and registered body', () => {
     const bodies = JSON.parse(
       readFileSync(join(process.cwd(), 'data', 'bodies.json'), 'utf8'),

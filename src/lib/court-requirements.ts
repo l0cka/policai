@@ -30,18 +30,6 @@ export interface CourtRequirementFilters {
 	topic?: string;
 }
 
-export interface CourtRequirementProposal {
-	id: string;
-	actor: string;
-	modality: CourtRequirementModality;
-	action: string;
-	conditions?: string[];
-	exceptions?: string[];
-	topics?: string[];
-	locator: string;
-	quote: string;
-}
-
 export type CourtRequirementReviewDecision = Extract<
 	CourtRequirementStatus,
 	"verified" | "rejected"
@@ -57,61 +45,6 @@ export type CourtRequirementRevision = Partial<
 		| "topics"
 	>
 >;
-
-function normalizedEvidence(value: string): string {
-	return value.replace(/\s+/g, " ").trim();
-}
-
-/** Bind model or manual proposals to the exact source bytes before review. */
-export function stageCourtRequirementCandidates(input: {
-	policyId: string;
-	sourceUrl: string;
-	contentHash: string;
-	sourceText: string;
-	extractedAt: string;
-	extractedBy: string;
-	method: "ai" | "manual";
-	proposals: CourtRequirementProposal[];
-}): CourtRequirement[] {
-	const sourceText = normalizedEvidence(input.sourceText);
-	const ids = new Set<string>();
-
-	return input.proposals.map((proposal) => {
-		if (ids.has(proposal.id)) {
-			throw new Error(`Duplicate court requirement id: ${proposal.id}`);
-		}
-		ids.add(proposal.id);
-		if (!normalizedEvidence(proposal.quote)) {
-			throw new Error(`${proposal.id}: source quote is required`);
-		}
-		if (!sourceText.includes(normalizedEvidence(proposal.quote))) {
-			throw new Error(`${proposal.id}: source quote was not found in the document`);
-		}
-
-		return {
-			id: proposal.id,
-			policyId: input.policyId,
-			actor: proposal.actor.trim(),
-			modality: proposal.modality,
-			action: proposal.action.trim(),
-			conditions: proposal.conditions ?? [],
-			exceptions: proposal.exceptions ?? [],
-			topics: proposal.topics ?? [],
-			source: {
-				url: input.sourceUrl,
-				contentHash: input.contentHash,
-				locator: proposal.locator.trim(),
-				quote: normalizedEvidence(proposal.quote),
-			},
-			extraction: {
-				method: input.method,
-				extractedAt: input.extractedAt,
-				extractedBy: input.extractedBy.trim(),
-			},
-			verification: { status: "pending_review" },
-		};
-	});
-}
 
 export function filterCourtRequirements(
 	requirements: PublicCourtRequirement[],

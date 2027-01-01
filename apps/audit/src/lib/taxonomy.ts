@@ -22,7 +22,6 @@ export const JURISDICTIONS = [
   },
 ] as const;
 
-export type JurisdictionKey = (typeof JURISDICTIONS)[number]['key'];
 
 export const LEGAL_FORCES = [
   {
@@ -57,7 +56,6 @@ export const LEGAL_FORCES = [
   },
 ] as const;
 
-export type LegalForceKey = (typeof LEGAL_FORCES)[number]['key'];
 
 export const THEMES = [
   { key: 'generative-ai', label: 'Generative AI' },
@@ -84,7 +82,6 @@ export const THEMES = [
   { key: 'online-safety', label: 'Online safety and deepfakes' },
 ] as const;
 
-export type ThemeKey = (typeof THEMES)[number]['key'];
 
 export const AUDIENCES = [
   { key: 'commonwealth_entity', label: 'Australian Government entities', universal: false },
@@ -105,7 +102,6 @@ export const AUDIENCES = [
   { key: 'anyone', label: 'Everyone', universal: true },
 ] as const;
 
-export type AudienceKey = (typeof AUDIENCES)[number]['key'];
 
 export const NON_UNIVERSAL_AUDIENCES = AUDIENCES.filter((item) => !item.universal);
 
@@ -123,7 +119,6 @@ export const MODALITIES = [
   { key: 'may', label: 'May', order: 6 },
 ] as const;
 
-export type ModalityKey = (typeof MODALITIES)[number]['key'];
 
 export const PRIORITIES = ['critical', 'high', 'medium', 'low'] as const;
 

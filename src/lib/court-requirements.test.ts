@@ -4,7 +4,6 @@ import type { CourtRequirement, PublicCourtRequirement } from '@/types';
 import {
   filterCourtRequirements,
   getPublicCourtRequirements,
-  stageCourtRequirementCandidates,
 } from './court-requirements';
 import { validateCourtRequirements } from './validate-data';
 
@@ -40,49 +39,6 @@ function pendingRequirement(
 }
 
 describe('court requirements', () => {
-  it('stages only proposals anchored to exact source text', () => {
-    const input = {
-      policyId: 'court-policy',
-      sourceUrl,
-      contentHash: sourceHash,
-      sourceText:
-        'Judicial officers must not use generative AI\n  to formulate reasons.',
-      extractedAt: '2026-08-26T00:00:00Z',
-      extractedBy: 'test extractor',
-      method: 'ai' as const,
-      proposals: [
-        {
-          id: 'requirement-1',
-          actor: 'Judicial officers',
-          modality: 'must_not' as const,
-          action: 'Use generative AI to formulate reasons.',
-          locator: 'paragraph 4',
-          quote:
-            'Judicial officers must not use generative AI to formulate reasons.',
-        },
-      ],
-    };
-
-    expect(stageCourtRequirementCandidates(input)[0]).toMatchObject({
-      verification: { status: 'pending_review' },
-      source: {
-        quote:
-          'Judicial officers must not use generative AI to formulate reasons.',
-      },
-    });
-    expect(() =>
-      stageCourtRequirementCandidates({
-        ...input,
-        proposals: [
-          {
-            ...input.proposals[0],
-            quote: 'A sentence that is not in the source.',
-          },
-        ],
-      }),
-    ).toThrow('source quote was not found');
-  });
-
   it('filters verified public requirements by legal dimensions', () => {
     const requirement = {
       ...pendingRequirement({ verification: { status: 'verified' } }),

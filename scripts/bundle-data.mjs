@@ -1,5 +1,6 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { projectForWorker } from "./bundle-projection.mjs";
 
 const ROOTS = [
 	{ dir: "data", match: /\.(json|md)$/, exclude: /^data\/chunks\// },
@@ -23,7 +24,8 @@ for (const { dir, match, exclude } of ROOTS) {
 	for (const file of (await walk(dir)).filter((name) => match.test(name)).sort()) {
 		const normalized = file.split(path.sep).join("/");
 		if (exclude && exclude.test(normalized)) continue;
-		files[normalized] = await readFile(file, "utf8");
+		const text = projectForWorker(normalized, await readFile(file, "utf8"));
+		if (text !== null) files[normalized] = text;
 	}
 }
 

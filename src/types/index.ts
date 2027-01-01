@@ -534,12 +534,6 @@ export interface SourceRunResult {
 	candidateCount: number;
 	newCandidateCount: number;
 	error?: string;
-	/**
-	 * Present when the source carries a time-boxed identity exception:
-	 * 'active' (plain browser UA presented) or 'expired' (ignored, so the
-	 * declared Policai identity was presented).
-	 */
-	identityException?: "active" | "expired";
 	failureClass?: FailureClass;
 	failedUrl?: string;
 	/** Linked documents and candidates not requested: on a decided-refused host, or disallowed by robots.txt. */
