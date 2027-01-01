@@ -221,9 +221,9 @@ docs/                             # collector.md + docs index
    `npm run check:freshness` (CI, weekly) fails when overdue policies, timeline
    events or developments exceed their ratchet in `data/freshness-budget.json`.
    `npm run reconfirm:register -- propose --kind=policy|timeline|development`
-   (on Argus) batches due records whose source is unchanged for one passkey
-   approval; see [collector.md](./collector.md), "Re-confirming due records on
-   Argus".
+   (`.github/workflows/reconfirm.yml`) batches due records whose source is
+   unchanged for one passkey approval; see [collector.md](./collector.md),
+   "Re-confirming due records".
 8. **Articles** (`data/articles/<slug>.md`): Policai's written analysis. See
    [articles-reference.md](./articles-reference.md) and
    [editorial-policy.md](./editorial-policy.md).

@@ -1108,7 +1108,7 @@ review (`sourceEvidence` plus the staged record text) and its notes gain
 `RETAINED_SNAPSHOT_APPROVAL_NOTE` (`src/lib/source-ingest.ts`). Other
 failures, such as timeouts, 404s and 5xx responses, still refuse.
 
-### Re-confirming due records on Argus
+### Re-confirming due records
 
 A verified record falls due 90 days after `verification.checkedAt`. When its
 official source is unchanged, an editor can renew a batch of them on one
@@ -1116,8 +1116,14 @@ passkey signature instead of a full review each. This covers register
 policies, timeline events and editor-verified developments. Each kind has its
 own batches.
 
-`propose` reads every official source, so run it on Argus from a checkout of
-fresh `main` (the cloud sandbox cannot reach government hosts):
+`propose` reads every official source, so it needs a machine that can reach
+them. Start the **Re-confirm records** workflow
+([`reconfirm.yml`](../.github/workflows/reconfirm.yml)) from the Actions tab.
+It proposes all three kinds from fresh `main` on a GitHub-hosted runner and
+opens one PR that lists each approve link. A dry run reports without a PR. A
+host that refuses the declared identity there is a block we respect: its
+records need a full review, and are never read from another address to get
+around the refusal. The same commands work in a checkout:
 
 ```bash
 npm run check:freshness                                   # what is overdue or due within 30 days
@@ -1145,7 +1151,7 @@ requested, and its records are reported for full review. When a host does not an
 one retry, the rest of that host's records in the run are reported as not
 requested, so a host that holds the connection open costs one timeout per run.
 
-Commit the proposal and send Daniel each approve link. After he signs:
+Send Daniel each approve link. After he signs, with the proposal in the checkout:
 
 ```bash
 npm run reconfirm:register -- approve --batch=<id>
@@ -1696,7 +1702,7 @@ a fingerprint baseline.
   `npm run check:freshness` fails when the overdue count of policies,
   timeline events or editor-verified developments exceeds its budget in
   `data/freshness-budget.json`. To renew records whose source is unchanged,
-  see "Re-confirming due records on Argus" above.
+  see "Re-confirming due records" above.
 - **A verified record's secondary structured date has no source evidence** —
   historical records are tolerated within a lower-only budget ratchet:
   `npm run validate:data` fails when the count of verified secondary dates

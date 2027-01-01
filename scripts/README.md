@@ -215,8 +215,7 @@ their timeline event.
 Re-confirms editorially verified records whose official source is unchanged
 since an editor last verified them, with one editor approval per batch.
 Register policies, timeline events and developments each have their own
-batches. The procedure is in `docs/collector.md`, "Re-confirming due records
-on Argus".
+batches. The procedure is in `docs/collector.md`, "Re-confirming due records".
 
 ```bash
 npm run reconfirm:register -- propose [--kind=policy|timeline|development] \
@@ -226,7 +225,8 @@ npm run reconfirm:register -- --help
 ```
 
 `propose` audits every record of the kind (default `policy`) due within the
-window. It needs network access to the official sources, so run it on Argus.
+window. It needs network access to the official sources, so
+`.github/workflows/reconfirm.yml` runs it on a GitHub-hosted runner.
 It writes the audit evidence to that kind's data file, keeping every other
 field of each record, and appends batches of unchanged records to
 `data/reconfirmations.json`. Changed or unreadable sources are listed for a
