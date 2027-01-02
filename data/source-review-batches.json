@@ -368,6 +368,53 @@
           "proposalHash": "9d809077033fa9e7689cecee23cce2a0acffd427aedc374e8ec4ed0b286f0273"
         }
       ]
+    },
+    {
+      "id": "2027-01-02-1",
+      "proposedAt": "2027-01-02T11:55:56.300Z",
+      "proposedBy": "Claude (agent)",
+      "entries": [
+        {
+          "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+          "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+        },
+        {
+          "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+          "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+        },
+        {
+          "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+          "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+        },
+        {
+          "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+          "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+        },
+        {
+          "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+          "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+        },
+        {
+          "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+          "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+        },
+        {
+          "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+          "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+        },
+        {
+          "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+          "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+        },
+        {
+          "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+          "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+        },
+        {
+          "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+          "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+        }
+      ]
     }
   ]
 }

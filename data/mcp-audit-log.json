@@ -1,5 +1,162 @@
 [
   {
+    "id": "mcp-audit-82dd2ed6-4c64-4145-8e51-ccbe1652389d",
+    "createdAt": "2027-01-02T11:55:56.305Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_review_batch",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ea508bb3-d645-4174-9c81-2d3970de2f23",
+    "createdAt": "2027-01-02T11:55:24.091Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-30408c43-3867-47b7-aa6f-909efd01e8ed",
+    "createdAt": "2027-01-02T11:55:24.035Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ea1cb0a6-82cd-47a0-982a-904dedc4561d",
+    "createdAt": "2027-01-02T11:55:21.465Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-005c3ccb-57c3-404c-a17d-8e3ca788ba94",
+    "createdAt": "2027-01-02T11:55:21.404Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_url",
+    "sourceUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-cef19a94-3a92-49af-8347-9e073389b7c6",
+    "createdAt": "2027-01-02T11:55:16.083Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-f811548e-6c09-4218-bb0e-b0b07a195e4f",
+    "createdAt": "2027-01-02T11:55:16.025Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_url",
+    "sourceUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-30436b34-a3c3-4de7-b6a1-266ed1831494",
+    "createdAt": "2027-01-02T11:55:12.732Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-d459f692-02a7-4167-8213-2cda8bd04639",
+    "createdAt": "2027-01-02T11:55:12.687Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-54c52c6e-b6dc-405e-a762-4c6b1df0a2c1",
+    "createdAt": "2027-01-02T11:55:12.068Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-688680f5-3702-4e3e-907e-cb49ea80dc8e",
+    "createdAt": "2027-01-02T11:55:12.023Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-768023f9-caf1-4bdc-b38e-aba245a282bf",
+    "createdAt": "2027-01-02T11:55:11.362Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-b8fad507-f05d-4279-bad0-f3acaebbab64",
+    "createdAt": "2027-01-02T11:55:11.317Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.gov.au/C2024A00128/asmade/text",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-572e571d-911b-4334-870a-38e6cfde1f47",
+    "createdAt": "2027-01-02T11:55:11.170Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-d2faf7b6-e97f-417e-94ed-4cd7b02886d0",
+    "createdAt": "2027-01-02T11:55:11.128Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.gov.au/C2024A00078/asmade/text",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-d5407ff6-709c-4969-9f54-c3e4b429da27",
+    "createdAt": "2027-01-02T11:55:11.024Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-060bada9-47d7-4664-b68d-c4ba26e92509",
+    "createdAt": "2027-01-02T11:55:10.988Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.gov.au/F2022L00062/asmade/details",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-e3686dbc-cb8d-4fb0-8d21-b604eb17a9a8",
+    "createdAt": "2027-01-02T11:55:10.884Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-75ec539e-2726-4ec3-95a7-1b0e8a7df932",
+    "createdAt": "2027-01-02T11:55:10.842Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.gov.au/F2024L00710/asmade/details",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-0c4dc1ac-369b-41b4-8635-bd94e80dfe7c",
+    "createdAt": "2027-01-02T11:55:10.718Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-a438ea1e-ca9f-4705-8149-3dc385ca5a90",
+    "createdAt": "2027-01-02T11:55:10.670Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.legislation.gov.au/F2024L00711/asmade/details",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-d794c979-9714-4c95-ae83-1854ef0f4d24",
     "createdAt": "2026-12-30T10:30:28.925Z",
     "actor": "local-mcp-admin",
@@ -3514,162 +3671,6 @@
   {
     "id": "mcp-audit-dc16c4f4-b622-4682-a8d6-6a167c37d700",
     "createdAt": "2026-07-22T12:54:32.893Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-828848aa-42a8-45c3-b071-266634bb0a78",
-    "createdAt": "2026-07-22T12:54:11.499Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-98fd802a-5e08-4963-a430-b284d762739f",
-    "createdAt": "2026-07-22T12:54:06.098Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-60b3763c-a0d1-4e00-a152-74cc14651a3a",
-    "createdAt": "2026-07-22T12:54:02.043Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-22757f34-125d-4ea3-a240-865b99b3a94e",
-    "createdAt": "2026-07-22T12:53:57.560Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-80d14c1a-0aa6-4bfd-9878-2e4f986c1b0d",
-    "createdAt": "2026-07-22T12:49:05.301Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.digital.gov.au/secretaries-digital-and-data-committee/sddc-communique-02-july-2026",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-e228102f-dc99-48b6-9cbe-539c07a310a4",
-    "createdAt": "2026-07-22T12:49:01.334Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-0e5c0a25-21cd-4b82-b726-a38fbd87c579",
-    "createdAt": "2026-07-22T12:48:55.285Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector/",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-8d2c84a6-76da-4777-896c-ed34fd2b134f",
-    "createdAt": "2026-07-22T12:48:50.974Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector/",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-1731623d-b769-4c78-9fbb-d4f80e2d595c",
-    "createdAt": "2026-07-20T13:04:15.924Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-a297035d-e07d-414f-81e4-db6e54259169",
-    "createdAt": "2026-07-20T13:04:10.618Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-88f93e8c-3fe4-45e8-8f58-d92bdef5b739",
-    "createdAt": "2026-07-20T13:04:05.969Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://dcdd.nt.gov.au/publications/artificial-intelligence-assurance-framework",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-a8bd9ea4-bd91-4b08-9a56-6142858a816e",
-    "createdAt": "2026-07-20T13:03:18.902Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-3111088b-e6ad-4d21-936e-e0cfe95c41b9",
-    "createdAt": "2026-07-20T13:03:14.331Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-9b574076-6ee2-4606-b494-43b962351985",
-    "createdAt": "2026-07-20T13:03:06.405Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.act.gov.au/open/act-government-artificial-intelligence-policy",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-36b2d2c3-8155-4a2e-b039-0dc809611c28",
-    "createdAt": "2026-07-20T13:02:43.562Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-a647a5d9-ef15-46ac-a3f1-62262a63fa92",
-    "createdAt": "2026-07-20T13:02:35.088Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-f91faed1-5083-4d94-bd8d-9136128e44e7",
-    "createdAt": "2026-07-20T13:02:30.980Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.anao.gov.au/work/performance-audit/governance-of-artificial-intelligence-the-australian-taxation-office",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-48424a5d-1f20-4877-a4fd-fb32039d296d",
-    "createdAt": "2026-07-20T13:01:54.112Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "error",
-    "errorSummary": "Official source changed after approval; re-approve it before publication"
-  },
-  {
-    "id": "mcp-audit-f2e1c88b-dc77-4033-9b20-367e2ae266b5",
-    "createdAt": "2026-07-20T13:01:32.262Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-77aa56c5-93b1-4a8c-bbe9-940904c904b0",
-    "createdAt": "2026-07-20T13:01:27.611Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.anao.gov.au/work/performance-audit/governance-of-artificial-intelligence-the-australian-taxation-office",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-c76540f7-b625-4ed5-8b7e-9aed4d5d8ecb",
-    "createdAt": "2026-07-20T13:01:11.512Z",
     "actor": "local-mcp-admin",
     "toolName": "publish_staged_source",
     "status": "success"
