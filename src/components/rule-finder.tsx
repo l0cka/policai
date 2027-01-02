@@ -105,13 +105,13 @@ function replaceSearch(search: string) {
 }
 
 const optionClass =
-  'flex min-h-11 w-full items-center gap-3 border-b border-[var(--rule-hair)] px-3.5 py-2 text-left text-[0.8125rem] font-medium text-foreground transition-colors duration-[var(--dur-fast)] last:border-b-0 hover:bg-[var(--row-hover)] aria-pressed:bg-secondary aria-pressed:text-foreground';
+  'flex min-h-11 w-full items-center gap-3 border-b border-[var(--rule-hair)] px-3.5 py-2 text-left text-compact font-medium text-foreground transition-colors duration-[var(--dur-fast)] last:border-b-0 hover:bg-[var(--row-hover)] aria-pressed:bg-secondary aria-pressed:text-foreground';
 
 const primaryButton =
-  'inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-[0.8125rem] font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 pointer-coarse:h-11';
+  'inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-compact font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 pointer-coarse:h-11';
 
 const quietButton =
-  'inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-3 text-[0.8125rem] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11';
+  'inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-3 text-compact font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11';
 
 function clauseKindTone(kind: ClauseKind): string {
   if (kind === 'prohibition') return 'border-[var(--caution)]/40 text-[var(--status-proposed)]';
@@ -212,7 +212,7 @@ export function RuleFinder({
               onClick={() => applyPreset(preset)}
               className="flex min-h-11 flex-col items-start justify-center rounded-md border border-border bg-card px-3 py-2 text-left transition-colors duration-[var(--dur-fast)] hover:border-primary/50 hover:bg-[var(--row-hover)]"
             >
-              <span className="text-[0.8125rem] font-medium text-foreground">{preset.label}</span>
+              <span className="text-compact font-medium text-foreground">{preset.label}</span>
               <span className="text-xs text-muted-foreground">{preset.detail}</span>
             </button>
           ))}
@@ -242,7 +242,7 @@ export function RuleFinder({
       <h2 id="finder-question" tabIndex={-1} className="mt-5 text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
         {question.prompt}
       </h2>
-      <p className="mt-1 text-[0.8125rem] leading-5 text-muted-foreground">{question.hint}</p>
+      <p className="mt-1 text-compact leading-5 text-muted-foreground">{question.hint}</p>
 
       {question.kind === 'jurisdictions' ? (
         <div className="mt-4">
@@ -491,7 +491,7 @@ function FinderResults({
           <h2 id="finder-results" tabIndex={-1} className="text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
             {found.length === 1 ? '1 rule names' : `${found.length} rules name`} organisations like yours
           </h2>
-          <p className="mt-1 text-[0.8125rem] leading-5 text-muted-foreground">
+          <p className="mt-1 text-compact leading-5 text-muted-foreground">
             Commonwealth rules{where.length ? ` and rules in ${where.join(', ')}` : ''}, matched on your answers.
             Each one quotes whom the instrument says it covers. Whether it applies to you depends on your
             circumstances.
@@ -543,7 +543,7 @@ function FinderResults({
 
       {found.length === 0 ? (
         <div className="border-b border-[var(--rule-hair)] bg-card/50 px-4 py-5 sm:px-5">
-          <p className="max-w-[72ch] text-[0.8125rem] leading-5 text-muted-foreground">
+          <p className="max-w-[72ch] text-compact leading-5 text-muted-foreground">
             No reviewed rule in the register names your answers yet.
           </p>
           {recoveries.length > 0 ? (
@@ -583,7 +583,7 @@ function FinderResults({
             <div>
               <h3
                 id="clause-matcher-heading"
-                className="flex items-center gap-1.5 text-[0.8125rem] font-semibold text-foreground"
+                className="flex items-center gap-1.5 text-compact font-semibold text-foreground"
               >
                 <FileSearch aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
                 Match specific clauses inside your {found.length}{' '}
@@ -624,7 +624,7 @@ function FinderResults({
                 maxLength={300}
                 value={draftUseCase}
                 onChange={(event) => setDraftUseCase(event.target.value)}
-                className="h-9 w-full rounded-md border border-border bg-card pl-8 pr-3 text-[0.8125rem] text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none pointer-coarse:h-11"
+                className="h-9 w-full rounded-md border border-border bg-card pl-8 pr-3 text-compact text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none pointer-coarse:h-11"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -766,7 +766,7 @@ function FinderResults({
                           </span>
                           <Link
                             href={`/policies/${hit.policyId}#chunk-${encodeURIComponent(hit.anchorSlug)}`}
-                            className="text-[0.8125rem] font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
+                            className="text-compact font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
                           >
                             {hit.policyTitle}
                           </Link>
@@ -822,7 +822,7 @@ function FinderResults({
         return (
           <section key={group.force} aria-labelledby={`force-${group.force}`}>
             <div className="flex min-h-9 flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-2 sm:px-5">
-              <h3 id={`force-${group.force}`} className="text-[0.8125rem] font-medium text-foreground">
+              <h3 id={`force-${group.force}`} className="text-compact font-medium text-foreground">
                 {force.label} · {group.rules.length}
               </h3>
               <p className="text-xs leading-5 text-muted-foreground">{force.description}</p>
@@ -844,7 +844,7 @@ function FinderResults({
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                         <Link
                           href={`/policies/${policy.id}`}
-                          className="break-words text-[0.8125rem] font-medium leading-5 text-foreground underline-offset-4 transition-colors hover:text-primary"
+                          className="break-words text-compact font-medium leading-5 text-foreground underline-offset-4 transition-colors hover:text-primary"
                         >
                           {policy.title}
                         </Link>
@@ -860,7 +860,7 @@ function FinderResults({
                           </span>
                         </div>
                       </div>
-                      <blockquote className="mt-1.5 max-w-[80ch] border-l-2 border-primary/60 pl-3 text-[0.8125rem] leading-5 text-foreground/90">
+                      <blockquote className="mt-1.5 max-w-[80ch] border-l-2 border-primary/60 pl-3 text-compact leading-5 text-foreground/90">
                         “{rule.scope.quote}”
                       </blockquote>
                       <p className="mt-1 text-xs text-muted-foreground">

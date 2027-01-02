@@ -58,6 +58,24 @@ describe('Editorial register', () => {
     expect(window.history.state.marker).toBe('preserve');
   });
 
+  it('filters from the phone sheet as options are tapped and shows the count', () => {
+    HTMLDialogElement.prototype.showModal = function showModal() { this.open = true; };
+    HTMLDialogElement.prototype.close = function close() { this.open = false; };
+    const mixed = [props.policies[0], { ...props.policies[0], id: 'phone-nsw', jurisdiction: 'nsw' as const }];
+    const other = mixed.filter((policy) => policy.jurisdiction !== 'nsw').length;
+    render(<PolicyBrowser {...props} policies={mixed} />);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    const sheet = screen.getByRole('dialog', { name: 'Filters' });
+    expect(within(sheet).getByRole('button', { name: 'Show 2 policies' })).toBeInTheDocument();
+    fireEvent.click(within(sheet).getByRole('button', { name: /^New South Wales/ }));
+    expect(within(sheet).getByRole('button', { name: /^New South Wales/ })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(within(sheet).getByRole('button', { name: `Show ${2 - other} policy` }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(window.location.search).toContain('jurisdiction=nsw');
+    expect(screen.getByRole('button', { name: 'Filters (1)' })).toBeInTheDocument();
+  });
+
   it('hides Copy link to this view until the register view carries state', () => {
     render(<PolicyBrowser {...props} />);
     expect(screen.queryByRole('button', { name: 'Copy link to this view' })).not.toBeInTheDocument();

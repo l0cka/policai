@@ -63,7 +63,7 @@ export function PolicyPreview({ policy, onClose }: { policy: RegisterPolicy; onC
       <div className="flex flex-wrap gap-2">
         <Link
           href={`/policies/${policy.id}`}
-          className="inline-flex min-h-9 items-center rounded-md bg-primary px-3 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          className="inline-flex min-h-9 items-center rounded-md bg-primary px-3 text-compact font-medium text-primary-foreground transition-opacity hover:opacity-90"
         >
           Open record
         </Link>
@@ -71,7 +71,7 @@ export function PolicyPreview({ policy, onClose }: { policy: RegisterPolicy; onC
           href={policy.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-9 items-center gap-1 rounded-md border border-border bg-background px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)]"
+          className="inline-flex min-h-9 items-center gap-1 rounded-md border border-border bg-background px-3 text-compact font-medium text-foreground transition-colors hover:bg-[var(--row-hover)]"
         >
           Official source
           <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />

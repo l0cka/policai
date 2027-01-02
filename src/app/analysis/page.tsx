@@ -58,33 +58,33 @@ export default async function AnalysisPage() {
             <article
               key={article.slug}
               data-article-type={article.type}
-              className="grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-b border-[var(--rule-hair)] px-4 py-2 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5 md:grid-cols-[minmax(0,1fr)_auto_7.5rem_4.5rem]"
+              className="grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-b border-[var(--rule-hair)] px-4 py-2 max-md:flex max-md:flex-wrap max-md:gap-x-2 max-md:py-4 transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5 md:grid-cols-[minmax(0,1fr)_auto_7.5rem_4.5rem]"
             >
-              <div className="min-w-0">
-                <h2>
+              <div className="min-w-0 max-md:basis-full">
+                <h2 className="max-md:text-pretty max-md:leading-snug">
                   <Link
                     href={`/analysis/${article.slug}`}
-                    className="text-[0.8125rem] font-medium leading-5 text-foreground transition-colors hover:text-primary"
+                    className="text-compact font-medium leading-5 text-foreground max-md:text-[1.0625rem] max-md:leading-snug transition-colors hover:text-primary"
                   >
                     {article.title}
                   </Link>
                 </h2>
                 <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs leading-5 text-muted-foreground xl:flex-nowrap xl:whitespace-nowrap">
-                  <span className="shrink-0"><Byline /></span>
+                  <span className="shrink-0 max-md:hidden"><Byline /></span>
                   {article.updatedAt ? (
                     <>
-                      <span aria-hidden="true">·</span>
+                      <span aria-hidden="true" className="max-md:hidden">·</span>
                       <span className="shrink-0"><ArticleDate label="Updated" date={article.updatedAt} /></span>
                     </>
                   ) : null}
                   {article.sourceUnderReview ? (
                     <>
-                      <span aria-hidden="true">·</span>
+                      <span aria-hidden="true" className="max-md:hidden">·</span>
                       <span className="shrink-0 text-[var(--caution)]">Source under review</span>
                     </>
                   ) : null}
                   <span aria-hidden="true" className="hidden xl:inline">·</span>
-                  <span className="line-clamp-2 basis-full whitespace-normal lg:line-clamp-1 xl:block xl:min-w-0 xl:flex-1 xl:basis-auto xl:truncate">
+                  <span className="line-clamp-2 basis-full whitespace-normal max-md:mt-1 max-md:text-sm max-md:leading-[1.45] lg:line-clamp-1 xl:block xl:min-w-0 xl:flex-1 xl:basis-auto xl:truncate">
                     {article.summary}
                   </span>
                 </p>
@@ -92,7 +92,7 @@ export default async function AnalysisPage() {
               <span className="col-start-1 row-start-2 inline-flex h-[22px] w-fit items-center rounded-full border border-border px-2 text-xs text-muted-foreground md:col-start-auto md:row-start-auto">
                 {ARTICLE_TYPE_NAMES[article.type]}
               </span>
-              <p className="col-start-2 row-start-1 self-start pt-0.5 text-right text-xs tabular-nums text-muted-foreground md:col-start-auto md:row-start-auto md:self-center md:pt-0">
+              <p className="col-start-2 row-start-1 self-center text-right text-xs tabular-nums text-muted-foreground md:col-start-auto md:row-start-auto md:self-center md:pt-0">
                 <ArticleDate date={article.publishedAt} />
               </p>
               {article.image ? (
@@ -111,7 +111,7 @@ export default async function AnalysisPage() {
         </div>
       ) : (
         <div className="border-b border-[var(--rule-hair)] px-4 py-10 text-center sm:px-5">
-          <p className="text-[0.8125rem] font-medium">No published analysis yet</p>
+          <p className="text-compact font-medium">No published analysis yet</p>
           <p className="mt-1 text-xs text-muted-foreground">
             The <Link href="/" className="text-primary underline underline-offset-4">register</Link> and{' '}
             <Link href="/this-week" className="text-primary underline underline-offset-4">this week</Link> stay current in the meantime.

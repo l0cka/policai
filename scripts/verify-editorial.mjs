@@ -301,11 +301,16 @@ try {
       .getByRole('button', { name: 'Open menu' })
       .evaluate((e) => e === document.activeElement),
   );
-  const details = await openFilter('Jurisdiction');
+  const filters = page.getByRole('button', { name: /^Filters/ });
+  await filters.focus();
+  await filters.press('Enter');
+  const sheet = page.getByRole('dialog', { name: 'Filters' });
+  await sheet.waitFor();
   await shot('mobile-filters');
   await audit('mobile-filters');
-  await details.locator('summary').focus();
   await page.keyboard.press('Escape');
+  assert.equal(await sheet.count(), 0);
+  assert(await filters.evaluate((e) => e === document.activeElement));
   checks.push(
     'Mobile navigation destinations, filters, keyboard Escape and focus return',
   );

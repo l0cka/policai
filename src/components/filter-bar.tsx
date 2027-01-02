@@ -6,7 +6,7 @@ import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { useSearchShortcut } from '@/hooks/use-search-shortcut';
 
 const CONTROL =
-  'h-8 rounded-md border border-border bg-card text-[0.8125rem] text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] focus:border-primary pointer-coarse:h-11';
+  'h-8 rounded-md border border-border bg-card text-compact text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] focus:border-primary pointer-coarse:h-11';
 const ICON = 'pointer-events-none absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground';
 
 export function FilterBar({
@@ -32,7 +32,7 @@ export function FilterBar({
       className="flex flex-wrap items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5"
     >
       {children}
-      <div className="flex min-h-8 items-center gap-3 text-[0.8125rem] text-muted-foreground sm:ml-auto">
+      <div className="flex min-h-8 items-center gap-3 text-compact text-muted-foreground sm:ml-auto">
         <p id="filter-results" tabIndex={-1} className="tabular-nums" aria-live="polite">
           {shown} of {total} {noun}
         </p>
@@ -99,7 +99,7 @@ export function FilterSearch({
       ) : (
         <kbd
           aria-hidden="true"
-          className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-border px-1 font-sans text-[11px] leading-4 text-muted-foreground sm:block"
+          className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-border px-1 font-sans text-micro leading-4 text-muted-foreground sm:block"
         >
           /
         </kbd>

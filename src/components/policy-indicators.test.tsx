@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { SourceState, StatusPill } from './policy-indicators';
+import { SourceState, StatusException, StatusPill } from './policy-indicators';
 
 describe('SourceState', () => {
   it('labels a current verification as a verified source', () => {
@@ -16,6 +16,16 @@ describe('SourceState', () => {
   it('labels anything else as needing review', () => {
     render(<SourceState verification={{ status: 'needs_review' }} />);
     expect(screen.getByText('Needs review')).toBeInTheDocument();
+  });
+});
+
+describe('StatusException', () => {
+  it.each([
+    ['active', ''],
+    ['proposed', 'Proposed'],
+    ['superseded', 'Superseded'],
+  ] as const)('words a status of %s as "%s"', (status, text) => {
+    expect(render(<StatusException status={status} />).container.textContent).toBe(text);
   });
 });
 

@@ -469,7 +469,7 @@ export function CourtsBrowser({
 				const sectionJurisdiction = section.id === "newest" ? null : section.id as Jurisdiction;
 				return (
 					<section key={section.id}>
-						<h2 className="flex h-9 items-center gap-2 border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-[0.8125rem] font-medium text-foreground sm:px-5">
+						<h2 className="flex h-9 items-center gap-2 border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-compact font-medium text-foreground sm:px-5">
 							<span
 								aria-hidden="true"
 								className="h-2 w-2 shrink-0 rounded-full"
@@ -587,7 +587,7 @@ export function CourtsBrowser({
 																	<Link
 																		href={`/policies/${item.id}`}
 																		onClick={() => window.history.replaceState({ ...window.history.state, courtsScroll: window.scrollY }, "")}
-																		className="min-w-0 text-[0.8125rem] font-medium text-primary underline-offset-4 hover:underline"
+																		className="min-w-0 text-compact font-medium text-primary underline-offset-4 hover:underline"
 																	>
 																		{item.title}
 																	</Link>
@@ -615,7 +615,7 @@ export function CourtsBrowser({
 																<li key={article.slug} className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 border-b border-[var(--rule-hair)] px-3 py-1.5 last:border-b-0">
 																	<Link
 																		href={`/analysis/${article.slug}`}
-																		className="min-w-0 text-[0.8125rem] font-medium text-primary underline-offset-4 hover:underline"
+																		className="min-w-0 text-compact font-medium text-primary underline-offset-4 hover:underline"
 																	>
 																		{article.title}
 																	</Link>
@@ -672,7 +672,7 @@ export function CourtsBrowser({
 
 			{((sortMode === "jurisdiction" && !hasActiveFilters && jurisdictionsWithout.length > 0) || coverageGap) && (
 				<section className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--rule-hair)] px-4 py-3 sm:px-5">
-					<h2 className="text-[0.8125rem] font-medium text-foreground">
+					<h2 className="text-compact font-medium text-foreground">
 						No currently verified instruments
 					</h2>
 					<ul className="flex flex-wrap gap-1.5">

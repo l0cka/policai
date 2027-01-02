@@ -111,7 +111,7 @@ export default async function PolicyDetailPage({ params }: { params: Promise<{ i
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: policyJsonLd(policy) }}
       />
-      <nav aria-label="Breadcrumb" className="z-20 flex min-h-12 flex-wrap items-center gap-1.5 border-b border-border bg-background px-4 text-[13px] text-muted-foreground sm:px-5 lg:sticky lg:top-0 lg:rounded-t-[10px]">
+      <nav aria-label="Breadcrumb" className="z-20 flex min-h-12 flex-wrap items-center gap-1.5 border-b border-border bg-background px-4 text-compact text-muted-foreground sm:px-5 lg:sticky lg:top-0 lg:rounded-t-[10px]">
         <Link href="/" className="hover:text-primary">Register</Link>
         <span aria-hidden="true">/</span>
         <Link href={`/?jurisdiction=${encodeURIComponent(policy.jurisdiction)}`} className="hover:text-primary">

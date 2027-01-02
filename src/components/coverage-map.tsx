@@ -277,7 +277,7 @@ export function CoverageMap({ data }: { data: CoverageData }) {
             </button>
           ))}
         </div>
-        <div className="inline-flex items-center gap-3 text-[0.8125rem]">
+        <div className="inline-flex items-center gap-3 text-compact">
           <div className="coverage-legend" aria-hidden="true">
             <span>Records</span>
             {COVERAGE_LEVELS.map(({ level, label }) => (

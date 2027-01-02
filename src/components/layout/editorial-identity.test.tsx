@@ -190,6 +190,20 @@ describe('Editorial identity and navigation', () => {
     fireEvent.click(within(menu).getByRole('radio', { name: 'System' }));
   });
 
+  it.each([
+    ['/', 'Register', 'page'],
+    ['/policies/some-record', 'Register', 'true'],
+    ['/developments', 'Updates', 'true'],
+    ['/courts', 'Collections', 'true'],
+    ['/status', null, null],
+  ])('marks the section of %s in the phone bar', (path, name, current) => {
+    renderHeader(path);
+    const links = within(screen.getByRole('navigation', { name: 'Sections' })).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual(['Register', 'Updates', 'Collections']);
+    const marked = links.filter((link) => link.hasAttribute('aria-current'));
+    expect(marked.map((link) => [link.textContent, link.getAttribute('aria-current')])).toEqual(name ? [[name, current]] : []);
+  });
+
   it('points the menu button at the menu only while the menu exists', () => {
     renderHeader();
     const toggle = screen.getByRole('button', { name: 'Open menu' });

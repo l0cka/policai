@@ -25,7 +25,7 @@ export function LegislativeProgress({
             />
             {step.state === 'done' ? (
               <>
-                <p className="text-[0.8125rem] font-medium leading-6">
+                <p className="text-compact font-medium leading-6">
                   {step.label}
                   <span className="sr-only">, done</span>
                 </p>
@@ -38,10 +38,10 @@ export function LegislativeProgress({
                     Source
                   </a>
                 </p>
-                {step.detail ? <p className="mt-0.5 text-[0.8125rem] leading-5 text-muted-foreground">{step.detail}</p> : null}
+                {step.detail ? <p className="mt-0.5 text-compact leading-5 text-muted-foreground">{step.detail}</p> : null}
               </>
             ) : (
-              <p className="text-[0.8125rem] leading-6 text-muted-foreground">
+              <p className="text-compact leading-6 text-muted-foreground">
                 {step.label}
                 {step.date ? (
                   <>

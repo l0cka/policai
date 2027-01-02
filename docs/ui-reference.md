@@ -82,7 +82,7 @@ variable names, so a real theme name there adds CSS to the build.
   run or a stale stamp. A handful of unreachable feeds is normal operation,
   so it does not put a warning on every page; the count stays in the label
   and the link still goes to `/status`. Below `sm` the green and grey labels
-  are hidden; an amber label stays visible and may wrap to two lines.
+  are hidden; an amber label stays visible, on one line from 360px.
   `formatCollectedAt` falls back when the stamp is missing or unparseable,
   and such a stamp is never stale.
 - **Client-boundary rule:** A server module (one without `'use client'`)
