@@ -1,7 +1,7 @@
 ---
 type: instrument_note
 title: "South Australia makes creating or distributing an AI-generated humiliating, degrading or invasive depiction of a simulated real person an offence"
-summary: The Summary Offences (Humiliating, Degrading or Invasive Depictions) Amendment Act 2025 (SA) was assented to on 22 May 2025 and commenced on 3 November 2025, inserting Part 5B into the Summary Offences Act 1953 (SA). It inserts Part 5B into the Summary Offences Act 1953, creating offences for creating, distributing, or threatening to distribute artificially generated humiliating, degrading or invasive depictions of a simulated real person.
+summary: The Summary Offences (Humiliating, Degrading or Invasive Depictions) Amendment Act 2025 (SA) was assented to on 22 May 2025 and commenced on 3 November 2025, inserting Part 5B into the Summary Offences Act 1953 (SA). Part 5B creates offences for creating, distributing, or threatening to distribute artificially generated humiliating, degrading or invasive depictions of a simulated real person.
 status: published
 publishedAt: 2026-12-29
 cites:
