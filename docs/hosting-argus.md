@@ -132,6 +132,14 @@ refuses it, the read ends there. Otherwise Browser Run renders the page, since
 many of these sites build it in the browser. Every request carries
 `Policai/1.0 (+policai.org)`.
 
+Before the first request to a host, each run reads its robots.txt
+(`src/cloud/robots-gate.ts`) with the main collector's parser and rules: the
+`Policai` group, else `*`; a missing or unreachable robots.txt allows. A
+disallowed URL is never requested. A disallowed source fails with that reason,
+and a disallowed article keeps what its feed or listing gave. Two things differ
+from the main collector: robots.txt is not stored between runs, and
+`Crawl-delay` is not applied.
+
 Its Workers Builds project deploys on pushes to `main` that change
 `apps/probono/worker/`, `apps/probono/db/migrations/` or
 `apps/probono/RUNBOOK.md`, the enrichment prompt.

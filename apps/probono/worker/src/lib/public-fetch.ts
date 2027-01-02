@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { lookup as dnsLookup, type LookupAddress } from 'node:dns';
 import { lookup as dnsLookupAll } from 'node:dns/promises';
 import http from 'node:http';
@@ -140,6 +141,14 @@ function guardedLookup(policy: Policy, resolver: typeof dnsLookup): LookupFuncti
   };
 }
 
+/**
+ * Throws when a URL may not be requested. Code run inside `urlGate.run(gate, …)`
+ * has every hop of every `publicFetch` checked. Scoped to the run, because a
+ * Worker may not await a promise that another request created.
+ */
+export type UrlGate = (url: URL) => Promise<void>;
+export const urlGate = new AsyncLocalStorage<UrlGate>();
+
 const MAX_REDIRECTS = 5;
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
 
@@ -201,6 +210,7 @@ export async function publicFetch(
   const connectLookup = guardedLookup(effective, lookup);
   let url = assertPublicUrl(raw, effective);
   for (let hop = 0; ; hop++) {
+    await urlGate.getStore()?.(url);
     const response = await getOnce(url, init, connectLookup);
     const location = response.headers.get('location');
     if (init.redirect === 'manual' || !REDIRECTS.has(response.status) || !location) return response;
