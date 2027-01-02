@@ -79,7 +79,7 @@ describe('checkRateLimit without a Workers binding', () => {
   it('ignores client-supplied forwarding headers when picking the client', async () => {
     const { checkRateLimit } = await loadRateLimitModule()
     const request = (spoofed: string) =>
-      requestFrom('203.0.113.4', 'https://example.com/api/signal/reviews', {
+      requestFrom('203.0.113.4', 'https://example.com/api/approvals', {
         'x-forwarded-for': spoofed,
         'x-real-ip': spoofed,
       })
@@ -90,10 +90,10 @@ describe('checkRateLimit without a Workers binding', () => {
 
   it('shares one budget across every path in a bucket', async () => {
     const { checkRateLimit } = await loadRateLimitModule()
-    const request = (id: string) => requestFrom('203.0.113.5', `https://example.com/api/signal/reviews/${id}`)
+    const request = (id: string) => requestFrom('203.0.113.5', `https://example.com/api/policies/${id}`)
 
-    expect(await checkRateLimit(request('review-1'), config(1, 60))).toBeNull()
-    expect((await checkRateLimit(request('review-2'), config(1, 60)))?.status).toBe(429)
+    expect(await checkRateLimit(request('policy-1'), config(1, 60))).toBeNull()
+    expect((await checkRateLimit(request('policy-2'), config(1, 60)))?.status).toBe(429)
   })
 })
 

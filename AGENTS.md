@@ -11,11 +11,11 @@ This repository contains three independent applications. This file covers the ro
 ## Safety invariants and approval gates
 
 - **Register and editorial gates:** `data/policies.json` changes only through explicit editorial approval (human or MCP-assisted); the collector never writes it (`ops/collector/policai-collect.sh` fails if it changes). `validate:data` fails any PR that changes what readers see of a published policy, timeline event or development unless a passkey-signed decision covers it (`src/lib/signed-record-changes.ts`). Every policy needs a verified official `sourceUrl`, 1–5 themes from `src/lib/themes.ts`, and accurate dates (never invent precision). Mark replaced instruments `superseded` (+ `supersededBy`) and dead consultations `closed`; never delete history.
-- **Collector identity:** Always `Policai/1.0 (+policai.org)` on every retrieval path (`src/lib/pipeline/identity.ts`, through one `HostGate`). Refusal of that identity is a block we respect (move source to manual tracking); no source carries an identity exception without Daniel's approval. Retired cloud classifier env vars (`USE_CLAUDE_CLASSIFIER`, `CLASSIFIER_BASE_URL`, `CLASSIFIER_API_KEY`) make the host wrapper refuse to run.
+- **Collector identity:** Always `Policai/1.0 (+policai.org)` on every retrieval path (`src/lib/pipeline/identity.ts`, through one `HostGate`). Refusal of that identity is a block we respect (move source to manual tracking); no source can opt out. Retired cloud classifier env vars (`USE_CLAUDE_CLASSIFIER`, `CLASSIFIER_BASE_URL`, `CLASSIFIER_API_KEY`) make the host wrapper refuse to run.
 - **Shared design tokens:** Edit `design/tokens.css` only, then run `node scripts/sync-design-tokens.mjs`; never edit `src/app/design-tokens.css`, `apps/probono/dashboard/app/design-tokens.css`, or `apps/audit/src/app/design-tokens.css`.
 - **Client-boundary rule:** A server module (without `'use client'`) imports only components from a `'use client'` module; put shared values in a plain module (`src/app/client-boundary.test.ts`; prevents React #418 in `<head>`).
 - **Articles and images:** Frontmatter is YAML-only (`parseFrontmatter`); every body link appears in `cites` or `sources`; allowed Creative Commons licences only (no NC/ND, no Unsplash/Pexels); never delete, re-date, or revert a published or withdrawn piece.
-- **Approval gates:** Identity exceptions, editorial policy changes, theme vocabulary changes, deployments, and merges require maintainer approval (`l0cka`).
+- **Approval gates:** Any change to the collector's identity, editorial policy changes, theme vocabulary changes, deployments, and merges require maintainer approval (`l0cka`).
 
 ## Commands
 
@@ -36,7 +36,6 @@ npm run collect              # one collection pass (-- --dry-run, -- --source=<i
 npm run audit:sources        # live audit of automatic watch sources
 npm run audit:register       # compare curated source fingerprints
 npm run mcp                  # local MCP source-ingest server (read-only unless POLICAI_MCP_WRITE=1)
-npm run signal:reviews       # pending cards reprint; product Signal path is HTTPS /api/signal/reviews
 npm run add:article-image -- <url> <slug> # download & re-encode CC lead image (pass --replace to overwrite)
 node scripts/sync-design-tokens.mjs       # sync design/tokens.css to all three apps
 ```
@@ -46,7 +45,7 @@ node scripts/sync-design-tokens.mjs       # sync design/tokens.css to all three 
 Every PR into `main` is opened by `l0cka-bot`, reviewed by the maintainer (`l0cka`), and merges by itself once the maintainer approves it and CI is green (ruleset "require-approval", no bypass). GitHub never lets an author approve their own PR, so never open a PR as the maintainer's account.
 
 - **Opening a PR:** Push the branch, then dispatch `.github/workflows/open-pr.yml` on `main` with inputs `head` (the branch), `title`, `body`, and optionally `draft` and `hold` (GitHub MCP `actions_run_trigger` with `run_workflow`, or `gh workflow run open-pr.yml -f head=... -f title=... -f body=...`). It opens the PR as `l0cka-bot`, assigns the maintainer and requests review; re-dispatching updates title and body. Find the PR by head branch and subscribe. Never call `create_pull_request` or `gh pr create`.
-- **Bot token and fallback:** Both bot workflows require Actions secret `POLICAI_BOT_TOKEN` (an `l0cka-bot` fine-grained token for `l0cka/policai` with Contents read and Pull requests read/write). If missing, `open-pr.yml` fails at "Check for the bot token" and `bot-pr.yml` fails with `POLICAI_BOT_TOKEN is not set`; only the maintainer can add it — say so instead of opening a PR another way. Collector and Signal use `l0cka-bot` tokens; `.github/workflows/bot-pr.yml` closes any PR still opened as `l0cka` and reopens it under `l0cka-bot` with a "Moved to #N" comment.
+- **Bot token and fallback:** Both bot workflows require Actions secret `POLICAI_BOT_TOKEN` (an `l0cka-bot` fine-grained token for `l0cka/policai` with Contents read and Pull requests read/write). If missing, `open-pr.yml` fails at "Check for the bot token" and `bot-pr.yml` fails with `POLICAI_BOT_TOKEN is not set`; only the maintainer can add it — say so instead of opening a PR another way. The collector and the approval mailbox use `l0cka-bot` tokens; `.github/workflows/bot-pr.yml` closes any PR still opened as `l0cka` and reopens it under `l0cka-bot` with a "Moved to #N" comment.
 - **Auto-merge and labels:** `.github/workflows/auto-merge.yml` arms squash auto-merge on every non-draft `l0cka-bot` PR without the `hold` label. A collection PR (`automation/collection-*`) stays disarmed if it touches anything beyond the collector's four output files (re-checked on every push). A push after approval dismisses the approval. Use `hold` on a PR gated on a date or event, and `draft` when not ready.
 - **Review handling:** A Claude routine reviews every non-draft PR once per head commit (and PRs merged in the last day), posting `COMMENT` reviews with blockers only (`<!-- claude-pr-review: <head sha> -->`, or a "Post-merge review" issue on merged PRs). Fix every blocker it names in one push; its "No blockers" review needs no reply. For any human/review thread, fix blockers, fix cheap non-blocking notes once or reply with the reason and resolve. Never push only for an already-handled note; batch fixes into one push. Never post an approving review and never merge a PR yourself.
 
@@ -62,7 +61,7 @@ Keep docs HADS-aligned (see [docs/README.md](./docs/README.md)). Load the releva
 | Architectural boundaries, data ownership, atomic/locked I/O, data overlay, Workers bundling | [docs/architecture.md](./docs/architecture.md) |
 | Trust tiers, 90-day freshness, batch reconfirmation, source/date/summary rules, publication gates | [docs/trust-model.md](./docs/trust-model.md) |
 | Editorial voice, article formats, figure/image editorial limits, citations, notices, corrections/withdrawals | [docs/editorial-policy.md](./docs/editorial-policy.md) |
-| Daily collector operations, politeness (`HostGate`), Signal, review workflow, adding sources | [docs/collector.md](./docs/collector.md) |
+| Daily collector operations, politeness (`HostGate`), review workflow, adding sources | [docs/collector.md](./docs/collector.md) |
 | Where scheduled collection runs, and how to switch it | [docs/collector-argus.md](./docs/collector-argus.md) |
 | Cloudflare Workers (`policai`, `a2j`, `policai-audit`), Worker secrets, Argus dispatcher lane routing & recovery | [docs/hosting-argus.md](./docs/hosting-argus.md) |
 | Public read API endpoints, filters, response formats, MCP tools | [docs/api.md](./docs/api.md) |

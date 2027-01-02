@@ -1,6 +1,4 @@
 import {
-  AGENCY_LEVELS,
-  COLLECTION_HEALTH_STATUSES,
   DATE_PRECISIONS,
   DEADLINE_DATE_TYPES,
   DEVELOPMENT_STATUSES,
@@ -10,10 +8,7 @@ import {
   POLICY_TYPES,
   SOURCE_REVIEW_ENTRY_KINDS,
   SOURCE_REVIEW_STATUSES,
-  SOURCE_RUN_STATUSES,
   TIMELINE_EVENT_TYPES,
-  type Agency,
-  type CollectionMeta,
   type Development,
   type Policy,
   type PolicyDate,
@@ -22,8 +17,6 @@ import {
   type TimelineEvent,
 } from '@/types';
 import { summaryRepeatsDescription } from '@/lib/policy-summary';
-import { isHostKey } from '@/lib/pipeline/host-gate';
-import { isFailureClass, publicFailureUrl } from '@/lib/pipeline/failure';
 import { followTargets } from '@/lib/legislation/follow';
 import { legislativeErrors } from '@/lib/legislation/model';
 import {
@@ -53,14 +46,24 @@ import {
   type ValidationReport,
 } from '@/lib/validate/primitives';
 import {
-  validateBrowserCaptureEvidence,
+  calendarDate,
+  field,
+  oneOf,
+  quoting,
+  record,
+  schemaErrors,
+  text,
+  textList,
+  timestamp,
+} from '@/lib/validate/schema';
+import {
+  readingEvidenceErrors,
   validateCanonicalSourceUrl,
-  validateManualExtractionEvidence,
-  validateReviewedDateEvidence,
   validateVerification,
 } from '@/lib/validate/verification';
 
 export type { ValidationReport } from '@/lib/validate/primitives';
+export { validateCollectionMeta } from '@/lib/validate/collection-meta';
 export { validateCourtAnswers } from '@/lib/validate/court-answers';
 export { validateCourtRequirements } from '@/lib/validate/court-requirements';
 export {
@@ -73,7 +76,6 @@ export {
   validateWatchSources,
   validateWatchState,
 } from '@/lib/validate/collector';
-export { validatePolicyFrameworkArtifact } from '@/lib/validate/dta-framework';
 export { validateBodies, validateRuleScopes, validateSiteReuse } from './validate/coverage';
 export { validateObligations } from './validate/obligations';
 export {
@@ -244,6 +246,46 @@ function isHttpsUrl(url: string): boolean {
   }
 }
 
+const policyFields = record(
+  {
+    title: text('missing title'),
+    description: text('missing description'),
+    jurisdiction: oneOf(JURISDICTIONS, quoting('invalid jurisdiction')),
+    type: oneOf(POLICY_TYPES, quoting('invalid type')),
+    status: oneOf(POLICY_STATUSES, quoting('invalid status')),
+    effectiveDate: calendarDate(quoting('invalid effectiveDate')),
+    tags: textList('tags must contain non-empty strings'),
+    agencies: textList('agencies must contain non-empty strings'),
+    content: text('missing verified content'),
+    aiSummary: text('missing AI summary'),
+    createdAt: timestamp(quoting('invalid createdAt')),
+    updatedAt: timestamp(quoting('invalid updatedAt')),
+    lastReviewedAt: field(isReviewDate, quoting('invalid lastReviewedAt')).optional(),
+  },
+  'policy must be an object',
+);
+
+const policyDate = record(
+  {
+    type: oneOf(POLICY_DATE_TYPES, 'invalid date type'),
+    date: calendarDate('invalid date'),
+    precision: oneOf(DATE_PRECISIONS, 'invalid precision'),
+    primary: field((value) => typeof value === 'boolean', 'primary must be boolean').optional(),
+    source: field(isRecord, 'source evidence must be an object').optional(),
+  },
+  'structured date must be an object',
+);
+
+/** A date known only to the year or month is stored as the first day of it. */
+function datePrecisionErrors(label: string, date: unknown, precision: unknown): string[] {
+  if (!isCalendarDateString(date)) return [];
+  if (precision === 'year' && !date.endsWith('-01-01'))
+    return [`${label}: year precision must use 1 January`];
+  if (precision === 'month' && !date.endsWith('-01'))
+    return [`${label}: month precision must use the first day`];
+  return [];
+}
+
 export function validatePolicies(
   policies: Policy[],
   registerIds: ReadonlySet<string> = new Set(),
@@ -271,17 +313,7 @@ export function validatePolicies(
     else if (ids.has(policy.id)) errors.push(`${label}: duplicate id`);
     else ids.add(policy.id);
 
-    if (!isNonEmptyString(policy.title)) errors.push(`${label}: missing title`);
-    if (!isNonEmptyString(policy.description))
-      errors.push(`${label}: missing description`);
-    if (!isOneOf(JURISDICTIONS, policy.jurisdiction))
-      errors.push(`${label}: invalid jurisdiction "${policy.jurisdiction}"`);
-    if (!isOneOf(POLICY_TYPES, policy.type))
-      errors.push(`${label}: invalid type "${policy.type}"`);
-    if (!isOneOf(POLICY_STATUSES, policy.status))
-      errors.push(`${label}: invalid status "${policy.status}"`);
-    if (!isCalendarDateString(policy.effectiveDate))
-      errors.push(`${label}: invalid effectiveDate "${policy.effectiveDate}"`);
+    errors.push(...schemaErrors(policyFields, policy, label));
     if (!Array.isArray(policy.dates) || policy.dates.length === 0) {
       errors.push(`${label}: at least one structured policy date is required`);
     } else {
@@ -294,56 +326,27 @@ export function validatePolicies(
       const seenDateTypes = new Set<string>();
       policy.dates.forEach((candidateDate, dateIndex) => {
         const dateLabel = `${label}:dates[${dateIndex}]`;
-        if (!isRecord(candidateDate)) {
-          errors.push(`${dateLabel}: structured date must be an object`);
-          return;
-        }
+        errors.push(...schemaErrors(policyDate, candidateDate, dateLabel));
+        if (!isRecord(candidateDate)) return;
         const date = candidateDate;
-        if (!isOneOf(POLICY_DATE_TYPES, date.type))
-          errors.push(`${dateLabel}: invalid date type`);
-        else if (seenDateTypes.has(String(date.type)))
-          errors.push(`${dateLabel}: duplicate date type`);
-        else seenDateTypes.add(String(date.type));
-        if (!isCalendarDateString(date.date))
-          errors.push(`${dateLabel}: invalid date`);
-        if (!isOneOf(DATE_PRECISIONS, date.precision))
-          errors.push(`${dateLabel}: invalid precision`);
-        if (
-          date.precision === 'year' &&
-          isCalendarDateString(date.date) &&
-          !dateOnly(date.date).endsWith('-01-01')
-        ) {
-          errors.push(`${dateLabel}: year precision must use 1 January`);
+        if (isOneOf(POLICY_DATE_TYPES, date.type)) {
+          if (seenDateTypes.has(String(date.type)))
+            errors.push(`${dateLabel}: duplicate date type`);
+          seenDateTypes.add(String(date.type));
         }
-        if (
-          date.precision === 'month' &&
-          isCalendarDateString(date.date) &&
-          !dateOnly(date.date).endsWith('-01')
-        ) {
-          errors.push(`${dateLabel}: month precision must use the first day`);
-        }
-        if (date.primary !== undefined && typeof date.primary !== 'boolean') {
-          errors.push(`${dateLabel}: primary must be boolean`);
-        }
+        errors.push(...datePrecisionErrors(dateLabel, date.date, date.precision));
         // The primary date backs effectiveDate and the register key date; a
         // deadline belongs to the instrument but is not its own date.
         if (date.primary === true && isOneOf(DEADLINE_DATE_TYPES, date.type)) {
           errors.push(`${dateLabel}: a deadline date cannot be the primary date`);
         }
-        if (date.source !== undefined) {
-          if (!isRecord(date.source)) {
-            errors.push(`${dateLabel}: source evidence must be an object`);
-          } else if (
-            !isNonEmptyString(date.source.url) ||
-            !isAllowedSourceHost(date.source.url)
-          ) {
+        if (isRecord(date.source)) {
+          if (!isNonEmptyString(date.source.url) || !isAllowedSourceHost(date.source.url)) {
             errors.push(`${dateLabel}: source is not an allowed official host`);
           } else {
             // SAFETY: isRecord establishes the object boundary; fields are validated below.
             const dateSource = date.source as unknown as SourceEvidence;
-            validateManualExtractionEvidence(dateLabel, dateSource, errors);
-            validateBrowserCaptureEvidence(dateLabel, dateSource, errors);
-            validateReviewedDateEvidence(dateLabel, dateSource, errors);
+            errors.push(...readingEvidenceErrors(dateLabel, dateSource));
             if (
               dateSource.reviewedDate &&
               isCalendarDateString(date.date) &&
@@ -392,32 +395,8 @@ export function validatePolicies(
         }
       }
     }
-    if (!Array.isArray(policy.tags)) {
-      errors.push(`${label}: tags must be an array`);
-    } else if (policy.tags.some((tag) => !isNonEmptyString(tag))) {
-      errors.push(`${label}: tags must contain non-empty strings`);
-    }
-    if (!Array.isArray(policy.agencies)) {
-      errors.push(`${label}: agencies must be an array`);
-    } else if (
-      policy.agencies.some((agency) => !isNonEmptyString(agency))
-    ) {
-      errors.push(`${label}: agencies must contain non-empty strings`);
-    }
-    if (!isNonEmptyString(policy.content))
-      errors.push(`${label}: missing verified content`);
-    if (!isNonEmptyString(policy.aiSummary))
-      errors.push(`${label}: missing AI summary`);
     if (policy.status !== 'trashed' && summaryRepeatsDescription(policy))
       repeatedSummaryIds.push(label);
-    if (!isTimestampString(policy.createdAt))
-      errors.push(`${label}: invalid createdAt "${policy.createdAt}"`);
-    if (!isTimestampString(policy.updatedAt))
-      errors.push(`${label}: invalid updatedAt "${policy.updatedAt}"`);
-    if (policy.lastReviewedAt && !isReviewDate(policy.lastReviewedAt))
-      errors.push(
-        `${label}: invalid lastReviewedAt "${policy.lastReviewedAt}"`,
-      );
     if (occursAfter(policy.createdAt, policy.updatedAt)) {
       errors.push(`${label}: createdAt cannot be later than updatedAt`);
     }
@@ -576,54 +555,6 @@ export function validateThemeCoverage(
   return { errors, warnings };
 }
 
-export function validateAgencies(
-  agencies: Agency[],
-  fileLabel: string,
-): ValidationReport {
-  const errors: string[] = [];
-  const warnings: string[] = [];
-  const ids = new Set<string>();
-  let unverifiedCount = 0;
-
-  agencies.forEach((agency, index) => {
-    const label = `${fileLabel}:${agency.id || index}`;
-    if (!isNonEmptyString(agency.id)) errors.push(`${label}: missing id`);
-    else if (ids.has(agency.id)) errors.push(`${label}: duplicate id`);
-    else ids.add(agency.id);
-
-    if (!isNonEmptyString(agency.name)) errors.push(`${label}: missing name`);
-    if (!isOneOf(JURISDICTIONS, agency.jurisdiction))
-      errors.push(`${label}: invalid jurisdiction "${agency.jurisdiction}"`);
-    if (!isOneOf(AGENCY_LEVELS, agency.level))
-      errors.push(`${label}: invalid level "${agency.level}"`);
-    if (typeof agency.hasPublishedStatement !== 'boolean')
-      errors.push(`${label}: hasPublishedStatement must be boolean`);
-    if (!isAllowedSourceHost(agency.website))
-      errors.push(`${label}: website is not an allowed official source`);
-
-    const evidenceUrl =
-      agency.transparencyStatementUrl || agency.website;
-    const verificationReport = validateVerification(
-      label,
-      evidenceUrl,
-      agency.verification,
-    );
-    errors.push(...verificationReport.errors);
-    warnings.push(...verificationReport.warnings);
-    if (agency.verification?.status !== 'verified') {
-      unverifiedCount++;
-    }
-  });
-
-  if (unverifiedCount > 0) {
-    warnings.push(
-      `${fileLabel}: ${unverifiedCount} agency records await editorial review; unverified narrative is withheld from public reads`,
-    );
-  }
-
-  return { errors, warnings };
-}
-
 /**
  * A legislative record carries its bill's history as events and shows them on
  * the timeline itself, so no hand-typed timeline event may cite its page.
@@ -642,6 +573,19 @@ export function validateLegislativeTimelineOverlap(
   });
   return { errors, warnings: [] };
 }
+
+const timelineEventFields = record(
+  {
+    title: text('missing title'),
+    description: text('missing description'),
+    date: calendarDate(quoting('invalid date')),
+    datePrecision: oneOf(DATE_PRECISIONS, 'invalid datePrecision').optional(),
+    type: oneOf(TIMELINE_EVENT_TYPES, quoting('invalid type')),
+    jurisdiction: oneOf(JURISDICTIONS, quoting('invalid jurisdiction')),
+    relatedPolicyId: text('relatedPolicyId must be a policy id').optional(),
+  },
+  'event must be an object',
+);
 
 export function validateTimeline(
   events: TimelineEvent[],
@@ -666,11 +610,7 @@ export function validateTimeline(
     else if (ids.has(event.id)) errors.push(`${label}: duplicate id`);
     else ids.add(event.id);
 
-    if (!isNonEmptyString(event.title)) errors.push(`${label}: missing title`);
-    if (!isNonEmptyString(event.description))
-      errors.push(`${label}: missing description`);
-    if (!isCalendarDateString(event.date))
-      errors.push(`${label}: invalid date "${event.date}"`);
+    errors.push(...schemaErrors(timelineEventFields, event, label));
     if (
       event.verification?.status === 'verified' &&
       !event.datePrecision
@@ -679,26 +619,7 @@ export function validateTimeline(
         `${label}: verified timeline records require datePrecision`,
       );
     }
-    if (
-      event.datePrecision &&
-      !isOneOf(DATE_PRECISIONS, event.datePrecision)
-    ) {
-      errors.push(`${label}: invalid datePrecision`);
-    }
-    if (
-      event.datePrecision === 'year' &&
-      isCalendarDateString(event.date) &&
-      !dateOnly(event.date).endsWith('-01-01')
-    ) {
-      errors.push(`${label}: year precision must use 1 January`);
-    }
-    if (
-      event.datePrecision === 'month' &&
-      isCalendarDateString(event.date) &&
-      !dateOnly(event.date).endsWith('-01')
-    ) {
-      errors.push(`${label}: month precision must use the first day`);
-    }
+    errors.push(...datePrecisionErrors(label, event.date, event.datePrecision));
     if (
       event.verification?.status === 'verified' &&
       isCalendarDateString(event.date) &&
@@ -715,23 +636,10 @@ export function validateTimeline(
         `${label}: verified timeline date requires matching source publication metadata or reviewed date evidence`,
       );
     }
-    if (!isOneOf(TIMELINE_EVENT_TYPES, event.type))
-      errors.push(`${label}: invalid type "${event.type}"`);
-    if (!isOneOf(JURISDICTIONS, event.jurisdiction))
-      errors.push(`${label}: invalid jurisdiction "${event.jurisdiction}"`);
-    if (
-      event.relatedPolicyId !== undefined &&
-      !isNonEmptyString(event.relatedPolicyId)
-    ) {
-      errors.push(`${label}: relatedPolicyId must be a policy id`);
-    } else if (
-      event.relatedPolicyId &&
-      !policyIds.has(event.relatedPolicyId)
-    ) {
+    if (isNonEmptyString(event.relatedPolicyId) && !policyIds.has(event.relatedPolicyId))
       errors.push(
         `${label}: relatedPolicyId "${event.relatedPolicyId}" does not match a policy`,
       );
-    }
     if (!isNonEmptyString(event.sourceUrl)) {
       errors.push(`${label}: missing sourceUrl`);
     } else if (!isAllowedSourceHost(event.sourceUrl)) {
@@ -758,6 +666,34 @@ export function validateTimeline(
   return { errors, warnings };
 }
 
+const developmentFields = record(
+  {
+    title: text('missing title'),
+    url: text('missing url'),
+    sourceId: text('missing sourceId'),
+    sourceName: text('missing sourceName'),
+    jurisdiction: oneOf(JURISDICTIONS, quoting('invalid jurisdiction')),
+    status: oneOf(DEVELOPMENT_STATUSES, quoting('invalid status')),
+    classification: oneOf(['ai', 'heuristic', 'curated'], quoting('invalid classification')),
+    relevanceScore: field(
+      (value) => typeof value === 'number' && value >= 0 && value <= 1,
+      'relevanceScore must be between 0 and 1',
+    ),
+    detectedAt: timestamp(quoting('invalid detectedAt')),
+    publishedAt: calendarDate(quoting('invalid publishedAt')).optional(),
+    publishedAtPrecision: oneOf(DATE_PRECISIONS, 'invalid publishedAtPrecision').optional(),
+    assessment: record(
+      {
+        method: oneOf(['ai', 'heuristic', 'editorial'], 'invalid assessment method'),
+        assessedAt: timestamp('invalid assessment assessedAt'),
+        promptVersion: text('missing assessment promptVersion'),
+      },
+      'missing assessment provenance',
+    ),
+  },
+  'development must be an object',
+);
+
 export function validateDevelopments(
   developments: Development[],
   policyIds: Set<string> = new Set(),
@@ -768,25 +704,21 @@ export function validateDevelopments(
   const ids = new Set<string>();
 
   developments.forEach((development, index) => {
+    if (!isRecord(development)) {
+      errors.push(`developments[${index}]: development must be an object`);
+      return;
+    }
     const label = development.id || `developments[${index}]`;
     if (!isNonEmptyString(development.id)) errors.push(`${label}: missing id`);
     else if (ids.has(development.id)) errors.push(`${label}: duplicate id`);
     else ids.add(development.id);
 
-    if (!isNonEmptyString(development.title))
-      errors.push(`${label}: missing title`);
-    if (!isNonEmptyString(development.url)) errors.push(`${label}: missing url`);
-    else if (!isAllowedSourceHost(development.url))
-      errors.push(`${label}: URL is not an allowed official source`);
-    else validateCanonicalSourceUrl(label, development.url, errors);
-    if (!isNonEmptyString(development.sourceId))
-      errors.push(`${label}: missing sourceId`);
-    if (!isNonEmptyString(development.sourceName))
-      errors.push(`${label}: missing sourceName`);
-    if (!isOneOf(JURISDICTIONS, development.jurisdiction))
-      errors.push(`${label}: invalid jurisdiction "${development.jurisdiction}"`);
-    if (!isOneOf(DEVELOPMENT_STATUSES, development.status))
-      errors.push(`${label}: invalid status "${development.status}"`);
+    errors.push(...schemaErrors(developmentFields, development, label));
+    if (isNonEmptyString(development.url)) {
+      if (!isAllowedSourceHost(development.url))
+        errors.push(`${label}: URL is not an allowed official source`);
+      else validateCanonicalSourceUrl(label, development.url, errors);
+    }
     if (
       development.status === 'dismissed' &&
       !isNonEmptyString(development.dismissalReason)
@@ -811,30 +743,6 @@ export function validateDevelopments(
         `${label}: relatedTimelineEventId "${development.relatedTimelineEventId}" does not match a timeline event`,
       );
     }
-    if (!isOneOf(['ai', 'heuristic', 'curated'], development.classification))
-      errors.push(
-        `${label}: invalid classification "${development.classification}"`,
-      );
-    if (
-      typeof development.relevanceScore !== 'number' ||
-      development.relevanceScore < 0 ||
-      development.relevanceScore > 1
-    ) {
-      errors.push(`${label}: relevanceScore must be between 0 and 1`);
-    }
-    if (!isTimestampString(development.detectedAt))
-      errors.push(`${label}: invalid detectedAt "${development.detectedAt}"`);
-    if (
-      development.publishedAt &&
-      !isCalendarDateString(development.publishedAt)
-    )
-      errors.push(`${label}: invalid publishedAt "${development.publishedAt}"`);
-    if (
-      development.publishedAtPrecision &&
-      !isOneOf(DATE_PRECISIONS, development.publishedAtPrecision)
-    ) {
-      errors.push(`${label}: invalid publishedAtPrecision`);
-    }
     if (
       development.publishedAtPrecision &&
       !development.publishedAt
@@ -842,186 +750,23 @@ export function validateDevelopments(
       errors.push(`${label}: publishedAtPrecision requires publishedAt`);
     }
 
-    if (!development.assessment) {
-      errors.push(`${label}: missing assessment provenance`);
-    } else {
-      if (!isOneOf(['ai', 'heuristic', 'editorial'], development.assessment.method))
-        errors.push(`${label}: invalid assessment method`);
-      if (!isTimestampString(development.assessment.assessedAt))
-        errors.push(`${label}: invalid assessment assessedAt`);
-      if (!isNonEmptyString(development.assessment.promptVersion))
-        errors.push(`${label}: missing assessment promptVersion`);
-      if (
-        development.classification !== 'curated' &&
-        development.assessment.method !== development.classification
-      ) {
-        errors.push(`${label}: assessment method does not match classification`);
-      }
-      if (
-        development.classification === 'curated' &&
-        development.assessment.method !== 'editorial'
-      ) {
+    if (isRecord(development.assessment)) {
+      const { classification, assessment } = development;
+      if (classification === 'curated' && assessment.method !== 'editorial')
         errors.push(`${label}: curated developments require editorial assessment`);
-      }
+      if (classification !== 'curated' && assessment.method !== classification)
+        errors.push(`${label}: assessment method does not match classification`);
     }
 
     const verificationReport = validateVerification(
       label,
-      development.url,
+      isNonEmptyString(development.url) ? development.url : '',
       development.verification,
     );
     errors.push(...verificationReport.errors);
     warnings.push(...verificationReport.warnings);
   });
 
-  return { errors, warnings };
-}
-
-export function validateCollectionMeta(meta: CollectionMeta): ValidationReport {
-  const errors: string[] = [];
-  const warnings: string[] = [];
-  const collector = meta.collector;
-
-  if (meta.lastCollectedAt && !isTimestampString(meta.lastCollectedAt))
-    errors.push('meta: invalid lastCollectedAt');
-  if (meta.lastHealthyAt && !isTimestampString(meta.lastHealthyAt))
-    errors.push('meta: invalid lastHealthyAt');
-  if (meta.lastUsableAt && !isTimestampString(meta.lastUsableAt))
-    errors.push('meta: invalid lastUsableAt');
-  if (meta.lastReviewedAt && !isTimestampString(meta.lastReviewedAt))
-    errors.push('meta: invalid lastReviewedAt');
-  const runOrder = [
-    ['lastHealthyAt', meta.lastHealthyAt],
-    ['lastUsableAt', meta.lastUsableAt],
-    ['lastCollectedAt', meta.lastCollectedAt],
-  ] as const;
-  runOrder.forEach(([earlierName, earlier], index) => {
-    for (const [laterName, later] of runOrder.slice(index + 1)) {
-      if (
-        isTimestampString(earlier) &&
-        isTimestampString(later) &&
-        Date.parse(earlier) > Date.parse(later)
-      )
-        errors.push(`meta: ${earlierName} is after ${laterName}`);
-    }
-  });
-  if (!isOneOf(COLLECTION_HEALTH_STATUSES, collector.health))
-    errors.push('meta: invalid collector health');
-  if (
-    typeof collector.successRate !== 'number' ||
-    collector.successRate < 0 ||
-    collector.successRate > 1
-  ) {
-    errors.push('meta: collector successRate must be between 0 and 1');
-  }
-  for (const field of ['automaticSourceCount', 'manualSourceCount'] as const) {
-    if (!Number.isInteger(collector[field]) || collector[field] < 0) {
-      errors.push(`meta: collector ${field} must be a non-negative integer`);
-    }
-  }
-  if (
-    collector.robotsUnverified !== undefined &&
-    !(
-      Array.isArray(collector.robotsUnverified) &&
-      collector.robotsUnverified.every((host) => typeof host === 'string' && isHostKey(host))
-    )
-  )
-    errors.push('meta: invalid collector robotsUnverified');
-
-  const coverageResults = collector.sourceResults.filter(
-    (result) => result.coverageEligible !== false,
-  );
-  const successCount = coverageResults.filter(
-    (result) => result.status === 'success',
-  ).length;
-  const failureCount = coverageResults.filter(
-    (result) => result.status === 'error',
-  ).length;
-  const skippedCount = collector.sourceResults.filter(
-    (result) => result.status === 'skipped',
-  ).length;
-  if (collector.dueSourceCount !== successCount + failureCount)
-    errors.push('meta: dueSourceCount does not match source results');
-  if (collector.successfulSourceCount !== successCount)
-    errors.push('meta: successfulSourceCount does not match source results');
-  if (collector.failedSourceCount !== failureCount)
-    errors.push('meta: failedSourceCount does not match source results');
-  if (collector.skippedSourceCount !== skippedCount)
-    errors.push('meta: skippedSourceCount does not match source results');
-
-  collector.sourceResults.forEach((result, index) => {
-    const label = `meta:sourceResults[${index}]`;
-    if (!isNonEmptyString(result.sourceId))
-      errors.push(`${label}: missing sourceId`);
-    if (!isOneOf(SOURCE_RUN_STATUSES, result.status))
-      errors.push(`${label}: invalid status`);
-    if (
-      result.coverageEligible !== undefined &&
-      typeof result.coverageEligible !== 'boolean'
-    ) {
-      errors.push(`${label}: invalid coverageEligible`);
-    }
-    if (!isTimestampString(result.checkedAt))
-      errors.push(`${label}: invalid checkedAt`);
-    if (!Number.isFinite(result.durationMs) || result.durationMs < 0)
-      errors.push(`${label}: invalid durationMs`);
-    if (
-      result.itemCount !== null &&
-      (!Number.isInteger(result.itemCount) || result.itemCount < 0)
-    ) {
-      errors.push(`${label}: invalid itemCount`);
-    }
-    if (!Number.isInteger(result.candidateCount) || result.candidateCount < 0)
-      errors.push(`${label}: invalid candidateCount`);
-    if (
-      !Number.isInteger(result.newCandidateCount) ||
-      result.newCandidateCount < 0
-    )
-      errors.push(`${label}: invalid newCandidateCount`);
-    if (result.status === 'error' && !isNonEmptyString(result.error))
-      errors.push(`${label}: failed result requires an error`);
-    if (result.failureClass !== undefined && !isFailureClass(result.failureClass))
-      errors.push(`${label}: invalid failureClass`);
-    if (
-      result.failedUrl !== undefined &&
-      !(isNonEmptyString(result.failedUrl) && publicFailureUrl(result.failedUrl) === result.failedUrl)
-    )
-      errors.push(`${label}: invalid failedUrl`);
-    if (
-      result.status !== 'error' &&
-      (result.failureClass !== undefined || result.failedUrl !== undefined)
-    )
-      errors.push(`${label}: failure fields require a failed result`);
-    else if ((result.failureClass === undefined) !== (result.failedUrl === undefined))
-      errors.push(`${label}: failureClass and failedUrl must appear together`);
-    if (result.skippedLinked !== undefined) {
-      if (!Array.isArray(result.skippedLinked) || result.skippedLinked.length === 0)
-        errors.push(`${label}: skippedLinked must be a non-empty array`);
-      else
-        result.skippedLinked.forEach((skipped, index) => {
-          if (
-            !isNonEmptyString(skipped?.url) ||
-            !skipped.url.startsWith('https://') ||
-            publicFailureUrl(skipped.url) !== skipped.url
-          )
-            errors.push(`${label}: skippedLinked[${index}] has an invalid url`);
-          if (skipped?.because === 'decided_block') {
-            if (!isNonEmptyString(skipped.decidedBy))
-              errors.push(`${label}: skippedLinked[${index}] requires decidedBy`);
-          } else if (
-            skipped?.because !== 'robots_disallowed' &&
-            skipped?.because !== 'no_document_bytes'
-          )
-            errors.push(`${label}: skippedLinked[${index}] has an invalid because`);
-        });
-    }
-  });
-
-  if (collector.health !== 'healthy') {
-    warnings.push(
-      `meta: latest collection health is ${collector.health} (${collector.successfulSourceCount}/${collector.dueSourceCount} due sources successful)`,
-    );
-  }
   return { errors, warnings };
 }
 
@@ -1340,21 +1085,7 @@ export function validateSourceReviews(
         errors,
       );
     }
-    validateManualExtractionEvidence(
-      `${label}: source evidence`,
-      sourceEvidence,
-      errors,
-    );
-    validateBrowserCaptureEvidence(
-      `${label}: source evidence`,
-      sourceEvidence,
-      errors,
-    );
-    validateReviewedDateEvidence(
-      `${label}: source evidence`,
-      sourceEvidence,
-      errors,
-    );
+    errors.push(...readingEvidenceErrors(`${label}: source evidence`, sourceEvidence));
     if (
       sourceEvidence?.retrievedAt &&
       !isTimestampString(sourceEvidence.retrievedAt)

@@ -1,63 +1,125 @@
 [
   {
-    "id": "source-review-f50c17fe-88ce-4284-9b79-ef7c46d65f90",
-    "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
-    "title": "New AI transparency rule gives Australians greater control over their data",
-    "entryKind": "timeline_event",
+    "id": "source-review-dev-artificial-intelligence-governance-policy-oih4ce",
+    "sourceUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+    "title": "Artificial intelligence governance policy",
+    "entryKind": "policy",
+    "targetPolicyId": "queensland-ai-governance-policy",
+    "targetPolicyBaseRevisionHash": "b0f8ce35ec4cd0e0cbe93b313a2544174d3496addbdfcbde2920b379408ad79e",
     "status": "pending_review",
-    "discoveredAt": "2026-12-30T10:30:28.728Z",
-    "createdBy": "local-mcp-admin",
-    "notes": "Replaces the collector policy lead for the same OAIC media release, redrafted as a timeline event at the request of Daniel Alkurdi, 30 December 2026.",
+    "discoveredAt": "2027-01-02T00:55:57.240Z",
+    "createdBy": "collector",
+    "notes": "The official source content for \"Artificial intelligence governance policy\" changed. Editorial re-verification is required before the register record can be treated as current. Re-verify the existing register record before restoring it to public reads. Detected by Queensland QGEA — AI governance policy (heuristic assessment).",
     "analysis": {
       "isRelevant": true,
-      "relevanceScore": 0.55,
-      "suggestedType": "legislation",
-      "suggestedJurisdiction": "federal",
-      "summary": "New AI transparency rule gives Australians greater control over their data Published: 10 December 2026 Starting today the Privacy Act will require regulated entities to disclose the use of computer systems to make decisions that significantly affect the rights and interests of Australians.From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies, must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on…",
+      "relevanceScore": 1,
+      "suggestedType": "policy",
+      "suggestedJurisdiction": "qld",
+      "summary": "The official source content for \"Artificial intelligence governance policy\" changed. Editorial re-verification is required before the register record can be treated as current.",
       "tags": [
-        "automated-decision-making",
-        "public-sector"
+        "Queensland",
+        "AI governance",
+        "QGEA",
+        "FAIRA",
+        "risk assessment",
+        "public sector"
       ],
-      "agencies": []
+      "agencies": [
+        "Department of Customer Services, Open Data and Small and Family Business"
+      ]
     },
     "sourceEvidence": {
-      "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
-      "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
-      "retrievedAt": "2026-12-30T10:30:28.635Z",
+      "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+      "finalUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+      "retrievedAt": "2027-01-02T00:55:57.240Z",
       "contentType": "text/html",
-      "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
-      "title": "New AI transparency rule gives Australians greater control over their data",
-      "publishedAt": "2026-12-10",
-      "publishedAtPrecision": "day"
+      "contentHash": "4f408c85210ef04c50581dac5ab797c624db5cecaa3f3de849f1402fb38bb3e0",
+      "title": "Artificial intelligence governance policy"
     },
     "proposedRecord": {
-      "id": "tl-2026-12-10-privacy-act-adm-transparency-commences",
-      "date": "2026-12-10",
-      "datePrecision": "day",
-      "title": "Privacy Act transparency rule for automated decisions takes effect",
-      "description": "From 10 December 2026, entities regulated by the Privacy Act must include information in their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on individuals. The Privacy and Other Legislation Amendment Act 2024 added the obligation to Australian Privacy Principle 1. The OAIC announced the start of the rule and points to guidance it published in September 2026.",
-      "type": "policy_amended",
-      "jurisdiction": "federal",
-      "relatedPolicyId": "federal-privacy-and-other-legislation-amendment-act-2024",
-      "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"
+      "id": "queensland-ai-governance-policy",
+      "title": "Artificial intelligence governance policy",
+      "description": "Queensland’s mandated whole-of-government AI governance policy, version 2.0.0, requiring covered agencies to establish AI governance with regard to ISO 38507 and apply FAIRA, FAIRA LITE or an agreed equivalent to assess AI transparency, accountability and risk.",
+      "jurisdiction": "qld",
+      "type": "policy",
+      "status": "active",
+      "effectiveDate": "2026-08-01",
+      "agencies": [
+        "Department of Customer Services, Open Data and Small and Family Business"
+      ],
+      "sourceUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+      "content": "Queensland’s current QGEA artificial intelligence governance policy is Policy v2.0.0, Current/Mandated and effective from August 2026. It requires covered agencies to establish AI governance arrangements with regard to the current version of ISO 38507. Agencies must align with Australia’s AI Ethics Principles by preparing a Foundational AI Risk Assessment (FAIRA), or an agreed equivalent, as evidence of a structured assessment of transparency, accountability and risk across the AI lifecycle. FAIRA LITE may be used for low-risk use cases, including proofs of concept, trials and exploratory activities. The policy applies to Queensland Government departments and also to specified accountable officers and statutory bodies. The official page was last updated on 26 August 2026.",
+      "aiSummary": "Queensland’s mandated v2.0.0 AI governance policy requires ISO 38507-aligned governance and FAIRA-based lifecycle risk assessment.",
+      "tags": [
+        "Queensland",
+        "AI governance",
+        "QGEA",
+        "FAIRA",
+        "risk assessment",
+        "public sector"
+      ],
+      "themes": [
+        "ai-governance",
+        "public-sector",
+        "risk-assurance"
+      ],
+      "createdAt": "2026-04-06T16:50:00Z",
+      "updatedAt": "2027-01-02T00:55:57.240Z",
+      "dates": [
+        {
+          "type": "effective",
+          "date": "2026-08-01",
+          "precision": "month",
+          "primary": true,
+          "source": {
+            "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+            "finalUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+            "retrievedAt": "2026-11-01T11:03:04.232Z",
+            "contentType": "text/html",
+            "contentHash": "f80962af801d5af96b5e8d637271e83df2e9e2ee0309a4dfb8e5d6474cc1fbd2",
+            "title": "Artificial intelligence governance policy - forgov.qld.gov.au",
+            "reviewedDate": {
+              "date": "2026-08-01",
+              "precision": "month",
+              "reviewedAt": "2026-11-01T11:03:04.240Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The policy page states \"Effective:\" then \"August 2026–current\", with \"Version:\" then \"v2.0.0\" and status \"Current\" and \"Mandated\"."
+            }
+          }
+        }
+      ]
     },
-    "updatedAt": "2026-12-30T10:30:28.866Z",
-    "proposal": {
-      "proposedBy": "Claude (agent)",
-      "proposedRecord": {
-        "id": "tl-2026-12-10-privacy-act-adm-transparency-commences",
-        "date": "2026-12-10",
-        "datePrecision": "day",
-        "title": "Privacy Act transparency rule for automated decisions takes effect",
-        "description": "From 10 December 2026, entities regulated by the Privacy Act must include information in their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on individuals. The Privacy and Other Legislation Amendment Act 2024 added the obligation to Australian Privacy Principle 1. The OAIC announced the start of the rule and points to guidance it published in September 2026.",
-        "type": "policy_amended",
-        "jurisdiction": "federal",
-        "relatedPolicyId": "federal-privacy-and-other-legislation-amendment-act-2024",
-        "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"
+    "linkedDevelopment": {
+      "id": "dev-artificial-intelligence-governance-policy-oih4ce",
+      "title": "Artificial intelligence governance policy",
+      "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+      "sourceId": "qld-qgea-ai",
+      "sourceName": "Queensland QGEA — AI governance policy",
+      "jurisdiction": "qld",
+      "detectedAt": "2027-01-02T00:55:57.240Z",
+      "summary": "The official source content for \"Artificial intelligence governance policy\" changed. Editorial re-verification is required before the register record can be treated as current.",
+      "relevanceScore": 1,
+      "classification": "heuristic",
+      "assessment": {
+        "method": "heuristic",
+        "promptVersion": "source-hash-change-v1",
+        "assessedAt": "2027-01-02T00:55:57.240Z"
       },
-      "notes": "Timeline event for the start of APP 1.7 to 1.9, read from the OAIC media release of 10 December 2026.",
-      "proposedAt": "2026-12-30T10:30:28.866Z"
-    }
+      "verification": {
+        "status": "needs_review",
+        "source": {
+          "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+          "finalUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+          "retrievedAt": "2027-01-02T00:55:57.240Z",
+          "contentType": "text/html",
+          "contentHash": "4f408c85210ef04c50581dac5ab797c624db5cecaa3f3de849f1402fb38bb3e0",
+          "title": "Artificial intelligence governance policy"
+        }
+      },
+      "status": "detected"
+    },
+    "sourceVersionSequence": 6,
+    "updatedAt": "2027-01-02T00:55:57.240Z"
   },
   {
     "id": "source-review-dev-updated-joint-guidance-on-careful-adoption-of-ag-19yndpv",
@@ -45680,5 +45742,135 @@
       "status": "detected"
     },
     "updatedAt": "2026-12-19T19:33:25.856Z"
+  },
+  {
+    "id": "source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa",
+    "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
+    "title": "Senate opens inquiry into artificial intelligence and data centres",
+    "entryKind": "timeline_event",
+    "targetTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
+    "targetTimelineRevisionHash": "361956a2d3b98d0bd36e08a02809c2419b740d940671c63c73f6ae218a0eddb6",
+    "sourceVersionSequence": 19,
+    "status": "pending_review",
+    "discoveredAt": "2026-12-31T00:39:14.989Z",
+    "createdBy": "collector",
+    "notes": "The official source content for \"Senate opens inquiry into artificial intelligence and data centres\" changed. Editorial re-verification is required before the timeline event can be treated as current. Re-verify the existing timeline event before treating it as current. Detected by Senate inquiry — artificial intelligence and data centres (heuristic assessment).",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 1,
+      "suggestedType": null,
+      "suggestedJurisdiction": "federal",
+      "summary": "The official source content for \"Senate opens inquiry into artificial intelligence and data centres\" changed. Editorial re-verification is required before the timeline event can be treated as current.",
+      "tags": [],
+      "agencies": []
+    },
+    "sourceEvidence": {
+      "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
+      "finalUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
+      "retrievedAt": "2026-12-31T00:39:14.989Z",
+      "contentType": "text/html",
+      "contentHash": "fe4bb7946533140e50c2f0e173e2be49a9089783420c6f2e3b9262d8ef2d5ced",
+      "title": "Senate opens inquiry into artificial intelligence and data centres"
+    },
+    "proposedRecord": {
+      "id": "tl-2026-05-13-senate-ai-data-centres-inquiry",
+      "date": "2026-05-13",
+      "datePrecision": "day",
+      "title": "Senate opens inquiry into artificial intelligence and data centres",
+      "description": "The Senate inquiry covers AI and data-centre regulation, government deals, and community, industry, energy, water and environmental impacts. Submissions closed on 1 September 2026. On 20 October 2026 the committee tabled a progress report moving its reporting date to 23 March 2027.",
+      "type": "announcement",
+      "jurisdiction": "federal",
+      "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P"
+    },
+    "linkedDevelopment": {
+      "id": "dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa",
+      "title": "Senate opens inquiry into artificial intelligence and data centres",
+      "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
+      "sourceId": "senate-ai-data-centres",
+      "sourceName": "Senate inquiry — artificial intelligence and data centres",
+      "jurisdiction": "federal",
+      "detectedAt": "2026-12-31T00:39:14.989Z",
+      "summary": "The official source content for \"Senate opens inquiry into artificial intelligence and data centres\" changed. Editorial re-verification is required before the timeline event can be treated as current.",
+      "relevanceScore": 1,
+      "classification": "heuristic",
+      "assessment": {
+        "method": "heuristic",
+        "promptVersion": "source-hash-change-v1",
+        "assessedAt": "2026-12-31T00:39:14.989Z"
+      },
+      "verification": {
+        "status": "needs_review",
+        "source": {
+          "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
+          "finalUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
+          "retrievedAt": "2026-12-31T00:39:14.989Z",
+          "contentType": "text/html",
+          "contentHash": "fe4bb7946533140e50c2f0e173e2be49a9089783420c6f2e3b9262d8ef2d5ced",
+          "title": "Senate opens inquiry into artificial intelligence and data centres"
+        }
+      },
+      "status": "detected"
+    },
+    "updatedAt": "2026-12-31T00:39:14.989Z"
+  },
+  {
+    "id": "source-review-f50c17fe-88ce-4284-9b79-ef7c46d65f90",
+    "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+    "title": "New AI transparency rule gives Australians greater control over their data",
+    "entryKind": "timeline_event",
+    "status": "pending_review",
+    "discoveredAt": "2026-12-30T10:30:28.728Z",
+    "createdBy": "local-mcp-admin",
+    "notes": "Replaces the collector policy lead for the same OAIC media release, redrafted as a timeline event at the request of Daniel Alkurdi, 30 December 2026.",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 0.55,
+      "suggestedType": "legislation",
+      "suggestedJurisdiction": "federal",
+      "summary": "New AI transparency rule gives Australians greater control over their data Published: 10 December 2026 Starting today the Privacy Act will require regulated entities to disclose the use of computer systems to make decisions that significantly affect the rights and interests of Australians.From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies, must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on…",
+      "tags": [
+        "automated-decision-making",
+        "public-sector"
+      ],
+      "agencies": []
+    },
+    "sourceEvidence": {
+      "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "retrievedAt": "2026-12-30T10:30:28.635Z",
+      "contentType": "text/html",
+      "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
+      "title": "New AI transparency rule gives Australians greater control over their data",
+      "publishedAt": "2026-12-10",
+      "publishedAtPrecision": "day"
+    },
+    "proposedRecord": {
+      "id": "tl-2026-12-10-privacy-act-adm-transparency-commences",
+      "date": "2026-12-10",
+      "datePrecision": "day",
+      "title": "Privacy Act transparency rule for automated decisions takes effect",
+      "description": "From 10 December 2026, entities regulated by the Privacy Act must include information in their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on individuals. The Privacy and Other Legislation Amendment Act 2024 added the obligation to Australian Privacy Principle 1. The OAIC announced the start of the rule and points to guidance it published in September 2026.",
+      "type": "policy_amended",
+      "jurisdiction": "federal",
+      "relatedPolicyId": "federal-privacy-and-other-legislation-amendment-act-2024",
+      "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"
+    },
+    "updatedAt": "2026-12-30T10:30:28.866Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "tl-2026-12-10-privacy-act-adm-transparency-commences",
+        "date": "2026-12-10",
+        "datePrecision": "day",
+        "title": "Privacy Act transparency rule for automated decisions takes effect",
+        "description": "From 10 December 2026, entities regulated by the Privacy Act must include information in their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on individuals. The Privacy and Other Legislation Amendment Act 2024 added the obligation to Australian Privacy Principle 1. The OAIC announced the start of the rule and points to guidance it published in September 2026.",
+        "type": "policy_amended",
+        "jurisdiction": "federal",
+        "relatedPolicyId": "federal-privacy-and-other-legislation-amendment-act-2024",
+        "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"
+      },
+      "notes": "Timeline event for the start of APP 1.7 to 1.9, read from the OAIC media release of 10 December 2026.",
+      "proposedAt": "2026-12-30T10:30:28.866Z"
+    }
   }
 ]

@@ -47,7 +47,7 @@ export function ArticleBreadcrumb({ type }: { type: ArticleType }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="flex min-h-14 items-center gap-2 border-b border-border px-4 py-3 text-[0.8125rem] sm:px-5"
+      className="flex min-h-14 items-center gap-2 border-b border-border px-4 py-3 text-compact sm:px-5"
     >
       <Link href="/analysis" className="font-medium text-muted-foreground hover:text-foreground">
         {ARTICLE_TIER_LABEL}

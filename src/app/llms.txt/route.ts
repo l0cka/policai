@@ -26,8 +26,6 @@ const LLMS_TXT = `# Policai — Australian AI Policy Register
 - Policy developments radar: https://policai.org/api/developments
 - Published analysis metadata: https://policai.org/api/analysis
 - Timeline events: https://policai.org/api/timeline
-- Government agencies: https://policai.org/api/agencies
-- Shared-theme policy graph: https://policai.org/api/network
 - Collection health and freshness: https://policai.org/api/status
 - Verified audit catalog snapshot: https://policai.org/data/audit-catalog.json
 - Atom feeds: https://policai.org/feed.xml (developments), https://policai.org/analysis/feed.xml (analysis), plus scoped jurisdiction and theme Atom/JSON feeds

@@ -35,7 +35,6 @@ import {
 } from './fetch';
 import { retrievalLadder } from './retrieval-ladder';
 import { advanceSourceHealth, type SourceHealthRecord } from './source-health';
-import { identityExceptionState } from './identity';
 import {
   getAutomaticSources,
   isRegisterSearch,
@@ -1991,7 +1990,6 @@ async function collectSource(
     errors,
   } = sourceRun;
   const startedAt = Date.now();
-  const identityState = identityExceptionState(source, now);
   const ladder = retrievalLadder({
     source,
     now,
@@ -2047,18 +2045,6 @@ async function collectSource(
       if (url) skippedLinked.set(url, { ...entry, url });
     }
   };
-
-  const exceptionUntil = source.identityException?.until;
-  if (identityState === 'active') {
-    log(
-      `[collect] ${source.id}: identity exception until ${exceptionUntil}; presenting a plain browser user agent (E24)`,
-    );
-  } else if (identityState === 'expired') {
-    log(
-      `[collect] ${source.id}: identity exception expired on ${exceptionUntil}; presenting the declared Policai identity`,
-    );
-  }
-
 
   if (due) {
     try {
@@ -2267,7 +2253,6 @@ async function collectSource(
       sourceErrors.length > 0 ? sourceErrors.join('; ') : undefined,
       due,
     ),
-    ...(identityState === 'none' ? {} : { identityException: identityState }),
     ...(run.failure ?? {}),
     ...(skippedLinked.size > 0 ? { skippedLinked: [...skippedLinked.values()] } : {}),
   };

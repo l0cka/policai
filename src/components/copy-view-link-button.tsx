@@ -14,7 +14,7 @@ export function CopyViewLinkButton({ className }: { className?: string }) {
       aria-label="Copy link to this view"
       onClick={() => copy(window.location.href)}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md font-medium text-primary transition-colors hover:bg-[var(--row-hover)]',
+        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md font-medium text-primary transition-colors hover:bg-[var(--row-hover)]',
         className,
       )}
     >

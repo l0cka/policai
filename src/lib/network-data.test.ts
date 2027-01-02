@@ -6,31 +6,6 @@ import {
 } from './network-data';
 
 describe('buildNetworkData', () => {
-  it('preserves the primary policy date precision for public display', () => {
-    const policy = buildPolicy({
-      dates: [
-        {
-          type: 'amended',
-          date: '2025-07-01',
-          precision: 'month',
-          primary: true,
-          source: {
-            url: 'https://example.gov.au/policies/national-ai-ethics-framework',
-          },
-        },
-      ],
-      effectiveDate: '2025-07-01',
-    });
-
-    const { nodes } = buildNetworkData([policy]);
-
-    expect(nodes[0]).toMatchObject({
-      effectiveDate: '2025-07-01',
-      dateType: 'amended',
-      datePrecision: 'month',
-    });
-  });
-
   it('connects records by shared themes and labels them for display', () => {
     const federalCourt = buildPolicy({
       id: 'federal-court',
@@ -56,7 +31,7 @@ describe('buildNetworkData', () => {
       themes: ['infrastructure'],
     });
 
-    const { nodes, edges } = buildNetworkData([
+    const { edges } = buildNetworkData([
       federalCourt,
       nswCourt,
       isolated,
@@ -75,10 +50,6 @@ describe('buildNetworkData', () => {
         ],
       }),
     );
-    expect(nodes.find((node) => node.id === 'federal-court')).toMatchObject({
-      thematicDegree: 1,
-      formalDegree: 0,
-    });
   });
 
   it('separates directed formal supersession from inferred thematic proximity', () => {

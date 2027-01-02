@@ -3,34 +3,22 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const {
-  getAgencies,
-  getCommonwealthAgencies,
   getDevelopments,
-  getPolicyFrameworkArtifact,
   getPolicies,
   getTimelineEvents,
 } = vi.hoisted(() => ({
-  getAgencies: vi.fn(),
-  getCommonwealthAgencies: vi.fn(),
   getDevelopments: vi.fn(),
-  getPolicyFrameworkArtifact: vi.fn(),
   getPolicies: vi.fn(),
   getTimelineEvents: vi.fn(),
 }));
 
 vi.mock('@/lib/data-service', () => ({
-  getAgencies,
-  getCommonwealthAgencies,
   getDevelopments,
-  getPolicyFrameworkArtifact,
   getPolicies,
   getTimelineEvents,
 }));
 
-import { GET as getAgenciesJson } from './agencies.json/route';
-import { GET as getCommonwealthAgenciesJson } from './commonwealth-agencies.json/route';
 import { GET as getDevelopmentsJson } from './developments.json/route';
-import { GET as getFrameworkJson } from './dta-ai-policy-framework.json/route';
 import {
   dynamic as policiesJsonDynamic,
   GET as getPoliciesJson,
@@ -40,10 +28,7 @@ import { GET as getTimelineJson } from './timeline.json/route';
 
 describe('/data editorial JSON routes', () => {
   beforeEach(() => {
-    getAgencies.mockReset();
-    getCommonwealthAgencies.mockReset();
     getDevelopments.mockReset();
-    getPolicyFrameworkArtifact.mockReset();
     getPolicies.mockReset();
     getTimelineEvents.mockReset();
   });
@@ -69,25 +54,6 @@ describe('/data editorial JSON routes', () => {
       developments,
     );
     expect(getDevelopments).toHaveBeenCalledOnce();
-  });
-
-  it('withholds the framework artifact with its related policy', async () => {
-    getPolicyFrameworkArtifact.mockResolvedValue(null);
-
-    const response = await getFrameworkJson();
-
-    expect(response.status).toBe(404);
-  });
-
-  it('serves only the public agency projection', async () => {
-    const agencies = [{ id: 'public-agency' }];
-    getAgencies.mockResolvedValue(agencies);
-    getCommonwealthAgencies.mockResolvedValue(agencies);
-
-    await expect((await getAgenciesJson()).json()).resolves.toEqual(agencies);
-    await expect(
-      (await getCommonwealthAgenciesJson()).json(),
-    ).resolves.toEqual(agencies);
   });
 
   it('serves only verified manual timeline records', async () => {

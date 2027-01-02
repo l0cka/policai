@@ -276,8 +276,8 @@ recorded the platform. Once the snapshot holds the current fingerprint the
 platform counts only through the last-resort candidates, as above, for
 snapshots and current-scheme verified hashes; a record whose verified hash
 is still #244 stages one review until re-approval.
-Stored-to-stored comparisons (two staged reviews of one transition, the DTA
-artifact or a court requirement against its policy) compare hashes as before
+Stored-to-stored comparisons (two staged reviews of one transition, or a
+court requirement against its policy) compare hashes as before
 and still need both sides re-verified together. `transitionForDocumentHash`
 in the pending-candidate loop compares the fresh current fingerprint with the
 latest staged transition and never accepts an earlier-scheme match: it runs
@@ -486,8 +486,7 @@ Candidate pages discovered from those sources (but never a document source's
 own page) are retrieved through a
 self-hosted Firecrawl instance first (`src/lib/pipeline/firecrawl.ts`),
 falling back to the browser when Firecrawl is unavailable, times out, or
-returns no usable markdown or raw HTML. Sources carrying an identity exception bypass
-Firecrawl and use the scoped browser (see Collector identity below). Every other source falls back to the browser when
+returns no usable markdown or raw HTML. Every other source falls back to the browser when
 the plain HTTP client is blocked or an index renders no extractable items.
 The browser always runs with Chromium's sandbox on (`chromiumSandbox: true`;
 Playwright's default is off), because candidate pages are untrusted.
@@ -528,12 +527,10 @@ fetch after idle takes longer (around 17.5 seconds observed) than a warm one.
 
 The collector identifies itself as `Policai/1.0 (+policai.org)` on every
 retrieval path. A refusal of that identity is a block we respect: the source
-moves to manual tracking. No source carries an identity exception.
+moves to manual tracking.
 The E24 exception, which let 16 Commonwealth sources present a plain browser
 UA while an allow-list request was pending, expired at 2026-10-21 00:00 AEDT
 and was removed after the first collection run on or after that date (#162).
-`npm run report:e24` lists what a run did with those 16 sources
-([scripts/README.md](../scripts/README.md#e24-reportts)).
 
 Token change (Daniel, 26 November 2026): until then the token was
 `Policai/1.0 (+https://policai.org)`. Akamai-fronted federal hosts refuse a
@@ -550,8 +547,7 @@ WAF rules that match `Policai/1.0` still match.
 How each path presents it (`src/lib/pipeline/identity.ts` holds the token):
 
 - Plain HTTP (Node fetch and the HTTP/1.1 fallback):
-  `Mozilla/5.0 (compatible; Policai/1.0 (+policai.org))`, for every
-  source, including one with an exception.
+  `Mozilla/5.0 (compatible; Policai/1.0 (+policai.org))`.
 - Headless browser: the reduced Chrome UA of the launched build with the
   token appended, e.g. `... Chrome/149.0.0.0 Safari/537.36 Policai/1.0
   (+policai.org)`. Never `HeadlessChrome`.
@@ -563,53 +559,8 @@ How each path presents it (`src/lib/pipeline/identity.ts` holds the token):
   browser-context level. Custom request headers disable Firecrawl's URL-index
   cache reads and writes; this is not a guarantee about every upstream cache.
 
-The exception mechanism remains for a future decision: the optional
-`identityException: { until, reason }` field on a `WatchSource`. Granting one
-needs Daniel's approval; `sources.test.ts` fails while any source carries the
-field. It expires at the START of `until` in Australia/Sydney (for an `until`
-of 2026-10-21, at 2026-10-20T13:00:00.000Z).
-
-Retrieval carries the registered source ID, exact listing URL and expiry,
-not a transferable exempt flag. Before each request the authority is checked
-against the registry, the current wall clock and the destination's exact HTTPS
-origin. No sibling subdomain, other approved source, redirect destination or
-third-party document inherits permission merely because its referring source
-is exempt. Same-origin candidates and documents retain the authorised behavior.
-Plain HTTP always declares the identity.
-
-Browser contexts always declare the identity. For sources carrying exception
-authority, a page-scoped Chromium CDP Fetch interceptor sets the UA before each
-outgoing request, including browser-managed redirect hops, subrequests and
-in-page document downloads. It rechecks the wall clock on every hop; a long run
-cannot carry an active run-start exemption past expiry. Playwright routing alone
-is insufficient: route header overrides persist across redirects. If scoped
-interception cannot be installed, retrieval fails before navigation. Traffic
-outside that page interceptor (including workers, popups and WebSockets) keeps
-the declared context UA. Existing destination checks and the pinned egress proxy
-remain in place.
-
-Firecrawl cannot enforce this per-hop exception. All candidate pages belonging
-to a source with `identityException` bypass Firecrawl and use the scoped browser,
-even cross-origin candidates (which declare identity) and even after expiry,
-until the exception field is removed. The Firecrawl client also rejects a bare
-exempt request before contacting the service. Other sources retain the declared
-Firecrawl path and browser fallback. No Firecrawl installation is changed.
-
-After expiry the declared identity is used, the run log says `identity exception
-expired`, and the source's `sourceResults` entry in `meta.json` carries
-`identityException: "expired"` (`"active"` at assessment while it applies).
-These operator labels describe the assessment, not permission carried to later
-requests. A refusal is reported as an ordinary source failure.
-`npm run validate:data` prints a warning, not an error, for each expired
-exception, so expiry remains visible without failing CI.
-`npm run audit:sources` carries the same source-bound authority to retrieval
-and tags each exception source's line with
-`[identity exception active until <until>]` (exclusive, Sydney) or
-`[identity exception expired on <until>]` (`identityException` and
-`identityNote` in `--json`). Source retirement is a separate editorial approval:
-remove the exception after allow-listing, or move a still-refusing source to
-manual tracking. The collector never automatically changes canonical source
-status.
+No source can opt out: the exception mechanism that E24 used was removed in
+January 2027.
 
 A manual source is current for 8 days after its last hand review, whatever its
 nominal `daily` or `weekly` cadence, matching the weekly manual-source routine
@@ -1009,8 +960,8 @@ The mailbox (`src/lib/approval-mailbox.ts`) holds only signed approvals, so
 its integrity comes from the signatures, not from who wrote the branch.
 GitHub refuses a request without a `User-Agent` and Workers `fetch` sends
 none, so every request carries the collector identity. The mailbox and the
-decisions on `main` are read through `src/lib/github-file.ts`, the reader
-Signal also uses: the contents API, then the blob API for a file over 1 MB.
+decisions on `main` are read through `src/lib/github-file.ts`, which
+uses the contents API, then the blob API for a file over 1 MB.
 
 Each append drops the approvals that `main` has already consumed, so the
 file stays small. An approval is consumed when `data/source-reviews.json` on
@@ -1088,7 +1039,7 @@ data file fails the check. A path that neither side has reads as empty.
   revision and verification rules behind them, `data/editor-passkeys.json`, and `tsconfig.json`, `package.json` and
   `package-lock.json`, which decide what the base install and `tsx` load. It
   does not cover every module the script loads. The rest of the import closure
-  (`file-store.ts` and its lock, overlay and bundle helpers,
+  (`file-store.ts` and its lock and bundle helpers,
   `register-audit.ts`, `coverage-report.ts`, `source-url.ts`, `utils.ts`,
   `src/types/index.ts`, `calendar-date.ts`, `scraper-filter.ts`, and the
   `pipeline/` and `legislation/` modules they import) is ordinary collector and site code;
@@ -1108,7 +1059,7 @@ review (`sourceEvidence` plus the staged record text) and its notes gain
 `RETAINED_SNAPSHOT_APPROVAL_NOTE` (`src/lib/source-ingest.ts`). Other
 failures, such as timeouts, 404s and 5xx responses, still refuse.
 
-### Re-confirming due records on Argus
+### Re-confirming due records
 
 A verified record falls due 90 days after `verification.checkedAt`. When its
 official source is unchanged, an editor can renew a batch of them on one
@@ -1116,8 +1067,14 @@ passkey signature instead of a full review each. This covers register
 policies, timeline events and editor-verified developments. Each kind has its
 own batches.
 
-`propose` reads every official source, so run it on Argus from a checkout of
-fresh `main` (the cloud sandbox cannot reach government hosts):
+`propose` reads every official source, so it needs a machine that can reach
+them. Start the **Re-confirm records** workflow
+([`reconfirm.yml`](../.github/workflows/reconfirm.yml)) from the Actions tab.
+It proposes all three kinds from fresh `main` on a GitHub-hosted runner and
+opens one PR that lists each approve link. A dry run reports without a PR. A
+host that refuses the declared identity there is a block we respect: its
+records need a full review, and are never read from another address to get
+around the refusal. The same commands work in a checkout:
 
 ```bash
 npm run check:freshness                                   # what is overdue or due within 30 days
@@ -1134,8 +1091,8 @@ or `data/developments.json`) and appends the batches to
 `data/reconfirmations.json`. It prints each batch's approve link and every
 record that needs a full review instead. A source that changed, went missing,
 refused the collector, or was verified from a browser capture that a plain
-read cannot compare is never batched. Dismissed developments and the DTA
-framework's policy are never batched either.
+read cannot compare is never batched. Dismissed developments are never batched
+either.
 
 `propose` and `npm run audit:register` read sources through the HostGate
 (`createRegisterAuditGate` in `src/lib/register-audit.ts`): robots.txt, a
@@ -1145,7 +1102,7 @@ requested, and its records are reported for full review. When a host does not an
 one retry, the rest of that host's records in the run are reported as not
 requested, so a host that holds the connection open costs one timeout per run.
 
-Commit the proposal and send Daniel each approve link. After he signs:
+Send Daniel each approve link. After he signs, with the proposal in the checkout:
 
 ```bash
 npm run reconfirm:register -- approve --batch=<id>
@@ -1228,179 +1185,6 @@ or response with no stages counts as a failure in the source health ledger, so
 a format change cannot pass silently. A run without a browser skips the APH
 watches but still runs the Federal Register ones. Run one watch with
 `npm run collect -- --source=track:<policyId>`.
-
-### Policai Signal (Grok Bot)
-
-**Policai Signal** is Daniel’s Grok Bot
-(`fa9b5c47-349a-438e-acfc-75055f2d6b8f`). It is another AI agent, so it
-cannot approve anything. It alerts Daniel to pending reviews, previews them,
-and dismisses new-source leads Daniel rejects. Approval happens only with
-Daniel's passkey on policai.org (see above). Product path:
-**HTTPS on policai.org**. The bot can reach HTTPS with a masked env secret; it
-has **no** Argus SSH, **will not** run a TTY CLI, and **cannot** merge PRs.
-
-#### Bot-facing HTTPS API
-
-Base: `https://policai.org`. Auth header on every Signal call:
-
-```http
-Authorization: Bearer $POLICAI_SIGNAL_TOKEN
-```
-
-Bot env (masked prompt; never paste into chat): **`POLICAI_SIGNAL_TOKEN`**.
-
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/signal/reviews/<reviewId>` | Dry-run / current state for one review |
-| `POST` | `/api/signal/reviews` | Apply `dismiss` |
-
-**Dry-run (harmless first test):**
-
-```bash
-curl -sS -H "Authorization: Bearer $POLICAI_SIGNAL_TOKEN" \
-  "https://policai.org/api/signal/reviews/<reviewId>"
-```
-
-Returns `{ success, dryRun, review, approve, dismiss }`. No write.
-`approve` is always `{ allowed: false, reason }`, and the reason says that
-Daniel approves with his passkey on policai.org.
-`dismiss.blockers` explains why a review cannot be dismissed.
-
-**Apply:**
-
-```bash
-curl -sS -X POST "https://policai.org/api/signal/reviews" \
-  -H "Authorization: Bearer $POLICAI_SIGNAL_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "reviewId": "<id>",
-    "action": "dismiss",
-    "reviewer": "Daniel Alkurdi",
-    "attestation": {
-      "replyText": "<Dan reply verbatim>",
-      "chatMessageId": "<message id>",
-      "cardId": "<id>",
-      "decidedAt": "2026-10-19T05:00:00.000Z"
-    }
-  }'
-```
-
-`action` must be `dismiss`, which runs `rejectStagedSource`. `approve`
-returns `approve_not_allowed` (403) and changes nothing. Reviewer must be
-allowlisted (`POLICAI_SIGNAL_REVIEWERS`, default `Daniel Alkurdi` and
-`Daniel`). `attestation.cardId` must equal `reviewId`.
-
-Attestation is stored in the review's rejection reason as:
-
-```text
-Daniel Alkurdi (Signal): <reply verbatim>
-chatMessageId: …
-cardId: …
-decided: <Australia/Sydney> (<ISO>)
-relayed by Policai Signal
-```
-
-It must not claim TTY typing.
-
-**Idempotent:** dismiss on an already `rejected` review returns
-`noop: true` and the current state.
-
-**Errors (bot returns these to Dan):**
-
-| `code` | When |
-| --- | --- |
-| `unauthorized` | Missing/wrong Bearer token |
-| `signal_token_unconfigured` | Worker missing the `POLICAI_SIGNAL_TOKEN` secret |
-| `not_found` | Unknown review id |
-| `approve_not_allowed` (403) | `action` was `approve`; Daniel approves with his passkey instead |
-| `invalid_action` / `invalid_request` (400) | Unknown action, or missing fields |
-| `dismiss_blocked` / `tracked_record_dismiss` | Tracked-record and approved reviews cannot be dismissed |
-| `reviewer_not_allowlisted` | Reviewer not in allowlist |
-| `invalid_attestation` | Missing reply / message id / card id |
-| `github_token_unconfigured` (503) | Worker missing the `POLICAI_SIGNAL_GITHUB_TOKEN` secret; nothing ran |
-| `github_unavailable` (502) | `main` could not be resolved on GitHub |
-| `main_moved` (409) | `main` target only: `main` moved after the read; retry |
-| `github_persist_failed` (502) | Commit, branch or PR creation failed; nothing merged |
-
-Rate limit: 20 POST / 30 GET per client IP per minute on `/api/signal/*`. The
-client is Cloudflare's `cf-connecting-ip`, never `X-Forwarded-For`, and every
-review id shares the one GET budget.
-
-**Persistence:** Git is the database. Signal POST runs on the `policai`
-Worker, which has no writable project filesystem, so it commits through the
-GitHub API instead. The route works in
-`src/app/api/signal/reviews/route.ts` with `src/lib/signal-git-persist.ts` and
-`src/lib/data-overlay.ts`:
-
-1. It resolves GitHub `main` to one base commit with
-   `POLICAI_SIGNAL_GITHUB_TOKEN` (repository `POLICAI_SIGNAL_GITHUB_REPO`,
-   default `l0cka/policai`).
-2. It runs the dismissal inside `runWithDataOverlay`. Every data read comes
-   from the file at that commit (contents API, blob API for files over
-   1 MB). Writes stay in memory, and no lock file is taken.
-3. If the decision is a noop or changes no file, it returns
-   `persistence.skipped` and commits nothing.
-4. Otherwise it commits only the changed files on top of the base commit's
-   tree. A collector commit to `main` since the last deploy is kept, because
-   the decision read `main`, not the deployed copy.
-
-Targets:
-
-- `pr` (default): branch `signal/<action>-<reviewId>`. If an open PR already
-  has that head, the response returns that PR with `persistence.existing: true`
-  and no new commit. It does not compare the decision or the base, so a retry
-  after `main` moved, or with a different attestation, does not save the new
-  decision until Dan merges or closes the open PR. A leftover branch with no
-  open PR is force-updated. Dan merges; the bot never merges.
-- `main` (`POLICAI_SIGNAL_COMMIT_TARGET=main`): fast-forward `main` without
-  force. If `main` moved after the read, the request fails with `main_moved`
-  and nothing is written. Send the same request again to decide against the
-  new `main`.
-
-`persistence` reports `target`, `branch`, `commitSha`, `prUrl`, `htmlUrl`,
-`baseSha` and the committed `files`. The site shows the decision only after
-the PR merges (or the `main` push lands) and Workers Builds deploys it.
-
-Worker requirements: the `POLICAI_SIGNAL_GITHUB_TOKEN` secret must be set on
-the `policai` Worker, or POST returns `github_token_unconfigured` (503) before
-any decision runs. `wrangler.jsonc` turns off the workers.dev URL, so
-`/api/signal/*` answers only on policai.org.
-
-#### Pending cards (read-only)
-
-The bot reads pending rows from:
-
-`https://raw.githubusercontent.com/l0cka/policai/main/data/source-reviews.json`
-
-`npm run signal:reviews` reprints the same cards locally. Empty queue:
-`No pending source reviews.` `formatPendingSourceReviewCards` in
-`src/lib/signal-source-reviews.ts` is pure. Keep `pending_review` rows; order
-by `discoveredAt` descending, then `id` in `en-AU`. Each card:
-
-```text
-id: <id, one line>
-title: <title, one line>
-url: <sourceUrl>
-jurisdiction: <display name>
-change: <one line, from the target id and entry kind>
-summary: <analysis.summary, one line, at most 160 characters, ellipsis if cut>
-relevance: <analysis.relevanceScore>
-discovered: <discoveredAt in Australia/Sydney>
-retrieved: <sourceEvidence.retrievedAt in Australia/Sydney, or "not recorded">
-```
-
-Omit `jurisdiction` when the staged record has none and
-`analysis.suggestedJurisdiction` is empty. Display names are Federal, New
-South Wales, Victoria, Queensland, Western Australia, South Australia,
-Tasmania, Australian Capital Territory, and Northern Territory. Dates use
-`en-AU` with `timeZone: "Australia/Sydney"`. Footer: `1 pending source
-review.` or `N pending source reviews.`
-
-`.github/workflows/signal-review-cards.yml` is manual read-only reprint.
-
-**Recovery only (not bot):** `npm run signal:reviews -- apply` can dismiss
-or verify on a laptop when HTTPS is down. It cannot approve or publish. The
-bot must not be told to SSH to Argus or run `signal:reviews apply`.
 
 One-off publication scripts must also enter through `stageSourceUrl()` or the
 controlled `stageSourceCapture()` fallback rather than constructing a review
@@ -1696,7 +1480,7 @@ a fingerprint baseline.
   `npm run check:freshness` fails when the overdue count of policies,
   timeline events or editor-verified developments exceeds its budget in
   `data/freshness-budget.json`. To renew records whose source is unchanged,
-  see "Re-confirming due records on Argus" above.
+  see "Re-confirming due records" above.
 - **A verified record's secondary structured date has no source evidence** —
   historical records are tolerated within a lower-only budget ratchet:
   `npm run validate:data` fails when the count of verified secondary dates

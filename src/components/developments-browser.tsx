@@ -192,7 +192,7 @@ function DevelopmentFeed({
         className="border-b border-[var(--rule-hair)] px-4 py-12 text-center sm:px-5"
       >
         <p className="text-sm font-medium">No matching developments</p>
-        <p className="mt-1 text-[0.8125rem] text-muted-foreground">
+        <p className="mt-1 text-compact text-muted-foreground">
           Try a broader search or jurisdiction.
         </p>
         {recoveries.length > 0 ? (
@@ -220,7 +220,7 @@ function DevelopmentFeed({
           <button
             type="button"
             onClick={onReset}
-            className="mt-4 h-8 rounded-md border border-border bg-card px-3 text-[0.8125rem] font-medium text-primary transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11"
+            className="mt-4 h-8 rounded-md border border-border bg-card px-3 text-compact font-medium text-primary transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11"
           >
             Clear search and filters
           </button>
@@ -233,7 +233,7 @@ function DevelopmentFeed({
     <div>
       {Array.from(grouped.entries()).map(([month, developments]) => (
         <section key={month}>
-          <h2 className="flex h-9 items-center border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-[0.8125rem] font-medium text-foreground sm:px-5">
+          <h2 className="flex h-9 items-center border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-compact font-medium text-foreground sm:px-5">
             {month}
           </h2>
           <div>
@@ -396,7 +396,7 @@ export function DevelopmentsBrowser({
   ];
   const tabClass = (selected: boolean) =>
     cn(
-      'inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2.5 text-[0.8125rem] font-medium transition-colors pointer-coarse:h-11',
+      'inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2.5 text-compact font-medium transition-colors pointer-coarse:h-11',
       selected
         ? 'bg-background text-foreground shadow-[0_0_0_1px_var(--border)]'
         : 'text-muted-foreground hover:text-foreground',
@@ -493,7 +493,13 @@ export function DevelopmentsBrowser({
       </FilterBar>
 
       <div id={tabPanelId(baseId, activeTab)} role="tabpanel" aria-labelledby={`${baseId}-tab-${activeTab}`}>
-        <p className="flex min-h-9 items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-1.5 text-xs leading-5 text-muted-foreground sm:px-5">
+        <p
+          className={cn(
+            'flex min-h-9 items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-1.5 text-xs leading-5 text-muted-foreground sm:px-5',
+            // The page description says this already, one screen up on a phone.
+            activeTab === 'confirmed' && 'max-md:hidden',
+          )}
+        >
           {activeTab === 'confirmed' ? (
             <CheckCircle2 aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--trust)]" />
           ) : (

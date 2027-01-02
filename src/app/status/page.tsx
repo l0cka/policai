@@ -200,8 +200,8 @@ export default async function StatusPage() {
                       <td
                         className={
                           row.overdue
-                            ? 'py-2 pr-2.5 align-top font-medium text-[var(--caution)] tabular'
-                            : 'py-2 pr-2.5 align-top text-muted-foreground tabular'
+                            ? 'whitespace-nowrap py-2 pr-2.5 align-top font-medium text-[var(--caution)] tabular'
+                            : 'whitespace-nowrap py-2 pr-2.5 align-top text-muted-foreground tabular'
                         }
                       >
                         {dueLabel(row.daysLeft)}

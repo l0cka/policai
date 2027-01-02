@@ -82,7 +82,7 @@ variable names, so a real theme name there adds CSS to the build.
   run or a stale stamp. A handful of unreachable feeds is normal operation,
   so it does not put a warning on every page; the count stays in the label
   and the link still goes to `/status`. Below `sm` the green and grey labels
-  are hidden; an amber label stays visible and may wrap to two lines.
+  are hidden; an amber label stays visible, on one line from 360px.
   `formatCollectedAt` falls back when the stamp is missing or unparseable,
   and such a stamp is never stale.
 - **Client-boundary rule:** A server module (one without `'use client'`)
@@ -203,8 +203,7 @@ directions.
 there nothing?" as a table of themes (rows) by jurisdiction (columns). The
 nav calls it Coverage map, a view of the Register
 (`src/lib/site-nav.ts`). `/network` and any query string on it
-redirect there with a 308 (`next.config.ts`). `/api/network` is unchanged
-and still serves `buildNetworkData` nodes and edges.
+redirect there with a 308 (`next.config.ts`).
 
 - **Data:** `buildCoverageData(policies, THEMES)` in `src/lib/coverage-data.ts`
   is pure. It counts the public register read (`getPolicies()`: verified,

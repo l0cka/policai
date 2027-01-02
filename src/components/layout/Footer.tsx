@@ -40,7 +40,7 @@ const linkClass =
 export function Footer({ collectedAt }: { collectedAt: string | null }) {
   return (
     <footer className="border-t-2 border-[var(--rule-heavy)] bg-muted/35">
-      <div className="container mx-auto grid gap-8 px-4 pb-24 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12 lg:px-8">
+      <div className="container mx-auto grid gap-8 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12 lg:px-8 lg:pb-24">
         <div className="flex max-w-md flex-col gap-3 border-b border-[var(--rule-hair)] pb-6 text-xs leading-5 text-muted-foreground lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
           <p>
             An open register of Australian AI policy for practitioners. Every

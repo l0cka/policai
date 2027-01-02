@@ -241,13 +241,6 @@ export function isFindingDisposition(value: unknown): value is FindingDispositio
   );
 }
 
-export function isFindingSourceKind(value: unknown): value is FindingSourceKind {
-  return (
-    typeof value === 'string' &&
-    (FINDING_SOURCE_KINDS as readonly string[]).includes(value)
-  );
-}
-
 export function isReviewDocumentType(value: unknown): value is ReviewDocumentType {
   return (
     typeof value === 'string' &&

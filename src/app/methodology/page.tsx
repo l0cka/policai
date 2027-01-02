@@ -328,22 +328,8 @@ export default async function MethodologyPage() {
                 className="text-xs text-primary underline underline-offset-4 hover:no-underline"
               >
                 /api/timeline
-              </a>
-              ,{' '}
-              <a
-                href="/api/agencies"
-                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
-              >
-                /api/agencies
-              </a>
-              ,{' '}
-              <a
-                href="/api/network"
-                className="text-xs text-primary underline underline-offset-4 hover:no-underline"
-              >
-                /api/network
-              </a>
-              , and static projections including{' '}
+              </a>{' '}
+              and static projections including{' '}
               <a
                 href="/data/audit-catalog.json"
                 className="text-xs text-primary underline underline-offset-4 hover:no-underline"
@@ -459,7 +445,7 @@ export default async function MethodologyPage() {
           </p>
         </section>
       </div>
-        <nav aria-label="On this page" className="hidden border-l border-border px-5 py-8 text-[0.8125rem] lg:block">
+        <nav aria-label="On this page" className="hidden border-l border-border px-5 py-8 text-compact lg:block">
           <div className="sticky top-6">
           <p className="text-xs font-medium text-muted-foreground">On this page</p>
           <ul className="mt-2">

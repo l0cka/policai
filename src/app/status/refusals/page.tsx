@@ -81,7 +81,7 @@ export default async function RefusalsPage() {
         </PageSection>
 
         {rows.length === 0 ? (
-          <p className="px-4 py-4 text-[0.8125rem] text-muted-foreground sm:px-5">No watched site refuses Policai at present.</p>
+          <p className="px-4 py-4 text-compact text-muted-foreground sm:px-5">No watched site refuses Policai at present.</p>
         ) : (
           jurisdictions.map((jurisdiction) => (
             <PageSection key={jurisdiction} title={getJurisdictionName(jurisdiction)}>
@@ -96,9 +96,9 @@ export default async function RefusalsPage() {
                     <tr className={TABLE_HEAD_ROW}>
                       <th scope="col" className={TABLE_HEADER_CELL}>Body</th>
                       <th scope="col" className={TABLE_HEADER_CELL}>Source</th>
-                      <th scope="col" className={TABLE_HEADER_CELL}>How it refuses</th>
+                      <th scope="col" className={`${TABLE_HEADER_CELL} ${WIDE_ONLY}`}>How it refuses</th>
                       <th scope="col" className={`${TABLE_HEADER_CELL} ${WIDE_ONLY}`}>Since</th>
-                      <th scope="col" className={TABLE_HEADER_CELL}>What Policai does</th>
+                      <th scope="col" className={`${TABLE_HEADER_CELL} ${WIDE_ONLY}`}>What Policai does</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -117,15 +117,20 @@ export default async function RefusalsPage() {
                           <td className="py-2 pr-3 align-top">
                             {row.sourceName}
                             <code className="block text-xs text-muted-foreground">{row.host}</code>
+                            <span className="mt-1 block text-xs text-muted-foreground sm:hidden">
+                              {KIND_LABEL[row.kind]}
+                              {row.linked ? ' (a linked document)' : null} since {utcShortDate(row.since)}.{' '}
+                              {RESPONSE_LABEL[row.response]}.
+                            </span>
                           </td>
-                          <td className="py-2 pr-3 align-top text-muted-foreground">
+                          <td className={`py-2 pr-3 align-top text-muted-foreground ${WIDE_ONLY}`}>
                             {KIND_LABEL[row.kind]}
                             {row.linked ? ' (a linked document)' : null}
                           </td>
                           <td className={`py-2 pr-3 align-top text-muted-foreground ${WIDE_ONLY}`}>
                             {utcShortDate(row.since)}
                           </td>
-                          <td className="py-2 align-top">{RESPONSE_LABEL[row.response]}</td>
+                          <td className={`py-2 align-top ${WIDE_ONLY}`}>{RESPONSE_LABEL[row.response]}</td>
                         </tr>
                       ))}
                   </tbody>

@@ -28,7 +28,7 @@ import {
   type RegisterState,
 } from '@/lib/policy-register';
 
-import { SourceState, StatusDot, StatusPill } from './policy-indicators';
+import { SourceState, StatusDot, StatusException, StatusPill } from './policy-indicators';
 
 
 const PREVIEW_MEDIA = '(min-width: 80rem)';
@@ -53,18 +53,20 @@ function PolicyCard({
         onPreview(policy.id);
       }}
       className={cn(
-        'grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-[var(--rule-hair)] px-4 py-2 transition-colors duration-[var(--dur-fast)] sm:px-5 md:grid-cols-[auto_minmax(0,1fr)_auto_auto_5.5rem_auto]',
+        'grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 border-b border-[var(--rule-hair)] px-4 py-2 max-md:relative max-md:grid-cols-[auto_minmax(0,1fr)] max-md:items-start max-md:gap-x-2.5 max-md:py-3.5 transition-colors duration-[var(--dur-fast)] sm:px-5 md:grid-cols-[auto_minmax(0,1fr)_auto_auto_5.5rem_auto]',
         onPreview && 'xl:cursor-pointer',
         previewed ? 'bg-secondary shadow-[inset_2px_0_0_var(--primary)]' : 'hover:bg-[var(--row-hover)]',
       )}
     >
-      <StatusDot status={policy.status} dates={policy.dates} />
+      <span className="max-md:mt-1.5">
+        <StatusDot status={policy.status} dates={policy.dates} />
+      </span>
       <div className="min-w-0">
         <h3 className="record-title md:-my-1 md:flex md:h-[calc(1lh+0.5rem)] md:flex-wrap md:items-baseline md:gap-y-4 md:overflow-hidden md:whitespace-nowrap md:py-1">
           <span className="min-w-0 md:flex md:items-baseline">
             <Link
               href={`/policies/${policy.id}`}
-              className="text-foreground underline-offset-4 hover:text-primary hover:underline md:min-w-0 md:truncate"
+              className="text-foreground underline-offset-4 hover:text-primary hover:underline max-md:after:absolute max-md:after:inset-0 max-md:after:content-[''] md:min-w-0 md:truncate"
             >
               {policy.title}
             </Link>
@@ -77,16 +79,17 @@ function PolicyCard({
           {policy.agencies[0] ? (
             <span
               data-row-agency
-              className="ml-2.5 hidden min-w-0 flex-[1_0_14ch] truncate text-[13px] font-normal text-muted-foreground lg:block"
+              className="ml-2.5 hidden min-w-0 flex-[1_0_14ch] truncate text-compact font-normal text-muted-foreground lg:block"
             >
               {policy.agencies[0]}
             </span>
           ) : null}
         </h3>
-        <p className="mt-0.5 flex flex-wrap gap-x-2 text-xs text-muted-foreground md:hidden">
+        <p className="mt-1 flex flex-wrap gap-x-2.5 text-xs leading-5 text-muted-foreground md:hidden">
           <span>{getJurisdictionName(policy.jurisdiction)}</span>
           <span>{getPolicyTypeName(policy.type)}</span>
           <span className="tabular">{date}</span>
+          <StatusException status={policy.status} dates={policy.dates} />
         </p>
       </div>
       <span className="row-chip hidden md:inline-flex">{getPolicyTypeName(policy.type)}</span>
@@ -97,7 +100,7 @@ function PolicyCard({
       >
         {date}
       </span>
-      <span className="flex items-center gap-1">
+      <span className="flex items-center gap-1 max-md:hidden">
         {onPreview ? (
           <button
             type="button"

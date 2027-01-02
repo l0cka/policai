@@ -352,7 +352,6 @@ describe('retrievalLadder index path', () => {
     const result = await ladder.index();
 
     expect(scrapeWithFirecrawl).toHaveBeenCalledWith(HTML_SOURCE.url, {
-      identity: 'declared',
       gate: expect.anything(),
     });
     expect(browserFetchImpl).not.toHaveBeenCalled();

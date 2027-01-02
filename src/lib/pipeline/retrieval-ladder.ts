@@ -12,7 +12,6 @@ import { extractFromVicBillSearch } from '@/lib/legislation/vic-bills';
 import { extractFromHtml, extractFromRss } from './extract';
 import { scrapeWithFirecrawl } from './firecrawl';
 import type { HostGate } from './host-gate';
-import { identityAuthorityFor } from './identity';
 import type { WatchSource } from './sources';
 
 /** Browser retrieval covers cold start plus challenge settling. */
@@ -74,16 +73,13 @@ export function retrievalLadder({
 }: RetrievalLadderOptions) {
   const preferBrowser =
     source.fetchStrategy === 'browser' && Boolean(browserFetchImpl);
-  const identityAuthority = identityAuthorityFor(source);
   const indexGate: HostGate = { ...gate, admit: (url) => gate.admit(url, 'wait') };
 
   const retrievePageWithFallback = async (
     url: string,
   ): Promise<RetrievedSource> => {
     if (preferBrowser) {
-      const firecrawled = source.identityException
-        ? { ok: false as const, reason: 'identity_scope' }
-        : await scrapeWithFirecrawl(url, { identity: 'declared', gate });
+      const firecrawled = await scrapeWithFirecrawl(url, { gate });
       if (firecrawled.ok) {
         const page = {
           ...(await retrievedSourceFromFirecrawl(
@@ -98,7 +94,6 @@ export function retrievalLadder({
           return await foldLinkedDocuments(page, firecrawled.rawHtml, url, {
             fetchImpl,
             now: () => now,
-            identityAuthority,
             gate,
           });
         } catch (error) {
@@ -116,13 +111,12 @@ export function retrievalLadder({
         fetchImpl: browserFetchImpl,
         now: () => now,
         timeoutMs: BROWSER_RETRIEVAL_TIMEOUT_MS,
-        identityAuthority,
         gate,
         transport: 'browser',
       });
     }
     try {
-      return await retrieveSource(url, { fetchImpl, now: () => now, identityAuthority, gate });
+      return await retrieveSource(url, { fetchImpl, now: () => now, gate });
     } catch (error) {
       if (!browserFetchImpl || isBrowserFallbackFutile(error)) throw error;
       log(`[collect] ${source.id}: retrying ${url} with the browser retriever`);
@@ -130,7 +124,6 @@ export function retrievalLadder({
         fetchImpl: browserFetchImpl,
         now: () => now,
         timeoutMs: BROWSER_RETRIEVAL_TIMEOUT_MS,
-        identityAuthority,
         gate,
         transport: 'browser',
       });
@@ -145,7 +138,6 @@ export function retrievalLadder({
       fetchImpl: impl,
       now: () => now,
       hashLinkedDocuments: source.kind === 'document',
-      identityAuthority,
       gate: indexGate,
       ...(timeoutMs !== undefined ? { timeoutMs, transport: 'browser' as const } : {}),
     });
@@ -175,11 +167,8 @@ export function retrievalLadder({
   // browser. Only html-index pages: a document's hash and a feed's XML
   // would change with the renderer.
   const firecrawlIndex = async () => {
-    if (source.kind !== 'html-index' || source.identityException) return null;
-    const firecrawled = await scrapeWithFirecrawl(source.url, {
-      identity: 'declared',
-      gate: indexGate,
-    });
+    if (source.kind !== 'html-index') return null;
+    const firecrawled = await scrapeWithFirecrawl(source.url, { gate: indexGate });
     if (!firecrawled.ok) {
       log(
         `[collect] ${source.id}: Firecrawl unavailable for the index (${firecrawled.reason}), retrying with the browser retriever`,

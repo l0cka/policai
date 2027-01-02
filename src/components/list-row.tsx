@@ -68,7 +68,7 @@ export interface ListRowProps {
 }
 
 const titleClass =
-  "text-[13px] font-medium leading-[1.4] xl:leading-5 text-foreground transition-colors duration-[var(--dur-fast)] after:absolute after:inset-0 after:content-[''] group-hover/row:text-primary";
+  "text-compact font-medium leading-[1.4] max-md:text-base max-md:leading-[1.35] xl:leading-5 text-foreground transition-colors duration-[var(--dur-fast)] after:absolute after:inset-0 after:content-[''] group-hover/row:text-primary";
 
 function TitleWithIcon({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -156,9 +156,9 @@ export function ListRow({
         expanded ? 'bg-[var(--row-hover)]' : 'hover:bg-[var(--row-hover)]',
       )}
     >
-      <div className="relative grid grid-cols-[0.625rem_minmax(0,auto)_minmax(0,1fr)_auto] items-start gap-x-2.5 gap-y-0.5 px-4 py-2.5 sm:px-5 md:grid-cols-[0.625rem_minmax(0,1fr)_8.75rem_5.75rem] md:gap-x-3.5 xl:min-h-11 xl:grid-cols-[0.625rem_minmax(0,5fr)_minmax(0,4fr)_8.75rem_7.5rem_5.75rem] xl:items-center xl:py-1.5">
-        <span className="col-start-1 row-start-1 mt-[5px] xl:mt-0">{marker}</span>
-        <div className="col-start-2 col-end-4 row-start-1 min-w-0 text-[13px] leading-[1.4] md:col-end-3 xl:flex xl:items-center xl:gap-2 xl:leading-5">
+      <div className="relative grid grid-cols-[0.625rem_minmax(0,auto)_minmax(0,1fr)_auto] items-start gap-x-2.5 gap-y-0.5 px-4 py-2.5 max-md:gap-y-1 max-md:py-3 sm:px-5 md:grid-cols-[0.625rem_minmax(0,1fr)_8.75rem_5.75rem] md:gap-x-3.5 xl:min-h-11 xl:grid-cols-[0.625rem_minmax(0,5fr)_minmax(0,4fr)_8.75rem_7.5rem_5.75rem] xl:items-center xl:py-1.5">
+        <span className="col-start-1 row-start-1 mt-[5px] max-md:mt-1.5 xl:mt-0">{marker}</span>
+        <div className="col-start-2 col-end-[-1] row-start-1 min-w-0 text-compact leading-[1.4] md:col-end-3 xl:flex xl:items-center xl:gap-2 xl:leading-5">
           <RowTitle title={title} action={action} />
           {review || flags ? (
             <span className="relative z-[1] ml-2 inline-flex flex-wrap items-center gap-2 align-[1px] xl:ml-0 xl:shrink-0 xl:flex-nowrap">
@@ -169,15 +169,18 @@ export function ListRow({
             </span>
           ) : null}
         </div>
-        <div className="@container col-start-3 row-start-2 flex min-w-0 items-center gap-2 text-xs leading-5 text-muted-foreground md:col-start-2 xl:col-start-3 xl:row-start-1 xl:text-[13px]">
-          {summary ? <span className="min-w-0 truncate @max-[4rem]:hidden">{summary}</span> : null}
-          {links ? <span className="relative z-[1] flex shrink-0 items-center gap-2">{links}</span> : null}
+        <div className="col-start-2 col-end-[-1] row-start-3 flex min-w-0 items-center gap-2 text-xs leading-5 text-muted-foreground max-md:contents md:col-end-3 md:row-start-2 xl:col-end-4 xl:col-start-3 xl:row-start-1 xl:text-compact">
+          {summary ? <span className="col-start-2 col-end-[-1] row-start-3 min-w-0 max-md:line-clamp-2 max-md:text-sm max-md:leading-[1.45] md:truncate">{summary}</span> : null}
+          {links ? <span className="relative z-[1] col-start-4 row-start-2 flex shrink-0 items-center gap-2 max-md:-my-2.5 max-md:gap-3 max-md:*:min-h-10">{links}</span> : null}
         </div>
-        <div className="col-start-2 row-start-2 flex min-w-0 gap-x-2 text-xs leading-5 text-muted-foreground md:col-start-3 md:row-span-2 md:row-start-1 md:flex-col xl:col-span-2 xl:col-start-4 xl:row-span-1 xl:grid xl:grid-cols-subgrid xl:items-center xl:text-[13px]">
+        <div className={cn("col-start-2 row-start-2 flex min-w-0 gap-x-2 text-xs leading-5 text-muted-foreground md:col-start-3 md:row-span-2 md:row-start-1 md:flex-col xl:col-span-2 xl:col-start-4 xl:row-span-1 xl:grid xl:grid-cols-subgrid xl:items-center xl:text-compact", !place && 'max-md:hidden')}>
           {kind ? <span className="min-w-0 truncate max-md:hidden">{kind}</span> : null}
           {place ? <span className="min-w-0 truncate xl:col-start-2">{place}</span> : null}
         </div>
-        <span className="col-start-4 row-start-1 whitespace-nowrap text-right text-xs leading-5 tabular-nums text-muted-foreground md:row-span-2 xl:col-start-6 xl:row-span-1 xl:text-[13px]">
+        <span className={cn(
+          place ? 'col-start-3' : 'col-start-2',
+          "row-start-2 whitespace-nowrap md:col-start-4 md:row-start-1 md:text-right text-xs leading-5 tabular-nums text-muted-foreground md:row-span-2 xl:col-start-6 xl:row-span-1 xl:text-compact",
+        )}>
           <time dateTime={date.dateTime} title={date.title}>
             {date.label}
           </time>

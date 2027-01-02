@@ -27,7 +27,7 @@ Preconditions:
 - **Landing.** Run `$V snap <port> / register-home`. `main h1` is `Australian AI policy.` and `passed` is `true`.
 - **URL search.** Run `$V snap <port> '/?q=assurance&view=table' register-search`. The aria snapshot shows the searchbox value `assurance`, a `table`, and `button "Table" [pressed]`.
 - **Full journey.** Run `$V script <port> editorial`. It drives search, filter chips (`Remove filter: Active`), `Clear search and filters`, header sort buttons, `Next`, `Table` and `List`, and the mobile menu; its JSON lists each check.
-- **Phone.** Run `$V snap <port> / register-phone --phone`. No overflow, and `button "Open menu"` replaces the inline nav.
+- **Phone.** Run `$V snap <port> / register-phone --phone`. No overflow, and `navigation "Sections"` with `button "Open menu"` on the bottom edge replaces the inline nav, and `button "Filters"` opens `dialog "Filters"`.
 
 ## Gotchas
 

@@ -6,7 +6,7 @@ Read-only JSON routes under `/api/` and static `/data/*.json` files expose only 
 
 - `api-policies` lists public policies at `/api/policies` and one at `/api/policies/<id>`.
 - `api-status` reports collection health at `/api/status`.
-- `api-other` serves `/api/developments`, `/api/timeline`, `/api/agencies`, `/api/network`, `/api/court-requirements`.
+- `api-other` serves `/api/developments`, `/api/timeline`, `/api/court-requirements`.
 - `api-data` serves `/data/policies.json` and friends with public filters applied.
 
 ## How to get to it (user POV)

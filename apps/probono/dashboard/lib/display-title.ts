@@ -20,7 +20,7 @@ const HARD_BREAK_RE = /\\(?:\s+|$)/;
 const HEADING_RE = /^#{1,6}\s*/;
 const DATE_ONLY_RE =
   /^(?:\d{1,2}\s+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(?:\d{1,2},?\s+)?\d{4}$|^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}$|^\d{4}-\d{2}-\d{2}$/i;
-const TEASER_RE = /^(?:read more|learn more|find out more|discover more|more info|continue reading)\b/i;
+const TEASER_RE = /^(?:read more|view more|learn more|find out more|discover more|more info|continue reading)\b/i;
 
 export function cleanListingTitle(raw: string): string {
   const collapsed = raw.replace(/\s+/g, ' ').trim();

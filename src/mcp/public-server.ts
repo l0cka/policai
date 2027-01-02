@@ -6,7 +6,6 @@ import {
   handleGetPolicy,
   handleGetPolicyChunks,
   handleGetStatus,
-  handleListAgencies,
   handleListAnalysis,
   handleListObligations,
   handleListTimeline,
@@ -81,15 +80,6 @@ server.registerTool(
     inputSchema: PUBLIC_TOOL_SCHEMAS.list_timeline,
   },
   async (input) => toPublicToolText(await handleListTimeline(input)),
-);
-
-server.registerTool(
-  "list_agencies",
-  {
-    ...toolMeta("list_agencies"),
-    inputSchema: PUBLIC_TOOL_SCHEMAS.list_agencies,
-  },
-  async (input) => toPublicToolText(await handleListAgencies(input)),
 );
 
 server.registerTool(

@@ -111,7 +111,7 @@ function Section({
   return (
     <section id={id} aria-labelledby={`${id}-heading`} tabIndex={-1} className="scroll-mt-20">
       <div className="flex min-h-9 flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-2 sm:px-5">
-        <h2 id={`${id}-heading`} className="flex items-baseline gap-2 text-[0.8125rem] font-medium text-foreground">
+        <h2 id={`${id}-heading`} className="flex items-baseline gap-2 text-compact font-medium text-foreground">
           {title}{' '}
           <span className="font-normal tabular-nums text-muted-foreground">{count}</span>
         </h2>
@@ -120,14 +120,14 @@ function Section({
       {count > 0 ? (
         <div>{children}</div>
       ) : (
-        <p className="border-b border-[var(--rule-hair)] px-4 py-4 text-[0.8125rem] text-muted-foreground sm:px-5">{empty}</p>
+        <p className="border-b border-[var(--rule-hair)] px-4 py-4 text-compact text-muted-foreground sm:px-5">{empty}</p>
       )}
     </section>
   );
 }
 
 const JUMP =
-  'inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[0.8125rem] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11';
+  'inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-compact font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11';
 
 export default async function LegislationPage() {
   const records = (await getPolicies()).filter(isLegislativeRecord);
@@ -144,7 +144,7 @@ export default async function LegislationPage() {
         meta={`${records.length} legislative records`}
         description="AI-related bills, Acts and legislative instruments in the register, tracked through Parliament from their official pages. Every stage links to its source."
         actions={
-          <nav aria-label="On this page" className="flex flex-wrap items-center gap-1.5">
+          <nav aria-label="On this page" className="phone-scroller flex min-w-0 flex-wrap items-center gap-1.5 max-md:basis-[calc(100%+2rem)]">
             <a href="#before-parliament" className={JUMP}>
               {bills.length} before Parliament
             </a>

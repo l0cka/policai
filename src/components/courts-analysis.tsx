@@ -11,7 +11,7 @@ export function CourtsAnalysis({ articles }: { articles: CourtAnalysisLink[] }) 
     <section aria-labelledby="court-analysis" className="mt-8">
       <h2
         id="court-analysis"
-        className="flex h-9 items-center gap-2 border-y border-[var(--rule-hair)] bg-muted/40 px-4 text-[0.8125rem] font-medium text-foreground sm:px-5"
+        className="flex h-9 items-center gap-2 border-y border-[var(--rule-hair)] bg-muted/40 px-4 text-compact font-medium text-foreground sm:px-5"
       >
         Court-focused analysis
       </h2>
@@ -24,7 +24,7 @@ export function CourtsAnalysis({ articles }: { articles: CourtAnalysisLink[] }) 
             <span className="min-w-0">
               <Link
                 href={`/analysis/${article.slug}`}
-                className="block text-[0.8125rem] font-medium leading-5 text-foreground hover:text-primary md:truncate"
+                className="block text-compact font-medium leading-5 text-foreground hover:text-primary md:truncate"
               >
                 {article.title}
               </Link>

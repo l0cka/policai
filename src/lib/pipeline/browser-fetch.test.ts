@@ -417,50 +417,20 @@ describe('createBrowserFetch', () => {
     );
   });
 
-  it('ignores a bare exempt flag without source authority', async () => {
+  it('declares the identity on the browser context', async () => {
+    const page = '<html><body><h1>Index</h1><p>' + 'x'.repeat(400) + '</p></body></html>';
     const { launch, state } = fakeBrowser(
-      {
-        'https://www.example.gov.au/news': {
-          contents: ['<html><body>ok</body></html>'],
-        },
-      },
+      { 'https://www.example.gov.au/news': { contents: [page] } },
       '149.0.7827.55',
     );
-    const browserFetch = createBrowserFetch({ launch });
-
-    await browserFetch.fetchImpl('https://www.example.gov.au/news', {
-      collectorIdentity: 'exempt',
-    } as RequestInit);
-
+    await retrieveSource('https://www.example.gov.au/news', {
+      fetchImpl: createBrowserFetch({ launch }).fetchImpl,
+      resolveHost: async () => ['93.184.216.34'],
+      hashLinkedDocuments: false,
+    });
     const userAgent = state.contextOptions[0]?.userAgent ?? '';
-    expect(userAgent).toContain('Chrome/149.0.0.0 Safari/537.36');
-    expect(userAgent).toContain('Policai');
+    expect(userAgent).toMatch(/Chrome\/149\.0\.0\.0 Safari\/537\.36 Policai\/1\.0 \(\+policai\.org\)$/);
     expect(userAgent).not.toContain('Headless');
-  });
-
-  it('always declares the context identity, ignoring legacy bare flags', async () => {
-    const page = '<html><body><h1>Index</h1><p>' + 'x'.repeat(400) + '</p></body></html>';
-    for (const [identity, expectsToken] of [
-      [undefined, true],
-      ['declared', true],
-      ['exempt', true],
-    ] as const) {
-      const { launch, state } = fakeBrowser(
-        { 'https://www.example.gov.au/news': { contents: [page] } },
-        '149.0.7827.55',
-      );
-      const browserFetch = createBrowserFetch({ launch });
-      await retrieveSource('https://www.example.gov.au/news', {
-        fetchImpl: browserFetch.fetchImpl,
-        resolveHost: async () => ['93.184.216.34'],
-        hashLinkedDocuments: false,
-        ...(identity ? { identity } : {}),
-      });
-      const userAgent = state.contextOptions[0]?.userAgent ?? '';
-      expect(userAgent.endsWith('Policai/1.0 (+policai.org)')).toBe(
-        expectsToken,
-      );
-    }
   });
 
   it.each([

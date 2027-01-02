@@ -4,12 +4,11 @@ import { describe, expect, it } from 'vitest';
 import {
   OBLIGATION_DOMAINS,
   OBLIGATION_MODALITIES,
-  OBLIGATION_STATUSES,
   type InstrumentObligation,
 } from '@/lib/obligations';
 import { sourceUrlsEqual } from '@/lib/source-url';
 import { validateObligations } from '@/lib/validate/obligations';
-import type { Policy } from '@/types';
+import { COURT_REQUIREMENT_STATUSES, type Policy } from '@/types';
 
 interface ChunksManifestEntry {
   policyId: string;
@@ -79,7 +78,7 @@ describe('data/obligations.json corpus integrity', () => {
   it('requires non-empty verbatim quotes, locators, and valid domain, modality, and status values', () => {
     const validDomains = new Set<string>(OBLIGATION_DOMAINS);
     const validModalities = new Set<string>(OBLIGATION_MODALITIES);
-    const validStatuses = new Set<string>(OBLIGATION_STATUSES);
+    const validStatuses = new Set<string>(COURT_REQUIREMENT_STATUSES);
 
     for (const obligation of obligations) {
       expect(validDomains.has(obligation.domain), `${obligation.id}: invalid domain`).toBe(true);

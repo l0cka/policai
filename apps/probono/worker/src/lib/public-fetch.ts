@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { lookup as dnsLookup, type LookupAddress } from 'node:dns';
 import { lookup as dnsLookupAll } from 'node:dns/promises';
 import http from 'node:http';
@@ -65,6 +66,9 @@ export function isBlockedAddress(address: string): boolean {
 
 export class UnsafeDestinationError extends Error {}
 
+/** The collector identity, sent on every retrieval path. */
+export const COLLECTOR_USER_AGENT = 'Policai/1.0 (+policai.org)';
+
 type Policy = { isBlocked: (address: string) => boolean };
 const DEFAULT_POLICY: Policy = { isBlocked: isBlockedAddress };
 
@@ -72,7 +76,7 @@ function bareHost(url: URL): string {
   return url.hostname.replace(/^\[|\]$/g, '');
 }
 
-function assertPublicUrl(raw: string | URL, policy: Policy): URL {
+export function assertPublicUrl(raw: string | URL, policy: Policy = DEFAULT_POLICY): URL {
   const url = new URL(raw);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
     throw new UnsafeDestinationError(`Refusing ${url.protocol} URL`);
@@ -137,6 +141,14 @@ function guardedLookup(policy: Policy, resolver: typeof dnsLookup): LookupFuncti
   };
 }
 
+/**
+ * Throws when a URL may not be requested. Code run inside `urlGate.run(gate, …)`
+ * has every hop of every `publicFetch` checked. Scoped to the run, because a
+ * Worker may not await a promise that another request created.
+ */
+export type UrlGate = (url: URL) => Promise<void>;
+export const urlGate = new AsyncLocalStorage<UrlGate>();
+
 const MAX_REDIRECTS = 5;
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
 
@@ -149,7 +161,15 @@ export type PublicFetchInit = {
 
 export type PublicFetchOptions = Partial<Policy> & { lookup?: typeof dnsLookup };
 
+/*
+ * Cloudflare Workers have no `lookup` option on http.request. They do not need
+ * one: with `global_fetch_strictly_public`, fetch() leaves through Cloudflare's
+ * public front door and has no private network to reach.
+ */
+const ON_WORKERS = globalThis.navigator?.userAgent === 'Cloudflare-Workers';
+
 function getOnce(url: URL, init: PublicFetchInit, lookup: LookupFunction): Promise<Response> {
+  if (ON_WORKERS) return fetch(url, { headers: init.headers, signal: init.signal, redirect: 'manual' });
   const client = url.protocol === 'https:' ? https : http;
   return new Promise((resolve, reject) => {
     const req = client.request(
@@ -190,6 +210,7 @@ export async function publicFetch(
   const connectLookup = guardedLookup(effective, lookup);
   let url = assertPublicUrl(raw, effective);
   for (let hop = 0; ; hop++) {
+    await urlGate.getStore()?.(url);
     const response = await getOnce(url, init, connectLookup);
     const location = response.headers.get('location');
     if (init.redirect === 'manual' || !REDIRECTS.has(response.status) || !location) return response;

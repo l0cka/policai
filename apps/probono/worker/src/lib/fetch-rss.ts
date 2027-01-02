@@ -1,6 +1,6 @@
 import Parser from 'rss-parser';
 import type { RawItem } from './fetch-firecrawl.js';
-import { publicFetch, readCapped, type PublicFetchInit } from './public-fetch.js';
+import { COLLECTOR_USER_AGENT, publicFetch, readCapped, type PublicFetchInit } from './public-fetch.js';
 
 /**
  * The collector identity on every retrieval path (`COLLECTOR_IDENTITY_TOKEN`
@@ -10,7 +10,7 @@ import { publicFetch, readCapped, type PublicFetchInit } from './public-fetch.js
  * body. That bare status is what Source health stored. This module fetches
  * the document itself and uses rss-parser only to parse XML.
  */
-export const FEED_USER_AGENT = 'Policai/1.0 (+policai.org)';
+export const FEED_USER_AGENT = COLLECTOR_USER_AGENT;
 
 const parser = new Parser();
 const MAX_REDIRECTS = 5;

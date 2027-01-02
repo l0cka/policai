@@ -9,12 +9,13 @@ import {
   type ReactNode,
 } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown, List, Search, Table2 } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, List, Search, SlidersHorizontal, Table2 } from 'lucide-react';
 import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { FollowControl } from '@/components/follow-control';
 import { FilterSelect } from '@/components/filter-bar';
 import { FilterControls, type FilterGroup } from '@/components/filter-sidebar';
 import { PolicyPreview } from '@/components/policy-preview';
+import { RegisterFilterSheet } from '@/components/register-filter-sheet';
 import { PolicyTable } from '@/components/policy-table';
 import { LEGISLATIVE_STAGE_NAMES } from '@/lib/legislation/overview';
 import { REGISTER_PAGE_SIZE, registerParams, registerStage, type RegisterPolicy, selectRegisterPolicies, suggestFilterRelaxations, topThemes, updateRegisterState, type PolicySortDirection, type PolicySortField, type PolicyViewMode } from '@/lib/policy-register';
@@ -55,7 +56,7 @@ function DeadlineStrip({ dueSoon }: { dueSoon: DeadlinesDueSoon }) {
   return (
     <Link
       href="/this-week#coming-up"
-      className="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--rule-hair)] bg-[var(--status-proposed-bg)] px-4 py-2 text-[13px] text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5 lg:hidden"
+      className="flex min-h-11 items-center justify-between gap-3 border-b border-[var(--rule-hair)] bg-[var(--status-proposed-bg)] px-4 py-2 text-compact text-foreground transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] sm:px-5 lg:hidden"
     >
       <span className="min-w-0 truncate">
         <span className="font-medium">
@@ -83,7 +84,7 @@ function ViewToggle({
       onClick={() => onChange(mode)}
       aria-pressed={value === mode}
       className={cn(
-        'inline-flex min-h-8 items-center gap-1.5 px-2.5 text-[13px] font-medium transition-colors duration-[var(--dur-fast)] pointer-coarse:min-h-11',
+        'inline-flex min-h-8 items-center gap-1.5 px-2.5 text-compact font-medium transition-colors duration-[var(--dur-fast)] pointer-coarse:min-h-11',
         value === mode ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground',
       )}
     >
@@ -141,6 +142,7 @@ export function PolicyBrowser({
     if (activeFilters < 2 && !(hasSearch && activeFilters >= 1)) return [];
     return suggestFilterRelaxations(policies, deferredState);
   }, [policies, deferredState, filteredPolicies.length]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const previewed = filteredPolicies.find((policy) => policy.id === previewId) ?? null;
   const closePreview = () => {
@@ -242,16 +244,16 @@ export function PolicyBrowser({
   };
 
   const control =
-    'min-h-8 rounded-md border border-border bg-background text-[13px] transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] pointer-coarse:min-h-11';
+    'min-h-8 rounded-md border border-border bg-background text-compact transition-colors duration-[var(--dur-fast)] hover:bg-[var(--row-hover)] pointer-coarse:min-h-11';
   const chip =
     'inline-flex min-h-7 items-center gap-2 rounded-full border border-primary/35 bg-secondary px-2.5 text-xs font-medium text-primary transition-colors duration-[var(--dur-fast)] hover:border-primary pointer-coarse:min-h-11';
 
   return (
     <div className="editorial-register">
       {dueSoon ? <DeadlineStrip dueSoon={dueSoon} /> : null}
-      <header className="z-20 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-background px-4 py-2.5 sm:px-5 lg:sticky lg:top-0 lg:rounded-t-[10px]">
-        <div className="flex min-w-0 items-baseline gap-2.5">
-          <h1 className="text-[15px] font-semibold tracking-[-0.01em]">Australian AI policy.</h1>
+      <header className="z-20 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-background px-4 py-2.5 max-md:pb-3 max-md:pt-4 sm:px-5 lg:sticky lg:top-0 lg:rounded-t-[10px]">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5">
+          <h1 className="text-[15px] font-semibold tracking-[-0.01em] max-md:text-[1.375rem] max-md:leading-7 max-md:tracking-[-0.015em]">Australian AI policy.</h1>
           <p id="register-results" tabIndex={-1} role="status" className="scroll-mt-20 whitespace-nowrap text-xs text-muted-foreground tabular">
             {filteredPolicies.length}{' '}
             {filteredPolicies.length === 1 ? 'policy' : 'policies'}
@@ -259,7 +261,7 @@ export function PolicyBrowser({
           </p>
         </div>
         <div className="flex flex-1 flex-wrap items-center justify-end gap-2">
-          <form role="search" onSubmit={handleSearchSubmit} className="min-w-[12rem] flex-1 lg:max-w-sm">
+          <form role="search" onSubmit={handleSearchSubmit} className="min-w-[12rem] flex-1 max-md:basis-full lg:max-w-sm">
             <label className="sr-only" htmlFor="register-search">
               Search policies, agencies or topics
             </label>
@@ -272,13 +274,26 @@ export function PolicyBrowser({
                 placeholder="Search policies, agencies or topics…"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                className="h-8 min-w-0 flex-1 bg-transparent text-[13px] text-foreground outline-none placeholder:text-muted-foreground pointer-coarse:h-11"
+                className="h-8 min-w-0 flex-1 bg-transparent text-compact text-foreground outline-none placeholder:text-muted-foreground pointer-coarse:h-11"
               />
-              <kbd className="hidden whitespace-nowrap rounded border border-border px-1 font-sans text-[11px] text-muted-foreground sm:block">
+              <kbd className="hidden whitespace-nowrap rounded border border-border px-1 font-sans text-micro text-muted-foreground sm:block">
                 Ctrl K
               </kbd>
             </div>
           </form>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => setFiltersOpen(true)}
+            className={cn(
+              control,
+              'inline-flex items-center justify-center gap-2 px-3.5 font-medium md:hidden',
+              hasActiveFilters && 'border-primary/40 bg-secondary text-primary',
+            )}
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            Filters{activeFilterCount ? ` (${activeFilterCount})` : ''}
+          </button>
           <FilterSelect
             label="Sort policies"
             value={`${sortField}:${sortDirection}`}
@@ -295,14 +310,21 @@ export function PolicyBrowser({
               <option value="status:asc">Status · A–Z</option>
               <option value="status:desc">Status · Z–A</option>
           </FilterSelect>
-          <ViewToggle value={viewMode} onChange={setViewMode} />
+          <div className="max-md:hidden">
+            <ViewToggle value={viewMode} onChange={setViewMode} />
+          </div>
         </div>
       </header>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/45 px-4 py-2 text-xs text-muted-foreground sm:px-5">
-        <p className="min-w-0">
+      <div
+        className={cn(
+          'flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/45 px-4 py-2 text-xs text-muted-foreground max-md:py-0 sm:px-5',
+          (hasActiveFilters || search) && 'max-md:hidden',
+        )}
+      >
+        <p className="min-w-0 max-md:hidden">
           Verified Australian federal, state, territory and court AI instruments.
         </p>
-        <nav aria-label="Quick start" className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <nav aria-label="Quick start" className="flex flex-wrap items-center gap-x-3 gap-y-1 max-md:w-full max-md:flex-nowrap max-md:justify-between max-md:gap-x-1 max-md:whitespace-nowrap max-md:text-xs max-md:*:[span]:hidden max-md:*:[a]:inline-flex max-md:*:[a]:min-h-11 max-md:*:[a]:items-center">
           <Link href="/rule-finder" className="font-medium text-primary underline-offset-4 hover:underline">
             Find your rules
           </Link>
@@ -316,8 +338,13 @@ export function PolicyBrowser({
           </Link>
         </nav>
       </div>
-      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5">
-        <div ref={filterMenusRef} role="group" aria-label="Register filters" className="relative flex flex-wrap items-center gap-2">
+      <div
+        className={cn(
+          'flex flex-wrap items-center gap-2 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5',
+          !hasActiveFilters && !search && 'max-md:hidden',
+        )}
+      >
+        <div ref={filterMenusRef} role="group" aria-label="Register filters" className="relative hidden flex-wrap items-center gap-2 md:flex">
           {filterGroups.map((group) => {
             const selectedCount = group.selectedValues.length;
             return (
@@ -412,7 +439,7 @@ export function PolicyBrowser({
           {viewMode === 'list' && filteredPolicies.length > 0 ? (
             <div
               aria-label="Status key"
-              className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/30 px-4 py-1.5 text-[11px] text-muted-foreground sm:px-5"
+              className="hidden flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--rule-hair)] bg-[var(--chrome)]/30 md:flex px-4 py-1.5 text-micro text-muted-foreground sm:px-5"
             >
               <span className="inline-flex items-center gap-1.5">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full border-2 border-[var(--status-active)] bg-[var(--status-active)]" />
@@ -544,6 +571,15 @@ export function PolicyBrowser({
           </div>
         </aside>
       </div>
+      {filtersOpen ? (
+        <RegisterFilterSheet
+          groups={filterGroups}
+          resultCount={filteredPolicies.length}
+          hasActiveFilters={hasActiveFilters}
+          onClear={clearFilters}
+          onClose={() => setFiltersOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }

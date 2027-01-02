@@ -6,6 +6,7 @@ import type { Dated, Legislative, LegislativeEvent } from "@/lib/legislation/mod
 import type { ThemeId } from "@/lib/themes";
 import type { EditorApproval } from "@/lib/approval-subject";
 import type { SourceReviewBatchRef } from "@/lib/source-review-batch";
+import type { CourtRequirement } from "@/lib/validate/court-requirements";
 
 export const JURISDICTIONS = [
 	"federal",
@@ -162,33 +163,7 @@ export const COURT_REQUIREMENT_STATUSES = [
 export type CourtRequirementStatus =
 	(typeof COURT_REQUIREMENT_STATUSES)[number];
 
-export interface CourtRequirement {
-	id: string;
-	policyId: string;
-	actor: string;
-	modality: CourtRequirementModality;
-	action: string;
-	conditions: string[];
-	exceptions: string[];
-	topics: string[];
-	source: {
-		url: string;
-		contentHash: string;
-		locator: string;
-		quote: string;
-	};
-	extraction: {
-		method: "ai" | "manual";
-		extractedAt: string;
-		extractedBy: string;
-	};
-	verification: {
-		status: CourtRequirementStatus;
-		reviewedAt?: string;
-		reviewedBy?: string;
-		notes?: string;
-	};
-}
+export type { CourtRequirement };
 
 /** What a page shows of a requirement; provenance stays on the server. */
 export type ShownCourtRequirement = Pick<
@@ -228,10 +203,6 @@ export const POLICY_LIFECYCLE_TIMELINE_EVENT_TYPES = [
 	"policy_repealed",
 	"policy_superseded",
 ] as const satisfies readonly TimelineEventType[];
-
-export const AGENCY_LEVELS = ["federal", "state"] as const;
-
-export type AgencyLevel = (typeof AGENCY_LEVELS)[number];
 
 export const POLICY_DATE_TYPES = [
 	"published",
@@ -304,27 +275,6 @@ export interface Policy {
 	lastReviewedAt?: string;
 	/** Lifecycle of a bill, Act or legislative instrument; drives `status`. */
 	legislative?: Legislative;
-}
-
-export interface Agency {
-	id: string;
-	/** The body in `data/bodies.json` this directory record describes. */
-	bodyId: string;
-	name: string;
-	acronym: string;
-	level: AgencyLevel;
-	jurisdiction: Jurisdiction;
-	aiTransparencyStatement?: string;
-	aiUsageDisclosure?: string;
-	website: string;
-	policies?: string[];
-	transparencyStatementUrl?: string;
-	lastUpdated?: string;
-	hasPublishedStatement?: boolean;
-	accountableOfficial?: string;
-	contactEmail?: string;
-	auditFindings?: string;
-	verification: RecordVerification;
 }
 
 export interface TimelineEvent {
@@ -534,12 +484,6 @@ export interface SourceRunResult {
 	candidateCount: number;
 	newCandidateCount: number;
 	error?: string;
-	/**
-	 * Present when the source carries a time-boxed identity exception:
-	 * 'active' (plain browser UA presented) or 'expired' (ignored, so the
-	 * declared Policai identity was presented).
-	 */
-	identityException?: "active" | "expired";
 	failureClass?: FailureClass;
 	failedUrl?: string;
 	/** Linked documents and candidates not requested: on a decided-refused host, or disallowed by robots.txt. */

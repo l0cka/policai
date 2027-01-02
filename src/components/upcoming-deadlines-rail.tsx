@@ -27,7 +27,7 @@ export function UpcomingDeadlinesRail({
       aria-labelledby="upcoming-deadlines-heading"
       className="border-t border-[var(--rule-hair)] pt-5"
     >
-      <h2 id="upcoming-deadlines-heading" className="text-[0.8125rem] font-semibold text-foreground">
+      <h2 id="upcoming-deadlines-heading" className="text-compact font-semibold text-foreground">
         Upcoming deadlines
       </h2>
       {shown.length > 0 ? (
@@ -58,7 +58,7 @@ export function UpcomingDeadlinesRail({
                 </p>
                 <Link
                   href={`/policies/${item.policyId}`}
-                  className="mt-0.5 inline-block text-[0.8125rem] font-medium leading-5 text-foreground transition-colors hover:text-primary"
+                  className="mt-0.5 inline-block text-compact font-medium leading-5 text-foreground transition-colors hover:text-primary"
                 >
                   {item.policyTitle}
                 </Link>

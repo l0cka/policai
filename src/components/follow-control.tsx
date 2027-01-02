@@ -43,7 +43,7 @@ export function FollowControl({
         if (active) removeFollow(follow);
         else addFollow(follow);
       }}
-      className="inline-flex h-8 items-center rounded-md border border-input bg-card px-2.5 text-[0.8125rem] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] aria-pressed:border-primary/40 aria-pressed:text-primary pointer-coarse:h-11"
+      className="inline-flex h-8 items-center rounded-md border border-input bg-card px-2.5 text-compact font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] aria-pressed:border-primary/40 aria-pressed:text-primary pointer-coarse:h-11"
     >
       {short ? (active ? 'Following' : 'Follow') : action}
     </button>
@@ -93,7 +93,7 @@ export function FollowingFeeds() {
   return (
     <section aria-labelledby="follow-feeds">
       <div className="flex min-h-9 flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-2 sm:px-5">
-        <h2 id="follow-feeds" className="text-[0.8125rem] font-medium text-foreground">
+        <h2 id="follow-feeds" className="text-compact font-medium text-foreground">
           Feeds for what you follow
         </h2>
         <p className="max-w-[100ch] text-xs leading-5 text-muted-foreground">
@@ -105,7 +105,7 @@ export function FollowingFeeds() {
           <button
             type="button"
             onClick={() => downloadFollowsOpml(feeds)}
-            className="inline-flex h-8 self-center items-center rounded-md border border-border bg-card px-2.5 text-[0.8125rem] font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
+            className="inline-flex h-8 self-center items-center rounded-md border border-border bg-card px-2.5 text-compact font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
           >
             Download OPML
           </button>
@@ -113,20 +113,20 @@ export function FollowingFeeds() {
       </div>
       <ul>
         {feeds.map((feed) => (
-          <li key={feed.atom} className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 border-b border-[var(--rule-hair)] px-4 py-1.5 text-[0.8125rem] sm:px-5">
+          <li key={feed.atom} className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 border-b border-[var(--rule-hair)] px-4 py-1.5 text-compact sm:px-5">
             <span className="min-w-0 break-words font-medium">{feed.label}</span>
             <span className="flex gap-1.5">
               <a
                 href={feed.atom}
                 aria-label={`${feed.label}, Atom feed`}
-                className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[0.8125rem] font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
+                className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-compact font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
               >
                 Atom
               </a>
               <a
                 href={feed.json}
                 aria-label={`${feed.label}, JSON feed`}
-                className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[0.8125rem] font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
+                className="inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-compact font-medium text-primary hover:bg-[var(--row-hover)] pointer-coarse:h-11"
               >
                 JSON
               </a>
@@ -144,7 +144,7 @@ export function FollowingList({ policies }: { policies: readonly FollowingPolicy
 
   if (!ready) {
     return (
-      <p role="status" className="px-4 py-4 text-[0.8125rem] text-muted-foreground sm:px-5">
+      <p role="status" className="px-4 py-4 text-compact text-muted-foreground sm:px-5">
         Reading follows saved in this browser.
       </p>
     );
@@ -157,7 +157,7 @@ export function FollowingList({ policies }: { policies: readonly FollowingPolicy
   if (matches.length === 0) {
     return (
       <div className="flex flex-col items-start gap-3 px-4 py-10 sm:px-5">
-        <p role="status" className="max-w-[72ch] text-[0.8125rem] leading-6 text-muted-foreground">
+        <p role="status" className="max-w-[72ch] text-compact leading-6 text-muted-foreground">
           {follows.length === 0
             ? 'Nothing followed in this browser yet. '
             : 'No public records match the follows saved in this browser. '}
@@ -185,7 +185,7 @@ export function FollowingList({ policies }: { policies: readonly FollowingPolicy
       <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-1.5 sm:px-5">
         <h2
           id="followed-records"
-          className="flex items-center gap-2 text-[0.8125rem] font-medium text-foreground"
+          className="flex items-center gap-2 text-compact font-medium text-foreground"
         >
           Followed records{' '}
           <span className="font-normal tabular-nums text-muted-foreground">{matches.length}</span>
@@ -210,7 +210,7 @@ export function FollowingList({ policies }: { policies: readonly FollowingPolicy
             <span className="min-w-0">
               <Link
                 href={`/policies/${policy.id}`}
-                className="block break-words text-[0.8125rem] font-medium leading-5 text-foreground hover:text-primary"
+                className="block break-words text-compact font-medium leading-5 text-foreground hover:text-primary"
               >
                 {policy.title}
               </Link>

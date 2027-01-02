@@ -9,7 +9,6 @@ import {
   type LegalForce,
 } from "@/lib/rule-finder/scope";
 import {
-  AGENCY_LEVELS,
   ARTICLE_TYPES,
   COURT_REQUIREMENT_MODALITIES,
   JURISDICTIONS,
@@ -94,12 +93,6 @@ export const PUBLIC_TOOL_SCHEMAS = {
   },
   list_timeline: {
     jurisdiction: jurisdictionSchema.optional(),
-    limit: defaultLimitSchema,
-  },
-  list_agencies: {
-    level: z.enum(AGENCY_LEVELS).optional(),
-    jurisdiction: jurisdictionSchema.optional(),
-    commonwealth: z.boolean().optional(),
     limit: defaultLimitSchema,
   },
   get_status: {},
@@ -243,23 +236,6 @@ export const PUBLIC_MCP_TOOLS: readonly PublicMcpToolDefinition[] = [
       type: "object",
       properties: {
         jurisdiction: { type: "string", enum: [...JURISDICTIONS] },
-        limit: { type: "integer", minimum: 1, maximum: 100 },
-      },
-      additionalProperties: false,
-    },
-    annotations: PUBLIC_READ_ONLY_ANNOTATIONS,
-  },
-  {
-    name: "list_agencies",
-    title: "List Australian agencies with AI policy information",
-    description:
-      "List public agency records and AI transparency information. Informational only; not legal advice.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        level: { type: "string", enum: [...AGENCY_LEVELS] },
-        jurisdiction: { type: "string", enum: [...JURISDICTIONS] },
-        commonwealth: { type: "boolean" },
         limit: { type: "integer", minimum: 1, maximum: 100 },
       },
       additionalProperties: false,

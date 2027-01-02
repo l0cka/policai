@@ -26,9 +26,6 @@ import type {
 } from '@/types';
 import {
   COLLECTOR_USER_AGENT,
-  destinationCollectorIdentity,
-  type IdentityAuthority,
-  type CollectorRequestInit,
 } from './identity';
 
 const DEFAULT_TIMEOUT_MS = 20_000;
@@ -224,8 +221,6 @@ export interface RetrieveSourceOptions {
   destinationPolicy?: 'official' | 'public-https';
   /** Internal escape hatch used when hashing a linked document itself. */
   hashLinkedDocuments?: boolean;
-  /** Source-bound browser permission; plain HTTP always declares identity. */
-  identityAuthority?: IdentityAuthority;
   gate?: HostGate;
   transport?: Extract<Transport, 'http' | 'browser'>;
   http1Fallback?: (
@@ -1365,7 +1360,7 @@ export async function retrieveSource(
         const deadlineSignal = AbortSignal.timeout(
           Math.max(1, deadlineAt - Date.now()),
         );
-        const init: CollectorRequestInit = {
+        const init: RequestInit = {
           headers: {
             'User-Agent': COLLECTOR_USER_AGENT,
             Accept:
@@ -1374,11 +1369,6 @@ export async function retrieveSource(
           },
           redirect: 'manual',
           signal: deadlineSignal,
-          collectorIdentity: destinationCollectorIdentity(
-            options.identityAuthority,
-            currentUrl,
-          ),
-          identityAuthority: options.identityAuthority,
         };
         response = await fetchImpl(currentUrl, init);
         options.gate?.observe(new URL(currentUrl), {

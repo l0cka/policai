@@ -26,7 +26,7 @@ const NAV_NOISE_RE =
 
 // Teaser-button text ("READ MORE") — the link DOES point at an item, the
 // text just isn't a title. Fall through to a slug-derived title instead.
-const TEASER_RE = /^(read more\b|learn more\b|find out more\b|more info\b|continue reading\b)/i;
+const TEASER_RE = /^(read more\b|view more\b|learn more\b|find out more\b|more info\b|continue reading\b)/i;
 
 // Static assets that sometimes appear as link targets on listing pages.
 const ASSET_RE = /\.(png|jpe?g|gif|svg|webp|ico|css|js|xml)$/i;

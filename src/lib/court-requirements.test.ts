@@ -4,7 +4,6 @@ import type { CourtRequirement, PublicCourtRequirement } from '@/types';
 import {
   filterCourtRequirements,
   getPublicCourtRequirements,
-  stageCourtRequirementCandidates,
 } from './court-requirements';
 import { validateCourtRequirements } from './validate-data';
 
@@ -40,49 +39,6 @@ function pendingRequirement(
 }
 
 describe('court requirements', () => {
-  it('stages only proposals anchored to exact source text', () => {
-    const input = {
-      policyId: 'court-policy',
-      sourceUrl,
-      contentHash: sourceHash,
-      sourceText:
-        'Judicial officers must not use generative AI\n  to formulate reasons.',
-      extractedAt: '2026-08-26T00:00:00Z',
-      extractedBy: 'test extractor',
-      method: 'ai' as const,
-      proposals: [
-        {
-          id: 'requirement-1',
-          actor: 'Judicial officers',
-          modality: 'must_not' as const,
-          action: 'Use generative AI to formulate reasons.',
-          locator: 'paragraph 4',
-          quote:
-            'Judicial officers must not use generative AI to formulate reasons.',
-        },
-      ],
-    };
-
-    expect(stageCourtRequirementCandidates(input)[0]).toMatchObject({
-      verification: { status: 'pending_review' },
-      source: {
-        quote:
-          'Judicial officers must not use generative AI to formulate reasons.',
-      },
-    });
-    expect(() =>
-      stageCourtRequirementCandidates({
-        ...input,
-        proposals: [
-          {
-            ...input.proposals[0],
-            quote: 'A sentence that is not in the source.',
-          },
-        ],
-      }),
-    ).toThrow('source quote was not found');
-  });
-
   it('filters verified public requirements by legal dimensions', () => {
     const requirement = {
       ...pendingRequirement({ verification: { status: 'verified' } }),
@@ -146,6 +102,27 @@ describe('court requirements', () => {
         expect.stringContaining('needs a reviewer identity'),
       ]),
     );
+  });
+
+  it('reports each malformed field once instead of throwing', () => {
+    const policy = buildPolicy({ id: 'court-policy', type: 'practice_note', sourceUrl });
+    const source = { ...pendingRequirement().source, url: undefined };
+    const report = validateCourtRequirements(
+      [
+        { ...pendingRequirement(), modality: 'shall', topics: [''], source },
+        { ...pendingRequirement({ id: 'requirement-2' }), verification: { status: 'maybe' } },
+        null,
+      ],
+      [policy],
+    );
+
+    expect(report.errors).toEqual([
+      'requirement-1: topics must contain non-empty strings',
+      'requirement-1: source URL must be an allowed official host',
+      'requirement-1: invalid modality',
+      'requirement-2: invalid verification status',
+      'court-requirements[2]: requirement must be an object',
+    ]);
   });
 });
 

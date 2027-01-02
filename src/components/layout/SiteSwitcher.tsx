@@ -1,7 +1,13 @@
 import { cn } from '@/lib/utils';
 import { POLICAI_SITES } from '@/lib/site-nav';
 
-export function SiteSwitcher({ className }: { className?: string }) {
+export function SiteSwitcher({
+  className,
+  showDescription = true,
+}: {
+  className?: string;
+  showDescription?: boolean;
+}) {
   const currentSite = POLICAI_SITES.find((site) => site.current);
   return (
     <>
@@ -16,7 +22,7 @@ export function SiteSwitcher({ className }: { className?: string }) {
             title={`${site.label}: ${site.description}`}
             aria-current={site.current ? 'true' : undefined}
             className={cn(
-              'flex h-[30px] items-center justify-center rounded-md text-[13px] font-medium transition-colors duration-[var(--dur-fast)] pointer-coarse:h-11',
+              'flex h-[30px] items-center justify-center rounded-md text-compact font-medium transition-colors duration-[var(--dur-fast)] pointer-coarse:h-11',
               site.current
                 ? 'bg-background text-foreground'
                 : 'text-muted-foreground hover:bg-background/60 hover:text-foreground',
@@ -26,8 +32,8 @@ export function SiteSwitcher({ className }: { className?: string }) {
           </a>
         ))}
       </nav>
-      {currentSite ? (
-        <p className="-mt-2 px-1 text-[11px] leading-4 text-muted-foreground">
+      {showDescription && currentSite ? (
+        <p className="-mt-2 px-1 text-micro leading-4 text-muted-foreground">
           {currentSite.description}
         </p>
       ) : null}

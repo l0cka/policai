@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
+import type { Pool } from 'pg';
 import { canonicalizeUrl } from './lib/canonical.js';
 import { closePool, getPool } from './lib/db.js';
 import { fetchFirecrawl, type RawItem } from './lib/fetch-firecrawl.js';
 import { fetchRss } from './lib/fetch-rss.js';
+import { mapWithConcurrency } from './lib/page-title.js';
 
 type SourceRow = {
   id: number;
@@ -39,8 +41,8 @@ export async function ingestSource(
   source: SourceRow,
   runStartedAt: string,
   fetcher?: Fetcher,
+  pool: Pool = getPool(),
 ): Promise<SourceOutcome> {
-  const pool = getPool();
   let found = 0;
   let inserted = 0;
   let cause: 'fetch' | 'database' = 'fetch';
@@ -82,17 +84,25 @@ export async function ingestSource(
   }
 }
 
-async function main(): Promise<0 | 1> {
-  const pool = getPool();
+export async function ingestAll(
+  pool: Pool,
+  concurrency = 1,
+): Promise<{ run_started_at: string; sources: SourceOutcome[] }> {
   const runStartedAt = new Date().toISOString();
   const { rows: sources } = await pool.query<SourceRow>(
     `SELECT id, name, url, fetch_method, item_link_pattern FROM sources WHERE active ORDER BY id`,
   );
-  const results: SourceOutcome[] = [];
-  for (const source of sources) results.push(await ingestSource(source, runStartedAt));
-  console.log(JSON.stringify({ run_started_at: runStartedAt, sources: results }, null, 2));
+  const results = await mapWithConcurrency(sources, concurrency, (source) =>
+    ingestSource(source, runStartedAt, undefined, pool),
+  );
+  return { run_started_at: runStartedAt, sources: results };
+}
+
+async function main(): Promise<0 | 1> {
+  const run = await ingestAll(getPool());
+  console.log(JSON.stringify(run, null, 2));
   await closePool();
-  return exitCode(results);
+  return exitCode(run.sources);
 }
 
 const isDirectRun = process.argv[1]?.endsWith('fetch-all.ts');

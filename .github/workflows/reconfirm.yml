@@ -1,0 +1,147 @@
+name: Re-confirm records
+
+# Reads the official source of every record due for review and proposes the
+# unchanged ones in batches (docs/collector.md, "Re-confirming due records").
+# It renews nothing: each batch waits for the maintainer's passkey signature.
+#
+# Two jobs on purpose, as in collect.yml. `propose` reads untrusted pages, so it
+# holds no secret and a read-only token. `publish` holds the bot token, runs no
+# repository code and accepts only the four files a proposal changes.
+on:
+  workflow_dispatch:
+    inputs:
+      due_within:
+        description: Propose records due within this many days
+        default: '30'
+        type: string
+      exclude:
+        description: Record ids to leave out, separated by commas
+        default: ''
+        type: string
+      dry_run:
+        description: Read the sources and report, but open no PR
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reconfirm
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    name: propose batches
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+      changed: ${{ steps.output.outputs.changed }}
+    env:
+      NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/ops/collector/geotrust-tls-rsa-ca-g1.crt
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # validate:data compares published records with origin/main.
+          fetch-depth: 0
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Propose
+        env:
+          DUE_WITHIN: ${{ inputs.due_within }}
+          EXCLUDE: ${{ inputs.exclude }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/proposal"
+          flags=("--due-within=$DUE_WITHIN")
+          if [ -n "$EXCLUDE" ]; then flags+=("--exclude=$EXCLUDE"); fi
+          if [ "$DRY_RUN" = true ]; then flags+=(--dry-run); fi
+          for kind in policy timeline development; do
+            npm run --silent reconfirm:register -- propose "--kind=$kind" "${flags[@]}" | tee -a "$RUNNER_TEMP/proposal/report.txt"
+          done
+      - name: Check the output
+        id: output
+        run: |
+          set -euo pipefail
+          allowed="$(printf '%s\n' data/developments.json data/policies.json data/reconfirmations.json data/timeline.json)"
+          changed="$(git status --porcelain=v1 --untracked-files=all | cut -c4-)"
+          unexpected="$(comm -23 <(sort <<<"$changed") <(sort <<<"$allowed") | sed '/^$/d')"
+          if [ -n "$unexpected" ]; then
+            echo "::error::The run changed files outside a proposal: $unexpected"
+            exit 1
+          fi
+          npm run validate:data
+          cp data/developments.json data/policies.json data/reconfirmations.json data/timeline.json "$RUNNER_TEMP/proposal/"
+          # With no new batch there is nothing to sign, so no PR.
+          if git diff --quiet -- data/reconfirmations.json; then echo 'changed=false'; else echo 'changed=true'; fi >> "$GITHUB_OUTPUT"
+      - name: Summarise
+        if: ${{ !cancelled() }}
+        run: if [ -f "$RUNNER_TEMP/proposal/report.txt" ]; then cat "$RUNNER_TEMP/proposal/report.txt" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/proposal/
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    name: open the proposal PR
+    needs: propose
+    if: ${{ needs.propose.outputs.changed == 'true' && !inputs.dry_run && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ needs.propose.outputs.base }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/proposal
+      - name: Push the branch and open the PR as l0cka-bot
+        env:
+          BOT_TOKEN: ${{ secrets.POLICAI_BOT_TOKEN }}
+          PROPOSAL: ${{ runner.temp }}/proposal
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          for target in data/developments.json data/policies.json data/reconfirmations.json data/timeline.json; do
+            source="$PROPOSAL/$(basename "$target")"
+            if [ -L "$source" ] || ! jq -es 'length == 1' "$source" > /dev/null; then
+              echo "::error::$target is missing from the proposal or is not JSON."
+              exit 1
+            fi
+            cat "$source" > "$target"
+          done
+          git add -- data/developments.json data/policies.json data/reconfirmations.json data/timeline.json
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          branch="automation/reconfirm-$stamp"
+          git switch -c "$branch"
+          git -c user.name='policai-collector[bot]' -c user.email='policai-collector[bot]@users.noreply.github.com' \
+            commit -m "chore(data): propose re-confirmation batches ${stamp:0:8}"
+          git push origin "HEAD:refs/heads/$branch"
+          {
+            echo 'Each batch lists records whose official source has not changed since it was last verified. Merging records the proposal and renews nothing. A batch renews once it is signed, within seven days:'
+            echo
+            # Only this site's own approval links leave the code block below.
+            grep -oE 'https://policai\.org/approve[^[:space:]]*' "$PROPOSAL/report.txt" | sed 's/^/- /' || true
+            echo
+            echo '~~~~text'
+            head -c 50000 "$PROPOSAL/report.txt" | sed 's/~~~~//g'
+            echo
+            echo '~~~~'
+            echo "Run: $RUN_URL"
+          } > "$RUNNER_TEMP/body.md"
+          GH_TOKEN="$BOT_TOKEN" gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+            --title "chore(data): re-confirmation batches $(date -u +%F)" --body-file "$RUNNER_TEMP/body.md" \
+            --assignee l0cka --reviewer l0cka

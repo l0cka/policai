@@ -54,8 +54,8 @@ go with this:
   through directly to `worker.mjs`, which strips the prefix.
 
 The routes for `policai.org/*` and `www.policai.org/*` are in
-`wrangler.jsonc`. The workers.dev URL is off, so the Signal write API
-answers only on policai.org. There is no rollback to Argus: the Policai server
+`wrangler.jsonc`. The workers.dev URL is off, so the approval write
+API answers only on policai.org. There is no rollback to Argus: the Policai server
 there is retired, and the host dispatcher no longer builds it.
 
 The Worker also rebuilds `main` every night at 00:05 Sydney time, so pages
@@ -82,18 +82,15 @@ change that folder. To stop it, delete the Worker; the site does not depend on
 it. `.github/workflows/edge-cache-check.yml` measures hits and misses from a
 GitHub-hosted runner, which is usually in the US.
 
-Signal reads `POLICAI_SIGNAL_TOKEN` and `POLICAI_SIGNAL_GITHUB_TOKEN` from
-Worker secrets, set with `wrangler secret put` or in the dashboard.
-
-`POLICAI_SIGNAL_GITHUB_TOKEN` is a fine-grained personal access token of the `l0cka-bot`
-account (so the maintainer can approve the PRs Signal opens), limited
-to `l0cka/policai`, with an expiry, and with only these repository
-permissions:
+`/api/approvals` reads the Worker secret `POLICAI_SIGNAL_GITHUB_TOKEN`, set with
+`wrangler secret put` or in the dashboard. The name is left over from the retired
+Signal API. It is a fine-grained personal access token of the `l0cka-bot`
+account, limited to `l0cka/policai`, with an expiry. It needs only these
+repository permissions:
 
 | Permission | Access | Used by |
 | --- | --- | --- |
-| Contents | Read and write | Signal reads `main` and commits to `signal/*` branches (`src/lib/signal-git-persist.ts`); `/api/approvals` appends to the `editor-approvals` branch (`src/lib/approval-mailbox.ts`) |
-| Pull requests | Read and write | Signal opens or finds the PR for its branch |
+| Contents | Read and write | `/api/approvals` appends to the `editor-approvals` branch (`src/lib/approval-mailbox.ts`) |
 | Metadata | Read | Required by GitHub for every fine-grained token |
 
 It needs no Actions, Workflows, Administration or Secrets access, and no
@@ -109,13 +106,61 @@ pushes to `main`. Its routes for `a2j.policai.org/*`
 and `probono.policai.org/*` are in `apps/probono/dashboard/wrangler.jsonc`;
 `middleware.ts` redirects the old probono name.
 
-The Worker reads a Neon copy of the Pro Bono database through Hyperdrive. The
-Postgres on Argus stays the database of record: ingest, enrichment, deadline
-checks and backups write there, and the guarded `cli.py worker neon-sync`
-(`probono-neon-sync.timer`, hourly at :45) replaces the Neon copy when the
-data changed. The site can lag Argus by up to an hour. There is no rollback
-to Argus: the dashboard container there is retired, and the host dispatcher
-no longer builds it.
+The Worker reads the Pro Bono database on Neon through Hyperdrive. There is no
+rollback to Argus: the dashboard container there is retired, and the host
+dispatcher no longer builds it.
+
+### a2j-pipeline
+
+The Worker `a2j-pipeline` (`apps/probono/worker/wrangler.jsonc`, entry
+`src/cloud/worker.ts`) writes that database. It has no public address and runs
+on cron, in UTC:
+
+| Cron | Job |
+| --- | --- |
+| `0 20 * * *` | Ingest: read every active source (6 am Sydney, 7 am in daylight saving) |
+| `20 */4 * * *` | Enrich: classify up to 40 new items with Inkling 2 Small on Workers AI |
+| `45 20 * * *` | Verify: check stored deadlines against their pages, no model |
+| `5 21 * * *` | Back up: every table as gzipped JSON in the R2 bucket `a2j-backups`, kept 35 days |
+
+Each run logs one JSON line, and a failed run shows as a failed cron event in
+the Cloudflare dashboard. `https://a2j.policai.org/api/status` shows each
+source's health.
+
+Listing and article pages are read with a plain request first. If the site
+refuses it, the read ends there. Otherwise Browser Run renders the page, since
+many of these sites build it in the browser. Every request carries
+`Policai/1.0 (+policai.org)`.
+
+Before the first request to a host, each run reads its robots.txt
+(`src/cloud/robots-gate.ts`) with the main collector's parser and rules: the
+`Policai` group, else `*`; a missing or unreachable robots.txt allows. A
+disallowed URL is never requested. A disallowed source fails with that reason,
+and a disallowed article keeps what its feed or listing gave. Two things differ
+from the main collector: robots.txt is not stored between runs, and
+`Crawl-delay` is not applied.
+
+Its Workers Builds project deploys on pushes to `main` that change
+`apps/probono/worker/`, `apps/probono/db/migrations/` or
+`apps/probono/RUNBOOK.md`, the enrichment prompt.
+
+**The live tables are in the schema `a2j`, not `public`.** The retired
+`probono-neon-sync.timer` on Argus drops and rebuilds `public`, which would
+delete the Worker's writes. The Worker's first run renames `public` to `a2j`,
+creates an empty `public`, and sets the database role's `search_path` to
+`a2j, public`, so unqualified queries from both Workers reach the live tables
+(`src/cloud/schema.ts`).
+
+To change the live data or schema, add an idempotent file to
+`apps/probono/db/migrations/` and list it in `MIGRATIONS` in
+`src/cloud/worker.ts`. The next run applies it once and records it in the table
+`pipeline_migrations`.
+
+To go back to Argus, delete the Worker's cron triggers, then run
+`DROP SCHEMA public CASCADE; ALTER SCHEMA a2j RENAME TO public;` and
+`ALTER ROLE neondb_owner IN DATABASE neondb RESET search_path;` in Neon. The
+next Argus sync then replaces the data with the Argus copy, so anything the
+Worker wrote is lost unless it is copied back first.
 
 ## audit.policai.org on Workers
 

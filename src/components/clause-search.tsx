@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ExternalLink, FileSearch, RotateCcw, Search } from 'lucide-react';
+import { ChevronDown, ExternalLink, FileSearch, RotateCcw, Search } from 'lucide-react';
 import { CopyTextButton } from '@/components/copy-text-button';
 import { CopyViewLinkButton } from '@/components/copy-view-link-button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -13,6 +13,7 @@ import { CLAUSE_KINDS, type ClauseKind } from '@/lib/chunks/types';
 import { jurisdictionAccent } from '@/lib/jurisdiction-accent';
 import { LEGAL_FORCES } from '@/lib/rule-finder/scope';
 import { A2J_URL, AUDIT_CTA_ENABLED, AUDIT_URL } from '@/lib/site-nav';
+import { cn } from '@/lib/utils';
 import {
   getJurisdictionName,
   getPolicyTypeName,
@@ -115,6 +116,7 @@ export function ClauseSearch({
   const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
   const [response, setResponse] = useState<ClauseSearchResponse | null>(null);
   const [submittedQuery, setSubmittedQuery] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -289,14 +291,14 @@ export function ClauseSearch({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search obligations, prohibitions, practice notes, or section headings..."
               maxLength={300}
-              className="min-h-11 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="h-12 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm text-ellipsis sm:h-11 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60 max-sm:flex-1"
             >
               {loading ? 'Searching...' : 'Search clauses'}
             </button>
@@ -316,14 +318,29 @@ export function ClauseSearch({
           </div>
         </form>
 
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <button
+          type="button"
+          aria-expanded={filtersOpen}
+          aria-controls="clause-filters"
+          onClick={() => setFiltersOpen((open) => !open)}
+          className="mt-3 flex min-h-11 w-full items-center justify-between rounded-md border border-border bg-background px-3 text-sm font-medium sm:hidden"
+        >
+          <span>
+            Filters{stagedFilterLabels.length ? ` (${stagedFilterLabels.length})` : ''}
+          </span>
+          <ChevronDown aria-hidden="true" className={cn('h-4 w-4 transition-transform', filtersOpen && 'rotate-180')} />
+        </button>
+        <div
+          id="clause-filters"
+          className={cn('mt-3 grid grid-cols-1 gap-2 max-sm:gap-3 sm:grid-cols-2 lg:grid-cols-4', !filtersOpen && 'max-sm:hidden')}
+        >
           <label className="flex flex-col gap-1">
             <span className="label-caps text-muted-foreground">Jurisdiction</span>
             <select
               aria-label="Filter by jurisdiction"
               value={filters.jurisdiction}
               onChange={(event) => handleFilterChange('jurisdiction', event.target.value)}
-              className="min-h-10 rounded-md border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
+              className="min-h-10 rounded-md max-sm:min-h-11 border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
             >
               <option value="">All jurisdictions</option>
               {JURISDICTIONS.map((jurisdiction) => (
@@ -340,7 +357,7 @@ export function ClauseSearch({
               aria-label="Filter by legal force"
               value={filters.legalForce}
               onChange={(event) => handleFilterChange('legalForce', event.target.value)}
-              className="min-h-10 rounded-md border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
+              className="min-h-10 rounded-md max-sm:min-h-11 border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
             >
               <option value="">All legal force</option>
               {LEGAL_FORCES.map((force) => (
@@ -357,7 +374,7 @@ export function ClauseSearch({
               aria-label="Filter by clause kind"
               value={filters.clauseKind}
               onChange={(event) => handleFilterChange('clauseKind', event.target.value)}
-              className="min-h-10 rounded-md border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
+              className="min-h-10 rounded-md max-sm:min-h-11 border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
             >
               <option value="">All clause kinds</option>
               {CLAUSE_KINDS.map((kind) => (
@@ -374,7 +391,7 @@ export function ClauseSearch({
               aria-label="Filter by instrument type"
               value={filters.policyType}
               onChange={(event) => handleFilterChange('policyType', event.target.value)}
-              className="min-h-10 rounded-md border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
+              className="min-h-10 rounded-md max-sm:min-h-11 border border-border bg-background px-2.5 text-sm text-foreground focus:border-primary focus:outline-none"
             >
               <option value="">All instrument types</option>
               {POLICY_TYPES.map((type) => (
@@ -386,7 +403,7 @@ export function ClauseSearch({
           </label>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <div className="mt-3 flex flex-wrap items-center gap-2 max-sm:mt-4 text-xs text-muted-foreground">
           <span className="label-caps">Try</span>
           {STARTER_QUERIES.map((example) => (
             <button
@@ -396,7 +413,7 @@ export function ClauseSearch({
                 setQuery(example);
                 void runSearch(example, filters);
               }}
-              className="inline-flex min-h-8 items-center rounded-full border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+              className="inline-flex min-h-8 items-center rounded-full border border-border bg-background px-3 pointer-coarse:min-h-10 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
             >
               {example}
             </button>
@@ -446,7 +463,7 @@ export function ClauseSearch({
             </a>
           ) : null}
           {response ? (
-            <span className="inline-flex items-center rounded border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-foreground">
+            <span className="inline-flex items-center rounded border border-border bg-muted/50 px-2 py-0.5 font-mono text-micro uppercase tracking-wider text-foreground">
               {response.mode === 'hybrid' ? 'Hybrid semantic + lexical' : 'Pinpoint lexical'}
             </span>
           ) : null}
@@ -568,15 +585,15 @@ export function ClauseSearch({
                       </>
                     ) : null}
                     <span aria-hidden="true">·</span>
-                    <span className="rounded border border-border bg-muted/40 px-1.5 py-0.5 text-[11px] font-medium text-foreground">
+                    <span className="rounded border border-border bg-muted/40 px-1.5 py-0.5 text-micro font-medium text-foreground">
                       {getClauseKindLabel(hit.clauseKind)}
                     </span>
-                    <span className="rounded border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                    <span className="rounded border border-border px-1.5 py-0.5 text-micro text-muted-foreground">
                       {getReproductionTierLabel(hit.reproductionTier)}
                     </span>
                   </div>
                   <span
-                    className="font-mono text-[11px] text-muted-foreground"
+                    className="font-mono text-micro text-muted-foreground"
                     title={`Chunk SHA-256: ${hit.chunkHash}`}
                   >
                     sha256:{hit.chunkHash.slice(0, 10)}

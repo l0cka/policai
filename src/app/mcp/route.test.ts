@@ -81,7 +81,7 @@ describe("Public Stateless Streamable HTTP MCP (/mcp)", () => {
     });
   });
 
-  it("lists all 12 read-only public tools and exposes zero editorial write tools", async () => {
+  it("lists all 11 read-only public tools and exposes zero editorial write tools", async () => {
     const { POST } = await import("./route");
     const response = await POST(
       postRpc({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
@@ -103,7 +103,6 @@ describe("Public Stateless Streamable HTTP MCP (/mcp)", () => {
       "search_court_requirements",
       "search_developments",
       "list_timeline",
-      "list_agencies",
       "get_status",
       "list_obligations",
       "find_rules",
