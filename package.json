@@ -22,6 +22,7 @@
     "reconfirm:register": "tsx scripts/reconfirm-register.ts",
     "renew:developments": "tsx scripts/renew-developments.ts",
     "source-review:batch": "tsx scripts/source-review-batch.ts",
+    "read:review-sources": "tsx scripts/read-review-sources.ts",
     "validate:data": "tsx scripts/validate-data.ts",
     "build:chunks": "tsx scripts/build-chunks.ts",
     "publish:chunks": "tsx scripts/publish-chunks.ts",
