@@ -1,5 +1,127 @@
 [
   {
+    "id": "source-review-dev-artificial-intelligence-governance-policy-oih4ce",
+    "sourceUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+    "title": "Artificial intelligence governance policy",
+    "entryKind": "policy",
+    "targetPolicyId": "queensland-ai-governance-policy",
+    "targetPolicyBaseRevisionHash": "b0f8ce35ec4cd0e0cbe93b313a2544174d3496addbdfcbde2920b379408ad79e",
+    "status": "pending_review",
+    "discoveredAt": "2027-01-02T00:55:57.240Z",
+    "createdBy": "collector",
+    "notes": "The official source content for \"Artificial intelligence governance policy\" changed. Editorial re-verification is required before the register record can be treated as current. Re-verify the existing register record before restoring it to public reads. Detected by Queensland QGEA — AI governance policy (heuristic assessment).",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 1,
+      "suggestedType": "policy",
+      "suggestedJurisdiction": "qld",
+      "summary": "The official source content for \"Artificial intelligence governance policy\" changed. Editorial re-verification is required before the register record can be treated as current.",
+      "tags": [
+        "Queensland",
+        "AI governance",
+        "QGEA",
+        "FAIRA",
+        "risk assessment",
+        "public sector"
+      ],
+      "agencies": [
+        "Department of Customer Services, Open Data and Small and Family Business"
+      ]
+    },
+    "sourceEvidence": {
+      "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+      "finalUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+      "retrievedAt": "2027-01-02T00:55:57.240Z",
+      "contentType": "text/html",
+      "contentHash": "4f408c85210ef04c50581dac5ab797c624db5cecaa3f3de849f1402fb38bb3e0",
+      "title": "Artificial intelligence governance policy"
+    },
+    "proposedRecord": {
+      "id": "queensland-ai-governance-policy",
+      "title": "Artificial intelligence governance policy",
+      "description": "Queensland’s mandated whole-of-government AI governance policy, version 2.0.0, requiring covered agencies to establish AI governance with regard to ISO 38507 and apply FAIRA, FAIRA LITE or an agreed equivalent to assess AI transparency, accountability and risk.",
+      "jurisdiction": "qld",
+      "type": "policy",
+      "status": "active",
+      "effectiveDate": "2026-08-01",
+      "agencies": [
+        "Department of Customer Services, Open Data and Small and Family Business"
+      ],
+      "sourceUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+      "content": "Queensland’s current QGEA artificial intelligence governance policy is Policy v2.0.0, Current/Mandated and effective from August 2026. It requires covered agencies to establish AI governance arrangements with regard to the current version of ISO 38507. Agencies must align with Australia’s AI Ethics Principles by preparing a Foundational AI Risk Assessment (FAIRA), or an agreed equivalent, as evidence of a structured assessment of transparency, accountability and risk across the AI lifecycle. FAIRA LITE may be used for low-risk use cases, including proofs of concept, trials and exploratory activities. The policy applies to Queensland Government departments and also to specified accountable officers and statutory bodies. The official page was last updated on 26 August 2026.",
+      "aiSummary": "Queensland’s mandated v2.0.0 AI governance policy requires ISO 38507-aligned governance and FAIRA-based lifecycle risk assessment.",
+      "tags": [
+        "Queensland",
+        "AI governance",
+        "QGEA",
+        "FAIRA",
+        "risk assessment",
+        "public sector"
+      ],
+      "themes": [
+        "ai-governance",
+        "public-sector",
+        "risk-assurance"
+      ],
+      "createdAt": "2026-04-06T16:50:00Z",
+      "updatedAt": "2027-01-02T00:55:57.240Z",
+      "dates": [
+        {
+          "type": "effective",
+          "date": "2026-08-01",
+          "precision": "month",
+          "primary": true,
+          "source": {
+            "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+            "finalUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+            "retrievedAt": "2026-11-01T11:03:04.232Z",
+            "contentType": "text/html",
+            "contentHash": "f80962af801d5af96b5e8d637271e83df2e9e2ee0309a4dfb8e5d6474cc1fbd2",
+            "title": "Artificial intelligence governance policy - forgov.qld.gov.au",
+            "reviewedDate": {
+              "date": "2026-08-01",
+              "precision": "month",
+              "reviewedAt": "2026-11-01T11:03:04.240Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The policy page states \"Effective:\" then \"August 2026–current\", with \"Version:\" then \"v2.0.0\" and status \"Current\" and \"Mandated\"."
+            }
+          }
+        }
+      ]
+    },
+    "linkedDevelopment": {
+      "id": "dev-artificial-intelligence-governance-policy-oih4ce",
+      "title": "Artificial intelligence governance policy",
+      "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+      "sourceId": "qld-qgea-ai",
+      "sourceName": "Queensland QGEA — AI governance policy",
+      "jurisdiction": "qld",
+      "detectedAt": "2027-01-02T00:55:57.240Z",
+      "summary": "The official source content for \"Artificial intelligence governance policy\" changed. Editorial re-verification is required before the register record can be treated as current.",
+      "relevanceScore": 1,
+      "classification": "heuristic",
+      "assessment": {
+        "method": "heuristic",
+        "promptVersion": "source-hash-change-v1",
+        "assessedAt": "2027-01-02T00:55:57.240Z"
+      },
+      "verification": {
+        "status": "needs_review",
+        "source": {
+          "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+          "finalUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+          "retrievedAt": "2027-01-02T00:55:57.240Z",
+          "contentType": "text/html",
+          "contentHash": "4f408c85210ef04c50581dac5ab797c624db5cecaa3f3de849f1402fb38bb3e0",
+          "title": "Artificial intelligence governance policy"
+        }
+      },
+      "status": "detected"
+    },
+    "sourceVersionSequence": 6,
+    "updatedAt": "2027-01-02T00:55:57.240Z"
+  },
+  {
     "id": "source-review-dev-updated-joint-guidance-on-careful-adoption-of-ag-19yndpv",
     "sourceUrl": "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services?ref=search",
     "title": "Updated joint guidance on careful adoption of agentic AI services",
