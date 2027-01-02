@@ -6,7 +6,7 @@
     "entryKind": "policy",
     "targetPolicyId": "asic-market-integrity-rules-ai-trading-2026",
     "targetPolicyBaseRevisionHash": "2c70ff83b1d3a94be232c9946362d0d6b1e7c407162a7ba1ff6727165f894993",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:24.000Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -46,6 +46,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity. F2026L01223 and F2026L01224 as made were read on the Federal Register in the same session.",
         "pageContentHash": "b37db0e837ba87be43ae7e7169ebcd3e1161def40570f4d07c5bdcc52a5b9045",
         "characterCount": 6577
+      },
+      "reviewedDate": {
+        "date": "2026-09-15",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:42.225Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "Unchanged from the verified record: the Federal Register title records for F2026L01223 and F2026L01224 give a making date of 15 September 2026 and registration on 17 September 2026; the media release reports ASIC has made the amendments. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -65,16 +72,26 @@
           "source": {
             "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
             "finalUrl": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
-            "retrievedAt": "2026-11-05T22:01:48.129Z",
-            "contentType": "text/html",
-            "contentHash": "e7fa9e82e71022e776f0cbd92addc28d668d64b7d85223724c520e7b4f225dd6",
             "title": "26-226MR ASIC strengthens AI trading safeguards and streamlines market integrity rules | ASIC",
+            "retrievedAt": "2027-01-02T11:55:08.023Z",
+            "contentType": "text/html",
+            "contentHash": "c9bfe5db1a7a998ca35885e58006b42641739c401bee54829eabc4b74f56a981",
+            "linkedDocuments": [],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2027-01-02T11:55:08.023Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity. F2026L01223 and F2026L01224 as made were read on the Federal Register in the same session.",
+              "pageContentHash": "b37db0e837ba87be43ae7e7169ebcd3e1161def40570f4d07c5bdcc52a5b9045",
+              "characterCount": 6577
+            },
             "reviewedDate": {
               "date": "2026-09-15",
               "precision": "day",
-              "reviewedAt": "2026-11-05T22:01:48.131Z",
+              "reviewedAt": "2027-01-02T12:01:42.225Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "Unchanged from the verified record: the Federal Register title records for F2026L01223 and F2026L01224 give a making date of 15 September 2026 and registration on 17 September 2026; the media release reports ASIC has made the amendments."
+              "notes": "Unchanged from the verified record: the Federal Register title records for F2026L01223 and F2026L01224 give a making date of 15 September 2026 and registration on 17 September 2026; the media release reports ASIC has made the amendments. Rechecked 2 January 2027."
             }
           }
         },
@@ -183,7 +200,7 @@
         "automated-decisions"
       ],
       "createdAt": "2026-10-19T08:35:00.000Z",
-      "updatedAt": "2027-01-02T11:55:23.961Z",
+      "updatedAt": "2027-01-02T12:01:42.225Z",
       "legislative": {
         "kind": "instrument",
         "ref": {
@@ -229,9 +246,42 @@
             }
           }
         ]
+      },
+      "lastReviewedAt": "2027-01-02T12:01:42.225Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
+          "finalUrl": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
+          "title": "26-226MR ASIC strengthens AI trading safeguards and streamlines market integrity rules | ASIC",
+          "retrievedAt": "2027-01-02T11:55:08.023Z",
+          "contentType": "text/html",
+          "contentHash": "c9bfe5db1a7a998ca35885e58006b42641739c401bee54829eabc4b74f56a981",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T11:55:08.023Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. F2026L01223 and F2026L01224 as made were read on the Federal Register in the same session.",
+            "pageContentHash": "b37db0e837ba87be43ae7e7169ebcd3e1161def40570f4d07c5bdcc52a5b9045",
+            "characterCount": 6577
+          },
+          "reviewedDate": {
+            "date": "2026-09-15",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:42.225Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "Unchanged from the verified record: the Federal Register title records for F2026L01223 and F2026L01224 give a making date of 15 September 2026 and registration on 17 September 2026; the media release reports ASIC has made the amendments. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:42.225Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 5ccc e657 dcac 4dae). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
       }
     },
-    "updatedAt": "2027-01-02T11:55:24.059Z",
+    "updatedAt": "2027-01-02T12:01:42.368Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -241,7 +291,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:24.059Z"
-    }
+    },
+    "targetPolicyRevisionHash": "2c70ff83b1d3a94be232c9946362d0d6b1e7c407162a7ba1ff6727165f894993",
+    "reviewedAt": "2027-01-02T12:01:42.225Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 5ccc e657 dcac 4dae). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:42.352Z"
   },
   {
     "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
@@ -250,7 +366,7 @@
     "entryKind": "policy",
     "targetPolicyId": "vic-ovic-public-generative-ai-guidance",
     "targetPolicyBaseRevisionHash": "8d1e8f6b7edda41d45a3b68b705dc869a30ad6a5777960d1412f8d7ab25dd44d",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:21.372Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -269,14 +385,14 @@
     "sourceEvidence": {
       "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
       "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
-      "retrievedAt": "2027-01-02T11:55:20.436Z",
+      "retrievedAt": "2027-01-02T12:01:38.581Z",
       "contentType": "text/html",
       "contentHash": "f6a64e4609f4d294176e3f169dd9716e12e0ff5039372dc779cfc312d5df276f",
       "linkedDocuments": [
         {
           "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
           "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-          "retrievedAt": "2027-01-02T11:55:20.852Z",
+          "retrievedAt": "2027-01-02T12:01:38.996Z",
           "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
           "contentHash": "5bc1239c17aa4eb1607da37aca7c2e60db694e721f04f487af0d62485d6ffe39",
           "etag": "\"2f32d-655233e32d900\"",
@@ -285,14 +401,21 @@
         {
           "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
           "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-          "retrievedAt": "2027-01-02T11:55:21.057Z",
+          "retrievedAt": "2027-01-02T12:01:39.201Z",
           "contentType": "application/pdf",
           "contentHash": "678bb1b621b2965102be1656046c009fa72249cb0d394b169b8124022559658f",
           "etag": "\"2573e-655233d10ee40\"",
           "lastModified": "Fri, 26 Jun 2026 07:41:37 GMT"
         }
       ],
-      "title": "Use of publicly available Generative AI tools in the Victorian public sector"
+      "title": "Use of publicly available Generative AI tools in the Victorian public sector",
+      "reviewedDate": {
+        "date": "2026-06-26",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:39.202Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
+      }
     },
     "proposedRecord": {
       "id": "vic-ovic-public-generative-ai-guidance",
@@ -311,26 +434,26 @@
           "source": {
             "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
             "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
-            "retrievedAt": "2026-11-05T22:01:44.877Z",
+            "retrievedAt": "2027-01-02T12:01:38.581Z",
             "contentType": "text/html",
             "contentHash": "f6a64e4609f4d294176e3f169dd9716e12e0ff5039372dc779cfc312d5df276f",
             "linkedDocuments": [
               {
                 "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
                 "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-                "retrievedAt": "2026-11-05T22:01:44.938Z",
+                "retrievedAt": "2027-01-02T12:01:38.996Z",
                 "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 "contentHash": "5bc1239c17aa4eb1607da37aca7c2e60db694e721f04f487af0d62485d6ffe39",
-                "etag": "\"2f32d-655233e362291\"",
+                "etag": "\"2f32d-655233e32d900\"",
                 "lastModified": "Fri, 26 Jun 2026 07:41:56 GMT"
               },
               {
                 "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
                 "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-                "retrievedAt": "2026-11-05T22:01:44.992Z",
+                "retrievedAt": "2027-01-02T12:01:39.201Z",
                 "contentType": "application/pdf",
                 "contentHash": "678bb1b621b2965102be1656046c009fa72249cb0d394b169b8124022559658f",
-                "etag": "\"2573e-655233d17d633\"",
+                "etag": "\"2573e-655233d10ee40\"",
                 "lastModified": "Fri, 26 Jun 2026 07:41:37 GMT"
               }
             ],
@@ -338,9 +461,9 @@
             "reviewedDate": {
               "date": "2026-06-26",
               "precision": "day",
-              "reviewedAt": "2026-11-05T22:01:44.992Z",
+              "reviewedAt": "2027-01-02T12:01:39.202Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "Rechecked 5 Nov 2026: the OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date."
+              "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
             }
           }
         }
@@ -365,9 +488,52 @@
         "public-sector"
       ],
       "createdAt": "2026-07-22T12:48:46.496Z",
-      "updatedAt": "2027-01-02T11:55:18.908Z"
+      "updatedAt": "2027-01-02T12:01:39.202Z",
+      "lastReviewedAt": "2027-01-02T12:01:39.202Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
+          "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
+          "retrievedAt": "2027-01-02T12:01:38.581Z",
+          "contentType": "text/html",
+          "contentHash": "f6a64e4609f4d294176e3f169dd9716e12e0ff5039372dc779cfc312d5df276f",
+          "linkedDocuments": [
+            {
+              "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
+              "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
+              "retrievedAt": "2027-01-02T12:01:38.996Z",
+              "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "contentHash": "5bc1239c17aa4eb1607da37aca7c2e60db694e721f04f487af0d62485d6ffe39",
+              "etag": "\"2f32d-655233e32d900\"",
+              "lastModified": "Fri, 26 Jun 2026 07:41:56 GMT"
+            },
+            {
+              "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
+              "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
+              "retrievedAt": "2027-01-02T12:01:39.201Z",
+              "contentType": "application/pdf",
+              "contentHash": "678bb1b621b2965102be1656046c009fa72249cb0d394b169b8124022559658f",
+              "etag": "\"2573e-655233d10ee40\"",
+              "lastModified": "Fri, 26 Jun 2026 07:41:37 GMT"
+            }
+          ],
+          "title": "Use of publicly available Generative AI tools in the Victorian public sector",
+          "reviewedDate": {
+            "date": "2026-06-26",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:39.202Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:39.202Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal c113 b487 c344 2acd). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
+      }
     },
-    "updatedAt": "2027-01-02T11:55:21.435Z",
+    "updatedAt": "2027-01-02T12:01:42.116Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -377,7 +543,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:21.435Z"
-    }
+    },
+    "targetPolicyRevisionHash": "8d1e8f6b7edda41d45a3b68b705dc869a30ad6a5777960d1412f8d7ab25dd44d",
+    "reviewedAt": "2027-01-02T12:01:39.202Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal c113 b487 c344 2acd). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:42.098Z"
   },
   {
     "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
@@ -386,7 +618,7 @@
     "entryKind": "policy",
     "targetPolicyId": "vic-ovic-enterprise-generative-ai-guidance",
     "targetPolicyBaseRevisionHash": "8eea5d3ab2d04886c9d05090e7714733ee210ce1fee683ca9a0070fde99306be",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:15.992Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -406,14 +638,14 @@
     "sourceEvidence": {
       "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
       "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
-      "retrievedAt": "2027-01-02T11:55:15.037Z",
+      "retrievedAt": "2027-01-02T12:01:32.194Z",
       "contentType": "text/html",
       "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
       "linkedDocuments": [
         {
           "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
           "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-          "retrievedAt": "2027-01-02T11:55:15.460Z",
+          "retrievedAt": "2027-01-02T12:01:32.622Z",
           "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
           "contentHash": "21b91a6beef29d79cac96e4834954a9080bdd0baed484d7e75dffa8c5d1c9774",
           "etag": "\"2fd30-65522f102b740\"",
@@ -422,14 +654,21 @@
         {
           "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
           "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-          "retrievedAt": "2027-01-02T11:55:15.668Z",
+          "retrievedAt": "2027-01-02T12:01:32.828Z",
           "contentType": "application/pdf",
           "contentHash": "8c676d11fc2790c5030db7d76ccf723c4a270370784fc71cd696783661ce5910",
           "etag": "\"2d1ce-65522ef75fcc0\"",
           "lastModified": "Fri, 26 Jun 2026 07:19:55 GMT"
         }
       ],
-      "title": "Use of enterprise Generative AI tools in the Victorian public sector"
+      "title": "Use of enterprise Generative AI tools in the Victorian public sector",
+      "reviewedDate": {
+        "date": "2026-06-26",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:32.828Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
+      }
     },
     "proposedRecord": {
       "id": "vic-ovic-enterprise-generative-ai-guidance",
@@ -448,26 +687,26 @@
           "source": {
             "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
             "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
-            "retrievedAt": "2026-11-05T22:01:46.862Z",
+            "retrievedAt": "2027-01-02T12:01:32.194Z",
             "contentType": "text/html",
             "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
             "linkedDocuments": [
               {
                 "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
                 "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-                "retrievedAt": "2026-11-05T22:01:46.921Z",
+                "retrievedAt": "2027-01-02T12:01:32.622Z",
                 "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 "contentHash": "21b91a6beef29d79cac96e4834954a9080bdd0baed484d7e75dffa8c5d1c9774",
-                "etag": "\"2fd30-65522f10ab252\"",
+                "etag": "\"2fd30-65522f102b740\"",
                 "lastModified": "Fri, 26 Jun 2026 07:20:21 GMT"
               },
               {
                 "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
                 "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-                "retrievedAt": "2026-11-05T22:01:46.968Z",
+                "retrievedAt": "2027-01-02T12:01:32.828Z",
                 "contentType": "application/pdf",
                 "contentHash": "8c676d11fc2790c5030db7d76ccf723c4a270370784fc71cd696783661ce5910",
-                "etag": "\"2d1ce-65522ef7bfb50\"",
+                "etag": "\"2d1ce-65522ef75fcc0\"",
                 "lastModified": "Fri, 26 Jun 2026 07:19:55 GMT"
               }
             ],
@@ -475,9 +714,9 @@
             "reviewedDate": {
               "date": "2026-06-26",
               "precision": "day",
-              "reviewedAt": "2026-11-05T22:01:46.968Z",
+              "reviewedAt": "2027-01-02T12:01:32.828Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "Rechecked 5 Nov 2026: the OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date."
+              "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
             }
           }
         }
@@ -502,9 +741,52 @@
         "public-sector"
       ],
       "createdAt": "2026-07-22T12:48:46.496Z",
-      "updatedAt": "2027-01-02T11:55:12.779Z"
+      "updatedAt": "2027-01-02T12:01:32.828Z",
+      "lastReviewedAt": "2027-01-02T12:01:32.828Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
+          "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
+          "retrievedAt": "2027-01-02T12:01:32.194Z",
+          "contentType": "text/html",
+          "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
+          "linkedDocuments": [
+            {
+              "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
+              "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
+              "retrievedAt": "2027-01-02T12:01:32.622Z",
+              "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "contentHash": "21b91a6beef29d79cac96e4834954a9080bdd0baed484d7e75dffa8c5d1c9774",
+              "etag": "\"2fd30-65522f102b740\"",
+              "lastModified": "Fri, 26 Jun 2026 07:20:21 GMT"
+            },
+            {
+              "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
+              "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
+              "retrievedAt": "2027-01-02T12:01:32.828Z",
+              "contentType": "application/pdf",
+              "contentHash": "8c676d11fc2790c5030db7d76ccf723c4a270370784fc71cd696783661ce5910",
+              "etag": "\"2d1ce-65522ef75fcc0\"",
+              "lastModified": "Fri, 26 Jun 2026 07:19:55 GMT"
+            }
+          ],
+          "title": "Use of enterprise Generative AI tools in the Victorian public sector",
+          "reviewedDate": {
+            "date": "2026-06-26",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:32.828Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:32.828Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 9fad 273c d347 8946). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
+      }
     },
-    "updatedAt": "2027-01-02T11:55:16.041Z",
+    "updatedAt": "2027-01-02T12:01:36.678Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -514,7 +796,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:16.041Z"
-    }
+    },
+    "targetPolicyRevisionHash": "8eea5d3ab2d04886c9d05090e7714733ee210ce1fee683ca9a0070fde99306be",
+    "reviewedAt": "2027-01-02T12:01:32.828Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 9fad 273c d347 8946). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:36.663Z"
   },
   {
     "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
@@ -523,7 +871,7 @@
     "entryKind": "policy",
     "targetPolicyId": "sa-electoral-ai-generated-advertisements",
     "targetPolicyBaseRevisionHash": "9541ff9e9401a1704fcf262a914aabf022bf0c56a9c243bead6b8bd9ceb52deb",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:12.653Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -576,6 +924,13 @@
         "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
         "pageContentHash": "1509346b1ca33b5f43832bb1b99ed0e912fcb70fc5e203eccf5b3d14a4ef5b49",
         "characterCount": 39611
+      },
+      "reviewedDate": {
+        "date": "2025-10-10",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:29.394Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The official commencement proclamation fixes 10 October 2025 for Part 2, and does not list section 32 among the suspended provisions. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -601,39 +956,40 @@
             "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
             "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
             "title": "Electoral (Miscellaneous) Amendment Act 2024",
-            "retrievedAt": "2026-07-24T02:49:25.384Z",
+            "retrievedAt": "2027-01-02T11:54:37.000Z",
             "contentType": "text/html",
-            "contentHash": "84f0b942eebc7f1256cf96fcd82ddd5556d0001f53bdaa38b6a1f860eb112dce",
+            "contentHash": "0e0de31ee48198e2fab942798f60e8d8d2f6e98bef4af2720c8da6455e4cfa2b",
             "linkedDocuments": [
               {
                 "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
                 "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
-                "retrievedAt": "2026-07-24T02:49:25.384Z",
+                "retrievedAt": "2027-01-02T11:54:37.000Z",
                 "contentType": "application/pdf",
                 "contentHash": "9f536e1982f56f2a6f62bf949dff0f2b6ad53fb1052f723dffc32e57e796e41b"
               },
               {
                 "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/electoral-miscellaneous-amendment-act-commencement-proclamation-2025_10.10.2025-p-4059/10.10.2025-p-4059.un.pdf",
                 "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/electoral-miscellaneous-amendment-act-commencement-proclamation-2025_10.10.2025-p-4059/10.10.2025-p-4059.un.pdf",
-                "retrievedAt": "2026-07-24T02:49:25.384Z",
+                "retrievedAt": "2027-01-02T11:54:37.000Z",
                 "contentType": "application/pdf",
                 "contentHash": "217ec51405351f4dbc3aaf37415c9aa4581cf1d2c4ea9388e2b6bd0f39e340de"
               }
             ],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-07-24T02:49:25.384Z",
-              "capturedBy": "Daniel Alkurdi (Codex-assisted web review)",
-              "notes": "Fresh browser-backed revalidation immediately before approved publication on 24 July 2026; exact official Act and commencement proclamation bytes are fingerprinted.",
-              "pageContentHash": "c197a34c3150fbdf3a4b20a56af336bd0ad5447430940c3b9eb1598d2fef362b",
-              "characterCount": 39645
+              "capturedAt": "2027-01-02T11:54:37.000Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
+              "pageContentHash": "1509346b1ca33b5f43832bb1b99ed0e912fcb70fc5e203eccf5b3d14a4ef5b49",
+              "characterCount": 39611
             },
             "reviewedDate": {
               "date": "2025-10-10",
               "precision": "day",
-              "reviewedAt": "2026-07-24T02:49:28.151Z",
-              "reviewedBy": "Daniel Alkurdi (Codex-assisted web review)",
-              "notes": "The official commencement proclamation fixes 10 October 2025 for Part 2, including the AI-generated electoral advertising provisions."
+              "reviewedAt": "2027-01-02T12:01:29.394Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The official commencement proclamation fixes 10 October 2025 for Part 2, and does not list section 32 among the suspended provisions. Rechecked 2 January 2027."
             }
           }
         }
@@ -656,7 +1012,7 @@
         "online-safety"
       ],
       "createdAt": "2026-07-24T02:37:40.240Z",
-      "updatedAt": "2027-01-02T11:55:12.117Z",
+      "updatedAt": "2027-01-02T12:01:29.394Z",
       "legislative": {
         "kind": "bill",
         "ref": {
@@ -741,9 +1097,57 @@
             }
           }
         ]
+      },
+      "lastReviewedAt": "2027-01-02T12:01:29.394Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
+          "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
+          "title": "Electoral (Miscellaneous) Amendment Act 2024",
+          "retrievedAt": "2027-01-02T11:54:37.000Z",
+          "contentType": "text/html",
+          "contentHash": "0e0de31ee48198e2fab942798f60e8d8d2f6e98bef4af2720c8da6455e4cfa2b",
+          "linkedDocuments": [
+            {
+              "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
+              "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
+              "retrievedAt": "2027-01-02T11:54:37.000Z",
+              "contentType": "application/pdf",
+              "contentHash": "9f536e1982f56f2a6f62bf949dff0f2b6ad53fb1052f723dffc32e57e796e41b"
+            },
+            {
+              "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/electoral-miscellaneous-amendment-act-commencement-proclamation-2025_10.10.2025-p-4059/10.10.2025-p-4059.un.pdf",
+              "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/electoral-miscellaneous-amendment-act-commencement-proclamation-2025_10.10.2025-p-4059/10.10.2025-p-4059.un.pdf",
+              "retrievedAt": "2027-01-02T11:54:37.000Z",
+              "contentType": "application/pdf",
+              "contentHash": "217ec51405351f4dbc3aaf37415c9aa4581cf1d2c4ea9388e2b6bd0f39e340de"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T11:54:37.000Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
+            "pageContentHash": "1509346b1ca33b5f43832bb1b99ed0e912fcb70fc5e203eccf5b3d14a4ef5b49",
+            "characterCount": 39611
+          },
+          "reviewedDate": {
+            "date": "2025-10-10",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:29.394Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The official commencement proclamation fixes 10 October 2025 for Part 2, and does not list section 32 among the suspended provisions. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:29.394Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 6f45 ae9c cb05 bb92). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
       }
     },
-    "updatedAt": "2027-01-02T11:55:12.702Z",
+    "updatedAt": "2027-01-02T12:01:29.540Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -753,7 +1157,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:12.702Z"
-    }
+    },
+    "targetPolicyRevisionHash": "9541ff9e9401a1704fcf262a914aabf022bf0c56a9c243bead6b8bd9ceb52deb",
+    "reviewedAt": "2027-01-02T12:01:29.394Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 6f45 ae9c cb05 bb92). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:29.525Z"
   },
   {
     "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
@@ -762,7 +1232,7 @@
     "entryKind": "policy",
     "targetPolicyId": "sa-summary-offences-ai-generated-depictions",
     "targetPolicyBaseRevisionHash": "5a93d0b8a8e6171dc86b55ab16161c0417acc5a0b8ca2f4b87c238cf104cbe12",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:11.988Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -816,6 +1286,13 @@
         "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
         "pageContentHash": "2b470b7de2be7739a71f26ede0f5a6fe3b3f009f31bba6217be65377f692975d",
         "characterCount": 8507
+      },
+      "reviewedDate": {
+        "date": "2025-11-03",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:29.189Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The official commencement proclamation fixes 3 November 2025 as the commencement date for the amending Act. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -841,39 +1318,40 @@
             "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
             "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
             "title": "Summary Offences (Humiliating, Degrading or Invasive Depictions)Amendment Act 2025",
-            "retrievedAt": "2026-07-24T02:50:27.827Z",
+            "retrievedAt": "2027-01-02T11:54:37.000Z",
             "contentType": "text/html",
-            "contentHash": "6a503b2e0ce6684bf15635c6ae1804bc3a7383237e97a04f47dce4f6d0150748",
+            "contentHash": "4de222ea37c1f81421bf3e42650d2cceb9c3a9214b6284d6409740a434237b99",
             "linkedDocuments": [
               {
                 "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
                 "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
-                "retrievedAt": "2026-07-24T02:50:27.827Z",
+                "retrievedAt": "2027-01-02T11:54:37.000Z",
                 "contentType": "application/pdf",
                 "contentHash": "b25e08b21de4766c94002cae46ceeb889670932889184fc551b0b41a3eb2c802"
               },
               {
                 "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-commencement-proclamation-2025_30.10.2025-p-4242/30.10.2025-p-4242.un.pdf",
                 "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-commencement-proclamation-2025_30.10.2025-p-4242/30.10.2025-p-4242.un.pdf",
-                "retrievedAt": "2026-07-24T02:50:27.827Z",
+                "retrievedAt": "2027-01-02T11:54:37.000Z",
                 "contentType": "application/pdf",
                 "contentHash": "e27cfc6f47eccfaee1be570ec7c73edbcaec1ae5194d47bd6f24c9b76036cacf"
               }
             ],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-07-24T02:50:27.827Z",
-              "capturedBy": "Daniel Alkurdi (Codex-assisted web review)",
-              "notes": "Fresh browser-backed revalidation immediately before approved publication on 24 July 2026; exact official Act and commencement proclamation bytes are fingerprinted.",
-              "pageContentHash": "67b061515aff50bdc77b48c491129e2aa21ab06ddeb50a9124dd5aa8648683b7",
-              "characterCount": 8513
+              "capturedAt": "2027-01-02T11:54:37.000Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
+              "pageContentHash": "2b470b7de2be7739a71f26ede0f5a6fe3b3f009f31bba6217be65377f692975d",
+              "characterCount": 8507
             },
             "reviewedDate": {
               "date": "2025-11-03",
               "precision": "day",
-              "reviewedAt": "2026-07-24T02:50:30.765Z",
-              "reviewedBy": "Daniel Alkurdi (Codex-assisted web review)",
-              "notes": "The official commencement proclamation fixes 3 November 2025 as the commencement date for the amending Act."
+              "reviewedAt": "2027-01-02T12:01:29.189Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The official commencement proclamation fixes 3 November 2025 as the commencement date for the amending Act. Rechecked 2 January 2027."
             }
           }
         }
@@ -897,7 +1375,7 @@
         "online-safety"
       ],
       "createdAt": "2026-07-24T02:37:40.240Z",
-      "updatedAt": "2027-01-02T11:55:11.421Z",
+      "updatedAt": "2027-01-02T12:01:29.189Z",
       "legislative": {
         "kind": "bill",
         "ref": {
@@ -969,9 +1447,57 @@
             }
           }
         ]
+      },
+      "lastReviewedAt": "2027-01-02T12:01:29.189Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
+          "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
+          "title": "Summary Offences (Humiliating, Degrading or Invasive Depictions)Amendment Act 2025",
+          "retrievedAt": "2027-01-02T11:54:37.000Z",
+          "contentType": "text/html",
+          "contentHash": "4de222ea37c1f81421bf3e42650d2cceb9c3a9214b6284d6409740a434237b99",
+          "linkedDocuments": [
+            {
+              "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
+              "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
+              "retrievedAt": "2027-01-02T11:54:37.000Z",
+              "contentType": "application/pdf",
+              "contentHash": "b25e08b21de4766c94002cae46ceeb889670932889184fc551b0b41a3eb2c802"
+            },
+            {
+              "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-commencement-proclamation-2025_30.10.2025-p-4242/30.10.2025-p-4242.un.pdf",
+              "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-commencement-proclamation-2025_30.10.2025-p-4242/30.10.2025-p-4242.un.pdf",
+              "retrievedAt": "2027-01-02T11:54:37.000Z",
+              "contentType": "application/pdf",
+              "contentHash": "e27cfc6f47eccfaee1be570ec7c73edbcaec1ae5194d47bd6f24c9b76036cacf"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T11:54:37.000Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
+            "pageContentHash": "2b470b7de2be7739a71f26ede0f5a6fe3b3f009f31bba6217be65377f692975d",
+            "characterCount": 8507
+          },
+          "reviewedDate": {
+            "date": "2025-11-03",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:29.189Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The official commencement proclamation fixes 3 November 2025 as the commencement date for the amending Act. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:29.189Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 6446 6680 31b5 5f07). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
       }
     },
-    "updatedAt": "2027-01-02T11:55:12.039Z",
+    "updatedAt": "2027-01-02T12:01:29.306Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -981,7 +1507,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:12.039Z"
-    }
+    },
+    "targetPolicyRevisionHash": "5a93d0b8a8e6171dc86b55ab16161c0417acc5a0b8ca2f4b87c238cf104cbe12",
+    "reviewedAt": "2027-01-02T12:01:29.189Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 6446 6680 31b5 5f07). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:29.291Z"
   },
   {
     "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
@@ -990,7 +1582,7 @@
     "entryKind": "policy",
     "targetPolicyId": "federal-privacy-and-other-legislation-amendment-act-2024",
     "targetPolicyBaseRevisionHash": "55309148cafa9c193d4a353063f4c87c3a75d6ee11a0c44b347dc235c24c98a2",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:11.285Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -1030,6 +1622,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text. Section 13K was read in the current Privacy Act 1988 compilation in the same session.",
         "pageContentHash": "73bb4ee95afd7c465217474f37ab83b6153dc3f2e27437352473d818757db47d",
         "characterCount": 107752
+      },
+      "reviewedDate": {
+        "date": "2024-12-11",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:28.974Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The captured as-made text records Royal Assent on 10 December 2024; its commencement table starts most of Schedule 1 the day after assent. The Federal Register versions of the Privacy Act 1988 start compilation 101 (C2024C00833) on 11 December 2024 for those items, compilation 103 on 10 June 2025 for Schedule 2, and schedule sch 1 items 87 and 88 for 10 December 2026. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -1080,25 +1679,25 @@
             "url": "https://www.legislation.gov.au/C2024A00128/asmade/text",
             "finalUrl": "https://www.legislation.gov.au/C2024A00128/asmade/text",
             "title": "Privacy and Other Legislation Amendment Act 2024 - Federal Register of Legislation",
-            "retrievedAt": "2026-10-22T05:56:10.210Z",
+            "retrievedAt": "2027-01-02T11:55:09.197Z",
             "contentType": "text/html",
-            "contentHash": "17970bf12e0df01c2f88197417a4b118113f87d7f4ed87cd13b53f7be5b4e8e2",
+            "contentHash": "a84ca469c698563ae278b328d219b8206d3a4b9f664ba02e8d5b47241e0db3c6",
             "linkedDocuments": [],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-10-22T05:56:10.210Z",
+              "capturedAt": "2027-01-02T11:55:09.197Z",
               "capturedBy": "Claude (agent)",
               "requestedBy": "Daniel Alkurdi",
-              "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 128 of 2024 (C2024A00128), rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-              "pageContentHash": "d5e76d9df4ff126873e9c9a5582dd1b6271e612e41333205e9e0aaf7be8aed49",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text. Section 13K was read in the current Privacy Act 1988 compilation in the same session.",
+              "pageContentHash": "73bb4ee95afd7c465217474f37ab83b6153dc3f2e27437352473d818757db47d",
               "characterCount": 107752
             },
             "reviewedDate": {
               "date": "2024-12-11",
               "precision": "day",
-              "reviewedAt": "2026-10-22T07:41:33.800Z",
+              "reviewedAt": "2027-01-02T12:01:28.974Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "The captured as-made text records Royal Assent on 10 December 2024; its commencement table starts most of Schedule 1 the day after assent. The Federal Register versions of the Privacy Act 1988 start compilation 101 (C2024C00833) on 11 December 2024 for those items, compilation 103 on 10 June 2025 for Schedule 2, and schedule sch 1 items 87 and 88 for 10 December 2026."
+              "notes": "The captured as-made text records Royal Assent on 10 December 2024; its commencement table starts most of Schedule 1 the day after assent. The Federal Register versions of the Privacy Act 1988 start compilation 101 (C2024C00833) on 11 December 2024 for those items, compilation 103 on 10 June 2025 for Schedule 2, and schedule sch 1 items 87 and 88 for 10 December 2026. Rechecked 2 January 2027."
             }
           }
         },
@@ -1155,7 +1754,7 @@
         "transparency-disclosure"
       ],
       "createdAt": "2026-10-22T05:55:28.601Z",
-      "updatedAt": "2027-01-02T11:55:11.226Z",
+      "updatedAt": "2027-01-02T12:01:28.974Z",
       "legislative": {
         "kind": "bill",
         "ref": {
@@ -1266,9 +1865,42 @@
             }
           }
         ]
+      },
+      "lastReviewedAt": "2027-01-02T12:01:28.974Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.legislation.gov.au/C2024A00128/asmade/text",
+          "finalUrl": "https://www.legislation.gov.au/C2024A00128/asmade/text",
+          "title": "Privacy and Other Legislation Amendment Act 2024 - Federal Register of Legislation",
+          "retrievedAt": "2027-01-02T11:55:09.197Z",
+          "contentType": "text/html",
+          "contentHash": "a84ca469c698563ae278b328d219b8206d3a4b9f664ba02e8d5b47241e0db3c6",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T11:55:09.197Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text. Section 13K was read in the current Privacy Act 1988 compilation in the same session.",
+            "pageContentHash": "73bb4ee95afd7c465217474f37ab83b6153dc3f2e27437352473d818757db47d",
+            "characterCount": 107752
+          },
+          "reviewedDate": {
+            "date": "2024-12-11",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:28.974Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The captured as-made text records Royal Assent on 10 December 2024; its commencement table starts most of Schedule 1 the day after assent. The Federal Register versions of the Privacy Act 1988 start compilation 101 (C2024C00833) on 11 December 2024 for those items, compilation 103 on 10 June 2025 for Schedule 2, and schedule sch 1 items 87 and 88 for 10 December 2026. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:28.974Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 8e87 06b5 8b97 1617). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
       }
     },
-    "updatedAt": "2027-01-02T11:55:11.332Z",
+    "updatedAt": "2027-01-02T12:01:29.099Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -1278,7 +1910,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:11.332Z"
-    }
+    },
+    "targetPolicyRevisionHash": "55309148cafa9c193d4a353063f4c87c3a75d6ee11a0c44b347dc235c24c98a2",
+    "reviewedAt": "2027-01-02T12:01:28.974Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 8e87 06b5 8b97 1617). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:29.084Z"
   },
   {
     "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
@@ -1287,7 +1985,7 @@
     "entryKind": "policy",
     "targetPolicyId": "federal-criminal-code-amendment-deepfake-sexual-material-act-2024",
     "targetPolicyBaseRevisionHash": "a67a6a5640e95c4a0946c0e62253be854f09fcfa2545a800ebb82e054726db48",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:11.098Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -1325,6 +2023,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text.",
         "pageContentHash": "de16748ff9cb39917ed54264e252a5afff5d6c8ae155ce6800cb5aa5cf24588c",
         "characterCount": 11565
+      },
+      "reviewedDate": {
+        "date": "2024-09-03",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:28.729Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The captured as-made text records Royal Assent on 2 September 2024, and section 2 commences Schedule 1 on the day after assent. The Federal Register versions of the Criminal Code Act 1995 start compilation 160 (C2024C00358) on 3 September 2024 for sch 1 items 1-6 of this Act. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -1375,25 +2080,25 @@
             "url": "https://www.legislation.gov.au/C2024A00078/asmade/text",
             "finalUrl": "https://www.legislation.gov.au/C2024A00078/asmade/text",
             "title": "Criminal Code Amendment (Deepfake Sexual Material) Act 2024 - Federal Register of Legislation",
-            "retrievedAt": "2026-10-22T05:55:49.195Z",
+            "retrievedAt": "2027-01-02T11:55:08.032Z",
             "contentType": "text/html",
-            "contentHash": "5c4e2dc4b6ccf7be081d54aab8acddb7d8c866ea8129d0f48c2275e20c2636da",
+            "contentHash": "d7cbdf3507aa78e26af5b49cc97caa24148198ba0fd8071e56c9c1270000576d",
             "linkedDocuments": [],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-10-22T05:55:49.195Z",
+              "capturedAt": "2027-01-02T11:55:08.032Z",
               "capturedBy": "Claude (agent)",
               "requestedBy": "Daniel Alkurdi",
-              "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 78 of 2024 (C2024A00078), rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-              "pageContentHash": "579e5d0a50abb84f4e124c9753d7ffda9823985bfa6830d55a03dc0da5ec2b9a",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text.",
+              "pageContentHash": "de16748ff9cb39917ed54264e252a5afff5d6c8ae155ce6800cb5aa5cf24588c",
               "characterCount": 11565
             },
             "reviewedDate": {
               "date": "2024-09-03",
               "precision": "day",
-              "reviewedAt": "2026-10-22T06:08:01.663Z",
+              "reviewedAt": "2027-01-02T12:01:28.729Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "The captured as-made text records Royal Assent on 2 September 2024, and section 2 commences Schedule 1 on the day after assent. The Federal Register versions of the Criminal Code Act 1995 start compilation 160 (C2024C00358) on 3 September 2024 for sch 1 items 1-6 of this Act."
+              "notes": "The captured as-made text records Royal Assent on 2 September 2024, and section 2 commences Schedule 1 on the day after assent. The Federal Register versions of the Criminal Code Act 1995 start compilation 160 (C2024C00358) on 3 September 2024 for sch 1 items 1-6 of this Act. Rechecked 2 January 2027."
             }
           }
         }
@@ -1417,7 +2122,7 @@
         "generative-ai"
       ],
       "createdAt": "2026-10-22T05:55:28.601Z",
-      "updatedAt": "2027-01-02T11:55:11.069Z",
+      "updatedAt": "2027-01-02T12:01:28.729Z",
       "legislative": {
         "kind": "bill",
         "ref": {
@@ -1514,9 +2219,42 @@
             }
           }
         ]
+      },
+      "lastReviewedAt": "2027-01-02T12:01:28.729Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.legislation.gov.au/C2024A00078/asmade/text",
+          "finalUrl": "https://www.legislation.gov.au/C2024A00078/asmade/text",
+          "title": "Criminal Code Amendment (Deepfake Sexual Material) Act 2024 - Federal Register of Legislation",
+          "retrievedAt": "2027-01-02T11:55:08.032Z",
+          "contentType": "text/html",
+          "contentHash": "d7cbdf3507aa78e26af5b49cc97caa24148198ba0fd8071e56c9c1270000576d",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T11:55:08.032Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text.",
+            "pageContentHash": "de16748ff9cb39917ed54264e252a5afff5d6c8ae155ce6800cb5aa5cf24588c",
+            "characterCount": 11565
+          },
+          "reviewedDate": {
+            "date": "2024-09-03",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:28.729Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The captured as-made text records Royal Assent on 2 September 2024, and section 2 commences Schedule 1 on the day after assent. The Federal Register versions of the Criminal Code Act 1995 start compilation 160 (C2024C00358) on 3 September 2024 for sch 1 items 1-6 of this Act. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:28.729Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 151d 1f68 1935 f733). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
       }
     },
-    "updatedAt": "2027-01-02T11:55:11.143Z",
+    "updatedAt": "2027-01-02T12:01:28.869Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -1526,7 +2264,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:11.143Z"
-    }
+    },
+    "targetPolicyRevisionHash": "a67a6a5640e95c4a0946c0e62253be854f09fcfa2545a800ebb82e054726db48",
+    "reviewedAt": "2027-01-02T12:01:28.729Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 151d 1f68 1935 f733). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:28.852Z"
   },
   {
     "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
@@ -1535,7 +2339,7 @@
     "entryKind": "policy",
     "targetPolicyId": "federal-online-safety-basic-online-safety-expectations-determination-2022",
     "targetPolicyBaseRevisionHash": "d81571a459b3eb23e5400d9c4eb5dc8d296137a0f5abc002062a7bc5a5cb96fc",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:10.959Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -1573,6 +2377,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The latest compilation of the determination (from 31 May 2024), the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session. The captured page is the as-made version, which the Register marks as superseded by that compilation.",
         "pageContentHash": "66c252dde554fbccd5daec5a664d2995bd0db26b58cc20632ca18d3c247b8575",
         "characterCount": 2065
+      },
+      "reviewedDate": {
+        "date": "2022-01-24",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:28.508Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -1623,25 +2434,25 @@
             "url": "https://www.legislation.gov.au/F2022L00062/asmade/details",
             "finalUrl": "https://www.legislation.gov.au/F2022L00062/asmade/details",
             "title": "Online Safety (Basic Online Safety Expectations) Determination 2022 - Federal Register of Legislation",
-            "retrievedAt": "2026-10-26T13:22:45.902Z",
+            "retrievedAt": "2027-01-02T11:55:06.726Z",
             "contentType": "text/html",
-            "contentHash": "c061bd82e674259fc0c10ba029e7c16b0b3f0c6261c9022b0d37cb314a6374ec",
+            "contentHash": "fd3babc49060bfa7d75b12ede87ee2069bd44b001a53c6996189a0bbcfb47794",
             "linkedDocuments": [],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-10-26T13:22:45.902Z",
+              "capturedAt": "2027-01-02T11:55:06.726Z",
               "capturedBy": "Claude (agent)",
               "requestedBy": "Daniel Alkurdi",
-              "notes": "Headless Chromium capture with the Policai/1.0 collector identity on Argus, 26 October 2026, of the Federal Register title page. The as-made Word document from api.prod.legislation.gov.au was read in the same session. Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022.",
-              "pageContentHash": "4af76a49a140a93e4b241ca33fd1b3160d5b9005788d7e6147c9edb4eabc18bd",
-              "characterCount": 1563
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The latest compilation of the determination (from 31 May 2024), the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session. The captured page is the as-made version, which the Register marks as superseded by that compilation.",
+              "pageContentHash": "66c252dde554fbccd5daec5a664d2995bd0db26b58cc20632ca18d3c247b8575",
+              "characterCount": 2065
             },
             "reviewedDate": {
               "date": "2022-01-24",
               "precision": "day",
-              "reviewedAt": "2026-10-27T07:29:59.873Z",
+              "reviewedAt": "2027-01-02T12:01:28.508Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022."
+              "notes": "Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022. Rechecked 2 January 2027."
             }
           }
         },
@@ -1695,7 +2506,7 @@
         "generative-ai"
       ],
       "createdAt": "2026-10-22T05:55:28.601Z",
-      "updatedAt": "2027-01-02T11:55:10.930Z",
+      "updatedAt": "2027-01-02T12:01:28.508Z",
       "legislative": {
         "kind": "instrument",
         "ref": {
@@ -1766,9 +2577,42 @@
             }
           }
         ]
+      },
+      "lastReviewedAt": "2027-01-02T12:01:28.508Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.legislation.gov.au/F2022L00062/asmade/details",
+          "finalUrl": "https://www.legislation.gov.au/F2022L00062/asmade/details",
+          "title": "Online Safety (Basic Online Safety Expectations) Determination 2022 - Federal Register of Legislation",
+          "retrievedAt": "2027-01-02T11:55:06.726Z",
+          "contentType": "text/html",
+          "contentHash": "fd3babc49060bfa7d75b12ede87ee2069bd44b001a53c6996189a0bbcfb47794",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T11:55:06.726Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The latest compilation of the determination (from 31 May 2024), the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session. The captured page is the as-made version, which the Register marks as superseded by that compilation.",
+            "pageContentHash": "66c252dde554fbccd5daec5a664d2995bd0db26b58cc20632ca18d3c247b8575",
+            "characterCount": 2065
+          },
+          "reviewedDate": {
+            "date": "2022-01-24",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:28.508Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:28.508Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 89e4 c069 94d0 aa8c). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
       }
     },
-    "updatedAt": "2027-01-02T11:55:11.001Z",
+    "updatedAt": "2027-01-02T12:01:28.632Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -1778,7 +2622,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:11.001Z"
-    }
+    },
+    "targetPolicyRevisionHash": "d81571a459b3eb23e5400d9c4eb5dc8d296137a0f5abc002062a7bc5a5cb96fc",
+    "reviewedAt": "2027-01-02T12:01:28.508Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 89e4 c069 94d0 aa8c). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:28.611Z"
   },
   {
     "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
@@ -1787,7 +2697,7 @@
     "entryKind": "policy",
     "targetPolicyId": "federal-online-safety-designated-internet-services-industry-standard-2024",
     "targetPolicyBaseRevisionHash": "b0c8ed3816c142004e80ede9fed4ea5a3cf0f3c1752c67b721e465855e7b6c25",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:10.813Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -1824,6 +2734,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
         "pageContentHash": "1a0ddd80816010818437dd4cb474ceb0d970c0a9aec514da2aba59e7b1b0828d",
         "characterCount": 2234
+      },
+      "reviewedDate": {
+        "date": "2024-12-22",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:28.295Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00710/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -1874,25 +2791,25 @@
             "url": "https://www.legislation.gov.au/F2024L00710/asmade/details",
             "finalUrl": "https://www.legislation.gov.au/F2024L00710/asmade/details",
             "title": "Online Safety (Designated Internet Services—Class 1A and Class 1B Material) Industry Standard 2024 - Federal Register of Legislation",
-            "retrievedAt": "2026-10-22T05:56:24.195Z",
+            "retrievedAt": "2027-01-02T11:55:06.730Z",
             "contentType": "text/html",
-            "contentHash": "de0429579f0a7371c9c98756905fa4c783df373a7971ad17178500574727d041",
+            "contentHash": "5999553861075b34123ff96503406cbd0141fd2c6e1182c079f416fe698add0b",
             "linkedDocuments": [],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-10-22T05:56:24.195Z",
+              "capturedAt": "2027-01-02T11:55:06.730Z",
               "capturedBy": "Claude (agent)",
               "requestedBy": "Daniel Alkurdi",
-              "notes": "Headless Chromium capture of the Federal Register of Legislation details page for F2024L00710, rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-              "pageContentHash": "5c44b0b73b787c98f9275f4b6873881f30e91cd5a5ce75d93c12a69b62c702d3",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
+              "pageContentHash": "1a0ddd80816010818437dd4cb474ceb0d970c0a9aec514da2aba59e7b1b0828d",
               "characterCount": 2234
             },
             "reviewedDate": {
               "date": "2024-12-22",
               "precision": "day",
-              "reviewedAt": "2026-10-22T06:08:02.182Z",
+              "reviewedAt": "2027-01-02T12:01:28.295Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00710/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22."
+              "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00710/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
             }
           }
         }
@@ -1915,7 +2832,7 @@
         "generative-ai"
       ],
       "createdAt": "2026-10-22T05:55:28.601Z",
-      "updatedAt": "2027-01-02T11:55:10.783Z",
+      "updatedAt": "2027-01-02T12:01:28.295Z",
       "legislative": {
         "kind": "instrument",
         "ref": {
@@ -1974,9 +2891,42 @@
             }
           }
         ]
+      },
+      "lastReviewedAt": "2027-01-02T12:01:28.295Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.legislation.gov.au/F2024L00710/asmade/details",
+          "finalUrl": "https://www.legislation.gov.au/F2024L00710/asmade/details",
+          "title": "Online Safety (Designated Internet Services—Class 1A and Class 1B Material) Industry Standard 2024 - Federal Register of Legislation",
+          "retrievedAt": "2027-01-02T11:55:06.730Z",
+          "contentType": "text/html",
+          "contentHash": "5999553861075b34123ff96503406cbd0141fd2c6e1182c079f416fe698add0b",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T11:55:06.730Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
+            "pageContentHash": "1a0ddd80816010818437dd4cb474ceb0d970c0a9aec514da2aba59e7b1b0828d",
+            "characterCount": 2234
+          },
+          "reviewedDate": {
+            "date": "2024-12-22",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:28.295Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00710/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:28.295Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 15be f646 ff51 5c61). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
       }
     },
-    "updatedAt": "2027-01-02T11:55:10.857Z",
+    "updatedAt": "2027-01-02T12:01:28.422Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -1986,7 +2936,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:10.857Z"
-    }
+    },
+    "targetPolicyRevisionHash": "b0c8ed3816c142004e80ede9fed4ea5a3cf0f3c1752c67b721e465855e7b6c25",
+    "reviewedAt": "2027-01-02T12:01:28.295Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 15be f646 ff51 5c61). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:28.410Z"
   },
   {
     "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
@@ -1995,7 +3011,7 @@
     "entryKind": "policy",
     "targetPolicyId": "federal-online-safety-relevant-electronic-services-industry-standard-2024",
     "targetPolicyBaseRevisionHash": "2864927d0c5cb3e4b02280dc1cb5049b8d5af85026ed8311d799ef1d456c922f",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T11:55:10.630Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -2032,6 +3048,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
         "pageContentHash": "4728a5717e8ffd421b68b5676e28b3c32bdcd1927cf3aab78f1ff8ede235badf",
         "characterCount": 2234
+      },
+      "reviewedDate": {
+        "date": "2024-12-22",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:01:27.812Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00711/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -2082,25 +3105,25 @@
             "url": "https://www.legislation.gov.au/F2024L00711/asmade/details",
             "finalUrl": "https://www.legislation.gov.au/F2024L00711/asmade/details",
             "title": "Online Safety (Relevant Electronic Services—Class 1A and Class 1B Material) Industry Standard 2024 - Federal Register of Legislation",
-            "retrievedAt": "2026-10-22T05:56:38.328Z",
+            "retrievedAt": "2027-01-02T11:55:06.729Z",
             "contentType": "text/html",
-            "contentHash": "af123d07f0aeddcce2256c3159688da8f6f10641f2a0aef808c7469ebbafb26f",
+            "contentHash": "e4f029fd9eca3a996ac3f0d0191e78069c594250368922daf9299ecbf2b13e22",
             "linkedDocuments": [],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-10-22T05:56:38.328Z",
+              "capturedAt": "2027-01-02T11:55:06.729Z",
               "capturedBy": "Claude (agent)",
               "requestedBy": "Daniel Alkurdi",
-              "notes": "Headless Chromium capture of the Federal Register of Legislation details page for F2024L00711, rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-              "pageContentHash": "43a52aeb2893c0b9b4b88e256ec115e905eac1115011dc84b451d4fa70c0acb7",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
+              "pageContentHash": "4728a5717e8ffd421b68b5676e28b3c32bdcd1927cf3aab78f1ff8ede235badf",
               "characterCount": 2234
             },
             "reviewedDate": {
               "date": "2024-12-22",
               "precision": "day",
-              "reviewedAt": "2026-10-22T07:41:33.269Z",
+              "reviewedAt": "2027-01-02T12:01:27.812Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00711/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22."
+              "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00711/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
             }
           }
         }
@@ -2123,7 +3146,7 @@
         "generative-ai"
       ],
       "createdAt": "2026-10-22T05:55:28.601Z",
-      "updatedAt": "2027-01-02T11:55:10.577Z",
+      "updatedAt": "2027-01-02T12:01:27.812Z",
       "legislative": {
         "kind": "instrument",
         "ref": {
@@ -2182,9 +3205,42 @@
             }
           }
         ]
+      },
+      "lastReviewedAt": "2027-01-02T12:01:27.812Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.legislation.gov.au/F2024L00711/asmade/details",
+          "finalUrl": "https://www.legislation.gov.au/F2024L00711/asmade/details",
+          "title": "Online Safety (Relevant Electronic Services—Class 1A and Class 1B Material) Industry Standard 2024 - Federal Register of Legislation",
+          "retrievedAt": "2027-01-02T11:55:06.729Z",
+          "contentType": "text/html",
+          "contentHash": "e4f029fd9eca3a996ac3f0d0191e78069c594250368922daf9299ecbf2b13e22",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T11:55:06.729Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
+            "pageContentHash": "4728a5717e8ffd421b68b5676e28b3c32bdcd1927cf3aab78f1ff8ede235badf",
+            "characterCount": 2234
+          },
+          "reviewedDate": {
+            "date": "2024-12-22",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:01:27.812Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00711/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:01:27.812Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 6b8e cef0 8361 943d). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
       }
     },
-    "updatedAt": "2027-01-02T11:55:10.687Z",
+    "updatedAt": "2027-01-02T12:01:28.177Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -2194,7 +3250,73 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T11:55:10.687Z"
-    }
+    },
+    "targetPolicyRevisionHash": "2864927d0c5cb3e4b02280dc1cb5049b8d5af85026ed8311d799ef1d456c922f",
+    "reviewedAt": "2027-01-02T12:01:27.812Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 6b8e cef0 8361 943d). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:01:00.080Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-1:54855f9bd98b389d5befaabbf22d6656b1b51276e7c8b59adb825b38b95652a6",
+        "receivedAt": "2027-01-02T12:01:00.080Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTGctX0FyTFBreFVKZmVnREtrRnJDLUJiZWJmZ1ExRTRQcXl0eUQzNXJnZyIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEYCIQC2QLfk75-ULwl1pqcS1f0oZDS3LT-uXgP9ux-3d_Tx2AIhAONikYmHp8SPgJYkXk6uFsHWNs_gi6qKNokE1mTRuiyE",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-1",
+        "entries": [
+          {
+            "id": "source-review-24200de3-a9d5-4e66-ae60-707ef37a4b21",
+            "proposalHash": "6b8ecef08361943d94a8ca4f9f6dd73304aeafe52b788a233e21dad335c0409f"
+          },
+          {
+            "id": "source-review-540e570b-23c4-4e3d-b203-2a973406ab8c",
+            "proposalHash": "15bef646ff515c6114d3ce65892e4051037f0a40c7fe04193e76ba3fc75eddac"
+          },
+          {
+            "id": "source-review-626963e9-0272-4b7f-88c7-91d1db328d31",
+            "proposalHash": "89e4c06994d0aa8c3ea9492d8ac138c12ead4ff8a6672c9fdf953cb605d04de1"
+          },
+          {
+            "id": "source-review-65a9f819-845b-49cd-99b4-d5da1eea1783",
+            "proposalHash": "151d1f681935f733f65b2d4c5ce1c4d8720ee9b323c03f5f366ebb8f19b95fa9"
+          },
+          {
+            "id": "source-review-1237e811-7378-4e73-80cf-9ffe8e656355",
+            "proposalHash": "8e8706b58b971617efe03c4c068ba330f3a0d7d5b0a15274c48c09a9f945f405"
+          },
+          {
+            "id": "source-review-0270cb6e-951f-4967-b72a-4e61ddc11b3a",
+            "proposalHash": "6446668031b55f07679316349117d4cd0b624b652a8a2f2a19ad0b99d5c0d0e7"
+          },
+          {
+            "id": "source-review-948653dd-540e-496f-823d-16461be5ff7a",
+            "proposalHash": "6f45ae9ccb05bb92f073485553cc75fb986bcf62948959a410b3012f001e46a2"
+          },
+          {
+            "id": "source-review-893d78b0-bee7-4b0e-9ac9-7a9641b04f02",
+            "proposalHash": "9fad273cd3478946ce5dd7accc87fb17bee0813fb4dcda9552b73bb11194f789"
+          },
+          {
+            "id": "source-review-2c6c3a67-e3fe-4395-ac69-64c303e1b889",
+            "proposalHash": "c113b487c3442acd69eb931af9a2016053a42600ab32020a2c982373b78e5e1b"
+          },
+          {
+            "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",
+            "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:01:28.158Z"
   },
   {
     "id": "source-review-dev-artificial-intelligence-governance-policy-oih4ce",

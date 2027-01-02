@@ -1,5 +1,75 @@
 [
   {
+    "id": "mcp-audit-df7293e8-5f79-42cf-a2e8-55a52d935d6a",
+    "createdAt": "2027-01-02T12:01:42.436Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-12f4922c-442a-422b-9ce8-9e17010e986a",
+    "createdAt": "2027-01-02T12:01:42.187Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-805b6a0a-ec23-47d2-9a5c-47b83e9d06d4",
+    "createdAt": "2027-01-02T12:01:36.740Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-287b4034-b35b-4320-83cf-2642b1c807e4",
+    "createdAt": "2027-01-02T12:01:29.594Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-3821b701-354f-4717-8ce5-6d9be93af469",
+    "createdAt": "2027-01-02T12:01:29.357Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-9a843f0e-5e3f-4ddb-818d-6fe145fe637f",
+    "createdAt": "2027-01-02T12:01:29.159Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-8a583baa-0dbd-4dfd-90be-e4fd49e4c3ff",
+    "createdAt": "2027-01-02T12:01:28.936Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-14ef7dc3-6fc9-4783-b8d8-5e68d648bf74",
+    "createdAt": "2027-01-02T12:01:28.695Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-54ad0bc0-10f3-458d-b0a9-c00bd430961b",
+    "createdAt": "2027-01-02T12:01:28.477Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-66499470-48bb-4f87-8974-e348be40b137",
+    "createdAt": "2027-01-02T12:01:28.257Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-82dd2ed6-4c64-4145-8e51-ccbe1652389d",
     "createdAt": "2027-01-02T11:55:56.305Z",
     "actor": "local-mcp-admin",
@@ -3601,78 +3671,6 @@
     "createdAt": "2026-07-24T02:36:41.327Z",
     "actor": "local-mcp-admin",
     "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-f59eb79f-1833-4c82-9660-e2e1afd77454",
-    "createdAt": "2026-07-24T02:36:25.281Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-4dc4eaaa-181b-4c51-a616-74b6970dfd1f",
-    "createdAt": "2026-07-24T02:36:19.443Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-14facd14-0475-4a03-be62-320b7bb1801d",
-    "createdAt": "2026-07-24T02:36:16.185Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-b004f88b-3837-4fd7-b333-28862d114a3d",
-    "createdAt": "2026-07-24T02:35:53.547Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-39f84ba0-140a-4582-bf3c-7ebf426f7be4",
-    "createdAt": "2026-07-24T02:35:49.678Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-7737a2c6-12e6-4b98-a804-6351c280eb19",
-    "createdAt": "2026-07-24T02:35:46.121Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-f7f2ab03-2959-4b41-a54d-4e9595cddd7b",
-    "createdAt": "2026-07-22T12:54:47.542Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-78a49fe0-52fa-4f99-966a-8eaab8602946",
-    "createdAt": "2026-07-22T12:54:43.483Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-a01c3836-301b-4fd1-929b-9b4d449ac49d",
-    "createdAt": "2026-07-22T12:54:38.780Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-dc16c4f4-b622-4682-a8d6-6a167c37d700",
-    "createdAt": "2026-07-22T12:54:32.893Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
     "status": "success"
   }
 ]
