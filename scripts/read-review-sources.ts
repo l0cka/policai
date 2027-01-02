@@ -2,9 +2,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { cliRun, parseCli } from '../src/lib/cli-args';
 import { getSourceReviews } from '../src/lib/data-service';
+import { classifyFailure } from '../src/lib/pipeline/failure';
 import { createBrowserFetch } from '../src/lib/pipeline/browser-fetch';
 import { extractRetrievedDocument } from '../src/lib/pipeline/content';
-import { matchesRetrievedContent, retrieveSource, type RetrievedSource } from '../src/lib/pipeline/fetch';
+import { matchesRetrievedContent, resolveHostAddresses, retrieveSource, type RetrievedSource } from '../src/lib/pipeline/fetch';
 import { getSourceById, WATCH_SOURCES } from '../src/lib/pipeline/sources';
 import { createRegisterAuditGate } from '../src/lib/register-audit';
 import { validateSourceUrl } from '../src/lib/source-ingest';
@@ -20,6 +21,17 @@ const FLAGS = {
 
 const BROWSER_TIMEOUT_MS = 60_000;
 const SAME_HOST_PAUSE_MS = 2_500;
+
+const RETRY_IN_BROWSER = new Set<string>(['timeout', 'host_unavailable', 'other']);
+
+/** GitHub runners have no IPv6 route, and that error would hide the real one. */
+const ipv4Addresses = async (hostname: string) =>
+  (await resolveHostAddresses(hostname)).filter((address) => !address.includes(':'));
+
+/** Days the page shows, which the extracted text can leave out. */
+const shownDates = (html: string) => [
+  ...new Set(html.match(/\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b/g)),
+];
 
 const list = (value?: string) => (value ?? '').split(',').map((item) => item.trim()).filter(Boolean);
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -50,14 +62,18 @@ async function main() {
     const source =
       (sourceId ? getSourceById(sourceId) : undefined) ??
       WATCH_SOURCES.find((candidate) => sourceUrlsEqual(candidate.url, url));
-    // Only a page the watch list already reads in the browser is opened there.
-    // A refusal is never retried another way.
-    const page = retrieveSource(
-      url,
+    const inBrowser = () =>
+      retrieveSource(url, { gate, fetchImpl: browser.fetchImpl, transport: 'browser', timeoutMs: BROWSER_TIMEOUT_MS });
+    const page =
       source?.fetchStrategy === 'browser' && sourceUrlsEqual(source.url, url)
-        ? { gate, fetchImpl: browser.fetchImpl, transport: 'browser', timeoutMs: BROWSER_TIMEOUT_MS }
-        : { gate },
-    );
+        ? inBrowser()
+        : retrieveSource(url, { gate, resolveHost: ipv4Addresses }).catch((error) => {
+            // A dropped connection is tried once in the browser, as the
+            // collector does. A refusal is never retried another way.
+            if (!RETRY_IN_BROWSER.has(classifyFailure(error).cls)) throw error;
+            console.log(`  plain HTTP failed (${message(error)}), trying the browser: ${url}`);
+            return inBrowser();
+          });
     read.set(url, page);
     return page;
   };
@@ -72,6 +88,7 @@ async function main() {
         Object.assign(result, {
           title: document.title,
           publishedAt: document.publishedAt,
+          shownDates: shownDates(String(retrieved.body)),
           evidence: retrieved.evidence,
           text: document.text,
         });

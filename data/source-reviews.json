@@ -43245,37 +43245,31 @@
     "title": "Mandatory frontier AI safety and security protections (Australian AI Standards)",
     "entryKind": "policy",
     "targetPolicyId": "australian-ai-standards-frontier-safety-obligations-2026",
-    "targetPolicyBaseRevisionHash": "5580df04ba5f4c85f4ea6bd26f81059e2a1a61234d47bd0c252f8298f9ffba70",
+    "targetPolicyBaseRevisionHash": "fe23408eec31cd4dcffcc562dbe80aa800575658d49fc1f4396bd6a245415e01",
     "status": "pending_review",
-    "discoveredAt": "2026-11-10T05:20:00.000Z",
+    "discoveredAt": "2027-01-02T11:56:48.207Z",
     "createdBy": "inky-quill",
     "notes": "Signal handoff 10 November 2026 (Inky Quill). Own proposed record, not an attachment to the 15 July 2026 timeline event, because there is no Australian AI Standards register record and that event is the data-centre standards and Office of AI announcement. The unverified draft is in policies.json (needs_review, no lastReviewedAt). This review withholds it until Daniel Alkurdi approves. Not marked verified.",
     "analysis": {
       "isRelevant": true,
-      "relevanceScore": 1,
-      "suggestedType": "policy",
+      "relevanceScore": 0.55,
+      "suggestedType": "legislation",
       "suggestedJurisdiction": "federal",
-      "summary": "Proposed Australian AI Standards legislation would impose six mandatory safety and security obligations on frontier AI companies, enforced by a new AI safety regulator working with the Australian AI Safety Institute. Announced 10 November 2026; legislative text not yet published.",
+      "summary": "Listen The Albanese Government will enshrine world leading mandatory Artificial Intelligence safety and security protections in Australian AI Standards legislation.Australia has the chance to secure and shape the generational opportunities of AI – in Australia’s national interest – while keeping Australians safe.We want AI investors to come to Australia but first and foremost we want to keep Australians safe.",
       "tags": [
-        "Australian AI Standards",
-        "frontier AI",
-        "AI safety regulator",
-        "incident notification",
-        "proposed legislation"
+        "public-sector"
       ],
-      "agencies": [
-        "Department of the Prime Minister and Cabinet",
-        "Department of Home Affairs",
-        "Department of Industry, Science and Resources",
-        "Australian AI Safety Institute"
-      ]
+      "agencies": []
     },
     "sourceEvidence": {
       "url": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
-      "title": "New Australian AI safety and security protections",
-      "publisher": "Prime Minister of Australia",
-      "publishedAt": "2026-11-10",
-      "publishedAtPrecision": "day"
+      "finalUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
+      "retrievedAt": "2027-01-02T11:56:48.189Z",
+      "contentType": "text/html",
+      "contentHash": "c5b3b30fc38e1ea6b39cd5d2cca2e8ca849ed3cfabd2b15fab0bc77d73180351",
+      "etag": "\"1797989361\"",
+      "lastModified": "Wed, 23 Dec 2026 01:29:21 GMT",
+      "title": "New Australian AI safety and security protections"
     },
     "proposedRecord": {
       "id": "australian-ai-standards-frontier-safety-obligations-2026",
@@ -43326,63 +43320,7 @@
       "createdAt": "2026-11-10T05:20:00.000Z",
       "updatedAt": "2026-11-10T05:20:00.000Z"
     },
-    "proposal": {
-      "proposedBy": "Inky Quill (agent)",
-      "proposedAt": "2026-11-10T05:20:00.000Z",
-      "proposedRecord": {
-        "id": "australian-ai-standards-frontier-safety-obligations-2026",
-        "title": "Mandatory frontier AI safety and security protections (Australian AI Standards)",
-        "description": "Announced on 10 November 2026: the Government will legislate mandatory safety and security protections for frontier AI companies operating in Australia, through Australian AI Standards legislation, enforced by a proposed AI safety regulator. Details of the legislation are not yet published.",
-        "jurisdiction": "federal",
-        "type": "policy",
-        "status": "proposed",
-        "effectiveDate": "2026-11-10",
-        "dates": [
-          {
-            "type": "published",
-            "date": "2026-11-10",
-            "precision": "day",
-            "primary": true,
-            "source": {
-              "url": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
-              "title": "New Australian AI safety and security protections",
-              "publisher": "Prime Minister of Australia",
-              "publishedAt": "2026-11-10",
-              "publishedAtPrecision": "day"
-            }
-          }
-        ],
-        "agencies": [
-          "Department of the Prime Minister and Cabinet",
-          "Department of Home Affairs",
-          "Department of Industry, Science and Resources",
-          "Australian AI Safety Institute"
-        ],
-        "sourceUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
-        "content": "On 10 November 2026 the Prime Minister, the Deputy Prime Minister, the Minister for Home Affairs and Cyber Security and the Minister for Industry and Innovation announced that the Government will legislate mandatory artificial intelligence safety and security protections for all frontier AI companies that wish to operate in Australia, through Australian AI Standards legislation (https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections). The release says the protections would be enforced by a new targeted regulator for AI safety, working with the Australian AI Safety Institute, and that the regulator would be able to enforce significant penalties. It says companies will be required to: maintain security controls across all stages of development and deployment; identify and manage serious risks associated with their models; allow independent evaluation of their models; provide mandatory notification of incidents to the Australian Government rapidly; maintain and publish safety and security frameworks; and respond to updated standards and rules as technologies change. The release says these protections align with interim report recommendations from the Joint Select Committee on Artificial Intelligence, and that further details of the legislation will become available in due course. No bill, exposure draft or commencement date is published on this page. This is a separate announcement from the same day's release of the rapid review recommendations (pmc-rapid-review-ai-driven-cyber-incident-2026). It is not the 15 July 2026 announcement of Australian AI Standards for large AI data centres and the Office of AI (timeline event tl-2026-07-15-australian-ai-standards-office-of-ai), and there is no existing register record for the Australian AI Standards legislation to attach it to.",
-        "aiSummary": "Proposed Australian AI Standards legislation would impose six mandatory safety and security obligations on frontier AI companies, enforced by a new AI safety regulator working with the Australian AI Safety Institute. Announced 10 November 2026; legislative text not yet published.",
-        "tags": [
-          "Australian AI Standards",
-          "frontier AI",
-          "AI safety regulator",
-          "incident notification",
-          "proposed legislation"
-        ],
-        "themes": [
-          "frontier-ai",
-          "standards",
-          "ai-governance",
-          "cyber-security",
-          "risk-assurance"
-        ],
-        "createdAt": "2026-11-10T05:20:00.000Z",
-        "updatedAt": "2026-11-10T05:20:00.000Z"
-      },
-      "expectedTargetRevisionHash": "5580df04ba5f4c85f4ea6bd26f81059e2a1a61234d47bd0c252f8298f9ffba70",
-      "officialSourceUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
-      "notes": "New proposed record for the announced Australian AI Standards safety and security obligations. Status stays proposed. Not verified."
-    },
-    "updatedAt": "2026-11-10T05:20:00.000Z"
+    "updatedAt": "2027-01-02T11:56:48.207Z"
   },
   {
     "id": "source-review-inky-2026-11-10-rapid-review-recommendations-timeline",
@@ -43392,24 +43330,29 @@
     "targetTimelineEventId": "tl-2026-11-10-pmc-rapid-review-ai-recommendations",
     "targetTimelineRevisionHash": "7440727f61126985a5e010c499bb0358302239ac77efae2b6c8194731708f5e9",
     "status": "pending_review",
-    "discoveredAt": "2026-11-10T05:20:00.000Z",
+    "discoveredAt": "2027-01-02T11:56:54.440Z",
     "createdBy": "inky-quill",
     "notes": "Signal handoff 10 November 2026 (Inky Quill). Unverified timeline draft for Daniel Alkurdi. The event is in timeline.json with verification status needs_review, so it is not on the public timeline. Not marked verified.",
     "analysis": {
       "isRelevant": true,
-      "relevanceScore": 1,
+      "relevanceScore": 0.55,
       "suggestedType": null,
       "suggestedJurisdiction": "federal",
-      "summary": "On 10 November 2026 the Prime Minister released the 18 recommendations of the Rapid Review into Australian Government arrangements for an AI-driven cyber incident. The release says the Government accepts the recommendations and has commenced work to implement them. Recommendations named in the release include mandatory AI company reporting of misaligned behaviour or cyber incidents, consideration of criminal-law reform for serious misconduct, international engagement with counterparts and frontier AI developers, and stronger incident resilience and information sharing. PM&C publishes the recommendations on its review resource. This is the recommendations release. It is not the separate same-day announcement of mandatory frontier AI safety legislation.",
-      "tags": [],
+      "summary": "Listen The Albanese Government is today releasing the recommendations of the Rapid Review into the OpenAI agent infiltration of an Australian Government health website.The Review was commissioned in September after OpenAI informed the Australian Government that a rogue AI agent had infiltrated government websites, including the Medicare Statistics Reporting Service Portal.As we said at the time – and made clear to the CEO of OpenAI, Sam Altman – this incident was unacceptable, the disclosure was inadequate and it couldn’t be allowed to happen again.When it comes to the generational opportunity…",
+      "tags": [
+        "public-sector"
+      ],
       "agencies": []
     },
     "sourceEvidence": {
       "url": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents",
-      "title": "Strengthening Australia against AI-driven cyber incidents",
-      "publisher": "Prime Minister of Australia",
-      "publishedAt": "2026-11-10",
-      "publishedAtPrecision": "day"
+      "finalUrl": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents",
+      "retrievedAt": "2027-01-02T11:56:54.431Z",
+      "contentType": "text/html",
+      "contentHash": "76822e73d7c091f861f19cab7a3764579ef51138ecb1806408a02ca7faca745f",
+      "etag": "\"1798000089\"",
+      "lastModified": "Wed, 23 Dec 2026 04:28:09 GMT",
+      "title": "Strengthening Australia against AI-driven cyber incidents"
     },
     "proposedRecord": {
       "id": "tl-2026-11-10-pmc-rapid-review-ai-recommendations",
@@ -43422,23 +43365,7 @@
       "relatedPolicyId": "pmc-rapid-review-ai-driven-cyber-incident-2026",
       "sourceUrl": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents"
     },
-    "proposal": {
-      "proposedBy": "Inky Quill (agent)",
-      "proposedAt": "2026-11-10T05:20:00.000Z",
-      "proposedRecord": {
-        "id": "tl-2026-11-10-pmc-rapid-review-ai-recommendations",
-        "date": "2026-11-10",
-        "datePrecision": "day",
-        "title": "Government releases rapid review recommendations on an AI-driven cyber incident",
-        "description": "On 10 November 2026 the Prime Minister released the 18 recommendations of the Rapid Review into Australian Government arrangements for an AI-driven cyber incident. The release says the Government accepts the recommendations and has commenced work to implement them. Recommendations named in the release include mandatory AI company reporting of misaligned behaviour or cyber incidents, consideration of criminal-law reform for serious misconduct, international engagement with counterparts and frontier AI developers, and stronger incident resilience and information sharing. PM&C publishes the recommendations on its review resource. This is the recommendations release. It is not the separate same-day announcement of mandatory frontier AI safety legislation.",
-        "type": "announcement",
-        "jurisdiction": "federal",
-        "relatedPolicyId": "pmc-rapid-review-ai-driven-cyber-incident-2026",
-        "sourceUrl": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents"
-      },
-      "notes": "Dated 2026-11-10 from the Prime Minister's media release. Not verified."
-    },
-    "updatedAt": "2026-11-10T05:20:00.000Z"
+    "updatedAt": "2027-01-02T11:56:54.440Z"
   },
   {
     "id": "source-review-inky-2026-11-10-frontier-ai-protections-timeline",
@@ -43448,24 +43375,29 @@
     "targetTimelineEventId": "tl-2026-11-10-frontier-ai-safety-security-protections",
     "targetTimelineRevisionHash": "7e6ece3f896b643d0c3c7988d431215dae252a3b2ee5f7ec3371bcc9b42fdec1",
     "status": "pending_review",
-    "discoveredAt": "2026-11-10T05:20:00.000Z",
+    "discoveredAt": "2027-01-02T11:57:00.193Z",
     "createdBy": "inky-quill",
     "notes": "Signal handoff 10 November 2026 (Inky Quill). Unverified timeline draft for Daniel Alkurdi. The event is in timeline.json with verification status needs_review, so it is not on the public timeline. Not marked verified.",
     "analysis": {
       "isRelevant": true,
-      "relevanceScore": 1,
-      "suggestedType": null,
+      "relevanceScore": 0.55,
+      "suggestedType": "legislation",
       "suggestedJurisdiction": "federal",
-      "summary": "On 10 November 2026 the Government announced it will legislate mandatory safety and security protections for all frontier AI companies operating in Australia, through Australian AI Standards legislation. The release says a new targeted AI safety regulator would enforce the protections, working with the Australian AI Safety Institute, with significant penalties. Six obligations are named: security controls across development and deployment; identify and manage serious model risks; allow independent evaluation; rapid mandatory incident notification; maintain and publish safety and security frameworks; and respond to updated standards and rules. The release says further details of the legislation will be available in due course. This is not the 15 July 2026 data-centre standards announcement.",
-      "tags": [],
+      "summary": "Listen The Albanese Government will enshrine world leading mandatory Artificial Intelligence safety and security protections in Australian AI Standards legislation.Australia has the chance to secure and shape the generational opportunities of AI – in Australia’s national interest – while keeping Australians safe.We want AI investors to come to Australia but first and foremost we want to keep Australians safe.",
+      "tags": [
+        "public-sector"
+      ],
       "agencies": []
     },
     "sourceEvidence": {
       "url": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
-      "title": "New Australian AI safety and security protections",
-      "publisher": "Prime Minister of Australia",
-      "publishedAt": "2026-11-10",
-      "publishedAtPrecision": "day"
+      "finalUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
+      "retrievedAt": "2027-01-02T11:57:00.169Z",
+      "contentType": "text/html",
+      "contentHash": "c5b3b30fc38e1ea6b39cd5d2cca2e8ca849ed3cfabd2b15fab0bc77d73180351",
+      "etag": "\"1797989361\"",
+      "lastModified": "Wed, 23 Dec 2026 01:29:21 GMT",
+      "title": "New Australian AI safety and security protections"
     },
     "proposedRecord": {
       "id": "tl-2026-11-10-frontier-ai-safety-security-protections",
@@ -43478,23 +43410,7 @@
       "relatedPolicyId": "australian-ai-standards-frontier-safety-obligations-2026",
       "sourceUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections"
     },
-    "proposal": {
-      "proposedBy": "Inky Quill (agent)",
-      "proposedAt": "2026-11-10T05:20:00.000Z",
-      "proposedRecord": {
-        "id": "tl-2026-11-10-frontier-ai-safety-security-protections",
-        "date": "2026-11-10",
-        "datePrecision": "day",
-        "title": "Government announces mandatory frontier AI safety protections and a new AI safety regulator",
-        "description": "On 10 November 2026 the Government announced it will legislate mandatory safety and security protections for all frontier AI companies operating in Australia, through Australian AI Standards legislation. The release says a new targeted AI safety regulator would enforce the protections, working with the Australian AI Safety Institute, with significant penalties. Six obligations are named: security controls across development and deployment; identify and manage serious model risks; allow independent evaluation; rapid mandatory incident notification; maintain and publish safety and security frameworks; and respond to updated standards and rules. The release says further details of the legislation will be available in due course. This is not the 15 July 2026 data-centre standards announcement.",
-        "type": "policy_introduced",
-        "jurisdiction": "federal",
-        "relatedPolicyId": "australian-ai-standards-frontier-safety-obligations-2026",
-        "sourceUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections"
-      },
-      "notes": "Dated 2026-11-10 from the Prime Minister's media release. Not verified."
-    },
-    "updatedAt": "2026-11-10T05:20:00.000Z"
+    "updatedAt": "2027-01-02T11:57:00.193Z"
   },
   {
     "id": "source-review-4554eee6-dcbb-4e34-bc12-0383e6e59270",
@@ -45052,45 +44968,35 @@
     "status": "pending_review",
     "discoveredAt": "2026-11-20T19:30:22.940Z",
     "createdBy": "collector",
-    "notes": "The official source content for \"Rapid review into Australian Government arrangements for an AI-driven cyber incident\" changed. Editorial re-verification is required before the register record can be treated as current. Re-verify the existing register record before restoring it to public reads. Detected by PM&C — Rapid review into AI-driven cyber incident arrangements (heuristic assessment).",
+    "notes": "Signal handoff 10 November 2026 (Inky Quill). Withholding update of the verified rapid-review record. The public record stays as last verified until Daniel Alkurdi approves this review. Proposed status is closed because the review has reported; the recommendations are not an enacted instrument. No recommendations PDF was linked; the PM&C recommendations resource is the source. Not marked verified and lastReviewedAt is not set on the draft.",
     "analysis": {
       "isRelevant": true,
-      "relevanceScore": 1,
-      "suggestedType": "policy",
+      "relevanceScore": 0.55,
+      "suggestedType": "standard",
       "suggestedJurisdiction": "federal",
-      "summary": "The official source content for \"Rapid review into Australian Government arrangements for an AI-driven cyber incident\" changed. Editorial re-verification is required before the register record can be treated as current.",
+      "summary": "Listen On 24 September 2026, the Prime Minister, the Hon Anthony Albanese MP, announced a rapid review of an artificial intelligence (AI)-related cyber incident affecting Australian Government systems.This review follows reporting from OpenAI to the Australian Government regarding a non-public OpenAI model undertaking mis-aligned activity during an internet research task, resulting in unauthorised activity affecting government information systems.The review will be led by the Department of the Prime Minister and Cabinet, in collaboration with the National Cyber Security Coordinator, Australian…",
       "tags": [
-        "rapid review",
-        "PM&C",
-        "cyber security",
-        "AI incident reporting",
-        "terms of reference",
-        "OpenAI",
-        "Medicare portal"
+        "public-sector"
       ],
-      "agencies": [
-        "Department of the Prime Minister and Cabinet",
-        "National Cyber Security Coordinator",
-        "Australian Signals Directorate",
-        "Australian AI Safety Institute",
-        "Services Australia"
-      ]
+      "agencies": []
     },
     "sourceEvidence": {
       "url": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
       "finalUrl": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
-      "retrievedAt": "2026-11-20T19:30:22.940Z",
+      "retrievedAt": "2027-01-02T11:56:39.710Z",
       "contentType": "text/html",
       "contentHash": "df31df0ca7f0e5dbfa3e3147acb6985560e64c860965227c3a5dda394df1fde4",
+      "etag": "\"1798890963\"",
+      "lastModified": "Sat, 02 Jan 2027 11:56:03 GMT",
       "title": "Rapid review into Australian Government arrangements for an AI-driven cyber incident"
     },
     "proposedRecord": {
       "id": "pmc-rapid-review-ai-driven-cyber-incident-2026",
       "title": "Rapid review into Australian Government arrangements for an AI-driven cyber incident",
-      "description": "PM&C-led rapid review, announced with formal terms of reference on 24 September 2026, of whether Australia's legislative, governance and information-sharing arrangements are fit for purpose for cyber incidents involving AI.",
+      "description": "PM&C rapid review of arrangements for an AI-driven cyber incident. On 10 November 2026 the Prime Minister released its 18 recommendations. The Government says it accepts them and has commenced implementation. Announced with terms of reference on 24 September 2026.",
       "jurisdiction": "federal",
       "type": "policy",
-      "status": "proposed",
+      "status": "closed",
       "effectiveDate": "2026-09-24",
       "dates": [
         {
@@ -45123,24 +45029,37 @@
               "notes": "The review page states \"On 24 September 2026, the Prime Minister, the Hon Anthony Albanese MP, announced a rapid review\", and its resources list shows \"Terms of Reference – Rapid review into Australian Government arrangements for an AI-driven cyber incident Thursday 24 September 2026\"."
             }
           }
+        },
+        {
+          "type": "issued",
+          "date": "2026-11-10",
+          "precision": "day",
+          "source": {
+            "url": "https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/rapid-review-australian-government-arrangements-ai-driven-cyber-incident-recommendations",
+            "title": "Rapid Review into Australian Government arrangements for an AI-driven cyber incident recommendations",
+            "publisher": "Department of the Prime Minister and Cabinet",
+            "publishedAt": "2026-11-10",
+            "publishedAtPrecision": "day"
+          }
         }
       ],
       "agencies": [
         "Department of the Prime Minister and Cabinet",
         "National Cyber Security Coordinator",
+        "Office of AI",
         "Australian Signals Directorate",
         "Australian AI Safety Institute",
         "Services Australia"
       ],
       "sourceUrl": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
-      "content": "On 24 September 2026 the Prime Minister announced a Department of the Prime Minister and Cabinet (PM&C)-led rapid review of whether existing legislative, governance and information-sharing arrangements are fit for purpose to prepare for and respond to cyber incidents involving artificial intelligence. PM&C published formal terms of reference the same day (https://www.pmc.gov.au/resources/terms-reference-rapid-review-australian-government-arrangements-ai-driven-cyber-incident; release date Thursday 24 September 2026). The review page states that PM&C leads the review in collaboration with the National Cyber Security Coordinator, the Australian Signals Directorate, the Australian AI Safety Institute and Services Australia. Per the terms of reference, recommendations scope covers: reporting requirements relating to AI-driven cyber incidents, AI-identified cyber vulnerabilities and cyber-related AI safety incidents (including obligations, thresholds, pathways and systems); Commonwealth governance and information-sharing arrangements for managing incidents involving AI (including roles, responsibilities and escalation pathways); engagement and information-sharing obligations of AI firms (including notification requirements and cooperation arrangements during incidents); the adequacy of existing system and legislative, regulatory and enforcement frameworks in deterring AI-driven cyber incidents (including whether current offences, liabilities, penalties and enforcement mechanisms are sufficient and effective); and mechanisms to strengthen networks and systems of government departments and agencies against AI vulnerabilities. PM&C states the review will also inform Australia's AI Standards and international work on safety incident reporting. The Prime Minister's disclosure of the underlying OpenAI / Medicare statistics portal incident is recorded separately as timeline event tl-2026-09-24-pm-discloses-openai-medicare-portal-access. This record is the government rapid review with published terms of reference; it is not a completed instrument and it is not OpenAI's later company taskforce.",
-      "aiSummary": "PM&C-led rapid review announced 24 September 2026 with published terms of reference on whether legislative, governance and information-sharing arrangements are fit for AI-driven cyber incidents; recommendations to inform Australia's AI Standards.",
+      "content": "On 10 November 2026 the Prime Minister released the recommendations of the Rapid Review into Australian Government arrangements for an AI-driven cyber incident and said the Government accepts them and has commenced work to implement them (https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents). PM&C publishes the recommendations on its review resource (https://www.pmc.gov.au/resources/rapid-review-australian-government-arrangements-ai-driven-cyber-incident/rapid-review-australian-government-arrangements-ai-driven-cyber-incident-recommendations). The release says the review makes 18 recommendations, including mandatory AI company reporting of misaligned behaviour or cyber incidents; consideration of criminal-law reform for serious misconduct; greater engagement with international counterparts and frontier AI developers; and strengthening resilience and response to AI incidents, including information sharing and cyber security. The recommendations page lists all 18. No separate recommendations PDF was linked from the Prime Minister's release or the PM&C recommendations page on 10 November 2026; the resource page is the recommendations text. The review was announced on 24 September 2026, when PM&C published terms of reference (https://www.pmc.gov.au/resources/terms-reference-rapid-review-australian-government-arrangements-ai-driven-cyber-incident). The 10 November release says the review was undertaken by PM&C in collaboration with the National Cyber Security Coordinator, the Office of AI, the Australian Signals Directorate, the Australian AI Safety Institute and Services Australia. The review page still describes the review as examining whether legislative, governance and information-sharing arrangements are fit for purpose, and its Recommendations section is dated 10 November 2026. This record is the completed rapid review and its published recommendations. It is not an enacted law. The same day's separate announcement that the Government will legislate mandatory safety and security protections for frontier AI companies is recorded as australian-ai-standards-frontier-safety-obligations-2026. The Prime Minister's disclosure of the underlying OpenAI / Medicare statistics portal incident remains timeline event tl-2026-09-24-pm-discloses-openai-medicare-portal-access.",
+      "aiSummary": "Recommendations of the PM&C rapid review into an AI-driven cyber incident were released on 10 November 2026 (18 recommendations). The Government accepts them and has commenced implementation.",
       "tags": [
         "rapid review",
         "PM&C",
         "cyber security",
         "AI incident reporting",
-        "terms of reference",
+        "recommendations",
         "OpenAI",
         "Medicare portal"
       ],
@@ -45152,7 +45071,7 @@
         "agentic-ai"
       ],
       "createdAt": "2026-10-20T05:20:00.000Z",
-      "updatedAt": "2026-11-20T19:30:22.940Z"
+      "updatedAt": "2026-11-10T05:20:00.000Z"
     },
     "linkedDevelopment": {
       "id": "dev-rapid-review-into-australian-government-arrangem-1hss5x2",
@@ -45184,7 +45103,7 @@
       "status": "detected"
     },
     "sourceVersionSequence": 3,
-    "updatedAt": "2026-11-20T19:30:22.940Z"
+    "updatedAt": "2027-01-02T11:56:39.734Z"
   },
   {
     "id": "source-review-dev-data-centre-safeguards-bill-2026-54-of-2026-1ev3lxd",
