@@ -30,6 +30,9 @@
     "wrangler": "^4.152.0"
   },
   "overrides": {
-    "terser": "^5.51.4"
+    "terser": "^5.51.4",
+    "miniflare": {
+      "ws": "^8.23.4"
+    }
   }
 }
