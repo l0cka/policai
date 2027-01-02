@@ -1,5 +1,12 @@
 [
   {
+    "id": "mcp-audit-ae86c286-f19f-4b8c-a23a-56813c42ad49",
+    "createdAt": "2027-01-02T12:28:43.747Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_review_batch",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-74b052c7-b5c8-42a5-b131-46416195c04f",
     "createdAt": "2027-01-02T12:24:59.708Z",
     "actor": "local-mcp-admin",
@@ -3660,14 +3667,5 @@
     "toolName": "stage_source_capture",
     "sourceUrl": "https://www.industry.gov.au/news/report-explores-risks-and-controls-artificial-intelligence-ai-agents",
     "status": "success"
-  },
-  {
-    "id": "mcp-audit-2db96903-2cda-4c5c-9871-a77d5afb3ded",
-    "createdAt": "2026-08-11T23:16:09.409Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.industry.gov.au/news/report-explores-risks-and-controls-artificial-intelligence-ai-agents",
-    "status": "error",
-    "errorSummary": "Browser capture contains unsupported stable metadata"
   }
 ]

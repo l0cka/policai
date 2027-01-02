@@ -446,6 +446,25 @@
           "proposalHash": "2d0b0b5e0acefbe400a9a0fb17be407cebfe55ce4d7c6065b7a59a79e2b7d800"
         }
       ]
+    },
+    {
+      "id": "2027-01-02-4",
+      "proposedAt": "2027-01-02T12:28:43.732Z",
+      "proposedBy": "Claude (agent)",
+      "entries": [
+        {
+          "id": "source-review-inky-2026-11-10-rapid-review-recommendations-timeline",
+          "proposalHash": "5b66a47e598726f748578743b82595fdb614dc10683daa470c305d5c26213078"
+        },
+        {
+          "id": "source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa",
+          "proposalHash": "57ca41936066b1bad2026328daf5c372260fd83dc8569db13b79877403eb45fe"
+        },
+        {
+          "id": "source-review-dev-afp-launches-its-artificial-intelligence-strateg-1943dmd",
+          "proposalHash": "cc135047d1928b305cb725457bfcaf7457d4314827705518a34de968b0f3d3aa"
+        }
+      ]
     }
   ]
 }
