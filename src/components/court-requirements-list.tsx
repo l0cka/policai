@@ -22,7 +22,7 @@ export function CourtRequirementsList({ title, requirements }: {
       <div className="mt-1.5 divide-y divide-[var(--rule-hair)] rounded-md border border-[var(--rule-hair)] bg-background">
         {requirements.map((requirement) => (
           <article key={requirement.id} className="px-3 py-2.5">
-            <p className="text-[0.8125rem] leading-5 text-foreground">
+            <p className="text-compact leading-5 text-foreground">
               <span className="mr-2 inline-flex h-5 items-center rounded-full border border-primary/25 bg-primary/10 px-2 text-xs font-medium text-primary">
                 {MODALITY_LABELS[requirement.modality]}
               </span>
@@ -33,7 +33,7 @@ export function CourtRequirementsList({ title, requirements }: {
               <p key={condition} className="mt-1 text-xs text-muted-foreground">Condition: {condition}</p>
             ))}
             {requirement.exceptions.map((exception) => (
-              <p key={exception} className="mt-1.5 text-[0.8125rem] font-medium leading-5 text-foreground">Exception: {exception}</p>
+              <p key={exception} className="mt-1.5 text-compact font-medium leading-5 text-foreground">Exception: {exception}</p>
             ))}
             <blockquote className="mt-2 border-l-2 border-border pl-3 text-xs leading-5 text-muted-foreground">
               “{requirement.source.quote}”

@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CollectionMeta } from '@/types';
@@ -205,14 +205,14 @@ describe('source status link', () => {
     );
   });
 
-  it('caps the phone label width, so the longest label wraps instead of widening the header', () => {
+  it('leaves the longest label uncapped, because the menu button no longer shares the top bar', () => {
     const failed = metaFixture({
       collector: { ...metaFixture().collector, health: 'failed', dueSourceCount: 34, successfulSourceCount: 0 },
     });
     const label = statusLink(renderStrip(failed))?.querySelector('span:not([aria-hidden])');
     expect(label?.textContent).toBe('34 of 34 sources unreachable');
-    expect(label?.className).toContain('max-sm:max-w-[7.5rem]');
-    expect(Math.max(...(label?.textContent ?? '').split(' ').map((word) => word.length))).toBeLessThanOrEqual(11);
+    expect(label?.className).not.toContain('max-w');
+    expect(screen.getByRole('button', { name: 'Open menu' }).closest('header')).toBeNull();
   });
 
   it('warns about an old healthy run, visibly on phones', () => {

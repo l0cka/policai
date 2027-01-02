@@ -34,7 +34,7 @@ export function CourtAnswersPanel({
       <h2 id="court-answers" className="section-title">
         What it asks of you
       </h2>
-      <p className="mt-1.5 max-w-[72ch] text-[0.8125rem] leading-5 text-muted-foreground">
+      <p className="mt-1.5 max-w-[72ch] text-compact leading-5 text-muted-foreground">
         Policai’s short answers, not the court’s words. Open one to read the wording it rests on.
         General information, not legal advice.
       </p>
@@ -56,7 +56,7 @@ export function CourtAnswersPanel({
             <details key={id} className="group">
               <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 hover:bg-[var(--row-hover)] [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[0.8125rem] leading-5 text-muted-foreground">
+                  <span className="block text-compact leading-5 text-muted-foreground">
                     {question.label}
                   </span>{' '}
                   <span className="mt-0.5 flex items-baseline gap-2 text-[0.9375rem] font-semibold leading-6 text-foreground">
@@ -71,7 +71,7 @@ export function CourtAnswersPanel({
               </summary>
               <div className="space-y-3 px-4 pb-4 pt-1">
                 {answer.gap ? (
-                  <p className="text-[0.8125rem] leading-5 text-muted-foreground">
+                  <p className="text-compact leading-5 text-muted-foreground">
                     {COURT_ANSWER_GAP_TEXT[answer.gap]}
                   </p>
                 ) : (
@@ -94,7 +94,7 @@ export function CourtAnswersPanel({
         })}
       </div>
       {record.seeAlso.length > 0 ? (
-        <ul className="mt-3 space-y-1 text-[0.8125rem] leading-5">
+        <ul className="mt-3 space-y-1 text-compact leading-5">
           {record.seeAlso.map((item) => (
             <li key={item.policyId}>
               {item.note}:{' '}

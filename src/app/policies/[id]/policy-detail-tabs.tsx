@@ -438,7 +438,7 @@ export function PolicyDetailTabs({
       {(policy.status === 'superseded' || policy.status === 'closed') ? (
         <div
           role="status"
-          className="border-b border-border bg-[var(--status-proposed-bg)] px-4 py-2.5 text-[13px] text-[var(--status-proposed)] sm:px-5"
+          className="border-b border-border bg-[var(--status-proposed-bg)] px-4 py-2.5 text-compact text-[var(--status-proposed)] sm:px-5"
         >
           {policy.status === 'superseded' ? (
             supersededByPolicy ? (
@@ -494,7 +494,7 @@ export function PolicyDetailTabs({
                 href={policy.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90 pointer-coarse:min-h-11"
+                className="inline-flex min-h-9 items-center gap-2 rounded-md bg-primary px-3 text-compact font-medium text-primary-foreground transition-opacity hover:opacity-90 pointer-coarse:min-h-11"
               >
                 <ExternalLink className="h-4 w-4" />
                 View official source
@@ -506,7 +506,7 @@ export function PolicyDetailTabs({
                 href={auditPackHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] hover:text-primary pointer-coarse:min-h-11"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-compact font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] hover:text-primary pointer-coarse:min-h-11"
               >
                 Track in Policai Audit
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -521,7 +521,7 @@ export function PolicyDetailTabs({
                 event.currentTarget.querySelector('summary')?.focus();
               }}
             >
-              <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-md border border-border bg-background px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-md border border-border bg-background px-3 text-compact font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:min-h-11 [&::-webkit-details-marker]:hidden">
                 More
                 <ChevronDown className="h-4 w-4" aria-hidden="true" />
               </summary>
@@ -599,7 +599,7 @@ export function PolicyDetailTabs({
               }
               renderCount={(item) =>
                 item.id === 'clauses' && resolvedChunkBundle && resolvedChunkBundle.chunkCount > 0 ? (
-                  <span className="ml-1.5 rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular">
+                  <span className="ml-1.5 rounded bg-muted px-1.5 py-0.5 text-micro font-medium text-muted-foreground tabular">
                     {resolvedChunkBundle.chunkCount}
                   </span>
                 ) : null
@@ -786,11 +786,11 @@ export function PolicyDetailTabs({
                               onClick={() => setHighlightedAnchor(chunk.anchorSlug)}
                               className="inline-flex min-h-8 items-center gap-2 text-xs text-foreground hover:text-primary hover:underline"
                             >
-                              <span className="font-mono text-[11px] text-muted-foreground tabular">
+                              <span className="font-mono text-micro text-muted-foreground tabular">
                                 {String(chunk.sequence).padStart(2, '0')}
                               </span>
                               <span className="truncate font-medium">{chunk.locator}</span>
-                              <span className="shrink-0 text-[11px] text-muted-foreground">
+                              <span className="shrink-0 text-micro text-muted-foreground">
                                 ({getClauseKindLabel(chunk.clauseKind)})
                               </span>
                             </a>
@@ -824,17 +824,17 @@ export function PolicyDetailTabs({
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2 text-xs">
-                              <span className="font-mono text-[11px] text-muted-foreground tabular">
+                              <span className="font-mono text-micro text-muted-foreground tabular">
                                 {String(chunk.sequence).padStart(2, '0')}
                               </span>
                               <h3 className="font-semibold text-foreground">{chunk.locator}</h3>
-                              <span className="rounded border border-border bg-muted/40 px-1.5 py-0.5 text-[11px] font-medium text-foreground">
+                              <span className="rounded border border-border bg-muted/40 px-1.5 py-0.5 text-micro font-medium text-foreground">
                                 {getClauseKindLabel(chunk.clauseKind)}
                               </span>
                             </div>
                             <div className="flex items-center gap-2">
                               <span
-                                className="font-mono text-[11px] text-muted-foreground"
+                                className="font-mono text-micro text-muted-foreground"
                                 title={`Chunk SHA-256: ${chunk.chunkHash}`}
                               >
                                 sha256:{chunk.chunkHash.slice(0, 10)}

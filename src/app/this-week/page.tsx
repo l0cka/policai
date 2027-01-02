@@ -161,7 +161,7 @@ function SectionHead({
 }) {
   return (
     <div className="flex min-h-9 flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[var(--rule-hair)] bg-muted/40 px-4 py-2 sm:px-5">
-      <h2 className="flex items-baseline gap-2 text-[0.8125rem] font-medium text-foreground">
+      <h2 className="flex items-baseline gap-2 text-compact font-medium text-foreground">
         {title}{' '}
         <span className="font-normal tabular-nums text-muted-foreground">{count}</span>
       </h2>
@@ -180,7 +180,7 @@ function SubGroupHead({ title, count }: { title: string; count: number }) {
 }
 
 const JUMP =
-  'inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-[0.8125rem] font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11';
+  'inline-flex h-8 items-center rounded-md border border-border bg-card px-2.5 text-compact font-medium text-foreground transition-colors hover:bg-[var(--row-hover)] pointer-coarse:h-11';
 
 export default async function ThisWeekPage() {
   const [policies, allDevelopments, articles, meta] = await Promise.all([
@@ -250,7 +250,7 @@ export default async function ThisWeekPage() {
         }
         description="Published analysis, confirmed developments and parliamentary stages from the latest collected week, plus upcoming dates in the register."
         actions={
-          <nav aria-label="On this page" className="flex flex-wrap items-center gap-1.5">
+          <nav aria-label="On this page" className="phone-scroller flex min-w-0 flex-wrap items-center gap-1.5 max-md:basis-[calc(100%+2rem)]">
             <a href="#activity" className={JUMP}>
               {activity.length} this week
             </a>
@@ -268,9 +268,9 @@ export default async function ThisWeekPage() {
         {stale && window ? (
           <p
             role="status"
-            className="flex flex-wrap items-center gap-x-1 border-t border-[var(--rule-hair)] bg-[var(--status-proposed-bg)] px-4 py-2 text-[0.8125rem] leading-5 text-foreground sm:px-5"
+            className="flex flex-wrap items-center gap-x-1 border-t border-[var(--rule-hair)] bg-[var(--status-proposed-bg)] px-4 py-2 text-compact leading-5 text-foreground sm:px-5"
           >
-            <span aria-hidden="true" className="mr-1 h-2 w-2 rounded-full bg-[var(--caution)]" />
+            <span aria-hidden="true" className="mr-1 h-2 w-2 rounded-full max-md:hidden bg-[var(--caution)]" />
             The latest {meta.lastUsableAt ? 'usable collection' : 'collection'} is from{' '}
             {dateLabel(window.end)}. This is a historical snapshot, not current weekly coverage.{' '}
             <Link
@@ -300,7 +300,7 @@ export default async function ThisWeekPage() {
         ) : (
           <div>
             <div className="border-b border-[var(--rule-hair)] px-4 py-4 sm:px-5">
-              <p className="text-[0.8125rem] font-medium text-foreground">
+              <p className="text-compact font-medium text-foreground">
                 {window
                   ? 'No confirmed activity in this window'
                   : 'Weekly coverage unavailable'}
@@ -329,7 +329,7 @@ export default async function ThisWeekPage() {
             ) : null}
           </div>
         )}
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--rule-hair)] px-4 py-3 text-xs text-muted-foreground sm:px-5">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--rule-hair)] px-4 py-3 text-xs text-muted-foreground max-md:gap-y-3 max-md:py-4 sm:px-5">
           <Link
             href="/developments"
             className="text-primary underline underline-offset-4 hover:no-underline"
@@ -398,7 +398,7 @@ export default async function ThisWeekPage() {
           </div>
         ) : (
           <div className="border-b border-[var(--rule-hair)] px-4 py-10 text-center sm:px-5">
-            <p className="text-[0.8125rem] font-medium text-foreground">
+            <p className="text-compact font-medium text-foreground">
               No upcoming dates in the register
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -415,7 +415,7 @@ export default async function ThisWeekPage() {
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 max-w-[72ch]">
-            <p className="text-[0.8125rem] font-medium text-foreground">
+            <p className="text-compact font-medium text-foreground">
               Looking for access to justice and legal aid updates this week?
             </p>
             <p className="mt-0.5 text-xs leading-5 text-muted-foreground">

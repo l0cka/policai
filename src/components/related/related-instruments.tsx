@@ -18,7 +18,7 @@ function RelatedItem({ item }: { item: RelatedInstrument }) {
         {getJurisdictionName(item.jurisdiction)} · {getPolicyTypeName(item.type)}
       </p>
       {item.sharedThemes.length > 0 ? (
-        <p className="mt-1 font-sans text-[0.8125rem] leading-5 text-muted-foreground">
+        <p className="mt-1 font-sans text-compact leading-5 text-muted-foreground">
           Shares: {item.sharedThemes.join(', ')}
         </p>
       ) : null}

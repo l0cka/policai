@@ -39,6 +39,17 @@ export function StatusDot({ status, dates = [] }: { status: Policy['status']; da
   );
 }
 
+/** Names the status in words where it is not plainly active, for rows with no status key. */
+export function StatusException({ status, dates = [] }: { status: Policy['status']; dates?: Policy['dates'] }) {
+  const pending = status === 'proposed' || isNotYetEffective(status, dates);
+  if (status === 'active' && !pending) return null;
+  return (
+    <span aria-hidden="true" className={cn('font-medium', pending ? 'text-[var(--status-proposed)]' : 'text-foreground')}>
+      {isNotYetEffective(status, dates) ? 'Not yet in effect' : getPolicyStatusName(status)}
+    </span>
+  );
+}
+
 export function StatusPill({ status, dates = [] }: { status: Policy['status']; dates?: Policy['dates'] }) {
   const notYetEffective = isNotYetEffective(status, dates);
   const tone =

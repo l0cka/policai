@@ -63,7 +63,7 @@ export function Timeline({
     return (
       <div className="border-b border-[var(--rule-hair)] px-4 py-12 text-center sm:px-5">
         <p className="text-sm font-medium">No matching events</p>
-        <p className="mt-1 text-[0.8125rem] text-muted-foreground">Try a broader search or jurisdiction.</p>
+        <p className="mt-1 text-compact text-muted-foreground">Try a broader search or jurisdiction.</p>
         {relaxations.length > 0 && onRelax ? (
           <div
             role="group"
@@ -93,7 +93,7 @@ export function Timeline({
     <div>
       {years.map((year) => (
         <section key={year}>
-          <h2 className="flex h-9 items-center gap-2 border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-[0.8125rem] font-medium text-foreground sm:px-5">
+          <h2 className="flex h-9 items-center gap-2 border-b border-[var(--rule-hair)] bg-muted/40 px-4 text-compact font-medium text-foreground sm:px-5">
             {year}
             <span className="font-normal tabular-nums text-muted-foreground">{eventsByYear.get(year)!.length}</span>
           </h2>

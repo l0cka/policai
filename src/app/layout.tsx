@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
@@ -50,6 +50,14 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+// The phone bar sits on the bottom edge, so the page has to reach under the
+// home indicator for `env(safe-area-inset-bottom)` to report it.
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default async function RootLayout({

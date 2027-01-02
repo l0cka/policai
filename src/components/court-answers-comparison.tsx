@@ -87,7 +87,7 @@ function ComparisonRow({ row, question, details, onOpen }: {
         if (event.currentTarget.open) onOpen();
       }}
     >
-      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1rem] items-center gap-x-4 gap-y-0.5 px-4 py-2.5 text-[0.8125rem] leading-5 hover:bg-[var(--row-hover)] sm:px-5 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,17rem)_1rem] [&::-webkit-details-marker]:hidden">
+      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_1rem] items-center gap-x-4 gap-y-0.5 px-4 py-2.5 text-compact leading-5 hover:bg-[var(--row-hover)] sm:px-5 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,17rem)_1rem] [&::-webkit-details-marker]:hidden">
         <span className="font-medium text-foreground">{row.court}</span>{' '}
         <span className="col-start-1 text-foreground lg:col-start-2">{answer}</span>{' '}
         <span className="col-start-1 text-xs text-muted-foreground lg:col-start-3 lg:text-right">
@@ -98,7 +98,7 @@ function ComparisonRow({ row, question, details, onOpen }: {
           className="col-start-2 row-span-3 row-start-1 h-4 w-4 text-muted-foreground transition-transform duration-[var(--dur-fast)] group-open:rotate-180 lg:col-start-4 lg:row-span-1"
         />
       </summary>
-      <div className="max-w-[80ch] space-y-3 px-4 pb-4 pt-1 text-[0.8125rem] leading-5 sm:px-5">
+      <div className="max-w-[80ch] space-y-3 px-4 pb-4 pt-1 text-compact leading-5 sm:px-5">
         <Wording row={row} question={question} details={details} />
         <Link href={`/policies/${row.policyId}#answers`} className={`inline-block text-xs ${LINK}`}>
           All four answers for this court
@@ -130,7 +130,7 @@ function CourtPicker({ rows }: { rows: CourtComparisonRow[] }) {
       {picked ? (
         <Link
           href={`/policies/${picked}#answers`}
-          className="inline-flex h-8 items-center rounded-md bg-primary px-3 text-[0.8125rem] font-medium text-primary-foreground hover:opacity-90 pointer-coarse:h-11"
+          className="inline-flex h-8 items-center rounded-md bg-primary px-3 text-compact font-medium text-primary-foreground hover:opacity-90 pointer-coarse:h-11"
         >
           See its answers
         </Link>
@@ -153,7 +153,7 @@ export function CourtAnswersComparison({ rows }: { rows: CourtComparisonRow[] })
         <h2 id="compare-courts" className="text-[0.9375rem] font-semibold leading-6">
           Compare what each court asks
         </h2>
-        <p className="mt-0.5 max-w-[90ch] text-[0.8125rem] leading-5 text-muted-foreground">
+        <p className="mt-0.5 max-w-[90ch] text-compact leading-5 text-muted-foreground">
           Policai’s short answers for {rows.length} courts and tribunals. Open one to read the
           court’s own words. General information, not legal advice.
         </p>
@@ -168,7 +168,7 @@ export function CourtAnswersComparison({ rows }: { rows: CourtComparisonRow[] })
         className="grid grid-cols-2 gap-2 px-4 pb-3 sm:px-5 xl:grid-cols-4"
         itemClassName={(selected) =>
           cn(
-            'min-h-11 rounded-md border px-3 py-2 text-left text-[0.8125rem] font-medium leading-5 transition-colors duration-[var(--dur-fast)]',
+            'min-h-11 rounded-md border px-3 py-2 text-left text-compact font-medium leading-5 transition-colors duration-[var(--dur-fast)]',
             selected
               ? 'border-[var(--selected-border)] bg-[var(--selected-bg)] text-[var(--selected-fg)]'
               : 'border-border bg-card text-foreground hover:bg-[var(--row-hover)]',
@@ -188,7 +188,7 @@ export function CourtAnswersComparison({ rows }: { rows: CourtComparisonRow[] })
             if (matching.length === 0) return null;
             return (
               <section key={group}>
-                <h3 className="flex h-9 items-center gap-2 border-y border-[var(--rule-hair)] bg-muted/40 px-4 text-[0.8125rem] font-medium text-foreground sm:px-5">
+                <h3 className="flex h-9 items-center gap-2 border-y border-[var(--rule-hair)] bg-muted/40 px-4 text-compact font-medium text-foreground sm:px-5">
                   <CourtAnswerDot tone={tone} />
                   {label}{' '}
                   <span className="font-normal tabular-nums text-muted-foreground">

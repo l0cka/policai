@@ -20,6 +20,18 @@
   }
 }
 
+/*
+ * Interface text that has to grow on a phone. A 13px row title reads well on a
+ * desktop table and poorly at arm's length, so below 768px these sizes, and
+ * Tailwind's own text-xs and text-sm, step up (see the phone scale below).
+ */
+@theme {
+  --text-micro: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-compact: 0.8125rem;
+  --text-sm: 0.875rem;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -77,6 +89,26 @@
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
+/* Phone type scale. 768px is Tailwind's `md`, where the dense rows begin. */
+@media (width < 48rem) {
+  :root {
+    --text-micro: 0.75rem;
+    --text-xs: 0.8125rem;
+    --text-compact: 0.9375rem;
+    --text-sm: 0.9375rem;
+  }
+}
+
+/* The phone bar (`PhoneBar`): its height plus the home indicator's inset. */
+:root {
+  --phone-bar: 0px;
+}
+@media (width < 64rem) {
+  :root {
+    --phone-bar: calc(3.5rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* The toggle wins over the system preference by pinning `color-scheme`. */
 :root[data-theme='light'] {
   color-scheme: light;
@@ -93,7 +125,7 @@
   html {
     --scroll-clear-top: 6.5rem;
     scroll-padding-top: var(--scroll-clear-top);
-    scroll-padding-bottom: 5.5rem;
+    scroll-padding-bottom: calc(var(--phone-bar) + 5.5rem);
   }
   @media (min-width: 40rem) {
     html {
@@ -108,6 +140,8 @@
   body {
     @apply bg-background text-foreground font-sans;
     font-feature-settings: 'cv11', 'ss03';
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    padding-bottom: var(--phone-bar);
   }
   h1, h2, h3 {
     text-wrap: balance;
@@ -831,6 +865,29 @@
     letter-spacing: -0.005em;
   }
 
+  @media (width < 48rem) {
+    .record-title {
+      font-size: 1rem;
+      line-height: 1.35;
+      text-wrap: pretty;
+    }
+  }
+
+  /* One swipeable row on a phone, bleeding to both screen edges. */
+  .phone-scroller {
+    @media (width < 48rem) {
+      flex-wrap: nowrap;
+      margin-inline: calc(-1 * var(--space-4));
+      padding-inline: var(--space-4);
+      padding-block: var(--space-1);
+      overflow-x: auto;
+      scrollbar-width: none;
+      & > * {
+        flex-shrink: 0;
+      }
+    }
+  }
+
   /* Hide scrollbars on horizontal tab strips without disabling scroll */
   .no-scrollbar {
     scrollbar-width: none;
@@ -924,6 +981,17 @@
   animation: dropdown-in var(--dur-fast) var(--ease-out-quint) both;
 }
 
+.sheet-in {
+  animation: sheet-in var(--dur-base) var(--ease-out-quint) both;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
 .clause-arrival-flash {
   animation: clause-arrival-flash 1.6s var(--ease-out-quint);
 }
@@ -937,9 +1005,26 @@
 @media (prefers-reduced-motion: reduce) {
   .clause-arrival-flash,
   .pulse-live::after,
+  .sheet-in,
   .dropdown-in {
     animation: none;
   }
+}
+
+/*
+ * iOS Safari zooms the page when a field under 16px takes focus. Unlayered, so
+ * it beats the size utilities on the field itself.
+ */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+}
+
+html:has(dialog.bottom-sheet[open]) {
+  overflow: hidden;
 }
 
 .container {

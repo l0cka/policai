@@ -26,7 +26,7 @@ export function CourtAnswerWording({ requirements }: { requirements: ShownCourtR
       {requirements.map((requirement) => (
         <blockquote
           key={requirement.id}
-          className="border-l-2 border-border pl-3 text-[0.8125rem] leading-6 text-foreground"
+          className="border-l-2 border-border pl-3 text-compact leading-6 text-foreground"
         >
           “{readableQuote(requirement.source.quote)}”
           <cite className="mt-1 block text-xs not-italic leading-5 text-muted-foreground">

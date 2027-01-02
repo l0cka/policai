@@ -13,6 +13,7 @@ const RADIUS_UTILITIES = 'rounded(?:-(?:[trblse]|tl|tr|bl|br|ss|se|es|ee))?';
 const THEME_UTILITIES: Record<string, string> = {
   '--color-': COLOUR_UTILITIES,
   '--radius-': RADIUS_UTILITIES,
+  '--text-': 'text',
 };
 
 const PLUGIN_CONSUMERS = [{ prefix: '--tw-prose-', className: 'prose' }];
@@ -131,6 +132,11 @@ describe('unused custom property detection', () => {
     const css = '@theme inline { --color-ledger: var(--ledger); --color-margin: var(--margin); --radius-nib: 6px; --radius-quill: 12px; } :root { --ledger: white; --margin: grey; }';
     const source = '<div className="hover:bg-ledger/80 rounded-t-nib" />';
     expect(unreferenced([app(css, source)], '')).toEqual(['--color-margin', '--margin', '--radius-quill']);
+  });
+
+  it('counts a theme text size through its text class', () => {
+    const css = '@theme { --text-nib: 1rem; --text-quill: 2rem; }';
+    expect(unreferenced([app(css, '<p className="sm:text-nib" />')], '')).toEqual(['--text-quill']);
   });
 
   it('counts names a script builds from a template or reads by name', () => {

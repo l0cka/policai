@@ -23,14 +23,14 @@ export function AnalysisTypeNav({
     })),
   ];
   return (
-    <nav aria-label="Filter by format" className="flex flex-wrap gap-1.5 border-b border-[var(--rule-hair)] px-4 py-2 sm:px-5">
+    <nav aria-label="Filter by format" className="flex gap-1.5 overflow-x-auto no-scrollbar border-b border-[var(--rule-hair)] px-4 py-2 *:shrink-0 sm:px-5 md:flex-wrap">
       {filters.map((filter) => (
         <Link
           key={filter.href}
           href={filter.href}
           aria-current={filter.type === active ? 'page' : undefined}
           className={cn(
-            'inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[0.8125rem] font-medium transition-colors duration-[var(--dur-fast)] pointer-coarse:h-11',
+            'inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-compact font-medium transition-colors duration-[var(--dur-fast)] pointer-coarse:h-11',
             filter.type === active
               ? 'border-primary/40 bg-secondary text-primary'
               : 'border-border bg-card text-muted-foreground hover:bg-[var(--row-hover)] hover:text-foreground',
@@ -38,7 +38,7 @@ export function AnalysisTypeNav({
         >
           {filter.label}
           {filter.type !== undefined && typeCounts?.[filter.type] ? (
-            <span aria-hidden="true" className="text-xs tabular-nums opacity-70">
+            <span aria-hidden="true" className="text-xs tabular-nums">
               {typeCounts[filter.type]}
             </span>
           ) : null}
@@ -69,7 +69,7 @@ export function AnalysisTypeFilter({
         <style>{`[data-article-type]:not([data-article-type="${type}"]){display:none}`}</style>
       ) : null}
       {type && !typeCounts[type] ? (
-        <p className="border-b border-[var(--rule-hair)] px-4 py-10 text-center text-[0.8125rem] font-medium sm:px-5">
+        <p className="border-b border-[var(--rule-hair)] px-4 py-10 text-center text-compact font-medium sm:px-5">
           No published {ARTICLE_TYPE_NAMES[type].toLowerCase()} yet
         </p>
       ) : null}

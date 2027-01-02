@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useId, useSyncExternalStore, type FocusEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Landmark, LibraryBig, Menu, Newspaper, X, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PolicaiLogo } from '@/components/layout/PolicaiLogo';
 import { SiteSwitcher } from '@/components/layout/SiteSwitcher';
@@ -15,14 +15,14 @@ import {
   isCollectionStale,
   type CollectionStrip,
 } from '@/lib/collection-strip';
-import { METHODOLOGY_LINK, NAV_GROUPS, SOURCE_STATUS_HREF, linkCurrent, type NavGroup } from '@/lib/site-nav';
+import { METHODOLOGY_LINK, NAV_GROUPS, SOURCE_STATUS_HREF, groupForPage, linkCurrent, type NavGroup } from '@/lib/site-nav';
 
 type HeaderProps = CollectionStrip & { recordCount?: number };
 
 const navItemClass = (current: boolean, sub = false) =>
   cn(
-    'flex min-h-[34px] items-center justify-between gap-2 rounded-md px-2.5 text-[13px] transition-colors duration-[var(--dur-fast)] pointer-coarse:min-h-11',
-    sub ? 'pl-[22px] font-normal' : 'font-medium',
+    'flex min-h-[34px] items-center justify-between gap-2 rounded-md px-2.5 text-compact transition-colors duration-[var(--dur-fast)] pointer-coarse:min-h-11',
+    sub ? 'font-normal lg:pl-[22px]' : 'font-medium',
     current
       ? 'bg-foreground/[0.07] text-foreground'
       : 'text-foreground/75 hover:bg-foreground/[0.04] hover:text-foreground',
@@ -64,14 +64,12 @@ function SourceStatusBarLink({ status, stale }: { status: CollectionStrip; stale
       title={title}
       aria-label={ariaLabel}
       className={cn(
-        'inline-flex min-h-11 items-center gap-2 text-xs font-medium transition-opacity hover:opacity-75 max-sm:min-w-11 max-sm:justify-center',
+        'inline-flex min-h-11 items-center gap-2 text-xs font-medium transition-opacity hover:opacity-75 max-sm:min-w-11 max-sm:justify-end',
         toneText[tone],
       )}
     >
       <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-current" />
-      <span className={tone === 'caution' ? 'max-sm:max-w-[7.5rem] max-sm:leading-tight' : 'max-sm:sr-only'}>
-        {label}
-      </span>
+      <span className={tone === 'caution' ? undefined : 'max-sm:sr-only'}>{label}</span>
     </Link>
   );
 }
@@ -109,6 +107,39 @@ function SourceStatusItem({
   );
 }
 
+const BAR_ICONS: Record<string, LucideIcon> = {
+  Register: Landmark,
+  Updates: Newspaper,
+  Collections: LibraryBig,
+};
+
+const barItemClass = (current: boolean) =>
+  cn(
+    'flex h-14 flex-col items-center justify-center gap-1 text-xs font-medium transition-colors duration-[var(--dur-fast)]',
+    current ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+  );
+
+function PhoneBarLinks({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
+  const currentGroup = groupForPage(pathname);
+  return NAV_GROUPS.map((group) => {
+    const Icon = BAR_ICONS[group.label];
+    const { href } = group.links[0];
+    const current = group === currentGroup;
+    return (
+      <Link
+        key={group.label}
+        href={href}
+        onClick={onNavigate}
+        aria-current={current ? (pathname === href ? 'page' : 'true') : undefined}
+        className={barItemClass(current)}
+      >
+        <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={current ? 2.25 : 1.75} />
+        {group.label}
+      </Link>
+    );
+  });
+}
+
 function NavGroups({
   groups,
   pathname,
@@ -125,8 +156,8 @@ function NavGroups({
   return groups.map((group, index) => {
     const labelId = `${idPrefix}-${index}`;
     return (
-      <div key={group.label} role="group" aria-labelledby={labelId} className={cn('flex flex-col gap-px', index > 0 && 'mt-1.5')}>
-        <p id={labelId} className="flex h-[26px] items-center px-2.5 text-xs text-muted-foreground">
+      <div key={group.label} role="group" aria-labelledby={labelId} className={cn('grid grid-cols-2 gap-px lg:grid-cols-1', index > 0 && 'mt-1.5')}>
+        <p id={labelId} className="col-span-full flex h-[26px] items-center px-2.5 text-xs text-muted-foreground">
           {group.label}
         </p>
         {group.links.map((link) => {
@@ -222,33 +253,45 @@ export function Header({ recordCount, ...status }: HeaderProps) {
         data-site-header
         className="sticky top-0 z-50 w-full border-b border-border bg-chrome/95 text-foreground backdrop-blur-sm lg:hidden"
       >
-        <div className="flex h-14 items-center gap-4 px-4 sm:px-6">
+        <div className="flex h-12 items-center gap-4 px-4 sm:px-6">
           <Link href="/" aria-label="Policai home" className="shrink-0">
             <PolicaiLogo iconClassName="h-5 w-5" textClassName="text-[1.0625rem] font-semibold tracking-[-0.02em]" />
           </Link>
-          <div className="ml-auto flex h-full items-center gap-2">
+          <div className="ml-auto">
             <SourceStatusBarLink status={status} stale={stale} />
-            <button
-              type="button"
-              className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-foreground transition-colors hover:bg-foreground/[0.06]"
-              aria-expanded={mobileOpen}
-              ref={mobileButtonRef}
-              aria-controls={mobileOpen ? 'mobile-navigation' : undefined}
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              onClick={() => setMobileOpen((open) => !open)}
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
           </div>
         </div>
+      </header>
 
+      {mobileOpen ? (
+        <div aria-hidden="true" onClick={closeMobile} className="fixed inset-0 z-50 bg-black/40 lg:hidden" />
+      ) : null}
+      <div
+        data-print-hidden
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-chrome pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:hidden"
+      >
+        <nav aria-label="Sections" className="mx-auto grid max-w-xl grid-cols-4">
+          <PhoneBarLinks pathname={pathname} onNavigate={closeMobile} />
+          <button
+            type="button"
+            className={barItemClass(mobileOpen)}
+            aria-expanded={mobileOpen}
+            ref={mobileButtonRef}
+            aria-controls={mobileOpen ? 'mobile-navigation' : undefined}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            {mobileOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />}
+            {mobileOpen ? 'Close' : 'Menu'}
+          </button>
+        </nav>
         {mobileOpen && (
           <div
             id="mobile-navigation"
             onBlur={closeOnFocusLeave}
-            className="dropdown-in absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-border bg-popover p-2 shadow-[var(--shadow-lift)]"
+            className="sheet-in absolute inset-x-0 bottom-full max-h-[calc(100dvh-var(--phone-bar)-1rem)] overflow-y-auto overscroll-contain rounded-t-xl border-t border-border bg-popover p-3 shadow-[var(--shadow-lift)]"
           >
-            <SiteSwitcher className="mx-0.5 mb-2 mt-1" />
+            <SiteSwitcher className="mb-1" showDescription={false} />
             <nav aria-label="Mobile" className="flex flex-col gap-px">
               <NavGroups
                 groups={NAV_GROUPS}
@@ -257,17 +300,17 @@ export function Header({ recordCount, ...status }: HeaderProps) {
                 idPrefix={`${groupId}-menu`}
                 onNavigate={closeMobile}
               />
-              <div className="my-2 border-t border-border" />
-              {aboutLinks(closeMobile)}
-              <div className="my-2 border-t border-border" />
-              <div className="flex flex-col gap-1 px-2.5 pb-2">
+              <div className="my-1.5 border-t border-border" />
+              <div className="grid grid-cols-2 gap-px">{aboutLinks(closeMobile)}</div>
+              <div className="my-1.5 border-t border-border" />
+              <div className="flex items-center justify-between gap-3 px-2.5">
                 <span className="text-xs text-muted-foreground">{formatCollectedAt(collectedAt)}</span>
-                <ThemeToggle label="Colour theme, menu" className="mt-2 self-start" />
+                <ThemeToggle label="Colour theme, menu" className="shrink-0" />
               </div>
             </nav>
           </div>
         )}
-      </header>
+      </div>
     </>
   );
 }
