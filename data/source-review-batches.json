@@ -415,6 +415,37 @@
           "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
         }
       ]
+    },
+    {
+      "id": "2027-01-02-3",
+      "proposedAt": "2027-01-02T12:24:59.707Z",
+      "proposedBy": "Claude (agent)",
+      "entries": [
+        {
+          "id": "source-review-inky-2026-11-12-dewr-workplace-ai-guide-draft",
+          "proposalHash": "d1dcb1990a8e1683be1aeca6e9b1f21d1700ac60808d7a20c541995929504df1"
+        },
+        {
+          "id": "source-review-inky-2026-11-10-frontier-ai-safety-obligations",
+          "proposalHash": "fdfd6a62e803a8e247b304b7f5b1d0f744e328a04ba8a5df4a1d1a688601f977"
+        },
+        {
+          "id": "source-review-inky-2026-11-10-frontier-ai-protections-timeline",
+          "proposalHash": "0b43812d6d1ef08f7c7b3b72605d353ae1f15f3c74887e87a79a2aeb86b3b4da"
+        },
+        {
+          "id": "source-review-c278eb69-c2c9-4488-bce4-c3d926b08d53",
+          "proposalHash": "aca4eb710d3d809118d71eead6738cac1d237450a8d50dd7cf83c023fd459387"
+        },
+        {
+          "id": "source-review-dev-using-ai-in-recruitment-13vuhqb",
+          "proposalHash": "01faede326a5138656c999d8259b5382ff48c293cb6cd54f3e334821c5a86b3a"
+        },
+        {
+          "id": "source-review-wa-statement-expectations-data-centres-2026",
+          "proposalHash": "2d0b0b5e0acefbe400a9a0fb17be407cebfe55ce4d7c6065b7a59a79e2b7d800"
+        }
+      ]
     }
   ]
 }

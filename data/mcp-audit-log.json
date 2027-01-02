@@ -1,5 +1,12 @@
 [
   {
+    "id": "mcp-audit-74b052c7-b5c8-42a5-b131-46416195c04f",
+    "createdAt": "2027-01-02T12:24:59.708Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_review_batch",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-b347b14f-da56-4a3a-ba1c-0b9f8e5ee7d6",
     "createdAt": "2027-01-02T12:23:10.039Z",
     "actor": "local-mcp-admin",
@@ -3662,13 +3669,5 @@
     "sourceUrl": "https://www.industry.gov.au/news/report-explores-risks-and-controls-artificial-intelligence-ai-agents",
     "status": "error",
     "errorSummary": "Browser capture contains unsupported stable metadata"
-  },
-  {
-    "id": "mcp-audit-4ca59a80-3a1b-40f8-8270-1497432d48ac",
-    "createdAt": "2026-08-11T23:14:22.961Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_url",
-    "sourceUrl": "https://www.nsw.gov.au/ministerial-releases/minns-government-examines-measures-to-halt-ais-impact-on-cognitive-development-of-a-generation-of-nsw-students",
-    "status": "success"
   }
 ]
