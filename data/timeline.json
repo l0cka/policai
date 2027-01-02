@@ -3510,5 +3510,33 @@
       },
       "notes": "Unverified timeline draft from the Policai Signal watch of 25 November 2026 (Inky Quill). The official report page (read 25 Nov 2026) lists 46 recommendations, additional comments from Ms Kate Chaney MP and a dissenting report from Senator David Pocock, and dates the report November 2026. The 24 November tabling date is from House Votes and Proceedings No 96 of 24 November 2026 (item 7) and same-day coverage; confirm it against the Votes and Proceedings before verifying. aph.gov.au refuses curl (403) but serves browser-style fetches. Not fingerprinted and not marked verified."
     }
+  },
+  {
+    "id": "tl-2026-12-10-privacy-act-adm-transparency-commences",
+    "date": "2026-12-10",
+    "datePrecision": "day",
+    "title": "Privacy Act transparency rule for automated decisions takes effect",
+    "description": "From 10 December 2026, entities regulated by the Privacy Act must include information in their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on individuals. The Privacy and Other Legislation Amendment Act 2024 added the obligation to Australian Privacy Principle 1. The OAIC announced the start of the rule and points to guidance it published in September 2026.",
+    "type": "policy_amended",
+    "jurisdiction": "federal",
+    "relatedPolicyId": "federal-privacy-and-other-legislation-amendment-act-2024",
+    "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+    "verification": {
+      "status": "verified",
+      "source": {
+        "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+        "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+        "retrievedAt": "2027-01-02T11:57:42.289Z",
+        "contentType": "text/html",
+        "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
+        "title": "New AI transparency rule gives Australians greater control over their data",
+        "publishedAt": "2026-12-10",
+        "publishedAtPrecision": "day"
+      },
+      "checkedAt": "2027-01-02T11:57:42.304Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (proposal e75a f67d d94c 774a). Proposed by Claude (agent). Timeline event for the start of APP 1.7 to 1.9, read from the OAIC media release of 10 December 2026."
+    }
   }
 ]

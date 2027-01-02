@@ -45816,9 +45816,9 @@
   {
     "id": "source-review-f50c17fe-88ce-4284-9b79-ef7c46d65f90",
     "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
-    "title": "New AI transparency rule gives Australians greater control over their data",
+    "title": "Privacy Act transparency rule for automated decisions takes effect",
     "entryKind": "timeline_event",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2026-12-30T10:30:28.728Z",
     "createdBy": "local-mcp-admin",
     "notes": "Replaces the collector policy lead for the same OAIC media release, redrafted as a timeline event at the request of Daniel Alkurdi, 30 December 2026.",
@@ -45837,7 +45837,7 @@
     "sourceEvidence": {
       "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
       "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
-      "retrievedAt": "2026-12-30T10:30:28.635Z",
+      "retrievedAt": "2027-01-02T11:57:42.289Z",
       "contentType": "text/html",
       "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
       "title": "New AI transparency rule gives Australians greater control over their data",
@@ -45853,9 +45853,26 @@
       "type": "policy_amended",
       "jurisdiction": "federal",
       "relatedPolicyId": "federal-privacy-and-other-legislation-amendment-act-2024",
-      "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"
+      "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+          "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+          "retrievedAt": "2027-01-02T11:57:42.289Z",
+          "contentType": "text/html",
+          "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
+          "title": "New AI transparency rule gives Australians greater control over their data",
+          "publishedAt": "2026-12-10",
+          "publishedAtPrecision": "day"
+        },
+        "checkedAt": "2027-01-02T11:57:42.304Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (proposal e75a f67d d94c 774a). Proposed by Claude (agent). Timeline event for the start of APP 1.7 to 1.9, read from the OAIC media release of 10 December 2026."
+      }
     },
-    "updatedAt": "2026-12-30T10:30:28.866Z",
+    "updatedAt": "2027-01-02T11:57:42.968Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "proposedRecord": {
@@ -45871,6 +45888,26 @@
       },
       "notes": "Timeline event for the start of APP 1.7 to 1.9, read from the OAIC media release of 10 December 2026.",
       "proposedAt": "2026-12-30T10:30:28.866Z"
-    }
+    },
+    "reviewedAt": "2027-01-02T11:57:42.304Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (proposal e75a f67d d94c 774a). Proposed by Claude (agent). Timeline event for the start of APP 1.7 to 1.9, read from the OAIC media release of 10 December 2026.",
+    "decision": {
+      "proposalHash": "e75af67dd94c774ab66d0f5d225130f58a6b47b08eaa1643ab3c541433cea6b3",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T11:56:16.317Z",
+      "approval": {
+        "subject": "source-review:source-review-f50c17fe-88ce-4284-9b79-ef7c46d65f90:e75af67dd94c774ab66d0f5d225130f58a6b47b08eaa1643ab3c541433cea6b3",
+        "receivedAt": "2027-01-02T11:56:16.317Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoid3A4ZWxIR0hPTjBUTWVrUVozZXlWS2VwMzZtYUN2OEYxTDZvWTFKeUNlTSIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEQCIGTckXk86TZ7IxknwAoh96xmp_dmKUmGTwAopqlVf308AiAUj_yiIQiRce4r6p3aTWXTO0hRwq_55jRsyx7ncEwcKQ",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      }
+    },
+    "publishedAt": "2027-01-02T11:57:42.886Z"
   }
 ]

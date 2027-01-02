@@ -1,5 +1,12 @@
 [
   {
+    "id": "mcp-audit-bac11b33-655b-44e5-b44d-153cabf9032f",
+    "createdAt": "2027-01-02T11:57:43.034Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-d794c979-9714-4c95-ae83-1854ef0f4d24",
     "createdAt": "2026-12-30T10:30:28.925Z",
     "actor": "local-mcp-admin",
@@ -3665,13 +3672,6 @@
     "actor": "local-mcp-admin",
     "toolName": "stage_source_capture",
     "sourceUrl": "https://www.anao.gov.au/work/performance-audit/governance-of-artificial-intelligence-the-australian-taxation-office",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-c76540f7-b625-4ed5-8b7e-9aed4d5d8ecb",
-    "createdAt": "2026-07-20T13:01:11.512Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
     "status": "success"
   }
 ]
