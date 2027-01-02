@@ -7,7 +7,7 @@
     "targetPolicyId": "sa-courts-gen-ai-self-represented-info",
     "targetPolicyBaseRevisionHash": "3ae7daf07c7708f5d3a7af610f6c01952c321e48d59695b9052cf52cd04b9c7a",
     "targetPolicyPreviousSourceUrl": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T12:32:09.361Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The old download link now opens a web page, so the source moves to the PDF itself. The file is byte-identical to the one verified before.",
@@ -55,6 +55,13 @@
         "notes": "PDF downloaded with the declared Policai/1.0 identity from the link on the court's download page; page text extracted from that PDF.",
         "pageContentHash": "f58b0953a678ee1065f4ed29200a56164bb3881cdb3b674b49015671cda67153",
         "characterCount": 11832
+      },
+      "reviewedDate": {
+        "date": "2026-01-19",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:37:31.146Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The sheet has no date. The court announced it in its media release of 19 January 2026. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -89,7 +96,7 @@
         "self-represented-litigants"
       ],
       "createdAt": "2026-01-19T00:00:00Z",
-      "updatedAt": "2027-01-02T12:32:09.033Z",
+      "updatedAt": "2027-01-02T12:37:31.146Z",
       "dates": [
         {
           "type": "published",
@@ -97,25 +104,82 @@
           "precision": "day",
           "primary": true,
           "source": {
-            "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-            "finalUrl": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-            "title": "Information for self-represented litigants regarding the use of Generative artificial intelligence in litigation",
-            "publisher": "Courts Administration Authority of South Australia",
-            "retrievedAt": "2026-08-25T13:30:09.000Z",
-            "publishedAt": "2026-01-19",
-            "publishedAtPrecision": "day",
-            "contentType": "application/pdf",
-            "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+            "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+            "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+            "title": "Judgment Draft",
+            "retrievedAt": "2027-01-02T12:13:56.337Z",
+            "contentType": "text/html",
+            "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
+            "linkedDocuments": [
+              {
+                "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+                "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+                "retrievedAt": "2027-01-02T12:13:56.337Z",
+                "contentType": "application/pdf",
+                "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3"
+              }
+            ],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2027-01-02T12:13:56.337Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "PDF downloaded with the declared Policai/1.0 identity from the link on the court's download page; page text extracted from that PDF.",
+              "pageContentHash": "f58b0953a678ee1065f4ed29200a56164bb3881cdb3b674b49015671cda67153",
+              "characterCount": 11832
+            },
             "reviewedDate": {
               "date": "2026-01-19",
               "precision": "day",
-              "reviewedAt": "2026-08-25T13:30:09.000Z",
-              "reviewedBy": "Policai editorial source review",
-              "notes": "The information sheet itself is undated; the Courts Administration Authority news item publishing it, together with the Generative AI Guidelines adopted from 1 January 2026, is dated 19 January 2026."
+              "reviewedAt": "2027-01-02T12:37:31.146Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The sheet has no date. The court announced it in its media release of 19 January 2026. Rechecked 2 January 2027."
             }
           }
         }
-      ]
+      ],
+      "lastReviewedAt": "2027-01-02T12:37:31.146Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+          "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+          "title": "Judgment Draft",
+          "retrievedAt": "2027-01-02T12:13:56.337Z",
+          "contentType": "text/html",
+          "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
+          "linkedDocuments": [
+            {
+              "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+              "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+              "retrievedAt": "2027-01-02T12:13:56.337Z",
+              "contentType": "application/pdf",
+              "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:13:56.337Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "PDF downloaded with the declared Policai/1.0 identity from the link on the court's download page; page text extracted from that PDF.",
+            "pageContentHash": "f58b0953a678ee1065f4ed29200a56164bb3881cdb3b674b49015671cda67153",
+            "characterCount": 11832
+          },
+          "reviewedDate": {
+            "date": "2026-01-19",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:37:31.146Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The sheet has no date. The court announced it in its media release of 19 January 2026. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:37:31.146Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-31, proposal 12dd 5f74 b726 a1c6). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The old download link now opens a web page, so the source moves to the PDF itself. The file is byte-identical to the one verified before.",
+        "lastSourceAuditAt": "2026-10-29T22:17:06.245Z"
+      }
     },
     "courtRequirements": [
       {
@@ -151,7 +215,7 @@
         "requirementHash": "21263dab9861e4e8854a9956b4d70ca71de1daa7f1bd36cb922467b10903d30d"
       }
     ],
-    "updatedAt": "2027-01-02T12:32:09.418Z",
+    "updatedAt": "2027-01-02T12:37:31.313Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -161,7 +225,41 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The old download link now opens a web page, so the source moves to the PDF itself. The file is byte-identical to the one verified before.",
       "proposedAt": "2027-01-02T12:32:09.418Z"
-    }
+    },
+    "targetPolicyRevisionHash": "3ae7daf07c7708f5d3a7af610f6c01952c321e48d59695b9052cf52cd04b9c7a",
+    "reviewedAt": "2027-01-02T12:37:31.146Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-31, proposal 12dd 5f74 b726 a1c6). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The old download link now opens a web page, so the source moves to the PDF itself. The file is byte-identical to the one verified before.",
+    "decision": {
+      "proposalHash": "12dd5f74b726a1c6e1df2caf6f9e3faaceb2467f014ad1d194cfa466f71ed6b4",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:35:03.760Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-31:970cbf94f683a2676fcd8bd39076e29628daeb94c172c8e55a9e892fd770109d",
+        "receivedAt": "2027-01-02T12:35:03.760Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQXpTOWMxLVVKSHpiU0RZMkh2RU1TTmJwQ0JuelFYNjR2d3NhVndoVm0zMCIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIQD1wrAes-O526BRNtoSBWJxpJfbCqY-feUFwIVIZjDSIAIgPAE8DpACfF0K5o94KDDfAmOuz3VqwuPOZiRYC0WyAyU",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-31",
+        "entries": [
+          {
+            "id": "source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c",
+            "proposalHash": "e94d4ff5dba3d6e32f3f801b28f96d6ebcbd212133be9458037cf438186470ae"
+          },
+          {
+            "id": "source-review-28cdf398-7925-443b-a087-fa91dc859d8f",
+            "proposalHash": "12dd5f74b726a1c6e1df2caf6f9e3faaceb2467f014ad1d194cfa466f71ed6b4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:37:31.297Z"
   },
   {
     "id": "source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c",
@@ -170,7 +268,7 @@
     "entryKind": "policy",
     "targetPolicyId": "nsw-pic-procedural-direction-pic13-genai",
     "targetPolicyBaseRevisionHash": "c5dcaefead8dfabf3de2d9243d822801ebc7d40654a273afdfbe05f15c60ccbd",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T12:32:08.921Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -209,6 +307,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
         "pageContentHash": "953d401cdfb1a18cf8908e64390bef448a3ff7bba44b90b50854e2bedc924e6f",
         "characterCount": 13845
+      },
+      "reviewedDate": {
+        "date": "2026-01-01",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:37:30.884Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The direction states \"Date of commencement: 1 January 2026\". Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -241,7 +346,7 @@
         "transparency-disclosure"
       ],
       "createdAt": "2026-01-01T00:00:00Z",
-      "updatedAt": "2027-01-02T12:32:08.857Z",
+      "updatedAt": "2027-01-02T12:37:30.884Z",
       "dates": [
         {
           "type": "commenced",
@@ -251,21 +356,64 @@
           "source": {
             "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
             "finalUrl": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-            "title": "Procedural Direction PIC13 — Use of Generative Artificial Intelligence",
-            "publisher": "Personal Injury Commission of New South Wales",
-            "retrievedAt": "2026-08-25T01:54:13.571Z",
+            "title": "Procedural Direction PIC13 – Use of Generative Artificial Intelligence - Personal Injury Commission",
+            "retrievedAt": "2027-01-02T12:13:01.045Z",
             "contentType": "text/html",
-            "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+            "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
+            "linkedDocuments": [],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2027-01-02T12:13:01.045Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+              "pageContentHash": "953d401cdfb1a18cf8908e64390bef448a3ff7bba44b90b50854e2bedc924e6f",
+              "characterCount": 13845
+            },
             "reviewedDate": {
               "date": "2026-01-01",
               "precision": "day",
-              "reviewedAt": "2026-08-25T02:01:07.000Z",
-              "reviewedBy": "Policai editorial source review",
-              "notes": "The procedural direction page records 'Date of commencement: 1 January 2026' for the Workers Compensation, Motor Accidents and Police Officer Support Scheme Divisions."
+              "reviewedAt": "2027-01-02T12:37:30.884Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The direction states \"Date of commencement: 1 January 2026\". Rechecked 2 January 2027."
             }
           }
         }
-      ]
+      ],
+      "lastReviewedAt": "2027-01-02T12:37:30.884Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+          "finalUrl": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+          "title": "Procedural Direction PIC13 – Use of Generative Artificial Intelligence - Personal Injury Commission",
+          "retrievedAt": "2027-01-02T12:13:01.045Z",
+          "contentType": "text/html",
+          "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:13:01.045Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+            "pageContentHash": "953d401cdfb1a18cf8908e64390bef448a3ff7bba44b90b50854e2bedc924e6f",
+            "characterCount": 13845
+          },
+          "reviewedDate": {
+            "date": "2026-01-01",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:37:30.884Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The direction states \"Date of commencement: 1 January 2026\". Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:37:30.884Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-31, proposal e94d 4ff5 dba3 d6e3). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+        "lastSourceAuditAt": "2026-10-29T22:17:03.284Z"
+      }
     },
     "courtRequirements": [
       {
@@ -353,7 +501,7 @@
         "requirementHash": "4a3f7f83b4f9d3963ebcd0e7cfc4c7874d8ad2eb001090d28a052aefd20a074d"
       }
     ],
-    "updatedAt": "2027-01-02T12:32:08.987Z",
+    "updatedAt": "2027-01-02T12:37:31.017Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -363,7 +511,41 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T12:32:08.987Z"
-    }
+    },
+    "targetPolicyRevisionHash": "c5dcaefead8dfabf3de2d9243d822801ebc7d40654a273afdfbe05f15c60ccbd",
+    "reviewedAt": "2027-01-02T12:37:30.884Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-31, proposal e94d 4ff5 dba3 d6e3). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "e94d4ff5dba3d6e32f3f801b28f96d6ebcbd212133be9458037cf438186470ae",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:35:03.760Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-31:970cbf94f683a2676fcd8bd39076e29628daeb94c172c8e55a9e892fd770109d",
+        "receivedAt": "2027-01-02T12:35:03.760Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQXpTOWMxLVVKSHpiU0RZMkh2RU1TTmJwQ0JuelFYNjR2d3NhVndoVm0zMCIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIQD1wrAes-O526BRNtoSBWJxpJfbCqY-feUFwIVIZjDSIAIgPAE8DpACfF0K5o94KDDfAmOuz3VqwuPOZiRYC0WyAyU",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-31",
+        "entries": [
+          {
+            "id": "source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c",
+            "proposalHash": "e94d4ff5dba3d6e32f3f801b28f96d6ebcbd212133be9458037cf438186470ae"
+          },
+          {
+            "id": "source-review-28cdf398-7925-443b-a087-fa91dc859d8f",
+            "proposalHash": "12dd5f74b726a1c6e1df2caf6f9e3faaceb2467f014ad1d194cfa466f71ed6b4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:37:31.003Z"
   },
   {
     "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
