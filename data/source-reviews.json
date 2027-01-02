@@ -49147,5 +49147,75 @@
       }
     },
     "publishedAt": "2027-01-02T11:57:42.886Z"
+  },
+  {
+    "id": "source-review-wa-statement-expectations-data-centres-2026",
+    "sourceUrl": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+    "title": "WA Statement of Expectations for Data Centres",
+    "entryKind": "policy",
+    "status": "pending_review",
+    "discoveredAt": "2027-01-02T12:25:00.000Z",
+    "createdBy": "Claude (agent)",
+    "notes": "Found through the collector lead dev-statement-of-expectations-to-guide-responsible-d-jutvae, a media statement dated 14 December 2026 that says the Government has released the statement and links this page. The federal and Tasmanian equivalents are already register records.",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 0.55,
+      "suggestedType": "framework",
+      "suggestedJurisdiction": "wa",
+      "summary": "Western Australian Government statement of what it expects from data centre proponents on energy, water, location, environment and State benefit. Proposals that closely align are likely to get more priority through State facilitation.",
+      "tags": [
+        "Western Australia",
+        "data centres",
+        "AI infrastructure",
+        "Statement of Expectations",
+        "energy",
+        "water"
+      ],
+      "agencies": [
+        "Department of Energy and Economic Diversification"
+      ]
+    },
+    "sourceEvidence": {
+      "url": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+      "title": "WA Statement of Expectations for Data Centres"
+    },
+    "proposedRecord": {
+      "id": "wa-statement-expectations-data-centres-2026",
+      "title": "WA Statement of Expectations for Data Centres",
+      "description": "Western Australian Government statement of what it expects from data centre proponents on energy, water, location, environment and State benefit. Proposals that closely align are likely to get more priority through State facilitation.",
+      "jurisdiction": "wa",
+      "type": "framework",
+      "status": "active",
+      "effectiveDate": "2026-12-14",
+      "dates": [
+        {
+          "type": "published",
+          "date": "2026-12-14",
+          "precision": "day",
+          "primary": true
+        }
+      ],
+      "agencies": [
+        "Department of Energy and Economic Diversification"
+      ],
+      "sourceUrl": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+      "content": "## What it expects\n- **Energy.** Proponents should secure new renewable generation without adding costs to the community, show demand flexibility, and fund the transmission and network upgrades they need. They should consider regional sites near renewable generation and avoid extra pressure on domestic gas.\n- **Water.** They should use water efficiently, fund any water infrastructure required, avoid harming community access to drinking water or its cost, and report water use transparently.\n- **Location.** They should engage with the local community while choosing a site, keep out of residential areas, and stay suitably separated from places such as schools, hospitals and aged care.\n- **Environment.** They should comply with all environmental approval requirements and manage electronic waste safely.\n- **State benefit.** They are expected to engage with Traditional Owners and avoid impacts on Aboriginal heritage, create long-term jobs and training, buy locally, and meet State cyber security and privacy requirements.\n## Limits\n- **Not a planning rule.** The statement sets expectations and ties them to priority in State facilitation pathways. It names no penalty. The Western Australian Planning Commission is separately developing a position statement with planning guidance for data centres.\n- **AI is the context, not the test.** The page does not set expectations about AI itself. The Government's media statement links it to work with the Commonwealth on AI and data centre legislation and standards.",
+      "aiSummary": "If you want to build a data centre in Western Australia, the State Government has set out what it expects on power, water, location, the environment and local benefit. Projects that closely match are likely to get more priority from the State. It is a statement of expectations, not a law.",
+      "tags": [
+        "Western Australia",
+        "data centres",
+        "AI infrastructure",
+        "Statement of Expectations",
+        "energy",
+        "water"
+      ],
+      "themes": [
+        "infrastructure",
+        "strategy-adoption"
+      ],
+      "createdAt": "2027-01-02T12:25:00.000Z",
+      "updatedAt": "2027-01-02T12:25:00.000Z"
+    },
+    "updatedAt": "2027-01-02T12:25:00.000Z"
   }
 ]
