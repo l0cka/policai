@@ -1,5 +1,553 @@
 [
   {
+    "id": "source-review-28cdf398-7925-443b-a087-fa91dc859d8f",
+    "sourceUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+    "title": "Information for self-represented litigants regarding the use of Generative artificial intelligence in litigation",
+    "entryKind": "policy",
+    "targetPolicyId": "sa-courts-gen-ai-self-represented-info",
+    "targetPolicyBaseRevisionHash": "3ae7daf07c7708f5d3a7af610f6c01952c321e48d59695b9052cf52cd04b9c7a",
+    "targetPolicyPreviousSourceUrl": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
+    "status": "published",
+    "discoveredAt": "2027-01-02T12:32:09.361Z",
+    "createdBy": "local-mcp-admin",
+    "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The old download link now opens a web page, so the source moves to the PDF itself. The file is byte-identical to the one verified before.",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 1,
+      "suggestedType": "practice_note",
+      "suggestedJurisdiction": "sa",
+      "summary": "South Australian courts information sheet supplementing the Supreme Court's Generative AI Guidelines, explaining to self-represented litigants the restrictions on uploading litigation documents to AI tools and the need to verify AI-provided legal sources.",
+      "tags": [
+        "generative AI",
+        "courts",
+        "south australia",
+        "self-represented litigants",
+        "harman obligation",
+        "verification",
+        "confidentiality",
+        "guidance"
+      ],
+      "agencies": [
+        "Courts Administration Authority of South Australia"
+      ]
+    },
+    "sourceEvidence": {
+      "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "title": "Judgment Draft",
+      "retrievedAt": "2027-01-02T12:13:56.337Z",
+      "contentType": "text/html",
+      "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
+      "linkedDocuments": [
+        {
+          "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+          "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+          "retrievedAt": "2027-01-02T12:13:56.337Z",
+          "contentType": "application/pdf",
+          "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3"
+        }
+      ],
+      "browserCapture": {
+        "method": "browser",
+        "capturedAt": "2027-01-02T12:13:56.337Z",
+        "capturedBy": "Claude (agent)",
+        "requestedBy": "Daniel Alkurdi",
+        "notes": "PDF downloaded with the declared Policai/1.0 identity from the link on the court's download page; page text extracted from that PDF.",
+        "pageContentHash": "f58b0953a678ee1065f4ed29200a56164bb3881cdb3b674b49015671cda67153",
+        "characterCount": 11832
+      },
+      "reviewedDate": {
+        "date": "2026-01-19",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:37:31.146Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The sheet has no date. The court announced it in its media release of 19 January 2026. Rechecked 2 January 2027."
+      }
+    },
+    "proposedRecord": {
+      "id": "sa-courts-gen-ai-self-represented-info",
+      "title": "Information for self-represented litigants regarding the use of Generative artificial intelligence in litigation",
+      "description": "South Australian courts information sheet supplementing the Supreme Court's Generative AI Guidelines, explaining to self-represented litigants the restrictions on uploading litigation documents to AI tools and the need to verify AI-provided legal sources.",
+      "jurisdiction": "sa",
+      "type": "practice_note",
+      "status": "active",
+      "effectiveDate": "2026-01-19",
+      "agencies": [
+        "Courts Administration Authority of South Australia"
+      ],
+      "sourceUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "content": "## What it expects\n- **Read the court's guidelines.** People who use AI to run their case should know the court's Generative AI Guidelines, which this sheet supplements.\n- **Be careful with uploads.** Documents from another party should not be uploaded unless the person is certain that the AI system will not share them. The same care applies to suppressed information, lawyer-client documents and settlement discussions.\n- **Ask about the system first.** Before uploading, people should find out whether their documents will be used to improve the AI, how long they are kept and who can see them.\n- **Check every answer.** AI can invent cases, laws and section numbers. The person who gives wrong information to the court is responsible for the mistake.\n- **Ask specific questions.** Naming the court, state, year, type of case and rules lowers the risk of a wrong answer but does not remove it.\n- **Use reliable sources.** The sheet points to AustLII, BarNet JADE, the SA Legislation website and the Law Handbook for checking, and lists places to get legal help.\n## If you don't comply\n- Uploading documents in breach of the rule that they be used only for the case may be contempt of court. Penalties can include a fine, custody, costs or compensation.\n## Limits\n- AI answers are not legal advice. Court staff can explain forms and processes but cannot give legal advice either.",
+      "aiSummary": "This information sheet helps people without a lawyer use generative AI safely in South Australian court cases. It explains when uploading documents could be contempt of court, and why every case, law or rule that AI suggests needs checking.",
+      "tags": [
+        "generative AI",
+        "courts",
+        "south australia",
+        "self-represented litigants",
+        "harman obligation",
+        "verification",
+        "confidentiality",
+        "guidance"
+      ],
+      "themes": [
+        "courts-tribunals",
+        "generative-ai",
+        "human-oversight",
+        "privacy-data",
+        "self-represented-litigants"
+      ],
+      "createdAt": "2026-01-19T00:00:00Z",
+      "updatedAt": "2027-01-02T12:37:31.146Z",
+      "dates": [
+        {
+          "type": "published",
+          "date": "2026-01-19",
+          "precision": "day",
+          "primary": true,
+          "source": {
+            "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+            "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+            "title": "Judgment Draft",
+            "retrievedAt": "2027-01-02T12:13:56.337Z",
+            "contentType": "text/html",
+            "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
+            "linkedDocuments": [
+              {
+                "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+                "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+                "retrievedAt": "2027-01-02T12:13:56.337Z",
+                "contentType": "application/pdf",
+                "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3"
+              }
+            ],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2027-01-02T12:13:56.337Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "PDF downloaded with the declared Policai/1.0 identity from the link on the court's download page; page text extracted from that PDF.",
+              "pageContentHash": "f58b0953a678ee1065f4ed29200a56164bb3881cdb3b674b49015671cda67153",
+              "characterCount": 11832
+            },
+            "reviewedDate": {
+              "date": "2026-01-19",
+              "precision": "day",
+              "reviewedAt": "2027-01-02T12:37:31.146Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The sheet has no date. The court announced it in its media release of 19 January 2026. Rechecked 2 January 2027."
+            }
+          }
+        }
+      ],
+      "lastReviewedAt": "2027-01-02T12:37:31.146Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+          "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+          "title": "Judgment Draft",
+          "retrievedAt": "2027-01-02T12:13:56.337Z",
+          "contentType": "text/html",
+          "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
+          "linkedDocuments": [
+            {
+              "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+              "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+              "retrievedAt": "2027-01-02T12:13:56.337Z",
+              "contentType": "application/pdf",
+              "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:13:56.337Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "PDF downloaded with the declared Policai/1.0 identity from the link on the court's download page; page text extracted from that PDF.",
+            "pageContentHash": "f58b0953a678ee1065f4ed29200a56164bb3881cdb3b674b49015671cda67153",
+            "characterCount": 11832
+          },
+          "reviewedDate": {
+            "date": "2026-01-19",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:37:31.146Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The sheet has no date. The court announced it in its media release of 19 January 2026. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:37:31.146Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-31, proposal 12dd 5f74 b726 a1c6). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The old download link now opens a web page, so the source moves to the PDF itself. The file is byte-identical to the one verified before.",
+        "lastSourceAuditAt": "2026-10-29T22:17:06.245Z"
+      }
+    },
+    "courtRequirements": [
+      {
+        "id": "sa-courts-gen-ai-self-represented-info-001",
+        "requirementHash": "76c09f3178c1775078b39f623f66cb92c771dd0bd6745ea5940c6a7430a21402"
+      },
+      {
+        "id": "sa-courts-gen-ai-self-represented-info-002",
+        "requirementHash": "4fe7c1a2d47edd376b4b32a562eee1ce72228617edcacf65d3e1a706935302bf"
+      },
+      {
+        "id": "sa-courts-gen-ai-self-represented-info-003",
+        "requirementHash": "5c79d8c0e1db3361a0a4d33b0e92cad5f33384dacc80e75d3eea5726de629be9"
+      },
+      {
+        "id": "sa-courts-gen-ai-self-represented-info-004",
+        "requirementHash": "043883a9dfa1e2a74bc3c9d198155e3537c6b995656c980d9a499b3234ee498c"
+      },
+      {
+        "id": "sa-courts-gen-ai-self-represented-info-005",
+        "requirementHash": "d2e2cf58bf90018e62290c4d9cadf9ca355b0047228b264dc69c2ffe2c2b7124"
+      },
+      {
+        "id": "sa-courts-gen-ai-self-represented-info-006",
+        "requirementHash": "4c8b30bfd359d17a9a3437dc36ec391b8f215f0f14a916aa380ca0007afe7c1d"
+      },
+      {
+        "id": "sa-courts-gen-ai-self-represented-info-007",
+        "requirementHash": "a3f8b8e827e4efa234287bd32aadd4dd8af7bcadc891ed69c0acb9e2bad9332a"
+      },
+      {
+        "id": "sa-courts-gen-ai-self-represented-info-008",
+        "requirementHash": "21263dab9861e4e8854a9956b4d70ca71de1daa7f1bd36cb922467b10903d30d"
+      }
+    ],
+    "updatedAt": "2027-01-02T12:37:31.313Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "reviewedDate": {
+        "date": "2026-01-19",
+        "precision": "day",
+        "notes": "The sheet has no date. The court announced it in its media release of 19 January 2026. Rechecked 2 January 2027."
+      },
+      "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The old download link now opens a web page, so the source moves to the PDF itself. The file is byte-identical to the one verified before.",
+      "proposedAt": "2027-01-02T12:32:09.418Z"
+    },
+    "targetPolicyRevisionHash": "3ae7daf07c7708f5d3a7af610f6c01952c321e48d59695b9052cf52cd04b9c7a",
+    "reviewedAt": "2027-01-02T12:37:31.146Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-31, proposal 12dd 5f74 b726 a1c6). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The old download link now opens a web page, so the source moves to the PDF itself. The file is byte-identical to the one verified before.",
+    "decision": {
+      "proposalHash": "12dd5f74b726a1c6e1df2caf6f9e3faaceb2467f014ad1d194cfa466f71ed6b4",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:35:03.760Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-31:970cbf94f683a2676fcd8bd39076e29628daeb94c172c8e55a9e892fd770109d",
+        "receivedAt": "2027-01-02T12:35:03.760Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQXpTOWMxLVVKSHpiU0RZMkh2RU1TTmJwQ0JuelFYNjR2d3NhVndoVm0zMCIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIQD1wrAes-O526BRNtoSBWJxpJfbCqY-feUFwIVIZjDSIAIgPAE8DpACfF0K5o94KDDfAmOuz3VqwuPOZiRYC0WyAyU",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-31",
+        "entries": [
+          {
+            "id": "source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c",
+            "proposalHash": "e94d4ff5dba3d6e32f3f801b28f96d6ebcbd212133be9458037cf438186470ae"
+          },
+          {
+            "id": "source-review-28cdf398-7925-443b-a087-fa91dc859d8f",
+            "proposalHash": "12dd5f74b726a1c6e1df2caf6f9e3faaceb2467f014ad1d194cfa466f71ed6b4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:37:31.297Z"
+  },
+  {
+    "id": "source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c",
+    "sourceUrl": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+    "title": "Procedural Direction PIC13 — Use of Generative Artificial Intelligence",
+    "entryKind": "policy",
+    "targetPolicyId": "nsw-pic-procedural-direction-pic13-genai",
+    "targetPolicyBaseRevisionHash": "c5dcaefead8dfabf3de2d9243d822801ebc7d40654a273afdfbe05f15c60ccbd",
+    "status": "published",
+    "discoveredAt": "2027-01-02T12:32:08.921Z",
+    "createdBy": "local-mcp-admin",
+    "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 1,
+      "suggestedType": "practice_note",
+      "suggestedJurisdiction": "nsw",
+      "summary": "Personal Injury Commission procedural direction requiring express generative AI declarations in written statements and disclosure for AI-prepared annexures and exhibits.",
+      "tags": [
+        "practice note",
+        "procedural direction",
+        "generative AI",
+        "Personal Injury Commission",
+        "tribunals",
+        "disclosure",
+        "workers compensation"
+      ],
+      "agencies": [
+        "Personal Injury Commission of New South Wales"
+      ]
+    },
+    "sourceEvidence": {
+      "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+      "finalUrl": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+      "title": "Procedural Direction PIC13 – Use of Generative Artificial Intelligence - Personal Injury Commission",
+      "retrievedAt": "2027-01-02T12:13:01.045Z",
+      "contentType": "text/html",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
+      "linkedDocuments": [],
+      "browserCapture": {
+        "method": "browser",
+        "capturedAt": "2027-01-02T12:13:01.045Z",
+        "capturedBy": "Claude (agent)",
+        "requestedBy": "Daniel Alkurdi",
+        "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+        "pageContentHash": "953d401cdfb1a18cf8908e64390bef448a3ff7bba44b90b50854e2bedc924e6f",
+        "characterCount": 13845
+      },
+      "reviewedDate": {
+        "date": "2026-01-01",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:37:30.884Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The direction states \"Date of commencement: 1 January 2026\". Rechecked 2 January 2027."
+      }
+    },
+    "proposedRecord": {
+      "id": "nsw-pic-procedural-direction-pic13-genai",
+      "title": "Procedural Direction PIC13 — Use of Generative Artificial Intelligence",
+      "description": "Personal Injury Commission procedural direction requiring express generative AI declarations in written statements and disclosure for AI-prepared annexures and exhibits.",
+      "jurisdiction": "nsw",
+      "type": "practice_note",
+      "status": "active",
+      "effectiveDate": "2026-01-01",
+      "agencies": [
+        "Personal Injury Commission of New South Wales"
+      ],
+      "sourceUrl": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+      "content": "## What it requires\n- **Keep AI out of evidence.** Generative AI must not be used to generate the content of a written statement, or to alter, strengthen or rephrase evidence. Preparatory work is allowed. [paras 12, 14]\n- **Declare it.** A written statement must disclose that AI was not used to generate it. If the person knows that AI was used in an annexure or exhibit, they must name the item and the program, and say how and when it was used. [paras 15, 16]\n- **Protect restricted material.** Material covered by confidentiality directions, produced under compulsion or barred from publication must not go into an AI program, unless the person responsible is satisfied that strict confidentiality conditions are met. [para 10]\n- **Verify submissions.** If AI helped prepare written submissions, the author must confirm in them that every citation exists, is accurate and is relevant. AI must not be used to do that check. [paras 18, 19]\n- **Disclose expert use.** An expert report must say which parts used AI, and give the program, version and date. Experts must also keep and annex a record of how they used it. [paras 22, 23]\n- **Switch AI off in hearings.** Parties must not use AI tools in proceedings, in person or online. The ban covers transcription and translation tools. [paras 27, 28]\n## Limits\n- The direction does not cover spelling and grammar tools, ordinary search engines or dedicated legal research software. [para 7]",
+      "aiSummary": "Parties in the NSW Personal Injury Commission may use generative AI for tasks such as chronologies and submissions, but not to write evidence. Every written statement must say that AI was not used to generate it, and AI tools are banned during proceedings.",
+      "tags": [
+        "practice note",
+        "procedural direction",
+        "generative AI",
+        "Personal Injury Commission",
+        "tribunals",
+        "disclosure",
+        "workers compensation"
+      ],
+      "themes": [
+        "courts-tribunals",
+        "employment",
+        "generative-ai",
+        "transparency-disclosure"
+      ],
+      "createdAt": "2026-01-01T00:00:00Z",
+      "updatedAt": "2027-01-02T12:37:30.884Z",
+      "dates": [
+        {
+          "type": "commenced",
+          "date": "2026-01-01",
+          "precision": "day",
+          "primary": true,
+          "source": {
+            "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+            "finalUrl": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+            "title": "Procedural Direction PIC13 – Use of Generative Artificial Intelligence - Personal Injury Commission",
+            "retrievedAt": "2027-01-02T12:13:01.045Z",
+            "contentType": "text/html",
+            "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
+            "linkedDocuments": [],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2027-01-02T12:13:01.045Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+              "pageContentHash": "953d401cdfb1a18cf8908e64390bef448a3ff7bba44b90b50854e2bedc924e6f",
+              "characterCount": 13845
+            },
+            "reviewedDate": {
+              "date": "2026-01-01",
+              "precision": "day",
+              "reviewedAt": "2027-01-02T12:37:30.884Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The direction states \"Date of commencement: 1 January 2026\". Rechecked 2 January 2027."
+            }
+          }
+        }
+      ],
+      "lastReviewedAt": "2027-01-02T12:37:30.884Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+          "finalUrl": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
+          "title": "Procedural Direction PIC13 – Use of Generative Artificial Intelligence - Personal Injury Commission",
+          "retrievedAt": "2027-01-02T12:13:01.045Z",
+          "contentType": "text/html",
+          "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:13:01.045Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+            "pageContentHash": "953d401cdfb1a18cf8908e64390bef448a3ff7bba44b90b50854e2bedc924e6f",
+            "characterCount": 13845
+          },
+          "reviewedDate": {
+            "date": "2026-01-01",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:37:30.884Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The direction states \"Date of commencement: 1 January 2026\". Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:37:30.884Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-31, proposal e94d 4ff5 dba3 d6e3). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+        "lastSourceAuditAt": "2026-10-29T22:17:03.284Z"
+      }
+    },
+    "courtRequirements": [
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-001",
+        "requirementHash": "e9c9de4fcc883304585e7e1cd35ce02acffc66e988fc5aff438cab818557cffd"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-002",
+        "requirementHash": "bb10396433d2baf62b5bb8f25978207ca92c80cd8f7de9e343aaf9863450abc4"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-003",
+        "requirementHash": "c1ead1c69dba628e9d2e1812f159cda6b76ea5f94be747b0359109ab3b3cfb3a"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-004",
+        "requirementHash": "71cdee95239aa3ffc53f0a012ecd01c715a55a6cdabdafae5e7b0bfe70746966"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-005",
+        "requirementHash": "dd42cb1c2449bd5f610fb242f40ef37d079f8002de0c81da1520afca847740cf"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-006",
+        "requirementHash": "dc7c6589dfde1d21265dce8f5d78cc28383044f59c6eae903684191a3711a592"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-007",
+        "requirementHash": "ac9e46682e9af0b4c71d4a2323fe15ef8ae1b49f56551372042ac9deb155193e"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-008",
+        "requirementHash": "cbbfb6b21e61a128ea17cdf2fcb0b73b8cc4a3b5b38f2c1c514f850a4b8dca67"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-009",
+        "requirementHash": "be5f374899db22ce5e4096dcf0bdb5b88dde7872900dbf37bccbb59f71d7a302"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-010",
+        "requirementHash": "84e5ebc7ed2f8fcc517eee74230fc670b4d4577020495e0ccd3d4a2dd8157033"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-011",
+        "requirementHash": "ce263b9479b9606f85ec09d3e91758453652f6925e3f04402ea5e00501d8e4de"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-012",
+        "requirementHash": "37bce4faa615c4146fd1229eab419e6a834332c8f4c824337c4a2f909e81c61e"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-013",
+        "requirementHash": "2b51adb387e26dfe91adea9939edf3ce042b93e6463c584b2e5590abc77dd5a5"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-014",
+        "requirementHash": "fafad5f09fd7fcdfa72f38f700bed16f3f78557923bb29edc443ee9067416689"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-015",
+        "requirementHash": "2f593dc59e8341df07c885181cc16360fa95a8da30201baf92ead85517b9f7bd"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-016",
+        "requirementHash": "64dbe243aaf338a6c07a51256f8593d4b5500e0f15858130f4f7b611d126aa9e"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-017",
+        "requirementHash": "5b9f0c6432555949509d6e607165725c2a7ea8cbea24045a6eaf5fe4185ee4a3"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-018",
+        "requirementHash": "5a111f9fd99542e4d2b6d8193249e852f7a88a4368088227ca23681e37541c87"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-019",
+        "requirementHash": "3db5c3019768132f6a7b562773df4b2a2739c79ab44f548678ee146e2f5343fe"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-020",
+        "requirementHash": "242cfc9b2ed6d2d68b3befe5afd9559059af6740b1d0909cbd450b9641fcc710"
+      },
+      {
+        "id": "nsw-pic-procedural-direction-pic13-genai-021",
+        "requirementHash": "4a3f7f83b4f9d3963ebcd0e7cfc4c7874d8ad2eb001090d28a052aefd20a074d"
+      }
+    ],
+    "updatedAt": "2027-01-02T12:37:31.017Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "reviewedDate": {
+        "date": "2026-01-01",
+        "precision": "day",
+        "notes": "The direction states \"Date of commencement: 1 January 2026\". Rechecked 2 January 2027."
+      },
+      "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+      "proposedAt": "2027-01-02T12:32:08.987Z"
+    },
+    "targetPolicyRevisionHash": "c5dcaefead8dfabf3de2d9243d822801ebc7d40654a273afdfbe05f15c60ccbd",
+    "reviewedAt": "2027-01-02T12:37:30.884Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-31, proposal e94d 4ff5 dba3 d6e3). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "e94d4ff5dba3d6e32f3f801b28f96d6ebcbd212133be9458037cf438186470ae",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:35:03.760Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-31:970cbf94f683a2676fcd8bd39076e29628daeb94c172c8e55a9e892fd770109d",
+        "receivedAt": "2027-01-02T12:35:03.760Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQXpTOWMxLVVKSHpiU0RZMkh2RU1TTmJwQ0JuelFYNjR2d3NhVndoVm0zMCIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIQD1wrAes-O526BRNtoSBWJxpJfbCqY-feUFwIVIZjDSIAIgPAE8DpACfF0K5o94KDDfAmOuz3VqwuPOZiRYC0WyAyU",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-31",
+        "entries": [
+          {
+            "id": "source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c",
+            "proposalHash": "e94d4ff5dba3d6e32f3f801b28f96d6ebcbd212133be9458037cf438186470ae"
+          },
+          {
+            "id": "source-review-28cdf398-7925-443b-a087-fa91dc859d8f",
+            "proposalHash": "12dd5f74b726a1c6e1df2caf6f9e3faaceb2467f014ad1d194cfa466f71ed6b4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:37:31.003Z"
+  },
+  {
     "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
     "sourceUrl": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
     "title": "Guidelines for the use of Generative AI in South Australian courts",

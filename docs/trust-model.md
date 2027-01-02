@@ -167,6 +167,13 @@ The same normalized policy and timeline revision hashes identify canonical
 records left by partial writes. Retrieval time, redirect, ETag, Last-Modified,
 and automated audit time cannot accidentally remove the active-review
 withholding guard.
+Re-verifying a court record also renews its verified court requirements.
+Staging lists each one whose exact quote, ignoring spacing, is still in the
+newly read source, and the editor's signature covers that list. Publication
+moves those to the new source. A requirement that is reworded, missing from
+the source, or edited after staging returns to `pending_review`, which
+withholds it from public reads until an editor reviews it
+(`src/lib/court-requirement-renewal.ts`).
 Promotion also replaces the development title, summary, jurisdiction, source
 URL, publication date, and assessment provenance with the approved editorial
 record. A machine-generated summary cannot become verified merely because the

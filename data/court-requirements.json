@@ -3203,7 +3203,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 2",
       "quote": "Parties should be familiar with the following provisions:(a) sections 3 and 42 of the Personal Injury Commission Act 2020, and(b) rules 33A, 33B, 133B and 133C of the Personal Injury Commission Rules 2021 (PIC Rules)."
     },
@@ -3216,7 +3216,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 2; verbatim and complete."
+      "notes": "Re-read para 2; verbatim and complete. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3233,7 +3233,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 8",
       "quote": "Legal practitioners and unrepresented parties should be aware of limits, risks and shortcomings of any particular Gen AI program which they use. These may include:(a) the scope for “hallucinations”, that is, the generation of apparently plausible, authoritative and coherent responses but which are in fact inaccurate or fictitious. Examples include false citations and fabricated legislative, case or other secondary references;(b) the dependence of Gen AI on the quality and reach of underlying data sets, including the possibility that that underlying database(s) may include misinformation or selective or incomplete data, data that is not up to date or data that is not relevant in New South Wales or Australia;(c) the scope for biased or inaccurate output including by reason of the nature or limitations of the underlying data sets;(d) the fact that any search requests via a chatbot or interactions or prompts within a Gen AI program may, unless disabled, be automatically added to the large language model database, remembered and used to respond to queries from other users;(e) the lack of adequate safeguards, to preserve the confidentiality, privacy or legal professional privilege that may attach to information or otherwise sensitive material submitted to a public Gen AI chatbot; and(f) the fact that data contained in a Gen AI data set or database may have been obtained in breach of copyright."
     },
@@ -3246,7 +3246,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 8. First pass merged paras 8-9 under a para-8-only quote; split into two items and expanded the quote to (a)-(f)."
+      "notes": "Re-read para 8. First pass merged paras 8-9 under a para-8-only quote; split into two items and expanded the quote to (a)-(f). Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3263,7 +3263,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 9",
       "quote": "Legal practitioners and unrepresented parties should also be aware that data entered into Gen AI programs may be used to train the large language model, potentially making confidential information available to others."
     },
@@ -3276,7 +3276,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 9; verbatim and complete. Split out from the merged first-pass item."
+      "notes": "Re-read para 9; verbatim and complete. Split out from the merged first-pass item. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3297,7 +3297,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 10",
       "quote": "Information subject to de-identification or redaction directions of the Commission, the implied (Harman) undertaking not to use information produced under compulsion for any purposes extraneous to the proceedings, material produced under a Direction for Production or a Notice to Produce, or any material that is subject of a statutory prohibition upon publication must not be entered into any Gen AI program unless the legal practitioner or person responsible for the conduct of the proceeding is satisfied that the information:(a) will remain within the controlled environment of the technological platform being used and that the platform is the subject of confidentiality restrictions on the supplier of the relevant technology or functionality to ensure that the data is not made publicly available and is not used to train any large language models;(b) is to be used only in connection with that proceeding (unless otherwise required or permitted by law to be disclosed or required to be reviewed by a law enforcement agency for policy purposes);(c) is not used to train the Gen AI program and/or any large language model."
     },
@@ -3310,7 +3310,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 10. Previous quote was a fragment; expanded to the whole provision including (a)-(c)."
+      "notes": "Re-read para 10. Previous quote was a fragment; expanded to the whole provision including (a)-(c). Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3329,7 +3329,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 11",
       "quote": "Subject to paragraph 10 and for the avoidance of doubt, a Gen AI program may be used by parties for any of the following purposes:(a) the generation of chronologies, indexes and schedules of earnings or schedules of damages;(b) the summarising or review of documents and transcripts;(c) the preparation of written submissions or summaries of argument, either required by the enabling legislation (such as grounds of appeal), the PIC Rules, or at the direction of the Commission or decision-maker (subject to paragraphs 21 to 23 below)."
     },
@@ -3342,7 +3342,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 11. Quote expanded to (a)-(c). Actor 'parties' is express in this provision."
+      "notes": "Re-read para 11. Quote expanded to (a)-(c). Actor 'parties' is express in this provision. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3362,7 +3362,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 12",
       "quote": "In accordance with rule 33A of the PIC Rules, Gen AI must not be used in generating the content of written statements, or other material that is intended to reflect a witness’s or other person’s evidence and/or opinion (such as the claimant or injured worker), or other material tendered in evidence or used in cross examination. This paragraph does not prohibit the use of Gen AI for work that is merely preparatory to the drafting of the statement or other document setting out the witness’s or other person’s evidence and/or opinion."
     },
@@ -3375,7 +3375,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 12. Quote completed to the end of the carve-out sentence. Passive provision; actor recorded as any person."
+      "notes": "Re-read para 12. Quote completed to the end of the carve-out sentence. Passive provision; actor recorded as any person. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3392,7 +3392,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 13",
       "quote": "Statements should contain and reflect a person’s own knowledge, not AI-generated content."
     },
@@ -3405,7 +3405,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 13; verbatim and complete. No actor is named; recorded as any person."
+      "notes": "Re-read para 13; verbatim and complete. No actor is named; recorded as any person. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3421,7 +3421,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 14",
       "quote": "Gen AI must not be used for the purpose of altering, embellishing, strengthening or diluting or otherwise rephrasing evidence when expressed in written form."
     },
@@ -3434,7 +3434,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 14; verbatim and complete."
+      "notes": "Re-read para 14; verbatim and complete. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3453,7 +3453,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraphs 15-16",
       "quote": "All written statements must contain a disclosure that Gen AI was not used in generating:(a) its content (including by way of altering, embellishing, strengthening or diluting or rephrasing evidence); or(b) the content of any annexure or exhibit to thestatement, subject to paragraph [16].16. For the avoidance of doubt, the deponent of the written statement is not required to make the disclosure referred to in paragraph [15(b)] where the annexure or exhibit was not prepared or created for the purposes of the proceedings."
     },
@@ -3466,7 +3466,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read paras 15-16. Quote extended to the first sentence of para 16, which supports the exception and identifies the deponent as the discloser. Source reads 'thestatement' (sic); quoted verbatim."
+      "notes": "Re-read paras 15-16. Quote extended to the first sentence of para 16, which supports the exception and identifies the deponent as the discloser. Source reads 'thestatement' (sic); quoted verbatim. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3485,7 +3485,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 16",
       "quote": "Alternatively, where the deponent is aware that Gen AI was used in the preparation or generation of any annexure or exhibit to a statement, this must be disclosed. This disclosure must identify which annexure or exhibit has been prepared or generated by Gen AI, the program used, how it has been used, and when."
     },
@@ -3498,7 +3498,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 16 (second and third sentences); verbatim and complete. Independent positive-disclosure duty, distinct from the para 15 negative disclosure."
+      "notes": "Re-read para 16 (second and third sentences); verbatim and complete. Independent positive-disclosure duty, distinct from the para 15 negative disclosure. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3516,7 +3516,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 17",
       "quote": "Legal practitioners must ensure that their clients, and/or investigators who are obtaining and/or preparing statements for the purposes of proceedings are aware of these requirements of disclosure, and it is suggested that such disclosure be stated in a paragraph of the statement, as follows:\"Generative artificial intelligence was not used to generate\"(a) this statement.(b) any annexure/exhibit to this statement, [where applicable: other than annexure/exhibit marked [insert]]”."
     },
@@ -3529,7 +3529,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 17. Quote expanded to include the suggested disclosure wording referenced in the action; the suggested form is hortatory ('it is suggested'), the awareness duty is 'must'."
+      "notes": "Re-read para 17. Quote expanded to include the suggested disclosure wording referenced in the action; the suggested form is hortatory ('it is suggested'), the awareness duty is 'must'. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3549,7 +3549,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 18",
       "quote": "In accordance with r 133C of the PIC Rules, Where Gen AI has been used in the preparation of written submissions or arguments, whether the written submissions or arguments are a requirement of enabling legislation (such as written grounds of appeal under s 352 of the Workplace Injury Management and Workers Compensation Act 1998), the PIC Rules, or a direction of the Commission and its decision-makers, the author must verify in the body of the submissions that all citations, legal and academic authority and case law and legislative references:(a) exist,(b) are accurate, and(c) are relevant to the proceedings,and make similar verification in relation to references to evidence in written submissions or arguments to evidence."
     },
@@ -3562,7 +3562,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 18. Quote expanded to the whole provision so the condition's scope language and (a)-(c) are supported."
+      "notes": "Re-read para 18. Quote expanded to the whole provision so the condition's scope language and (a)-(c) are supported. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3578,7 +3578,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 19",
       "quote": "Such verification must not be carried out by using a Gen AI tool or program."
     },
@@ -3591,7 +3591,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 19; verbatim. PIC omits 'solely' (an absolute bar, unlike SC Gen 23 para 17); preserved. No actor is named; recorded as any person."
+      "notes": "Re-read para 19; verbatim. PIC omits 'solely' (an absolute bar, unlike SC Gen 23 para 17); preserved. No actor is named; recorded as any person. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3607,7 +3607,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 20",
       "quote": "Any use of Gen AI to prepare written submissions or argument does not qualify or absolve the author(s) of any professional or ethical obligations to the Commission or the administration of justice."
     },
@@ -3620,7 +3620,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 20; verbatim. Saving provision retained with descriptive modality."
+      "notes": "Re-read para 20; verbatim. Saving provision retained with descriptive modality. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3640,7 +3640,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 22",
       "quote": "In accordance with rule 33B of the PIC Rules, Gen AI must not be used to draft or prepare the content of an expert report (or any part of an expert report) without it being disclosed in the report."
     },
@@ -3653,7 +3653,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 22; verbatim and complete. PIC substitutes disclosure for the SC Gen 23 leave requirement; preserved. Passive provision; actor recorded as any person."
+      "notes": "Re-read para 22; verbatim and complete. PIC substitutes disclosure for the SC Gen 23 leave requirement; preserved. Passive provision; actor recorded as any person. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3673,7 +3673,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 23",
       "quote": "If an expert witness uses Gen AI for any purpose in preparing an expert report which may be used for proceedings in the Commission, the expert witness must:(a) disclose in the report what part(s) of it was prepared using Gen AI, the name and version of the Gen AI program and date it was used;(b) keep records and identify in an annexure to the report a record of how the Gen AI tool or program was used (for example any prompts used, any default values used, and any variables set); and(c) if the use of Gen AI is regulated or addressed by any relevant code of practice or principles that bind or apply to the expert, such as this Procedural Direction, Procedural Direction PIC 4 – Expert Witness Evidence, and the relevant PIC Rules, identify that fact and annex to the report a copy of the relevant code(s) or principle(s)."
     },
@@ -3686,7 +3686,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 23. Quote expanded to (a)-(c). Confirmed PIC has no leave-to-dispense exception for the record annexure (unlike SC Gen 23); none recorded."
+      "notes": "Re-read para 23. Quote expanded to (a)-(c). Confirmed PIC has no leave-to-dispense exception for the record annexure (unlike SC Gen 23); none recorded. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3706,7 +3706,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 25",
       "quote": "In an effort to adhere with the Gen AI Practice Notes of the District Court and Supreme Court of New South Wales where work injury damages proceedings are heard, expert reports which are attached to a pre-filing statement within the meaning of section 315 of the Workplace Injury Management and Workers Compensation Act 1998 and which are filed in the Commission in proceedings (such as Applications to Strike Out a Pre-Filing Statement, Applications to Cure a Defective Pre-Filing Statement, and Applications for Mediation) are subject to the requirements set out above."
     },
@@ -3719,7 +3719,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 25. Quote expanded to the whole paragraph. 'Are subject to the requirements' recorded as a must-comply application provision; no actor is named, so any person is recorded."
+      "notes": "Re-read para 25. Quote expanded to the whole paragraph. 'Are subject to the requirements' recorded as a must-comply application provision; no actor is named, so any person is recorded. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3736,7 +3736,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 26",
       "quote": "Legal practitioners and unrepresented parties must draw the requirements of this Procedural Direction, Procedural Direction PIC 4 – Expert Witness Evidence, and the PIC Rules to the attention of experts when instructing them. This includes, but is not limited to, informing experts such as independent medical examiners or treating medical specialists and allied health professionals who are engaged to prepare a report which may be used in proceedings in the Commission."
     },
@@ -3749,7 +3749,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 26. Quote extended to the second sentence, which supports the named categories of expert."
+      "notes": "Re-read para 26. Quote extended to the second sentence, which supports the named categories of expert. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3767,7 +3767,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 27",
       "quote": "In accordance with rule 133B of the PIC Rules, parties must not use or join any artificial intelligence technology, tools, applications or programs to any proceedings before the Commission, held either in-person or virtually. The technology subject of this restriction is not limited to Gen AI, but includes AI assistant technology, such as speech-to-text and transcription applications; virtual courtroom and hybrid hearing management tools; AI-powered translation and language accessibility tools; AI-driven sentiment and behavioural analysis tools, and AI-powered legal chatbots and assistants."
     },
@@ -3780,7 +3780,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 27. Quote extended to the second sentence listing the covered technologies. Removed the unsupported 'recording' topic; para 29 is a separate descriptive warning and is not extracted."
+      "notes": "Re-read para 27. Quote extended to the second sentence listing the covered technologies. Removed the unsupported 'recording' topic; para 29 is a separate descriptive warning and is not extracted. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3798,7 +3798,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 28",
       "quote": "Legal practitioners must be aware of the limits, risks and shortcomings of these tools, including those outlined at [8] above. These tools pose security risks to the confidentiality of Commission proceedings and information, particularly where other parties or attendees are unaware of their use."
     },
@@ -3811,7 +3811,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 28 (first two sentences). Quote extended to the second sentence, which supports the security-risk detail."
+      "notes": "Re-read para 28 (first two sentences). Quote extended to the second sentence, which supports the security-risk detail. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -3828,7 +3828,7 @@
     ],
     "source": {
       "url": "https://www.pi.nsw.gov.au/resources/procedural-directions/procedural-direction-pic13-use-of-generative-artificial-intelligence",
-      "contentHash": "cbdd2cb402101038b5e0a52eb83e4ed67671c71d9a5cb0699050573a0b5550e4",
+      "contentHash": "31611b1bd2ed905070dc7ef8d0746b149739468d61b187f88d4c6cc8b7235e56",
       "locator": "paragraph 28",
       "quote": "Any artificial intelligence function must be disabled by the parties at the outset of an audio, audio-visual or hybrid listing."
     },
@@ -3841,7 +3841,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Re-read para 28 (third sentence); verbatim and complete. Actor 'parties' is express."
+      "notes": "Re-read para 28 (third sentence); verbatim and complete. Actor 'parties' is express. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c)."
     }
   },
   {
@@ -8653,8 +8653,8 @@
       "awareness"
     ],
     "source": {
-      "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-      "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+      "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
       "locator": "Introduction, third paragraph",
       "quote": "You should familiarise yourself with these guidelines to ensure that if you use Gen AI to assist you in conducting your case, you do not breach any obligations you may owe to the Courts, to the other parties, or under other laws such as laws relating to confidentiality."
     },
@@ -8667,7 +8667,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Second pass: quote completed to the end of the sentence to support the confidentiality-laws example in the action."
+      "notes": "Second pass: quote completed to the end of the sentence to support the confidentiality-laws example in the action. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-28cdf398-7925-443b-a087-fa91dc859d8f)."
     }
   },
   {
@@ -8687,8 +8687,8 @@
       "privilege"
     ],
     "source": {
-      "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-      "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+      "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
       "locator": "heading 'What is the risk of breaching these obligations if I use Gen AI?', second paragraph",
       "quote": "Documents covered by the Harman obligation, documents with information subject to suppression orders, documents between you and your lawyer and documents regarding settlement discussions should not be uploaded to a Gen AI system. Only upload these documents if you are satisfied that the system is a closed system and this information will not be released or used for training."
     },
@@ -8701,7 +8701,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Second pass: verbatim confirmed. First-pass item restating the general Harman obligation (heading 'What is the Harman obligation?') removed as descriptive background of general law rather than a requirement imposed by this sheet; its footnote exceptions were also non-contiguous with the quote."
+      "notes": "Second pass: verbatim confirmed. First-pass item restating the general Harman obligation (heading 'What is the Harman obligation?') removed as descriptive background of general law rather than a requirement imposed by this sheet; its footnote exceptions were also non-contiguous with the quote. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-28cdf398-7925-443b-a087-fa91dc859d8f)."
     }
   },
   {
@@ -8719,8 +8719,8 @@
       "contempt"
     ],
     "source": {
-      "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-      "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+      "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
       "locator": "heading 'What is the risk of breaching these obligations if I use Gen AI?', third paragraph",
       "quote": "If it is found that you have uploaded documents in breach of the Harman obligation, you may be found to be in contempt of court. Contempt of court means you've broken a court rule or obligation. You may have to pay a fine, be taken into custody, be required to pay the other party's legal costs, pay compensation to the other party, or the court might make other orders against you."
     },
@@ -8733,7 +8733,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Second pass: quote expanded to the full paragraph so the listed consequences in the action are supported."
+      "notes": "Second pass: quote expanded to the full paragraph so the listed consequences in the action are supported. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-28cdf398-7925-443b-a087-fa91dc859d8f)."
     }
   },
   {
@@ -8751,8 +8751,8 @@
       "harman undertaking"
     ],
     "source": {
-      "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-      "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+      "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
       "locator": "heading 'What is the risk of breaching these obligations if I use Gen AI?', fourth paragraph",
       "quote": "Unless you are certain that the Gen AI system won't share your documents, do not upload documents you got from another party. You can still use Gen AI to ask general legal questions without uploading any documents."
     },
@@ -8765,7 +8765,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Second pass: verbatim confirmed; direct imperative rendered as must_not with the certainty exception."
+      "notes": "Second pass: verbatim confirmed; direct imperative rendered as must_not with the certainty exception. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-28cdf398-7925-443b-a087-fa91dc859d8f)."
     }
   },
   {
@@ -8783,8 +8783,8 @@
       "due diligence"
     ],
     "source": {
-      "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-      "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+      "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
       "locator": "heading 'Understanding ‘open’ and ‘closed’ AI systems', third paragraph",
       "quote": "Before uploading documents, you need to find out several things: • Will my documents be used to improve the AI? • Will my documents be saved after we’re done using them? • Does [model provider] have a paid account that offers improved data security? • What happens to my documents if I stop paying? • Who can access the documents I upload?"
     },
@@ -8797,7 +8797,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Second pass: quote expanded to all five bullet questions so each element of the action is supported. 'Need to' rendered as must."
+      "notes": "Second pass: quote expanded to all five bullet questions so each element of the action is supported. 'Need to' rendered as must. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-28cdf398-7925-443b-a087-fa91dc859d8f)."
     }
   },
   {
@@ -8813,8 +8813,8 @@
       "responsibility"
     ],
     "source": {
-      "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-      "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+      "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
       "locator": "heading 'Verifying legal sources and references', third paragraph",
       "quote": "You should not use what Gen AI tells you without checking it first. If you give the court information from Gen AI that turns out to be wrong, you are responsible for that mistake."
     },
@@ -8827,7 +8827,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Second pass: verbatim confirmed."
+      "notes": "Second pass: verbatim confirmed. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-28cdf398-7925-443b-a087-fa91dc859d8f)."
     }
   },
   {
@@ -8842,8 +8842,8 @@
       "legal advice"
     ],
     "source": {
-      "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-      "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+      "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
       "locator": "heading 'How can I reduce the risk of getting incorrect information?', final paragraph",
       "quote": "Even if you ask the right questions, you cannot treat the answers as if they are legal advice. The only way you can receive legal advice is to instruct a qualified lawyer."
     },
@@ -8856,7 +8856,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Second pass: verbatim confirmed; 'cannot' rendered as must_not."
+      "notes": "Second pass: verbatim confirmed; 'cannot' rendered as must_not. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-28cdf398-7925-443b-a087-fa91dc859d8f)."
     }
   },
   {
@@ -8872,8 +8872,8 @@
       "resources"
     ],
     "source": {
-      "url": "https://www.courts.sa.gov.au/download/generative-ai-guidelines-and-information-sheet-for-self-represented-litigants?filename=Gen+AI+Information+Sheet+for+Self-Represented+Litigants.pdf&ind=1766530873177&refresh=694b263004da61766532656&wpdmdl=25796",
-      "contentHash": "974fa5eef71ab195d51c387b5db6776f20b7843e6bfb35390940ed2e724bcaf3",
+      "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Gen%20AI%20Information%20Sheet%20for%20Self-Represented%20Litigants.pdf",
+      "contentHash": "dbd8a390a49b06c42612aa586d03c2d702831206ec59798a6714cbe889440baa",
       "locator": "heading 'How can I check whether information from Gen AI is correct before I put it in a court document?'",
       "quote": "How can I check whether information from Gen AI is correct before I put it in a court document? Use these websites to check information from Gen AI. • For cases and laws, you can use Austlii ( www.austlii.edu.au ) or BarNet JADE ( www.jade.io ) to search for court cases and laws from all Australian states including South Australia. You can find useful videos on YouTube that will explain how to use Austlii. • You can also use SA Legislation ( www.legislation.sa.gov.au ) to find South Australian laws, which includes Acts and Regulations. • For general information about the law that applies in South Australia you can look at the Law Handbook ( https://lawhandbook.sa.gov.au ) which is prepared by the Legal Services Commission of South Australia."
     },
@@ -8886,7 +8886,7 @@
       "status": "verified",
       "reviewedAt": "2026-08-26T14:01:41.059Z",
       "reviewedBy": "Claude Fable",
-      "notes": "Second pass: quote expanded to include the heading (which supplies 'before I put it in a court document') and all three website bullets named in the action. Imperative in an information sheet retained as should, consistent with the first pass."
+      "notes": "Second pass: quote expanded to include the heading (which supplies 'before I put it in a court document') and all three website bullets named in the action. Imperative in an information sheet retained as should, consistent with the first pass. Renewed with the record on 2027-01-02: the exact quote is still in the re-checked source (source-review-28cdf398-7925-443b-a087-fa91dc859d8f)."
     }
   },
   {

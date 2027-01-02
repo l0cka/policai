@@ -450,6 +450,21 @@
           "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4"
         }
       ]
+    },
+    {
+      "id": "2027-01-02-31",
+      "proposedAt": "2027-01-02T12:32:10.461Z",
+      "proposedBy": "Claude (agent)",
+      "entries": [
+        {
+          "id": "source-review-4090e08f-17ea-4614-aebd-452f1eaa6b7c",
+          "proposalHash": "e94d4ff5dba3d6e32f3f801b28f96d6ebcbd212133be9458037cf438186470ae"
+        },
+        {
+          "id": "source-review-28cdf398-7925-443b-a087-fa91dc859d8f",
+          "proposalHash": "12dd5f74b726a1c6e1df2caf6f9e3faaceb2467f014ad1d194cfa466f71ed6b4"
+        }
+      ]
     }
   ]
 }

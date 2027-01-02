@@ -32,6 +32,12 @@ async function propose(options: CliValues<typeof COMMANDS.propose>) {
       console.log(
         `- ${proposal.id} (${proposal.proposalCode}) ${record?.date ?? ''} ${record?.title ?? proposal.title}\n  ${proposal.sourceUrl}`,
       );
+      const { renewed, returnedToReview } = proposal.courtRequirements;
+      if (renewed.length + returnedToReview.length > 0) {
+        console.log(
+          `  Court requirements: ${renewed.length} renewed by this signature, ${returnedToReview.length} returned to review${returnedToReview.length > 0 ? ` (${returnedToReview.join(', ')})` : ''}`,
+        );
+      }
     }
   }
 }
