@@ -1234,7 +1234,7 @@
   {
     "id": "federal-privacy-and-other-legislation-amendment-act-2024",
     "title": "Privacy and Other Legislation Amendment Act 2024",
-    "description": "Federal Act amending the Privacy Act 1988 and other laws. Schedule 1, Part 15 (items 87 and 88) requires an APP entity's privacy policy to explain when it uses personal information in computer programs that make, or substantially and directly contribute to, decisions that could significantly affect an individual's rights or interests (new APP 1.7 to 1.9). Those automated decision provisions start on 10 December 2026. Most of Schedule 1 commenced on 11 December 2024 and Schedule 2 (the statutory tort for serious invasions of privacy) on 10 June 2025.",
+    "description": "Federal Act amending the Privacy Act 1988 and other laws. Schedule 1, Part 15 (items 87 and 88) requires an APP entity's privacy policy to explain when it uses personal information in computer programs that make, or substantially and directly contribute to, decisions that could significantly affect an individual's rights or interests (new APP 1.7 to 1.9). Those automated decision provisions started on 10 December 2026. Most of Schedule 1 commenced on 11 December 2024 and Schedule 2 (the statutory tort for serious invasions of privacy) on 10 June 2025.",
     "jurisdiction": "federal",
     "type": "legislation",
     "status": "active",
@@ -1279,25 +1279,25 @@
           "url": "https://www.legislation.gov.au/C2024A00128/asmade/text",
           "finalUrl": "https://www.legislation.gov.au/C2024A00128/asmade/text",
           "title": "Privacy and Other Legislation Amendment Act 2024 - Federal Register of Legislation",
-          "retrievedAt": "2026-10-22T05:56:10.210Z",
+          "retrievedAt": "2027-01-02T11:55:09.197Z",
           "contentType": "text/html",
-          "contentHash": "17970bf12e0df01c2f88197417a4b118113f87d7f4ed87cd13b53f7be5b4e8e2",
+          "contentHash": "a84ca469c698563ae278b328d219b8206d3a4b9f664ba02e8d5b47241e0db3c6",
           "linkedDocuments": [],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-10-22T05:56:10.210Z",
+            "capturedAt": "2027-01-02T11:55:09.197Z",
             "capturedBy": "Claude (agent)",
             "requestedBy": "Daniel Alkurdi",
-            "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 128 of 2024 (C2024A00128), rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-            "pageContentHash": "d5e76d9df4ff126873e9c9a5582dd1b6271e612e41333205e9e0aaf7be8aed49",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text. Section 13K was read in the current Privacy Act 1988 compilation in the same session.",
+            "pageContentHash": "73bb4ee95afd7c465217474f37ab83b6153dc3f2e27437352473d818757db47d",
             "characterCount": 107752
           },
           "reviewedDate": {
             "date": "2024-12-11",
             "precision": "day",
-            "reviewedAt": "2026-10-22T07:41:33.800Z",
+            "reviewedAt": "2027-01-02T12:01:28.974Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "The captured as-made text records Royal Assent on 10 December 2024; its commencement table starts most of Schedule 1 the day after assent. The Federal Register versions of the Privacy Act 1988 start compilation 101 (C2024C00833) on 11 December 2024 for those items, compilation 103 on 10 June 2025 for Schedule 2, and schedule sch 1 items 87 and 88 for 10 December 2026."
+            "notes": "The captured as-made text records Royal Assent on 10 December 2024; its commencement table starts most of Schedule 1 the day after assent. The Federal Register versions of the Privacy Act 1988 start compilation 101 (C2024C00833) on 11 December 2024 for those items, compilation 103 on 10 June 2025 for Schedule 2, and schedule sch 1 items 87 and 88 for 10 December 2026. Rechecked 2 January 2027."
           }
         }
       },
@@ -1338,8 +1338,8 @@
       "Parliament of Australia"
     ],
     "sourceUrl": "https://www.legislation.gov.au/C2024A00128/asmade/text",
-    "content": "Schedule 1 amends the Privacy Act 1988, including a Children's Online Privacy Code, new enforcement and declaration powers for the Information Commissioner, and Part 15 \"Automated decisions and privacy policies\". Part 15 inserts Australian Privacy Principles 1.7 to 1.9: where an APP entity has arranged for a computer program to make, or do a thing substantially and directly related to making, a decision that could reasonably be expected to significantly affect an individual's rights or interests, and personal information is used in the program, its APP privacy policy must say what kinds of personal information are used and what kinds of decisions are made. Schedule 2 inserts a statutory tort for serious invasions of privacy. Schedule 3 amends the Criminal Code to create offences for doxxing.",
-    "aiSummary": "Federal privacy reforms assented on 10 December 2024. New APP 1.7 to 1.9 require privacy policies to disclose automated decisions that significantly affect individuals, from 10 December 2026.",
+    "content": "## What it requires\n- **Describe automated decisions in the privacy policy.** List the kinds of personal information used, the kinds of decisions made solely by a program, and the kinds a program substantially and directly helps make. [APP 1.7, 1.8]\n- **Count good and bad outcomes, and refusals.** Examples in the Act are granting or refusing a statutory benefit, decisions affecting contract rights, and access to a significant service or support. [APP 1.9]\n- **Include older systems.** The rule applies to decisions made after it commenced, even if the system was set up, or the information collected, before then. [Sch 1, item 89]\n## If you don't comply\n- Breaching APP 1.7 can contravene a civil penalty provision, for which the regulator can issue an infringement notice or a compliance notice. [Privacy Act s 13K]\n## Also in this Act\n- **Privacy tort.** Individuals can sue for serious invasions of privacy, from 10 June 2025. [Sch 2]\n- **Doxxing offences.** Publishing personal data in a menacing or harassing way became a crime on 11 December 2024. [Sch 3]",
+    "aiSummary": "Since 10 December 2026, an organisation covered by the Australian Privacy Principles must say in its privacy policy when a computer program uses personal information to make, or substantially and directly help make, decisions that could significantly affect people. The rule covers any computer program, not only AI.",
     "tags": [
       "Privacy Act",
       "automated decision-making",
@@ -1354,7 +1354,7 @@
       "transparency-disclosure"
     ],
     "createdAt": "2026-10-22T05:55:28.601Z",
-    "updatedAt": "2026-10-22T07:41:33.800Z",
+    "updatedAt": "2027-01-02T12:01:28.974Z",
     "legislative": {
       "kind": "bill",
       "ref": {
@@ -1466,38 +1466,38 @@
         }
       ]
     },
-    "lastReviewedAt": "2026-10-22T07:41:33.800Z",
+    "lastReviewedAt": "2027-01-02T12:01:28.974Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.legislation.gov.au/C2024A00128/asmade/text",
         "finalUrl": "https://www.legislation.gov.au/C2024A00128/asmade/text",
         "title": "Privacy and Other Legislation Amendment Act 2024 - Federal Register of Legislation",
-        "retrievedAt": "2026-10-22T05:56:10.210Z",
+        "retrievedAt": "2027-01-02T11:55:09.197Z",
         "contentType": "text/html",
-        "contentHash": "17970bf12e0df01c2f88197417a4b118113f87d7f4ed87cd13b53f7be5b4e8e2",
+        "contentHash": "a84ca469c698563ae278b328d219b8206d3a4b9f664ba02e8d5b47241e0db3c6",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-10-22T05:56:10.210Z",
+          "capturedAt": "2027-01-02T11:55:09.197Z",
           "capturedBy": "Claude (agent)",
           "requestedBy": "Daniel Alkurdi",
-          "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 128 of 2024 (C2024A00128), rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-          "pageContentHash": "d5e76d9df4ff126873e9c9a5582dd1b6271e612e41333205e9e0aaf7be8aed49",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text. Section 13K was read in the current Privacy Act 1988 compilation in the same session.",
+          "pageContentHash": "73bb4ee95afd7c465217474f37ab83b6153dc3f2e27437352473d818757db47d",
           "characterCount": 107752
         },
         "reviewedDate": {
           "date": "2024-12-11",
           "precision": "day",
-          "reviewedAt": "2026-10-22T07:41:33.800Z",
+          "reviewedAt": "2027-01-02T12:01:28.974Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "The captured as-made text records Royal Assent on 10 December 2024; its commencement table starts most of Schedule 1 the day after assent. The Federal Register versions of the Privacy Act 1988 start compilation 101 (C2024C00833) on 11 December 2024 for those items, compilation 103 on 10 June 2025 for Schedule 2, and schedule sch 1 items 87 and 88 for 10 December 2026."
+          "notes": "The captured as-made text records Royal Assent on 10 December 2024; its commencement table starts most of Schedule 1 the day after assent. The Federal Register versions of the Privacy Act 1988 start compilation 101 (C2024C00833) on 11 December 2024 for those items, compilation 103 on 10 June 2025 for Schedule 2, and schedule sch 1 items 87 and 88 for 10 December 2026. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-22T07:41:33.800Z",
+      "checkedAt": "2027-01-02T12:01:28.974Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi on decision card https://claude.ai/code/project/chan_019nKBbCzGtpRmfKqX3Xisd7?thread=cmsg_019nKBbCzGtpRmfKqX3Xisd79SQ9JhoFnEooWZHjqMweh8&message=cmsg_019nKBbCzGtpRmfKqX3Xisd7HBJv1U5LYgUnunCTESCxT8 (proposal 1f8dc833). Proposed by Claude (agent), at the request of Daniel Alkurdi. APH bill r7249 progress parsed with parseAphProgress; commencements from frlCommencements over https://api.prod.legislation.gov.au/v1/Versions?$filter=titleId%20eq%20'C2004A03712'%20and%20start%20ge%202024-12-01T00%3A00%3A00&$select=titleId,start,reasons: 2024-12-11 sch 1 (items 1-4, 6-9, 11, 13-28, 30-34, 36-38, 40-42, 49-57A, 59, 61-63, 65, 66, 72, 82-85), sch 1 (item 5), sch 1 (item 43), sch 1 (item 10), sch 1 (item 12); 2025-06-10 sch 2 (items 1-10); 2026-12-10 sch 1 (items 87, 88)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 8e87 06b5 8b97 1617). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     }
   },
   {
@@ -1548,25 +1548,25 @@
           "url": "https://www.legislation.gov.au/F2024L00711/asmade/details",
           "finalUrl": "https://www.legislation.gov.au/F2024L00711/asmade/details",
           "title": "Online Safety (Relevant Electronic Services—Class 1A and Class 1B Material) Industry Standard 2024 - Federal Register of Legislation",
-          "retrievedAt": "2026-10-22T05:56:38.328Z",
+          "retrievedAt": "2027-01-02T11:55:06.729Z",
           "contentType": "text/html",
-          "contentHash": "af123d07f0aeddcce2256c3159688da8f6f10641f2a0aef808c7469ebbafb26f",
+          "contentHash": "e4f029fd9eca3a996ac3f0d0191e78069c594250368922daf9299ecbf2b13e22",
           "linkedDocuments": [],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-10-22T05:56:38.328Z",
+            "capturedAt": "2027-01-02T11:55:06.729Z",
             "capturedBy": "Claude (agent)",
             "requestedBy": "Daniel Alkurdi",
-            "notes": "Headless Chromium capture of the Federal Register of Legislation details page for F2024L00711, rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-            "pageContentHash": "43a52aeb2893c0b9b4b88e256ec115e905eac1115011dc84b451d4fa70c0acb7",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
+            "pageContentHash": "4728a5717e8ffd421b68b5676e28b3c32bdcd1927cf3aab78f1ff8ede235badf",
             "characterCount": 2234
           },
           "reviewedDate": {
             "date": "2024-12-22",
             "precision": "day",
-            "reviewedAt": "2026-10-22T07:41:33.269Z",
+            "reviewedAt": "2027-01-02T12:01:27.812Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00711/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22."
+            "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00711/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
           }
         }
       }
@@ -1575,8 +1575,8 @@
       "eSafety Commissioner"
     ],
     "sourceUrl": "https://www.legislation.gov.au/F2024L00711/asmade/details",
-    "content": "The standard applies to relevant electronic services, including messaging, email, dating and gaming services, and sets compliance measures for class 1A and class 1B material, including detection and removal, user reporting and annual reports to the Commissioner. Its risk assessment factors include the risk of such material generated by artificial intelligence. Tabled in both Houses on 24 June 2024. A Senate disallowance motion was withdrawn on 18 November 2024.",
-    "aiSummary": "eSafety industry standard for messaging, email, dating and gaming services on child sexual abuse and pro-terror material, including AI-generated material. In force since 22 December 2024.",
+    "content": "## What it requires\n- **Assess the risk.** A provider that has to do a risk assessment must consider AI-generated material, where relevant to the service. Messaging, dating and chat-enabled gaming services usually skip the assessment because the standard already sets their obligations. [ss 7(6), 8(5)(h)]\n- **Ban it and remove it.** Terms of use must prohibit the most serious material. Once aware of it, a provider must remove it as soon as practicable, unless removal is not technically feasible or reasonably practicable. [ss 13, 15]\n- **Detect known material.** Messaging, dating, chat-enabled gaming and high-risk services must look for known child sexual abuse material. All of these except dating services must also look for known pro-terror material. None has to weaken encryption to do so. [ss 19, 20]\n- **Report threats.** Material that shows a serious and immediate threat to someone in Australia must be reported to an enforcement authority. [s 16]\n- **Invest in safety.** Messaging, dating, chat-enabled gaming and high-risk services with 1,000,000 or more monthly Australian users must run a yearly development program that covers AI-generated material. [s 22]\n## If you don't comply\n- The civil penalty is 60,000 penalty units. eSafety can also require a compliance report. [Online Safety Act s 146; s 36]\n## Limits\n- Parliament has repealed the part of the Online Safety Act this standard is made under, from 2 December 2027, when the digital duty of care starts. [Online Safety Amendment (Digital Duty of Care) Act 2026, Sch 3]",
+    "aiSummary": "Messaging, email, dating and gaming services must act on the risk that people use them to share child sexual abuse, pro-terror and other extreme material. The rules count material made with AI, and larger services must invest in reducing the risk it creates.",
     "tags": [
       "eSafety",
       "industry standard",
@@ -1589,7 +1589,7 @@
       "generative-ai"
     ],
     "createdAt": "2026-10-22T05:55:28.601Z",
-    "updatedAt": "2026-10-22T07:41:33.269Z",
+    "updatedAt": "2027-01-02T12:01:27.812Z",
     "legislative": {
       "kind": "instrument",
       "ref": {
@@ -1649,38 +1649,38 @@
         }
       ]
     },
-    "lastReviewedAt": "2026-10-22T07:41:33.269Z",
+    "lastReviewedAt": "2027-01-02T12:01:27.812Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.legislation.gov.au/F2024L00711/asmade/details",
         "finalUrl": "https://www.legislation.gov.au/F2024L00711/asmade/details",
         "title": "Online Safety (Relevant Electronic Services—Class 1A and Class 1B Material) Industry Standard 2024 - Federal Register of Legislation",
-        "retrievedAt": "2026-10-22T05:56:38.328Z",
+        "retrievedAt": "2027-01-02T11:55:06.729Z",
         "contentType": "text/html",
-        "contentHash": "af123d07f0aeddcce2256c3159688da8f6f10641f2a0aef808c7469ebbafb26f",
+        "contentHash": "e4f029fd9eca3a996ac3f0d0191e78069c594250368922daf9299ecbf2b13e22",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-10-22T05:56:38.328Z",
+          "capturedAt": "2027-01-02T11:55:06.729Z",
           "capturedBy": "Claude (agent)",
           "requestedBy": "Daniel Alkurdi",
-          "notes": "Headless Chromium capture of the Federal Register of Legislation details page for F2024L00711, rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-          "pageContentHash": "43a52aeb2893c0b9b4b88e256ec115e905eac1115011dc84b451d4fa70c0acb7",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
+          "pageContentHash": "4728a5717e8ffd421b68b5676e28b3c32bdcd1927cf3aab78f1ff8ede235badf",
           "characterCount": 2234
         },
         "reviewedDate": {
           "date": "2024-12-22",
           "precision": "day",
-          "reviewedAt": "2026-10-22T07:41:33.269Z",
+          "reviewedAt": "2027-01-02T12:01:27.812Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00711/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22."
+          "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00711/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-22T07:41:33.269Z",
+      "checkedAt": "2027-01-02T12:01:27.812Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi on decision card https://claude.ai/code/project/chan_019nKBbCzGtpRmfKqX3Xisd7?thread=cmsg_019nKBbCzGtpRmfKqX3Xisd79SQ9JhoFnEooWZHjqMweh8&message=cmsg_019nKBbCzGtpRmfKqX3Xisd76ZMd88q4asfohMBVAzSUEu (proposal 4a6fc537). Proposed by Claude (agent), at the request of Daniel Alkurdi. Instrument events from parseFrlTitle over https://api.prod.legislation.gov.au/v1/Titles('F2024L00711'). The register's in-force-from-registration commencement was replaced with the s 2 date. Unrecognised scrutiny item: 2024-08-22 Notice of a disallowance motion by The Parliamentary Joint Committee On Human Rights, withdrawn."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 6b8e cef0 8361 943d). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     }
   },
   {
@@ -1928,25 +1928,25 @@
           "url": "https://www.legislation.gov.au/F2022L00062/asmade/details",
           "finalUrl": "https://www.legislation.gov.au/F2022L00062/asmade/details",
           "title": "Online Safety (Basic Online Safety Expectations) Determination 2022 - Federal Register of Legislation",
-          "retrievedAt": "2026-10-26T13:22:45.902Z",
+          "retrievedAt": "2027-01-02T11:55:06.726Z",
           "contentType": "text/html",
-          "contentHash": "c061bd82e674259fc0c10ba029e7c16b0b3f0c6261c9022b0d37cb314a6374ec",
+          "contentHash": "fd3babc49060bfa7d75b12ede87ee2069bd44b001a53c6996189a0bbcfb47794",
           "linkedDocuments": [],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-10-26T13:22:45.902Z",
+            "capturedAt": "2027-01-02T11:55:06.726Z",
             "capturedBy": "Claude (agent)",
             "requestedBy": "Daniel Alkurdi",
-            "notes": "Headless Chromium capture with the Policai/1.0 collector identity on Argus, 26 October 2026, of the Federal Register title page. The as-made Word document from api.prod.legislation.gov.au was read in the same session. Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022.",
-            "pageContentHash": "4af76a49a140a93e4b241ca33fd1b3160d5b9005788d7e6147c9edb4eabc18bd",
-            "characterCount": 1563
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The latest compilation of the determination (from 31 May 2024), the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session. The captured page is the as-made version, which the Register marks as superseded by that compilation.",
+            "pageContentHash": "66c252dde554fbccd5daec5a664d2995bd0db26b58cc20632ca18d3c247b8575",
+            "characterCount": 2065
           },
           "reviewedDate": {
             "date": "2022-01-24",
             "precision": "day",
-            "reviewedAt": "2026-10-27T07:29:59.873Z",
+            "reviewedAt": "2027-01-02T12:01:28.508Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022."
+            "notes": "Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022. Rechecked 2 January 2027."
           }
         }
       },
@@ -1986,8 +1986,8 @@
       "eSafety Commissioner"
     ],
     "sourceUrl": "https://www.legislation.gov.au/F2022L00062/asmade/details",
-    "content": "The expectations are not directly enforceable, but the eSafety Commissioner can require providers to report on how they meet them and publish statements about compliance. Section 8A, inserted in 2024, gives examples of reasonable steps for generative AI capabilities: safety risk assessments across design, deployment and post-deployment, explanatory tools for end users, keeping unlawful or harmful material out of training data, and detecting and preventing prompts that generate unlawful or harmful material.",
-    "aiSummary": "Federal basic online safety expectations for online services. A 2024 amendment added expectations for generative AI capabilities and recommender systems.",
+    "content": "## What it expects\n- **Build safety into generative AI.** Providers will take reasonable steps to consider user safety when designing, launching and maintaining AI features. [s 8A(1)]\n- **Limit harmful use.** Providers will take reasonable steps to minimise use of those features to produce unlawful or harmful material or activity. [s 8A(2)]\n- **Examples of reasonable steps.** These include safety risk assessments at every stage, explaining AI features and their risks to users, keeping harmful material out of training data, and blocking prompts that would generate it. [s 8A(3)]\n- **Make recommender systems safer.** Providers will take reasonable steps to stop them amplifying unlawful or harmful material. [s 8B]\n- **Answer the Commissioner.** Providers will respond within 30 days to a request for information about their safety measures. [s 20(3)]\n## If you don't comply\n- The Commissioner can publish a statement that a provider has contravened the expectations. [Online Safety Act s 48]\n- Ignoring a formal reporting notice is different: it carries a civil penalty of 500 penalty units. [Online Safety Act ss 49, 50]\n## Limits\n- Parliament has repealed the part of the Online Safety Act that supports these expectations, from 2 December 2027, when the digital duty of care starts. [Online Safety Amendment (Digital Duty of Care) Act 2026, Sch 2 item 13]",
+    "aiSummary": "Social media, messaging and other online services that use or offer generative AI are expected to build in safety and limit its use for unlawful or harmful material. A court cannot enforce these expectations directly, but the eSafety Commissioner can make a provider report on how it meets them.",
     "tags": [
       "eSafety",
       "basic online safety expectations",
@@ -2000,7 +2000,7 @@
       "generative-ai"
     ],
     "createdAt": "2026-10-22T05:55:28.601Z",
-    "updatedAt": "2026-10-27T07:29:59.873Z",
+    "updatedAt": "2027-01-02T12:01:28.508Z",
     "legislative": {
       "kind": "instrument",
       "ref": {
@@ -2072,38 +2072,38 @@
         }
       ]
     },
-    "lastReviewedAt": "2026-10-27T07:29:59.873Z",
+    "lastReviewedAt": "2027-01-02T12:01:28.508Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.legislation.gov.au/F2022L00062/asmade/details",
         "finalUrl": "https://www.legislation.gov.au/F2022L00062/asmade/details",
         "title": "Online Safety (Basic Online Safety Expectations) Determination 2022 - Federal Register of Legislation",
-        "retrievedAt": "2026-10-26T13:22:45.902Z",
+        "retrievedAt": "2027-01-02T11:55:06.726Z",
         "contentType": "text/html",
-        "contentHash": "c061bd82e674259fc0c10ba029e7c16b0b3f0c6261c9022b0d37cb314a6374ec",
+        "contentHash": "fd3babc49060bfa7d75b12ede87ee2069bd44b001a53c6996189a0bbcfb47794",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-10-26T13:22:45.902Z",
+          "capturedAt": "2027-01-02T11:55:06.726Z",
           "capturedBy": "Claude (agent)",
           "requestedBy": "Daniel Alkurdi",
-          "notes": "Headless Chromium capture with the Policai/1.0 collector identity on Argus, 26 October 2026, of the Federal Register title page. The as-made Word document from api.prod.legislation.gov.au was read in the same session. Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022.",
-          "pageContentHash": "4af76a49a140a93e4b241ca33fd1b3160d5b9005788d7e6147c9edb4eabc18bd",
-          "characterCount": 1563
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The latest compilation of the determination (from 31 May 2024), the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session. The captured page is the as-made version, which the Register marks as superseded by that compilation.",
+          "pageContentHash": "66c252dde554fbccd5daec5a664d2995bd0db26b58cc20632ca18d3c247b8575",
+          "characterCount": 2065
         },
         "reviewedDate": {
           "date": "2022-01-24",
           "precision": "day",
-          "reviewedAt": "2026-10-27T07:29:59.873Z",
+          "reviewedAt": "2027-01-02T12:01:28.508Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022."
+          "notes": "Section 2 of the as-made instrument (commencement table, item 1): \"The whole of this instrument.\" commences \"The day after this instrument is registered.\" The Federal Register title page shows \"Registered 23 January 2022\" (Titles API asMadeRegisteredAt 2022-01-23T10:00:42), so the instrument commenced on 24 January 2022. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-27T07:29:59.873Z",
+      "checkedAt": "2027-01-02T12:01:28.508Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi on decision card https://claude.ai/code/project/chan_019nKBbCzGtpRmfKqX3Xisd7?thread=cmsg_019nKBbCzGtpRmfKqX3Xisd7QBtuy9Yo71xan9RzFcY5HC#cmsg_019nKBbCzGtpRmfKqX3Xisd71d1Jnur1q3CAg2Cvhdskb8 (proposal c678d400). Proposed by Claude (agent). Move commencement from the registration day (2022-01-23) to 2022-01-24 in dates[], effectiveDate and legislative.events. Registration stays 2022-01-23."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 89e4 c069 94d0 aa8c). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     }
   },
   {
@@ -2154,25 +2154,25 @@
           "url": "https://www.legislation.gov.au/F2024L00710/asmade/details",
           "finalUrl": "https://www.legislation.gov.au/F2024L00710/asmade/details",
           "title": "Online Safety (Designated Internet Services—Class 1A and Class 1B Material) Industry Standard 2024 - Federal Register of Legislation",
-          "retrievedAt": "2026-10-22T05:56:24.195Z",
+          "retrievedAt": "2027-01-02T11:55:06.730Z",
           "contentType": "text/html",
-          "contentHash": "de0429579f0a7371c9c98756905fa4c783df373a7971ad17178500574727d041",
+          "contentHash": "5999553861075b34123ff96503406cbd0141fd2c6e1182c079f416fe698add0b",
           "linkedDocuments": [],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-10-22T05:56:24.195Z",
+            "capturedAt": "2027-01-02T11:55:06.730Z",
             "capturedBy": "Claude (agent)",
             "requestedBy": "Daniel Alkurdi",
-            "notes": "Headless Chromium capture of the Federal Register of Legislation details page for F2024L00710, rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-            "pageContentHash": "5c44b0b73b787c98f9275f4b6873881f30e91cd5a5ce75d93c12a69b62c702d3",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
+            "pageContentHash": "1a0ddd80816010818437dd4cb474ceb0d970c0a9aec514da2aba59e7b1b0828d",
             "characterCount": 2234
           },
           "reviewedDate": {
             "date": "2024-12-22",
             "precision": "day",
-            "reviewedAt": "2026-10-22T06:08:02.182Z",
+            "reviewedAt": "2027-01-02T12:01:28.295Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00710/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22."
+            "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00710/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
           }
         }
       }
@@ -2181,8 +2181,8 @@
       "eSafety Commissioner"
     ],
     "sourceUrl": "https://www.legislation.gov.au/F2024L00710/asmade/details",
-    "content": "The standard applies to designated internet services, including high impact generative AI services and model distribution platforms, and sets compliance measures for class 1A and class 1B material, including requirements to detect, remove and deter such material and to report to the Commissioner. Tabled in both Houses on 24 June 2024. A Senate disallowance motion was withdrawn on 18 November 2024.",
-    "aiSummary": "eSafety industry standard for websites and apps, including generative AI services and model distribution platforms, on child sexual abuse and pro-terror material. In force since 22 December 2024.",
+    "content": "## What it requires\n- **Block harmful outputs.** A high impact generative AI service must prevent its AI features producing child sexual exploitation or pro-terror material, test its models regularly, and adjust them promptly. [s 22(3)(a)–(c)]\n- **Mark AI output and scan for abuse material.** It must be able to tell its model's outputs apart, and automatically detect child sexual abuse material in training data, prompts and outputs. [s 22(3)(d), (g)]\n- **Control hosted models.** A model distribution platform's terms must require uploaders to minimise the risk of misuse, and let the platform remove a model that is misused. [s 13(3)]\n- **Remove and report.** Providers must remove this material as soon as practicable once aware of it, and report serious and immediate threats to an enforcement authority. [ss 15, 18]\n- **Tell eSafety about new features.** This applies unless the provider reasonably believes the change will not significantly increase the risk of generating high impact material. [s 33]\n## If you don't comply\n- The civil penalty is 60,000 penalty units. eSafety can also require a compliance report. [Online Safety Act s 146; s 36]\n## Limits\n- An AI service is outside the high impact category if its controls make the risk immaterial. [s 6]\n- Parliament has repealed the part of the Online Safety Act this standard is made under, from 2 December 2027, when the digital duty of care starts. [Online Safety Amendment (Digital Duty of Care) Act 2026, Sch 3]",
+    "aiSummary": "AI services capable of generating restricted or extreme material must stop people using them to make child sexual exploitation or pro-terror material, and must keep testing their models for that risk. Platforms that host AI models have their own duties. The standard also covers other websites, apps and online file storage.",
     "tags": [
       "eSafety",
       "industry standard",
@@ -2195,7 +2195,7 @@
       "generative-ai"
     ],
     "createdAt": "2026-10-22T05:55:28.601Z",
-    "updatedAt": "2026-10-22T06:08:02.182Z",
+    "updatedAt": "2027-01-02T12:01:28.295Z",
     "legislative": {
       "kind": "instrument",
       "ref": {
@@ -2255,38 +2255,38 @@
         }
       ]
     },
-    "lastReviewedAt": "2026-10-22T06:08:02.182Z",
+    "lastReviewedAt": "2027-01-02T12:01:28.295Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.legislation.gov.au/F2024L00710/asmade/details",
         "finalUrl": "https://www.legislation.gov.au/F2024L00710/asmade/details",
         "title": "Online Safety (Designated Internet Services—Class 1A and Class 1B Material) Industry Standard 2024 - Federal Register of Legislation",
-        "retrievedAt": "2026-10-22T05:56:24.195Z",
+        "retrievedAt": "2027-01-02T11:55:06.730Z",
         "contentType": "text/html",
-        "contentHash": "de0429579f0a7371c9c98756905fa4c783df373a7971ad17178500574727d041",
+        "contentHash": "5999553861075b34123ff96503406cbd0141fd2c6e1182c079f416fe698add0b",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-10-22T05:56:24.195Z",
+          "capturedAt": "2027-01-02T11:55:06.730Z",
           "capturedBy": "Claude (agent)",
           "requestedBy": "Daniel Alkurdi",
-          "notes": "Headless Chromium capture of the Federal Register of Legislation details page for F2024L00710, rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-          "pageContentHash": "5c44b0b73b787c98f9275f4b6873881f30e91cd5a5ce75d93c12a69b62c702d3",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The standard as made, the Online Safety Act 2021 compilation of 1 January 2027 and Act No. 117 of 2026 were read on the Federal Register in the same session.",
+          "pageContentHash": "1a0ddd80816010818437dd4cb474ceb0d970c0a9aec514da2aba59e7b1b0828d",
           "characterCount": 2234
         },
         "reviewedDate": {
           "date": "2024-12-22",
           "precision": "day",
-          "reviewedAt": "2026-10-22T06:08:02.182Z",
+          "reviewedAt": "2027-01-02T12:01:28.295Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00710/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22."
+          "notes": "The captured details page records registration on 2024-06-21. Section 2 of the standard and its explanatory statement (https://www.legislation.gov.au/F2024L00710/asmade/2024-06-21/es/original/pdf) commence it six months after the day after registration on the Federal Register, which is 2024-12-22. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-22T06:08:02.182Z",
+      "checkedAt": "2027-01-02T12:01:28.295Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi on decision card https://claude.ai/code/project/chan_019nKBbCzGtpRmfKqX3Xisd7?thread=cmsg_019nKBbCzGtpRmfKqX3Xisd79SQ9JhoFnEooWZHjqMweh8&message=cmsg_019nKBbCzGtpRmfKqX3Xisd77QcxaYsio5UKRPAWXJxGZt (proposal 95806005). Proposed by Claude (agent), at the request of Daniel Alkurdi. Instrument events from parseFrlTitle over https://api.prod.legislation.gov.au/v1/Titles('F2024L00710'). The register's in-force-from-registration commencement was replaced with the s 2 date. Unrecognised scrutiny item: 2024-08-22 Notice of a disallowance motion by The Parliamentary Joint Committee On Human Rights, withdrawn."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 15be f646 ff51 5c61). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     }
   },
   {
@@ -2337,25 +2337,25 @@
           "url": "https://www.legislation.gov.au/C2024A00078/asmade/text",
           "finalUrl": "https://www.legislation.gov.au/C2024A00078/asmade/text",
           "title": "Criminal Code Amendment (Deepfake Sexual Material) Act 2024 - Federal Register of Legislation",
-          "retrievedAt": "2026-10-22T05:55:49.195Z",
+          "retrievedAt": "2027-01-02T11:55:08.032Z",
           "contentType": "text/html",
-          "contentHash": "5c4e2dc4b6ccf7be081d54aab8acddb7d8c866ea8129d0f48c2275e20c2636da",
+          "contentHash": "d7cbdf3507aa78e26af5b49cc97caa24148198ba0fd8071e56c9c1270000576d",
           "linkedDocuments": [],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-10-22T05:55:49.195Z",
+            "capturedAt": "2027-01-02T11:55:08.032Z",
             "capturedBy": "Claude (agent)",
             "requestedBy": "Daniel Alkurdi",
-            "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 78 of 2024 (C2024A00078), rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-            "pageContentHash": "579e5d0a50abb84f4e124c9753d7ffda9823985bfa6830d55a03dc0da5ec2b9a",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text.",
+            "pageContentHash": "de16748ff9cb39917ed54264e252a5afff5d6c8ae155ce6800cb5aa5cf24588c",
             "characterCount": 11565
           },
           "reviewedDate": {
             "date": "2024-09-03",
             "precision": "day",
-            "reviewedAt": "2026-10-22T06:08:01.663Z",
+            "reviewedAt": "2027-01-02T12:01:28.729Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "The captured as-made text records Royal Assent on 2 September 2024, and section 2 commences Schedule 1 on the day after assent. The Federal Register versions of the Criminal Code Act 1995 start compilation 160 (C2024C00358) on 3 September 2024 for sch 1 items 1-6 of this Act."
+            "notes": "The captured as-made text records Royal Assent on 2 September 2024, and section 2 commences Schedule 1 on the day after assent. The Federal Register versions of the Criminal Code Act 1995 start compilation 160 (C2024C00358) on 3 September 2024 for sch 1 items 1-6 of this Act. Rechecked 2 January 2027."
           }
         }
       }
@@ -2365,8 +2365,8 @@
       "Parliament of Australia"
     ],
     "sourceUrl": "https://www.legislation.gov.au/C2024A00078/asmade/text",
-    "content": "The Act repeals and replaces section 474.17A of the Criminal Code. New subsection 474.17A(1) makes it an offence to use a carriage service to transmit material depicting, or appearing to depict, an adult engaged in a sexual pose or sexual activity where the person knows the depicted person does not consent or is reckless as to consent. A note says the offence covers images, videos or audio edited or entirely created using digital technology, including artificial intelligence (\"deepfakes\"). New section 474.17AA creates aggravated offences: one where 3 or more civil penalty orders under the Online Safety Act 2021 were made against the person beforehand, and one where the person also created or altered the material. Section 474.17B provides alternative verdicts.",
-    "aiSummary": "Commonwealth offences for sharing non-consensual sexual deepfakes of adults over a carriage service, with an aggravated offence for the person who created or altered the material. In force since 3 September 2024.",
+    "content": "## What it prohibits\n- **Sharing without consent.** The offence covers material that shows, or appears to show, an adult in a sexual pose or activity, or their intimate body parts. [Criminal Code s 474.17A(1)]\n- **Deepfakes included.** It does not matter whether the material is unaltered or was created or altered using technology. A note to the section names AI and deepfakes. [s 474.17A(2)]\n- **Not thinking about consent is enough.** Being reckless includes giving no thought to whether the person consents. [s 474.17A(5)]\n- **Sharing is broad.** It includes making available, publishing, distributing, advertising and promoting. [s 474.17A(4)]\n## Penalties\n- **Basic offence.** Up to 6 years in prison. [s 474.17A(1)]\n- **Aggravated offence.** Up to 7 years if you were responsible for creating or altering the material, or already had three or more civil penalty orders for intimate image breaches under the Online Safety Act. [s 474.17AA]\n## Limits\n- There are exceptions for law enforcement, court proceedings, genuine medical or scientific purposes, and sharing a reasonable person would consider acceptable. [s 474.17A(3)]\n- Making a deepfake without sharing it is not an offence under this section. Material showing a person under 18 falls under separate child abuse offences. [s 474.17A(1)]",
+    "aiSummary": "It is a crime to share sexual material of an adult online or by phone when you know they do not consent, or are reckless about whether they do. It makes no difference whether the material is real or a deepfake. The penalty is higher if you also made or altered it.",
     "tags": [
       "deepfakes",
       "criminal law",
@@ -2379,7 +2379,7 @@
       "generative-ai"
     ],
     "createdAt": "2026-10-22T05:55:28.601Z",
-    "updatedAt": "2026-10-22T06:08:01.663Z",
+    "updatedAt": "2027-01-02T12:01:28.729Z",
     "legislative": {
       "kind": "bill",
       "ref": {
@@ -2477,38 +2477,38 @@
         }
       ]
     },
-    "lastReviewedAt": "2026-10-22T06:08:01.663Z",
+    "lastReviewedAt": "2027-01-02T12:01:28.729Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.legislation.gov.au/C2024A00078/asmade/text",
         "finalUrl": "https://www.legislation.gov.au/C2024A00078/asmade/text",
         "title": "Criminal Code Amendment (Deepfake Sexual Material) Act 2024 - Federal Register of Legislation",
-        "retrievedAt": "2026-10-22T05:55:49.195Z",
+        "retrievedAt": "2027-01-02T11:55:08.032Z",
         "contentType": "text/html",
-        "contentHash": "5c4e2dc4b6ccf7be081d54aab8acddb7d8c866ea8129d0f48c2275e20c2636da",
+        "contentHash": "d7cbdf3507aa78e26af5b49cc97caa24148198ba0fd8071e56c9c1270000576d",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-10-22T05:55:49.195Z",
+          "capturedAt": "2027-01-02T11:55:08.032Z",
           "capturedBy": "Claude (agent)",
           "requestedBy": "Daniel Alkurdi",
-          "notes": "Headless Chromium capture of the Federal Register of Legislation as-made text of Act No. 78 of 2024 (C2024A00078), rendered with the Policai collector identity. Staged by Claude (agent) for Daniel Alkurdi's federal register backfill.",
-          "pageContentHash": "579e5d0a50abb84f4e124c9753d7ffda9823985bfa6830d55a03dc0da5ec2b9a",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The capture holds the full as-made text.",
+          "pageContentHash": "de16748ff9cb39917ed54264e252a5afff5d6c8ae155ce6800cb5aa5cf24588c",
           "characterCount": 11565
         },
         "reviewedDate": {
           "date": "2024-09-03",
           "precision": "day",
-          "reviewedAt": "2026-10-22T06:08:01.663Z",
+          "reviewedAt": "2027-01-02T12:01:28.729Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "The captured as-made text records Royal Assent on 2 September 2024, and section 2 commences Schedule 1 on the day after assent. The Federal Register versions of the Criminal Code Act 1995 start compilation 160 (C2024C00358) on 3 September 2024 for sch 1 items 1-6 of this Act."
+          "notes": "The captured as-made text records Royal Assent on 2 September 2024, and section 2 commences Schedule 1 on the day after assent. The Federal Register versions of the Criminal Code Act 1995 start compilation 160 (C2024C00358) on 3 September 2024 for sch 1 items 1-6 of this Act. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-22T06:08:01.663Z",
+      "checkedAt": "2027-01-02T12:01:28.729Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi on decision card https://claude.ai/code/project/chan_019nKBbCzGtpRmfKqX3Xisd7?thread=cmsg_019nKBbCzGtpRmfKqX3Xisd79SQ9JhoFnEooWZHjqMweh8&message=cmsg_019nKBbCzGtpRmfKqX3Xisd7KKhNVaczYd5Q8Wjt5TBrbS (proposal b6fd3453). Proposed by Claude (agent), at the request of Daniel Alkurdi. APH bill r7205 progress parsed with parseAphProgress; commencement from frlCommencements over https://api.prod.legislation.gov.au/v1/Versions?$filter=titleId%20eq%20'C2004A04868'%20and%20start%20ge%202024-09-01T00%3A00%3A00&$select=titleId,start,reasons."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 151d 1f68 1935 f733). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     }
   },
   {
@@ -3164,39 +3164,40 @@
           "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
           "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
           "title": "Summary Offences (Humiliating, Degrading or Invasive Depictions)Amendment Act 2025",
-          "retrievedAt": "2026-07-24T02:50:27.827Z",
+          "retrievedAt": "2027-01-02T11:54:37.000Z",
           "contentType": "text/html",
-          "contentHash": "6a503b2e0ce6684bf15635c6ae1804bc3a7383237e97a04f47dce4f6d0150748",
+          "contentHash": "4de222ea37c1f81421bf3e42650d2cceb9c3a9214b6284d6409740a434237b99",
           "linkedDocuments": [
             {
               "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
               "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
-              "retrievedAt": "2026-07-24T02:50:27.827Z",
+              "retrievedAt": "2027-01-02T11:54:37.000Z",
               "contentType": "application/pdf",
               "contentHash": "b25e08b21de4766c94002cae46ceeb889670932889184fc551b0b41a3eb2c802"
             },
             {
               "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-commencement-proclamation-2025_30.10.2025-p-4242/30.10.2025-p-4242.un.pdf",
               "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-commencement-proclamation-2025_30.10.2025-p-4242/30.10.2025-p-4242.un.pdf",
-              "retrievedAt": "2026-07-24T02:50:27.827Z",
+              "retrievedAt": "2027-01-02T11:54:37.000Z",
               "contentType": "application/pdf",
               "contentHash": "e27cfc6f47eccfaee1be570ec7c73edbcaec1ae5194d47bd6f24c9b76036cacf"
             }
           ],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-07-24T02:50:27.827Z",
-            "capturedBy": "Daniel Alkurdi (Codex-assisted web review)",
-            "notes": "Fresh browser-backed revalidation immediately before approved publication on 24 July 2026; exact official Act and commencement proclamation bytes are fingerprinted.",
-            "pageContentHash": "67b061515aff50bdc77b48c491129e2aa21ab06ddeb50a9124dd5aa8648683b7",
-            "characterCount": 8513
+            "capturedAt": "2027-01-02T11:54:37.000Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
+            "pageContentHash": "2b470b7de2be7739a71f26ede0f5a6fe3b3f009f31bba6217be65377f692975d",
+            "characterCount": 8507
           },
           "reviewedDate": {
             "date": "2025-11-03",
             "precision": "day",
-            "reviewedAt": "2026-07-24T02:50:30.765Z",
-            "reviewedBy": "Daniel Alkurdi (Codex-assisted web review)",
-            "notes": "The official commencement proclamation fixes 3 November 2025 as the commencement date for the amending Act."
+            "reviewedAt": "2027-01-02T12:01:29.189Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The official commencement proclamation fixes 3 November 2025 as the commencement date for the amending Act. Rechecked 2 January 2027."
           }
         }
       }
@@ -3207,8 +3208,8 @@
       "Parliament of South Australia"
     ],
     "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
-    "content": "The Summary Offences (Humiliating, Degrading or Invasive Depictions) Amendment Act 2025 inserts Part 5B, sections 26F to 26J, into the Summary Offences Act 1953. It covers audiovisual, audio, or visual content generated wholly by artificial intelligence or created solely using digital technology that depicts a simulated real person. The Act creates offences for creating, distributing, or threatening to distribute humiliating, degrading, or invasive depictions, with consent-based and specified law-enforcement, legal-proceeding, and artistic-merit exceptions. Penalties vary by conduct and whether a purported real person is under 17, reaching $20,000 or four years imprisonment for creating or distributing an invasive depiction of a simulated person purporting to be a child. The Act was assented to on 22 May 2025 and commenced on 3 November 2025 under the official proclamation.",
-    "aiSummary": "South Australian legislation creating offences for AI- or digitally generated humiliating, degrading, or invasive depictions of simulated real people.",
+    "content": "## What it prohibits\n- **Creating.** Up to $10,000 or 2 years in prison. An invasive depiction of someone presented as a real person under 17 carries up to $20,000 or 4 years. [s 26G]\n- **Sharing.** Up to 1 year in prison for a humiliating or degrading depiction. An invasive one carries the same penalties as creating it. [s 26H]\n- **Threatening to share.** Up to $5,000 or 1 year in prison, or $10,000 or 2 years for an invasive depiction where the person depicted or threatened is under 17. [s 26I]\n## What counts\n- **AI or digital content.** The law covers images, video and audio generated wholly by AI or created solely with digital technology. [s 26F]\n- **A recognisable person.** The depiction must claim to show a particular real person, or resemble them so closely that someone who knows them would think it likely was them. [s 26F]\n- **Invasive.** This means nudity or a private act, judged against community standards. [s 26F]\n## Limits\n- Written consent from each real person depicted is a defence. Consent does not count from someone under 17 or with a cognitive impairment, or if obtained by duress or deception. [ss 26G–26J]\n- Sharing for law enforcement or legal proceedings is exempt, as are some works of artistic merit. [s 26H(4)]\n- Content that incorporates an image covered by the filming offences in Part 5A of the same Act is outside these sections. [s 26F]",
+    "aiSummary": "In South Australia it is a crime to create, share or threaten to share a humiliating, degrading or sexually invasive AI-generated depiction of a real person without their written consent. Creating one is an offence even if it is never shared.",
     "tags": [
       "South Australia",
       "artificial intelligence",
@@ -3220,53 +3221,54 @@
       "online-safety"
     ],
     "createdAt": "2026-07-24T02:37:40.240Z",
-    "updatedAt": "2026-07-24T02:50:30.765Z",
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z",
+    "updatedAt": "2027-01-02T12:01:29.189Z",
+    "lastReviewedAt": "2027-01-02T12:01:29.189Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
         "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
         "title": "Summary Offences (Humiliating, Degrading or Invasive Depictions)Amendment Act 2025",
-        "retrievedAt": "2026-07-24T02:50:27.827Z",
+        "retrievedAt": "2027-01-02T11:54:37.000Z",
         "contentType": "text/html",
-        "contentHash": "6a503b2e0ce6684bf15635c6ae1804bc3a7383237e97a04f47dce4f6d0150748",
+        "contentHash": "4de222ea37c1f81421bf3e42650d2cceb9c3a9214b6284d6409740a434237b99",
         "linkedDocuments": [
           {
             "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
             "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
-            "retrievedAt": "2026-07-24T02:50:27.827Z",
+            "retrievedAt": "2027-01-02T11:54:37.000Z",
             "contentType": "application/pdf",
             "contentHash": "b25e08b21de4766c94002cae46ceeb889670932889184fc551b0b41a3eb2c802"
           },
           {
             "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-commencement-proclamation-2025_30.10.2025-p-4242/30.10.2025-p-4242.un.pdf",
             "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-commencement-proclamation-2025_30.10.2025-p-4242/30.10.2025-p-4242.un.pdf",
-            "retrievedAt": "2026-07-24T02:50:27.827Z",
+            "retrievedAt": "2027-01-02T11:54:37.000Z",
             "contentType": "application/pdf",
             "contentHash": "e27cfc6f47eccfaee1be570ec7c73edbcaec1ae5194d47bd6f24c9b76036cacf"
           }
         ],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-24T02:50:27.827Z",
-          "capturedBy": "Daniel Alkurdi (Codex-assisted web review)",
-          "notes": "Fresh browser-backed revalidation immediately before approved publication on 24 July 2026; exact official Act and commencement proclamation bytes are fingerprinted.",
-          "pageContentHash": "67b061515aff50bdc77b48c491129e2aa21ab06ddeb50a9124dd5aa8648683b7",
-          "characterCount": 8513
+          "capturedAt": "2027-01-02T11:54:37.000Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
+          "pageContentHash": "2b470b7de2be7739a71f26ede0f5a6fe3b3f009f31bba6217be65377f692975d",
+          "characterCount": 8507
         },
         "reviewedDate": {
           "date": "2025-11-03",
           "precision": "day",
-          "reviewedAt": "2026-07-24T02:50:30.765Z",
-          "reviewedBy": "Daniel Alkurdi (Codex-assisted web review)",
-          "notes": "The official commencement proclamation fixes 3 November 2025 as the commencement date for the amending Act."
+          "reviewedAt": "2027-01-02T12:01:29.189Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "The official commencement proclamation fixes 3 November 2025 as the commencement date for the amending Act. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2027-01-02T12:01:29.189Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved after fresh review of the assented Act and official commencement proclamation. The proposed record accurately describes the AI- and digitally generated depiction offences and commencement. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 6446 6680 31b5 5f07). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     },
     "legislative": {
       "kind": "bill",
@@ -3364,39 +3366,40 @@
           "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
           "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
           "title": "Electoral (Miscellaneous) Amendment Act 2024",
-          "retrievedAt": "2026-07-24T02:49:25.384Z",
+          "retrievedAt": "2027-01-02T11:54:37.000Z",
           "contentType": "text/html",
-          "contentHash": "84f0b942eebc7f1256cf96fcd82ddd5556d0001f53bdaa38b6a1f860eb112dce",
+          "contentHash": "0e0de31ee48198e2fab942798f60e8d8d2f6e98bef4af2720c8da6455e4cfa2b",
           "linkedDocuments": [
             {
               "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
               "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
-              "retrievedAt": "2026-07-24T02:49:25.384Z",
+              "retrievedAt": "2027-01-02T11:54:37.000Z",
               "contentType": "application/pdf",
               "contentHash": "9f536e1982f56f2a6f62bf949dff0f2b6ad53fb1052f723dffc32e57e796e41b"
             },
             {
               "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/electoral-miscellaneous-amendment-act-commencement-proclamation-2025_10.10.2025-p-4059/10.10.2025-p-4059.un.pdf",
               "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/electoral-miscellaneous-amendment-act-commencement-proclamation-2025_10.10.2025-p-4059/10.10.2025-p-4059.un.pdf",
-              "retrievedAt": "2026-07-24T02:49:25.384Z",
+              "retrievedAt": "2027-01-02T11:54:37.000Z",
               "contentType": "application/pdf",
               "contentHash": "217ec51405351f4dbc3aaf37415c9aa4581cf1d2c4ea9388e2b6bd0f39e340de"
             }
           ],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-07-24T02:49:25.384Z",
-            "capturedBy": "Daniel Alkurdi (Codex-assisted web review)",
-            "notes": "Fresh browser-backed revalidation immediately before approved publication on 24 July 2026; exact official Act and commencement proclamation bytes are fingerprinted.",
-            "pageContentHash": "c197a34c3150fbdf3a4b20a56af336bd0ad5447430940c3b9eb1598d2fef362b",
-            "characterCount": 39645
+            "capturedAt": "2027-01-02T11:54:37.000Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
+            "pageContentHash": "1509346b1ca33b5f43832bb1b99ed0e912fcb70fc5e203eccf5b3d14a4ef5b49",
+            "characterCount": 39611
           },
           "reviewedDate": {
             "date": "2025-10-10",
             "precision": "day",
-            "reviewedAt": "2026-07-24T02:49:28.151Z",
-            "reviewedBy": "Daniel Alkurdi (Codex-assisted web review)",
-            "notes": "The official commencement proclamation fixes 10 October 2025 for Part 2, including the AI-generated electoral advertising provisions."
+            "reviewedAt": "2027-01-02T12:01:29.394Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The official commencement proclamation fixes 10 October 2025 for Part 2, and does not list section 32 among the suspended provisions. Rechecked 2 January 2027."
           }
         }
       }
@@ -3406,8 +3409,8 @@
       "Parliament of South Australia"
     ],
     "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
-    "content": "Section 32 of the Electoral (Miscellaneous) Amendment Act 2024 inserts sections 115B to 115D into the Electoral Act 1985. The provisions prohibit distribution of an AI-generated electoral advertisement depicting a simulated real person performing an act they did not perform, subject to stated defences. They require prescribed AI-generated electoral advertisements to carry clear spoken or displayed disclosure statements, and empower the Electoral Commissioner to request withdrawal or a corrective statement and the Supreme Court to make corresponding orders. Maximum penalties for the principal prohibition and disclosure offences are $5,000 for a natural person and $10,000 for a body corporate. The Act was assented to on 5 December 2024; Part 2, including section 32, commenced on 10 October 2025 under the official commencement proclamation.",
-    "aiSummary": "South Australian legislation regulating AI-generated electoral advertising, including simulated depictions of real people, disclosure statements, and withdrawal or correction powers.",
+    "content": "## What it requires\n- **No fake depictions of real people.** No one may distribute an AI-generated electoral ad that shows a recognisable real person performing an act they did not perform. [s 115B(1)]\n- **Label AI-generated ads.** The ad must state that it is artificially generated. [s 115C(1)]\n- **Make the label clear.** In audio and video, it must be spoken for at least 3 seconds at the start or end. In video, it must also stay legible on screen throughout. [s 115C(1)]\n## If you don't comply\n- **Fines.** Up to $5,000 for a person and $10,000 for a body corporate, for either offence. [ss 115B(1), 115C(1)]\n- **Withdrawal or correction.** The Electoral Commissioner can ask for the ad to be withdrawn or a statement published. The Supreme Court can order it. [s 115D]\n## Limits\n- The rules cover content generated wholly by AI, and content created or altered with technology prescribed by regulation. [ss 115B(5), 115C(2)]\n- It is a defence that each person depicted consented in writing, or that you had no part in the content and could not reasonably have known it broke the rule. [s 115B(2)]\n- Consent does not count from someone under 17 or with a cognitive impairment, or if obtained by duress or deception. [s 115B(4)]",
+    "aiSummary": "In South Australia an election ad must not use AI to show a real person doing something they did not do, unless that person has consented in writing. Other election ads generated wholly by AI are allowed but must say so.",
     "tags": [
       "South Australia",
       "elections",
@@ -3419,53 +3422,54 @@
       "online-safety"
     ],
     "createdAt": "2026-07-24T02:37:40.240Z",
-    "updatedAt": "2026-07-24T02:49:28.151Z",
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z",
+    "updatedAt": "2027-01-02T12:01:29.394Z",
+    "lastReviewedAt": "2027-01-02T12:01:29.394Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
         "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
         "title": "Electoral (Miscellaneous) Amendment Act 2024",
-        "retrievedAt": "2026-07-24T02:49:25.384Z",
+        "retrievedAt": "2027-01-02T11:54:37.000Z",
         "contentType": "text/html",
-        "contentHash": "84f0b942eebc7f1256cf96fcd82ddd5556d0001f53bdaa38b6a1f860eb112dce",
+        "contentHash": "0e0de31ee48198e2fab942798f60e8d8d2f6e98bef4af2720c8da6455e4cfa2b",
         "linkedDocuments": [
           {
             "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
             "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
-            "retrievedAt": "2026-07-24T02:49:25.384Z",
+            "retrievedAt": "2027-01-02T11:54:37.000Z",
             "contentType": "application/pdf",
             "contentHash": "9f536e1982f56f2a6f62bf949dff0f2b6ad53fb1052f723dffc32e57e796e41b"
           },
           {
             "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/electoral-miscellaneous-amendment-act-commencement-proclamation-2025_10.10.2025-p-4059/10.10.2025-p-4059.un.pdf",
             "finalUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/p/2025/electoral-miscellaneous-amendment-act-commencement-proclamation-2025_10.10.2025-p-4059/10.10.2025-p-4059.un.pdf",
-            "retrievedAt": "2026-07-24T02:49:25.384Z",
+            "retrievedAt": "2027-01-02T11:54:37.000Z",
             "contentType": "application/pdf",
             "contentHash": "217ec51405351f4dbc3aaf37415c9aa4581cf1d2c4ea9388e2b6bd0f39e340de"
           }
         ],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-24T02:49:25.384Z",
-          "capturedBy": "Daniel Alkurdi (Codex-assisted web review)",
-          "notes": "Fresh browser-backed revalidation immediately before approved publication on 24 July 2026; exact official Act and commencement proclamation bytes are fingerprinted.",
-          "pageContentHash": "c197a34c3150fbdf3a4b20a56af336bd0ad5447430940c3b9eb1598d2fef362b",
-          "characterCount": 39645
+          "capturedAt": "2027-01-02T11:54:37.000Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Act and commencement proclamation PDFs downloaded from legislation.sa.gov.au with the Policai identity; page text extracted from the Act PDF. Both files are byte-identical to the previously verified evidence.",
+          "pageContentHash": "1509346b1ca33b5f43832bb1b99ed0e912fcb70fc5e203eccf5b3d14a4ef5b49",
+          "characterCount": 39611
         },
         "reviewedDate": {
           "date": "2025-10-10",
           "precision": "day",
-          "reviewedAt": "2026-07-24T02:49:28.151Z",
-          "reviewedBy": "Daniel Alkurdi (Codex-assisted web review)",
-          "notes": "The official commencement proclamation fixes 10 October 2025 for Part 2, including the AI-generated electoral advertising provisions."
+          "reviewedAt": "2027-01-02T12:01:29.394Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "The official commencement proclamation fixes 10 October 2025 for Part 2, and does not list section 32 among the suspended provisions. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2027-01-02T12:01:29.394Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved after fresh review of the assented Act and official commencement proclamation. The proposed record accurately describes sections 115B to 115D and their commencement. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 6f45 ae9c cb05 bb92). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     },
     "legislative": {
       "kind": "bill",
@@ -3570,26 +3574,26 @@
         "source": {
           "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
           "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
-          "retrievedAt": "2026-11-05T22:01:44.877Z",
+          "retrievedAt": "2027-01-02T12:01:38.581Z",
           "contentType": "text/html",
           "contentHash": "f6a64e4609f4d294176e3f169dd9716e12e0ff5039372dc779cfc312d5df276f",
           "linkedDocuments": [
             {
               "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
               "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-              "retrievedAt": "2026-11-05T22:01:44.938Z",
+              "retrievedAt": "2027-01-02T12:01:38.996Z",
               "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
               "contentHash": "5bc1239c17aa4eb1607da37aca7c2e60db694e721f04f487af0d62485d6ffe39",
-              "etag": "\"2f32d-655233e362291\"",
+              "etag": "\"2f32d-655233e32d900\"",
               "lastModified": "Fri, 26 Jun 2026 07:41:56 GMT"
             },
             {
               "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
               "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-              "retrievedAt": "2026-11-05T22:01:44.992Z",
+              "retrievedAt": "2027-01-02T12:01:39.201Z",
               "contentType": "application/pdf",
               "contentHash": "678bb1b621b2965102be1656046c009fa72249cb0d394b169b8124022559658f",
-              "etag": "\"2573e-655233d17d633\"",
+              "etag": "\"2573e-655233d10ee40\"",
               "lastModified": "Fri, 26 Jun 2026 07:41:37 GMT"
             }
           ],
@@ -3597,9 +3601,9 @@
           "reviewedDate": {
             "date": "2026-06-26",
             "precision": "day",
-            "reviewedAt": "2026-11-05T22:01:44.992Z",
+            "reviewedAt": "2027-01-02T12:01:39.202Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "Rechecked 5 Nov 2026: the OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date."
+            "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
           }
         }
       }
@@ -3608,8 +3612,8 @@
       "Office of the Victorian Information Commissioner"
     ],
     "sourceUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
-    "content": "From Monday 12 September 2020, OVIC's website will no longer be supported in Internet Explorer (IE). We recommend installing Microsoft Edge, Google Chrome, Safari, Firefox, or Opera to visit the site. Use of publicly available Generative AI tools in the Victorian public sector Last updated 26 June 2026 This guidance outlines the Office of the Victorian Information Commissioner’s (OVIC) position on the use of publicly available Generative Artificial Intelligence (Generative AI) tools within Victorian public sector organisations (VPS organisations).1 Generative AI is a type of Artificial Intelligence that creates content, such as text, images, music, audio and video. Generative AI tools do this by predicting the best response to the information entered, known as a prompt. Predictions, also known as outputs, are made based on the content of the prompt and the data on which the Generative AI tool has been trained.2 This guidance relates to VPS organisations’ use of any Generative AI tool that is publicly available.3 Publicly available Generative AI tools are platforms or software that can be accessed via a web browser or application. Generally, publicly available tools have minimal controls for how the information entered is used or protected. At the time of issuing this guidance, examples include free versions of ChatGPT, Google Gemini, Grammarly, Claude, Perplexity, Otter, QuillBot and Llama.4 The risks involved in using publicly available Generative AI tools are different to those involved in using tools that are purchased at an enterprise level. For guidance on using enterprise Generative AI tools in a secure environment, please refer to OVIC’s guidance on the use of enterprise Generative AI tools in the Victorian public sector. Personal information and publicly available Generative AI tools VPS organisations should ensure their staff, contracted service providers and other personnel do not enter personal information into publicly available Generative AI tools.5 Doing so will likely be a contravention of the Information Privacy Principles (IPPs) in the Privacy and Data Protection Act 2014 (PDP Act), and may cause significant harm to individuals whose information is used in publicly available Generative AI tools.6 Generative AI outputs can also reveal or create personal information. Personal information includes opinions about individuals. VPS organisations must treat outputs that contain personal information as a collection of personal information, and handle the information in accordance with the IPPs.7 Public sector information and publicly available Generative AI tools VPS organisations should ensure their staff, contracted service providers and other personnel limit the public sector information that is entered into publicly available Generative AI tools.8 VPS organisations should only enter public sector information that is already publicly known or approved for public release.9 The risk of using publicly available Generative AI tools with public sector information is context specific, and will differ depending on the Generative AI tool and its intended use. Risks of using publicly available Generative AI tools Using personal information with a publicly available Generative AI tool raises significant information privacy and other concerns. Some examples are outlined below. Disclosure of personal information: using personal information with a publicly available Generative AI tool may mean disclosing that information to the company that owns the tool. The information may be subsequently used, disclosed or accessed for unauthorised purposes unrelated to the original prompt. This may contravene IPPs 2.1 and 4.1, relating to use and disclosure of personal information, and information security.The information entered into a publicly available Generative AI tool is likely to be stored outside Victoria, and in many cases, in jurisdictions that do not have information privacy and information security laws equivalent to the PDP Act. This may contravene IPP 9, relating to transborder data flows. Collection of personal information: generating personal information with a Generative AI tool constitutes a new collection of personal information. VPS organisations should be mindful of the necessity, lawfulness and fairness of collecting new personal information in this way. This may result in inaccurate information or opinions being generated and subsequently used or disclosed, which may contravene IPPs 1.1, 1.2, 3.1 and 10, relating to the collection of personal information, data quality, and sensitive information. IPP 1.3, which requires VPS organisations to provide a notice of collection to individuals when their personal information is collected, will also be relevant. It will be difficult for VPS organisations to provide adequate notice, where at the time of collection it is not known that personal information will be used with publicly available Generative AI tools, resulting in its disclosure and further use. Further, providing notice of collection where personal information is created by a publicly available Generative AI tool and therefore collected by the VPS organisation, may be difficult. Accuracy of information: it can be difficult to ensure the accuracy of personal information, for both that which is entered into a Generative AI tool and generated by it. Generative AI tools are not a reliable source of accurate information. They simply make predictions based on the prompt they receive and the training they’ve had. Relying on outputs that contain personal information may contravene IPP 3 in relation to data quality. Information accuracy issues also apply to non-personal information that is generated by a Generative AI tool. Information security: publicly available Generative AI tools raise a number of information security issues. For example, unauthorised disclosure of and access to personal information and other public sector information by third parties, which could lead to a contravention of IPP 4.1 and the Victorian Protective Data Security Standards.10 This could lead to harm to individuals and VPS organisations, if the information is used for malicious intent. Retention of personal information: information entered into a publicly available Generative AI tool may be retained indefinitely by the company that owns the tool. Once information is entered into a publicly available Generative AI tool, it may not be possible to extract that information, leaving the VPS organisation without the ability to adhere to IPP 4.2. Generative AI tools are trained on vast amounts of data, including in many cases, information entered by a user.11 Retaining this information is of benefit to the companies that own these tools, but where personal information is involved, may contravene IPP 4.2 relating to data destruction. VPS organisations also have obligations under the Public Records Act 1973 that must be adhered to.12 Fairness: Publicly available Generative AI tools should not be used to formulate decisions, undertake assessments, or for other administrative functions that may have consequences for individuals. The use of these tools with personal information may cause significant harm to those individuals whose information has been used. It risks unfair decisions being made about them based on information created by Generative AI, that may be inaccurate or of a diminished quality. For information on other privacy risks associated with using generative AI in decision-making processes, please refer to OVIC’s guidance on the use of enterprise Generative AI tools in the Victorian public sector. OVIC’s minimum expectations For VPS organisations using, or considering using, publicly available Generative AI tools, OVIC expects at a minimum they will: conduct security risk assessments before use, in accordance with their risk management framework to ensure that any risks are identified, assessed, treated and monitored accordingly13 implement a formal process for the ongoing monitoring and review of risks and controls review the publicly available Generative AI tools’ terms and conditions prior to use, and where possible, configure security settings to protect public sector information only permit public sector information that is already publicly known or approved for public release to be used with publicly available Generative AI tools require their staff, contracted service providers and other personnel to check the accuracy of generated content before using it develop organisational policies on the use of Generative AI tools, and communicate about the policies to staff, contracted service providers and other personnel train staff on how to safely and responsibly use Generative AI tools, including for what purposes publicly available Generative AI tools may be used, which tools are permitted, and what information is appropriate to enter into a publicly available Generative AI tool notify OVIC if personal information or public sector information that is not already publicly known or approved for public release has been used with a publicly available Generative AI tool.14 VPS organisations are welcome to contact OVIC for guidance on managing the information privacy and information security impacts of publicly available Generative AI tools. OVIC can be contacted at enquiries@ovic.vic.gov.au. Scenarios The following scenarios have been prepared to illustrate the risks involved with using personal information in publicly available Generative AI tools. Scenario 1 – Entering and generating content A hiring manager is using a publicly available Generative AI tool to generate content for a recruitment selection report. They enter the CVs and interview notes captured by the panel, and the reference reports of five candidates into the Generative AI tool. They prompt the tool to generate six paragraphs recommending Candidate A for the role. Trainers at the overseas company that owns the Generative AI tool subsequently review the content and prompt used with the tool, which is used to improve the model. This results in a disclosure of the personal information of five individuals, in contravention of IPP 2.1 and 4.1. As the content is stored outside of Victoria and retained by the company indefinitely, it is also a contravention of IPP 9 and IPP 4.2. Scenario 2 – Using a publicly available Generative AI tool for decision making A Victorian public sector employee is writing a report evaluating whether a prisoner should be granted parole, and uses a publicly available Generative AI tool to generate the content of the report, including the evaluation of risks. In doing so, they enter the prisoner’s personal information. The company that owns the Generative AI tool stores its data outside of Australia. The Generative AI tool generates an output in response to the prompt. The employee does not carry out their own independent evaluation and relies solely on the information contained in the output. The employee then submits the recommendation to their supervisor that the prisoner’s parole application be rejected. The employee’s supervisor reviews the report and notes that the reasoning for the opinion rejecting the parole application is flawed, and that the wrong recommendation had been reached. The supervisor rewrites the report themselves, undertaking analysis of the information to ensure its accuracy, and resubmits the report. If it had not been for the supervisor’s intervention, the use of the Generative AI tool could have had severe negative consequences for the prisoner. As the employee used a publicly available Generative AI tool, the information they entered into the tool resulted in an unauthorised disclosure of information. The use of the personal and sensitive information of the prisoner would contravene IPPs 2.1, 3.1, 4.1 and 9 at a minimum. Scenario 3 – Using a publicly available Generative AI tool in a public school A teacher uses a publicly available Generative AI tool to generate an email to a student’s parents, expressing their concern about the student’s behaviour and academic performance. In doing so, the teacher enters the notes they have taken about the student across the term to generate the output. The company that owns the Generative AI tool stores its data outside of Australia. The teacher isn’t happy with the tone of the output, so generates it again. In doing so, the Generative AI tool generates a new output with a different tone and different opinion about the student. The teacher then sends the content in an email to the student’s parents. The parents receive the email and raise concerns with the teacher about the opinions formed about their child, and question who wrote the letter. The teacher explains they used a Generative AI tool to generate the content. The parents are not satisfied the generation of the content about their child was necessary, and consider the use of the tool to be an unreasonably intrusive method of collecting information about their child. As generating personal information using a Generative AI tool is considered a new ‘collection’ of personal information, there has been a contravention of IPPs 1.1, 1.2 and 1.3. Given the student’s personal information was entered into a publicly available Generative AI tool, where data is stored outside Victoria, a contravention of IPPs 4.1 and 9 has also occurred. For the purpose of this guidance, VPS organisations are organisations subject to Part 3 of the Privacy and Data Protection Act 2014. See section 3 of that Act for a list of organisations.For further information on Generative AI concepts, see the resource developed by the Centre of Excellence for Automated Decision-Making and Society, and OVIC. This guidance replaces the guidance OVIC issued in its public statement on the use of personal information with ChatGPT in February 2024.The Australian Government and the Victorian Government have both issued a ban on DeepSeek.Personal information is defined in section 3 of the Privacy and Data Protection Act 2014 as ‘information or an opinion… that is recorded in any form and whether true or not, about an individual whose identity is apparent, or can reasonably be ascertained, from the information or opinion’. The definition of personal information excludes health information, which is covered by the Health Records Act 2001.In November 2024, OVIC published a report on its investigation into the use of ChatGPT by a Child Protection worker. The report highlights a range of information privacy issues that stemmed from personal information being entered into a publicly available Generative AI tool. Comprehensive Guidelines to the Information Privacy Principles are available on OVIC’s website. Public sector data, also known as public sector information, is defined in section 3 of the PDP Act as ‘information (including personal information) obtained, received or held by an agency or body to which Part 4 applies’. Not all VPS organisations will have obligations under Part 4 of the PDP Act. However, OVIC recommends all VPS organisations limit the information they enter into publicly available Generative AI tools.This is consistent with the position taken in the Victorian Government’s Administrative guideline on the safe and responsible use of Generative Artificial Intelligence in the Victorian public sector. Bodies that are subject to Part 4 of the Privacy and Data Protection Act 2014 must comply with the Victorian Protective Data Security Standards. Some Generative AI tools provide users with the ability to disable the information they enter from being recorded, and opt-out of the information they enter being used to train the tool. Even if these features are disabled, privacy concerns around the disclosure of personal information and unauthorised access remain.For further information on AI and recordkeeping, refer to the Public Record Office Victoria’s guidance and policy. OVIC recommends that VPS organisations also conduct privacy impact assessments (PIAs) where a program or initiative involves the handling of personal information. As this guidance states that no personal information should be entered into publicly available Generative AI tools, PIAs will not be necessary if no personal information is handled. For guidance on PIAs, refer to OVIC’s website. VPS organisations should report information privacy and information security incidents to OVIC via the incident notification form. Download Use of publicly available Generative AI tools - PDF Size 149.81 KB Download Use of publicly available Generative AI tools - DOCX Size 188.79 KB Download Contents Personal information and publicly available Generative AI toolsPublic sector information and publicly available Generative AI toolsRisks of using publicly available Generative AI toolsOVIC’s minimum expectationsScenariosFootnotes Back to privacy resources Page details Updated 17 March 2025",
-    "aiSummary": "Victorian regulator guidance says personal information should not be entered into publicly available generative AI tools and limits public-sector information to material already public or approved for release.",
+    "content": "## What it expects\n- **Assess first.** Do a security risk assessment before use, review the tool's terms, and keep monitoring the risks.\n- **Keep it away from decisions about people.** Public tools should not be used to formulate decisions, undertake assessments or perform other administrative functions that may have consequences for individuals.\n- **Treat AI output as a collection.** If a tool generates personal information, the Information Privacy Principles apply to it.\n- **Set rules and train people.** Have a policy on generative AI, say which tools are permitted, and require staff to check output before using it.\n- **Report mistakes.** Notify OVIC if personal or unreleased information has been used with a public tool.\n## Limits\n- This guidance covers publicly available tools only. OVIC has separate guidance for enterprise tools.\n- It replaces OVIC's February 2024 statement on ChatGPT.",
+    "aiSummary": "Victorian public sector staff and contractors should not put personal information into public AI tools such as the free versions of ChatGPT, Gemini or Claude. The regulator says doing so will likely breach Victorian privacy law. Other government information can go in only if it is already public or approved for release.",
     "tags": [
       "Victoria",
       "generative AI",
@@ -3624,33 +3628,33 @@
       "public-sector"
     ],
     "createdAt": "2026-07-22T12:48:46.496Z",
-    "updatedAt": "2026-11-05T22:01:44.992Z",
-    "lastReviewedAt": "2026-11-05T22:01:44.992Z",
+    "updatedAt": "2027-01-02T12:01:39.202Z",
+    "lastReviewedAt": "2027-01-02T12:01:39.202Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
         "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
-        "retrievedAt": "2026-11-05T22:01:44.877Z",
+        "retrievedAt": "2027-01-02T12:01:38.581Z",
         "contentType": "text/html",
         "contentHash": "f6a64e4609f4d294176e3f169dd9716e12e0ff5039372dc779cfc312d5df276f",
         "linkedDocuments": [
           {
             "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
             "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-            "retrievedAt": "2026-11-05T22:01:44.938Z",
+            "retrievedAt": "2027-01-02T12:01:38.996Z",
             "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "contentHash": "5bc1239c17aa4eb1607da37aca7c2e60db694e721f04f487af0d62485d6ffe39",
-            "etag": "\"2f32d-655233e362291\"",
+            "etag": "\"2f32d-655233e32d900\"",
             "lastModified": "Fri, 26 Jun 2026 07:41:56 GMT"
           },
           {
             "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
             "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-            "retrievedAt": "2026-11-05T22:01:44.992Z",
+            "retrievedAt": "2027-01-02T12:01:39.201Z",
             "contentType": "application/pdf",
             "contentHash": "678bb1b621b2965102be1656046c009fa72249cb0d394b169b8124022559658f",
-            "etag": "\"2573e-655233d17d633\"",
+            "etag": "\"2573e-655233d10ee40\"",
             "lastModified": "Fri, 26 Jun 2026 07:41:37 GMT"
           }
         ],
@@ -3658,15 +3662,15 @@
         "reviewedDate": {
           "date": "2026-06-26",
           "precision": "day",
-          "reviewedAt": "2026-11-05T22:01:44.992Z",
+          "reviewedAt": "2027-01-02T12:01:39.202Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Rechecked 5 Nov 2026: the OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date."
+          "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-11-05T22:01:44.992Z",
+      "checkedAt": "2027-01-02T12:01:39.202Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-11-05-1, proposal 06fa 16f4 23b7 c390). Proposed by Claude (agent). Text correction only: bare URLs removed from content."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal c113 b487 c344 2acd). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     }
   },
   {
@@ -3686,26 +3690,26 @@
         "source": {
           "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
           "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
-          "retrievedAt": "2026-11-05T22:01:46.862Z",
+          "retrievedAt": "2027-01-02T12:01:32.194Z",
           "contentType": "text/html",
           "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
           "linkedDocuments": [
             {
               "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
               "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-              "retrievedAt": "2026-11-05T22:01:46.921Z",
+              "retrievedAt": "2027-01-02T12:01:32.622Z",
               "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
               "contentHash": "21b91a6beef29d79cac96e4834954a9080bdd0baed484d7e75dffa8c5d1c9774",
-              "etag": "\"2fd30-65522f10ab252\"",
+              "etag": "\"2fd30-65522f102b740\"",
               "lastModified": "Fri, 26 Jun 2026 07:20:21 GMT"
             },
             {
               "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
               "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-              "retrievedAt": "2026-11-05T22:01:46.968Z",
+              "retrievedAt": "2027-01-02T12:01:32.828Z",
               "contentType": "application/pdf",
               "contentHash": "8c676d11fc2790c5030db7d76ccf723c4a270370784fc71cd696783661ce5910",
-              "etag": "\"2d1ce-65522ef7bfb50\"",
+              "etag": "\"2d1ce-65522ef75fcc0\"",
               "lastModified": "Fri, 26 Jun 2026 07:19:55 GMT"
             }
           ],
@@ -3713,9 +3717,9 @@
           "reviewedDate": {
             "date": "2026-06-26",
             "precision": "day",
-            "reviewedAt": "2026-11-05T22:01:46.968Z",
+            "reviewedAt": "2027-01-02T12:01:32.828Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "Rechecked 5 Nov 2026: the OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date."
+            "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
           }
         }
       }
@@ -3724,8 +3728,8 @@
       "Office of the Victorian Information Commissioner"
     ],
     "sourceUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
-    "content": "From Monday 12 September 2020, OVIC's website will no longer be supported in Internet Explorer (IE). We recommend installing Microsoft Edge, Google Chrome, Safari, Firefox, or Opera to visit the site. Use of enterprise Generative AI tools in the Victorian public sector Last updated 26 June 2026 This guidance outlines the Office of the Victorian Information Commissioner’s (OVIC) minimum expectations for Victorian public sector organisations (VPS organisations) using enterprise Generative Artificial Intelligence (Generative AI) tools.1 It also sets out the key information privacy and information security obligations for VPS organisations to consider. Generative AI is a type of Artificial Intelligence that creates content, such as text, images, music, audio and video. Generative AI tools do this by predicting the best response to the information entered, known as a prompt. Predictions, also known as outputs, are made based on the content of the prompt and the data on which the Generative AI tool has been trained.2 This guidance relates to Generative AI tools that are purchased at an enterprise level, and operate within a VPS organisation’s securely managed environment. Enterprise Generative AI tools are integrated within an organisation’s existing systems. Examples include tenanted versions of Microsoft 365 Copilot, Chat GPT Enterprise, Duet AI for Google Workspace, Zoom IQ and Slack GPT. 3 The adoption and use of Generative AI tools may magnify existing information privacy and information security risks for VPS organisations, and create new ones (some examples are included below). VPS organisations should therefore take the steps outlined below to improve their information security maturity and privacy practices before adopting an enterprise Generative AI tool.4 The risks involved in using publicly available Generative AI tools are different to those involved in using enterprise Generative AI tools. For guidance on using publicly available Generative AI tools, please refer to OVIC’s guidance on the use of personal information with publicly available Generative AI tools in the Victorian public sector. OVIC’s minimum expectations This section sets out OVIC’s minimum expectations for VPS organisations to work through prior to purchasing and integrating an enterprise Generative AI tool. VPS organisations should: Assess the maturity of their existing information security program,5 including: identifying existing information holdings and systems that may be impacted by the introduction of an integrated Generative AI tool, including due consideration of their security value considering how any Generative AI outputs will be assessed, valued and securely managed, including applying appropriate protective markings for newly generated information assets conducting a security risk assessment for the integration of an enterprise Generative AI tool, including due consideration of adjusted risk profiles and development of treatment plans to address relevant Generative AI features implementing any updated treatment plans by rolling out new or changed controls, including consideration of the organisation’s existing logical access controls implementing a formal process for the ongoing monitoring and review of risks and controls. This is especially important given the dynamic development and release of enhancements and new features in Generative AI tools. Undertake privacy impact assessments (PIAs) to understand the ways in which the enterprise Generative AI tool will be utilised, the risks it presents to the privacy of individuals, whether and how those risks can be mitigated, and in light of any residual risks, the extent to which it is appropriate to proceed to purchase the tool.6 There may be high-risk functions or specific business units within a VPS organisation for whom it is not appropriate to use a Generative AI tool.7 Ensure that risks and controls are regularly reviewed and monitored. Be careful when using Generative AI tools in ways that may significantly impact one or more individuals. This includes automated decision-making and the use of these tools during earlier steps in a decision-making process, where that earlier use significantly influences or materially assists the organisation in making its decision. Earlier steps may include using a Generative AI tool to conduct research, summarise key information, facts or evidence or make a prediction, recommendation, assessment, summary, conclusion or inference. Using Generative AI tools in decision-making processes carries privacy risks under Victoria’s Information Privacy Principles (IPPs). This includes IPP 2 risks (where personal information is used for a secondary purpose that is not permitted), IPP 3 risks (poor data quality and accuracy) and IPP 1 risks (the collection of personal information may not be considered fair if collected for use in fully automated decision-making that significantly impacts on the individual). Ensure that settings can be configured to enhance information privacy and information security, such as disabling or limiting data sharing between certain platforms and between the VPS organisation and the company that owns the enterprise Generative AI tool. Develop organisational policies on the use of Generative AI tools, and communicate about the policies to staff, contracted service providers and other personnel. Develop and implement clear and tailored guidance and training for their staff, contracted service providers and other personnel on the use of the enterprise Generative AI tool, that: covers how to safely and responsibly use the enterprise Generative AI tool, prompt engineering, risk assessment and management, human review of generated outputs, and active monitoring and reviews to identify potential misuse ensures all users of the enterprise Generative AI tool are aware of and understand what information they are permitted to enter into the enterprise Generative AI tool and its permitted use cases ensures all users of the enterprise Generative AI tool are aware of how the tool may generate, collect, use or disclose personal information and public sector information, and understand how to ensure the accuracy and security of the information. Develop an incident response plan for dealing with inadvertent or unauthorised disclosures, access or misuse of information through the enterprise Generative AI tool. VPS organisations are responsible for all actions and content generated by the enterprise Generative AI tool they use. Where an information security incident or interference with privacy occurs through the use of the tool, VPS organisations will not be able to simply say that the incident or interference was caused by AI. Notify OVIC of information privacy and information security incidents, in line with the Information Security Incident Notification Scheme.8 Information privacy requirements This section applies to VPS organisations covered by Part 3 of the Privacy and Data Protection Act 2014 (PDP Act). The 10 Information Privacy Principles (IPPs), as set out in Schedule 1 of the PDP Act, will apply to the collection and handling of personal information that may be entered into, generated, or used by an enterprise Generative AI tool.9 While all 10 IPPs are relevant to the handling of personal information by an organisation, IPPs 1, 2, 3, 4 and 5 will be most relevant when integrating an enterprise Generative AI tool.10 Collection of personal information IPP 1 sets out that an organisation must only collect personal information if it is necessary to fulfill one or more of its functions. The collection must be lawful, fair and not unreasonably intrusive. Organisations must also provide notice to individuals about why the information is being collected, how it will be used and how individuals can access the information. Organisations should understand that when an enterprise Generative AI tool generates new content in response to a user prompt (such as “draft me a summary of the main points in the document called ‘John Smith’s CV’”), this generated content constitutes a new collection of personal information. Organisations must comply with the requirements of IPP 1. Example – Collection of personal information via a collaboration platform An organisation’s HR team invites a Senior Operations Manager to a meeting via a collaboration platform to provide an update on an internal conduct investigation involving one of the manager’s staff. The manager realises at the last minute that they cannot attend, so asks the enterprise Generative AI tool within the collaboration platform to ‘follow’ the meeting so they can receive a recap of what was discussed. The HR team joins the meeting and see a message from the manager that they can no longer attend. They decide that without the manager, there is no point discussing the matter but, since they have all set aside 30 minutes for the meeting, they use the time to instead discuss another matter, relating to a different staff member’s request for family violence leave. The next day, the manager sends a prompt to the enterprise Generative AI tool within the collaboration platform, asking “what were the main points discussed at the meeting?”. The enterprise Generative AI tool responds with a summary of the details about the other staff member and their request for family violence leave. The generation of the summary content by the enterprise Generative AI tool is a collection of personal information, which would likely contravene at least IPP 1.1 (as the manager had no need to know that information). Use and disclosure of personal information IPP 2 provides that personal information may only be used or disclosed for the primary purpose for which it is was collected, or where an exception applies under IPPs 2.1(a-h). Human error is the leading cause of data breaches reported to OVIC involving unauthorised use and disclosure of personal information. Without proper controls in place, the implementation of an enterprise Generative AI tool could exacerbate this, given the increased speed at which personal information can be generated, used, and disclosed. While users are in control of what they do with content generated by an enterprise Generative AI tool, there is a risk that humans using a tool described as ‘intelligent’ may not always exercise an appropriate level of scrutiny over its output. Further, as enterprise Generative AI tools use documents from an organisation’s information holdings to generate content in response to a user prompt, they could provide the user with personal information with which they were previously unfamiliar (even if access controls are correctly configured and the user has a right to know this information). This creates a risk that VPS employees could be unaware of the original purpose for which the personal information was collected, and cannot properly consider whether a proposed use or disclosure would comply with IPP 2. Example – Unauthorised disclosure of personal information generated by an enterprise Generative AI tool An organisation’s Assessment Officer wants to write a letter rejecting Person A’s application for a service. They prompt their enterprise Generative AI tool to draft this letter and base it off a letter they wrote two months ago rejecting Person B’s application. Impressed by how quickly the enterprise Generative AI tool drafts the six-page letter, the Assessment Officer quickly reads through and digitally signs it. They then send the letter to Person A by email. Person A later calls the Complaints Officer and informs them that while the letter was addressed to Person A, it also contained the name of Person B in the body of the letter as well as other personal information relating to Person B’s application. As well as highlighting an interference with Person B’s privacy, Person A also suspects that the Assessment Officer may have based their decision on the wrong personal information, and asks that their application is considered afresh. The disclosure of Person B’s personal information to Person A is a breach of IPP 2. The use of inaccurate personal information about Person A would also likely breach IPP 3, relating to accuracy of personal information (see discussion below). Additionally, this scenario raises concerns about the fairness of the decision made. Accuracy of personal information IPP 3 requires an organisation to take reasonable steps to ensure the personal information it collects, uses or discloses is accurate, complete and up to date. The use of an enterprise Generative AI tool presents an increased risk of organisations generating, using or disclosing inaccurate personal information. This is because Generative AI outputs will not always give the correct information. They simply make predictions based on the prompt they receive and the training they’ve had. Further, where a user re-generates the same prompt, the Generative AI tool likely won’t reproduce the original output. In choosing whether to implement an enterprise Generative AI tool, organisations should assess whether they will be able to mitigate risks associated with the generation of inaccurate, incomplete or outdated personal information. Example – Summary of complaint documents present incomplete picture A complainant makes a complaint to a regulator about the actions of a government department. In a 20-page document, the complainant sets out comprehensive details of their allegations, the serious harm they have experienced, and what they want the department to do to resolve their concerns, including payment of $20,000 in compensation. The complaint is assigned to a Complaint Officer at the regulator’s office. After reading the complaint once, the Officer writes a prompt to an enterprise Generative AI tool asking it to summarise the content into a new document, and directs that it should be two pages long. Once generated, the Officer emails the summary to the department asking for its response to the complaint. The department responds, agreeing that the conduct occurred as alleged but insists that it was a trivial matter that had little impact on the complainant. The department offers $1,000 in compensation to resolve the complaint. The complainant rejects this, and the regulator closes the complaint on the basis that it cannot be resolved. The complainant is disappointed by the department’s approach and asks the Complaint Officer how a government body could read her complaint and still place so little value on what she went through. The Officer explains that it was actually an AI-generated summary of the complaint that was sent to the department, and provides the complainant with a copy. The complainant is shocked when they read the summary. They believe it has omitted crucial elements of their allegations, and has minimised their description of the harm suffered. They believe it has created an inaccurate and incomplete description of the complaint, and has led to the department trivialising their experience and dismissing the complaint. The collection and use of inaccurate personal information about the complainant would likely breach IPP 3, as the regulator has not taken reasonable steps to make sure that the personal information it collects, uses or discloses is accurate and complete. Security of personal information IPP 4 requires an organisation to take reasonable steps to protect the personal information it holds from misuse, loss, and unauthorised access, modification and disclosure. The adoption of an enterprise Generative AI tool could magnify existing risks to the security of personal information for organisations. One particular risk relates to unauthorised access to information, where access permissions have not been properly configured within other organisational systems that are then integrated with the enterprise Generative AI tool. Misconfiguration of access controls is one of the most common causes of data breaches reported to OVIC.11 Organisations should review and update access controls for any platforms integrated with enterprise Generative AI tools. Further information on steps organisations should take in relation to security controls is covered in the next section. Example – Unauthorised access due to misconfigured access controls A manager is drafting an internal document for a new member of their team to explain the basics of performance development procedures. Looking for inspiration, the manager prompts an enterprise Generative AI tool, asking about any previous documents relating to performance development that other staff in the organisation have created. Due to an access control misconfiguration, of which the manager was unaware, the Generative AI tool sends the manager a range of documents that include final copies of the Performance Development Plans of their colleagues. The disclosure of the Performance Development Plans of other colleagues to the manager due to misconfigured access controls would likely be a breach of IPP 4.1. Privacy policies IPP 5 requires VPS organisations to have a privacy policy, outlining how they handle the personal information they hold. Where personal information is handled by an enterprise Generative AI tool, a VPS organisation’s privacy policy should be clear about this. This is especially important where the outputs of an enterprise Generative AI tool are used to inform decision making about an individual, such as whether they are eligible for a service or a payment. Information security requirements Before VPS organisations implement any enterprise Generative AI tool, the public sector body head must assess the information security risks to the confidentiality, integrity and availability of public sector information and systems proposed to be used by the enterprise Generative AI tool,12 and ensure adherence to the Victorian Protective Data Security Standards (the Standards).13 The Standards set out the mandatory requirements to protect public sector information across all security domains including governance, information, personnel, information communications technology and physical security. The PDP Act extends these information security obligations to contracted service providers (CSPs), requiring public sector body heads to ensure that a CSP does not do an act or engage in a practice that contravenes a Standard.14 VPS organisations therefore must ensure their security risk assessment includes an evaluation of CSPs relevant to the enterprise Generative AI tool. By following this approach organisations: will be best placed to understand the risks of an enterprise Generative AI tool within the context of their organisation and risk profile will ensure that any changes to their operating environment (people, processes and technology) are incorporated into existing risk assessments provide the public sector body head with full visibility and understanding of current risks associated with an enterprise Generative AI tool following any changes. For the purpose of this guidance, VPS organisations are organisations subject to Parts 3 and 4 of the Privacy and Data Protection Act 2014. See sections 3 and 84 of that Act for a list of organisations covered by these Parts.For further information on Generative AI concepts, see the resource developed by the Centre of Excellence for Automated Decision-Making and Society, and OVIC. This guidance replaces the guidance OVIC issued in its public statement on the use of Microsoft 365 Copilot in the Victorian public sector in October 2023.OVIC recommends that VPS organisations review OVIC’s guidance on engaging third party providers prior to purchasing an enterprise Generative AI tool. The guidance outlines the steps VPS organisations should take to ensure they meet their information privacy and information security obligations. See the information security requirements section below.OVIC has a PIA template and accompanying guide available to assist organisations to undertake a PIA. It likely will not be sufficient for one overarching PIA to be undertaken on the integration of the enterprise Generative AI tool. PIAs should be conducted for individual functions or uses of the enterprise Generative AI tool, or by business unit, where a business unit will use the Generative AI tool for a discrete, defined purpose.Incidents can be reported via OVIC’s incident notification form. Personal information is defined in section 3 of the Privacy and Data Protection Act 2014 as ‘information or an opinion… that is recorded in any form and whether true or not, about an individual whose identity is apparent, or can reasonably be ascertained, from the information or opinion’. The definition of personal information excludes health information, which is covered by the Health Records Act 2001.For guidance on how to interpret and apply the IPPs, refer to OVIC’s Guidelines to the Information Privacy Principles. OVIC Incidents Insights Report: 1 July 2022 – 31 December 2022. Public sector data, also known as public sector information, is defined in section 3 of the PDP Act as ‘information (including personal information) obtained, received or held by an agency or body to which Part 4 applies’.The Victorian Protective Data Security Standards are available on OVIC’s website. Section 88(2), PDP Act. Download Use of enterprise Generative AI tools in the public sector - PDF Size 180.45 KB Download Use of enterprise Generative AI tools in the public sector - DOCX Size 191.30 KB Download Contents OVIC’s minimum expectationsInformation privacy requirementsCollection of personal informationUse and disclosure of personal informationAccuracy of personal informationSecurity of personal informationPrivacy policiesInformation security requirementsFootnotes Back to privacy resources",
-    "aiSummary": "Victorian regulator guidance requiring privacy impact assessment, security risk assessment, access controls, governance, training, incident response and human scrutiny for enterprise generative AI.",
+    "content": "## What it expects\n- **Check security first.** Review the information and systems the tool could reach, do a security risk assessment, and keep monitoring as features change.\n- **Do privacy impact assessments.** Use them to decide whether to buy the tool, and which functions or business units should not use it.\n- **Take care with decisions about people.** This includes earlier steps, such as using AI to research or summarise evidence, where they significantly influence the outcome.\n- **Treat AI output as a collection.** Personal information the tool generates is newly collected, so the Information Privacy Principles apply to it. [IPP 1]\n- **Set rules and train people.** Have a policy, say what information may be entered and for which uses, and have people review the output.\n- **Plan for mistakes.** Have an incident response plan, and notify OVIC of privacy and security incidents.\n## Limits\n- This guidance covers tools bought at an enterprise level and run in a managed environment. OVIC has separate guidance for publicly available tools.",
+    "aiSummary": "Before buying a generative AI tool that will run inside their own systems, such as Microsoft 365 Copilot, Victorian public sector organisations should check their information security and assess the privacy risks. They remain responsible for everything the tool does and produces.",
     "tags": [
       "Victoria",
       "generative AI",
@@ -3740,33 +3744,33 @@
       "public-sector"
     ],
     "createdAt": "2026-07-22T12:48:46.496Z",
-    "updatedAt": "2026-11-05T22:01:46.968Z",
-    "lastReviewedAt": "2026-11-05T22:01:46.968Z",
+    "updatedAt": "2027-01-02T12:01:32.828Z",
+    "lastReviewedAt": "2027-01-02T12:01:32.828Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
         "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
-        "retrievedAt": "2026-11-05T22:01:46.862Z",
+        "retrievedAt": "2027-01-02T12:01:32.194Z",
         "contentType": "text/html",
         "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
         "linkedDocuments": [
           {
             "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
             "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-            "retrievedAt": "2026-11-05T22:01:46.921Z",
+            "retrievedAt": "2027-01-02T12:01:32.622Z",
             "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             "contentHash": "21b91a6beef29d79cac96e4834954a9080bdd0baed484d7e75dffa8c5d1c9774",
-            "etag": "\"2fd30-65522f10ab252\"",
+            "etag": "\"2fd30-65522f102b740\"",
             "lastModified": "Fri, 26 Jun 2026 07:20:21 GMT"
           },
           {
             "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
             "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-            "retrievedAt": "2026-11-05T22:01:46.968Z",
+            "retrievedAt": "2027-01-02T12:01:32.828Z",
             "contentType": "application/pdf",
             "contentHash": "8c676d11fc2790c5030db7d76ccf723c4a270370784fc71cd696783661ce5910",
-            "etag": "\"2d1ce-65522ef7bfb50\"",
+            "etag": "\"2d1ce-65522ef75fcc0\"",
             "lastModified": "Fri, 26 Jun 2026 07:19:55 GMT"
           }
         ],
@@ -3774,15 +3778,15 @@
         "reviewedDate": {
           "date": "2026-06-26",
           "precision": "day",
-          "reviewedAt": "2026-11-05T22:01:46.968Z",
+          "reviewedAt": "2027-01-02T12:01:32.828Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Rechecked 5 Nov 2026: the OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date."
+          "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-11-05T22:01:46.968Z",
+      "checkedAt": "2027-01-02T12:01:32.828Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-11-05-1, proposal 5bd8 5e9d f7cc fab8). Proposed by Claude (agent). Text correction only: bare URLs removed from content."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 9fad 273c d347 8946). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     }
   },
   {
@@ -11311,7 +11315,7 @@
   {
     "id": "asic-market-integrity-rules-ai-trading-2026",
     "title": "ASIC Market Integrity Rules amendments for AI-enabled and automated trading",
-    "description": "ASIC amendments to the securities and futures Market Integrity Rules that modernise trading-system and automated-trading obligations, including for algorithmic and AI-enabled trading. ASIC made the ASIC Market Integrity Rules (Securities Markets) Amendment Instrument 2026/574 (F2026L01223) and the ASIC Market Integrity Rules (Futures Markets) Amendment Instrument 2026/575 (F2026L01224) on 15 September 2026; both were registered on 17 September 2026 and tabled in both Houses on 12 October 2026. Each commences 18 months after registration: the Federal Register schedules the securities amendments to start on 17 March 2028, while ASIC's CS 63 states 18 March 2028. Media release 26-226MR is dated 24 September 2026. Consultation CS 63 on updated RG 265 and RG 266 closes at 5 pm AEDT on 5 November 2026.",
+    "description": "ASIC amendments to the securities and futures Market Integrity Rules that modernise trading-system and automated-trading obligations, including for algorithmic and AI-enabled trading. ASIC made the ASIC Market Integrity Rules (Securities Markets) Amendment Instrument 2026/574 (F2026L01223) and the ASIC Market Integrity Rules (Futures Markets) Amendment Instrument 2026/575 (F2026L01224) on 15 September 2026; both were registered on 17 September 2026 and tabled in both Houses on 12 October 2026. Each commences 18 months after registration: the Federal Register schedules the securities amendments to start on 17 March 2028, while ASIC's CS 63 states 18 March 2028. Media release 26-226MR is dated 24 September 2026. Consultation CS 63 on updated RG 265 and RG 266 closed at 5 pm AEDT on 5 November 2026.",
     "jurisdiction": "federal",
     "type": "regulation",
     "status": "active",
@@ -11325,16 +11329,26 @@
         "source": {
           "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
           "finalUrl": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
-          "retrievedAt": "2026-11-05T22:01:48.129Z",
-          "contentType": "text/html",
-          "contentHash": "e7fa9e82e71022e776f0cbd92addc28d668d64b7d85223724c520e7b4f225dd6",
           "title": "26-226MR ASIC strengthens AI trading safeguards and streamlines market integrity rules | ASIC",
+          "retrievedAt": "2027-01-02T11:55:08.023Z",
+          "contentType": "text/html",
+          "contentHash": "c9bfe5db1a7a998ca35885e58006b42641739c401bee54829eabc4b74f56a981",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T11:55:08.023Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. F2026L01223 and F2026L01224 as made were read on the Federal Register in the same session.",
+            "pageContentHash": "b37db0e837ba87be43ae7e7169ebcd3e1161def40570f4d07c5bdcc52a5b9045",
+            "characterCount": 6577
+          },
           "reviewedDate": {
             "date": "2026-09-15",
             "precision": "day",
-            "reviewedAt": "2026-11-05T22:01:48.131Z",
+            "reviewedAt": "2027-01-02T12:01:42.225Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "Unchanged from the verified record: the Federal Register title records for F2026L01223 and F2026L01224 give a making date of 15 September 2026 and registration on 17 September 2026; the media release reports ASIC has made the amendments."
+            "notes": "Unchanged from the verified record: the Federal Register title records for F2026L01223 and F2026L01224 give a making date of 15 September 2026 and registration on 17 September 2026; the media release reports ASIC has made the amendments. Rechecked 2 January 2027."
           }
         }
       },
@@ -11423,8 +11437,8 @@
       "Australian Securities and Investments Commission"
     ],
     "sourceUrl": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
-    "content": "ASIC media release 26-226MR is dated 24 September 2026 on the page (displayDate). It announces amendments to the ASIC Market Integrity Rules (Securities Markets) 2017 and the ASIC Market Integrity Rules (Futures Markets) 2017 that modernise trading-systems obligations for algorithmic trading, including AI and machine learning, require participants to test, monitor and govern trading systems and algorithms, align more closely with IOSCO principles, apply trading-system requirements consistently to manually entered and automated orders, and clarify the false or misleading appearance rule for AI-enabled and other trading. The release says the amendments follow Consultation Paper 386 and take effect in 2028 after an 18-month transition. The release does not mention a kill switch or a seven-year record-keeping period. ASIC consultation CS 63 states Released 24 September 2026 and that comments close at 5 pm AEDT on 5 November 2026. It states that the market integrity rules were amended in September 2026 and that the rules commence on 18 March 2028 after an 18-month transition. It proposes updates to RG 265 and RG 266 and moving relevant guidance from RG 241 into those guides so RG 241 can be retired. The CS 63 page does not mention a kill switch or seven-year record keeping. Attachments 5 and 6, the marked-up compilations of the securities and futures rules, state that the changes are in force from 18 March 2028 and that market participants and market operators can continue to comply with the rules as in force on 15 October 2024 until 18 March 2028. The Federal Register of Legislation records ASIC Market Integrity Rules (Securities Markets) Amendment Instrument 2026/574 (F2026L01223) and ASIC Market Integrity Rules (Futures Markets) Amendment Instrument 2026/575 (F2026L01224). Each instrument is dated 15 September 2026 and was registered on 17 September 2026. Section 2 of each instrument states that it commences on the day that is 18 months after the day it is registered. The instruments do not use the term kill switch. They do set seven-year record obligations in the amended trading-system rules. In the securities instrument, a trading participant must maintain records of trading messages identified under the monitoring and post-trade surveillance rule, and any measures taken, for seven years from the date of the relevant trading message (rule 5.6.3A(3)); maintain records that demonstrate compliance with the trading-algorithm controls and testing obligations for seven years (rule 5.6.3B(4)); and document and retain for at least seven years records of the methodology, scope and results of the Initial Certification Review (rule 5.6.4(4)), the Material Change Review (rule 5.6.8(4)) and the Annual Review (rule 5.6.8A(5)), and of recommended changes applied as a result. The futures instrument states the corresponding obligations in rules 2.2B.3(3), 2.2B.4(4), 2.2B.5(4), 2.2B.8(4) and 2.2B.9(5).",
-    "aiSummary": "ASIC Market Integrity Rules amendments (F2026L01223, F2026L01224) for algorithmic and AI-enabled trading, made 15 September 2026. The Federal Register schedules them to start on 17 March 2028.",
+    "content": "## What it requires\n- **Be able to stop trading at once.** Controls must allow immediate suspension of algorithms, clients, products, markets or whole systems. [r 5.6.3; futures r 2.2B.2]\n- **Watch trading as it happens.** Firms must immediately identify orders likely to disrupt a market, and check afterwards for trading that may create a false or misleading appearance. [r 5.6.3A; futures r 2.2B.3]\n- **Test algorithms.** Take reasonable steps to test each one before first use, before giving it to a client, and before a material change. [r 5.6.3B; futures r 2.2B.4]\n- **Review systems.** Review a trading system before first use, before a material change, and at least every 12 months, unless a material change review was done in that period. [rr 5.6.4, 5.6.8, 5.6.8A; futures rr 2.2B.5, 2.2B.8, 2.2B.9]\n- **Keep records for seven years.** This covers flagged orders, algorithm controls and testing, and system reviews. [rr 5.6.3A, 5.6.3B, 5.6.4, 5.6.8, 5.6.8A]\n## Limits\n- The current rules apply until the change. The Federal Register gives the start date for the securities rules as 17 March 2028; ASIC's consultation page says 18 March 2028.\n- ASIC has consulted on updated guidance to go with the rules. Comments closed on 5 November 2026. [CS 63]",
+    "aiSummary": "From March 2028, firms that trade on Australian securities and futures markets must be able to shut down a trading algorithm immediately, test algorithms before using them, and review their trading systems every year. The rules do not mention AI, but ASIC says they cover algorithms that use it.",
     "tags": [
       "ASIC",
       "market integrity rules",
@@ -11443,28 +11457,38 @@
       "automated-decisions"
     ],
     "createdAt": "2026-10-19T08:35:00.000Z",
-    "updatedAt": "2026-11-05T22:01:48.131Z",
+    "updatedAt": "2027-01-02T12:01:42.225Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
         "finalUrl": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules",
-        "retrievedAt": "2026-11-05T22:01:48.129Z",
-        "contentType": "text/html",
-        "contentHash": "e7fa9e82e71022e776f0cbd92addc28d668d64b7d85223724c520e7b4f225dd6",
         "title": "26-226MR ASIC strengthens AI trading safeguards and streamlines market integrity rules | ASIC",
+        "retrievedAt": "2027-01-02T11:55:08.023Z",
+        "contentType": "text/html",
+        "contentHash": "c9bfe5db1a7a998ca35885e58006b42641739c401bee54829eabc4b74f56a981",
+        "linkedDocuments": [],
+        "browserCapture": {
+          "method": "browser",
+          "capturedAt": "2027-01-02T11:55:08.023Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. F2026L01223 and F2026L01224 as made were read on the Federal Register in the same session.",
+          "pageContentHash": "b37db0e837ba87be43ae7e7169ebcd3e1161def40570f4d07c5bdcc52a5b9045",
+          "characterCount": 6577
+        },
         "reviewedDate": {
           "date": "2026-09-15",
           "precision": "day",
-          "reviewedAt": "2026-11-05T22:01:48.131Z",
+          "reviewedAt": "2027-01-02T12:01:42.225Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Unchanged from the verified record: the Federal Register title records for F2026L01223 and F2026L01224 give a making date of 15 September 2026 and registration on 17 September 2026; the media release reports ASIC has made the amendments."
+          "notes": "Unchanged from the verified record: the Federal Register title records for F2026L01223 and F2026L01224 give a making date of 15 September 2026 and registration on 17 September 2026; the media release reports ASIC has made the amendments. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-11-05T22:01:48.131Z",
+      "checkedAt": "2027-01-02T12:01:42.225Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-11-05-1, proposal 47c8 7d1d 3cf9 fea9). Proposed by Claude (agent). Text correction only: bare URLs removed from content."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 5ccc e657 dcac 4dae). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     },
     "legislative": {
       "kind": "instrument",
@@ -11512,7 +11536,7 @@
         }
       ]
     },
-    "lastReviewedAt": "2026-11-05T22:01:48.131Z"
+    "lastReviewedAt": "2027-01-02T12:01:42.225Z"
   },
   {
     "id": "pmc-rapid-review-ai-driven-cyber-incident-2026",

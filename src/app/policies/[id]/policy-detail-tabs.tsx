@@ -294,7 +294,10 @@ function SummarySections({ sections }: { sections: StructuredSummarySection[] })
             {item.label ? <strong className="font-semibold">{item.label} </strong> : null}
             {item.text}
             {item.pinpoint ? (
-              <span className="whitespace-nowrap text-xs text-muted-foreground"> {item.pinpoint}</span>
+              <>
+                {' '}
+                <span className="inline-block max-w-full text-xs text-muted-foreground">{item.pinpoint}</span>
+              </>
             ) : null}
           </li>
         ))}
