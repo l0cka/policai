@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import * as cheerio from 'cheerio';
 import { cliRun, parseCli } from '../src/lib/cli-args';
 import { getSourceReviews } from '../src/lib/data-service';
 import { classifyFailure } from '../src/lib/pipeline/failure';
@@ -10,7 +11,7 @@ import { getSourceById, WATCH_SOURCES } from '../src/lib/pipeline/sources';
 import { createRegisterAuditGate } from '../src/lib/register-audit';
 import { validateSourceUrl } from '../src/lib/source-ingest';
 import { sourceUrlsEqual } from '../src/lib/source-url';
-import { handleShowSourceProposal, handleStageSourceUrl } from '../src/mcp/tool-handlers';
+import { handleShowSourceProposal, handleStageSourceCapture, handleStageSourceUrl } from '../src/mcp/tool-handlers';
 import type { SourceReview } from '../src/types';
 
 const FLAGS = {
@@ -32,6 +33,32 @@ const ipv4Addresses = async (hostname: string) =>
 const shownDates = (html: string) => [
   ...new Set(html.match(/\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b/g)),
 ];
+
+/**
+ * The approval check reads over plain HTTP, so a page that only answers the
+ * browser is staged as a capture: the decision then uses what this run read.
+ */
+async function browserCapture(retrieved: RetrievedSource, url: string) {
+  // The page alone: an attachment's text belongs to its own publisher.
+  const page = await extractRetrievedDocument({ ...retrieved, linkedSources: undefined }, url, new URL(url).hostname);
+  const $ = cheerio.load(retrieved.body);
+  const references = $('main a[href]')
+    .toArray()
+    .map((link) => URL.parse($(link).attr('href') ?? '', url))
+    .filter((link) => link?.protocol === 'https:' && link.hostname.endsWith('.gov.au') && !link.username)
+    .map((link) => link!.href);
+  return {
+    pageTitle: page.title,
+    pageText: page.text,
+    references,
+    capturedAt: retrieved.evidence.retrievedAt ?? new Date().toISOString(),
+    capturedBy: 'Claude (agent)',
+    requestedBy: 'Daniel Alkurdi',
+    notes:
+      "Read by the hand-started source reviews job on a GitHub-hosted runner, in the collector's headless Chromium with the declared Policai identity and robots.txt obeyed, after plain HTTP timed out or lost its connection. Linked documents are not part of the capture.",
+    linkedDocuments: [],
+  };
+}
 
 const list = (value?: string) => (value ?? '').split(',').map((item) => item.trim()).filter(Boolean);
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -56,6 +83,7 @@ async function main() {
   const gate = createRegisterAuditGate();
   const browser = createBrowserFetch();
   const read = new Map<string, Promise<RetrievedSource>>();
+  const onlyInBrowser = new Set<string>();
   const readPage = (url: string, sourceId?: string) => {
     const known = read.get(url);
     if (known) return known;
@@ -72,6 +100,7 @@ async function main() {
             // collector does. A refusal is never retried another way.
             if (!RETRY_IN_BROWSER.has(classifyFailure(error).cls)) throw error;
             console.log(`  plain HTTP failed (${message(error)}), trying the browser: ${url}`);
+            onlyInBrowser.add(url);
             return inBrowser();
           });
     read.set(url, page);
@@ -92,17 +121,20 @@ async function main() {
           evidence: retrieved.evidence,
           text: document.text,
         });
-        if (review && !review.sourceEvidence.contentHash) {
+        if (review && (onlyInBrowser.has(url) || !review.sourceEvidence.contentHash)) {
           // A hand-written review has no fingerprint, so it can never be
           // approved. Staging it again records one and keeps its id.
-          await pause();
-          const staged = await handleStageSourceUrl({
+          const staging = {
             url,
             entryKind: review.entryKind,
             targetRecordId: review.targetPolicyId ?? review.targetTimelineEventId,
             proposedRecord: (review.proposal?.proposedRecord ?? review.proposedRecord) as never,
             notes: review.notes,
-          });
+          };
+          await pause();
+          const staged = onlyInBrowser.has(url)
+            ? await handleStageSourceCapture({ ...staging, capture: await browserCapture(retrieved, url) })
+            : await handleStageSourceUrl(staging);
           result.staged = staged.id;
         } else if (review) {
           result.unchangedSinceStaging = matchesRetrievedContent(retrieved, review.sourceEvidence.contentHash);
