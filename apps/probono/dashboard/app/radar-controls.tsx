@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { STREAMS, isRegisterCrosslinkQuery, radarHref, type RadarState, type radarPage } from '../lib/radar-state';
 import { ArrowRight, ArrowUpRight, Flag, Search } from './icons';
+import { ScrollStrip } from './scroll-strip';
 import { RadarSearchInput } from './radar-search-input';
 
 const SEARCH_COPY = {
@@ -18,7 +19,9 @@ export function RadarSearch({ state, research }: { state: RadarState; research: 
       <label htmlFor={copy.id} className="sr-only">{copy.label}</label>
       <Search />
       <RadarSearchInput key={state.q ?? ''} id={copy.id} defaultValue={state.q ?? ''} />
-      <button type="submit" className="button">{copy.button}</button>
+      <button type="submit" className="button" aria-label={copy.button}>
+        Search{research ? null : <span className="radar-search-more"> the radar</span>}
+      </button>
     </form>
   );
 }
@@ -27,7 +30,7 @@ export function RadarFilters({ state }: { state: RadarState }) {
   const filtered = Boolean(state.q || state.stream || state.opp || state.filtered);
   return (
     <div className="radar-controls">
-      <nav className="filters" aria-label="Radar filters">
+      <ScrollStrip label="Radar filters">
         <Link href={radarHref(state, { stream: undefined })} className={!state.stream ? 'active' : ''} aria-current={!state.stream ? 'true' : undefined}>All</Link>
         {Object.keys(STREAMS).map((key) => (
           <Link key={key} href={radarHref(state, { stream: key })} className={state.stream === key ? 'active' : ''} aria-current={state.stream === key ? 'true' : undefined}>
@@ -37,7 +40,7 @@ export function RadarFilters({ state }: { state: RadarState }) {
         ))}
         <span className="filters-sep" aria-hidden="true" />
         <Link href={radarHref(state, { opp: state.opp ? undefined : '1' })} className={state.opp ? 'active' : ''} aria-current={state.opp ? 'true' : undefined}><Flag /> Opportunities</Link>
-      </nav>
+      </ScrollStrip>
       {filtered ? <div className="radar-context">
         <p>{state.filtered ? 'Screened-out items' : 'Relevant signals'}{state.stream ? ` · ${STREAMS[state.stream]}` : ''}{state.opp ? ' · Open opportunities' : ''}{state.q ? ` · “${state.q}”` : ''}</p>
         <div className="radar-context-actions">

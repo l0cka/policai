@@ -18,7 +18,7 @@ export default async function DeadlinesPage() {
 
   return (
     <>
-      <header className="page-bar">
+      <header className="page-bar page-bar-inline">
         <div className="page-bar-title">
           <h1>Deadlines</h1>
           <span className="page-count">{upcoming.length} closing · {milestones.length} in the calendar</span>

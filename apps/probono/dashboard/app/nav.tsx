@@ -4,12 +4,22 @@ import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from 're
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import CompanionMark from './companion-mark';
+import { Calendar, Clock, Menu, Network, Radar, X } from './icons';
 import ThemeToggle from './theme-toggle';
 
 const GROUPS: Array<{ label: string; links: Array<[href: string, label: string]> }> = [
   { label: 'Radar', links: [['/', 'Feed'], ['/this-week', 'This week'], ['/deadlines', 'Deadlines']] },
   { label: 'Reference', links: [['/sector', 'Sector'], ['/health', 'Source health']] },
 ];
+
+const BAR_LINKS = [
+  { href: '/', label: 'Feed', Icon: Radar },
+  { href: '/this-week', label: 'This week', Icon: Calendar },
+  { href: '/deadlines', label: 'Deadlines', Icon: Clock },
+  { href: '/sector', label: 'Sector', Icon: Network },
+];
+
+const isCurrent = (href: string, path: string) => (href === '/' ? path === '/' : path.startsWith(href));
 
 const SITES: Array<[href: string, label: string, current?: 'current']> = [
   ['https://policai.org', 'Register'],
@@ -47,20 +57,17 @@ function NavLinks({ path, onNavigate }: { path: string; onNavigate?: () => void 
   return GROUPS.map((group) => (
     <div className="nav-group" key={group.label}>
       <p className="nav-group-label">{group.label}</p>
-      {group.links.map(([href, label]) => {
-        const active = href === '/' ? path === '/' : path.startsWith(href);
-        return (
-          <Link
-            key={href}
-            href={href}
-            aria-current={active ? 'page' : undefined}
-            className="nav-link"
-            onClick={onNavigate}
-          >
-            {label}
-          </Link>
-        );
-      })}
+      {group.links.map(([href, label]) => (
+        <Link
+          key={href}
+          href={href}
+          aria-current={isCurrent(href, path) ? 'page' : undefined}
+          className="nav-link"
+          onClick={onNavigate}
+        >
+          {label}
+        </Link>
+      ))}
     </div>
   ));
 }
@@ -91,11 +98,13 @@ export default function Nav({ status }: { status: ReactNode }) {
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, [open]);
 
+  const closeMenu = () => setOpen(false);
+
   const closeOnFocusLeave = (event: FocusEvent<HTMLElement>) => {
     const next = event.relatedTarget as Node | null;
     if (!next || event.currentTarget.contains(next)) return;
     if (menuButton.current?.contains(next)) return;
-    setOpen(false);
+    closeMenu();
   };
 
   return (
@@ -116,32 +125,41 @@ export default function Nav({ status }: { status: ReactNode }) {
 
       <header className="topbar">
         <Brand />
-        <div className="topbar-end">
-          {status}
+        <div className="topbar-end">{status}</div>
+      </header>
+
+      {open ? <div className="phone-bar-scrim" aria-hidden="true" onClick={closeMenu} /> : null}
+      <div className="phone-bar" data-print-hidden>
+        <nav className="phone-bar-links" aria-label="Sections">
+          {BAR_LINKS.map(({ href, label, Icon }) => (
+            <Link key={href} href={href} aria-current={isCurrent(href, path) ? 'page' : undefined} onClick={closeMenu}>
+              <Icon />
+              {label}
+            </Link>
+          ))}
           <button
             type="button"
-            className="menu-toggle"
             ref={menuButton}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((current) => !current)}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
+            {open ? <X /> : <Menu />}
+            {open ? 'Close' : 'Menu'}
           </button>
-        </div>
+        </nav>
         <div id="mobile-navigation" className="mobile-nav-panel" hidden={!open} onBlur={closeOnFocusLeave}>
           <SiteSwitcher />
           <nav className="side-nav" aria-label="Mobile">
-            <NavLinks path={path} onNavigate={() => setOpen(false)} />
+            <NavLinks path={path} onNavigate={closeMenu} />
           </nav>
           <div className="mobile-nav-theme">
+            <span>Theme</span>
             <ThemeToggle label="Colour theme, menu" />
           </div>
         </div>
-      </header>
+      </div>
     </>
   );
 }

@@ -34,11 +34,19 @@ its stream in words, so colour is never the only cue.
   30px tall with a 6px radius and weight 500, 44px on coarse pointers and in
   the phone menu. The current site carries `aria-current="true"` and the
   `--background` fill. It replaces the earlier "Policai register" link.
-- **Top bar.** Below 1024px a 3.5rem sticky `.topbar` replaces the sidebar,
-  with the wordmark, the status link and the menu button. The menu sheet stays
+- **Top bar.** Below 1024px a 3rem sticky `.topbar` replaces the sidebar, with
+  the wordmark and the status link.
+- **Phone bar.** Below 1024px a bar fixed to the foot of the screen
+  (`.phone-bar`, `nav[aria-label="Sections"]`), as on Policai, holds Feed, This
+  week, Deadlines, Sector and the menu button. `--phone-bar` is its height with
+  the home indicator's inset; the body, scroll padding and "Scroll to top" all
+  clear it. The menu sheet opens upwards from the bar over a scrim. It stays
   mounted and carries `hidden` while closed, so the button's `aria-controls`
-  always names an element. Escape and tabbing out of the sheet close it; Escape
-  returns focus to the button.
+  always names an element. Escape, a tap on the scrim and tabbing out of the
+  sheet close it; Escape returns focus to the button.
+- **Phone text.** Below 720px `--type-small`, `--type-meta` and `--type-ui` step
+  up to 13, 15 and 16px and page titles to 22px. Search fields and selects are at
+  least 16px on coarse pointers, because iOS Safari zooms into smaller ones.
 - **Page bar.** Every page opens with `.page-bar`: a 15px/600 `h1`, a muted
   count or a `dl.bar-stats` of inline counts, and the page's controls on the
   right. Each `.stat` keeps `dt` before `dd` in the markup and shows the number
@@ -54,8 +62,8 @@ its stream in words, so colour is never the only cue.
   healthy, muted grey (`data-state="minor"`) when under a tenth of active
   sources were not reached (`SOURCE_WARNING_SHARE`), and `--caution`
   otherwise. The link's accessible name starts with the
-  visible words. In the top bar below 640px a healthy or minor label is hidden and any
-  other label wraps within 7.5rem; below 360px only the dot shows.
+  visible words. In the top bar below 640px a healthy or minor label is hidden; below
+  360px only the dot shows.
 - **Theme toggle.** Three copies, each a radiogroup with its own name:
   "Colour theme, header" in the sidebar, "Colour theme, menu" in the menu sheet
   and "Colour theme" in the footer.
@@ -104,10 +112,13 @@ its stream in words, so colour is never the only cue.
   or the opportunity reason on an opportunity. `.rows` is a size container.
   When it is at least 52rem wide the row is one 44px line with fixed columns
   (`0.5rem minmax(0, 5fr) minmax(0, 4fr) 6.5rem 9rem 6rem`); the summary,
-  stream and source are muted text and truncate. Narrower (phones, tablets and
-  the feed beside the 1280px rail) it is two lines: the full title with the
+  stream and source are muted text and truncate, and exception labels sit under
+  the title so they never squeeze it out. Narrower (tablets and the feed beside
+  the 1280px rail) it is two lines: the full title with the
   date on the right, then the source and one truncated line of summary with
-  the stream on the right. The stream is always written out, since the dot is
+  the stream on the right. Below 720px the title, labels and two lines of summary
+  run the full width, then one line of stream, date and source, and the title's
+  link covers the whole row. The stream is always written out, since the dot is
   colour only; an unknown stream reads "Unclassified".
 - **Exception labels.** A row carries a label only when it differs from the
   list it sits in. "Opportunity" (caution, 500) follows the title of an open
