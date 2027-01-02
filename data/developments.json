@@ -36,26 +36,40 @@
     "sourceName": "Senate inquiry — artificial intelligence and data centres",
     "jurisdiction": "federal",
     "detectedAt": "2026-12-31T00:39:14.989Z",
-    "summary": "The official source content for \"Senate opens inquiry into artificial intelligence and data centres\" changed. Editorial re-verification is required before the timeline event can be treated as current.",
+    "summary": "The Senate inquiry covers AI and data-centre regulation, government deals, and community, industry, energy, water and environmental impacts. Submissions closed on 1 September 2026. On 20 October 2026 the committee tabled a progress report moving its reporting date to 23 March 2027.",
     "relevanceScore": 1,
-    "classification": "heuristic",
+    "classification": "curated",
     "assessment": {
-      "method": "heuristic",
-      "promptVersion": "source-hash-change-v1",
-      "assessedAt": "2026-12-31T00:39:14.989Z"
+      "method": "editorial",
+      "assessedAt": "2027-01-02T12:38:14.003Z",
+      "promptVersion": "editorial-review-v1"
     },
     "verification": {
-      "status": "needs_review",
+      "status": "verified",
       "source": {
         "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
         "finalUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
         "retrievedAt": "2026-12-31T00:39:14.989Z",
         "contentType": "text/html",
         "contentHash": "fe4bb7946533140e50c2f0e173e2be49a9089783420c6f2e3b9262d8ef2d5ced",
-        "title": "Senate opens inquiry into artificial intelligence and data centres"
-      }
+        "title": "Senate opens inquiry into artificial intelligence and data centres",
+        "reviewedDate": {
+          "date": "2026-05-13",
+          "precision": "day",
+          "reviewedAt": "2027-01-02T12:38:14.003Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "The inquiry page states \"Date referred: 13 May 2026\" and \"On 13 May 2026, the following matter was referred for inquiry and report\"."
+        }
+      },
+      "checkedAt": "2027-01-02T12:38:14.003Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-4, proposal 57ca 4193 6066 b1ba). Proposed by Claude (agent). Re-check of the published event; the text is unchanged. On 2 January 2027 the page still shows submissions closed on 1 September 2026 and a reporting date of 23 March 2027.\nApproval used the collector-retained source snapshot because the live re-fetch was refused by the host (HTTP 403, 429, or equivalent identity/rate refusal)."
     },
-    "status": "detected"
+    "status": "promoted",
+    "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
+    "publishedAt": "2026-05-13",
+    "publishedAtPrecision": "day"
   },
   {
     "id": "dev-using-ai-in-recruitment-13vuhqb",
@@ -107,39 +121,54 @@
     "sourceName": "Australian Federal Police — AI transparency statement",
     "jurisdiction": "federal",
     "detectedAt": "2026-12-19T19:33:25.856Z",
-    "summary": "The official source content for \"AFP launches its Artificial Intelligence Strategy 2026-28\" changed. Editorial re-verification is required before the timeline event can be treated as current.",
+    "summary": "The Australian Federal Police launched its Artificial Intelligence Strategy 2026-28 in September 2026, according to its AI Transparency Statement. The strategy sets a direction for human-led, responsible use of AI and rests on four pillars: People, Process, Technology and Partnerships. Strategy: https://www.afp.gov.au/news-centre/publications/artificial-intelligence-strategy-2026-28",
     "relevanceScore": 1,
-    "classification": "heuristic",
+    "classification": "curated",
     "assessment": {
-      "method": "heuristic",
-      "promptVersion": "source-hash-change-v1",
-      "assessedAt": "2026-12-19T19:33:25.856Z"
+      "method": "editorial",
+      "assessedAt": "2027-01-02T12:38:15.158Z",
+      "promptVersion": "editorial-review-v1"
     },
     "verification": {
-      "status": "needs_review",
+      "status": "verified",
       "source": {
         "url": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
         "finalUrl": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
-        "retrievedAt": "2026-12-19T19:33:25.856Z",
+        "retrievedAt": "2027-01-02T12:38:14.934Z",
         "contentType": "text/html",
         "contentHash": "6a7c36639132a0d77aeb12f42763bc0a252d96d1a01069caecffad0692cb412f",
-        "etag": "W/\"1797709049\"",
-        "lastModified": "Sat, 19 Dec 2026 19:37:29 GMT",
+        "etag": "W/\"1798892817\"",
+        "lastModified": "Sat, 02 Jan 2027 12:26:57 GMT",
         "linkedDocuments": [
           {
             "url": "https://www.afp.gov.au/sites/default/files/2026-10/AI-Transparency-Statement.pdf",
             "finalUrl": "https://www.afp.gov.au/sites/default/files/2026-10/AI-Transparency-Statement.pdf",
-            "retrievedAt": "2026-12-19T19:33:25.856Z",
+            "retrievedAt": "2027-01-02T12:38:15.158Z",
             "contentType": "application/pdf",
             "contentHash": "e895b1c97d11e051e7466127e5d0a9d00b5ff1bc33aea9d21dd202d07dac1acd",
             "etag": "\"6ae1696d-32dd8\"",
             "lastModified": "Wed, 28 Oct 2026 03:18:05 GMT"
           }
         ],
-        "title": "AFP launches its Artificial Intelligence Strategy 2026-28"
-      }
+        "title": "Artificial Intelligence (AI) Transparency Statement | Australian Federal Police",
+        "reviewedDate": {
+          "date": "2026-09-01",
+          "precision": "month",
+          "reviewedAt": "2027-01-02T12:38:15.158Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "The AI Transparency Statement, version 2.0 dated September 2026, says the AFP launched its Artificial Intelligence Strategy 2026-28 in September 2026."
+        }
+      },
+      "checkedAt": "2027-01-02T12:38:15.158Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-4, proposal cc13 5047 d192 8b30). Proposed by Claude (agent). The AFP transparency statement was read on 2 January 2027 and still supports the launch month and the four pillars. The text is unchanged."
     },
-    "status": "detected"
+    "status": "promoted",
+    "relatedTimelineEventId": "tl-2026-09-afp-ai-strategy-2026-28-launched",
+    "publishedAt": "2026-09-01",
+    "publishedAtPrecision": "month",
+    "relatedPolicyId": "afp-ai-strategy-2026-28"
   },
   {
     "id": "dev-updated-joint-guidance-on-careful-adoption-of-ag-19yndpv",
@@ -380,7 +409,8 @@
         "title": "Senate opens inquiry into artificial intelligence and data centres"
       }
     },
-    "status": "detected"
+    "status": "dismissed",
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa"
   },
   {
     "id": "dev-26-297mr-asic-warns-australians-about-ai-bots-ca-v2nc37",
@@ -704,10 +734,11 @@
       "method": "manual",
       "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-12-03-3, proposal 6256 9bdd 1369 ef23). Proposed by Antigravity (agent). Re-verifies existing Senate AI and data centres inquiry timeline event after APH page update.\nApproval used the collector-retained source snapshot because the live re-fetch was refused by the host (HTTP 403, 429, or equivalent identity/rate refusal)."
     },
-    "status": "promoted",
+    "status": "dismissed",
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
-    "publishedAtPrecision": "day"
+    "publishedAtPrecision": "day",
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa"
   },
   {
     "id": "dev-act-supreme-court-1s1hxec",
@@ -1151,7 +1182,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa"
   },
   {
     "id": "dev-asic-market-integrity-rules-futures-markets-amen-3keefd",
@@ -1557,7 +1588,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa"
   },
   {
     "id": "dev-new-resources-on-transparency-for-use-of-ai-and--68u2j7",
@@ -2046,7 +2077,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa"
   },
   {
     "id": "dev-asic-and-apra-host-super-ceos-to-discuss-frontie-wh4ka1",
@@ -2778,7 +2809,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa"
   },
   {
     "id": "dev-report-explores-risks-and-controls-for-artificia-grmboo",
@@ -3112,7 +3143,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa"
   },
   {
     "id": "dev-from-homework-to-heartache-why-children-are-turn-e0tsfo",
@@ -3373,7 +3404,7 @@
     "relatedTimelineEventId": "tl-2026-05-13-senate-ai-data-centres-inquiry",
     "publishedAt": "2026-05-13",
     "publishedAtPrecision": "day",
-    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-1pxxuyj"
+    "dismissalReason": "Superseded by newer source update source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa"
   },
   {
     "id": "dev-26-092mr-asic-calls-for-urgent-cyber-uplift-as-a-v2vvmh",

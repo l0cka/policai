@@ -1538,22 +1538,22 @@
       "source": {
         "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
         "finalUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
-        "retrievedAt": "2026-11-05T19:30:18.660Z",
+        "retrievedAt": "2026-12-31T00:39:14.989Z",
         "contentType": "text/html",
-        "contentHash": "e4248268fdde2910d888104ddd27ada46475a563a7b6422121bb70826168eb7b",
+        "contentHash": "fe4bb7946533140e50c2f0e173e2be49a9089783420c6f2e3b9262d8ef2d5ced",
         "title": "Senate opens inquiry into artificial intelligence and data centres",
         "reviewedDate": {
           "date": "2026-05-13",
           "precision": "day",
-          "reviewedAt": "2026-12-03T21:47:16.133Z",
+          "reviewedAt": "2027-01-02T12:38:14.003Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Senate referred the inquiry into artificial intelligence and data centres on 13 May 2026 as recorded on the Parliament of Australia inquiry page and existing verified timeline record."
+          "notes": "The inquiry page states \"Date referred: 13 May 2026\" and \"On 13 May 2026, the following matter was referred for inquiry and report\"."
         }
       },
-      "checkedAt": "2026-12-03T21:47:16.133Z",
+      "checkedAt": "2027-01-02T12:38:14.003Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-12-03-3, proposal 6256 9bdd 1369 ef23). Proposed by Antigravity (agent). Re-verifies existing Senate AI and data centres inquiry timeline event after APH page update.\nApproval used the collector-retained source snapshot because the live re-fetch was refused by the host (HTTP 403, 429, or equivalent identity/rate refusal)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-4, proposal 57ca 4193 6066 b1ba). Proposed by Claude (agent). Re-check of the published event; the text is unchanged. On 2 January 2027 the page still shows submissions closed on 1 September 2026 and a reporting date of 23 March 2027.\nApproval used the collector-retained source snapshot because the live re-fetch was refused by the host (HTTP 403, 429, or equivalent identity/rate refusal)."
     }
   },
   {
@@ -3374,16 +3374,16 @@
       "source": {
         "url": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
         "finalUrl": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement",
-        "retrievedAt": "2026-11-02T05:50:14.012Z",
+        "retrievedAt": "2027-01-02T12:38:14.934Z",
         "contentType": "text/html",
-        "contentHash": "dede25f43720da443f45040adb53050ed791970c05079c2454ee7e3cb63d037f",
-        "etag": "W/\"1793592054\"",
-        "lastModified": "Mon, 02 Nov 2026 04:00:54 GMT",
+        "contentHash": "6a7c36639132a0d77aeb12f42763bc0a252d96d1a01069caecffad0692cb412f",
+        "etag": "W/\"1798892817\"",
+        "lastModified": "Sat, 02 Jan 2027 12:26:57 GMT",
         "linkedDocuments": [
           {
             "url": "https://www.afp.gov.au/sites/default/files/2026-10/AI-Transparency-Statement.pdf",
             "finalUrl": "https://www.afp.gov.au/sites/default/files/2026-10/AI-Transparency-Statement.pdf",
-            "retrievedAt": "2026-11-02T05:50:14.041Z",
+            "retrievedAt": "2027-01-02T12:38:15.158Z",
             "contentType": "application/pdf",
             "contentHash": "e895b1c97d11e051e7466127e5d0a9d00b5ff1bc33aea9d21dd202d07dac1acd",
             "etag": "\"6ae1696d-32dd8\"",
@@ -3394,15 +3394,15 @@
         "reviewedDate": {
           "date": "2026-09-01",
           "precision": "month",
-          "reviewedAt": "2026-11-02T05:50:14.041Z",
+          "reviewedAt": "2027-01-02T12:38:15.158Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "The AFP AI Transparency Statement says \"In September 2026, the AFP launched the Artificial Intelligence Strategy 2026-28\". The statement gives no day."
+          "notes": "The AI Transparency Statement, version 2.0 dated September 2026, says the AFP launched its Artificial Intelligence Strategy 2026-28 in September 2026."
         }
       },
-      "checkedAt": "2026-11-02T05:50:14.041Z",
+      "checkedAt": "2027-01-02T12:38:15.158Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (proposal 0b6ecd8c). Proposed by Claude (agent). Requested by Daniel Alkurdi on 2 Nov 2026. Read over plain HTTP with the declared identity. No AFP media release was found."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-4, proposal cc13 5047 d192 8b30). Proposed by Claude (agent). The AFP transparency statement was read on 2 January 2027 and still supports the launch month and the four pillars. The text is unchanged."
     }
   },
   {
@@ -3453,21 +3453,34 @@
     "date": "2026-11-10",
     "datePrecision": "day",
     "title": "Government releases rapid review recommendations on an AI-driven cyber incident",
-    "description": "On 10 November 2026 the Prime Minister released the 18 recommendations of the Rapid Review into Australian Government arrangements for an AI-driven cyber incident. The release says the Government accepts the recommendations and has commenced work to implement them. Recommendations named in the release include mandatory AI company reporting of misaligned behaviour or cyber incidents, consideration of criminal-law reform for serious misconduct, international engagement with counterparts and frontier AI developers, and stronger incident resilience and information sharing. PM&C publishes the recommendations on its review resource. This is the recommendations release. It is not the separate same-day announcement of mandatory frontier AI safety legislation.",
+    "description": "On 10 November 2026 the Government released the 18 recommendations of the Rapid Review into Australian Government arrangements for an AI-driven cyber incident. It accepts them and says work to implement them has commenced. They include mandatory AI company reporting of misaligned behaviour or cyber incidents, considering criminal law reform for serious misconduct, more engagement with international counterparts and frontier AI developers, and stronger incident response and information sharing.",
     "type": "announcement",
     "jurisdiction": "federal",
     "relatedPolicyId": "pmc-rapid-review-ai-driven-cyber-incident-2026",
     "sourceUrl": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents",
     "verification": {
-      "status": "needs_review",
+      "status": "verified",
       "source": {
         "url": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents",
+        "finalUrl": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents",
+        "retrievedAt": "2027-01-02T12:38:13.097Z",
+        "contentType": "text/html",
+        "contentHash": "76822e73d7c091f861f19cab7a3764579ef51138ecb1806408a02ca7faca745f",
+        "etag": "\"1798000089\"",
+        "lastModified": "Wed, 23 Dec 2026 04:28:09 GMT",
         "title": "Strengthening Australia against AI-driven cyber incidents",
-        "publisher": "Prime Minister of Australia",
-        "publishedAt": "2026-11-10",
-        "publishedAtPrecision": "day"
+        "reviewedDate": {
+          "date": "2026-11-10",
+          "precision": "day",
+          "reviewedAt": "2027-01-02T12:38:13.107Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "The release shows the date 10 November 2026 and says the Government \"is today releasing the recommendations of the Rapid Review\"."
+        }
       },
-      "notes": "Unverified timeline draft from the Policai Signal handoff of 10 November 2026 (Inky Quill). The Prime Minister's media release is dated Tuesday 10 November 2026. The recommendations text is the PM&C resource linked from that release, not a separate PDF. Not fingerprinted and not marked verified."
+      "checkedAt": "2027-01-02T12:38:13.107Z",
+      "checkedBy": "Daniel Alkurdi",
+      "method": "manual",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-4, proposal 5b66 a47e 5987 26f7). Proposed by Claude (agent). New timeline event. The release was read again on 2 January 2027 and supports the 18 recommendations and the Government accepting them."
     }
   },
   {
