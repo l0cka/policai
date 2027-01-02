@@ -55,3 +55,26 @@ describe('footer from 1024px', () => {
     assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.footer-groups > \.footer-in-sidebar \{\s*display: none;/);
   });
 });
+
+describe('phone bar', () => {
+  it('lists the four main pages and owns the menu button', async () => {
+    const nav = await read('nav.tsx');
+    const bar = nav.match(/const BAR_LINKS = \[([\s\S]*?)\];/)[1];
+    assert.deepEqual([...bar.matchAll(/href: '([^']+)'/g)].map((m) => m[1]), ['/', '/this-week', '/deadlines', '/sector']);
+    assert.match(nav, /className="phone-bar-links" aria-label="Sections"[\s\S]*?aria-controls="mobile-navigation"[\s\S]*?<\/nav>/);
+  });
+
+  it('is cleared by the page, scroll targets and the scroll-to-top button', async () => {
+    const css = await read('globals.css');
+    assert.match(css, /--phone-bar: calc\(3\.5rem \+ env\(safe-area-inset-bottom\)\)/);
+    assert.match(css, /body \{[^}]*padding-bottom: var\(--phone-bar\)/);
+    assert.match(css, /scroll-padding-bottom: calc\(var\(--phone-bar\)/);
+    assert.match(css, /\.back-to-top \{[^}]*bottom: calc\(var\(--phone-bar\)/);
+    assert.match(await read('layout.tsx'), /viewportFit: 'cover'/);
+  });
+
+  it('keeps fields at 16px so iOS does not zoom', async () => {
+    const css = await read('globals.css');
+    assert.match(css, /\.radar-search input,[^{}]*\.closing-filters select \{\s*font-size: max\(1rem, 16px\);/);
+  });
+});

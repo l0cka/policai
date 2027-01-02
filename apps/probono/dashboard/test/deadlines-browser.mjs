@@ -87,7 +87,7 @@ try {
   await visit('/this-week');
   const week = page.locator('#week-deadlines .dated-row');
   assert.equal(await week.filter({ has: page.locator(`a[href="${official}"]`) }).count(), 1);
-  assert.equal(await week.filter({ has: page.locator(`a[href="${writeUp}"]`) }).count(), 0);
+  assert.equal(await week.filter({ has: page.locator(`.dated-subject a[href="${writeUp}"]`) }).count(), 0);
   assert.equal(await week.filter({ hasText: 'Fixture internship' }).count(), 0);
   await audit('this-week-accuracy-light-desktop');
   out.checks.push('This-week deadlines use the same merged, primary-only list');

@@ -160,7 +160,7 @@ export default async function Health() {
                   </td>
                   <td role="cell" data-label="Found" className="cell-num">{r.items_found ?? '—'}</td>
                   <td role="cell" data-label="New" className="cell-num">{r.items_new ?? '—'}</td>
-                  <td role="cell" data-label="Error" className="cell-error">
+                  <td role="cell" data-label="Error" className={r.error ? 'cell-error' : 'cell-error cell-empty'}>
                     {sourceErrorLabel(r.error) || '—'}
                   </td>
                 </tr>

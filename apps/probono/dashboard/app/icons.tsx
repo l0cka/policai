@@ -124,3 +124,49 @@ export function CircleDash(props: IconProps) {
     </svg>
   );
 }
+
+export function Radar(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
+      <circle cx="5" cy="19" r="1" />
+    </svg>
+  );
+}
+
+export function Calendar(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect width="18" height="18" x="3" y="4" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </svg>
+  );
+}
+
+export function Clock(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </svg>
+  );
+}
+
+export function Network(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect width="6" height="6" x="16" y="16" rx="1" />
+      <rect width="6" height="6" x="2" y="16" rx="1" />
+      <rect width="6" height="6" x="9" y="2" rx="1" />
+      <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8" />
+    </svg>
+  );
+}
+
+export function Menu(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  );
+}

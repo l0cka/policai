@@ -46,7 +46,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rad
   const reporting = sources.total ? Math.round((sources.ok / sources.total) * 100) : 0;
 
   return (
-    <div className="radar-register" id="radar-feed">
+    <div className="radar-register" id="radar-feed" data-research={isResearch || undefined}>
       {due ? <DeadlineStrip due={due} /> : null}
       <header className="page-bar">
         <div className="page-bar-title">
@@ -55,7 +55,7 @@ export default async function Feed({ searchParams }: { searchParams: Promise<Rad
             <div className="stat"><dt>new this week</dt><dd>{stats.new_week}</dd></div>
             <div className="stat"><dt>opportunities</dt><dd>{stats.opportunities}</dd></div>
             <div className="stat"><dt>tracked</dt><dd>{stats.tracked}</dd></div>
-            <div className="stat"><dt>sources</dt><dd>{sources.total}</dd></div>
+            <div className="stat stat-sources"><dt>sources</dt><dd>{sources.total}</dd></div>
           </dl>
         </div>
         <div className="page-bar-actions">

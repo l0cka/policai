@@ -63,17 +63,23 @@ export default async function SectorPage() {
             </div>
           </dl>
         </div>
+        <nav className="filters page-bar-actions phone-jump" aria-label="On this page">
+          <a href="#sector-map">Map</a>
+          <a href="#sector-directory">Directory</a>
+          <a href="#sector-funding">Funding</a>
+          <a href="#sector-method">Method</a>
+        </nav>
       </header>
       <p className="page-intro">
         Who funds, coordinates, delivers and studies legal help in Australia, and how money and
         referrals move between them. Compiled {sydneyShortDate(COMPILED)}.
       </p>
 
-      <section aria-label="Map and system" className="page-section">
+      <section id="sector-map" aria-label="Map and system" className="page-section">
         <SectorExplorer orgs={orgs} monitoringAvailable={monitoringAvailable} />
       </section>
 
-      <section aria-labelledby="sector-directory-title" className="page-section">
+      <section id="sector-directory" aria-labelledby="sector-directory-title" className="page-section">
         <h2 id="sector-directory-title" className="section-heading">
           Directory
         </h2>
@@ -88,7 +94,7 @@ export default async function SectorPage() {
         <SectorDirectory orgs={orgs} monitoringAvailable={monitoringAvailable} />
       </section>
 
-      <section aria-label="The National Access to Justice Partnership" className="page-section">
+      <section id="sector-funding" aria-label="The National Access to Justice Partnership" className="page-section">
         <h2 className="section-heading">The funding agreement</h2>
         <div
           className="table-wrap"
@@ -135,7 +141,7 @@ export default async function SectorPage() {
         </p>
       </section>
 
-      <section aria-label="Method" className="page-section sector-method">
+      <section id="sector-method" aria-label="Method" className="page-section sector-method">
         <h2 className="section-heading">Method</h2>
         <p className="section-intro">
           Compiled {sydneyShortDate(COMPILED)} from published member and service directories: National Legal Aid,

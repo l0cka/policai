@@ -415,7 +415,7 @@ export default function SectorExplorer({
                 >
                   {MAP_JURISDICTIONS.map((key) => (
                     <option key={key} value={key}>
-                      {STATE_NAMES[key]} ({totals[key]} records)
+                      {STATE_NAMES[key]} ({totals[key]})
                     </option>
                   ))}
                 </select>
