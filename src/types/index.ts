@@ -350,6 +350,8 @@ export interface SourceReview {
 	approvalNotes?: string;
 	publishedAt?: string;
 	rejectionReason?: string;
+	/** Court requirements whose quote staging found in the new source; the decision renews them. */
+	courtRequirements?: RenewableCourtRequirement[];
 	/** Approval inputs prepared for the editor's decision. */
 	proposal?: SourceReviewProposal;
 	/** The editor's decision on this review's proposal. */
@@ -368,6 +370,13 @@ export interface SourceReview {
 		error?: string;
 	};
 	updatedAt: string;
+}
+
+/** A court requirement as it read when its record was staged for re-verification. */
+export interface RenewableCourtRequirement {
+	id: string;
+	/** `courtRequirementHash` of the requirement the editor's signature covers. */
+	requirementHash: string;
 }
 
 export interface SourceReviewProposal {

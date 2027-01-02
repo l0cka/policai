@@ -5,6 +5,11 @@ import { homedir, tmpdir } from "node:os";
 import { isAbsolute, relative, resolve } from "node:path";
 import { analyseContentRelevance } from "@/lib/analysis";
 import { isValidCalendarDate } from "@/lib/calendar-date";
+import {
+	publishCourtRequirementRenewal,
+	readCourtRequirements,
+	renewableCourtRequirements,
+} from "@/lib/court-requirement-renewal";
 import { withDataMutationLock } from "@/lib/data-lock";
 import { followLegislation, followTargets } from "@/lib/legislation/follow";
 import { isLegislativeDraft } from "@/lib/legislation/model";
@@ -1244,6 +1249,16 @@ async function stageSourceUrlUnlocked(input: {
 			? buildTimelineReverificationDraft(targetTimelineEvent)
 			: buildProposedRecord(input.entryKind, analysisResult));
 
+	// Without extracted text, `cleanContent` is the record's own summary.
+	const courtRequirements =
+		targetPolicy && !requiresManualExtraction
+			? renewableCourtRequirements(
+					await readCourtRequirements(),
+					targetPolicy,
+					analysisResult.cleanContent,
+				)
+			: [];
+
 	const reviewProposal: Omit<SourceReview, "id"> = {
 		sourceUrl: canonicalUrl,
 		title:
@@ -1293,6 +1308,8 @@ async function stageSourceUrlUnlocked(input: {
 		},
 		sourceEvidence: analysisResult.sourceEvidence,
 		proposedRecord,
+		courtRequirements:
+			courtRequirements.length > 0 ? courtRequirements : undefined,
 		linkedDevelopment: linkedDevelopment ?? existingReview?.linkedDevelopment,
 		updatedAt: now,
 	};
@@ -1786,7 +1803,23 @@ async function reconcilePublicationSideEffects(
 		dismissalReason: undefined,
 	}, options);
 	await renewRelatedDevelopments(review, verification);
+	await renewRelatedCourtRequirements(review);
 	await markCollectionReviewed(review.reviewedAt ?? publishedAt);
+}
+
+/** Skips a replayed older review: only the register's current source counts. */
+async function renewRelatedCourtRequirements(review: SourceReview): Promise<void> {
+	const proposed = review.proposedRecord as Policy;
+	if (!review.targetPolicyId || proposed.type !== "practice_note") return;
+	const policy = (await getPolicies(undefined, { access: "admin" })).find(
+		({ id }) => id === review.targetPolicyId,
+	);
+	if (
+		policy?.verification.source?.contentHash ===
+		proposed.verification.source?.contentHash
+	) {
+		await publishCourtRequirementRenewal(proposed, review);
+	}
 }
 
 async function renewRelatedDevelopments(
@@ -2369,7 +2402,8 @@ async function publishStagedSourceUnlocked(
 
 /**
  * Fingerprint of everything the editor approves: the staged record, its
- * source evidence, and any prepared approval inputs. Any later change to
+ * source evidence, the court requirements it renews, and any prepared
+ * approval inputs. Any later change to
  * the review produces a different hash, so an old decision cannot apply.
  */
 export function sourceReviewProposalHash(review: SourceReview): string {
@@ -2378,6 +2412,7 @@ export function sourceReviewProposalHash(review: SourceReview): string {
 		sourceUrl: review.sourceUrl,
 		sourceEvidence: review.sourceEvidence,
 		proposedRecord: review.proposedRecord,
+		courtRequirements: review.courtRequirements,
 		proposal: review.proposal,
 	});
 }
@@ -2451,6 +2486,15 @@ export async function describeSourceProposal(id: string) {
 			: undefined;
 	const capture = review.sourceEvidence.browserCapture;
 	const proposalHash = sourceReviewProposalHash(review);
+	const verifiedRequirements = review.targetPolicyId
+		? (await readCourtRequirements()).filter(
+				(requirement) =>
+					requirement.policyId === review.targetPolicyId &&
+					requirement.verification.status === "verified" &&
+					requirement.source.contentHash !== review.sourceEvidence.contentHash,
+			)
+		: [];
+	const renewed = new Set(review.courtRequirements?.map(({ id }) => id));
 	const blockers: string[] = [];
 	if (review.status !== "pending_review") {
 		blockers.push(`This review is ${review.status}`);
@@ -2472,6 +2516,13 @@ export async function describeSourceProposal(id: string) {
 		current: current ?? null,
 		proposed: review.proposal?.proposedRecord ?? review.proposedRecord,
 		proposal: review.proposal ?? null,
+		/** Court requirements this signature renews, and those it returns to review. */
+		courtRequirements: {
+			renewed: [...renewed],
+			returnedToReview: verifiedRequirements
+				.map(({ id }) => id)
+				.filter((id) => !renewed.has(id)),
+		},
 		evidence: {
 			retrievedAt: review.sourceEvidence.retrievedAt,
 			contentHash: review.sourceEvidence.contentHash,

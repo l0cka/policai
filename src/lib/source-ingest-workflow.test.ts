@@ -1,7 +1,7 @@
 /* @vitest-environment node */
 
 import { unlink, writeFile } from 'node:fs/promises';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import type {
   Development,
   Policy,
@@ -68,6 +68,20 @@ vi.mock('@/lib/pipeline/fetch', async (importOriginal) => {
     looksLikeBotChallenge: actual.looksLikeBotChallenge,
     SourceFetchError: actual.SourceFetchError,
     retrieveSource,
+  };
+});
+const courtFile = vi.hoisted(() => ({ requirements: [] as unknown[] }));
+vi.mock('@/lib/file-store', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/file-store')>();
+  const isCourtFile = (file: string) => file.endsWith('court-requirements.json');
+  return {
+    ...actual,
+    readJsonFile: async (file: string, fallback: unknown) =>
+      isCourtFile(file) ? courtFile.requirements : actual.readJsonFile(file, fallback),
+    writeJsonFile: async (file: string, value: unknown) => {
+      if (!isCourtFile(file)) return actual.writeJsonFile(file, value);
+      courtFile.requirements = value as unknown[];
+    },
   };
 });
 vi.mock('@/lib/data-service', () => ({
@@ -4895,6 +4909,66 @@ describe('source ingest approval workflow', () => {
         }),
       }),
     );
+  });
+
+  it('renews a court record\'s unchanged requirements with its own signature', async () => {
+    const quote = 'Parties must not use AI to write evidence.';
+    const requirement = (id: string, text: string) => ({
+      id, policyId: 'court-note', actor: 'Parties', modality: 'must_not',
+      action: 'Use AI to write evidence.', conditions: [], exceptions: [], topics: ['evidence'],
+      source: { url: SOURCE_URL, contentHash: 'a'.repeat(64), locator: 'paragraph 1', quote: text },
+      extraction: { method: 'ai', extractedAt: '2026-08-26T00:00:00Z', extractedBy: 'test' },
+      verification: { status: 'verified', reviewedAt: '2026-08-26T00:00:00Z', reviewedBy: 'reviewer' },
+    });
+    courtFile.requirements = [requirement('kept', quote), requirement('gone', 'Words the court removed.')];
+    onTestFinished(() => { courtFile.requirements = []; });
+    const draft = buildDraft({ id: 'court-note', type: 'practice_note', effectiveDate: '2026-07-01' });
+    const record = (contentHash: string): Policy => ({
+      ...draft,
+      effectiveDate: '2026-07-01',
+      dates: draft.dates ?? [],
+      verification: {
+        status: 'verified',
+        source: { url: SOURCE_URL, contentHash },
+        checkedAt: '2026-07-16T00:00:00.000Z',
+        checkedBy: 'reviewer',
+        method: 'manual',
+      },
+    });
+    const evidence = {
+      url: SOURCE_URL, finalUrl: SOURCE_URL, retrievedAt: '2026-07-16T00:00:00.000Z',
+      contentType: 'text/html', contentHash: 'b'.repeat(64),
+    };
+    getPolicies.mockResolvedValue([record('a'.repeat(64))]);
+    retrieveSource.mockResolvedValue({ body: '<main></main>', durationMs: 1, evidence });
+    extractRetrievedDocument.mockResolvedValue({ title: 'Practice note', text: `Note. ${quote}` });
+
+    await stageSourceUrl({ url: SOURCE_URL, entryKind: 'policy', targetRecordId: 'court-note', actor: 'local-mcp-admin' });
+    const { courtRequirements } = createSourceReview.mock.calls[0][0] as SourceReview;
+    expect(courtRequirements?.map(({ id }) => id)).toEqual(['kept']);
+
+    getSourceReviewById.mockResolvedValue(
+      buildReview({
+        targetPolicyId: 'court-note',
+        targetPolicyRevisionHash: policyRevisionHash(record('a'.repeat(64))),
+        status: 'approved',
+        reviewedAt: '2026-07-16T00:00:00.000Z',
+        reviewedBy: 'reviewer',
+        sourceEvidence: evidence,
+        proposedRecord: record('b'.repeat(64)),
+        courtRequirements,
+      }),
+    );
+    updatePolicy.mockImplementation(async () => {
+      getPolicies.mockResolvedValue([record('b'.repeat(64))]);
+      return record('b'.repeat(64));
+    });
+    await publishStagedSource('source-review-1');
+
+    expect(courtFile.requirements).toMatchObject([
+      { id: 'kept', source: { contentHash: 'b'.repeat(64) }, verification: { status: 'verified' } },
+      { id: 'gone', source: { contentHash: 'a'.repeat(64) }, verification: { status: 'pending_review' } },
+    ]);
   });
 
   it('refuses to overwrite a target policy edited after update approval', async () => {
