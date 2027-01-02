@@ -1,5 +1,114 @@
 [
   {
+    "id": "mcp-audit-b347b14f-da56-4a3a-ba1c-0b9f8e5ee7d6",
+    "createdAt": "2027-01-02T12:23:10.039Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-0761614c-eb97-4e75-98af-cd48f3c28731",
+    "createdAt": "2027-01-02T12:23:09.989Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-1c2223f4-a093-4c89-a28b-9a13680d9a53",
+    "createdAt": "2027-01-02T12:23:09.939Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-6ab44706-c8b7-49b5-9ab8-611dd6b2a74f",
+    "createdAt": "2027-01-02T12:23:09.883Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-beaeefbf-8595-457d-8257-d1a852853512",
+    "createdAt": "2027-01-02T12:23:09.834Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-5ab07ce6-1dbf-4469-b920-ca4fd33d5e19",
+    "createdAt": "2027-01-02T12:23:09.781Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-e9f1416c-d89a-4484-83aa-6d70a3024dcf",
+    "createdAt": "2027-01-02T12:23:09.727Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ea98575f-da77-488a-aad1-47e6dadf2e76",
+    "createdAt": "2027-01-02T12:23:09.672Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-b6a20498-f987-4fd9-bc4f-0bfb7764968c",
+    "createdAt": "2027-01-02T12:23:09.602Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-3ac8794b-f1ac-4251-b17c-e9271ebbfea1",
+    "createdAt": "2027-01-02T12:23:09.549Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-c65be133-0a28-405c-9230-ae2d9652be1b",
+    "createdAt": "2027-01-02T12:23:09.491Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ac4eea6d-dcd0-46a4-a4d5-a7221d80fec6",
+    "createdAt": "2027-01-02T12:22:44.318Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-1485e68c-59e4-407e-a92b-23e32d5aa507",
+    "createdAt": "2027-01-02T12:21:53.430Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.digital.gov.au/policy/ai/AI-POC-to-scale",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-5ca73140-2098-4ee5-90b3-0227bee6d9b0",
+    "createdAt": "2027-01-02T12:21:03.267Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-48cc14ac-79cc-4ce0-a48e-f7648f345106",
+    "createdAt": "2027-01-02T12:20:06.157Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_url",
+    "sourceUrl": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-df7293e8-5f79-42cf-a2e8-55a52d935d6a",
     "createdAt": "2027-01-02T12:01:42.436Z",
     "actor": "local-mcp-admin",
@@ -3560,117 +3669,6 @@
     "actor": "local-mcp-admin",
     "toolName": "stage_source_url",
     "sourceUrl": "https://www.nsw.gov.au/ministerial-releases/minns-government-examines-measures-to-halt-ais-impact-on-cognitive-development-of-a-generation-of-nsw-students",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-c909a1d9-0b7b-4268-86e5-13ba16df2709",
-    "createdAt": "2026-08-11T23:14:06.787Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-9a77fa6f-a49d-4a0f-9db6-d83ca9c866a7",
-    "createdAt": "2026-08-11T23:14:00.143Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-53c31704-e150-4932-b0a9-1639a5c3aaed",
-    "createdAt": "2026-08-11T23:13:51.806Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-2e4e3539-686c-408c-8dc9-fdb261bbd68a",
-    "createdAt": "2026-07-24T02:50:49.959Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-41f3cc22-fd3a-42cf-af1a-4ab149e73092",
-    "createdAt": "2026-07-24T02:50:46.705Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-97115041-1656-4f30-aa37-0224c81f6e04",
-    "createdAt": "2026-07-24T02:50:39.619Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.saet.sa.gov.au/2026/06/25/saet-adopts-supreme-court-gen-ai-guidelines",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-e328e2b0-1b7d-4057-bdaa-421eb6f07da4",
-    "createdAt": "2026-07-24T02:50:34.718Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-3195825e-ef83-4d0a-bbbc-5c0a139b472b",
-    "createdAt": "2026-07-24T02:50:30.982Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-5bcee3dd-3fd3-4e1d-9d12-ddac93929be1",
-    "createdAt": "2026-07-24T02:50:27.824Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-6445742d-785a-4414-8cd8-9282e1f52286",
-    "createdAt": "2026-07-24T02:49:31.694Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-c7806f7e-d062-4c58-9f52-bad803149d0a",
-    "createdAt": "2026-07-24T02:49:28.390Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-28145a0d-8c4a-413d-96e6-035fafa7caf5",
-    "createdAt": "2026-07-24T02:49:25.380Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-9b041f06-1218-4807-abe9-13b25aa54d7f",
-    "createdAt": "2026-07-24T02:37:51.191Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.saet.sa.gov.au/2026/06/25/saet-adopts-supreme-court-gen-ai-guidelines/",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-a27b97e3-1bb0-4804-9780-f995cee7adcb",
-    "createdAt": "2026-07-24T02:37:48.130Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-90a65d8a-afb6-43a6-8203-5dc54a412f85",
-    "createdAt": "2026-07-24T02:37:45.381Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
     "status": "success"
   }
 ]

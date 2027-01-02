@@ -3438,7 +3438,70 @@
       "status": "detected"
     },
     "sourceVersionSequence": 6,
-    "updatedAt": "2027-01-02T00:55:57.240Z"
+    "updatedAt": "2027-01-02T12:23:09.853Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "queensland-ai-governance-policy",
+        "title": "Artificial intelligence governance policy",
+        "description": "Queensland’s mandated whole-of-government AI governance policy, version 2.0.0, requiring covered agencies to establish AI governance with regard to ISO 38507 and apply FAIRA, FAIRA LITE or an agreed equivalent to assess AI transparency, accountability and risk.",
+        "jurisdiction": "qld",
+        "type": "policy",
+        "status": "active",
+        "effectiveDate": "2026-08-01",
+        "agencies": [
+          "Department of Customer Services, Open Data and Small and Family Business"
+        ],
+        "sourceUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+        "content": "## What it requires\n- **Set up AI governance.** Agencies must establish AI governance arrangements with regard to the current version of ISO 38507. These should be consistent with their existing governance structures. [requirement 1]\n- **Assess each AI solution.** When evaluating AI solutions, agencies must prepare a Foundational AI Risk Assessment (FAIRA), or an agreed equivalent, as evidence of a structured risk assessment. [requirement 2]\n- **Follow the national ethics principles.** Applying FAIRA is how agencies must align with Australia's AI Ethics Principles across the AI lifecycle. [requirement 2]\n- **Use the lighter version where it fits.** An agency can prepare a FAIRA LITE for low-risk use cases, including proofs of concept, trials and exploratory activities. [requirement 2]\n- **Report.** Agencies report under the Queensland Government's ICT profiling standard.\n## Limits\n- **Other checks still apply.** A FAIRA does not replace privacy impact, information security or human rights assessments, or penetration testing.\n- **Narrower for some bodies.** For accountable officers and statutory bodies outside the Public Sector Act 2022, the policy applies in the context of internal controls, financial information management systems and risk management.",
+        "aiSummary": "Queensland Government agencies must set up governance for their AI and assess the risks of AI systems in a structured way. For lower-risk uses such as trials, a lighter assessment is enough.",
+        "tags": [
+          "Queensland",
+          "AI governance",
+          "QGEA",
+          "FAIRA",
+          "risk assessment",
+          "public sector"
+        ],
+        "themes": [
+          "ai-governance",
+          "public-sector",
+          "risk-assurance"
+        ],
+        "createdAt": "2026-04-06T16:50:00Z",
+        "updatedAt": "2027-01-02T12:23:09.412Z",
+        "dates": [
+          {
+            "type": "effective",
+            "date": "2026-08-01",
+            "precision": "month",
+            "primary": true,
+            "source": {
+              "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+              "finalUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+              "retrievedAt": "2026-11-01T11:03:04.232Z",
+              "contentType": "text/html",
+              "contentHash": "f80962af801d5af96b5e8d637271e83df2e9e2ee0309a4dfb8e5d6474cc1fbd2",
+              "title": "Artificial intelligence governance policy - forgov.qld.gov.au",
+              "reviewedDate": {
+                "date": "2026-08-01",
+                "precision": "month",
+                "reviewedAt": "2026-11-01T11:03:04.240Z",
+                "reviewedBy": "Daniel Alkurdi",
+                "notes": "The policy page states \"Effective:\" then \"August 2026–current\", with \"Version:\" then \"v2.0.0\" and status \"Current\" and \"Mandated\"."
+              }
+            }
+          }
+        ]
+      },
+      "reviewedDate": {
+        "date": "2026-08-01",
+        "precision": "month",
+        "notes": "The policy page states \"Effective: August 2026–current\", \"Version: v2.0.0\" and \"Issue date: August 2026\"."
+      },
+      "notes": "Re-check of the published record. On 2 January 2027 the policy is still v2.0.0, Current and Mandated, last updated 26 August 2026. The facts are unchanged; the summary is rewritten in the format you approved on 2 January.",
+      "proposedAt": "2027-01-02T12:23:09.853Z"
+    }
   },
   {
     "id": "source-review-dev-updated-joint-guidance-on-careful-adoption-of-ag-19yndpv",
@@ -5398,41 +5461,43 @@
     "title": "Guidance for AI proof of concept to scale",
     "entryKind": "policy",
     "status": "pending_review",
-    "discoveredAt": "2026-11-26T07:14:54.138Z",
+    "discoveredAt": "2027-01-02T12:21:53.400Z",
     "createdBy": "local-mcp-admin",
     "notes": "Found missing during the 26 Nov 2026 manual source check of digital-gov-ai (DTA AI in government hub links it). Read over plain HTTP with the declared Policai identity through the collector HostGate. The page states only \"LAST UPDATED: 11 Mar 2026\"; its PDF sits in a 2026-03 upload folder but robots.txt disallows the PDF path for Policai, so the first-publication day is not verified.",
     "analysis": {
       "isRelevant": true,
-      "relevanceScore": 0.65,
+      "relevanceScore": 1,
       "suggestedType": "guideline",
       "suggestedJurisdiction": "federal",
-      "summary": "[Document 1: Guidance for AI proof of concept to scale] Guidance for AI proof of concept to scaleBenefits realisation for AI occurs through enterprise integration and not through disparate AI experimentation alone. Technical and organisational shifts are required to break down the biggest barriers of scaling up AI for business, enterprise or wider use.This guidance assists Australian Government agencies to move beyond isolated artificial intelligence (AI) experiments and achieve meaningful business AI adoption, ensuring that AI delivers value and is embedded responsibly within government…",
+      "summary": "Digital Transformation Agency guidance that helps Australian Government agencies move AI from isolated experiments and proofs of concept to enterprise-wide adoption. It covers transition stages and dimensions, common challenges and mitigations, six example scenarios, and appendices on AI readiness, evaluation, procurement and mapping to the AI technical standard. It complements existing government AI frameworks and standards. The page shows it was last updated on 11 March 2026; it does not state a first publication day.",
       "tags": [
-        "procurement",
-        "public-sector"
+        "proof of concept",
+        "AI adoption",
+        "scaling AI",
+        "public sector",
+        "DTA"
       ],
-      "agencies": []
+      "agencies": [
+        "Digital Transformation Agency"
+      ]
     },
     "sourceEvidence": {
       "url": "https://www.digital.gov.au/policy/ai/AI-POC-to-scale",
       "finalUrl": "https://www.digital.gov.au/policy/ai/AI-POC-to-scale",
-      "retrievedAt": "2026-11-26T07:14:53.268Z",
+      "title": "Guidance for AI proof of concept to scale",
+      "retrievedAt": "2027-01-02T12:21:50.575Z",
       "contentType": "text/html",
-      "contentHash": "689681e0fb24c01c6140152a4dc8abc733cb9ebe373b1fda758317fcf68fd0b8",
-      "etag": "\"1795472815\"",
-      "lastModified": "Mon, 23 Nov 2026 22:26:55 GMT",
-      "linkedDocuments": [
-        {
-          "url": "https://www.digital.gov.au/sites/default/files/documents/2026-03/AI%20PoC%20to%20Scale%20Guidance.pdf",
-          "finalUrl": "https://www.digital.gov.au/sites/default/files/documents/2026-03/AI%20PoC%20to%20Scale%20Guidance.pdf",
-          "retrievedAt": "2026-11-26T07:14:53.553Z",
-          "contentType": "application/pdf",
-          "contentHash": "799b1738a86f285d880f568be23a0687141b501526b4859667538c29ce579144",
-          "etag": "\"69af561d-88917\"",
-          "lastModified": "Mon, 09 Mar 2026 23:22:05 GMT"
-        }
-      ],
-      "title": "Guidance for AI proof of concept to scale"
+      "contentHash": "4038da2fc9d2f17fa385936bb497b1925e8f9cc77da9718f12080b2db1ac9050",
+      "linkedDocuments": [],
+      "browserCapture": {
+        "method": "browser",
+        "capturedAt": "2027-01-02T12:21:50.575Z",
+        "capturedBy": "Claude (agent)",
+        "requestedBy": "Daniel Alkurdi",
+        "notes": "Read by the hand-started source reviews job on a GitHub-hosted runner, in the collector's headless Chromium with the declared Policai identity and robots.txt obeyed, after plain HTTP timed out or lost its connection. Linked documents are not part of the capture.",
+        "pageContentHash": "67ef5d09ac3031f34f6a05f5bb396336a3b4a2973e799c0fcb51f3c91988bc48",
+        "characterCount": 1730
+      }
     },
     "proposedRecord": {
       "id": "dta-ai-proof-of-concept-to-scale-guidance",
@@ -5452,9 +5517,16 @@
             "url": "https://www.digital.gov.au/policy/ai/AI-POC-to-scale",
             "finalUrl": "https://www.digital.gov.au/policy/ai/AI-POC-to-scale",
             "title": "Guidance for AI proof of concept to scale | digital.gov.au",
-            "retrievedAt": "2026-11-26T07:14:14.702Z",
+            "retrievedAt": "2026-11-26T07:14:53.268Z",
             "contentType": "text/html",
-            "contentHash": "c618ff118a1495c6163176ad22e65c6dd22a1a343f083b3257043658fb347884"
+            "contentHash": "689681e0fb24c01c6140152a4dc8abc733cb9ebe373b1fda758317fcf68fd0b8",
+            "reviewedDate": {
+              "date": "2026-03-11",
+              "precision": "day",
+              "reviewedAt": "2026-11-26T07:25:00.000Z",
+              "reviewedBy": "Claude (agent)",
+              "notes": "The page text reads \"LAST UPDATED: 11 Mar 2026\" and exposes no date metadata. The linked PDF sits in the 2026-03 upload folder and its server Last-Modified is 9 Mar 2026, so no version before March 2026 was found. Recorded as the publication date; the editor should confirm that the last-updated stamp is the first release."
+            }
           }
         }
       ],
@@ -5476,38 +5548,49 @@
         "ai-governance",
         "procurement-supply"
       ],
-      "createdAt": "2026-11-26T07:20:00.000Z"
+      "createdAt": "2026-11-26T07:14:54.138Z",
+      "content": "The Digital Transformation Agency page https://www.digital.gov.au/policy/ai/AI-POC-to-scale publishes the Guidance for AI proof of concept to scale. It says benefits from AI come through enterprise integration rather than disparate experimentation, and that the guidance helps Australian Government agencies move beyond isolated AI experiments to business AI adoption that is embedded responsibly in government operations and services. It is designed to complement existing Australian Government frameworks and standards, with a flexible approach agencies adapt to their context. Sections cover context and principles, AI transition stages and dimensions, common challenges and mitigation options, lessons from the challenges, and six common scenarios. Appendices give an AI readiness checklist for sponsors, managers and practitioners (Appendix 1), AI evaluation (Appendix 2), informing procurement (Appendix 3) and a mapping of dimensions to the Technical standard for government use of AI (Appendix 4). A PDF version is linked from the page. The page is marked \"LAST UPDATED: 11 Mar 2026\" and states no earlier publication day."
     },
-    "updatedAt": "2026-11-26T07:17:59.305Z",
+    "updatedAt": "2027-01-02T12:23:09.902Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "proposedRecord": {
         "id": "dta-ai-proof-of-concept-to-scale-guidance",
         "title": "Guidance for AI proof of concept to scale",
-        "description": "Digital Transformation Agency guidance that helps Australian Government agencies move AI from isolated experiments and proofs of concept to enterprise-wide adoption. It covers transition stages and dimensions, common challenges and mitigations, six example scenarios, and appendices on AI readiness, evaluation, procurement and mapping to the AI technical standard. It complements existing government AI frameworks and standards. The page shows it was last updated on 11 March 2026; it does not state a first publication day.",
+        "description": "Digital Transformation Agency guidance that helps Australian Government agencies move from isolated AI experiments to wider use across the agency. It covers transition stages, common challenges, example scenarios and checklists, and complements existing government AI frameworks.",
         "jurisdiction": "federal",
         "type": "guideline",
         "status": "active",
         "effectiveDate": "2026-03-11",
         "dates": [
           {
-            "type": "published",
+            "type": "amended",
             "date": "2026-03-11",
             "precision": "day",
             "primary": true,
             "source": {
               "url": "https://www.digital.gov.au/policy/ai/AI-POC-to-scale",
               "finalUrl": "https://www.digital.gov.au/policy/ai/AI-POC-to-scale",
-              "title": "Guidance for AI proof of concept to scale | digital.gov.au",
-              "retrievedAt": "2026-11-26T07:14:53.268Z",
+              "title": "Guidance for AI proof of concept to scale",
+              "retrievedAt": "2027-01-02T12:21:50.575Z",
               "contentType": "text/html",
-              "contentHash": "689681e0fb24c01c6140152a4dc8abc733cb9ebe373b1fda758317fcf68fd0b8",
+              "contentHash": "4038da2fc9d2f17fa385936bb497b1925e8f9cc77da9718f12080b2db1ac9050",
+              "linkedDocuments": [],
+              "browserCapture": {
+                "method": "browser",
+                "capturedAt": "2027-01-02T12:21:50.575Z",
+                "capturedBy": "Claude (agent)",
+                "requestedBy": "Daniel Alkurdi",
+                "notes": "Read by the hand-started source reviews job on a GitHub-hosted runner, in the collector's headless Chromium with the declared Policai identity and robots.txt obeyed, after plain HTTP timed out or lost its connection. Linked documents are not part of the capture.",
+                "pageContentHash": "67ef5d09ac3031f34f6a05f5bb396336a3b4a2973e799c0fcb51f3c91988bc48",
+                "characterCount": 1730
+              },
               "reviewedDate": {
                 "date": "2026-03-11",
                 "precision": "day",
-                "reviewedAt": "2026-11-26T07:25:00.000Z",
-                "reviewedBy": "Claude (agent)",
-                "notes": "The page text reads \"LAST UPDATED: 11 Mar 2026\" and exposes no date metadata. The linked PDF sits in the 2026-03 upload folder and its server Last-Modified is 9 Mar 2026, so no version before March 2026 was found. Recorded as the publication date; the editor should confirm that the last-updated stamp is the first release."
+                "reviewedAt": "2027-01-02T12:23:09.412Z",
+                "reviewedBy": "Claude (agent), for Daniel Alkurdi to sign",
+                "notes": "The page states \"LAST UPDATED: 11 Mar 2026\". It gives no first publication date, so the date is recorded as an amendment."
               }
             }
           }
@@ -5516,7 +5599,7 @@
           "Digital Transformation Agency"
         ],
         "sourceUrl": "https://www.digital.gov.au/policy/ai/AI-POC-to-scale",
-        "aiSummary": "DTA guidance for Australian Government agencies on scaling AI beyond proofs of concept into enterprise use, with readiness, evaluation and procurement appendices mapped to the AI technical standard. The page is marked last updated 11 March 2026.",
+        "aiSummary": "Many government AI trials never become everyday tools. This guidance helps Australian Government agencies take an AI project from a trial to wider use, with practical examples and checklists for the people sponsoring, managing and building it.",
         "tags": [
           "proof of concept",
           "AI adoption",
@@ -5531,15 +5614,16 @@
           "procurement-supply"
         ],
         "createdAt": "2026-11-26T07:14:54.138Z",
-        "content": "The Digital Transformation Agency page https://www.digital.gov.au/policy/ai/AI-POC-to-scale publishes the Guidance for AI proof of concept to scale. It says benefits from AI come through enterprise integration rather than disparate experimentation, and that the guidance helps Australian Government agencies move beyond isolated AI experiments to business AI adoption that is embedded responsibly in government operations and services. It is designed to complement existing Australian Government frameworks and standards, with a flexible approach agencies adapt to their context. Sections cover context and principles, AI transition stages and dimensions, common challenges and mitigation options, lessons from the challenges, and six common scenarios. Appendices give an AI readiness checklist for sponsors, managers and practitioners (Appendix 1), AI evaluation (Appendix 2), informing procurement (Appendix 3) and a mapping of dimensions to the Technical standard for government use of AI (Appendix 4). A PDF version is linked from the page. The page is marked \"LAST UPDATED: 11 Mar 2026\" and states no earlier publication day."
+        "content": "## What it says\n- **Integrate, do not just experiment.** The guidance says the benefits of AI come from integrating it across the enterprise, not from disparate experiments alone.\n- **Change the organisation too.** Technical and organisational shifts are both needed to break down the biggest barriers to scaling up AI.\n- **Work through stages.** It sets out AI transition stages and dimensions, with common challenges and ways to mitigate them.\n- **Learn from six examples.** Scenarios show why co-design, clear expectations, stakeholder engagement, business buy-in and integration matter.\n- **Use the tools.** Appendices cover an AI readiness checklist, AI evaluation, procurement, and a mapping to the Technical standard for government's use of AI.\n## Limits\n- **Flexible guidance.** It is designed to complement existing government frameworks and standards, and agencies can adapt it to their circumstances.\n- **Based on the web page.** The detailed guidance is in a PDF that is not summarised here.",
+        "updatedAt": "2027-01-02T12:23:09.412Z"
       },
       "reviewedDate": {
         "date": "2026-03-11",
         "precision": "day",
-        "notes": "The page text reads \"LAST UPDATED: 11 Mar 2026\" and exposes no date metadata. The linked PDF sits in the 2026-03 upload folder and its server Last-Modified is 9 Mar 2026, so no version before March 2026 was found. Recorded as the publication date; the editor should confirm that the last-updated stamp is the first release."
+        "notes": "The page states \"LAST UPDATED: 11 Mar 2026\". It gives no first publication date, so the date is recorded as an amendment."
       },
-      "notes": "Staged from the 26 Nov 2026 manual source check; requested by Daniel Alkurdi.",
-      "proposedAt": "2026-11-26T07:17:59.305Z"
+      "notes": "New record. 11 March 2026 is now recorded as the last updated date, not as the published date. You signed an earlier version on 28 November 2026 with the published date; this replaces it. Read on 2 January 2027 in the headless browser with the declared Policai identity. robots.txt keeps Policai from the PDF, so it was not read.",
+      "proposedAt": "2027-01-02T12:23:09.902Z"
     }
   },
   {
@@ -46639,7 +46723,76 @@
       "createdAt": "2026-11-10T05:20:00.000Z",
       "updatedAt": "2026-11-10T05:20:00.000Z"
     },
-    "updatedAt": "2027-01-02T11:56:48.207Z"
+    "updatedAt": "2027-01-02T12:23:09.513Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "australian-ai-standards-frontier-safety-obligations-2026",
+        "title": "Mandatory frontier AI safety and security protections (Australian AI Standards)",
+        "description": "The Government says it will legislate mandatory safety and security protections for frontier AI companies operating in Australia, through Australian AI Standards legislation, and will propose a new AI safety regulator to enforce them. No bill has been published.",
+        "jurisdiction": "federal",
+        "type": "policy",
+        "status": "proposed",
+        "effectiveDate": "2026-11-10",
+        "dates": [
+          {
+            "type": "published",
+            "date": "2026-11-10",
+            "precision": "day",
+            "primary": true,
+            "source": {
+              "url": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
+              "finalUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
+              "retrievedAt": "2027-01-02T11:56:48.189Z",
+              "contentType": "text/html",
+              "contentHash": "c5b3b30fc38e1ea6b39cd5d2cca2e8ca849ed3cfabd2b15fab0bc77d73180351",
+              "etag": "\"1797989361\"",
+              "lastModified": "Wed, 23 Dec 2026 01:29:21 GMT",
+              "title": "New Australian AI safety and security protections",
+              "reviewedDate": {
+                "date": "2026-11-10",
+                "precision": "day",
+                "reviewedAt": "2027-01-02T12:23:09.412Z",
+                "reviewedBy": "Claude (agent), for Daniel Alkurdi to sign",
+                "notes": "The release shows the date 10 November 2026 and says \"We are announcing today\" the mandatory protections."
+              }
+            }
+          }
+        ],
+        "agencies": [
+          "Department of the Prime Minister and Cabinet",
+          "Department of Home Affairs",
+          "Department of Industry, Science and Resources",
+          "Australian AI Safety Institute"
+        ],
+        "sourceUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections",
+        "content": "## What it says\n- **Secure the models.** Companies will be required to maintain security controls across all stages of development and deployment.\n- **Manage serious risks.** They will have to identify and manage serious risks associated with their models, and allow independent evaluation of them.\n- **Report incidents.** They will have to notify the Australian Government of incidents rapidly.\n- **Publish safety frameworks.** They will have to maintain and publish safety and security frameworks, and respond to updated standards and rules as technologies change.\n- **A new regulator.** The Government will propose a targeted AI safety regulator, working with the Australian AI Safety Institute, that could enforce significant penalties.\n## Limits\n- **Not yet law.** The release says further details will come in due course. It gives no bill, exposure draft or start date.\n- **Timing.** At a press conference in Miami on 14 December 2026 the Prime Minister said the Government \"will be legislating Australian standards next year\". [pm.gov.au/media/press-conference-miami-usa]\n- **Frontier AI only.** These protections cover frontier AI companies. The standards announced on 15 July 2026 for large AI data centres are recorded separately.",
+        "aiSummary": "Companies that build the most advanced AI models would have to meet six safety and security duties to operate in Australia, with a new regulator able to impose significant penalties. This is an announced plan, not law: the Prime Minister says legislation will come in 2027.",
+        "tags": [
+          "Australian AI Standards",
+          "frontier AI",
+          "AI safety regulator",
+          "incident notification",
+          "proposed legislation"
+        ],
+        "themes": [
+          "frontier-ai",
+          "standards",
+          "ai-governance",
+          "cyber-security",
+          "risk-assurance"
+        ],
+        "createdAt": "2026-11-10T05:20:00.000Z",
+        "updatedAt": "2027-01-02T12:23:09.412Z"
+      },
+      "reviewedDate": {
+        "date": "2026-11-10",
+        "precision": "day",
+        "notes": "The release shows the date 10 November 2026 and says \"We are announcing today\" the mandatory protections."
+      },
+      "notes": "New record. The release was read again on 2 January 2027. The Prime Minister's 14 December 2026 comment comes from the transcript read for the 15 December draft; that page answered GitHub with a bot challenge on 2 January, so the quote was not read again.",
+      "proposedAt": "2027-01-02T12:23:09.513Z"
+    }
   },
   {
     "id": "source-review-inky-2026-11-10-rapid-review-recommendations-timeline",
@@ -46684,7 +46837,28 @@
       "relatedPolicyId": "pmc-rapid-review-ai-driven-cyber-incident-2026",
       "sourceUrl": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents"
     },
-    "updatedAt": "2027-01-02T11:56:54.440Z"
+    "updatedAt": "2027-01-02T12:23:09.623Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "tl-2026-11-10-pmc-rapid-review-ai-recommendations",
+        "date": "2026-11-10",
+        "datePrecision": "day",
+        "title": "Government releases rapid review recommendations on an AI-driven cyber incident",
+        "description": "On 10 November 2026 the Government released the 18 recommendations of the Rapid Review into Australian Government arrangements for an AI-driven cyber incident. It accepts them and says work to implement them has commenced. They include mandatory AI company reporting of misaligned behaviour or cyber incidents, considering criminal law reform for serious misconduct, more engagement with international counterparts and frontier AI developers, and stronger incident response and information sharing.",
+        "type": "announcement",
+        "jurisdiction": "federal",
+        "relatedPolicyId": "pmc-rapid-review-ai-driven-cyber-incident-2026",
+        "sourceUrl": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents"
+      },
+      "reviewedDate": {
+        "date": "2026-11-10",
+        "precision": "day",
+        "notes": "The release shows the date 10 November 2026 and says the Government \"is today releasing the recommendations of the Rapid Review\"."
+      },
+      "notes": "New timeline event. The release was read again on 2 January 2027 and supports the 18 recommendations and the Government accepting them.",
+      "proposedAt": "2027-01-02T12:23:09.623Z"
+    }
   },
   {
     "id": "source-review-inky-2026-11-10-frontier-ai-protections-timeline",
@@ -46729,7 +46903,28 @@
       "relatedPolicyId": "australian-ai-standards-frontier-safety-obligations-2026",
       "sourceUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections"
     },
-    "updatedAt": "2027-01-02T11:57:00.193Z"
+    "updatedAt": "2027-01-02T12:23:09.567Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "tl-2026-11-10-frontier-ai-safety-security-protections",
+        "date": "2026-11-10",
+        "datePrecision": "day",
+        "title": "Government announces mandatory frontier AI safety protections and a new AI safety regulator",
+        "description": "On 10 November 2026 the Government announced it will legislate mandatory safety and security protections for all frontier AI companies that wish to operate in Australia, through Australian AI Standards legislation. It will propose a new AI safety regulator, working with the Australian AI Safety Institute and able to enforce significant penalties. Companies would have to maintain security controls, manage serious model risks, allow independent evaluation, report incidents rapidly, publish safety frameworks and respond to updated standards. Further details of the legislation are to come.",
+        "type": "policy_introduced",
+        "jurisdiction": "federal",
+        "relatedPolicyId": "australian-ai-standards-frontier-safety-obligations-2026",
+        "sourceUrl": "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections"
+      },
+      "reviewedDate": {
+        "date": "2026-11-10",
+        "precision": "day",
+        "notes": "The release shows the date 10 November 2026 and says \"We are announcing today\" the mandatory protections."
+      },
+      "notes": "New timeline event. The release was read again on 2 January 2027 and supports the six obligations, the proposed regulator and the penalties.",
+      "proposedAt": "2027-01-02T12:23:09.567Z"
+    }
   },
   {
     "id": "source-review-4554eee6-dcbb-4e34-bc12-0383e6e59270",
@@ -47084,7 +47279,7 @@
     "targetPolicyId": "dewr-best-practice-guide-ai-adoption-workplace-draft-2026",
     "targetPolicyBaseRevisionHash": "21bcf7246ead968c804a65f4e799db0639001ab7141ea2990903ded8f9b8a4ae",
     "status": "pending_review",
-    "discoveredAt": "2026-11-12T05:40:00.000Z",
+    "discoveredAt": "2027-01-02T12:22:44.287Z",
     "createdBy": "inky-quill",
     "notes": "Signal watch 12 November 2026 (Inky Quill). New proposed guideline record; no existing register record covers the DEWR workplace AI adoption guide. The unverified draft is in policies.json (needs_review, no lastReviewedAt). This review withholds it until Daniel Alkurdi approves. Not marked verified.",
     "analysis": {
@@ -47092,7 +47287,7 @@
       "relevanceScore": 1,
       "suggestedType": "guideline",
       "suggestedJurisdiction": "federal",
-      "summary": "Draft voluntary DEWR guide on adopting AI in the workplace with eight principles under Plan, Enable and Embed, including worker engagement, job design, AI governance and work health and safety. Consultation closes 27 January 2027.",
+      "summary": "Draft voluntary guide released on 12 November 2026 by the Minister for Employment and Workplace Relations, setting out eight principles under three themes (Plan, Enable, Embed) for adopting AI in workplaces with the workforce. Open for public consultation until 27 January 2027.",
       "tags": [
         "AI adoption",
         "workplace",
@@ -47106,8 +47301,21 @@
     },
     "sourceEvidence": {
       "url": "https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released",
+      "finalUrl": "https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released",
       "title": "Draft best practice guide for AI adoption in the workplace released",
-      "publisher": "Minister for Employment and Workplace Relations",
+      "retrievedAt": "2027-01-02T12:22:41.658Z",
+      "contentType": "text/html",
+      "contentHash": "2551c7ab95866cd96931b7e17001a1362db315d5a34ccbfb4c60d6842fb6d754",
+      "linkedDocuments": [],
+      "browserCapture": {
+        "method": "browser",
+        "capturedAt": "2027-01-02T12:22:41.658Z",
+        "capturedBy": "Claude (agent)",
+        "requestedBy": "Daniel Alkurdi",
+        "notes": "Read by the hand-started source reviews job on a GitHub-hosted runner, in the collector's headless Chromium with the declared Policai identity and robots.txt obeyed, after plain HTTP timed out or lost its connection. Linked documents are not part of the capture.",
+        "pageContentHash": "71d8c4ed071296bb44c8fd6bde9c0cb1b819541878282855d6b8da4311c8eac0",
+        "characterCount": 3330
+      },
       "publishedAt": "2026-11-12",
       "publishedAtPrecision": "day"
     },
@@ -47167,13 +47375,13 @@
       "createdAt": "2026-11-12T05:40:00.000Z",
       "updatedAt": "2026-11-12T05:40:00.000Z"
     },
+    "updatedAt": "2027-01-02T12:23:09.434Z",
     "proposal": {
-      "proposedBy": "Inky Quill (agent)",
-      "proposedAt": "2026-11-12T05:40:00.000Z",
+      "proposedBy": "Claude (agent)",
       "proposedRecord": {
         "id": "dewr-best-practice-guide-ai-adoption-workplace-draft-2026",
         "title": "Best Practice Guide on the Adoption of AI in the Workplace (draft)",
-        "description": "Draft voluntary guide released on 12 November 2026 by the Minister for Employment and Workplace Relations, setting out eight principles under three themes (Plan, Enable, Embed) for adopting AI in workplaces with the workforce. Open for public consultation until 27 January 2027.",
+        "description": "Draft guide released on 12 November 2026 by the Minister for Employment and Workplace Relations. It sets out eight principles under three themes (Plan, Enable, Embed) for adopting AI with the workforce. Consultation is open until 27 January 2027.",
         "jurisdiction": "federal",
         "type": "guideline",
         "status": "proposed",
@@ -47186,10 +47394,30 @@
             "primary": true,
             "source": {
               "url": "https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released",
+              "finalUrl": "https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released",
               "title": "Draft best practice guide for AI adoption in the workplace released",
-              "publisher": "Minister for Employment and Workplace Relations",
+              "retrievedAt": "2027-01-02T12:22:41.658Z",
+              "contentType": "text/html",
+              "contentHash": "2551c7ab95866cd96931b7e17001a1362db315d5a34ccbfb4c60d6842fb6d754",
+              "linkedDocuments": [],
+              "browserCapture": {
+                "method": "browser",
+                "capturedAt": "2027-01-02T12:22:41.658Z",
+                "capturedBy": "Claude (agent)",
+                "requestedBy": "Daniel Alkurdi",
+                "notes": "Read by the hand-started source reviews job on a GitHub-hosted runner, in the collector's headless Chromium with the declared Policai identity and robots.txt obeyed, after plain HTTP timed out or lost its connection. Linked documents are not part of the capture.",
+                "pageContentHash": "71d8c4ed071296bb44c8fd6bde9c0cb1b819541878282855d6b8da4311c8eac0",
+                "characterCount": 3330
+              },
               "publishedAt": "2026-11-12",
-              "publishedAtPrecision": "day"
+              "publishedAtPrecision": "day",
+              "reviewedDate": {
+                "date": "2026-11-12",
+                "precision": "day",
+                "reviewedAt": "2027-01-02T12:23:09.412Z",
+                "reviewedBy": "Claude (agent), for Daniel Alkurdi to sign",
+                "notes": "The media release is headed \"Release Date: 12 November 2026\"."
+              }
             }
           },
           {
@@ -47198,10 +47426,30 @@
             "precision": "day",
             "source": {
               "url": "https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released",
+              "finalUrl": "https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released",
               "title": "Draft best practice guide for AI adoption in the workplace released",
-              "publisher": "Minister for Employment and Workplace Relations",
+              "retrievedAt": "2027-01-02T12:22:41.658Z",
+              "contentType": "text/html",
+              "contentHash": "2551c7ab95866cd96931b7e17001a1362db315d5a34ccbfb4c60d6842fb6d754",
+              "linkedDocuments": [],
+              "browserCapture": {
+                "method": "browser",
+                "capturedAt": "2027-01-02T12:22:41.658Z",
+                "capturedBy": "Claude (agent)",
+                "requestedBy": "Daniel Alkurdi",
+                "notes": "Read by the hand-started source reviews job on a GitHub-hosted runner, in the collector's headless Chromium with the declared Policai identity and robots.txt obeyed, after plain HTTP timed out or lost its connection. Linked documents are not part of the capture.",
+                "pageContentHash": "71d8c4ed071296bb44c8fd6bde9c0cb1b819541878282855d6b8da4311c8eac0",
+                "characterCount": 3330
+              },
               "publishedAt": "2026-11-12",
-              "publishedAtPrecision": "day"
+              "publishedAtPrecision": "day",
+              "reviewedDate": {
+                "date": "2027-01-27",
+                "precision": "day",
+                "reviewedAt": "2027-01-02T12:23:09.412Z",
+                "reviewedBy": "Claude (agent), for Daniel Alkurdi to sign",
+                "notes": "The release states \"Consultation is open until 27 January 2027.\""
+              }
             }
           }
         ],
@@ -47209,8 +47457,8 @@
           "Department of Employment and Workplace Relations"
         ],
         "sourceUrl": "https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released",
-        "content": "On 12 November 2026 the Minister for Employment and Workplace Relations, Amanda Rishworth, released the draft Best Practice Guide on the Adoption of AI in the Workplace (https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released). The release describes it as a guide focused on collaborative workplace transformation, developed through roundtables and forums with unions, employer peak representatives, academics, small businesses and large employers. It says the guide is underpinned by three themes, Plan, Enable and Embed, and sets out eight principles: capturing the opportunity; identifying use cases and assessing workplace readiness; cooperative planning and worker engagement; designing work and jobs; building capability; managing workforce transformation; establishing AI governance; and proactively managing risks and work health and safety. The release says each business will adapt the guide to its circumstances; it does not describe the guide as imposing obligations. The draft is open for public consultation through the department's consultation hub (https://consultations.dewr.gov.au/adopting-ai-in-the-workplace-best-practice-guide-draft) until 27 January 2027, per the release. The guide document itself was not read for this draft; the consultation hub page did not render for automated fetches.",
-        "aiSummary": "Draft voluntary DEWR guide on adopting AI in the workplace with eight principles under Plan, Enable and Embed, including worker engagement, job design, AI governance and work health and safety. Consultation closes 27 January 2027.",
+        "content": "## What it says\n- **Plan, Enable, Embed.** The guide has three themes and eight principles that businesses can adapt to their own circumstances.\n- **Start with the need.** The first principles cover capturing the opportunity, then identifying use cases and checking the workplace is ready.\n- **Plan with workers.** Cooperative planning and worker engagement is a principle of its own. The Minister says AI works best when the workforce is at the centre of adoption.\n- **Look after jobs and skills.** Further principles cover designing work and jobs, building capability and managing workforce transformation.\n- **Govern the risks.** The last principles cover AI governance and proactively managing risks and work health and safety.\n- **Learn from others.** It includes case studies from Brisbane Catholic Education, Commonwealth Bank and Blackmores Group.\n## Limits\n- **Still a draft.** Comments go through the department's consultation hub at consultations.dewr.gov.au, and the final guide may differ.\n- **Based on the release.** This summary draws on the Minister's media release, not the full draft guide.",
+        "aiSummary": "If your business is bringing in AI, this draft guide shows what the Government thinks good practice looks like: plan it with your staff, redesign jobs carefully and manage the risks. It is a draft for comment, and the release describes it as best practice, not as new legal duties.",
         "tags": [
           "AI adoption",
           "workplace",
@@ -47224,13 +47472,16 @@
           "ai-governance"
         ],
         "createdAt": "2026-11-12T05:40:00.000Z",
-        "updatedAt": "2026-11-12T05:40:00.000Z"
+        "updatedAt": "2027-01-02T12:23:09.412Z"
       },
-      "expectedTargetRevisionHash": "21bcf7246ead968c804a65f4e799db0639001ab7141ea2990903ded8f9b8a4ae",
-      "officialSourceUrl": "https://ministers.dewr.gov.au/rishworth/draft-best-practice-guide-ai-adoption-workplace-released",
-      "notes": "New proposed record for the draft DEWR Best Practice Guide on the Adoption of AI in the Workplace. Status stays proposed while the draft is out for consultation. Not verified."
-    },
-    "updatedAt": "2026-11-12T05:40:00.000Z"
+      "reviewedDate": {
+        "date": "2026-11-12",
+        "precision": "day",
+        "notes": "The media release is headed \"Release Date: 12 November 2026\"."
+      },
+      "notes": "New record. Read on GitHub in the headless browser with the declared Policai identity, because plain HTTP timed out. Every point comes from the release. The guide itself was not read.",
+      "proposedAt": "2027-01-02T12:23:09.434Z"
+    }
   },
   {
     "id": "source-review-dev-new-guidance-on-open-weight-ai-models-1qxdwx",
@@ -48422,7 +48673,124 @@
       "status": "detected"
     },
     "sourceVersionSequence": 3,
-    "updatedAt": "2027-01-02T11:56:39.734Z"
+    "updatedAt": "2027-01-02T12:23:09.691Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "pmc-rapid-review-ai-driven-cyber-incident-2026",
+        "title": "Rapid review into Australian Government arrangements for an AI-driven cyber incident",
+        "description": "Completed PM&C rapid review of whether Australian Government arrangements are fit for a cyber incident involving AI. Its 18 recommendations were released on 10 November 2026 and its report on 20 November 2026. The Government accepts the recommendations.",
+        "jurisdiction": "federal",
+        "type": "policy",
+        "status": "closed",
+        "effectiveDate": "2026-09-24",
+        "dates": [
+          {
+            "type": "published",
+            "date": "2026-09-24",
+            "precision": "day",
+            "primary": true,
+            "source": {
+              "url": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
+              "finalUrl": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
+              "retrievedAt": "2027-01-02T11:56:39.710Z",
+              "contentType": "text/html",
+              "contentHash": "df31df0ca7f0e5dbfa3e3147acb6985560e64c860965227c3a5dda394df1fde4",
+              "etag": "\"1798890963\"",
+              "lastModified": "Sat, 02 Jan 2027 11:56:03 GMT",
+              "title": "Rapid review into Australian Government arrangements for an AI-driven cyber incident",
+              "reviewedDate": {
+                "date": "2026-09-24",
+                "precision": "day",
+                "reviewedAt": "2027-01-02T12:23:09.412Z",
+                "reviewedBy": "Claude (agent), for Daniel Alkurdi to sign",
+                "notes": "The review page states \"On 24 September 2026, the Prime Minister, the Hon Anthony Albanese MP, announced a rapid review\", and lists the Terms of Reference with the date Thursday 24 September 2026."
+              }
+            }
+          },
+          {
+            "type": "issued",
+            "date": "2026-11-10",
+            "precision": "day",
+            "source": {
+              "url": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
+              "finalUrl": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
+              "retrievedAt": "2027-01-02T11:56:39.710Z",
+              "contentType": "text/html",
+              "contentHash": "df31df0ca7f0e5dbfa3e3147acb6985560e64c860965227c3a5dda394df1fde4",
+              "etag": "\"1798890963\"",
+              "lastModified": "Sat, 02 Jan 2027 11:56:03 GMT",
+              "title": "Rapid review into Australian Government arrangements for an AI-driven cyber incident",
+              "reviewedDate": {
+                "date": "2026-11-10",
+                "precision": "day",
+                "reviewedAt": "2027-01-02T12:23:09.412Z",
+                "reviewedBy": "Claude (agent), for Daniel Alkurdi to sign",
+                "notes": "The review page states \"On 10 November 2026, Prime Minister Anthony Albanese released the recommendations\"."
+              }
+            }
+          },
+          {
+            "type": "issued",
+            "date": "2026-11-20",
+            "precision": "day",
+            "source": {
+              "url": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
+              "finalUrl": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
+              "retrievedAt": "2027-01-02T11:56:39.710Z",
+              "contentType": "text/html",
+              "contentHash": "df31df0ca7f0e5dbfa3e3147acb6985560e64c860965227c3a5dda394df1fde4",
+              "etag": "\"1798890963\"",
+              "lastModified": "Sat, 02 Jan 2027 11:56:03 GMT",
+              "title": "Rapid review into Australian Government arrangements for an AI-driven cyber incident",
+              "reviewedDate": {
+                "date": "2026-11-20",
+                "precision": "day",
+                "reviewedAt": "2027-01-02T12:23:09.412Z",
+                "reviewedBy": "Claude (agent), for Daniel Alkurdi to sign",
+                "notes": "The review page states \"On 20 November 2026, the Australian Government released the report of the Rapid Review\"."
+              }
+            }
+          }
+        ],
+        "agencies": [
+          "Department of the Prime Minister and Cabinet",
+          "National Cyber Security Coordinator",
+          "Office of AI",
+          "Australian Signals Directorate",
+          "Australian AI Safety Institute",
+          "Services Australia"
+        ],
+        "sourceUrl": "https://www.pmc.gov.au/domestic-policy/rapid-review-australian-government-arrangements-ai-driven-cyber-incident",
+        "content": "## What it says\n- **Make AI companies report.** The Government should consider mandatory, time-bound AI safety reporting, including for misaligned behaviour and agentic cyber incidents, and explore protections that support timely disclosure.\n- **Look at the criminal law.** The Attorney-General's Department should consider options to reform it, including penalties for egregious regulatory non-compliance and a \"failure to prevent\" offence for AI developers.\n- **Work with developers and other countries.** The Government should strengthen information exchange with frontier AI developers and keep pushing for consistent international expectations on safety, incident reporting and evaluation.\n- **Escalate sooner.** New protective security guidance should clarify what agencies do about reported vulnerabilities that are not yet technically validated.\n- **Share information.** Agencies must ensure timely information sharing, and crisis plans should be checked for the impact of AI by the end of 2026.\n- **Strengthen government systems.** Agencies should lift AI literacy, renew their focus on basic cyber security, shrink the digital estate and look at AI-enabled defence tools.\n## Limits\n- **Recommendations, not law.** The Government says it accepts them and has commenced work to implement them. Any new duties on AI companies would need separate action.\n- **Report not summarised here.** This summary draws on the published recommendations, not the full report.",
+        "aiSummary": "After an OpenAI agent got into an Australian Government health website, this review looked at how ready government is for AI-driven cyber incidents. It made 18 recommendations, including making AI companies report serious incidents. The Government has accepted them, but the review itself changes no law.",
+        "tags": [
+          "rapid review",
+          "PM&C",
+          "cyber security",
+          "AI incident reporting",
+          "recommendations",
+          "OpenAI",
+          "Medicare portal"
+        ],
+        "themes": [
+          "cyber-security",
+          "ai-governance",
+          "risk-assurance",
+          "standards",
+          "agentic-ai"
+        ],
+        "createdAt": "2026-10-20T05:20:00.000Z",
+        "updatedAt": "2027-01-02T12:23:09.412Z"
+      },
+      "reviewedDate": {
+        "date": "2026-09-24",
+        "precision": "day",
+        "notes": "The review page states \"On 24 September 2026, the Prime Minister, the Hon Anthony Albanese MP, announced a rapid review\", and lists the Terms of Reference with the date Thursday 24 September 2026."
+      },
+      "notes": "Update to the published record: adds the 18 recommendations of 10 November 2026 and the full report of 20 November 2026, and marks the review closed. The report itself was not read. Publishing this also clears the two older finds for the same page.",
+      "proposedAt": "2027-01-02T12:23:09.691Z"
+    }
   },
   {
     "id": "source-review-dev-data-centre-safeguards-bill-2026-54-of-2026-1ev3lxd",
@@ -48791,13 +49159,13 @@
     "title": "Using AI in Recruitment",
     "entryKind": "policy",
     "status": "pending_review",
-    "discoveredAt": "2026-12-24T19:34:46.370Z",
+    "discoveredAt": "2027-01-02T12:21:03.226Z",
     "createdBy": "collector",
     "notes": "Detected by the collector from Commonwealth Director of Public Prosecutions — RSS (score 0.65, ai).",
     "analysis": {
       "isRelevant": true,
-      "relevanceScore": 0.65,
-      "suggestedType": null,
+      "relevanceScore": 1,
+      "suggestedType": "guideline",
       "suggestedJurisdiction": "federal",
       "summary": "[Document 1: Using AI in Recruitment]\nUsing AI in Recruitment Purpose This guideline describes how you can use AI tools when applying for a role at the Office of the Director of Public Prosecutions (CDPP) as well as information on how the CDPP may use AI when recruiting. It covers the recruitment process - from writing your application, to interviews and assessments. The guideline aims to help you use Al in a way that supports your application and maintains fairness and transparency in recruitment while maintaining your integrity as a candidate. The CDPP may review these guidelines over time t",
       "tags": [],
@@ -48806,23 +49174,20 @@
     "sourceEvidence": {
       "url": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
       "finalUrl": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
-      "retrievedAt": "2026-12-24T19:34:46.370Z",
+      "title": "Using AI in Recruitment",
+      "retrievedAt": "2027-01-02T12:20:56.439Z",
       "contentType": "text/html",
-      "contentHash": "5a64aea5039203300dafa4f704e71bba7d791f2b3a53a8acf5a6266be4ed1857",
-      "etag": "\"1798080012\"",
-      "lastModified": "Thu, 24 Dec 2026 02:40:12 GMT",
-      "linkedDocuments": [
-        {
-          "url": "https://www.apsc.gov.au/sites/default/files/2026-04/Principles%20for%20candidate%20use%20of%20AI%20in%20recruitment_accessible.pdf",
-          "finalUrl": "https://www.apsc.gov.au/sites/default/files/2026-04/Principles%20for%20candidate%20use%20of%20AI%20in%20recruitment_accessible.pdf",
-          "retrievedAt": "2026-12-24T19:34:46.370Z",
-          "contentType": "application/pdf",
-          "contentHash": "f83b1f2642a6c80a62cd3cb1642ddccb192fa2ebc60622378265710e5cba4514",
-          "etag": "\"69f147c5-47e1f\"",
-          "lastModified": "Tue, 28 Apr 2026 23:50:29 GMT"
-        }
-      ],
-      "title": "Using AI in Recruitment"
+      "contentHash": "7f8f71c4a2ba2eb6a0c466c653043336a114adc856cc510f0bda36f53d96aaba",
+      "linkedDocuments": [],
+      "browserCapture": {
+        "method": "browser",
+        "capturedAt": "2027-01-02T12:20:56.439Z",
+        "capturedBy": "Claude (agent)",
+        "requestedBy": "Daniel Alkurdi",
+        "notes": "Read by the hand-started source reviews job on a GitHub-hosted runner, in the collector's headless Chromium with the declared Policai identity and robots.txt obeyed, after plain HTTP timed out or lost its connection. Linked documents are not part of the capture.",
+        "pageContentHash": "d9bd1817747f810dbaa3bd5660b2cfaa8d8f78a1cef76cab318dc989d517e674",
+        "characterCount": 5285
+      }
     },
     "proposedRecord": {
       "id": "using-ai-in-recruitment",
@@ -48882,7 +49247,80 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-12-24T19:34:46.370Z"
+    "updatedAt": "2027-01-02T12:23:09.957Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "cdpp-using-ai-in-recruitment-2026",
+        "title": "Using AI in Recruitment (CDPP)",
+        "description": "Commonwealth Director of Public Prosecutions guideline on how job candidates may use AI tools when applying, and how the CDPP may use AI when recruiting. The CDPP says it does not use AI to make any selection decisions.",
+        "jurisdiction": "federal",
+        "type": "guideline",
+        "status": "active",
+        "effectiveDate": "2026-12-01",
+        "dates": [
+          {
+            "type": "published",
+            "date": "2026-12-01",
+            "precision": "month",
+            "primary": true,
+            "source": {
+              "url": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+              "finalUrl": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+              "title": "Using AI in Recruitment",
+              "retrievedAt": "2027-01-02T12:20:56.439Z",
+              "contentType": "text/html",
+              "contentHash": "7f8f71c4a2ba2eb6a0c466c653043336a114adc856cc510f0bda36f53d96aaba",
+              "linkedDocuments": [],
+              "browserCapture": {
+                "method": "browser",
+                "capturedAt": "2027-01-02T12:20:56.439Z",
+                "capturedBy": "Claude (agent)",
+                "requestedBy": "Daniel Alkurdi",
+                "notes": "Read by the hand-started source reviews job on a GitHub-hosted runner, in the collector's headless Chromium with the declared Policai identity and robots.txt obeyed, after plain HTTP timed out or lost its connection. Linked documents are not part of the capture.",
+                "pageContentHash": "d9bd1817747f810dbaa3bd5660b2cfaa8d8f78a1cef76cab318dc989d517e674",
+                "characterCount": 5285
+              },
+              "reviewedDate": {
+                "date": "2026-12-01",
+                "precision": "month",
+                "reviewedAt": "2027-01-02T12:23:09.412Z",
+                "reviewedBy": "Claude (agent), for Daniel Alkurdi to sign",
+                "notes": "The page shows no date. The server gave Last-Modified Thu, 24 Dec 2026 02:40:12 GMT, and the collector first saw the page in the CDPP feed on 24 December 2026, so only the month is recorded."
+              }
+            }
+          }
+        ],
+        "agencies": [
+          "Commonwealth Director of Public Prosecutions"
+        ],
+        "sourceUrl": "https://www.cdpp.gov.au/careers/using-ai-recruitment",
+        "aiSummary": "If you apply for a job at the Commonwealth's prosecution office, you can use AI to research, polish your writing and practise for interviews. You cannot use it to answer interview questions or assessments, and you need to say how you used it if asked. People, not AI, decide who gets the job.",
+        "content": "## What it expects\n- **Be truthful.** Candidates should include only information that genuinely reflects their own skills and experience. When asked, they need to say how they used AI tools.\n- **Use AI to support, not substitute.** Researching the role, checking writing and practising for interviews are acceptable uses.\n- **Do not let AI answer for you.** Using AI to generate answers to actual interview questions, written assessments or work sample tests is not acceptable at any point.\n- **Protect information.** Candidates are told not to enter classified, sensitive or confidential information into AI tools.\n- **People decide.** The CDPP may use AI for support work such as drafting job advertisements. It does not use AI to assess, screen, compare or rank applications.\n## If you don't comply\n- **Candidates.** Misrepresentation may lead to removal from the process, failed background checks or formal sanctions, including termination of employment.\n- **Current APS staff.** False statements may lead to disciplinary action under the APS Code of Conduct.\n## Limits\n- The guideline is to be read with the Australian Public Service Commission's principles for candidate use of AI in recruitment, which are recorded separately.",
+        "tags": [
+          "CDPP",
+          "recruitment",
+          "APS",
+          "candidates",
+          "generative AI"
+        ],
+        "themes": [
+          "employment",
+          "public-sector",
+          "human-oversight",
+          "responsible-ai"
+        ],
+        "createdAt": "2026-12-24T19:34:46.370Z",
+        "updatedAt": "2027-01-02T12:23:09.412Z"
+      },
+      "reviewedDate": {
+        "date": "2026-12-01",
+        "precision": "month",
+        "notes": "The page shows no date. The server gave Last-Modified Thu, 24 Dec 2026 02:40:12 GMT, and the collector first saw the page in the CDPP feed on 24 December 2026, so only the month is recorded."
+      },
+      "notes": "New record. The page shows no date, so December 2026 comes from the server header and the day the feed first listed it. Read on 2 January 2027 in the headless browser with the declared Policai identity.",
+      "proposedAt": "2027-01-02T12:23:09.957Z"
+    }
   },
   {
     "id": "source-review-dev-afp-launches-its-artificial-intelligence-strateg-1943dmd",
@@ -48979,7 +49417,28 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-12-19T19:33:25.856Z"
+    "updatedAt": "2027-01-02T12:23:09.800Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "tl-2026-09-afp-ai-strategy-2026-28-launched",
+        "date": "2026-09-01",
+        "datePrecision": "month",
+        "title": "AFP launches its Artificial Intelligence Strategy 2026-28",
+        "description": "The Australian Federal Police launched its Artificial Intelligence Strategy 2026-28 in September 2026, according to its AI Transparency Statement. The strategy sets a direction for human-led, responsible use of AI and rests on four pillars: People, Process, Technology and Partnerships. Strategy: https://www.afp.gov.au/news-centre/publications/artificial-intelligence-strategy-2026-28",
+        "type": "announcement",
+        "jurisdiction": "federal",
+        "relatedPolicyId": "afp-ai-strategy-2026-28",
+        "sourceUrl": "https://www.afp.gov.au/news-centre/feature/artificial-intelligence-ai-transparency-statement"
+      },
+      "reviewedDate": {
+        "date": "2026-09-01",
+        "precision": "month",
+        "notes": "The AI Transparency Statement, version 2.0 dated September 2026, says the AFP launched its Artificial Intelligence Strategy 2026-28 in September 2026."
+      },
+      "notes": "The AFP transparency statement was read on 2 January 2027 and still supports the launch month and the four pillars. The text is unchanged.",
+      "proposedAt": "2027-01-02T12:23:09.800Z"
+    }
   },
   {
     "id": "source-review-dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa",
@@ -49049,7 +49508,27 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-12-31T00:39:14.989Z"
+    "updatedAt": "2027-01-02T12:23:09.747Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "tl-2026-05-13-senate-ai-data-centres-inquiry",
+        "date": "2026-05-13",
+        "datePrecision": "day",
+        "title": "Senate opens inquiry into artificial intelligence and data centres",
+        "description": "The Senate inquiry covers AI and data-centre regulation, government deals, and community, industry, energy, water and environmental impacts. Submissions closed on 1 September 2026. On 20 October 2026 the committee tabled a progress report moving its reporting date to 23 March 2027.",
+        "type": "announcement",
+        "jurisdiction": "federal",
+        "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P"
+      },
+      "reviewedDate": {
+        "date": "2026-05-13",
+        "precision": "day",
+        "notes": "The inquiry page states \"Date referred: 13 May 2026\" and \"On 13 May 2026, the following matter was referred for inquiry and report\"."
+      },
+      "notes": "Re-check of the published event; the text is unchanged. On 2 January 2027 the page still shows submissions closed on 1 September 2026 and a reporting date of 23 March 2027.",
+      "proposedAt": "2027-01-02T12:23:09.747Z"
+    }
   },
   {
     "id": "source-review-f50c17fe-88ce-4284-9b79-ef7c46d65f90",
@@ -49154,29 +49633,29 @@
     "title": "WA Statement of Expectations for Data Centres",
     "entryKind": "policy",
     "status": "pending_review",
-    "discoveredAt": "2027-01-02T12:25:00.000Z",
+    "discoveredAt": "2027-01-02T12:20:06.120Z",
     "createdBy": "Claude (agent)",
     "notes": "Found through the collector lead dev-statement-of-expectations-to-guide-responsible-d-jutvae, a media statement dated 14 December 2026 that says the Government has released the statement and links this page. The federal and Tasmanian equivalents are already register records.",
     "analysis": {
       "isRelevant": true,
       "relevanceScore": 0.55,
-      "suggestedType": "framework",
+      "suggestedType": "standard",
       "suggestedJurisdiction": "wa",
-      "summary": "Western Australian Government statement of what it expects from data centre proponents on energy, water, location, environment and State benefit. Proposals that closely align are likely to get more priority through State facilitation.",
+      "summary": "WA Statement of Expectations for Data Centres Guiding Responsible Data Centre Development in Western Australia Last updated: 17 December 2026 AboutThe Western Australian Government supports data centre investment that strengthens the State’s economy, creates jobs and advances Western Australia’s long-term strategic interests. Data centre investment presents opportunity for Western Australia, particularly for our regions and our Seven Cities, delivering enduring benefits through increased sovereign capability, renewable energy power generation, job creation, workforce development and…",
       "tags": [
-        "Western Australia",
-        "data centres",
-        "AI infrastructure",
-        "Statement of Expectations",
-        "energy",
-        "water"
+        "procurement",
+        "public-sector"
       ],
-      "agencies": [
-        "Department of Energy and Economic Diversification"
-      ]
+      "agencies": []
     },
     "sourceEvidence": {
       "url": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+      "finalUrl": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+      "retrievedAt": "2027-01-02T12:20:06.077Z",
+      "contentType": "text/html",
+      "contentHash": "2664992953ab93340c44973eee5334bf0e77fc659d56d667dc8a7642f2aee4b1",
+      "etag": "\"1798891697\"",
+      "lastModified": "Sat, 02 Jan 2027 12:08:17 GMT",
       "title": "WA Statement of Expectations for Data Centres"
     },
     "proposedRecord": {
@@ -49216,6 +49695,70 @@
       "createdAt": "2027-01-02T12:25:00.000Z",
       "updatedAt": "2027-01-02T12:25:00.000Z"
     },
-    "updatedAt": "2027-01-02T12:25:00.000Z"
+    "updatedAt": "2027-01-02T12:23:10.006Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "wa-statement-expectations-data-centres-2026",
+        "title": "WA Statement of Expectations for Data Centres",
+        "description": "Western Australian Government statement of what it expects from data centre proponents on energy, water, location, environment and State benefit. Proposals that closely align are likely to get more priority through State facilitation.",
+        "jurisdiction": "wa",
+        "type": "framework",
+        "status": "active",
+        "effectiveDate": "2026-12-14",
+        "dates": [
+          {
+            "type": "published",
+            "date": "2026-12-14",
+            "precision": "day",
+            "primary": true,
+            "source": {
+              "url": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+              "finalUrl": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+              "retrievedAt": "2027-01-02T12:20:06.077Z",
+              "contentType": "text/html",
+              "contentHash": "2664992953ab93340c44973eee5334bf0e77fc659d56d667dc8a7642f2aee4b1",
+              "etag": "\"1798891697\"",
+              "lastModified": "Sat, 02 Jan 2027 12:08:17 GMT",
+              "title": "WA Statement of Expectations for Data Centres",
+              "reviewedDate": {
+                "date": "2026-12-14",
+                "precision": "day",
+                "reviewedAt": "2027-01-02T12:23:09.412Z",
+                "reviewedBy": "Claude (agent), for Daniel Alkurdi to sign",
+                "notes": "The WA Government media statement dated 14 December 2026 says the Government \"has released its Statement of Expectations for Data Centres\" and links this page. The page itself states \"Last updated: 17 December 2026\"."
+              }
+            }
+          }
+        ],
+        "agencies": [
+          "Department of Energy and Economic Diversification"
+        ],
+        "sourceUrl": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+        "content": "## What it expects\n- **Energy.** Proponents should secure new renewable generation without adding costs to the community, show demand flexibility, and fund the transmission and network upgrades they need. They should consider regional sites near renewable generation and avoid extra pressure on domestic gas.\n- **Water.** They should use water efficiently, fund any water infrastructure required, avoid harming community access to drinking water or its cost, and report water use transparently.\n- **Location.** They should engage with the local community while choosing a site, keep out of residential areas, and stay suitably separated from places such as schools, hospitals and aged care.\n- **Environment.** They should comply with all environmental approval requirements and manage electronic waste safely.\n- **State benefit.** They are expected to engage with Traditional Owners and avoid impacts on Aboriginal heritage, create long-term jobs and training, buy locally, and meet State cyber security and privacy requirements.\n## Limits\n- **Not a planning rule.** The statement sets expectations and ties them to priority in State facilitation pathways. It names no penalty. The Western Australian Planning Commission is separately developing a position statement with planning guidance for data centres.\n- **AI is the context, not the test.** The page does not set expectations about AI itself. The Government's media statement links it to work with the Commonwealth on AI and data centre legislation and standards.",
+        "aiSummary": "If you want to build a data centre in Western Australia, the State Government has set out what it expects on power, water, location, the environment and local benefit. Projects that closely match are likely to get more priority from the State. It is a statement of expectations, not a law.",
+        "tags": [
+          "Western Australia",
+          "data centres",
+          "AI infrastructure",
+          "Statement of Expectations",
+          "energy",
+          "water"
+        ],
+        "themes": [
+          "infrastructure",
+          "strategy-adoption"
+        ],
+        "createdAt": "2027-01-02T12:25:00.000Z",
+        "updatedAt": "2027-01-02T12:23:09.412Z"
+      },
+      "reviewedDate": {
+        "date": "2026-12-14",
+        "precision": "day",
+        "notes": "The WA Government media statement dated 14 December 2026 says the Government \"has released its Statement of Expectations for Data Centres\" and links this page. The page itself states \"Last updated: 17 December 2026\"."
+      },
+      "notes": "New record, from the media statement the collector found on 14 December 2026. The statement page and the media statement were read on 2 January 2027. The federal and Tasmanian equivalents are already in the register.",
+      "proposedAt": "2027-01-02T12:23:10.006Z"
+    }
   }
 ]
