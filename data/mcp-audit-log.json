@@ -99,6 +99,55 @@
     "status": "success"
   },
   {
+    "id": "mcp-audit-8d5e6cbd-00a9-4ef8-9003-bb22f6761eb6",
+    "createdAt": "2027-01-02T12:22:22.443Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-84875ac8-7ee6-477f-a314-1578dc3ef5db",
+    "createdAt": "2027-01-02T12:22:22.180Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-b40b34fe-beff-4e08-8184-091fb72a1d7a",
+    "createdAt": "2027-01-02T12:22:21.995Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-593b57a9-0ad8-4520-99e8-31bab9b4c614",
+    "createdAt": "2027-01-02T12:22:21.825Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ee7cc273-c310-4feb-bbc3-ae1a13b86144",
+    "createdAt": "2027-01-02T12:22:21.638Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ea59d4ac-ebdf-47ba-a772-bc883c8f7762",
+    "createdAt": "2027-01-02T12:22:21.449Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-37f758dc-13a5-49d2-8826-de7bf71af81d",
+    "createdAt": "2027-01-02T12:22:21.258Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-1485e68c-59e4-407e-a92b-23e32d5aa507",
     "createdAt": "2027-01-02T12:21:53.430Z",
     "actor": "local-mcp-admin",
@@ -120,6 +169,118 @@
     "actor": "local-mcp-admin",
     "toolName": "stage_source_url",
     "sourceUrl": "https://www.wa.gov.au/organisation/department-of-energy-and-economic-diversification/wa-statement-of-expectations-data-centres",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-aed00151-ae76-43ba-b4c2-a4786f382c96",
+    "createdAt": "2027-01-02T12:17:31.362Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_review_batch",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-f6a2b713-3ec1-4991-87f1-77e6d5996255",
+    "createdAt": "2027-01-02T12:17:30.070Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-01fd58ee-3ff6-46a7-8418-b76b4d0dc2bf",
+    "createdAt": "2027-01-02T12:17:30.028Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-eb75fa34-d1ec-461b-a11d-947aa4cdedfd",
+    "createdAt": "2027-01-02T12:17:29.558Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-e23f553f-210f-40c6-b46b-c0055af76a09",
+    "createdAt": "2027-01-02T12:17:29.513Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-c1c7b881-3cb0-482c-97e7-5eab5f987197",
+    "createdAt": "2027-01-02T12:17:29.089Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-11755378-32b4-41b5-829b-8dfbb080cc50",
+    "createdAt": "2027-01-02T12:17:29.040Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://forms.digital.wa.gov.au/250231755970861",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-1f69ecd6-5fc1-4dac-af26-f15090ceeab8",
+    "createdAt": "2027-01-02T12:17:28.943Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-8ecddd1a-cc2c-4a58-8ce1-d96a9b46141f",
+    "createdAt": "2027-01-02T12:17:28.896Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-e1b163c2-70a4-4f58-be50-cb1efb114c25",
+    "createdAt": "2027-01-02T12:17:28.475Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-dc170e4b-c4f3-4076-9f0f-2e433c33defb",
+    "createdAt": "2027-01-02T12:17:28.428Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-b3801951-3f93-496d-afb2-fa4c98142aa3",
+    "createdAt": "2027-01-02T12:17:27.998Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-d96e9f43-b9a6-4409-b989-4b428315a11d",
+    "createdAt": "2027-01-02T12:17:27.950Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-6fbf11c5-6800-4bd1-8ce9-5cdef0b778d4",
+    "createdAt": "2027-01-02T12:17:27.777Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-4c4e1f48-9373-4750-a0db-404fe313b051",
+    "createdAt": "2027-01-02T12:17:27.724Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
     "status": "success"
   },
   {
@@ -3495,177 +3656,6 @@
     "createdAt": "2026-08-12T01:21:55.613Z",
     "actor": "local-mcp-admin",
     "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-18df5502-e325-43cf-99c4-753add358bd0",
-    "createdAt": "2026-08-12T01:21:19.870Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "Timeline event date precision is required and must come from the source"
-  },
-  {
-    "id": "mcp-audit-735cd13a-c748-4155-a032-0c351b4ea002",
-    "createdAt": "2026-08-12T01:20:02.935Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.esafety.gov.au/industry/codes",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-3f15bc5f-95df-4188-a62b-0ae5e21fac3c",
-    "createdAt": "2026-08-12T01:20:00.601Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.esafety.gov.au/newsroom/media-releases/esafety-report-shows-ai-companions-are-putting-children-at-risk",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-485f0b1b-152d-4ef8-8a5d-b247e022e8f6",
-    "createdAt": "2026-08-12T01:19:57.603Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.industry.gov.au/publications/australian-government-response-senate-select-committee-adopting-artificial-intelligence-ai-report",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-e17c1bbc-837b-4b7c-8cd9-68bede4ba969",
-    "createdAt": "2026-08-12T01:19:54.217Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.fedcourt.gov.au/law-and-practice/practice-documents/practice-notes/gpn-ai",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-ac973bbc-9ee5-438c-828c-c5b1c99999ac",
-    "createdAt": "2026-08-12T01:19:50.950Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-45d3eb54-15b9-43c5-b02a-c9bc5eb5bace",
-    "createdAt": "2026-08-12T01:19:48.361Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://asic.gov.au/newsroom",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-9dd166ce-f9a0-4841-b016-807a64955e54",
-    "createdAt": "2026-08-12T01:19:45.450Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.supremecourt.vic.gov.au/areas/legal-resources/practice-notes",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-1f38f07c-d580-44e2-b7ee-ba3b770aa203",
-    "createdAt": "2026-08-12T01:19:42.435Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.oaic.gov.au/engage-with-us/consultations/consultation-on-guidance-for-transparency-in-automated-decision-making",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-23626120-4469-4c68-bd74-219f25516191",
-    "createdAt": "2026-08-12T01:19:38.925Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.fcfcoa.gov.au/pd/pd-ai",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-62c93c59-f734-438c-8912-1afb45fbd80f",
-    "createdAt": "2026-08-12T01:19:36.174Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.digital.gov.au/ai/ai-in-government-policy",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-b48bae10-80c7-4c05-a820-294a95545c5e",
-    "createdAt": "2026-08-12T01:19:15.721Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.digital.gov.au/ai/ai-in-government-policy",
-    "status": "error",
-    "errorSummary": "Browser capture contains unsupported stable metadata"
-  },
-  {
-    "id": "mcp-audit-3db793a8-2467-453a-8cf7-a14843624ca6",
-    "createdAt": "2026-08-11T23:18:34.734Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-3d5eb8f1-41ff-4916-a0b3-8df37566ee44",
-    "createdAt": "2026-08-11T23:18:25.837Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-d681e870-1e65-401f-85da-a40e1a51902b",
-    "createdAt": "2026-08-11T23:18:19.358Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-698066fe-3897-4036-8390-162778709ad3",
-    "createdAt": "2026-08-11T23:18:07.095Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-50003f49-f2b6-4d42-b35b-6e12f9f3a536",
-    "createdAt": "2026-08-11T23:18:01.528Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-e67379f0-4917-41d3-b594-d2ccfb55cb4e",
-    "createdAt": "2026-08-11T23:17:52.795Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-f02440d6-f99d-4140-87af-2a018b9c0554",
-    "createdAt": "2026-08-11T23:17:26.190Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "Browser capture contains unsupported stable metadata"
-  },
-  {
-    "id": "mcp-audit-335a77e1-d864-4e99-9393-816c980772b8",
-    "createdAt": "2026-08-11T23:17:20.153Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-40bf0ca4-858c-4117-9209-a10b8d27de22",
-    "createdAt": "2026-08-11T23:16:58.483Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "A browser capture changes the retrieval method and must be staged before approval"
-  },
-  {
-    "id": "mcp-audit-716d425d-c799-492e-935e-62fc06cfc896",
-    "createdAt": "2026-08-11T23:16:22.109Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.industry.gov.au/news/report-explores-risks-and-controls-artificial-intelligence-ai-agents",
     "status": "success"
   }
 ]
