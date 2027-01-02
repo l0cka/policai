@@ -302,6 +302,17 @@ Flags). For the other scripts here, the header comment lists the flags.
 - `compare-classifier.ts` scores `data/developments.json` with the local Clef
   model and compares its verdicts with editors' decisions. Run it on Argus.
 
+## read-review-sources.ts
+
+Reads the official page of each pending source review, plus any page named with
+`--urls`, and writes the text, fingerprints and approval blockers to
+`pages.json`. A review with no fingerprint is staged again under its own id.
+`.github/workflows/source-reviews.yml` runs it on a GitHub-hosted runner.
+
+```bash
+npm run read:review-sources -- --out=<dir> [--ids=<id>,<id>] [--urls=<url>,<url>]
+```
+
 ## Browser verification scripts
 
 Playwright scripts that check rendered pages against isolated local loopback

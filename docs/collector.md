@@ -956,6 +956,17 @@ passkey on policai.org. Approval then publishes.
    the same hash resumes a publication that failed part-way.
 8. Run `npm run validate:data`, commit, and push (or open a PR).
 
+Steps 2, 4 and 7 need the official sites. Where they cannot be reached, start
+`.github/workflows/source-reviews.yml` by hand on the branch that holds the
+reviews. `read` saves the text of each pending review's page, says whether it
+changed since staging, lists the approval blockers and records the missing
+fingerprint of a hand-written review. `propose` batches proposals, and
+`approve` records a batch Daniel has signed. The job holds no secret and
+publishes nothing: download its artifact, commit the data files it changed and
+open a PR. `read` sends the declared identity, obeys robots.txt and never asks
+a host the watch list records as refusing. A page that refuses it stays pending,
+so leave it out of `propose`.
+
 The mailbox (`src/lib/approval-mailbox.ts`) holds only signed approvals, so
 its integrity comes from the signatures, not from who wrote the branch.
 GitHub refuses a request without a `User-Agent` and Workers `fetch` sends
