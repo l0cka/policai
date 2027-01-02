@@ -962,8 +962,8 @@ reviews. `read` saves the text of each pending review's page, says whether it
 changed since staging, lists the approval blockers and records the missing
 fingerprint of a hand-written review. `propose` batches proposals, and
 `approve` records a batch Daniel has signed. The job holds no secret and
-publishes nothing: download its artifact, commit the data files it changed and
-open a PR. `read` sends the declared identity, obeys robots.txt and never asks
+publishes nothing: take the changed data files from its artifact, or the diff
+from its log, commit them and open a PR. `read` sends the declared identity, obeys robots.txt and never asks
 a host the watch list records as refusing. A page that refuses it stays pending,
 so leave it out of `propose`.
 

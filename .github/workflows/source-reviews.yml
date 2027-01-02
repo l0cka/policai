@@ -70,18 +70,27 @@ jobs:
           out="$RUNNER_TEMP/reviews"
           mkdir -p "$out"
           case "$ACTION" in
-            read) npm run --silent read:review-sources -- "--out=$out" "--ids=$IDS" "--urls=$URLS" ;;
+            read)
+              flags=("--out=$out")
+              if [ -n "$IDS" ]; then flags+=("--ids=$IDS"); fi
+              if [ -n "$URLS" ]; then flags+=("--urls=$URLS"); fi
+              npm run --silent read:review-sources -- "${flags[@]}" ;;
             propose) npm run --silent source-review:batch -- propose "--ids=$IDS" ;;
             approve) npm run --silent source-review:batch -- approve "--batch=$BATCH" ;;
           esac 2>&1 | tee "$out/report.txt"
           npm run validate:data
       - name: Keep the changed data files
         if: ${{ !cancelled() }}
+        # A cloud thread can read the log but not download the artifact, so the
+        # log carries the same results. Every line is JSON or a diff of JSON, so
+        # page text cannot start a line with a workflow command.
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/reviews"
           git diff --name-only -- data | while read -r file; do cp "$file" "$out/"; done
           if [ -f "$out/report.txt" ]; then cat "$out/report.txt" >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f "$out/pages.json" ]; then cat "$out/pages.json"; fi
+          git diff -- data
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ !cancelled() }}
         with:
