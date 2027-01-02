@@ -1,5 +1,76 @@
 [
   {
+    "id": "mcp-audit-d794c979-9714-4c95-ae83-1854ef0f4d24",
+    "createdAt": "2026-12-30T10:30:28.925Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-1e01cce2-644c-4bb0-b000-595fa7890e22",
+    "createdAt": "2026-12-30T10:30:28.839Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_url",
+    "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-2b878d37-4c83-44c7-983b-e27a0ce21d95",
+    "createdAt": "2026-12-30T10:30:27.927Z",
+    "actor": "local-mcp-admin",
+    "toolName": "reject_staged_source",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-b0fef33f-89bd-4ed7-ad0e-9ca62c2a0721",
+    "createdAt": "2026-12-30T10:30:27.845Z",
+    "actor": "local-mcp-admin",
+    "toolName": "reject_staged_source",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-f3006887-ee04-4aa9-936d-f7521c3358f6",
+    "createdAt": "2026-12-30T10:30:27.775Z",
+    "actor": "local-mcp-admin",
+    "toolName": "reject_staged_source",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-2aca8bb8-f570-478b-8316-70a5b8746666",
+    "createdAt": "2026-12-30T10:30:27.697Z",
+    "actor": "local-mcp-admin",
+    "toolName": "reject_staged_source",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-d2cd3622-07b1-45c4-a73b-812651e2dfe2",
+    "createdAt": "2026-12-30T10:30:27.618Z",
+    "actor": "local-mcp-admin",
+    "toolName": "reject_staged_source",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-f23865e1-9e5d-4986-a225-c786e3caf297",
+    "createdAt": "2026-12-30T10:30:27.534Z",
+    "actor": "local-mcp-admin",
+    "toolName": "reject_staged_source",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-67cc50b7-5f64-4927-a9c4-8631b1f78cb7",
+    "createdAt": "2026-12-30T10:30:27.436Z",
+    "actor": "local-mcp-admin",
+    "toolName": "reject_staged_source",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-76b81c46-3e6a-49ba-aa60-74441c12bf04",
+    "createdAt": "2026-12-30T10:30:27.354Z",
+    "actor": "local-mcp-admin",
+    "toolName": "reject_staged_source",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-60260447-6ee5-466e-873e-5776807a184c",
     "createdAt": "2026-12-27T05:38:34.571Z",
     "actor": "local-mcp-admin",
@@ -3599,85 +3670,6 @@
   {
     "id": "mcp-audit-c76540f7-b625-4ed5-8b7e-9aed4d5d8ecb",
     "createdAt": "2026-07-20T13:01:11.512Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-9be751ac-ba57-4436-873c-8688eb3193f2",
-    "createdAt": "2026-07-20T13:01:05.882Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-25191f23-a383-4955-b9d9-03ab180f8e0d",
-    "createdAt": "2026-07-20T13:01:02.300Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.industry.gov.au/news/australia-canada-and-india-strengthen-ties-ai-and-emerging-tech",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-013bc492-7620-44a8-879c-fa5e591ed071",
-    "createdAt": "2026-07-20T13:00:41.611Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-f0734b2d-f7d4-4fc4-b7ac-4f915157a6ca",
-    "createdAt": "2026-07-20T13:00:36.584Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-08f99aaf-b081-401d-b1a6-9b145cfbafd9",
-    "createdAt": "2026-07-20T13:00:32.343Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.industry.gov.au/publications/memorandum-understanding-artificial-intelligence-safety-collaboration-between-australia-and-canada",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-d5933c48-fc8e-48ee-b887-10839da19a14",
-    "createdAt": "2026-07-20T12:59:55.545Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_url",
-    "sourceUrl": "https://www.industry.gov.au/publications/memorandum-understanding-artificial-intelligence-safety-collaboration-between-australia-and-canada",
-    "status": "error",
-    "errorSummary": "Timed out after 60000ms"
-  },
-  {
-    "id": "mcp-audit-134372c0-7673-442d-bd4f-57088b2dd3ab",
-    "createdAt": "2026-07-20T12:57:55.228Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_url",
-    "sourceUrl": "https://www.industry.gov.au/publications/memorandum-understanding-artificial-intelligence-safety-collaboration-between-australia-and-canada",
-    "status": "error",
-    "errorSummary": "Timed out after 60000ms"
-  },
-  {
-    "id": "mcp-audit-bed65a2f-c970-424d-bec5-851caa3cabbd",
-    "createdAt": "2026-07-20T12:53:37.562Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_url",
-    "sourceUrl": "https://www.industry.gov.au/publications/memorandum-understanding-artificial-intelligence-safety-collaboration-between-australia-and-canada",
-    "status": "error",
-    "errorSummary": "Source URL already exists in tracked or staged content"
-  },
-  {
-    "id": "mcp-audit-e2e74a82-1375-45e8-a377-fab4c1999fc9",
-    "createdAt": "2026-07-20T12:51:02.144Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "HTTP 403"
-  },
-  {
-    "id": "mcp-audit-dd74117f-3dde-44e8-8d5b-aaa7a54b8f5d",
-    "createdAt": "2026-07-20T12:50:42.435Z",
     "actor": "local-mcp-admin",
     "toolName": "publish_staged_source",
     "status": "success"

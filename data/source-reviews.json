@@ -126,7 +126,7 @@
     "sourceUrl": "https://www.cyber.gov.au/news/updated-joint-guidance-on-careful-adoption-of-agentic-ai-services?ref=search",
     "title": "Updated joint guidance on careful adoption of agentic AI services",
     "entryKind": "policy",
-    "status": "pending_review",
+    "status": "rejected",
     "discoveredAt": "2026-12-16T19:31:48.681Z",
     "createdBy": "collector",
     "notes": "Detected by the collector from Australian Cyber Security Centre — news (score 0.65, heuristic).",
@@ -223,7 +223,8 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-12-16T19:31:48.681Z"
+    "updatedAt": "2026-12-30T10:30:27.652Z",
+    "rejectionReason": "News item about guidance that is already a register record; refreshing that record to the updated version is a separate decision for the editor. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "source-review-inky-2026-12-23-sa-royal-commission-ai-use-policy",
@@ -297,7 +298,7 @@
     "sourceUrl": "https://www.esafety.gov.au/newsroom/media-releases/esafety-report-shows-gaps-persist-in-how-big-tech-tackles-child-sexual-abuse",
     "title": "Industry eSafety Report shows gaps persist in how Big Tech tackles child sexual abuse A new eSafety report shows major tech companies continue to fall short when it comes to tackling child sexual abuse material, including AI-generated material, livestreamed child sexual abuse and the online grooming and sexual extortion of children. 16/12/26",
     "entryKind": "policy",
-    "status": "pending_review",
+    "status": "rejected",
     "discoveredAt": "2026-12-16T19:31:48.681Z",
     "createdBy": "collector",
     "notes": "Detected by the collector from eSafety Commissioner — media releases (score 0.55, heuristic).",
@@ -388,7 +389,8 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-12-16T19:31:48.681Z"
+    "updatedAt": "2026-12-30T10:30:27.729Z",
+    "rejectionReason": "Media release about a report in which AI is only one part; not an AI instrument. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "source-review-e5089df7-debd-4aaf-a9bb-4f20cc112be1",
@@ -846,7 +848,7 @@
     "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
     "title": "New AI transparency rule gives Australians greater control over their data",
     "entryKind": "policy",
-    "status": "pending_review",
+    "status": "rejected",
     "discoveredAt": "2026-12-10T19:31:20.344Z",
     "createdBy": "collector",
     "notes": "Detected by the collector from OAIC — media centre (score 0.65, ai).",
@@ -937,7 +939,8 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-12-10T19:31:20.344Z"
+    "updatedAt": "2026-12-30T10:30:27.880Z",
+    "rejectionReason": "Redrafted as a timeline event for 10 December 2026, because the Act and the OAIC guidance already have register records."
   },
   {
     "id": "source-review-follow-federal-online-safety-amendment-digital-duty-of-care-bill-2026-faf29aaf6adea404",
@@ -3256,7 +3259,7 @@
     "sourceUrl": "https://engage.royalcommissionai.sa.gov.au/make-submission",
     "title": "Make a Submission",
     "entryKind": "policy",
-    "status": "pending_review",
+    "status": "rejected",
     "discoveredAt": "2026-11-11T05:13:04.326Z",
     "createdBy": "Inky Quill (Signal handoff)",
     "notes": "Signal handoff 11 Nov 2026. Dates confirmed on the official engagement page timeline: Scoping Paper open for submissions 29 October 2026; Scoping Paper closes 30 November 2026. Not verified. No lastReviewedAt. Linked in the description to timeline event tl-2026-10-08-sa-royal-commission-into-ai.",
@@ -3342,7 +3345,7 @@
       "createdAt": "2026-11-11T05:13:02.398Z",
       "updatedAt": "2026-11-11T05:13:02.398Z"
     },
-    "updatedAt": "2026-11-11T05:13:04.382Z",
+    "updatedAt": "2026-12-30T10:30:27.799Z",
     "proposal": {
       "proposedBy": "Inky Quill (Signal handoff)",
       "proposedRecord": {
@@ -3425,7 +3428,8 @@
       },
       "notes": "Pending editorial review. Dates are taken from visible text on the official engagement page, not from page metadata. Do not treat this as verified.",
       "proposedAt": "2026-11-11T05:13:04.382Z"
-    }
+    },
+    "rejectionReason": "Submissions on the Scoping Paper closed on 30 November 2026. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "source-review-dev-rapid-review-into-australian-government-arrangem-ot2vmd",
@@ -10964,7 +10968,7 @@
     "sourceUrl": "https://www.courts.qld.gov.au/newsroom/news",
     "title": "Latest news",
     "entryKind": "policy",
-    "status": "pending_review",
+    "status": "rejected",
     "discoveredAt": "2026-10-29T19:32:04.420Z",
     "createdBy": "collector",
     "notes": "Detected by the collector from Queensland Courts — news (score 0.65, ai).",
@@ -11055,7 +11059,8 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-10-29T19:32:04.420Z"
+    "updatedAt": "2026-12-30T10:30:27.302Z",
+    "rejectionReason": "News index page, not an instrument; its saved text does not mention AI. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "source-review-dev-administrative-guideline-for-the-safe-and-respon-gmhnpg",
@@ -42930,7 +42935,7 @@
     "sourceUrl": "https://www.courts.act.gov.au/supreme/law-and-practice/practice-notes-and-directions-and-notices-to-practitioners/practice-directions",
     "title": "ACT Supreme Court",
     "entryKind": "policy",
-    "status": "pending_review",
+    "status": "rejected",
     "discoveredAt": "2026-11-05T19:30:18.660Z",
     "createdBy": "collector",
     "notes": "Detected by the collector from ACT Supreme Court — practice directions (score 0.65, ai).",
@@ -43014,7 +43019,8 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-11-05T19:30:18.660Z"
+    "updatedAt": "2026-12-30T10:30:27.390Z",
+    "rejectionReason": "Index page, not an instrument; its saved text does not mention AI. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "source-review-inky-2026-11-10-rapid-review-recommendations",
@@ -43996,7 +44002,7 @@
     "sourceUrl": "https://www.cyber.gov.au/news/new-guidance-on-open-weight-ai-models?ref=search",
     "title": "New guidance on open-weight AI models",
     "entryKind": "policy",
-    "status": "pending_review",
+    "status": "rejected",
     "discoveredAt": "2026-11-26T19:32:29.295Z",
     "createdBy": "collector",
     "notes": "Detected by the collector from Australian Cyber Security Centre — news (score 0.65, ai).",
@@ -44093,7 +44099,8 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-11-26T19:32:29.295Z"
+    "updatedAt": "2026-12-30T10:30:27.569Z",
+    "rejectionReason": "News item; both papers it announces are already register records. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "source-review-follow-federal-online-safety-amendment-digital-duty-of-care-bill-2026-015d6d3cb39408b7",
@@ -45449,7 +45456,7 @@
     "sourceUrl": "https://www.supremecourt.tas.gov.au/publications/circulars-to-practitioners",
     "title": "Circulars to Practitioners - Supreme Court of Tasmania",
     "entryKind": "policy",
-    "status": "pending_review",
+    "status": "rejected",
     "discoveredAt": "2026-12-12T19:32:17.242Z",
     "createdBy": "collector",
     "notes": "Detected by the collector from Tasmanian Supreme Court — circulars to practitioners (score 0.65, ai).",
@@ -45537,7 +45544,8 @@
       },
       "status": "detected"
     },
-    "updatedAt": "2026-12-12T19:32:17.242Z"
+    "updatedAt": "2026-12-30T10:30:27.470Z",
+    "rejectionReason": "Index page of practitioner circulars; circular 14 is already a register record. Dismissed at the request of Daniel Alkurdi, 30 December 2026."
   },
   {
     "id": "source-review-dev-using-ai-in-recruitment-13vuhqb",
@@ -45804,5 +45812,65 @@
       "status": "detected"
     },
     "updatedAt": "2026-12-31T00:39:14.989Z"
+  },
+  {
+    "id": "source-review-f50c17fe-88ce-4284-9b79-ef7c46d65f90",
+    "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+    "title": "New AI transparency rule gives Australians greater control over their data",
+    "entryKind": "timeline_event",
+    "status": "pending_review",
+    "discoveredAt": "2026-12-30T10:30:28.728Z",
+    "createdBy": "local-mcp-admin",
+    "notes": "Replaces the collector policy lead for the same OAIC media release, redrafted as a timeline event at the request of Daniel Alkurdi, 30 December 2026.",
+    "analysis": {
+      "isRelevant": true,
+      "relevanceScore": 0.55,
+      "suggestedType": "legislation",
+      "suggestedJurisdiction": "federal",
+      "summary": "New AI transparency rule gives Australians greater control over their data Published: 10 December 2026 Starting today the Privacy Act will require regulated entities to disclose the use of computer systems to make decisions that significantly affect the rights and interests of Australians.From 10 December 2026, entities that are regulated by the Privacy Act, including medium and large companies and Commonwealth government agencies, must insert information into their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on…",
+      "tags": [
+        "automated-decision-making",
+        "public-sector"
+      ],
+      "agencies": []
+    },
+    "sourceEvidence": {
+      "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "finalUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data",
+      "retrievedAt": "2026-12-30T10:30:28.635Z",
+      "contentType": "text/html",
+      "contentHash": "b946cd4a9517c7c33072a8326610a349a3a34dae15df2c547f96544c20d6c499",
+      "title": "New AI transparency rule gives Australians greater control over their data",
+      "publishedAt": "2026-12-10",
+      "publishedAtPrecision": "day"
+    },
+    "proposedRecord": {
+      "id": "tl-2026-12-10-privacy-act-adm-transparency-commences",
+      "date": "2026-12-10",
+      "datePrecision": "day",
+      "title": "Privacy Act transparency rule for automated decisions takes effect",
+      "description": "From 10 December 2026, entities regulated by the Privacy Act must include information in their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on individuals. The Privacy and Other Legislation Amendment Act 2024 added the obligation to Australian Privacy Principle 1. The OAIC announced the start of the rule and points to guidance it published in September 2026.",
+      "type": "policy_amended",
+      "jurisdiction": "federal",
+      "relatedPolicyId": "federal-privacy-and-other-legislation-amendment-act-2024",
+      "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"
+    },
+    "updatedAt": "2026-12-30T10:30:28.866Z",
+    "proposal": {
+      "proposedBy": "Claude (agent)",
+      "proposedRecord": {
+        "id": "tl-2026-12-10-privacy-act-adm-transparency-commences",
+        "date": "2026-12-10",
+        "datePrecision": "day",
+        "title": "Privacy Act transparency rule for automated decisions takes effect",
+        "description": "From 10 December 2026, entities regulated by the Privacy Act must include information in their privacy policies about their use of automated decision-making systems, including AI tools, that have significant impacts on individuals. The Privacy and Other Legislation Amendment Act 2024 added the obligation to Australian Privacy Principle 1. The OAIC announced the start of the rule and points to guidance it published in September 2026.",
+        "type": "policy_amended",
+        "jurisdiction": "federal",
+        "relatedPolicyId": "federal-privacy-and-other-legislation-amendment-act-2024",
+        "sourceUrl": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"
+      },
+      "notes": "Timeline event for the start of APP 1.7 to 1.9, read from the OAIC media release of 10 December 2026.",
+      "proposedAt": "2026-12-30T10:30:28.866Z"
+    }
   }
 ]
