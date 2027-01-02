@@ -1,5 +1,34 @@
 [
   {
+    "id": "dev-artificial-intelligence-governance-policy-oih4ce",
+    "title": "Artificial intelligence governance policy",
+    "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+    "sourceId": "qld-qgea-ai",
+    "sourceName": "Queensland QGEA — AI governance policy",
+    "jurisdiction": "qld",
+    "detectedAt": "2027-01-02T00:55:57.240Z",
+    "summary": "The official source content for \"Artificial intelligence governance policy\" changed. Editorial re-verification is required before the register record can be treated as current.",
+    "relevanceScore": 1,
+    "classification": "heuristic",
+    "assessment": {
+      "method": "heuristic",
+      "promptVersion": "source-hash-change-v1",
+      "assessedAt": "2027-01-02T00:55:57.240Z"
+    },
+    "verification": {
+      "status": "needs_review",
+      "source": {
+        "url": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+        "finalUrl": "https://www.forgov.qld.gov.au/information-technology/queensland-government-enterprise-architecture-qgea/qgea-directions-and-guidance/qgea-policies-standards-and-guidelines/artificial-intelligence-governance-policy",
+        "retrievedAt": "2027-01-02T00:55:57.240Z",
+        "contentType": "text/html",
+        "contentHash": "4f408c85210ef04c50581dac5ab797c624db5cecaa3f3de849f1402fb38bb3e0",
+        "title": "Artificial intelligence governance policy"
+      }
+    },
+    "status": "detected"
+  },
+  {
     "id": "dev-senate-opens-inquiry-into-artificial-intelligenc-131tefa",
     "title": "Senate opens inquiry into artificial intelligence and data centres",
     "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
