@@ -1,0 +1,91 @@
+name: Source reviews
+
+# Reads official pages for pending source reviews on a GitHub-hosted runner,
+# for a thread that cannot reach them (docs/collector.md, "Reviewing detections
+# into the register"). It publishes nothing and opens no PR: each run leaves an
+# artifact, and its data files reach main only through a reviewed PR.
+#
+# The job reads untrusted pages, so it holds no secret and a read-only token.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: read the pages, propose a batch, or record a batch the maintainer has signed
+        default: read
+        type: choice
+        options: [read, propose, approve]
+      ids:
+        description: Review ids, separated by commas (read and propose; read takes all pending reviews when empty)
+        default: ''
+        type: string
+      urls:
+        description: Further official pages to read, separated by commas (read)
+        default: ''
+        type: string
+      batch:
+        description: Batch id (approve)
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-reviews
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: ${{ inputs.action }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/ops/collector/geotrust-tls-rsa-ca-g1.crt
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # validate:data compares published records with origin/main.
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          check-latest: true
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install the browser
+        if: ${{ inputs.action == 'read' }}
+        # Chromium's sandbox needs user namespaces, as in collect.yml.
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          npx playwright-core install --with-deps chromium
+      - name: Run
+        env:
+          ACTION: ${{ inputs.action }}
+          IDS: ${{ inputs.ids }}
+          URLS: ${{ inputs.urls }}
+          BATCH: ${{ inputs.batch }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/reviews"
+          mkdir -p "$out"
+          case "$ACTION" in
+            read) npm run --silent read:review-sources -- "--out=$out" "--ids=$IDS" "--urls=$URLS" ;;
+            propose) npm run --silent source-review:batch -- propose "--ids=$IDS" ;;
+            approve) npm run --silent source-review:batch -- approve "--batch=$BATCH" ;;
+          esac 2>&1 | tee "$out/report.txt"
+          npm run validate:data
+      - name: Keep the changed data files
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/reviews"
+          git diff --name-only -- data | while read -r file; do cp "$file" "$out/"; done
+          if [ -f "$out/report.txt" ]; then cat "$out/report.txt" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !cancelled() }}
+        with:
+          name: source-reviews
+          path: ${{ runner.temp }}/reviews/
+          if-no-files-found: error
+          retention-days: 14
