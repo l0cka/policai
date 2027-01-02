@@ -2987,18 +2987,34 @@
         "source": {
           "url": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
           "finalUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
-          "retrievedAt": "2026-09-09T23:40:21.560Z",
-          "contentType": "application/pdf",
-          "contentHash": "9b8658e9da9dbd16cf52e92b1f8765ec1783a2f3046f812e11032594b25b4bd7",
-          "etag": "\"0921f24389ac15ba1914d37c1f53b7fb\"",
-          "lastModified": "Wed, 26 Aug 2026 22:49:54 GMT",
           "title": "Resilience at Frontier AI Speed - Insights from the APRA-ASIC Industry Roundtables",
+          "retrievedAt": "2027-01-02T12:11:35.533Z",
+          "contentType": "text/html",
+          "contentHash": "2663a8769b3fa7143e331eaf983ca7b7360fe9b64875714422ac98be782c334b",
+          "linkedDocuments": [
+            {
+              "url": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+              "finalUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+              "retrievedAt": "2027-01-02T12:11:35.533Z",
+              "contentType": "application/pdf",
+              "contentHash": "9b8658e9da9dbd16cf52e92b1f8765ec1783a2f3046f812e11032594b25b4bd7"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:11:35.533Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+            "pageContentHash": "146a31126951dda374a5b7b3a7483429813d5dbaaf339f75c4eade9b17a78bf5",
+            "characterCount": 13954
+          },
           "reviewedDate": {
             "date": "2026-08-01",
             "precision": "month",
-            "reviewedAt": "2026-09-09T23:40:21.561Z",
+            "reviewedAt": "2027-01-02T12:22:22.024Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "The official joint APRA–ASIC information paper states August 2026 and does not identify a day-level publication date."
+            "notes": "The paper states \"August 2026\" and gives no day. Rechecked 2 January 2027."
           }
         }
       }
@@ -3008,8 +3024,8 @@
       "Australian Securities and Investments Commission"
     ],
     "sourceUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
-    "content": "APRA and ASIC expect financial entities to act now on frontier-AI-related risk by strengthening cyber fundamentals, making governance and escalation decisions before a crisis, testing response and recovery arrangements, mapping critical third-party dependencies and fallback options, governing defensive AI with human oversight, and participating in sector-wide resilience collaboration.",
-    "aiSummary": "Joint APRA-ASIC guidance on tested governance, cyber preparedness and operational resilience for frontier-AI risks.",
+    "content": "## What it expects\n- **Show that plans work.** The regulators expect entities to lift their resilience now. Entities should be able to show that decisions, escalation, recovery, assurance and governance can keep up with AI-driven threats.\n## What it says\n- **Get the basics right.** Participants agreed that AI raises the cost of weak cyber security. They pointed to patching, access controls, monitoring, sound backups and recovery plans.\n- **Decide before a crisis.** Participants said boards should settle who can escalate, what to recover first and how far to rely on suppliers before an incident.\n- **Use defensive AI with care.** AI can help find and fix weaknesses, but it needs governance and human oversight, and it does not replace the basics.\n- **Know shared suppliers.** Many firms rely on the same cloud, software and AI providers, so one failure can spread. Firms should know which providers support critical operations and test their fallbacks.\n- **Work together.** Sharing threat information helps the sector but does not replace a firm's own obligations. If sharing may raise competition law risks, firms should seek an ACCC exemption.\n- **Ask the right questions.** An appendix lists sample board questions and the evidence that would show an entity is prepared. [Appendix 2]",
+    "aiSummary": "APRA and ASIC held nine roundtables with the finance industry on the cyber and operational risks of the most advanced AI. This paper reports what participants said and repeats the regulators' message: act now, and be able to show that plans work under pressure.",
     "tags": [
       "ASIC",
       "APRA",
@@ -3028,31 +3044,47 @@
       "procurement-supply"
     ],
     "createdAt": "2026-09-09T23:26:21.926Z",
-    "updatedAt": "2026-09-09T23:40:21.561Z",
-    "lastReviewedAt": "2026-11-01T11:00:24.391Z",
+    "updatedAt": "2027-01-02T12:22:22.024Z",
+    "lastReviewedAt": "2027-01-02T12:22:22.024Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
         "finalUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
-        "retrievedAt": "2026-09-09T23:40:21.560Z",
-        "contentType": "application/pdf",
-        "contentHash": "9b8658e9da9dbd16cf52e92b1f8765ec1783a2f3046f812e11032594b25b4bd7",
-        "etag": "\"0921f24389ac15ba1914d37c1f53b7fb\"",
-        "lastModified": "Wed, 26 Aug 2026 22:49:54 GMT",
         "title": "Resilience at Frontier AI Speed - Insights from the APRA-ASIC Industry Roundtables",
+        "retrievedAt": "2027-01-02T12:11:35.533Z",
+        "contentType": "text/html",
+        "contentHash": "2663a8769b3fa7143e331eaf983ca7b7360fe9b64875714422ac98be782c334b",
+        "linkedDocuments": [
+          {
+            "url": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+            "finalUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+            "retrievedAt": "2027-01-02T12:11:35.533Z",
+            "contentType": "application/pdf",
+            "contentHash": "9b8658e9da9dbd16cf52e92b1f8765ec1783a2f3046f812e11032594b25b4bd7"
+          }
+        ],
+        "browserCapture": {
+          "method": "browser",
+          "capturedAt": "2027-01-02T12:11:35.533Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+          "pageContentHash": "146a31126951dda374a5b7b3a7483429813d5dbaaf339f75c4eade9b17a78bf5",
+          "characterCount": 13954
+        },
         "reviewedDate": {
           "date": "2026-08-01",
           "precision": "month",
-          "reviewedAt": "2026-09-09T23:40:21.561Z",
+          "reviewedAt": "2027-01-02T12:22:22.024Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "The official joint APRA–ASIC information paper states August 2026 and does not identify a day-level publication date."
+          "notes": "The paper states \"August 2026\" and gives no day. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-11-01T11:00:24.391Z",
+      "checkedAt": "2027-01-02T12:22:22.024Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved as the joint APRA–ASIC information paper, not the media release that announced it. The paper states supervisory expectations and practical preparedness measures for frontier-AI-related cyber, technology and operational risks. Re-confirmed in batch 2026-11-01-1 by Daniel Alkurdi on 2026-11-01 (passkey approval): the source fingerprint was unchanged at the 2026-11-01 register audit, matching the version verified on 2026-09-09.",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal ad76 6c28 188b 9cad). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "lastSourceAuditAt": "2026-11-01T09:48:59.823Z"
     }
   },
@@ -4452,8 +4484,8 @@
       "NSW Government"
     ],
     "sourceUrl": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
-    "content": "info.buy.nsw\nResources\nArtificial intelligence (AI) procurement essentials\nBack\nSearch within this document\n↓\n↑\nSearch for terms\nPage contents\nDefining AI\nBuying AI responsibly\nApplying the AI procurement essentials\nAI Procurement stages, steps and expected outputs\nMeeting other procurement requirements\nEngaging key personnel\nRisks and controls\nContact\nArtificial intelligence (AI) procurement essentials\nUPDATED: 6 MAY 2026\nThe safe and effective procurement of AI is critical to maximising the value it brings to NSW communities.\n\n\n\nDefining AI\n\nNSW Government defines AI as:\n\nAI is the ability of a computer system to perform tasks that would normally require human intelligence, such as learning, reasoning, and making decisions. AI encompasses various specialised domains that focus on different tasks. Examples include Machine Learning, which enables computers to learn from data; Computer Vision, allowing them to interpret visual information; and Natural Language Processing, for understanding and generating human language.\n\nBuying AI responsibly\n\nThe rapid evolution of AI raises challenges related to privacy, ethics, and bias. Responsible development, procurement and management of AI systems means identifying and managing AI-related risks. This should be guided by clear outcomes and ethical considerations, as outlined in the NSW Government AI Ethics Policy and AI Assessment Framework (AIAF).\n\nThe Framework gives NSW Government buying teams key considerations for sourcing and managing AI enabled systems.\n\nApplying the AI procurement essentials\n\nKnowing the definition for AI and the types of AI procurement will help buying teams understand key steps throughout the procurement process. Guidance will be developed for responsible AI officers, and buyers.\n\nPrimary types of AI procurement\nProcurement of complete AI solutions: Acquiring pre-developed generative AI technologies from external suppliers.\nHybrid development and procurement: Engaging in the internal development of AI systems, which may involve the procurement of specific components or services from external suppliers.\nPlatform, service or outcome-based procurement involving AI: Contracting a supplier to deliver a specific outcome or deliverable, where the supplier utilises generative AI technologies as part of the service provision.\nChange to system, use case or contract: Modifying existing capabilities and contractual agreements to incorporate AI functionalities into pre-existing products or services.\nAI Procurement stages, steps and expected outputs\n\nWhen buying or deploying AI, NSW Government buying teams assess risks and controls in the context of the entire procurement lifecycle: plan, source, manage. This allows buying teams to comply with required policies, identify the most appropriate activities for each stage and engage experts, advisers, and approvers at the right time.\n\nNSW Government organisations will likely go through the following high-level process to procure an AI solution. The relevant steps and expected outputs are within the process are included in each stage.\n\nExpand all\nPlan stage\nSource stage\nManage stage\nOngoing use and evaluation\n\nMeeting other procurement requirements\n\nThe NSW Government Procurement Policy Framework identifies key policy requirements and considerations in the procurement process as practical reference for NSW Government buying teams undertaking procurement. Buying teams using the methodology must also consider agency policies and procedures.\n\nOther NSW Government policies and frameworks\n\nThe AI Procurement Essentials, and the upcoming AI Procurement Guidance, have been developed in alignment with a variety of NSW Government resources such that they build upon the robust set of policies, tools and guides available to NSW Government buying teams.\n\nExpand all\nProcurement Policy Framework\nICT Purchasing Framework\nAI Ethics Policy\nAI Strategy\nAI Assessment Framework\n\nEngaging key personnel\n\nIt is critical to the successful procurement of ",
-    "aiSummary": "NSW Government procurement guidance for assessing artificial intelligence products, suppliers, risks and contractual requirements.",
+    "content": "## What it expects\n- **Spot the AI.** Buying teams should confirm whether a purchase involves AI, including AI built into a product, a platform, a supplier's own process or a contract change.\n- **Register the use.** The use case must be registered on the AI Assessment Framework platform, a requirement of the NSW AI Operational Policy. Registration shows whether a full assessment is needed.\n- **Settle who is responsible.** Before approaching the market, the team should confirm who handles decisions, approvals, controls, monitoring and escalation.\n- **Use the standard AI clauses.** Contracts should use the AI provisions in the ICT Purchasing Framework. They should make suppliers disclose AI use and give notice of material changes.\n- **Set limits on agents.** For AI that can act on its own, the team should confirm what it may do, which tools and data it may reach, and when a person must approve or step in.\n- **Watch cost and change.** Agencies should forecast, monitor and cap spending where pricing depends on use. If the use case changes, they should update the registration and reassess it as required.\n## Limits\n- The guide is practical guidance. The mandatory rules sit in the AI Operational Policy, the AI Assessment Framework and the ICT Purchasing Framework.",
+    "aiSummary": "This guide helps NSW Government buying teams manage AI risk when they plan a purchase, choose a supplier and run the contract. The latest version adds advice on AI agents, usage-based pricing and changes to an AI system after the contract is signed.",
     "tags": [
       "NSW",
       "AI procurement",
@@ -4465,71 +4497,73 @@
       "risk-assurance"
     ],
     "createdAt": "2026-07-19T04:19:48.476Z",
-    "updatedAt": "2026-07-19T06:14:28.162Z",
+    "updatedAt": "2027-01-02T12:22:21.285Z",
     "dates": [
       {
         "type": "amended",
-        "date": "2026-05-06",
+        "date": "2026-12-17",
         "precision": "day",
         "primary": true,
         "source": {
           "url": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
           "finalUrl": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
-          "title": "Artificial intelligence (AI) procurement essentials",
-          "retrievedAt": "2026-07-19T05:42:27.329Z",
+          "title": "Artificial intelligence (AI) procurement essentials | info.buy.nsw",
+          "retrievedAt": "2027-01-02T12:13:40.641Z",
           "contentType": "text/html",
-          "contentHash": "1e692eb1c4aedf84573a86cfea784d93041e0efba7cf2c0aba03f7bbc879fdc1",
+          "contentHash": "5ba86860ce2566c4727ed08f3e1f70f773bc44e2f0e826d26f02111dc19996b6",
           "linkedDocuments": [],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-07-19T05:42:27.329Z",
-            "capturedBy": "Daniel Alkurdi",
-            "notes": "Fresh controlled Chrome capture for the approved bulk review of Artificial intelligence (AI) procurement essentials; the official page is fingerprinted as the deterministic evidence boundary.",
-            "pageContentHash": "5d738b5cda98ccdfbdfd773be71f8cbb31413693c847a13b8bb1b2b7def0b64f",
-            "characterCount": 7240
+            "capturedAt": "2027-01-02T12:13:40.641Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+            "pageContentHash": "7395610d2fd8a181d716250f726a62ac96d89ff00459fce887d2cf09614707a3",
+            "characterCount": 28221
           },
           "reviewedDate": {
-            "date": "2026-05-06",
+            "date": "2026-12-17",
             "precision": "day",
-            "reviewedAt": "2026-07-19T06:14:28.162Z",
+            "reviewedAt": "2027-01-02T12:22:21.285Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "Verified against the Digital NSW procurement guidance page, which states Updated 6 May 2026."
+            "notes": "The page states \"UPDATED: 17 DEC 2026\". It previously stated 6 May 2026. Rechecked 2 January 2027."
           }
         }
       }
     ],
-    "effectiveDate": "2026-05-06",
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z",
+    "effectiveDate": "2026-12-17",
+    "lastReviewedAt": "2027-01-02T12:22:21.285Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
         "finalUrl": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
-        "title": "Artificial intelligence (AI) procurement essentials",
-        "retrievedAt": "2026-07-19T05:42:27.329Z",
+        "title": "Artificial intelligence (AI) procurement essentials | info.buy.nsw",
+        "retrievedAt": "2027-01-02T12:13:40.641Z",
         "contentType": "text/html",
-        "contentHash": "1e692eb1c4aedf84573a86cfea784d93041e0efba7cf2c0aba03f7bbc879fdc1",
+        "contentHash": "5ba86860ce2566c4727ed08f3e1f70f773bc44e2f0e826d26f02111dc19996b6",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-19T05:42:27.329Z",
-          "capturedBy": "Daniel Alkurdi",
-          "notes": "Fresh controlled Chrome capture for the approved bulk review of Artificial intelligence (AI) procurement essentials; the official page is fingerprinted as the deterministic evidence boundary.",
-          "pageContentHash": "5d738b5cda98ccdfbdfd773be71f8cbb31413693c847a13b8bb1b2b7def0b64f",
-          "characterCount": 7240
+          "capturedAt": "2027-01-02T12:13:40.641Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+          "pageContentHash": "7395610d2fd8a181d716250f726a62ac96d89ff00459fce887d2cf09614707a3",
+          "characterCount": 28221
         },
         "reviewedDate": {
-          "date": "2026-05-06",
+          "date": "2026-12-17",
           "precision": "day",
-          "reviewedAt": "2026-07-19T06:14:28.162Z",
+          "reviewedAt": "2027-01-02T12:22:21.285Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Verified against the Digital NSW procurement guidance page, which states Updated 6 May 2026."
+          "notes": "The page states \"UPDATED: 17 DEC 2026\". It previously stated 6 May 2026. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2027-01-02T12:22:21.285Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi after browser review of the official source, source identity, record summary and primary date on 19 July 2026. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal fb6e f95d 2e58 9a70). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The guide was rewritten on 17 December 2026, so the record date moves from 6 May 2026."
     }
   },
   {
@@ -4634,8 +4668,8 @@
       "Office of Digital Government"
     ],
     "sourceUrl": "https://forms.digital.wa.gov.au/250231755970861",
-    "content": "1 Introduction\n2 Project Info\n3 Community benefit\n4 Privacy\n5 Controls\n6 Requirements\n7 Risk assessment\n8 Assessment Outcome\n9 Accountable Officer\n10 Review\nWA Government Artificial Intelligence Assurance Framework\nVersion: 2.0 | April 2025\nWhat is the Artificial Intelligence (AI) Assurance Framework?\n\nThe AI Assurance Framework (the Framework) supports the safe, secure and reliable use of AI in alignment with the WA Government Artificial Intelligence Policy (the Policy).\n\nThe Framework aims to ensure that AI systems are designed, built and used transparently and safely. It highlights potential risks associated with an AI project and assigns a risk level. As you navigate this Framework, reflect on the risk factors associated with your project and consider further mitigation measures where necessary. This Framework is not intended to duplicate existing Information and Communication Technology governance within your entity. Where possible, use existing project documentation to complete the form.\n\nSelf-assessments against the Framework are submitted to the Office of Digital Government (DGov) for inclusion in the WA Government’s AI Register. The AI team at DGov is available to support you with any questions at ai-dgov@dpc.wa.gov.au.\n\nWho should use the Framework?\nWhen to use the Framework?\nThe scope of this Framework\nInnovation pathway\nThe AI Advisory Board\nNext\nSave",
-    "aiSummary": "WA Government self-assessment tool for evaluating an AI project's implications, risks and controls under the state AI policy and assurance framework.",
+    "content": "## What it requires\n- **Cover most AI projects.** The form must be used for any non-trivial system that uses AI or automated decision making, whether bought, built or adapted. Trivial features such as predictive text are out of scope.\n- **Assess at each milestone.** Agencies should complete it at the planning stage, after a pilot, before go-live, once operating, and before any major change.\n- **Get executive approval.** An AI Accountable Officer, an executive responsible for governing these technologies, must approve the assessment.\n- **Rate the risk that remains.** The form asks for planned controls, then a rating of the remaining risks to fairness, decision making, privacy and security.\n- **Confirm compliance.** Agencies declare that the project meets the WA Government AI Policy and the rules on data offshoring, privacy, cyber security, discrimination and record keeping.\n- **Refer higher risks.** The Board reviews projects with a medium or high remaining risk, a high-risk use, sensitive government information held offshore, Digital Capability Fund money, or a cost above $5 million.\n## Limits\n- The Board's advice is not binding, and a project can continue while the Board reviews it.\n- Agencies can experiment without the form in a contained test environment, if they meet its conditions. One is that no personal or sensitive government information is used.",
+    "aiSummary": "Western Australian agencies use this online form to assess the risks of an AI project before and after it goes live. A senior executive must approve each assessment, and higher-risk projects go to the WA Government AI Advisory Board.",
     "tags": [
       "Western Australia",
       "AI assurance",
@@ -4647,7 +4681,7 @@
       "public-sector"
     ],
     "createdAt": "2026-07-19T04:20:18.566Z",
-    "updatedAt": "2026-07-19T06:14:28.131Z",
+    "updatedAt": "2027-01-02T12:22:21.850Z",
     "dates": [
       {
         "type": "amended",
@@ -4658,60 +4692,62 @@
           "url": "https://forms.digital.wa.gov.au/250231755970861",
           "finalUrl": "https://forms.digital.wa.gov.au/250231755970861",
           "title": "WA Government AI Assurance Framework",
-          "retrievedAt": "2026-07-19T05:42:21.999Z",
+          "retrievedAt": "2027-01-02T12:13:46.269Z",
           "contentType": "text/html",
-          "contentHash": "a77f0c2955e1013e60f8df324705784ac9e92d9a166431999001ae599d565bd0",
+          "contentHash": "d6a82f56959adebbb19ee2ccb72b4dcce1478e8eba4d7c272fb8f36b14adb0ba",
           "linkedDocuments": [],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-07-19T05:42:21.999Z",
-            "capturedBy": "Daniel Alkurdi",
-            "notes": "Fresh controlled Chrome capture for the approved bulk review of WA Government AI Assurance Framework; the official page is fingerprinted as the deterministic evidence boundary.",
-            "pageContentHash": "3ede3afd987e93a7a6b70eaffb12e322db8b533ff94d438a7322148e08c2a020",
-            "characterCount": 1224
+            "capturedAt": "2027-01-02T12:13:46.269Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+            "pageContentHash": "7a0708a7bb7517d336b3ada0da0dc8fcd8872eb5f99f1e77e2df925bd3cfea7f",
+            "characterCount": 22710
           },
           "reviewedDate": {
             "date": "2025-04-01",
             "precision": "month",
-            "reviewedAt": "2026-07-19T06:14:28.131Z",
+            "reviewedAt": "2027-01-02T12:22:21.850Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "Verified against the official WA Government AI Assurance Framework document labelled Version 2.0, April 2025; month precision is retained."
+            "notes": "The form states \"Version: 2.0 | April 2025\"; month precision is retained. Rechecked 2 January 2027."
           }
         }
       }
     ],
     "effectiveDate": "2025-04-01",
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z",
+    "lastReviewedAt": "2027-01-02T12:22:21.850Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://forms.digital.wa.gov.au/250231755970861",
         "finalUrl": "https://forms.digital.wa.gov.au/250231755970861",
         "title": "WA Government AI Assurance Framework",
-        "retrievedAt": "2026-07-19T05:42:21.999Z",
+        "retrievedAt": "2027-01-02T12:13:46.269Z",
         "contentType": "text/html",
-        "contentHash": "a77f0c2955e1013e60f8df324705784ac9e92d9a166431999001ae599d565bd0",
+        "contentHash": "d6a82f56959adebbb19ee2ccb72b4dcce1478e8eba4d7c272fb8f36b14adb0ba",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-19T05:42:21.999Z",
-          "capturedBy": "Daniel Alkurdi",
-          "notes": "Fresh controlled Chrome capture for the approved bulk review of WA Government AI Assurance Framework; the official page is fingerprinted as the deterministic evidence boundary.",
-          "pageContentHash": "3ede3afd987e93a7a6b70eaffb12e322db8b533ff94d438a7322148e08c2a020",
-          "characterCount": 1224
+          "capturedAt": "2027-01-02T12:13:46.269Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+          "pageContentHash": "7a0708a7bb7517d336b3ada0da0dc8fcd8872eb5f99f1e77e2df925bd3cfea7f",
+          "characterCount": 22710
         },
         "reviewedDate": {
           "date": "2025-04-01",
           "precision": "month",
-          "reviewedAt": "2026-07-19T06:14:28.131Z",
+          "reviewedAt": "2027-01-02T12:22:21.850Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Verified against the official WA Government AI Assurance Framework document labelled Version 2.0, April 2025; month precision is retained."
+          "notes": "The form states \"Version: 2.0 | April 2025\"; month precision is retained. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2027-01-02T12:22:21.850Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi after browser review of the official source, source identity, record summary and primary date on 19 July 2026. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal c386 679a b20f 82d4). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     }
   },
   {
@@ -6515,15 +6551,15 @@
     "jurisdiction": "sa",
     "type": "policy",
     "status": "active",
-    "effectiveDate": "2025-10-10",
+    "effectiveDate": "2026-12-24",
     "agencies": [
       "Office for AI",
       "Department of Treasury and Finance",
       "South Australian Government agencies"
     ],
     "sourceUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
-    "content": "The South Australian Artificial Intelligence Ethics Policy is an across-government mandatory policy approved on 10 October 2025. It applies to all South Australian public sector agencies and requires agencies to align AI-enabled systems and services with the Australian AI Ethics Principles and the National Framework for the Assurance of Artificial Intelligence in Government.",
-    "aiSummary": "Mandatory South Australian across-government AI ethics policy effective from 10 October 2025.",
+    "content": "## What it requires\n- **Apply the principles.** Agencies must apply them across the life of an AI system, from design and purchase to monitoring and retirement, in a way that reflects their own risks and governance.\n- **Write them into agency policy.** Each agency's AI policy must include the title and short explanation of every principle.\n- **Cover contractors.** The principles also apply to AI that contractors or other third parties use on an agency's behalf. Managers are responsible for making sure contracts follow the policy.\n- **Assign responsibility.** The chief executive answers for adoption and governance, and a Responsible AI Officer leads the work. Each AI use has an owner who handles its risks, controls, monitoring and retirement.\n- **Support staff.** Agencies must help staff understand the principles and apply them in their work.\n- **Consider Aboriginal and Torres Strait Islander interests.** Agencies must consider the rights, interests and cultural authority of Aboriginal and Torres Strait Islander peoples. Where AI may affect these interests, they must manage risks of harm, bias and exclusion, and engage appropriately.\n## Limits\n- The principles add to existing laws and policies. They do not replace an agency's own obligations.",
+    "aiSummary": "South Australian agencies must put the state's own AI Ethics Principles into their AI policies and apply them whenever they design, buy or use AI. Version 2.0 updates and extends the 2025 policy, which pointed agencies to the national principles instead.",
     "tags": [
       "South Australia",
       "AI ethics",
@@ -6537,52 +6573,91 @@
       "responsible-ai"
     ],
     "createdAt": "2026-04-13T03:05:00Z",
-    "updatedAt": "2026-07-19T06:14:28.540Z",
+    "updatedAt": "2027-01-02T12:22:21.480Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
         "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
-        "title": "ARTIFICIAL INTELLIGENCE ETHICS POLICY 1",
-        "retrievedAt": "2026-07-19T05:52:53.533Z",
+        "title": "AI ETHICS POLICY 1",
+        "retrievedAt": "2027-01-02T12:11:34.661Z",
         "contentType": "text/html",
-        "contentHash": "03b6ff4249d686e98f4d09766eab493dabf4f02c88c596380119756f276e8a6f",
+        "contentHash": "9cea51a33b6dc5621c7697cdd2a66aadc5deccc7866154feab5edf75e7904a57",
         "linkedDocuments": [
           {
             "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
             "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
-            "retrievedAt": "2026-07-19T05:52:53.533Z",
+            "retrievedAt": "2027-01-02T12:11:34.661Z",
             "contentType": "application/pdf",
-            "contentHash": "e10cd831861a94258403d4b1d06ba0c82f5fa328b33e9789fa84e749b007f4fc"
+            "contentHash": "7451b0e0556fbf6b8527b25b3e9039b0b975aae54e3b665cade86a2b39c4dd80"
           }
         ],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-19T05:52:53.533Z",
-          "capturedBy": "Daniel Alkurdi",
-          "notes": "Fresh controlled Chrome capture for the approved bulk review of Artificial Intelligence Ethics Policy; the exact official PDF bytes and extracted text are fingerprinted.",
-          "pageContentHash": "5f932a0d8d2522e3796c591c87486594e378e11d5d34c1c5b8ccb6e15079bdac",
-          "characterCount": 4426
+          "capturedAt": "2027-01-02T12:11:34.661Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+          "pageContentHash": "c4f677397e2c58b686ef46b0a8379301e2f7264033b95264d5f38b071dca3e43",
+          "characterCount": 9729
         },
         "reviewedDate": {
-          "date": "2025-10-10",
+          "date": "2026-12-24",
           "precision": "day",
-          "reviewedAt": "2026-07-19T06:14:28.540Z",
+          "reviewedAt": "2027-01-02T12:22:21.480Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the approved date 2025-10-10 at day precision."
+          "notes": "The document control table gives version 2.0, approved date 24/12/2026 and original date of approval 10/10/2025. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2027-01-02T12:22:21.480Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi after browser review of the official source, source identity, record summary and primary date on 19 July 2026. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 8836 b9bb 32e3 3b27). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. Version 2.0, approved 24 December 2026, replaced the version this record described. The original approval date of 10 October 2025 is kept."
     },
     "dates": [
+      {
+        "type": "amended",
+        "date": "2026-12-24",
+        "precision": "day",
+        "primary": true,
+        "source": {
+          "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+          "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+          "title": "AI ETHICS POLICY 1",
+          "retrievedAt": "2027-01-02T12:11:34.661Z",
+          "contentType": "text/html",
+          "contentHash": "9cea51a33b6dc5621c7697cdd2a66aadc5deccc7866154feab5edf75e7904a57",
+          "linkedDocuments": [
+            {
+              "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+              "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+              "retrievedAt": "2027-01-02T12:11:34.661Z",
+              "contentType": "application/pdf",
+              "contentHash": "7451b0e0556fbf6b8527b25b3e9039b0b975aae54e3b665cade86a2b39c4dd80"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:11:34.661Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+            "pageContentHash": "c4f677397e2c58b686ef46b0a8379301e2f7264033b95264d5f38b071dca3e43",
+            "characterCount": 9729
+          },
+          "reviewedDate": {
+            "date": "2026-12-24",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:22:21.480Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The document control table gives version 2.0, approved date 24/12/2026 and original date of approval 10/10/2025. Rechecked 2 January 2027."
+          }
+        }
+      },
       {
         "type": "approved",
         "date": "2025-10-10",
         "precision": "day",
-        "primary": true,
         "source": {
           "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
           "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
@@ -6617,7 +6692,7 @@
         }
       }
     ],
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z"
+    "lastReviewedAt": "2027-01-02T12:22:21.480Z"
   },
   {
     "id": "sa-guideline-use-of-generative-ai-and-llm-tools",
@@ -6633,8 +6708,8 @@
       "South Australian Government agencies"
     ],
     "sourceUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
-    "content": "This South Australian across-government guideline was approved on 17 February 2026 as version 1.4 FINAL. It applies to all South Australian Government public sector agencies and provides practical guidance, risk controls, and safe-use expectations for generative AI and large language model tools, including privacy, confidentiality, security, and output validation requirements.",
-    "aiSummary": "Current South Australian government guideline for safe use of generative AI and LLM tools, approved on 17 February 2026.",
+    "content": "## What it expects\n- **Protect information.** Staff must not enter personal information, or official information unsuitable for the public, into consumer or open-source AI tools. They should treat anything they type there as public.\n- **Check every output.** Agencies should require a manual review and treat AI output as a first draft only. Staff stay responsible for their work.\n- **Assess the risk first.** Agencies should do their own risk assessment before they authorise a tool, and a privacy impact analysis for each business use.\n- **Prefer safer services.** Agencies should consider commercial or privately hosted tools over consumer ones. For OFFICIAL information, the guideline recommends considering providers certified under the Hosting Certification Framework, and Anthropic and OpenAI, after the agency's own checks.\n- **Keep out high-risk products.** Agencies should use policies, training and technical controls to keep government information out of products assessed as an unacceptable security risk, such as DeepSeek.\n- **Consult on bias.** Where use may affect Aboriginal and Torres Strait Islander peoples, agencies must consider the risk of negative bias and consult them.\n## Limits\n- The document lists compliance as optional. It was due for review in December 2026, and version 1.4 was still the published version when this record was checked.",
+    "aiSummary": "This guideline helps South Australian agencies and their staff use generative AI safely. Its firmest rule is for staff: do not put personal information, or official information that is not fit for the public, into consumer AI tools.",
     "tags": [
       "South Australia",
       "generative AI",
@@ -6647,45 +6722,46 @@
       "public-sector"
     ],
     "createdAt": "2026-04-13T03:05:00Z",
-    "updatedAt": "2026-07-19T06:14:28.314Z",
+    "updatedAt": "2027-01-02T12:22:21.663Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
         "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
         "title": "GUIDELINE FOR THE USE OF GENERATIVE ARTIFICIAL INTELLIGENCE AND LARGE LANGUAGE MODEL TOOLSUSE OF GENERATIVE AI",
-        "retrievedAt": "2026-07-19T05:52:30.629Z",
+        "retrievedAt": "2027-01-02T12:11:37.621Z",
         "contentType": "text/html",
-        "contentHash": "61d74ef98a688b9a67bd1eabfec6b40c29cdd8576ec8b04d04c32f998a1fcc6c",
+        "contentHash": "2df8cd53ba764f6cb364caf24e70795fa1a7e3eb4e578d78a877f39272ebca8b",
         "linkedDocuments": [
           {
             "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
             "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
-            "retrievedAt": "2026-07-19T05:52:30.629Z",
+            "retrievedAt": "2027-01-02T12:11:37.621Z",
             "contentType": "application/pdf",
             "contentHash": "7c0603dc6b88830243c57e02e3d80e14414a22e7f4f3a6a4a3faa0df3bab2379"
           }
         ],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-19T05:52:30.629Z",
-          "capturedBy": "Daniel Alkurdi",
-          "notes": "Fresh controlled Chrome capture for the approved bulk review of Guideline for the use of Generative Artificial Intelligence and Large Language Model Tools; the exact official PDF bytes and extracted text are fingerprinted.",
-          "pageContentHash": "da8b32f47d7d71729df63f4087ad35c0312186222e65770ba31a3966c4a53e5f",
-          "characterCount": 21317
+          "capturedAt": "2027-01-02T12:11:37.621Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+          "pageContentHash": "e8ae21e618f717e7f8be06f08cd7310076e1ef071711ec97fb495c1bcbb42003",
+          "characterCount": 21316
         },
         "reviewedDate": {
           "date": "2026-02-17",
           "precision": "day",
-          "reviewedAt": "2026-07-19T06:14:28.314Z",
+          "reviewedAt": "2027-01-02T12:22:21.663Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the approved date 2026-02-17 at day precision."
+          "notes": "The document control table gives version 1.4 FINAL, approved 17 February 2026. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2027-01-02T12:22:21.663Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi after browser review of the official source, source identity, record summary and primary date on 19 July 2026. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 643b 7d58 2aa8 7f58). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     },
     "dates": [
       {
@@ -6697,37 +6773,38 @@
           "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
           "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
           "title": "GUIDELINE FOR THE USE OF GENERATIVE ARTIFICIAL INTELLIGENCE AND LARGE LANGUAGE MODEL TOOLSUSE OF GENERATIVE AI",
-          "retrievedAt": "2026-07-19T05:52:30.629Z",
+          "retrievedAt": "2027-01-02T12:11:37.621Z",
           "contentType": "text/html",
-          "contentHash": "61d74ef98a688b9a67bd1eabfec6b40c29cdd8576ec8b04d04c32f998a1fcc6c",
+          "contentHash": "2df8cd53ba764f6cb364caf24e70795fa1a7e3eb4e578d78a877f39272ebca8b",
           "linkedDocuments": [
             {
               "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
               "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
-              "retrievedAt": "2026-07-19T05:52:30.629Z",
+              "retrievedAt": "2027-01-02T12:11:37.621Z",
               "contentType": "application/pdf",
               "contentHash": "7c0603dc6b88830243c57e02e3d80e14414a22e7f4f3a6a4a3faa0df3bab2379"
             }
           ],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-07-19T05:52:30.629Z",
-            "capturedBy": "Daniel Alkurdi",
-            "notes": "Fresh controlled Chrome capture for the approved bulk review of Guideline for the use of Generative Artificial Intelligence and Large Language Model Tools; the exact official PDF bytes and extracted text are fingerprinted.",
-            "pageContentHash": "da8b32f47d7d71729df63f4087ad35c0312186222e65770ba31a3966c4a53e5f",
-            "characterCount": 21317
+            "capturedAt": "2027-01-02T12:11:37.621Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+            "pageContentHash": "e8ae21e618f717e7f8be06f08cd7310076e1ef071711ec97fb495c1bcbb42003",
+            "characterCount": 21316
           },
           "reviewedDate": {
             "date": "2026-02-17",
             "precision": "day",
-            "reviewedAt": "2026-07-19T06:14:28.314Z",
+            "reviewedAt": "2027-01-02T12:22:21.663Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the approved date 2026-02-17 at day precision."
+            "notes": "The document control table gives version 1.4 FINAL, approved 17 February 2026. Rechecked 2 January 2027."
           }
         }
       }
     ],
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z"
+    "lastReviewedAt": "2027-01-02T12:22:21.663Z"
   },
   {
     "id": "sa-ai-for-better-government-discussion-paper",
@@ -7603,8 +7680,8 @@
       "Australian Prudential Regulation Authority"
     ],
     "sourceUrl": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
-    "content": "APRA published a 30 April 2026 letter to industry after targeted supervisory engagement with selected large banks, insurers and superannuation trustees in late 2025. APRA found AI adoption accelerating across regulated industries while governance, risk management, assurance and operational resilience practices were not keeping pace. The letter says APRA is engaging across the sector on increased cyber threats from high capability frontier AI models such as Anthropic Mythos, and expects entities to manage AI risk through board literacy, risk appetite, oversight and accountability, stronger information security controls, timely patching, vulnerability remediation, attention to third-party and concentration risks, and credible fallback processes for critical operations. APRA says it may take stronger supervisory action or enforcement where entities fail to identify, manage or control AI risks proportionate to their size, scale and complexity.",
-    "aiSummary": "APRA guidance requiring regulated financial entities to lift AI governance, assurance, cyber resilience and operational-risk controls in response to fast-moving AI risks including Anthropic Mythos.",
+    "content": "## What it expects\n- **Informed boards.** Directors should understand AI well enough to set direction and challenge management. They should oversee an AI strategy that fits the entity's risk appetite, with clear triggers for acting when something goes wrong.\n- **Clear ownership.** Entities are expected to assign responsibility across the life of an AI system, keep an inventory of AI tools and uses, train staff, and involve people in high-risk decisions.\n- **Stronger security.** This includes tight control of privileged access, timely patching, penetration testing, security testing of AI-generated code, and controls over AI agents.\n- **Working fallbacks.** Where AI supports critical operations, the entity needs a credible way to keep going without it.\n- **Supplier control.** Entities are expected to map the full AI supply chain, get enough transparency and audit rights from suppliers, and plan for the failure or replacement of critical AI providers.\n- **Ongoing checks.** Systems should be assessed before deployment and throughout their life. Risk and internal audit teams need the skills and tools to test AI independently.\n## If you don't comply\n- APRA says it will take stronger supervisory action, and pursue enforcement where appropriate, if an entity does not manage AI risks in proportion to its size, scale and complexity.",
+    "aiSummary": "APRA looked at how large banks, insurers and superannuation trustees use AI and found that their controls are not keeping up. The letter tells every APRA-regulated entity what its board and executives are expected to do about it, under the existing prudential framework.",
     "tags": [
       "APRA",
       "financial system",
@@ -7621,38 +7698,41 @@
       "frontier-ai"
     ],
     "createdAt": "2026-05-01T00:00:00Z",
-    "updatedAt": "2026-07-19T06:14:29.900Z",
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z",
+    "updatedAt": "2027-01-02T12:22:21.067Z",
+    "lastReviewedAt": "2027-01-02T12:22:21.067Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
         "finalUrl": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
-        "title": "APRA Letter to Industry on Artificial Intelligence (AI)",
-        "retrievedAt": "2026-07-19T05:47:19.279Z",
+        "title": "APRA Letter to Industry on Artificial Intelligence (AI) | APRA",
+        "retrievedAt": "2027-01-02T12:13:02.488Z",
         "contentType": "text/html",
-        "contentHash": "fe4c092159fc11bdcca4651ab67c3a1ae634c58c99c8c3c2f58c9013a88b309d",
+        "contentHash": "8aa918c0026d3894a2ef77b90393ba168f5846eba522c1b54b3721264dca9fc1",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-19T05:47:19.279Z",
-          "capturedBy": "Daniel Alkurdi",
-          "notes": "Fresh controlled Chrome capture for the approved bulk review of APRA Letter to Industry on Artificial Intelligence (AI); the official page is fingerprinted as the deterministic evidence boundary.",
-          "pageContentHash": "40f4242660aec8f655a85b3a37904a2c578b75e09d932c07a6e9380bd9cf3c46",
+          "capturedAt": "2027-01-02T12:13:02.488Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+          "pageContentHash": "69b9fc5587aa3c2955d6049e44556412dca790923b5323bbf7e6e473b986a1a2",
           "characterCount": 14119
         },
+        "publishedAt": "2026-04-30",
+        "publishedAtPrecision": "day",
         "reviewedDate": {
           "date": "2026-04-30",
           "precision": "day",
-          "reviewedAt": "2026-07-19T06:14:29.900Z",
+          "reviewedAt": "2027-01-02T12:22:21.067Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the issued date 2026-04-30 at day precision."
+          "notes": "The page states \"Published 30 April 2026\". Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2027-01-02T12:22:21.067Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi after browser review of the official source, source identity, record summary and primary date on 19 July 2026. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161).",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 600c 7928 8042 b80e). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "lastSourceAuditAt": "2026-07-16T10:00:15.442Z"
     },
     "dates": [
@@ -7664,25 +7744,28 @@
         "source": {
           "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
           "finalUrl": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
-          "title": "APRA Letter to Industry on Artificial Intelligence (AI)",
-          "retrievedAt": "2026-07-19T05:47:19.279Z",
+          "title": "APRA Letter to Industry on Artificial Intelligence (AI) | APRA",
+          "retrievedAt": "2027-01-02T12:13:02.488Z",
           "contentType": "text/html",
-          "contentHash": "fe4c092159fc11bdcca4651ab67c3a1ae634c58c99c8c3c2f58c9013a88b309d",
+          "contentHash": "8aa918c0026d3894a2ef77b90393ba168f5846eba522c1b54b3721264dca9fc1",
           "linkedDocuments": [],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-07-19T05:47:19.279Z",
-            "capturedBy": "Daniel Alkurdi",
-            "notes": "Fresh controlled Chrome capture for the approved bulk review of APRA Letter to Industry on Artificial Intelligence (AI); the official page is fingerprinted as the deterministic evidence boundary.",
-            "pageContentHash": "40f4242660aec8f655a85b3a37904a2c578b75e09d932c07a6e9380bd9cf3c46",
+            "capturedAt": "2027-01-02T12:13:02.488Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+            "pageContentHash": "69b9fc5587aa3c2955d6049e44556412dca790923b5323bbf7e6e473b986a1a2",
             "characterCount": 14119
           },
+          "publishedAt": "2026-04-30",
+          "publishedAtPrecision": "day",
           "reviewedDate": {
             "date": "2026-04-30",
             "precision": "day",
-            "reviewedAt": "2026-07-19T06:14:29.900Z",
+            "reviewedAt": "2027-01-02T12:22:21.067Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the issued date 2026-04-30 at day precision."
+            "notes": "The page states \"Published 30 April 2026\". Rechecked 2 January 2027."
           }
         }
       }
@@ -8675,8 +8758,8 @@
       "Courts Administration Authority of South Australia"
     ],
     "sourceUrl": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
-    "content": "Following a May 2025 consultation launched by the Chief Justice, the judges of the Supreme Court of South Australia approved guidelines for the use of generative AI in litigation, applying to any step taken in civil or criminal proceedings from 1 January 2026 in the Supreme, District, Magistrates, Youth and Environment, Resources and Development Courts. The guidelines give examples of ethical and responsible use and improper use, and were announced on 19 January 2026.",
-    "aiSummary": "SA courts’ generative AI guidelines, effective 1 January 2026 across the state’s courts.",
+    "content": "## What it expects\n- **Check the output.** Lawyers and litigants must take reasonable steps to be satisfied that AI output is reliable and accurate before giving it to the court or an opponent. [paras 26, 29]\n- **Protect restricted material.** Court-obtained documents, suppressed details and privileged material should not be uploaded unless the person is satisfied the system is closed. Uploading them may be contempt of court. [paras 31, 34]\n- **Be ready to explain.** A filed document need not say that AI was used, but the person should be able to tell a judicial officer if asked. [para 43]\n- **Keep evidence authentic.** With the witness's consent, a lawyer may use AI to draft a statement from an accurate interview transcript, but the evidence must not be materially altered. Self-represented litigants may use AI to edit their own statement, but rarely if ever to draft it. [paras 53, 55, 57, 58]\n- **Do not alter images.** Undisclosed use of AI to change photos, video or documents before they reach the court or another party is inappropriate. [paras 60, 61]\n- **Limit expert use.** An expert should not use AI unless the report makes the use reasonably apparent and its reliability can be shown. An opinion based on AI is likely to be inadmissible. [paras 66, 68]\n## If you don't comply\n- The court can use its broad powers if AI is used inappropriately. Lawyers may face other consequences if they breach their duties. [paras 72, 73]\n## Limits\n- In January 2026 the court said its rules would shortly give the guidelines force.",
+    "aiSummary": "Lawyers and litigants in South Australian courts may use generative AI and are encouraged to consider it, but they stay responsible for everything they file. The guidelines explain where its use is risky or inappropriate, with worked examples.",
     "tags": [
       "courts",
       "generative AI",
@@ -8689,38 +8772,47 @@
       "legal-practice"
     ],
     "createdAt": "2026-07-10T00:00:00.000Z",
-    "updatedAt": "2026-07-19T06:14:28.896Z",
-    "lastReviewedAt": "2026-10-16T00:00:00.000Z",
+    "updatedAt": "2027-01-02T12:22:22.211Z",
+    "lastReviewedAt": "2027-01-02T12:22:22.211Z",
     "verification": {
       "status": "verified",
       "source": {
         "url": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
         "finalUrl": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
-        "title": "Supreme Court issues guidelines for the use of Generative AI",
-        "retrievedAt": "2026-07-19T05:42:55.837Z",
+        "title": "Supreme Court issues guidelines for the use of Generative AI - CAA",
+        "retrievedAt": "2027-01-02T12:13:05.194Z",
         "contentType": "text/html",
-        "contentHash": "6438901d0c9513b7cbd94ac3d25e65ef50bbea472cd85ce40124fff38225a81b",
-        "linkedDocuments": [],
+        "contentHash": "6f51683a5a97de3bf029d28b66d80e1009041a4dad42d1df126a872f2961e119",
+        "linkedDocuments": [
+          {
+            "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
+            "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
+            "retrievedAt": "2027-01-02T12:13:05.194Z",
+            "contentType": "application/pdf",
+            "contentHash": "3bae44872330ebb1ae8d19bb901c00b748188e98bf3a8636e9914e8ae7ab4204"
+          }
+        ],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-19T05:42:55.837Z",
-          "capturedBy": "Daniel Alkurdi",
-          "notes": "Fresh controlled Chrome capture for the approved bulk review of Guidelines for the use of Generative AI in South Australian courts; the official page is fingerprinted as the deterministic evidence boundary.",
-          "pageContentHash": "052a6cf284f8e19e6f8823ef0404cb5a607e185b0f1e45c2b52314343738e7c9",
-          "characterCount": 1544
+          "capturedAt": "2027-01-02T12:13:05.194Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The guidelines PDF is the copy listed on the court's download page for the same package.",
+          "pageContentHash": "d60535a1c8a9d9b45b7ed89d390005a45e680a4c71958793f2bc4528e5bc8f79",
+          "characterCount": 2869
         },
         "reviewedDate": {
           "date": "2026-01-01",
           "precision": "day",
-          "reviewedAt": "2026-07-19T06:14:28.896Z",
+          "reviewedAt": "2027-01-02T12:22:22.211Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the effective date 2026-01-01 at day precision."
+          "notes": "Paragraph 1 of the guidelines applies them on and from 1 January 2026, and the media release gives the same date. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
-      "checkedBy": "Policai Developer source re-read (issue 161)",
+      "checkedAt": "2027-01-02T12:22:22.211Z",
+      "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi after browser review of the official source, source identity, record summary and primary date on 19 July 2026. Re-read against the live source on 2026-10-16; title, content, dates and status still match (issue 161).",
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 2f10 d957 2668 f0b7). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "lastSourceAuditAt": "2026-07-16T10:00:36.173Z"
     },
     "dates": [
@@ -8732,25 +8824,34 @@
         "source": {
           "url": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
           "finalUrl": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
-          "title": "Supreme Court issues guidelines for the use of Generative AI",
-          "retrievedAt": "2026-07-19T05:42:55.837Z",
+          "title": "Supreme Court issues guidelines for the use of Generative AI - CAA",
+          "retrievedAt": "2027-01-02T12:13:05.194Z",
           "contentType": "text/html",
-          "contentHash": "6438901d0c9513b7cbd94ac3d25e65ef50bbea472cd85ce40124fff38225a81b",
-          "linkedDocuments": [],
+          "contentHash": "6f51683a5a97de3bf029d28b66d80e1009041a4dad42d1df126a872f2961e119",
+          "linkedDocuments": [
+            {
+              "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
+              "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
+              "retrievedAt": "2027-01-02T12:13:05.194Z",
+              "contentType": "application/pdf",
+              "contentHash": "3bae44872330ebb1ae8d19bb901c00b748188e98bf3a8636e9914e8ae7ab4204"
+            }
+          ],
           "browserCapture": {
             "method": "browser",
-            "capturedAt": "2026-07-19T05:42:55.837Z",
-            "capturedBy": "Daniel Alkurdi",
-            "notes": "Fresh controlled Chrome capture for the approved bulk review of Guidelines for the use of Generative AI in South Australian courts; the official page is fingerprinted as the deterministic evidence boundary.",
-            "pageContentHash": "052a6cf284f8e19e6f8823ef0404cb5a607e185b0f1e45c2b52314343738e7c9",
-            "characterCount": 1544
+            "capturedAt": "2027-01-02T12:13:05.194Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The guidelines PDF is the copy listed on the court's download page for the same package.",
+            "pageContentHash": "d60535a1c8a9d9b45b7ed89d390005a45e680a4c71958793f2bc4528e5bc8f79",
+            "characterCount": 2869
           },
           "reviewedDate": {
             "date": "2026-01-01",
             "precision": "day",
-            "reviewedAt": "2026-07-19T06:14:28.896Z",
+            "reviewedAt": "2027-01-02T12:22:22.211Z",
             "reviewedBy": "Daniel Alkurdi",
-            "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the effective date 2026-01-01 at day precision."
+            "notes": "Paragraph 1 of the guidelines applies them on and from 1 January 2026, and the media release gives the same date. Rechecked 2 January 2027."
           }
         }
       }

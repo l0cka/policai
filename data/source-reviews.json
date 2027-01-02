@@ -6,7 +6,7 @@
     "entryKind": "policy",
     "targetPolicyId": "sa-courts-genai-guidelines",
     "targetPolicyBaseRevisionHash": "0d04971a3c6448e0ac0d01376847d47d3d947c4757a45185f6952a0bc6da9b8f",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T12:17:29.991Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -50,6 +50,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The guidelines PDF is the copy listed on the court's download page for the same package.",
         "pageContentHash": "d60535a1c8a9d9b45b7ed89d390005a45e680a4c71958793f2bc4528e5bc8f79",
         "characterCount": 2869
+      },
+      "reviewedDate": {
+        "date": "2026-01-01",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:22:22.211Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "Paragraph 1 of the guidelines applies them on and from 1 January 2026, and the media release gives the same date. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -78,7 +85,7 @@
         "legal-practice"
       ],
       "createdAt": "2026-07-10T00:00:00.000Z",
-      "updatedAt": "2027-01-02T12:17:29.623Z",
+      "updatedAt": "2027-01-02T12:22:22.211Z",
       "dates": [
         {
           "type": "effective",
@@ -88,31 +95,82 @@
           "source": {
             "url": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
             "finalUrl": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
-            "title": "Supreme Court issues guidelines for the use of Generative AI",
-            "retrievedAt": "2026-07-19T05:42:55.837Z",
+            "title": "Supreme Court issues guidelines for the use of Generative AI - CAA",
+            "retrievedAt": "2027-01-02T12:13:05.194Z",
             "contentType": "text/html",
-            "contentHash": "6438901d0c9513b7cbd94ac3d25e65ef50bbea472cd85ce40124fff38225a81b",
-            "linkedDocuments": [],
+            "contentHash": "6f51683a5a97de3bf029d28b66d80e1009041a4dad42d1df126a872f2961e119",
+            "linkedDocuments": [
+              {
+                "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
+                "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
+                "retrievedAt": "2027-01-02T12:13:05.194Z",
+                "contentType": "application/pdf",
+                "contentHash": "3bae44872330ebb1ae8d19bb901c00b748188e98bf3a8636e9914e8ae7ab4204"
+              }
+            ],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-07-19T05:42:55.837Z",
-              "capturedBy": "Daniel Alkurdi",
-              "notes": "Fresh controlled Chrome capture for the approved bulk review of Guidelines for the use of Generative AI in South Australian courts; the official page is fingerprinted as the deterministic evidence boundary.",
-              "pageContentHash": "052a6cf284f8e19e6f8823ef0404cb5a607e185b0f1e45c2b52314343738e7c9",
-              "characterCount": 1544
+              "capturedAt": "2027-01-02T12:13:05.194Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The guidelines PDF is the copy listed on the court's download page for the same package.",
+              "pageContentHash": "d60535a1c8a9d9b45b7ed89d390005a45e680a4c71958793f2bc4528e5bc8f79",
+              "characterCount": 2869
             },
             "reviewedDate": {
               "date": "2026-01-01",
               "precision": "day",
-              "reviewedAt": "2026-07-19T06:14:28.896Z",
+              "reviewedAt": "2027-01-02T12:22:22.211Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the effective date 2026-01-01 at day precision."
+              "notes": "Paragraph 1 of the guidelines applies them on and from 1 January 2026, and the media release gives the same date. Rechecked 2 January 2027."
             }
           }
         }
-      ]
+      ],
+      "lastReviewedAt": "2027-01-02T12:22:22.211Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
+          "finalUrl": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
+          "title": "Supreme Court issues guidelines for the use of Generative AI - CAA",
+          "retrievedAt": "2027-01-02T12:13:05.194Z",
+          "contentType": "text/html",
+          "contentHash": "6f51683a5a97de3bf029d28b66d80e1009041a4dad42d1df126a872f2961e119",
+          "linkedDocuments": [
+            {
+              "url": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
+              "finalUrl": "https://www.courts.sa.gov.au/wp-content/uploads/download-manager-files/Generative%20AI%20Guidelines.pdf",
+              "retrievedAt": "2027-01-02T12:13:05.194Z",
+              "contentType": "application/pdf",
+              "contentHash": "3bae44872330ebb1ae8d19bb901c00b748188e98bf3a8636e9914e8ae7ab4204"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:13:05.194Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. The guidelines PDF is the copy listed on the court's download page for the same package.",
+            "pageContentHash": "d60535a1c8a9d9b45b7ed89d390005a45e680a4c71958793f2bc4528e5bc8f79",
+            "characterCount": 2869
+          },
+          "reviewedDate": {
+            "date": "2026-01-01",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:22:22.211Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "Paragraph 1 of the guidelines applies them on and from 1 January 2026, and the media release gives the same date. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:22:22.211Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 2f10 d957 2668 f0b7). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+        "lastSourceAuditAt": "2026-07-16T10:00:36.173Z"
+      }
     },
-    "updatedAt": "2027-01-02T12:17:30.042Z",
+    "updatedAt": "2027-01-02T12:22:22.398Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -122,7 +180,61 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T12:17:30.042Z"
-    }
+    },
+    "targetPolicyRevisionHash": "0d04971a3c6448e0ac0d01376847d47d3d947c4757a45185f6952a0bc6da9b8f",
+    "reviewedAt": "2027-01-02T12:22:22.211Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 2f10 d957 2668 f0b7). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:21:51.328Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-2:03630684e192e5b1d9fc7297b9cb255e03d69774729a9dec90cf5b7acddf76f4",
+        "receivedAt": "2027-01-02T12:21:51.328Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoickpWTUdROXo3UElhZ1RGRnZQcy1yRFQtM0w0cUNoQkFaZTd0cXoycnBPayIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIG4trdo3fQy4PbSXNvcNYdA4WP6RB-O0VaftxB3sVvPaAiEA1wXZ7pcQtvwsKqxOU2LWocjk7TPJNDzJEtwsaejqMGA",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-2",
+        "entries": [
+          {
+            "id": "source-review-1d54610e-5ed7-411d-babb-e1d5d81ae0ab",
+            "proposalHash": "600c79288042b80eee4ce13946927ed75e654e185e7144c295518e333349cc16"
+          },
+          {
+            "id": "source-review-ad367343-a0db-4af7-97e2-ac3b7da0a2c5",
+            "proposalHash": "fb6ef95d2e589a70c56021a425fed2f4241835e9801bf1f92eee8f7e0b91e576"
+          },
+          {
+            "id": "source-review-173f4ac5-ffee-41d2-8025-753a579dbaa1",
+            "proposalHash": "8836b9bb32e33b2701b3e5d7a0669fde300b788c8e81fbff48406650b0b8cc5b"
+          },
+          {
+            "id": "source-review-f80a47be-43c9-4f4a-bb81-2f8316305da8",
+            "proposalHash": "643b7d582aa87f581a5781e5d41cc0ed12f59ef9d75f74d00ac34f6ccd685227"
+          },
+          {
+            "id": "source-review-1471de82-bbde-47ae-9e7e-e90e9e9267a2",
+            "proposalHash": "c386679ab20f82d4d6676c05c16bff491c8f49b4ae2728dc8a3c23d7a4329aff"
+          },
+          {
+            "id": "source-review-b71e10ab-278d-4e79-b991-fc9283f00345",
+            "proposalHash": "ad766c28188b9cad9d5f54cb291c48031062716872c80fffde7c969db253ac93"
+          },
+          {
+            "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
+            "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:22:22.384Z"
   },
   {
     "id": "source-review-b71e10ab-278d-4e79-b991-fc9283f00345",
@@ -131,7 +243,7 @@
     "entryKind": "policy",
     "targetPolicyId": "asic-apra-resilience-at-frontier-ai-speed-2026",
     "targetPolicyBaseRevisionHash": "7a61354f63fcaf510e4f2725bafec31b6177f0b46f59a025c2da70f22e0107a4",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T12:17:29.479Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -180,6 +292,13 @@
         "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
         "pageContentHash": "146a31126951dda374a5b7b3a7483429813d5dbaaf339f75c4eade9b17a78bf5",
         "characterCount": 13954
+      },
+      "reviewedDate": {
+        "date": "2026-08-01",
+        "precision": "month",
+        "reviewedAt": "2027-01-02T12:22:22.024Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The paper states \"August 2026\" and gives no day. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -199,18 +318,34 @@
           "source": {
             "url": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
             "finalUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
-            "retrievedAt": "2026-09-09T23:40:21.560Z",
-            "contentType": "application/pdf",
-            "contentHash": "9b8658e9da9dbd16cf52e92b1f8765ec1783a2f3046f812e11032594b25b4bd7",
-            "etag": "\"0921f24389ac15ba1914d37c1f53b7fb\"",
-            "lastModified": "Wed, 26 Aug 2026 22:49:54 GMT",
             "title": "Resilience at Frontier AI Speed - Insights from the APRA-ASIC Industry Roundtables",
+            "retrievedAt": "2027-01-02T12:11:35.533Z",
+            "contentType": "text/html",
+            "contentHash": "2663a8769b3fa7143e331eaf983ca7b7360fe9b64875714422ac98be782c334b",
+            "linkedDocuments": [
+              {
+                "url": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+                "finalUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+                "retrievedAt": "2027-01-02T12:11:35.533Z",
+                "contentType": "application/pdf",
+                "contentHash": "9b8658e9da9dbd16cf52e92b1f8765ec1783a2f3046f812e11032594b25b4bd7"
+              }
+            ],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2027-01-02T12:11:35.533Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+              "pageContentHash": "146a31126951dda374a5b7b3a7483429813d5dbaaf339f75c4eade9b17a78bf5",
+              "characterCount": 13954
+            },
             "reviewedDate": {
               "date": "2026-08-01",
               "precision": "month",
-              "reviewedAt": "2026-09-09T23:40:21.561Z",
+              "reviewedAt": "2027-01-02T12:22:22.024Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "The official joint APRA–ASIC information paper states August 2026 and does not identify a day-level publication date."
+              "notes": "The paper states \"August 2026\" and gives no day. Rechecked 2 January 2027."
             }
           }
         }
@@ -240,9 +375,51 @@
         "procurement-supply"
       ],
       "createdAt": "2026-09-09T23:26:21.926Z",
-      "updatedAt": "2027-01-02T12:17:29.141Z"
+      "updatedAt": "2027-01-02T12:22:22.024Z",
+      "lastReviewedAt": "2027-01-02T12:22:22.024Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+          "finalUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+          "title": "Resilience at Frontier AI Speed - Insights from the APRA-ASIC Industry Roundtables",
+          "retrievedAt": "2027-01-02T12:11:35.533Z",
+          "contentType": "text/html",
+          "contentHash": "2663a8769b3fa7143e331eaf983ca7b7360fe9b64875714422ac98be782c334b",
+          "linkedDocuments": [
+            {
+              "url": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+              "finalUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+              "retrievedAt": "2027-01-02T12:11:35.533Z",
+              "contentType": "application/pdf",
+              "contentHash": "9b8658e9da9dbd16cf52e92b1f8765ec1783a2f3046f812e11032594b25b4bd7"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:11:35.533Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+            "pageContentHash": "146a31126951dda374a5b7b3a7483429813d5dbaaf339f75c4eade9b17a78bf5",
+            "characterCount": 13954
+          },
+          "reviewedDate": {
+            "date": "2026-08-01",
+            "precision": "month",
+            "reviewedAt": "2027-01-02T12:22:22.024Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The paper states \"August 2026\" and gives no day. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:22:22.024Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal ad76 6c28 188b 9cad). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+        "lastSourceAuditAt": "2026-11-01T09:48:59.823Z"
+      }
     },
-    "updatedAt": "2027-01-02T12:17:29.529Z",
+    "updatedAt": "2027-01-02T12:22:22.132Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -252,7 +429,61 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T12:17:29.529Z"
-    }
+    },
+    "targetPolicyRevisionHash": "7a61354f63fcaf510e4f2725bafec31b6177f0b46f59a025c2da70f22e0107a4",
+    "reviewedAt": "2027-01-02T12:22:22.024Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal ad76 6c28 188b 9cad). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "ad766c28188b9cad9d5f54cb291c48031062716872c80fffde7c969db253ac93",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:21:51.328Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-2:03630684e192e5b1d9fc7297b9cb255e03d69774729a9dec90cf5b7acddf76f4",
+        "receivedAt": "2027-01-02T12:21:51.328Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoickpWTUdROXo3UElhZ1RGRnZQcy1yRFQtM0w0cUNoQkFaZTd0cXoycnBPayIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIG4trdo3fQy4PbSXNvcNYdA4WP6RB-O0VaftxB3sVvPaAiEA1wXZ7pcQtvwsKqxOU2LWocjk7TPJNDzJEtwsaejqMGA",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-2",
+        "entries": [
+          {
+            "id": "source-review-1d54610e-5ed7-411d-babb-e1d5d81ae0ab",
+            "proposalHash": "600c79288042b80eee4ce13946927ed75e654e185e7144c295518e333349cc16"
+          },
+          {
+            "id": "source-review-ad367343-a0db-4af7-97e2-ac3b7da0a2c5",
+            "proposalHash": "fb6ef95d2e589a70c56021a425fed2f4241835e9801bf1f92eee8f7e0b91e576"
+          },
+          {
+            "id": "source-review-173f4ac5-ffee-41d2-8025-753a579dbaa1",
+            "proposalHash": "8836b9bb32e33b2701b3e5d7a0669fde300b788c8e81fbff48406650b0b8cc5b"
+          },
+          {
+            "id": "source-review-f80a47be-43c9-4f4a-bb81-2f8316305da8",
+            "proposalHash": "643b7d582aa87f581a5781e5d41cc0ed12f59ef9d75f74d00ac34f6ccd685227"
+          },
+          {
+            "id": "source-review-1471de82-bbde-47ae-9e7e-e90e9e9267a2",
+            "proposalHash": "c386679ab20f82d4d6676c05c16bff491c8f49b4ae2728dc8a3c23d7a4329aff"
+          },
+          {
+            "id": "source-review-b71e10ab-278d-4e79-b991-fc9283f00345",
+            "proposalHash": "ad766c28188b9cad9d5f54cb291c48031062716872c80fffde7c969db253ac93"
+          },
+          {
+            "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
+            "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:22:22.119Z"
   },
   {
     "id": "source-review-1471de82-bbde-47ae-9e7e-e90e9e9267a2",
@@ -261,7 +492,7 @@
     "entryKind": "policy",
     "targetPolicyId": "wa-ai-assurance-self-assessment",
     "targetPolicyBaseRevisionHash": "659a0a77137a57aa425c4ef3b0ee7ec574f95e0b2488a45b596534d8f4774731",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T12:17:29.010Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -297,6 +528,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
         "pageContentHash": "7a0708a7bb7517d336b3ada0da0dc8fcd8872eb5f99f1e77e2df925bd3cfea7f",
         "characterCount": 22710
+      },
+      "reviewedDate": {
+        "date": "2025-04-01",
+        "precision": "month",
+        "reviewedAt": "2027-01-02T12:22:21.850Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The form states \"Version: 2.0 | April 2025\"; month precision is retained. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -323,7 +561,7 @@
         "public-sector"
       ],
       "createdAt": "2026-07-19T04:20:18.566Z",
-      "updatedAt": "2027-01-02T12:17:28.985Z",
+      "updatedAt": "2027-01-02T12:22:21.850Z",
       "dates": [
         {
           "type": "amended",
@@ -334,31 +572,65 @@
             "url": "https://forms.digital.wa.gov.au/250231755970861",
             "finalUrl": "https://forms.digital.wa.gov.au/250231755970861",
             "title": "WA Government AI Assurance Framework",
-            "retrievedAt": "2026-07-19T05:42:21.999Z",
+            "retrievedAt": "2027-01-02T12:13:46.269Z",
             "contentType": "text/html",
-            "contentHash": "a77f0c2955e1013e60f8df324705784ac9e92d9a166431999001ae599d565bd0",
+            "contentHash": "d6a82f56959adebbb19ee2ccb72b4dcce1478e8eba4d7c272fb8f36b14adb0ba",
             "linkedDocuments": [],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-07-19T05:42:21.999Z",
-              "capturedBy": "Daniel Alkurdi",
-              "notes": "Fresh controlled Chrome capture for the approved bulk review of WA Government AI Assurance Framework; the official page is fingerprinted as the deterministic evidence boundary.",
-              "pageContentHash": "3ede3afd987e93a7a6b70eaffb12e322db8b533ff94d438a7322148e08c2a020",
-              "characterCount": 1224
+              "capturedAt": "2027-01-02T12:13:46.269Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+              "pageContentHash": "7a0708a7bb7517d336b3ada0da0dc8fcd8872eb5f99f1e77e2df925bd3cfea7f",
+              "characterCount": 22710
             },
             "reviewedDate": {
               "date": "2025-04-01",
               "precision": "month",
-              "reviewedAt": "2026-07-19T06:14:28.131Z",
+              "reviewedAt": "2027-01-02T12:22:21.850Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "Verified against the official WA Government AI Assurance Framework document labelled Version 2.0, April 2025; month precision is retained."
+              "notes": "The form states \"Version: 2.0 | April 2025\"; month precision is retained. Rechecked 2 January 2027."
             }
           }
         }
       ],
-      "effectiveDate": "2025-04-01"
+      "effectiveDate": "2025-04-01",
+      "lastReviewedAt": "2027-01-02T12:22:21.850Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://forms.digital.wa.gov.au/250231755970861",
+          "finalUrl": "https://forms.digital.wa.gov.au/250231755970861",
+          "title": "WA Government AI Assurance Framework",
+          "retrievedAt": "2027-01-02T12:13:46.269Z",
+          "contentType": "text/html",
+          "contentHash": "d6a82f56959adebbb19ee2ccb72b4dcce1478e8eba4d7c272fb8f36b14adb0ba",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:13:46.269Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+            "pageContentHash": "7a0708a7bb7517d336b3ada0da0dc8fcd8872eb5f99f1e77e2df925bd3cfea7f",
+            "characterCount": 22710
+          },
+          "reviewedDate": {
+            "date": "2025-04-01",
+            "precision": "month",
+            "reviewedAt": "2027-01-02T12:22:21.850Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The form states \"Version: 2.0 | April 2025\"; month precision is retained. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:22:21.850Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal c386 679a b20f 82d4). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
+      }
     },
-    "updatedAt": "2027-01-02T12:17:29.058Z",
+    "updatedAt": "2027-01-02T12:22:21.947Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -368,7 +640,61 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T12:17:29.058Z"
-    }
+    },
+    "targetPolicyRevisionHash": "659a0a77137a57aa425c4ef3b0ee7ec574f95e0b2488a45b596534d8f4774731",
+    "reviewedAt": "2027-01-02T12:22:21.850Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal c386 679a b20f 82d4). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "c386679ab20f82d4d6676c05c16bff491c8f49b4ae2728dc8a3c23d7a4329aff",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:21:51.328Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-2:03630684e192e5b1d9fc7297b9cb255e03d69774729a9dec90cf5b7acddf76f4",
+        "receivedAt": "2027-01-02T12:21:51.328Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoickpWTUdROXo3UElhZ1RGRnZQcy1yRFQtM0w0cUNoQkFaZTd0cXoycnBPayIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIG4trdo3fQy4PbSXNvcNYdA4WP6RB-O0VaftxB3sVvPaAiEA1wXZ7pcQtvwsKqxOU2LWocjk7TPJNDzJEtwsaejqMGA",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-2",
+        "entries": [
+          {
+            "id": "source-review-1d54610e-5ed7-411d-babb-e1d5d81ae0ab",
+            "proposalHash": "600c79288042b80eee4ce13946927ed75e654e185e7144c295518e333349cc16"
+          },
+          {
+            "id": "source-review-ad367343-a0db-4af7-97e2-ac3b7da0a2c5",
+            "proposalHash": "fb6ef95d2e589a70c56021a425fed2f4241835e9801bf1f92eee8f7e0b91e576"
+          },
+          {
+            "id": "source-review-173f4ac5-ffee-41d2-8025-753a579dbaa1",
+            "proposalHash": "8836b9bb32e33b2701b3e5d7a0669fde300b788c8e81fbff48406650b0b8cc5b"
+          },
+          {
+            "id": "source-review-f80a47be-43c9-4f4a-bb81-2f8316305da8",
+            "proposalHash": "643b7d582aa87f581a5781e5d41cc0ed12f59ef9d75f74d00ac34f6ccd685227"
+          },
+          {
+            "id": "source-review-1471de82-bbde-47ae-9e7e-e90e9e9267a2",
+            "proposalHash": "c386679ab20f82d4d6676c05c16bff491c8f49b4ae2728dc8a3c23d7a4329aff"
+          },
+          {
+            "id": "source-review-b71e10ab-278d-4e79-b991-fc9283f00345",
+            "proposalHash": "ad766c28188b9cad9d5f54cb291c48031062716872c80fffde7c969db253ac93"
+          },
+          {
+            "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
+            "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:22:21.935Z"
   },
   {
     "id": "source-review-f80a47be-43c9-4f4a-bb81-2f8316305da8",
@@ -377,7 +703,7 @@
     "entryKind": "policy",
     "targetPolicyId": "sa-guideline-use-of-generative-ai-and-llm-tools",
     "targetPolicyBaseRevisionHash": "53469e7b47a332d4b1c62c73f8fed066ea8d2c34a51c722f1c842d557beb7468",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T12:17:28.857Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -424,6 +750,13 @@
         "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
         "pageContentHash": "e8ae21e618f717e7f8be06f08cd7310076e1ef071711ec97fb495c1bcbb42003",
         "characterCount": 21316
+      },
+      "reviewedDate": {
+        "date": "2026-02-17",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:22:21.663Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The document control table gives version 1.4 FINAL, approved 17 February 2026. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -454,7 +787,7 @@
         "public-sector"
       ],
       "createdAt": "2026-04-13T03:05:00Z",
-      "updatedAt": "2027-01-02T12:17:28.524Z",
+      "updatedAt": "2027-01-02T12:22:21.663Z",
       "dates": [
         {
           "type": "approved",
@@ -465,38 +798,80 @@
             "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
             "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
             "title": "GUIDELINE FOR THE USE OF GENERATIVE ARTIFICIAL INTELLIGENCE AND LARGE LANGUAGE MODEL TOOLSUSE OF GENERATIVE AI",
-            "retrievedAt": "2026-07-19T05:52:30.629Z",
+            "retrievedAt": "2027-01-02T12:11:37.621Z",
             "contentType": "text/html",
-            "contentHash": "61d74ef98a688b9a67bd1eabfec6b40c29cdd8576ec8b04d04c32f998a1fcc6c",
+            "contentHash": "2df8cd53ba764f6cb364caf24e70795fa1a7e3eb4e578d78a877f39272ebca8b",
             "linkedDocuments": [
               {
                 "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
                 "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
-                "retrievedAt": "2026-07-19T05:52:30.629Z",
+                "retrievedAt": "2027-01-02T12:11:37.621Z",
                 "contentType": "application/pdf",
                 "contentHash": "7c0603dc6b88830243c57e02e3d80e14414a22e7f4f3a6a4a3faa0df3bab2379"
               }
             ],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-07-19T05:52:30.629Z",
-              "capturedBy": "Daniel Alkurdi",
-              "notes": "Fresh controlled Chrome capture for the approved bulk review of Guideline for the use of Generative Artificial Intelligence and Large Language Model Tools; the exact official PDF bytes and extracted text are fingerprinted.",
-              "pageContentHash": "da8b32f47d7d71729df63f4087ad35c0312186222e65770ba31a3966c4a53e5f",
-              "characterCount": 21317
+              "capturedAt": "2027-01-02T12:11:37.621Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+              "pageContentHash": "e8ae21e618f717e7f8be06f08cd7310076e1ef071711ec97fb495c1bcbb42003",
+              "characterCount": 21316
             },
             "reviewedDate": {
               "date": "2026-02-17",
               "precision": "day",
-              "reviewedAt": "2026-07-19T06:14:28.314Z",
+              "reviewedAt": "2027-01-02T12:22:21.663Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the approved date 2026-02-17 at day precision."
+              "notes": "The document control table gives version 1.4 FINAL, approved 17 February 2026. Rechecked 2 January 2027."
             }
           }
         }
-      ]
+      ],
+      "lastReviewedAt": "2027-01-02T12:22:21.663Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
+          "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
+          "title": "GUIDELINE FOR THE USE OF GENERATIVE ARTIFICIAL INTELLIGENCE AND LARGE LANGUAGE MODEL TOOLSUSE OF GENERATIVE AI",
+          "retrievedAt": "2027-01-02T12:11:37.621Z",
+          "contentType": "text/html",
+          "contentHash": "2df8cd53ba764f6cb364caf24e70795fa1a7e3eb4e578d78a877f39272ebca8b",
+          "linkedDocuments": [
+            {
+              "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
+              "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
+              "retrievedAt": "2027-01-02T12:11:37.621Z",
+              "contentType": "application/pdf",
+              "contentHash": "7c0603dc6b88830243c57e02e3d80e14414a22e7f4f3a6a4a3faa0df3bab2379"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:11:37.621Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+            "pageContentHash": "e8ae21e618f717e7f8be06f08cd7310076e1ef071711ec97fb495c1bcbb42003",
+            "characterCount": 21316
+          },
+          "reviewedDate": {
+            "date": "2026-02-17",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:22:21.663Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The document control table gives version 1.4 FINAL, approved 17 February 2026. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:22:21.663Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 643b 7d58 2aa8 7f58). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
+      }
     },
-    "updatedAt": "2027-01-02T12:17:28.912Z",
+    "updatedAt": "2027-01-02T12:22:21.777Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -506,7 +881,61 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T12:17:28.912Z"
-    }
+    },
+    "targetPolicyRevisionHash": "53469e7b47a332d4b1c62c73f8fed066ea8d2c34a51c722f1c842d557beb7468",
+    "reviewedAt": "2027-01-02T12:22:21.663Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 643b 7d58 2aa8 7f58). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "643b7d582aa87f581a5781e5d41cc0ed12f59ef9d75f74d00ac34f6ccd685227",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:21:51.328Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-2:03630684e192e5b1d9fc7297b9cb255e03d69774729a9dec90cf5b7acddf76f4",
+        "receivedAt": "2027-01-02T12:21:51.328Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoickpWTUdROXo3UElhZ1RGRnZQcy1yRFQtM0w0cUNoQkFaZTd0cXoycnBPayIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIG4trdo3fQy4PbSXNvcNYdA4WP6RB-O0VaftxB3sVvPaAiEA1wXZ7pcQtvwsKqxOU2LWocjk7TPJNDzJEtwsaejqMGA",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-2",
+        "entries": [
+          {
+            "id": "source-review-1d54610e-5ed7-411d-babb-e1d5d81ae0ab",
+            "proposalHash": "600c79288042b80eee4ce13946927ed75e654e185e7144c295518e333349cc16"
+          },
+          {
+            "id": "source-review-ad367343-a0db-4af7-97e2-ac3b7da0a2c5",
+            "proposalHash": "fb6ef95d2e589a70c56021a425fed2f4241835e9801bf1f92eee8f7e0b91e576"
+          },
+          {
+            "id": "source-review-173f4ac5-ffee-41d2-8025-753a579dbaa1",
+            "proposalHash": "8836b9bb32e33b2701b3e5d7a0669fde300b788c8e81fbff48406650b0b8cc5b"
+          },
+          {
+            "id": "source-review-f80a47be-43c9-4f4a-bb81-2f8316305da8",
+            "proposalHash": "643b7d582aa87f581a5781e5d41cc0ed12f59ef9d75f74d00ac34f6ccd685227"
+          },
+          {
+            "id": "source-review-1471de82-bbde-47ae-9e7e-e90e9e9267a2",
+            "proposalHash": "c386679ab20f82d4d6676c05c16bff491c8f49b4ae2728dc8a3c23d7a4329aff"
+          },
+          {
+            "id": "source-review-b71e10ab-278d-4e79-b991-fc9283f00345",
+            "proposalHash": "ad766c28188b9cad9d5f54cb291c48031062716872c80fffde7c969db253ac93"
+          },
+          {
+            "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
+            "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:22:21.764Z"
   },
   {
     "id": "source-review-173f4ac5-ffee-41d2-8025-753a579dbaa1",
@@ -515,7 +944,7 @@
     "entryKind": "policy",
     "targetPolicyId": "sa-artificial-intelligence-ethics-policy",
     "targetPolicyBaseRevisionHash": "f1e393763ee43a3a657c2226b215aeecefbb02dc9e0dc41a34fe2b762544e9d1",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T12:17:28.393Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. Version 2.0, approved 24 December 2026, replaced the version this record described. The original approval date of 10 October 2025 is kept.",
@@ -562,6 +991,13 @@
         "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
         "pageContentHash": "c4f677397e2c58b686ef46b0a8379301e2f7264033b95264d5f38b071dca3e43",
         "characterCount": 9729
+      },
+      "reviewedDate": {
+        "date": "2026-12-24",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:22:21.480Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The document control table gives version 2.0, approved date 24/12/2026 and original date of approval 10/10/2025. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -593,13 +1029,46 @@
         "responsible-ai"
       ],
       "createdAt": "2026-04-13T03:05:00Z",
-      "updatedAt": "2027-01-02T12:17:28.053Z",
+      "updatedAt": "2027-01-02T12:22:21.480Z",
       "dates": [
         {
           "type": "amended",
           "date": "2026-12-24",
           "precision": "day",
-          "primary": true
+          "primary": true,
+          "source": {
+            "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+            "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+            "title": "AI ETHICS POLICY 1",
+            "retrievedAt": "2027-01-02T12:11:34.661Z",
+            "contentType": "text/html",
+            "contentHash": "9cea51a33b6dc5621c7697cdd2a66aadc5deccc7866154feab5edf75e7904a57",
+            "linkedDocuments": [
+              {
+                "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+                "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+                "retrievedAt": "2027-01-02T12:11:34.661Z",
+                "contentType": "application/pdf",
+                "contentHash": "7451b0e0556fbf6b8527b25b3e9039b0b975aae54e3b665cade86a2b39c4dd80"
+              }
+            ],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2027-01-02T12:11:34.661Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+              "pageContentHash": "c4f677397e2c58b686ef46b0a8379301e2f7264033b95264d5f38b071dca3e43",
+              "characterCount": 9729
+            },
+            "reviewedDate": {
+              "date": "2026-12-24",
+              "precision": "day",
+              "reviewedAt": "2027-01-02T12:22:21.480Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The document control table gives version 2.0, approved date 24/12/2026 and original date of approval 10/10/2025. Rechecked 2 January 2027."
+            }
+          }
         },
         {
           "type": "approved",
@@ -638,9 +1107,50 @@
             }
           }
         }
-      ]
+      ],
+      "lastReviewedAt": "2027-01-02T12:22:21.480Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+          "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+          "title": "AI ETHICS POLICY 1",
+          "retrievedAt": "2027-01-02T12:11:34.661Z",
+          "contentType": "text/html",
+          "contentHash": "9cea51a33b6dc5621c7697cdd2a66aadc5deccc7866154feab5edf75e7904a57",
+          "linkedDocuments": [
+            {
+              "url": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+              "finalUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+              "retrievedAt": "2027-01-02T12:11:34.661Z",
+              "contentType": "application/pdf",
+              "contentHash": "7451b0e0556fbf6b8527b25b3e9039b0b975aae54e3b665cade86a2b39c4dd80"
+            }
+          ],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:11:34.661Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "PDF downloaded from the official site with the declared Policai/1.0 identity; page text extracted from that PDF.",
+            "pageContentHash": "c4f677397e2c58b686ef46b0a8379301e2f7264033b95264d5f38b071dca3e43",
+            "characterCount": 9729
+          },
+          "reviewedDate": {
+            "date": "2026-12-24",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:22:21.480Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The document control table gives version 2.0, approved date 24/12/2026 and original date of approval 10/10/2025. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:22:21.480Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 8836 b9bb 32e3 3b27). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. Version 2.0, approved 24 December 2026, replaced the version this record described. The original approval date of 10 October 2025 is kept."
+      }
     },
-    "updatedAt": "2027-01-02T12:17:28.444Z",
+    "updatedAt": "2027-01-02T12:22:21.599Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -650,7 +1160,61 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. Version 2.0, approved 24 December 2026, replaced the version this record described. The original approval date of 10 October 2025 is kept.",
       "proposedAt": "2027-01-02T12:17:28.444Z"
-    }
+    },
+    "targetPolicyRevisionHash": "f1e393763ee43a3a657c2226b215aeecefbb02dc9e0dc41a34fe2b762544e9d1",
+    "reviewedAt": "2027-01-02T12:22:21.480Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 8836 b9bb 32e3 3b27). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. Version 2.0, approved 24 December 2026, replaced the version this record described. The original approval date of 10 October 2025 is kept.",
+    "decision": {
+      "proposalHash": "8836b9bb32e33b2701b3e5d7a0669fde300b788c8e81fbff48406650b0b8cc5b",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:21:51.328Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-2:03630684e192e5b1d9fc7297b9cb255e03d69774729a9dec90cf5b7acddf76f4",
+        "receivedAt": "2027-01-02T12:21:51.328Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoickpWTUdROXo3UElhZ1RGRnZQcy1yRFQtM0w0cUNoQkFaZTd0cXoycnBPayIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIG4trdo3fQy4PbSXNvcNYdA4WP6RB-O0VaftxB3sVvPaAiEA1wXZ7pcQtvwsKqxOU2LWocjk7TPJNDzJEtwsaejqMGA",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-2",
+        "entries": [
+          {
+            "id": "source-review-1d54610e-5ed7-411d-babb-e1d5d81ae0ab",
+            "proposalHash": "600c79288042b80eee4ce13946927ed75e654e185e7144c295518e333349cc16"
+          },
+          {
+            "id": "source-review-ad367343-a0db-4af7-97e2-ac3b7da0a2c5",
+            "proposalHash": "fb6ef95d2e589a70c56021a425fed2f4241835e9801bf1f92eee8f7e0b91e576"
+          },
+          {
+            "id": "source-review-173f4ac5-ffee-41d2-8025-753a579dbaa1",
+            "proposalHash": "8836b9bb32e33b2701b3e5d7a0669fde300b788c8e81fbff48406650b0b8cc5b"
+          },
+          {
+            "id": "source-review-f80a47be-43c9-4f4a-bb81-2f8316305da8",
+            "proposalHash": "643b7d582aa87f581a5781e5d41cc0ed12f59ef9d75f74d00ac34f6ccd685227"
+          },
+          {
+            "id": "source-review-1471de82-bbde-47ae-9e7e-e90e9e9267a2",
+            "proposalHash": "c386679ab20f82d4d6676c05c16bff491c8f49b4ae2728dc8a3c23d7a4329aff"
+          },
+          {
+            "id": "source-review-b71e10ab-278d-4e79-b991-fc9283f00345",
+            "proposalHash": "ad766c28188b9cad9d5f54cb291c48031062716872c80fffde7c969db253ac93"
+          },
+          {
+            "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
+            "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:22:21.583Z"
   },
   {
     "id": "source-review-ad367343-a0db-4af7-97e2-ac3b7da0a2c5",
@@ -659,7 +1223,7 @@
     "entryKind": "policy",
     "targetPolicyId": "nsw-ai-procurement-essentials",
     "targetPolicyBaseRevisionHash": "5bb7e45f47e08e0a7d44b2a188649f5ab86733a99525d59e466364d50063d834",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T12:17:27.912Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The guide was rewritten on 17 December 2026, so the record date moves from 6 May 2026.",
@@ -695,6 +1259,13 @@
         "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
         "pageContentHash": "7395610d2fd8a181d716250f726a62ac96d89ff00459fce887d2cf09614707a3",
         "characterCount": 28221
+      },
+      "reviewedDate": {
+        "date": "2026-12-17",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:22:21.285Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The page states \"UPDATED: 17 DEC 2026\". It previously stated 6 May 2026. Rechecked 2 January 2027."
       }
     },
     "proposedRecord": {
@@ -721,18 +1292,76 @@
         "risk-assurance"
       ],
       "createdAt": "2026-07-19T04:19:48.476Z",
-      "updatedAt": "2027-01-02T12:17:27.858Z",
+      "updatedAt": "2027-01-02T12:22:21.285Z",
       "dates": [
         {
           "type": "amended",
           "date": "2026-12-17",
           "precision": "day",
-          "primary": true
+          "primary": true,
+          "source": {
+            "url": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
+            "finalUrl": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
+            "title": "Artificial intelligence (AI) procurement essentials | info.buy.nsw",
+            "retrievedAt": "2027-01-02T12:13:40.641Z",
+            "contentType": "text/html",
+            "contentHash": "5ba86860ce2566c4727ed08f3e1f70f773bc44e2f0e826d26f02111dc19996b6",
+            "linkedDocuments": [],
+            "browserCapture": {
+              "method": "browser",
+              "capturedAt": "2027-01-02T12:13:40.641Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+              "pageContentHash": "7395610d2fd8a181d716250f726a62ac96d89ff00459fce887d2cf09614707a3",
+              "characterCount": 28221
+            },
+            "reviewedDate": {
+              "date": "2026-12-17",
+              "precision": "day",
+              "reviewedAt": "2027-01-02T12:22:21.285Z",
+              "reviewedBy": "Daniel Alkurdi",
+              "notes": "The page states \"UPDATED: 17 DEC 2026\". It previously stated 6 May 2026. Rechecked 2 January 2027."
+            }
+          }
         }
       ],
-      "effectiveDate": "2026-12-17"
+      "effectiveDate": "2026-12-17",
+      "lastReviewedAt": "2027-01-02T12:22:21.285Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
+          "finalUrl": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
+          "title": "Artificial intelligence (AI) procurement essentials | info.buy.nsw",
+          "retrievedAt": "2027-01-02T12:13:40.641Z",
+          "contentType": "text/html",
+          "contentHash": "5ba86860ce2566c4727ed08f3e1f70f773bc44e2f0e826d26f02111dc19996b6",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:13:40.641Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+            "pageContentHash": "7395610d2fd8a181d716250f726a62ac96d89ff00459fce887d2cf09614707a3",
+            "characterCount": 28221
+          },
+          "reviewedDate": {
+            "date": "2026-12-17",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:22:21.285Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The page states \"UPDATED: 17 DEC 2026\". It previously stated 6 May 2026. Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:22:21.285Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal fb6e f95d 2e58 9a70). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The guide was rewritten on 17 December 2026, so the record date moves from 6 May 2026."
+      }
     },
-    "updatedAt": "2027-01-02T12:17:27.968Z",
+    "updatedAt": "2027-01-02T12:22:21.398Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -742,7 +1371,61 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The guide was rewritten on 17 December 2026, so the record date moves from 6 May 2026.",
       "proposedAt": "2027-01-02T12:17:27.968Z"
-    }
+    },
+    "targetPolicyRevisionHash": "5bb7e45f47e08e0a7d44b2a188649f5ab86733a99525d59e466364d50063d834",
+    "reviewedAt": "2027-01-02T12:22:21.285Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal fb6e f95d 2e58 9a70). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The guide was rewritten on 17 December 2026, so the record date moves from 6 May 2026.",
+    "decision": {
+      "proposalHash": "fb6ef95d2e589a70c56021a425fed2f4241835e9801bf1f92eee8f7e0b91e576",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:21:51.328Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-2:03630684e192e5b1d9fc7297b9cb255e03d69774729a9dec90cf5b7acddf76f4",
+        "receivedAt": "2027-01-02T12:21:51.328Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoickpWTUdROXo3UElhZ1RGRnZQcy1yRFQtM0w0cUNoQkFaZTd0cXoycnBPayIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIG4trdo3fQy4PbSXNvcNYdA4WP6RB-O0VaftxB3sVvPaAiEA1wXZ7pcQtvwsKqxOU2LWocjk7TPJNDzJEtwsaejqMGA",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-2",
+        "entries": [
+          {
+            "id": "source-review-1d54610e-5ed7-411d-babb-e1d5d81ae0ab",
+            "proposalHash": "600c79288042b80eee4ce13946927ed75e654e185e7144c295518e333349cc16"
+          },
+          {
+            "id": "source-review-ad367343-a0db-4af7-97e2-ac3b7da0a2c5",
+            "proposalHash": "fb6ef95d2e589a70c56021a425fed2f4241835e9801bf1f92eee8f7e0b91e576"
+          },
+          {
+            "id": "source-review-173f4ac5-ffee-41d2-8025-753a579dbaa1",
+            "proposalHash": "8836b9bb32e33b2701b3e5d7a0669fde300b788c8e81fbff48406650b0b8cc5b"
+          },
+          {
+            "id": "source-review-f80a47be-43c9-4f4a-bb81-2f8316305da8",
+            "proposalHash": "643b7d582aa87f581a5781e5d41cc0ed12f59ef9d75f74d00ac34f6ccd685227"
+          },
+          {
+            "id": "source-review-1471de82-bbde-47ae-9e7e-e90e9e9267a2",
+            "proposalHash": "c386679ab20f82d4d6676c05c16bff491c8f49b4ae2728dc8a3c23d7a4329aff"
+          },
+          {
+            "id": "source-review-b71e10ab-278d-4e79-b991-fc9283f00345",
+            "proposalHash": "ad766c28188b9cad9d5f54cb291c48031062716872c80fffde7c969db253ac93"
+          },
+          {
+            "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
+            "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:22:21.384Z"
   },
   {
     "id": "source-review-1d54610e-5ed7-411d-babb-e1d5d81ae0ab",
@@ -751,7 +1434,7 @@
     "entryKind": "policy",
     "targetPolicyId": "apra-ai-industry-letter-2026",
     "targetPolicyBaseRevisionHash": "ed001e3172f9583c27cb4fd2feeed7e8511bbae14526fcd0d92f53da87b2e4d2",
-    "status": "pending_review",
+    "status": "published",
     "discoveredAt": "2027-01-02T12:17:27.685Z",
     "createdBy": "local-mcp-admin",
     "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
@@ -792,7 +1475,14 @@
         "characterCount": 14119
       },
       "publishedAt": "2026-04-30",
-      "publishedAtPrecision": "day"
+      "publishedAtPrecision": "day",
+      "reviewedDate": {
+        "date": "2026-04-30",
+        "precision": "day",
+        "reviewedAt": "2027-01-02T12:22:21.067Z",
+        "reviewedBy": "Daniel Alkurdi",
+        "notes": "The page states \"Published 30 April 2026\". Rechecked 2 January 2027."
+      }
     },
     "proposedRecord": {
       "id": "apra-ai-industry-letter-2026",
@@ -824,7 +1514,7 @@
         "frontier-ai"
       ],
       "createdAt": "2026-05-01T00:00:00Z",
-      "updatedAt": "2027-01-02T12:17:27.628Z",
+      "updatedAt": "2027-01-02T12:22:21.067Z",
       "dates": [
         {
           "type": "issued",
@@ -834,31 +1524,70 @@
           "source": {
             "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
             "finalUrl": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
-            "title": "APRA Letter to Industry on Artificial Intelligence (AI)",
-            "retrievedAt": "2026-07-19T05:47:19.279Z",
+            "title": "APRA Letter to Industry on Artificial Intelligence (AI) | APRA",
+            "retrievedAt": "2027-01-02T12:13:02.488Z",
             "contentType": "text/html",
-            "contentHash": "fe4c092159fc11bdcca4651ab67c3a1ae634c58c99c8c3c2f58c9013a88b309d",
+            "contentHash": "8aa918c0026d3894a2ef77b90393ba168f5846eba522c1b54b3721264dca9fc1",
             "linkedDocuments": [],
             "browserCapture": {
               "method": "browser",
-              "capturedAt": "2026-07-19T05:47:19.279Z",
-              "capturedBy": "Daniel Alkurdi",
-              "notes": "Fresh controlled Chrome capture for the approved bulk review of APRA Letter to Industry on Artificial Intelligence (AI); the official page is fingerprinted as the deterministic evidence boundary.",
-              "pageContentHash": "40f4242660aec8f655a85b3a37904a2c578b75e09d932c07a6e9380bd9cf3c46",
+              "capturedAt": "2027-01-02T12:13:02.488Z",
+              "capturedBy": "Claude (agent)",
+              "requestedBy": "Daniel Alkurdi",
+              "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+              "pageContentHash": "69b9fc5587aa3c2955d6049e44556412dca790923b5323bbf7e6e473b986a1a2",
               "characterCount": 14119
             },
+            "publishedAt": "2026-04-30",
+            "publishedAtPrecision": "day",
             "reviewedDate": {
               "date": "2026-04-30",
               "precision": "day",
-              "reviewedAt": "2026-07-19T06:14:29.900Z",
+              "reviewedAt": "2027-01-02T12:22:21.067Z",
               "reviewedBy": "Daniel Alkurdi",
-              "notes": "Verified by Daniel Alkurdi against the captured official source, which supports the issued date 2026-04-30 at day precision."
+              "notes": "The page states \"Published 30 April 2026\". Rechecked 2 January 2027."
             }
           }
         }
-      ]
+      ],
+      "lastReviewedAt": "2027-01-02T12:22:21.067Z",
+      "verification": {
+        "status": "verified",
+        "source": {
+          "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
+          "finalUrl": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
+          "title": "APRA Letter to Industry on Artificial Intelligence (AI) | APRA",
+          "retrievedAt": "2027-01-02T12:13:02.488Z",
+          "contentType": "text/html",
+          "contentHash": "8aa918c0026d3894a2ef77b90393ba168f5846eba522c1b54b3721264dca9fc1",
+          "linkedDocuments": [],
+          "browserCapture": {
+            "method": "browser",
+            "capturedAt": "2027-01-02T12:13:02.488Z",
+            "capturedBy": "Claude (agent)",
+            "requestedBy": "Daniel Alkurdi",
+            "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+            "pageContentHash": "69b9fc5587aa3c2955d6049e44556412dca790923b5323bbf7e6e473b986a1a2",
+            "characterCount": 14119
+          },
+          "publishedAt": "2026-04-30",
+          "publishedAtPrecision": "day",
+          "reviewedDate": {
+            "date": "2026-04-30",
+            "precision": "day",
+            "reviewedAt": "2027-01-02T12:22:21.067Z",
+            "reviewedBy": "Daniel Alkurdi",
+            "notes": "The page states \"Published 30 April 2026\". Rechecked 2 January 2027."
+          }
+        },
+        "checkedAt": "2027-01-02T12:22:21.067Z",
+        "checkedBy": "Daniel Alkurdi",
+        "method": "manual",
+        "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 600c 7928 8042 b80e). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+        "lastSourceAuditAt": "2026-07-16T10:00:15.442Z"
+      }
     },
-    "updatedAt": "2027-01-02T12:17:27.743Z",
+    "updatedAt": "2027-01-02T12:22:21.189Z",
     "proposal": {
       "proposedBy": "Claude (agent)",
       "reviewedDate": {
@@ -868,7 +1597,61 @@
       },
       "notes": "Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
       "proposedAt": "2027-01-02T12:17:27.743Z"
-    }
+    },
+    "targetPolicyRevisionHash": "ed001e3172f9583c27cb4fd2feeed7e8511bbae14526fcd0d92f53da87b2e4d2",
+    "reviewedAt": "2027-01-02T12:22:21.067Z",
+    "reviewedBy": "Daniel Alkurdi",
+    "approvalNotes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 600c 7928 8042 b80e). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+    "decision": {
+      "proposalHash": "600c79288042b80eee4ce13946927ed75e654e185e7144c295518e333349cc16",
+      "decidedBy": "Daniel Alkurdi",
+      "decidedAt": "2027-01-02T12:21:51.328Z",
+      "approval": {
+        "subject": "source-review-batch:2027-01-02-2:03630684e192e5b1d9fc7297b9cb255e03d69774729a9dec90cf5b7acddf76f4",
+        "receivedAt": "2027-01-02T12:21:51.328Z",
+        "response": {
+          "id": "XhV2jMH5Pk3DFVqK4xnJ85w-Ao3p_LEINPYfE41BepuBbKMbJfFD",
+          "authenticatorData": "GiR9VGn-U84I6mMmWZGtlq6HkNM16Fd726fcgdpH2q8dAAAAAA",
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoickpWTUdROXo3UElhZ1RGRnZQcy1yRFQtM0w0cUNoQkFaZTd0cXoycnBPayIsIm9yaWdpbiI6Imh0dHBzOi8vcG9saWNhaS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "signature": "MEUCIG4trdo3fQy4PbSXNvcNYdA4WP6RB-O0VaftxB3sVvPaAiEA1wXZ7pcQtvwsKqxOU2LWocjk7TPJNDzJEtwsaejqMGA",
+          "userHandle": "pAeIIetrkZV0AVLl_AJykQ"
+        }
+      },
+      "batch": {
+        "id": "2027-01-02-2",
+        "entries": [
+          {
+            "id": "source-review-1d54610e-5ed7-411d-babb-e1d5d81ae0ab",
+            "proposalHash": "600c79288042b80eee4ce13946927ed75e654e185e7144c295518e333349cc16"
+          },
+          {
+            "id": "source-review-ad367343-a0db-4af7-97e2-ac3b7da0a2c5",
+            "proposalHash": "fb6ef95d2e589a70c56021a425fed2f4241835e9801bf1f92eee8f7e0b91e576"
+          },
+          {
+            "id": "source-review-173f4ac5-ffee-41d2-8025-753a579dbaa1",
+            "proposalHash": "8836b9bb32e33b2701b3e5d7a0669fde300b788c8e81fbff48406650b0b8cc5b"
+          },
+          {
+            "id": "source-review-f80a47be-43c9-4f4a-bb81-2f8316305da8",
+            "proposalHash": "643b7d582aa87f581a5781e5d41cc0ed12f59ef9d75f74d00ac34f6ccd685227"
+          },
+          {
+            "id": "source-review-1471de82-bbde-47ae-9e7e-e90e9e9267a2",
+            "proposalHash": "c386679ab20f82d4d6676c05c16bff491c8f49b4ae2728dc8a3c23d7a4329aff"
+          },
+          {
+            "id": "source-review-b71e10ab-278d-4e79-b991-fc9283f00345",
+            "proposalHash": "ad766c28188b9cad9d5f54cb291c48031062716872c80fffde7c969db253ac93"
+          },
+          {
+            "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
+            "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4"
+          }
+        ]
+      }
+    },
+    "publishedAt": "2027-01-02T12:22:21.175Z"
   },
   {
     "id": "source-review-81cd8bde-38dc-4b99-8249-42fd9c3e5bba",

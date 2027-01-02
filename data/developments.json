@@ -4646,31 +4646,32 @@
       "source": {
         "url": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
         "finalUrl": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
-        "title": "Artificial intelligence (AI) procurement essentials",
-        "retrievedAt": "2026-07-19T05:42:27.329Z",
+        "title": "Artificial intelligence (AI) procurement essentials | info.buy.nsw",
+        "retrievedAt": "2027-01-02T12:13:40.641Z",
         "contentType": "text/html",
-        "contentHash": "1e692eb1c4aedf84573a86cfea784d93041e0efba7cf2c0aba03f7bbc879fdc1",
+        "contentHash": "5ba86860ce2566c4727ed08f3e1f70f773bc44e2f0e826d26f02111dc19996b6",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-19T05:42:27.329Z",
-          "capturedBy": "Daniel Alkurdi",
-          "notes": "Fresh controlled Chrome capture for the approved bulk review of Artificial intelligence (AI) procurement essentials; the official page is fingerprinted as the deterministic evidence boundary.",
-          "pageContentHash": "5d738b5cda98ccdfbdfd773be71f8cbb31413693c847a13b8bb1b2b7def0b64f",
-          "characterCount": 7240
+          "capturedAt": "2027-01-02T12:13:40.641Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+          "pageContentHash": "7395610d2fd8a181d716250f726a62ac96d89ff00459fce887d2cf09614707a3",
+          "characterCount": 28221
         },
         "reviewedDate": {
-          "date": "2026-05-06",
+          "date": "2026-12-17",
           "precision": "day",
-          "reviewedAt": "2026-07-19T06:14:28.162Z",
+          "reviewedAt": "2027-01-02T12:22:21.285Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Verified against the Digital NSW procurement guidance page, which states Updated 6 May 2026."
+          "notes": "The page states \"UPDATED: 17 DEC 2026\". It previously stated 6 May 2026. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
+      "checkedAt": "2027-01-02T12:22:21.285Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi after browser review of the official source, source identity, record summary and primary date on 19 July 2026. Development verification re-stamped 2026-10-20 to match the linked register policy re-check on 2026-10-16 (radar freshness; keep watching)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal fb6e f95d 2e58 9a70). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source. The guide was rewritten on 17 December 2026, so the record date moves from 6 May 2026."
     },
     "publishedAt": "2026-05-06",
     "publishedAtPrecision": "day",
@@ -4970,30 +4971,31 @@
         "url": "https://forms.digital.wa.gov.au/250231755970861",
         "finalUrl": "https://forms.digital.wa.gov.au/250231755970861",
         "title": "WA Government AI Assurance Framework",
-        "retrievedAt": "2026-07-19T05:42:21.999Z",
+        "retrievedAt": "2027-01-02T12:13:46.269Z",
         "contentType": "text/html",
-        "contentHash": "a77f0c2955e1013e60f8df324705784ac9e92d9a166431999001ae599d565bd0",
+        "contentHash": "d6a82f56959adebbb19ee2ccb72b4dcce1478e8eba4d7c272fb8f36b14adb0ba",
         "linkedDocuments": [],
         "browserCapture": {
           "method": "browser",
-          "capturedAt": "2026-07-19T05:42:21.999Z",
-          "capturedBy": "Daniel Alkurdi",
-          "notes": "Fresh controlled Chrome capture for the approved bulk review of WA Government AI Assurance Framework; the official page is fingerprinted as the deterministic evidence boundary.",
-          "pageContentHash": "3ede3afd987e93a7a6b70eaffb12e322db8b533ff94d438a7322148e08c2a020",
-          "characterCount": 1224
+          "capturedAt": "2027-01-02T12:13:46.269Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity. Collapsed sections of the page were opened so that the capture holds the full text.",
+          "pageContentHash": "7a0708a7bb7517d336b3ada0da0dc8fcd8872eb5f99f1e77e2df925bd3cfea7f",
+          "characterCount": 22710
         },
         "reviewedDate": {
           "date": "2025-04-01",
           "precision": "month",
-          "reviewedAt": "2026-07-19T06:14:28.131Z",
+          "reviewedAt": "2027-01-02T12:22:21.850Z",
           "reviewedBy": "Daniel Alkurdi",
-          "notes": "Verified against the official WA Government AI Assurance Framework document labelled Version 2.0, April 2025; month precision is retained."
+          "notes": "The form states \"Version: 2.0 | April 2025\"; month precision is retained. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-10-16T00:00:00.000Z",
+      "checkedAt": "2027-01-02T12:22:21.850Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi after browser review of the official source, source identity, record summary and primary date on 19 July 2026. Development verification re-stamped 2026-10-20 to match the linked register policy re-check on 2026-10-16 (radar freshness; keep watching)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal c386 679a b20f 82d4). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     },
     "publishedAt": "2025-04-01",
     "publishedAtPrecision": "month",
@@ -5499,20 +5501,36 @@
       "status": "verified",
       "source": {
         "url": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
-        "finalUrl": "https://www.apra.gov.au/news-and-publications/apra-letter-industry-artificial-intelligence-ai",
-        "retrievedAt": "2026-11-08T22:50:34.500Z",
+        "finalUrl": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
+        "title": "APRA Letter to Industry on Artificial Intelligence (AI) | APRA",
+        "retrievedAt": "2027-01-02T12:13:02.488Z",
         "contentType": "text/html",
-        "contentHash": "69cdcde470c06f62c4f4ea47194ec2074234cec5c55bee86a07651a0c09c3ee2",
-        "etag": "\"1794157211\"",
-        "lastModified": "Sun, 08 Nov 2026 17:00:11 GMT",
-        "title": "APRA Letter to Industry on Artificial Intelligence (AI)",
+        "contentHash": "8aa918c0026d3894a2ef77b90393ba168f5846eba522c1b54b3721264dca9fc1",
+        "linkedDocuments": [],
+        "browserCapture": {
+          "method": "browser",
+          "capturedAt": "2027-01-02T12:13:02.488Z",
+          "capturedBy": "Claude (agent)",
+          "requestedBy": "Daniel Alkurdi",
+          "notes": "Headless Chromium capture with the declared Policai/1.0 identity.",
+          "pageContentHash": "69b9fc5587aa3c2955d6049e44556412dca790923b5323bbf7e6e473b986a1a2",
+          "characterCount": 14119
+        },
         "publishedAt": "2026-04-30",
-        "publishedAtPrecision": "day"
+        "publishedAtPrecision": "day",
+        "reviewedDate": {
+          "date": "2026-04-30",
+          "precision": "day",
+          "reviewedAt": "2027-01-02T12:22:21.067Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "The page states \"Published 30 April 2026\". Rechecked 2 January 2027."
+        }
       },
-      "checkedAt": "2026-11-08T22:50:34.517Z",
+      "checkedAt": "2027-01-02T12:22:21.067Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2026-11-08-1, proposal 023a 41e6 7bc0 5b3c). Proposed by Claude (agent). Plain HTTP read with the declared Policai identity on 6 Nov 2026 (collector retrieval path)."
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-2, proposal 600c 7928 8042 b80e). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source.",
+      "lastSourceAuditAt": "2026-07-16T10:00:15.442Z"
     },
     "relatedTimelineEventId": "tl-2026-04-30-apra-calls-for-step-change-in-ai-risk-management",
     "publishedAtPrecision": "day"

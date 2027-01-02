@@ -1,5 +1,54 @@
 [
   {
+    "id": "mcp-audit-8d5e6cbd-00a9-4ef8-9003-bb22f6761eb6",
+    "createdAt": "2027-01-02T12:22:22.443Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-84875ac8-7ee6-477f-a314-1578dc3ef5db",
+    "createdAt": "2027-01-02T12:22:22.180Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-b40b34fe-beff-4e08-8184-091fb72a1d7a",
+    "createdAt": "2027-01-02T12:22:21.995Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-593b57a9-0ad8-4520-99e8-31bab9b4c614",
+    "createdAt": "2027-01-02T12:22:21.825Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ee7cc273-c310-4feb-bbc3-ae1a13b86144",
+    "createdAt": "2027-01-02T12:22:21.638Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ea59d4ac-ebdf-47ba-a772-bc883c8f7762",
+    "createdAt": "2027-01-02T12:22:21.449Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-37f758dc-13a5-49d2-8826-de7bf71af81d",
+    "createdAt": "2027-01-02T12:22:21.258Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-aed00151-ae76-43ba-b4c2-a4786f382c96",
     "createdAt": "2027-01-02T12:17:31.362Z",
     "actor": "local-mcp-admin",
@@ -3616,62 +3665,6 @@
     "createdAt": "2026-08-11T23:17:52.795Z",
     "actor": "local-mcp-admin",
     "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-f02440d6-f99d-4140-87af-2a018b9c0554",
-    "createdAt": "2026-08-11T23:17:26.190Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "Browser capture contains unsupported stable metadata"
-  },
-  {
-    "id": "mcp-audit-335a77e1-d864-4e99-9393-816c980772b8",
-    "createdAt": "2026-08-11T23:17:20.153Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-40bf0ca4-858c-4117-9209-a10b8d27de22",
-    "createdAt": "2026-08-11T23:16:58.483Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "A browser capture changes the retrieval method and must be staged before approval"
-  },
-  {
-    "id": "mcp-audit-716d425d-c799-492e-935e-62fc06cfc896",
-    "createdAt": "2026-08-11T23:16:22.109Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.industry.gov.au/news/report-explores-risks-and-controls-artificial-intelligence-ai-agents",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-2db96903-2cda-4c5c-9871-a77d5afb3ded",
-    "createdAt": "2026-08-11T23:16:09.409Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.industry.gov.au/news/report-explores-risks-and-controls-artificial-intelligence-ai-agents",
-    "status": "error",
-    "errorSummary": "Browser capture contains unsupported stable metadata"
-  },
-  {
-    "id": "mcp-audit-4ca59a80-3a1b-40f8-8270-1497432d48ac",
-    "createdAt": "2026-08-11T23:14:22.961Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_url",
-    "sourceUrl": "https://www.nsw.gov.au/ministerial-releases/minns-government-examines-measures-to-halt-ais-impact-on-cognitive-development-of-a-generation-of-nsw-students",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-c909a1d9-0b7b-4268-86e5-13ba16df2709",
-    "createdAt": "2026-08-11T23:14:06.787Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
     "status": "success"
   }
 ]
