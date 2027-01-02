@@ -415,6 +415,41 @@
           "proposalHash": "5ccce657dcac4dae634ccb556452d9b9f999c97a442e7411da4f485e6cf4fbfb"
         }
       ]
+    },
+    {
+      "id": "2027-01-02-2",
+      "proposedAt": "2027-01-02T12:17:31.359Z",
+      "proposedBy": "Claude (agent)",
+      "entries": [
+        {
+          "id": "source-review-1d54610e-5ed7-411d-babb-e1d5d81ae0ab",
+          "proposalHash": "600c79288042b80eee4ce13946927ed75e654e185e7144c295518e333349cc16"
+        },
+        {
+          "id": "source-review-ad367343-a0db-4af7-97e2-ac3b7da0a2c5",
+          "proposalHash": "fb6ef95d2e589a70c56021a425fed2f4241835e9801bf1f92eee8f7e0b91e576"
+        },
+        {
+          "id": "source-review-173f4ac5-ffee-41d2-8025-753a579dbaa1",
+          "proposalHash": "8836b9bb32e33b2701b3e5d7a0669fde300b788c8e81fbff48406650b0b8cc5b"
+        },
+        {
+          "id": "source-review-f80a47be-43c9-4f4a-bb81-2f8316305da8",
+          "proposalHash": "643b7d582aa87f581a5781e5d41cc0ed12f59ef9d75f74d00ac34f6ccd685227"
+        },
+        {
+          "id": "source-review-1471de82-bbde-47ae-9e7e-e90e9e9267a2",
+          "proposalHash": "c386679ab20f82d4d6676c05c16bff491c8f49b4ae2728dc8a3c23d7a4329aff"
+        },
+        {
+          "id": "source-review-b71e10ab-278d-4e79-b991-fc9283f00345",
+          "proposalHash": "ad766c28188b9cad9d5f54cb291c48031062716872c80fffde7c969db253ac93"
+        },
+        {
+          "id": "source-review-34dc2f49-bb37-491c-98cb-d9d882c11b60",
+          "proposalHash": "2f10d9572668f0b78bea31e9204f353db588a8b782a3f41469d2c2238144b6e4"
+        }
+      ]
     }
   ]
 }

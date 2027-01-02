@@ -1,5 +1,166 @@
 [
   {
+    "id": "mcp-audit-8d5e6cbd-00a9-4ef8-9003-bb22f6761eb6",
+    "createdAt": "2027-01-02T12:22:22.443Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-84875ac8-7ee6-477f-a314-1578dc3ef5db",
+    "createdAt": "2027-01-02T12:22:22.180Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-b40b34fe-beff-4e08-8184-091fb72a1d7a",
+    "createdAt": "2027-01-02T12:22:21.995Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-593b57a9-0ad8-4520-99e8-31bab9b4c614",
+    "createdAt": "2027-01-02T12:22:21.825Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ee7cc273-c310-4feb-bbc3-ae1a13b86144",
+    "createdAt": "2027-01-02T12:22:21.638Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-ea59d4ac-ebdf-47ba-a772-bc883c8f7762",
+    "createdAt": "2027-01-02T12:22:21.449Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-37f758dc-13a5-49d2-8826-de7bf71af81d",
+    "createdAt": "2027-01-02T12:22:21.258Z",
+    "actor": "local-mcp-admin",
+    "toolName": "record_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-aed00151-ae76-43ba-b4c2-a4786f382c96",
+    "createdAt": "2027-01-02T12:17:31.362Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_review_batch",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-f6a2b713-3ec1-4991-87f1-77e6d5996255",
+    "createdAt": "2027-01-02T12:17:30.070Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-01fd58ee-3ff6-46a7-8418-b76b4d0dc2bf",
+    "createdAt": "2027-01-02T12:17:30.028Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.courts.sa.gov.au/2026/01/19/supreme-court-issues-guidelines-for-the-use-of-generative-ai",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-eb75fa34-d1ec-461b-a11d-947aa4cdedfd",
+    "createdAt": "2027-01-02T12:17:29.558Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-e23f553f-210f-40c6-b46b-c0055af76a09",
+    "createdAt": "2027-01-02T12:17:29.513Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://download.asic.gov.au/media/imunrchk/asic-and-apra-resilience-at-frontier-ai-speed-roundatable.pdf",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-c1c7b881-3cb0-482c-97e7-5eab5f987197",
+    "createdAt": "2027-01-02T12:17:29.089Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-11755378-32b4-41b5-829b-8dfbb080cc50",
+    "createdAt": "2027-01-02T12:17:29.040Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://forms.digital.wa.gov.au/250231755970861",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-1f69ecd6-5fc1-4dac-af26-f15090ceeab8",
+    "createdAt": "2027-01-02T12:17:28.943Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-8ecddd1a-cc2c-4a58-8ce1-d96a9b46141f",
+    "createdAt": "2027-01-02T12:17:28.896Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0007/936745/Guideline-13.1-Use-of-Large-Language-Model-AI-Tools-Utilities.pdf",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-e1b163c2-70a4-4f58-be50-cb1efb114c25",
+    "createdAt": "2027-01-02T12:17:28.475Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-dc170e4b-c4f3-4076-9f0f-2e433c33defb",
+    "createdAt": "2027-01-02T12:17:28.428Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.treasury.sa.gov.au/__data/assets/pdf_file/0004/1194340/AI_Ethics_Policy.pdf",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-b3801951-3f93-496d-afb2-fa4c98142aa3",
+    "createdAt": "2027-01-02T12:17:27.998Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-d96e9f43-b9a6-4409-b989-4b428315a11d",
+    "createdAt": "2027-01-02T12:17:27.950Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.info.buy.nsw.gov.au/resources/artificial-intelligence-ai-procurement-essentials",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-6fbf11c5-6800-4bd1-8ce9-5cdef0b778d4",
+    "createdAt": "2027-01-02T12:17:27.777Z",
+    "actor": "local-mcp-admin",
+    "toolName": "propose_source_decision",
+    "status": "success"
+  },
+  {
+    "id": "mcp-audit-4c4e1f48-9373-4750-a0db-404fe313b051",
+    "createdAt": "2027-01-02T12:17:27.724Z",
+    "actor": "local-mcp-admin",
+    "toolName": "stage_source_capture",
+    "sourceUrl": "https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai",
+    "status": "success"
+  },
+  {
     "id": "mcp-audit-df7293e8-5f79-42cf-a2e8-55a52d935d6a",
     "createdAt": "2027-01-02T12:01:42.436Z",
     "actor": "local-mcp-admin",
@@ -3504,173 +3665,6 @@
     "createdAt": "2026-08-11T23:17:52.795Z",
     "actor": "local-mcp-admin",
     "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-f02440d6-f99d-4140-87af-2a018b9c0554",
-    "createdAt": "2026-08-11T23:17:26.190Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "Browser capture contains unsupported stable metadata"
-  },
-  {
-    "id": "mcp-audit-335a77e1-d864-4e99-9393-816c980772b8",
-    "createdAt": "2026-08-11T23:17:20.153Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Environment_and_Communications/AIdatacentres48P",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-40bf0ca4-858c-4117-9209-a10b8d27de22",
-    "createdAt": "2026-08-11T23:16:58.483Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "error",
-    "errorSummary": "A browser capture changes the retrieval method and must be staged before approval"
-  },
-  {
-    "id": "mcp-audit-716d425d-c799-492e-935e-62fc06cfc896",
-    "createdAt": "2026-08-11T23:16:22.109Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.industry.gov.au/news/report-explores-risks-and-controls-artificial-intelligence-ai-agents",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-2db96903-2cda-4c5c-9871-a77d5afb3ded",
-    "createdAt": "2026-08-11T23:16:09.409Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.industry.gov.au/news/report-explores-risks-and-controls-artificial-intelligence-ai-agents",
-    "status": "error",
-    "errorSummary": "Browser capture contains unsupported stable metadata"
-  },
-  {
-    "id": "mcp-audit-4ca59a80-3a1b-40f8-8270-1497432d48ac",
-    "createdAt": "2026-08-11T23:14:22.961Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_url",
-    "sourceUrl": "https://www.nsw.gov.au/ministerial-releases/minns-government-examines-measures-to-halt-ais-impact-on-cognitive-development-of-a-generation-of-nsw-students",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-c909a1d9-0b7b-4268-86e5-13ba16df2709",
-    "createdAt": "2026-08-11T23:14:06.787Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-9a77fa6f-a49d-4a0f-9db6-d83ca9c866a7",
-    "createdAt": "2026-08-11T23:14:00.143Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-53c31704-e150-4932-b0a9-1639a5c3aaed",
-    "createdAt": "2026-08-11T23:13:51.806Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-2e4e3539-686c-408c-8dc9-fdb261bbd68a",
-    "createdAt": "2026-07-24T02:50:49.959Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-41f3cc22-fd3a-42cf-af1a-4ab149e73092",
-    "createdAt": "2026-07-24T02:50:46.705Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-97115041-1656-4f30-aa37-0224c81f6e04",
-    "createdAt": "2026-07-24T02:50:39.619Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.saet.sa.gov.au/2026/06/25/saet-adopts-supreme-court-gen-ai-guidelines",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-e328e2b0-1b7d-4057-bdaa-421eb6f07da4",
-    "createdAt": "2026-07-24T02:50:34.718Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-3195825e-ef83-4d0a-bbbc-5c0a139b472b",
-    "createdAt": "2026-07-24T02:50:30.982Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-5bcee3dd-3fd3-4e1d-9d12-ddac93929be1",
-    "createdAt": "2026-07-24T02:50:27.824Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-6445742d-785a-4414-8cd8-9282e1f52286",
-    "createdAt": "2026-07-24T02:49:31.694Z",
-    "actor": "local-mcp-admin",
-    "toolName": "publish_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-c7806f7e-d062-4c58-9f52-bad803149d0a",
-    "createdAt": "2026-07-24T02:49:28.390Z",
-    "actor": "local-mcp-admin",
-    "toolName": "approve_staged_source",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-28145a0d-8c4a-413d-96e6-035fafa7caf5",
-    "createdAt": "2026-07-24T02:49:25.380Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-9b041f06-1218-4807-abe9-13b25aa54d7f",
-    "createdAt": "2026-07-24T02:37:51.191Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.saet.sa.gov.au/2026/06/25/saet-adopts-supreme-court-gen-ai-guidelines/",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-a27b97e3-1bb0-4804-9780-f995cee7adcb",
-    "createdAt": "2026-07-24T02:37:48.130Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2025/summary-offences-humiliating-degrading-or-invasive-depictions-amendment-act-2025_19/2025.19.un.pdf",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-90a65d8a-afb6-43a6-8203-5dc54a412f85",
-    "createdAt": "2026-07-24T02:37:45.381Z",
-    "actor": "local-mcp-admin",
-    "toolName": "stage_source_capture",
-    "sourceUrl": "https://www.legislation.sa.gov.au/_legislation-documents/lz/v/a/2024/electoral-miscellaneous-amendment-act-2024_67/2024.67.un.pdf",
-    "status": "success"
-  },
-  {
-    "id": "mcp-audit-5df60234-3df7-4084-94b7-7f94d11b83dc",
-    "createdAt": "2026-07-24T02:36:41.327Z",
-    "actor": "local-mcp-admin",
-    "toolName": "reject_staged_source",
     "status": "success"
   }
 ]
