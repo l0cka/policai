@@ -65,7 +65,8 @@ export function buildPolicyMarkdown(policy: Policy): string {
     '',
     '## Content',
     '',
-    policy.content,
+    // A structured summary's own headings sit under this one.
+    policy.content.replace(/^## /gm, '### '),
     '',
     '---',
     '',

@@ -100,6 +100,31 @@ describe('PolicyDetailTabs', () => {
   });
 });
 
+describe('PolicyDetailTabs structured summary', () => {
+  const structured = {
+    ...policy,
+    aiSummary: 'Filers must say when AI was used.',
+    content: '## What it requires\n- **Disclose use.** Say where and how. [para 4.11]\n## Limits\n- Public tools only.',
+  };
+
+  it('leads with the meaning, then lists headed points with their pinpoints', () => {
+    render(<PolicyDetailTabs policy={structured} />);
+    const summary = screen.getByRole('region', { name: 'Editorial summary' });
+    expect(within(summary).getByText('Filers must say when AI was used.')).toBeInTheDocument();
+    expect(within(summary).getByRole('heading', { name: 'What it requires' })).toBeInTheDocument();
+    expect(within(summary).getByText('Disclose use.').tagName).toBe('STRONG');
+    expect(within(summary).getAllByRole('listitem')[0]).toHaveTextContent('Disclose use. Say where and how. para 4.11');
+    expect(screen.queryByRole('heading', { name: 'What this means' })).toBeNull();
+  });
+
+  it.each(['Key requirements', 'Full text'])('never shows the raw markers on the %s tab', (tab) => {
+    render(<PolicyDetailTabs policy={structured} />);
+    fireEvent.click(screen.getByRole('tab', { name: tab }));
+    expect(screen.getByRole('heading', { name: 'Limits' })).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/##|\*\*|\[para/);
+  });
+});
+
 describe('PolicyDetailTabs "What this means" box', () => {
   it('shows a summary that differs from the description', () => {
     render(<PolicyDetailTabs policy={{ ...policy, aiSummary: 'Filers must say when AI was used.' }} />);
