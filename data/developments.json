@@ -3813,47 +3813,42 @@
       "source": {
         "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
         "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-enterprise-generative-ai-tools-in-the-victorian-public-sector",
-        "title": "Use of enterprise Generative AI tools in the Victorian public sector",
-        "retrievedAt": "2026-07-24T02:35:46.125Z",
+        "retrievedAt": "2027-01-02T12:01:32.194Z",
         "contentType": "text/html",
-        "contentHash": "bb501314ff02225c567f97f1dd0eb76090f43bf3641272147ffd6f4f4f9f9848",
+        "contentHash": "d5caad2d61c1560c9790e8355d7d10c13ce6291843ae1ca694da232dc1b28d53",
         "linkedDocuments": [
           {
             "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
             "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-            "retrievedAt": "2026-07-24T02:35:46.125Z",
+            "retrievedAt": "2027-01-02T12:01:32.622Z",
             "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "contentHash": "21b91a6beef29d79cac96e4834954a9080bdd0baed484d7e75dffa8c5d1c9774"
+            "contentHash": "21b91a6beef29d79cac96e4834954a9080bdd0baed484d7e75dffa8c5d1c9774",
+            "etag": "\"2fd30-65522f102b740\"",
+            "lastModified": "Fri, 26 Jun 2026 07:20:21 GMT"
           },
           {
             "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
             "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-enterprise-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-            "retrievedAt": "2026-07-24T02:35:46.125Z",
+            "retrievedAt": "2027-01-02T12:01:32.828Z",
             "contentType": "application/pdf",
-            "contentHash": "8c676d11fc2790c5030db7d76ccf723c4a270370784fc71cd696783661ce5910"
+            "contentHash": "8c676d11fc2790c5030db7d76ccf723c4a270370784fc71cd696783661ce5910",
+            "etag": "\"2d1ce-65522ef75fcc0\"",
+            "lastModified": "Fri, 26 Jun 2026 07:19:55 GMT"
           }
         ],
-        "browserCapture": {
-          "method": "browser",
-          "capturedAt": "2026-07-24T02:35:46.125Z",
-          "capturedBy": "Daniel Alkurdi (Codex-assisted web review)",
-          "notes": "Fresh official OVIC source revalidation on 24 July 2026; the displayed guidance and exact linked DOCX and PDF bytes were inspected before applying the approved restoration.",
-          "pageContentHash": "424d93904d0fddc5bc546328b05cd7a0e57d8560bc4c2ee8ce2c804a3e032aa2",
-          "characterCount": 22404
-        },
+        "title": "Use of enterprise Generative AI tools in the Victorian public sector",
         "reviewedDate": {
           "date": "2026-06-26",
           "precision": "day",
-          "reviewedAt": "2026-07-24T02:35:49.530Z",
-          "reviewedBy": "Daniel Alkurdi (Codex-assisted web review)",
-          "notes": "The official OVIC page continues to state Last updated 26 June 2026; this remains the amended date for the guidance."
+          "reviewedAt": "2027-01-02T12:01:32.828Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-11-05T22:44:48.914Z",
+      "checkedAt": "2027-01-02T12:01:32.828Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved restoration: the official OVIC page still states Last updated 26 June 2026, the substantive guidance is unchanged, and both linked document fingerprints match the verified source version. Re-confirmed in batch 2026-11-05-4 by Daniel Alkurdi on 2026-11-05 (passkey approval): the source fingerprint was unchanged at the 2026-11-05 register audit, matching the version verified on 2026-07-24.",
-      "lastSourceAuditAt": "2026-11-05T22:14:16.208Z"
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal 9fad 273c d347 8946). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     },
     "status": "promoted",
     "publishedAt": "2026-06-26",
@@ -3881,47 +3876,42 @@
       "source": {
         "url": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
         "finalUrl": "https://ovic.vic.gov.au/privacy/resources-for-organisations/use-of-personal-information-with-publicly-available-generative-ai-tools-in-the-victorian-public-sector",
-        "title": "Use of publicly available Generative AI tools in the Victorian public sector",
-        "retrievedAt": "2026-07-24T02:36:16.190Z",
+        "retrievedAt": "2027-01-02T12:01:38.581Z",
         "contentType": "text/html",
-        "contentHash": "ae252cfac000de29f5b376184568db75217d23979a7d68c7ec09ed7b88fd86e0",
+        "contentHash": "f6a64e4609f4d294176e3f169dd9716e12e0ff5039372dc779cfc312d5df276f",
         "linkedDocuments": [
           {
             "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
             "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.docx",
-            "retrievedAt": "2026-07-24T02:36:16.190Z",
+            "retrievedAt": "2027-01-02T12:01:38.996Z",
             "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "contentHash": "5bc1239c17aa4eb1607da37aca7c2e60db694e721f04f487af0d62485d6ffe39"
+            "contentHash": "5bc1239c17aa4eb1607da37aca7c2e60db694e721f04f487af0d62485d6ffe39",
+            "etag": "\"2f32d-655233e32d900\"",
+            "lastModified": "Fri, 26 Jun 2026 07:41:56 GMT"
           },
           {
             "url": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
             "finalUrl": "https://ovic.vic.gov.au/wp-content/uploads/2026/06/20260626-Resource-Use-of-publicly-available-Generative-AI-tools-in-the-Victorian-public-sector.pdf",
-            "retrievedAt": "2026-07-24T02:36:16.190Z",
+            "retrievedAt": "2027-01-02T12:01:39.201Z",
             "contentType": "application/pdf",
-            "contentHash": "678bb1b621b2965102be1656046c009fa72249cb0d394b169b8124022559658f"
+            "contentHash": "678bb1b621b2965102be1656046c009fa72249cb0d394b169b8124022559658f",
+            "etag": "\"2573e-655233d10ee40\"",
+            "lastModified": "Fri, 26 Jun 2026 07:41:37 GMT"
           }
         ],
-        "browserCapture": {
-          "method": "browser",
-          "capturedAt": "2026-07-24T02:36:16.190Z",
-          "capturedBy": "Daniel Alkurdi (Codex-assisted web review)",
-          "notes": "Fresh official OVIC source revalidation on 24 July 2026; the displayed guidance and exact linked DOCX and PDF bytes were inspected before applying the approved restoration.",
-          "pageContentHash": "564d3150c31e46150e152c095831929603c37202ef13647680fc4e59929c49c7",
-          "characterCount": 17585
-        },
+        "title": "Use of publicly available Generative AI tools in the Victorian public sector",
         "reviewedDate": {
           "date": "2026-06-26",
           "precision": "day",
-          "reviewedAt": "2026-07-24T02:36:19.291Z",
-          "reviewedBy": "Daniel Alkurdi (Codex-assisted web review)",
-          "notes": "The official OVIC page continues to state Last updated 26 June 2026; this remains the amended date for the guidance."
+          "reviewedAt": "2027-01-02T12:01:39.202Z",
+          "reviewedBy": "Daniel Alkurdi",
+          "notes": "The OVIC page states 'Last updated 26 June 2026'. Unchanged from the verified record's amended date. Rechecked 2 January 2027."
         }
       },
-      "checkedAt": "2026-11-05T22:44:48.914Z",
+      "checkedAt": "2027-01-02T12:01:39.202Z",
       "checkedBy": "Daniel Alkurdi",
       "method": "manual",
-      "notes": "Approved restoration: the official OVIC page still states Last updated 26 June 2026, the substantive guidance is unchanged, and both linked document fingerprints match the verified source version. Re-confirmed in batch 2026-11-05-4 by Daniel Alkurdi on 2026-11-05 (passkey approval): the source fingerprint was unchanged at the 2026-11-05 register audit, matching the version verified on 2026-07-24.",
-      "lastSourceAuditAt": "2026-11-05T22:14:16.361Z"
+      "notes": "Approved by Daniel Alkurdi with a passkey on policai.org (batch 2027-01-02-1, proposal c113 b487 c344 2acd). Proposed by Claude (agent). Editorial summary rewritten in the format Daniel Alkurdi approved on 2 January 2027, and the record rechecked against its source."
     },
     "status": "promoted",
     "publishedAt": "2026-06-26",
