@@ -414,6 +414,20 @@ status is not backdated to its original publication date.
 
 - `description` is a concise factual description suitable for the register.
 - `content` records verified key details, not a wholesale copy of the source.
+  Never save scraped page text, page furniture or notes about staging.
+- New and rewritten records use the structured summary (Daniel, 2 January
+  2027). `aiSummary` is the lead: two or three plain sentences saying what the
+  instrument means for the reader. `content` then holds `## ` sections of
+  `- ` points, each `**Short label.** Text. [pinpoint]`, parsed by
+  `src/lib/structured-summary.ts`. Content in any other shape renders as prose.
+  - Use `What it requires` for binding instruments and `What it expects` or
+    `What it says` for the rest, then `If you don't comply` and `Limits` only
+    when the source supports them.
+  - Aim for 150 to 250 words in total and at most six points in a section.
+  - Keep the source's own force: never turn `should` into `must`, or a power to
+    require something into a duty.
+  - Give a pinpoint wherever the source numbers its provisions.
+  - Do not repeat who it applies to or its dates; the page shows both.
 - `aiSummary` is clearly labelled as machine-assisted analysis even after a
   reviewer checks it. It should say what the instrument means in plain
   language, not repeat `description`. When the two match after trimming,

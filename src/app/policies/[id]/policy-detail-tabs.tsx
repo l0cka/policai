@@ -45,6 +45,7 @@ import { StatusPill } from "@/components/policy-indicators";
 import { policyPriorBodies } from '../../../../data/policy-prior-bodies';
 import { diffPolicyText, retainedPriorBody } from '@/lib/policy-diff';
 import { summaryRepeatsDescription } from '@/lib/policy-summary';
+import { parseStructuredSummary, type StructuredSummarySection } from '@/lib/structured-summary';
 import { splitSummaryBlocks } from '@/lib/summary-blocks';
 import { cn } from '@/lib/utils';
 import { sydneyShortDate } from '@/lib/au-date';
@@ -283,6 +284,25 @@ function SummaryText({ text }: { text: string }) {
   );
 }
 
+function SummarySections({ sections }: { sections: StructuredSummarySection[] }) {
+  return sections.map((section) => (
+    <div key={section.heading} className="mt-6 border-t border-[var(--rule-hair)] pt-5">
+      <h3 className="text-sm font-semibold text-foreground">{section.heading}</h3>
+      <ul className="mt-3 list-disc space-y-3 pl-5 marker:text-primary">
+        {section.items.map((item) => (
+          <li key={item.text} className="break-words pl-1 text-[0.9375rem] leading-7 text-foreground">
+            {item.label ? <strong className="font-semibold">{item.label} </strong> : null}
+            {item.text}
+            {item.pinpoint ? (
+              <span className="whitespace-nowrap text-xs text-muted-foreground"> {item.pinpoint}</span>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ));
+}
+
 function CopyLinkButton() {
   const { status, copy } = useCopyStatus();
   return (
@@ -342,6 +362,7 @@ export function PolicyDetailTabs({
   const resolvedChunkBundle =
     hydratedBundle?.policyId === policy.id ? hydratedBundle : chunkBundle;
   const requirements = useMemo(() => getRequirements(policy), [policy]);
+  const summarySections = useMemo(() => parseStructuredSummary(policy.content), [policy.content]);
   const verbatimSource = useMemo(() => assembleVerbatimSource(resolvedChunkBundle), [resolvedChunkBundle]);
   const showInlineVerbatim =
     verbatimSource !== null && verbatimSource.charCount <= INLINE_VERBATIM_CHAR_LIMIT;
@@ -644,42 +665,60 @@ export function PolicyDetailTabs({
                 </div>
               ) : null}
 
-              {policy.aiSummary && !summaryRepeatsDescription(policy) ? (
-                <section
-                  className={cn(
-                    'rounded-lg border border-border bg-[var(--chrome)] p-4 sm:p-5',
-                    showInlineVerbatim ? 'mt-8' : undefined,
-                  )}
-                >
-                  <p className="label-caps text-muted-foreground">Machine-assisted editorial summary</p>
-                  <h2 className="section-title mt-1.5">What this means</h2>
-                  <p className="mt-2 text-[0.9375rem] leading-7 text-foreground/90">{policy.aiSummary}</p>
+              {summarySections ? (
+                <section className={showInlineVerbatim ? 'mt-8' : undefined} aria-labelledby="editorial-summary-heading">
+                  <p className="label-caps text-muted-foreground">Machine-assisted, checked by an editor</p>
+                  <h2 id="editorial-summary-heading" className="section-title mt-1.5">Editorial summary</h2>
+                  {policy.aiSummary && !summaryRepeatsDescription(policy) ? (
+                    <p className="mt-3 text-[1.0625rem] leading-8 text-foreground">{policy.aiSummary}</p>
+                  ) : null}
+                  <SummarySections sections={summarySections} />
+                  {courtRequirements.length > 0 ? (
+                    <button type="button" onClick={() => writePolicyTab('requirements')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">
+                      View all requirements <ArrowRight className="h-4 w-4" />
+                    </button>
+                  ) : null}
                 </section>
-              ) : null}
+              ) : (
+                <>
+                  {policy.aiSummary && !summaryRepeatsDescription(policy) ? (
+                    <section
+                      className={cn(
+                        'rounded-lg border border-border bg-[var(--chrome)] p-4 sm:p-5',
+                        showInlineVerbatim ? 'mt-8' : undefined,
+                      )}
+                    >
+                      <p className="label-caps text-muted-foreground">Machine-assisted editorial summary</p>
+                      <h2 className="section-title mt-1.5">What this means</h2>
+                      <p className="mt-2 text-[0.9375rem] leading-7 text-foreground/90">{policy.aiSummary}</p>
+                    </section>
+                  ) : null}
 
-              <div
-                className={cn(
-                  'min-w-0',
-                  showInlineVerbatim || (policy.aiSummary && !summaryRepeatsDescription(policy)) ? 'mt-8' : 'mt-1',
-                )}
-              >
-                <h2 className="section-title">Editorial summary</h2>
-                <ol className="mt-3 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
-                  {requirements.slice(0, 3).map((requirement, index) => (
-                    <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
-                      <span className="w-6 shrink-0 pt-1 text-xs font-medium text-primary tabular">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <SummaryText text={requirement} />
-                    </li>
-                  ))}
-                </ol>
-                {courtRequirements.length > 0 || requirements.length > 3 ? (
-                  <button type="button" onClick={() => writePolicyTab('requirements')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">
-                    View all requirements <ArrowRight className="h-4 w-4" />
-                  </button>
-                ) : null}
-              </div>
+                  <div
+                    className={cn(
+                      'min-w-0',
+                      showInlineVerbatim || (policy.aiSummary && !summaryRepeatsDescription(policy)) ? 'mt-8' : 'mt-1',
+                    )}
+                  >
+                    <h2 className="section-title">Editorial summary</h2>
+                    <ol className="mt-3 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
+                      {requirements.slice(0, 3).map((requirement, index) => (
+                        <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
+                          <span className="w-6 shrink-0 pt-1 text-xs font-medium text-primary tabular">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <SummaryText text={requirement} />
+                        </li>
+                      ))}
+                    </ol>
+                    {courtRequirements.length > 0 || requirements.length > 3 ? (
+                      <button type="button" onClick={() => writePolicyTab('requirements')} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">
+                        View all requirements <ArrowRight className="h-4 w-4" />
+                      </button>
+                    ) : null}
+                  </div>
+                </>
+              )}
             </div>
           ) : null}
 
@@ -692,16 +731,20 @@ export function PolicyDetailTabs({
             >
               <CourtRequirementsList title={policy.title} requirements={courtRequirements} />
               <h2 className="section-title">Editorial summary</h2>
-              <ol className="mt-4 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
-                {requirements.map((requirement, index) => (
-                  <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
-                    <span className="w-6 shrink-0 pt-1 text-xs font-medium text-primary tabular">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <SummaryText text={requirement} />
-                  </li>
-                ))}
-              </ol>
+              {summarySections ? (
+                <SummarySections sections={summarySections} />
+              ) : (
+                <ol className="mt-4 divide-y divide-[var(--rule-hair)] border-y border-[var(--rule-hair)]">
+                  {requirements.map((requirement, index) => (
+                    <li key={`${requirement.slice(0, 30)}-${index}`} className="flex gap-3.5 py-4 sm:gap-4 sm:py-5">
+                      <span className="w-6 shrink-0 pt-1 text-xs font-medium text-primary tabular">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <SummaryText text={requirement} />
+                    </li>
+                  ))}
+                </ol>
+              )}
             </div>
           ) : null}
 
@@ -927,7 +970,11 @@ export function PolicyDetailTabs({
                     </p>
                     <CopyContentButton text={policy.content} inline />
                   </div>
-                  <div className="whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-foreground/90 [overflow-wrap:anywhere]">{policy.content}</div>
+                  {summarySections ? (
+                    <SummarySections sections={summarySections} />
+                  ) : (
+                    <div className="whitespace-pre-wrap break-words text-[0.9375rem] leading-7 text-foreground/90 [overflow-wrap:anywhere]">{policy.content}</div>
+                  )}
                 </div>
               ) : (
                 <EmptyState icon={FileText} title="No full text available" description="Detailed policy content has not been added yet." />
