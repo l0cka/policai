@@ -5,10 +5,12 @@ import runbook from '../../../RUNBOOK.md';
 import schema from '../../enrichment-item.schema.json' with { type: 'json' };
 import { exitCode, ingestAll } from '../fetch-all.js';
 import { replaceScraper } from '../lib/firecrawl-client.js';
+import { urlGate } from '../lib/public-fetch.js';
 import { backup } from './backup.js';
 import type { Env } from './bindings.js';
 import { enrichPass } from './enrich.js';
 import { applyMigrations, type Migration } from './migrations.js';
+import { robotsGate } from './robots-gate.js';
 import { ensureSchema } from './schema.js';
 import { browserScraper } from './scrape.js';
 import { verifyPass } from './verify.js';
@@ -78,7 +80,7 @@ const worker = {
     try {
       await ensureSchema(pool);
       await applyMigrations(pool, MIGRATIONS);
-      const report = await JOBS[name](pool, env);
+      const report = await urlGate.run(robotsGate(), () => JOBS[name](pool, env));
       console.log(JSON.stringify({ job: name, ...report }));
       return Response.json(report, { status: report.ok ? 200 : 500 });
     } catch (err) {
